@@ -8,4 +8,5 @@ Unlike many other current languages doesn't follow the misguided [[async]] path 
  almost self hosting:
  https://github.com/ziglang/zig/issues/89
 
+
 To give up LLVM/clang and code our own code generator in zig would be giving up state-of-the-art optimizations and a very active community of people working on it.
