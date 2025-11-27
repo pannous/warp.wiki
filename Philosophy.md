@@ -46,9 +46,14 @@ Angles embracing of [[alias]]es seems to violate the good old python paradigm:
 
 "there should be exactly one way to do things"
 
-but is salvageable with the angle paradigm:
+but is salvageable with the angle paradigms:
 
-let the compiler inform the developer which is the correct way;
+"understand everything"
+
+Unless there is some ambiguity or compiler should be able to absorb any Syntax that makes sense in any language,
+At least when it's compatible with our general [[node]] paradigm without going through hoops.
+
+let the compiler inform the developer which is the correct (canonical) way;
 that is: **capture and normalize all aliases**
 
 It is now established wisdom that

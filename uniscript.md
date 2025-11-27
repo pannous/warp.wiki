@@ -70,12 +70,14 @@ Unicode and fonts have conceptual overlap in font faces such as bold and italic 
 normal A as fracture 𝔄.
 
 In an ideal world there would be a cleaner separation between unicode entities and visual variants. This is
-unfortunately out of scope. With a tiny chance
-uniscript would stop or even undo the proliferation of codepoint1 such as ♡ => 🤎 by adding colors as unicode control
+unfortunately out of scope. With a tiny chance uniscript would stop or even 
+undo the proliferation of codepoints such as ♡ => 🤎 by adding colors as unicode control
 characters instead of arbitrarily combining
 a select number of entities with a select number of colors.
 
 https://en.wikipedia.org/wiki/Unicode_control_characters
+
+U+E0001 LANGUAGE TAG
 
 Likewise one might reinvestige clusters such ⚠ => ⚠️ and replace those surrogates with something cleaner. These visual aspects should really never have been put
 into unicode, whoever was responsible should be forced to undo these, or they should be boycotted in favor of a different approach.
@@ -116,6 +118,26 @@ Alternative names for uniscript considered but rejected (not ultimately?) were:
 unitext plaincode plain-code pluni-code plunicode.
 
 Not to be confused with UTF-7.
+
+# Unicode extensions
+We are hoping to see Unicode extensions to fully support operations such as
+• combining characters (ligatures) e.g.  狗=⿰犭句  豢=⿱龹豕
+• colorizing characters (red, green, blue, brown, pink, purple, orange, yellow, black, white, gray, ...)
+• mirroring characters (reverseInPlace)
+• rotation of characters
+• plain (undo all styles)
+
+
+https://unicode.org/L2/L2016/16018r-three-for-egyptian.pdf
+
+>>> s = "\U00013379\U000131CB\U000133E0\U00013432\U00013216\U000132B5\U00013432\U000133CF\U00013431\U000132AA\U000\
+1337A"
+>>> s
+'𓍹𓇋𓏠\U00013432𓈖𓊵\U00013432𓏏\U00013431𓊪𓍺'
+
+# Css
+Some of these operations could also be achieved with CSS extensions
+Also see [[#Fonts]] below
 
 # Alternative format
 

@@ -220,3 +220,8 @@ test a.b.c() / a.b=c setExternRefPropertyValuex
 if (import or isFunction(expressiona))
 for (Function *variant: function->variants)
 groupForClassic
+
+
+# [[node]]
+Question: can children&value be merged? Not if we allow referenceIndices as keys: `[use:{a:b} reuse:{a:c}]`
+The reference problem is orthogonal!
