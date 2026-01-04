@@ -1,0 +1,9 @@
+merge with cheats.wasmx manually
+
+https://github.com/pannous/cheats/cheats.wasmx
+https://github.com/pannous/cheats/blob/master/cheats.wasmx
+https://raw.githubusercontent.com/pannous/cheats/master/cheats.wasmx?token=GHSAT0AAAAAABXHTNB33UQXLOQ365Z4PSSMY22O2FA
+
+<!-- token because private! -->
+
+https://go-playground-wasm.vercel.app/

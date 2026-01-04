@@ -1,0 +1,1 @@
+[[optional]] typing and automatic typing through [[type inference]] gives developers flexibility on how and if they want their code to be [[type]]d

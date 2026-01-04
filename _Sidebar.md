@@ -1,0 +1,23 @@
+[[Home]] 
+
+[[Philosophy]] [•](https://github.com/pannous/hieros/wiki/carry)
+
+[[data]] & [[code]] [[block]]s
+
+[[features]]
+
+[[inventions]]
+
+[[evaluation]]
+
+[[keyword]]s
+
+[[iteration]]
+
+[[task]]s
+
+[[examples]]
+
+[[todo]] : [[bad]] [[ideas]] and open [[questions]]
+
+⚠️ specification and progress are out of sync
