@@ -557,13 +557,35 @@ e.g. `#(byte in text)`
 e.g. `#(text as bytes)`
 e.g. `number of chars in text`
 e.g. `number of graphemes in text`
+`"👍🏽"` is 8 bytes (Go `len`), 4 UTF-16 units (JS `.length`), 2 code points (Python `len`), 1 grapheme (Swift `.count`).
+**Warp (solved):** the unit is named when it matters. `#t`, `count t`, `length t`, `number of t` count graphemes, the same
+unit `t#i` indexes by; `size t` counts bytes. Explicit units: `number of bytes in t` / `#(byte in t)` / `#(t as bytes)` /
+`t.bytes`; `number of chars in t` = `number of codepoints in t` = `t.chars`; `number of graphemes in t` = `t.graphemes`.
+`number of chars in "héllo"` → 5, `number of bytes in "héllo"` → 6, `number of codepoints in "👍🏽"` → 2,
+`number of graphemes in "👍🏽"` → 1. A `char` is a code point; a user-perceived character is a grapheme.
+Tests: probe_footguns.rs test_number_of_{chars,graphemes,bytes,codepoints}_in_text, test_count_of_text_without_unit.
+Case mapping: `"i".toUpperCase()` in a Turkish locale is "İ" in Java (default locale), breaking identifiers and keyword matching.
+**Warp (decided):** case mapping is locale-independent Unicode default mapping, as JS `toUpperCase` and Rust
+`to_uppercase`: `"i".upper` → "I", `"ı".upper` → "I", `"İ".lower` → "i̇" (i + combining dot), `"straße".upper` → "STRASSE".
+Test: test_case_mapping_is_locale_independent.
+**Open:** locale-aware mapping (Turkish/Azeri, Lithuanian) and collation need a way to name a locale; not designed yet.
 
 ### Exact real numbers
 **Richardson's theorem**: equality of real expressions built from `π`, `exp`, `sin`, … is undecidable, so `√2 * √2 == 2` cannot hold for every real computation.  
 Warp: rationals are exact, algebraic numbers, π, e etc could be kept symbolic! 
 see Hyperreal numbers for pragmatic extensions of Q (Also needed for law proofs )
 beyond that the result is an approximation and its type says so.
-
+Warp now (2026-09-28): `√2*√2 == 2`, `sqrt(8) == 2*√2`, `∛27 == 3`, `sin(π/6) == 1/2`, `cos(π) == -1`, `ℯ^(ⅈ*π) == -1`,
+`ln(ℯ) == 1`, `π > 3.14`, `π < 355/113`; `π+ℯ`, `√2+√3`, `π/2`, `2√2` print symbolically; `sin(1)` prints `≈0.8414709848078965`;
+`π as float` is 3.141592653589793. A bare `e` or `i` stays a free name; the constants are `ℯ`/`euler` and `ⅈ`.
+Constant expressions are evaluated exactly at compile time; inside functions and loops exact reals are still f64 (next: WASM GC form).
+Tests: tests/probe_footguns.rs test_square_roots_multiply_exactly … test_euler_identity.  
+Decision: an exact real is a sparse polynomial with rational coefficients over named generators (π, ℯ, ⅈ, √r, ∛r) in a
+normal form; ε and ω join later as generators ordered by lowest ε power.  
+Decision: π and ℯ are treated as algebraically independent (Schanuel's conjecture, unproven), so equal normal forms ⇔ equal values.  
+Decision: `==` compares normal forms, `<`/`>` use interval arithmetic up to 4096 bits; what cannot be decided is a loud
+Error('undecidable …'), never a guess (`sin(1) == sin(1)` is such an error).  
+Decision: a value that is only an approximation prints with `≈`; `as float`/`as fast` converts an exact value to f64 explicitly.
 
 ### Fast *and* lawful floats
 **IEEE 754**: `(0.1+0.2)+0.3 == 0.1+(0.2+0.3)` → *false*; hardware floats are not associative.  
@@ -589,6 +611,21 @@ Warp: every syntactic ambiguity found so far is a diagnostic listing all reading
 `x=1;if x=2 {3} else {4}` → `4` (`=` compares in conditions); braceless calls take the whole argument consistently: `1 + f 3-1` → `1 + f(3-1)`.
 Left open: persisting a resolution (content-addressed, DESIGN.md) is designed, not implemented.
 
+### Nondeterministic NaN bits
+The WebAssembly spec allows NaN payload bits to differ between engines (and relaxed SIMD results to differ between CPUs).  
+Warp: canonicalize NaNs where determinism matters, at a cost; exact numbers avoid NaN altogether.
+Solved in Warp. Every engine the compiler creates canonicalizes NaNs (`cranelift_nan_canonicalization`), so a NaN
+produced by arithmetic is always 0x7ff8000000000000 on x86 and ARM and float results are bit-identical across CPUs.
+Test: test_nan_bits_are_canonical.
+
+### Remote calls that look local
+**Fallacies of distributed computing**: the network is not reliable.  
+Warp: `fetch` carries the `IO` effect, so every caller sees it may fail or block; making it infallible is impossible.
+Warp: solved. `fetch "http://127.0.0.1:9/"` → Error "fetch http://127.0.0.1:9/ failed: …"; HTTP 404 → Error "HTTP status 404";
+`x = fetch …; x + "!"` → diagnostic "x may be an error (fetch can fail)", fix `if x { x + "!" }`; errors are falsy so
+`if x {x} else {"offline"}` → "offline"; default timeout `FETCH_TIMEOUT` (10 s), `fetch URL timeout 0.5` → Error
+"timeout after 500 ms". Tests: test_failed_fetch_is_an_error_value, test_fetch_result_needs_a_check, test_fetch_times_out_loudly.
+
 # "Truely Impossible"
 ... Really?
 
@@ -598,28 +635,50 @@ Footguns no language can remove in general, because the limit is mathematical or
 **Halting problem, Rice's theorem**: no compiler can tell for every program whether it terminates, which effects it really performs or what it costs.  
 Warp: effects are over-approximated (the union of everything reachable, `tests/test_effects.rs`), costs are declared in
 signatures and checked by benchmarks, never derived in general ([DESIGN.md → Cautions](DESIGN.md#cautions)).
-
+Truly impossible to decide in general; Warp handles both sides without a proof assistant.
+Runtime: every run has a fuel budget (default 10^10 steps, `WARP_FUEL=<steps>` or `warp --fuel <steps>`); `while 1 {}` ends
+with `Error('out of fuel after N steps: the program may not terminate …')` instead of hanging.
+Compile time: the effect system has Koka's `Div`. Recursion that moves one parameter by a positive literal toward a guarded
+literal bound (`fib(n) := n<2 ? n : fib(n-1)+fib(n-2)`) is total; `while`, unguarded or unbounded recursion
+(`f(n) := n==0 ? 1 : n*f(n-1)` diverges for n<0) and mutual recursion are Div. `f ! Pure` rejects a function that may
+diverge, `effects of f` reports `Div`. Conservative: when unsure, Div.
+Tests: test_infinite_loop_runs_out_of_fuel, test_fuel_budget_can_be_raised, test_shrinking_recursion_is_total,
+test_unproven_recursion_may_diverge, test_while_loop_may_diverge, test_pure_rejects_divergence.
 
 ### Function equality
 `f == g` for arbitrary functions is undecidable.  
 Warp: laws state the properties that matter and are tested or proved per function.
+- **Warp:** `f == g` on named functions is decided by (1) structure up to renaming (content hash):
+  `f(x):=x+1; g(y):=y+1; f==g` → true; (2) polynomial normal form over exact numbers:
+  `f(x):=(x+1)^2; g(x):=x^2+2*x+1; f==g` → true, `x*x` vs `x+x` → false; (3) enumeration of finite (bool) domains:
+  De Morgan holds; different arity or parameter types → false. (4) Otherwise an error
+  `undecidable: f == g …`, with `they differ: counterexample x=2` when a quick property test finds one
+  (`f(x):=x%2; g(x):=x%3`). For more, state a `law` or prove it in Lean.
+- Tests: test_function_equality_up_to_renaming, test_polynomial_function_equality,
+  test_finite_domain_function_equality, test_undecidable_function_equality_is_an_error (tests/probe_footguns.rs).
 
 ### Future civil time
 What UTC instant is `2030-03-31 02:30 Europe/Berlin`? Time zone rules change by political decision after the code is written.  
 Warp: store instants for past events and zone + local time for future ones; no type can know tomorrow's politics.
-
-### Remote calls that look local
-**Fallacies of distributed computing**: the network is not reliable.  
-Warp: `fetch` carries the `IO` effect, so every caller sees it may fail or block; making it infallible is impossible.
+Python: `datetime(2030,3,31,2,30,tzinfo=ZoneInfo("Europe/Berlin"))` silently becomes 01:30 UTC; the repeated 02:30 in October
+silently takes `fold=0`. JavaScript Temporal: `disambiguation: 'compatible' | 'earlier' | 'later' | 'reject'`.  
+Warp: a zoned time is its wall time plus zone; the offset and instant are derived under a recorded rules version.
+`2030-03-31T02:30[Europe/Berlin]` → Error "does not exist … skipped by a daylight saving transition", listing
+`01:30+01:00` (earlier) and `03:30+02:00` (later); `2030-10-27T02:30[Europe/Berlin]` → Error "occurs twice", fix-its
+`2030-10-27T02:30+02:00[Europe/Berlin] (earlier)` / `+01:00 (later)`. The choice is spelled out:
+`zoned(2030-10-27T02:30, "Europe/Berlin", disambiguation: later)`, `add(t, 1 day, disambiguation: earlier)`; reject is the default.
+Future times print the rules they were resolved with, `2030-07-01T10:00+02:00[Europe/Berlin][_tzdata=warp-2026a]` (`t.tzdata`);
+read back under rules where the offset changed, it is an Error naming both versions, with fix-its "keep the wall time" and
+"keep the instant". `+ 1 day` keeps the wall time, `+ 24 hours` the elapsed time (23 hours apart across the March switch), and
+`1 day == 24 hours` is an Error, not false.  
+Still impossible: knowing tomorrow's politics. Warp only notices when the rules changed.
+Tests: test_repeated_local_time_needs_disambiguation, test_skipped_local_time_can_be_chosen_explicitly,
+test_zoned_time_records_its_rules_version, test_rule_change_is_not_silent, test_calendar_day_is_not_24_hours.
 
 ### Proofs about a model
 A proof is only as good as its model of the runtime: a Lean proof over ℤ says nothing about wrapping i64, and nothing can prove the
 compiler, the WASM engine and the hardware themselves correct from inside the program ("Reflections on Trusting Trust").  
 Warp: the Lean export models Warp's actual unbounded integers as Lean `Int` (see Solved); property tests and runtime assertions check the compiled program, not the model.
-
-### Nondeterministic NaN bits
-The WebAssembly spec allows NaN payload bits to differ between engines (and relaxed SIMD results to differ between CPUs).  
-Warp: canonicalize NaNs where determinism matters, at a cost; exact numbers avoid NaN altogether.
 
 ### Timing side channels
 No high-level language can guarantee constant-time execution on arbitrary hardware (Spectre, cache timing); WASM engines JIT differently.  
