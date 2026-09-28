@@ -565,6 +565,30 @@ see Hyperreal numbers for pragmatic extensions of Q (Also needed for law proofs 
 beyond that the result is an approximation and its type says so.
 
 
+### Fast *and* lawful floats
+**IEEE 754**: `(0.1+0.2)+0.3 == 0.1+(0.2+0.3)` → *false*; hardware floats are not associative.  
+Under floats this stays false forever; the choice is exact numbers (slower) or floats whose laws are weaker. `law` makes the chosen trade-off checkable.
+Alleviation: Have simple, memorable names for both: float (f64) and real
+Alleviation: Pick either fast or lawful float `fast x=3.3` or `x=3.3 as float` vs  `real x=3.3`  `x=3.3 as real` `exact x=3.3` `x=3.3:exact`
+`x = 3.3` fast or real, which should be the default??
+Decision (2026-09-28): exact is the default, floats are the explicit opt-in, both declaration syntaxes are allowed.
+Warp: `(0.1+0.2)+0.3 == 0.1+(0.2+0.3)` → `1`; `fast a=0.1; fast b=0.2; fast c=0.3; (a+b)+c == a+(b+c)` → `0`, likewise `0.1f`.
+Names: `exact` (alias `real`, strictly ℚ plus π, ℯ and roots, not all of ℝ) and `float` (aliases `fast`, `f64`, `double`).
+Spellings: `exact x=3.3`, `x:exact=3.3`, `x=3.3 as exact`; `fast x=3.3`, `x:float=3.3`, `x=3.3 as float`.
+`as` converts the whole expression to its left (`2 * 1.5 as int` → `3`, with a warning offering both readings); the tight form sits
+on the literal: `1.5:int`, `0.1:float` and the C/Java/C# suffixes `0.1f`/`0.1d` (float), `0.1l` (exact).
+
+### Guessing intent
+`if fib 3 = 5` ([wiki/Bad.md](wiki/Bad.md)): no parser can know whether `=` means assignment, definition or comparison.  
+Warp: never guess in the emitter; an ambiguity is resolved once (by the programmer or an agent) and the choice is persisted,
+keyed by content hash ([DESIGN.md → Content-addressed resolutions](DESIGN.md#content-addressed-resolutions)). So: Really? The guess is impossible, the footgun is not.
+Warp: every syntactic ambiguity found so far is a diagnostic listing all readings as fix-its, never a silent choice:
+`3 & 4 == 4` → ``ambiguous: `&` mixed with a comparison … fix: 3 & (4 == 4) or (3 & 4) == 4``;
+`1==1==1` → ``ambiguous: equality does not chain … fix: 1==1 and 1 == 1 or (1==1) == 1``;
+`2 * 1.5 as int` → warning ``converts the whole `2*1.5` … fix: (2*1.5) as int or 2 * 1.5:int``;
+`x=1;if x=2 {3} else {4}` → `4` (`=` compares in conditions); braceless calls take the whole argument consistently: `1 + f 3-1` → `1 + f(3-1)`.
+Left open: persisting a resolution (content-addressed, DESIGN.md) is designed, not implemented.
+
 # "Truely Impossible"
 ... Really?
 
@@ -575,13 +599,6 @@ Footguns no language can remove in general, because the limit is mathematical or
 Warp: effects are over-approximated (the union of everything reachable, `tests/test_effects.rs`), costs are declared in
 signatures and checked by benchmarks, never derived in general ([DESIGN.md → Cautions](DESIGN.md#cautions)).
 
-
-### Fast *and* lawful floats
-**IEEE 754**: `(0.1+0.2)+0.3 == 0.1+(0.2+0.3)` → *false*; hardware floats are not associative.  
-Warp today: `0`. Under `@f64` this stays true forever; the choice is exact numbers (slower) or floats whose laws are weaker. `law` makes the chosen trade-off checkable.
-Alleviation: Have simple, memorable names for both: float (f64) and real
-Alleviation: Pick either fast or lawful float `fast x=3.3` or `x=3.3 as float` vs  `real x=3.3`  `x=3.3 as real` `exact x=3.3` `x=3.3:exact`
-`x = 3.3` fast or real, which should be the default??
 
 ### Function equality
 `f == g` for arbitrary functions is undecidable.  
@@ -594,11 +611,6 @@ Warp: store instants for past events and zone + local time for future ones; no t
 ### Remote calls that look local
 **Fallacies of distributed computing**: the network is not reliable.  
 Warp: `fetch` carries the `IO` effect, so every caller sees it may fail or block; making it infallible is impossible.
-
-### Guessing intent
-`if fib 3 = 5` ([wiki/Bad.md](wiki/Bad.md)): no parser can know whether `=` means assignment, definition or comparison.  
-Warp: never guess in the emitter; an ambiguity is resolved once (by the programmer or an agent) and the choice is persisted,
-keyed by content hash ([DESIGN.md → Content-addressed resolutions](DESIGN.md#content-addressed-resolutions)). So: Really? The guess is impossible, the footgun is not.
 
 ### Proofs about a model
 A proof is only as good as its model of the runtime: a Lean proof over ℤ says nothing about wrapping i64, and nothing can prove the
