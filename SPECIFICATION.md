@@ -1,6 +1,6 @@
-#Angle specification
+# Language specification
 
-Many details of the specification are to be found in separate articles like [[data]], [[list]] ...
+Many details of the specification are to be found in separate articles like [[data]], [[list]] [[node]] ...
 
 ## data=code format
 ```angle
@@ -10,7 +10,7 @@ cat{
     form{
         dimensions=(3, length*2)
     }
-    kill{print '🕱'}
+    kill:={print '𖦹'}
 }
 ```
 
@@ -18,14 +18,14 @@ The data format is a superset to (a subset) of emascript,json,css,wasp,…
 
 While it looks very different to lisp, it is in fact a very similar
 
-*Data calculous* "lisp with builtin assignment and hashes"
+*Data calculus* "lisp with builtin maps"
 
 With very few axioms and primitives:
 
-##  Operators:
-* `:` pair : turn two node_pointer into a pair, `a:3` (hashed+symbolic). almost identical to:
-* `=` value : turn two node_pointer into a variable pair, `a=3`
-* `,` list : turn two node_pointer into a list. Append if one is a list. 'cons' in lisp
+## Operators:
+* `:` pair : turn two nodes into a pair, `a:3` (hashed+symbolic). almost identical to:
+* `=` value : turn two nodes into a variable pair, `a=3`
+* `,` list : turn two nodes into a list. Append if one is a list. 
 * `;` list : end expression/statements, list inside a block. if 1 : 0 ;
 * `.` `#` `of` `in` `'s` selection: garden of house == house.garden == house's garden xs.1 xs#1
 * `|` pipe/then : output of last command as input for next command. `ls ~ | sort`
@@ -38,10 +38,10 @@ Question: substraction|concatenation|range  hair-color vs a-b vs 2001-2020
 for static content `,` `;` ` ` are identical
 {1 2 3} == {1,2,3} == {1;2;3}
 
-## brackets: lists maps blocks 
-for static content [],(),{} are identical
+## brackets: lists maps blocks
+for static content [],(),{} are identical and allow different separators
 
-`[1,2,3]==(1,2,3)=={1,2,3}`
+`[1,2,3]==(1 2 3)=={1;2;3}=1,2,3`
 `[a:3]==(a:3)=={a:3}`
 
 If attatched to objects, [],(),{} have different semantics:
@@ -49,24 +49,25 @@ If attatched to objects, [],(),{} have different semantics:
 `[export]square(a:int){a*a}`
 
 ### brackets
-* […] attributes meta modifiers decorators annotations adjectives adverbs
-* (…) groups parameters signatures attributes lists head
-* {…} body blocks maps lambdas closures children node_pointer
-* «…» other brackets behave like ()/{} until specified
+* […]x attributes meta modifiers decorators annotations adjectives adverbs 
 * x[…] index patterns selectors matches 
+* (…) groups parameters signatures attributes lists head
+* {…} body blocks maps 
+* «…» other brackets behave like ()/{} until specified
 
-brackets: content of () is evaluated, {} is deferred (block/lambda)
+TODO brackets: content of () is evaluated, {} is deferred (block/lambda)
 
 ### optional order
+deprecated [[bad]] idea ?
 [a]b == b[a] == a b  if a is modifier/operator
 a + b == + a b   if feasible 
 
 ### optional brackets
 f a b = f(a b) if f is a method/operator/functor
 
-All kinds of brackets are often optional thanks to operator prescedence
+All kinds of brackets are often optional than and allow different separatorsks to operator prescedence
 `a:=1 2 3` == `a=(1,2,3)`
-`[extern]void()` == `extern void`
+`[extern]void()` =   extern;v;id`=1,2,3
 
 Each line is treated as a group by default, unless escaped with \
 so in lisp `(add (1 2))` is just `add 1 2` in angle
@@ -74,15 +75,16 @@ so in lisp `(add (1 2))` is just `add 1 2` in angle
 Brackets have different semantics depending on their context, this is NOT reflected in the data structure, only in its evaluation: 
 
 […]object vs object[…]
-[attributes] are commonly written on the left side of objects [indices] on the right site.
+[attributes] xare commonly written on the left side of objects [indices] on the right site. 
+
  e.g. `[mutable]list xs` but `xs[1]=7`
 
 Question: what about xs[mutable]=7?
-
 ### Indexing
-the preferred way to index properties in objects to use the 'of' / 'in' notation
+TODO the preferred way to index properties in objects to use the 'of' / 'in' notation
 `show color of cat` or dot notation
 `show cat.color`
+deprecated bad idea ?
 list items are indexed from 0 in ordinary [] notation `items[0]`
 list items are accessed from 1 in selector # notation `item#1`
 
@@ -106,10 +108,12 @@ cdr(list)=rest of list=list…
 
 
 ### Evaluation time
+TODO currently not implemented according to the following [[symbolism]] spec:
+TODO brackets vs :=
 
 To make sure an object is evaluated, invoke it with `!` or `()`
 a=7
-x={a+1}
+x:={a+1}
 print x  // {a+1}
 print x! // 8
 a=8

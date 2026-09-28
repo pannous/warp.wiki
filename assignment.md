@@ -1,5 +1,20 @@
 In the [[shell]], [[assignment]]s [[declaration]]s are treated [[symbolic]]ally!
 
+# : := =
+The operators `:` `:=` and `=` are similar with subtle differences:
+`:=` binds lowest a b := c d is equivalent to (a b) := (c d)
+`=` binds lower than `:'` a = b c  is still equivalent to a = (b c)
+`:` the [[key]] [[pair]] operator has the highest [[precedence]] :
+a : b c is equivalent to (a:b) c   EXCEPT in [[block]] expressions:
+`to square x: x*x`
+
+Other than that, both operators can be used pretty analogously.:
+```
+class Person { name:String age:i64 }
+class Person { name=String, age=i64 }
+```
+# [[block]]s
+
 `z=y*y` would be erroneous in a normal block, if y was not defined!
 
 `z=y*y` with the same [[evaluation]] semantics is written `z:=y*y` in a normal block.
@@ -12,6 +27,18 @@ to square x: x*x
 ```
 All three are identical.
 
+# delayed evalutation
+```
+y = 3
+x = y*y  # immediate
+z := y*y # delayed [[lambda]] [[closure]]
+y = 4
+x == 9   # Calculated before whye y was 3
+z == 14 # re-evaluate it in every expression!
+```
+
+
+# lambdas
 Difference between symbolic assignment `:=`, lazy assignment `:=` and direct assignment `=` :
 
 If symbols in the body of `:=` do not occur on the right hand side, they remain lazy symbols waiting for [[evaluation]].
@@ -23,7 +50,7 @@ x = 4
 square == 16
 ```
 
-Lazy assignment should be [[discouraged]] because it facilitates un[[pure]] code!
+Lazy assignment should be [[discouraged]] because it facilitates un[[pure]] code unless using the [[it]] keyword!
 
 
 Direct assignment `=` evaluates all symbols not occurring on the left hand side immediately:
@@ -46,11 +73,11 @@ Contrast the last behavior of
 `square = x : x*x`
 
 
-Assignment and [[object]] [[creation]]
+# Assignment and [[object]] [[creation]]
 ```
-foo{bar:3}  #object creation
-foo:{bar:3} #property assignment (nested objects)
-foo={bar:3} #variable assignment (of calling context)
+foo{bar:3}   # object creation
+foo:{bar:3}  # property assignment OR creation if new (nested objects)
+foo={bar:3} # variable assignment (of calling context)
 ```
 
 ## variables vs functions

@@ -528,8 +528,7 @@ f/g=f'/g' at x
   
 ## Measures
 "more generally than the above Probability values, we can allow Measure Theory to make use of HyperReal numbers"  
-⚠️ todo  
-  
+⚠️ todo _👀
 # Nonstandard Analysis for the Working Mathematician
 by Peter A. Loeb & Manfred P. H. Wolff  
   

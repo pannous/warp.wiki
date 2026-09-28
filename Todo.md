@@ -225,3 +225,7 @@ groupForClassic
 # [[node]]
 Question: can children&value be merged? Not if we allow referenceIndices as keys: `[use:{a:b} reuse:{a:c}]`
 The reference problem is orthogonal!
+
+# illegal grouping?
+#### only upon manual construction
+future to do make sure Bracket::None with item (List of Bracket::None and Separator::None) forces some grouping?
