@@ -101,7 +101,7 @@ which contains a list of other node_pointer, a [[value]] and or a 'next' node wh
 ```
 
 When space, comma, semicolon or newline are used purely unmixed inside list brackets or in data, their usage is equivalent, all forming the same list:`[1 2 3] == [1,2,3] == [1;2;3]`.
-In code, the bracket context decides what a semicolon means: at top level and in `{…}` / `(…)` it separates statements (the value is the last one: `'hello';(1 2 3 4);10 == 10`), inside `[…]` it separates list items or matrix rows (`[1 2; 3 4]`), and in data mode (`warp data`) it always separates list items.
+`;` and newline bind loosest. In code, a block (top level, `{…}`, `(…)`) evaluates its `;`/newline items in order and its value is the last one (`1;2;3 == 3`, `'hello';(1 2 3 4);10 == 10`); `[…]` and data (`warp data`) keep all items (`[1;2;3] == [1 2 3]`, `[1 2; 3 4]` is a matrix). Space and comma bind tighter and always form value lists.
 In context however their semantics vary (as seen above in case of the tensor, or ubiquitously in programming code blocks). Comma and space bind more closely than assignment so that a=1,2,3 can be written without braces.
 
 All functions can be fed with lists because of auto broadcasting: If a method does not have a signature which takes explicit lists, each parameter will get applied individually:
