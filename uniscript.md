@@ -23,8 +23,10 @@ upper A => ᴬ
  
 # Why?
 Unicode is a great standard, seriously!
-However, some features are missing, and some feature creep made the standard a bit ugly:
-• 
+But it has some [[shortcommings]] ...
+  
+Uniscript cannot remove any of this, but it can hide it: one descriptive name per concept, orthogonal block types  
+instead of combinatorial code points, and a loud warning where Unicode has a hole.    
 
 # Representation
   
@@ -55,6 +57,18 @@ For short sequences of entities there is an inline delineation
 <:fracture> A b c <:>  ⩵ 𝔄 𝔟 𝔠    
   
 <:greek> a b g <:/greek> ⩵ α β γ    
+  
+# Header
+  
+A uniscript file may declare itself with a header at its very start:    
+  
+`<:uniscript version="https://uniscript.org/v1">`    
+  
+Every implementation (Rust, Swift, Kotlin, wasp, and any future one) recognizes it only as the first bytes of the text,
+converts it and one line break after it (`\n` or `\r\n`) to nothing, and warns about a version it does not read
+(`unsupported uniscript version …`). `<:uniscript>` without a version is accepted too. Anywhere else `<:uniscript …>` is
+an unknown name; written as text it is escaped like every marker: `<<::>uniscript version="https://uniscript.org/v1">`.    
+Renderers may switch on uniscript mode when a file starts with the header or with `<:`.    
   
 # Closing blocks
   
@@ -172,7 +186,7 @@ which you can copy, search and paste anywhere.
   
 ## Where they differ
 • **Output**: LaTeX yields glyphs positioned on a page; uniscript yields codepoints. Uniscript therefore can only express   what Unicode has a codepoint for:  
-  `<:upper a>` ⩵ ᵃ works, but there is no superscript `q`, so general `x^{n+1}`, fractions `\frac{a}{b}`, roots, matrices and   any 2D layout are out of scope.  
+  `<:upper a>` ⩵ ᵃ works, but there is no superscript `S`, so general `x^{n+1}`, fractions `\frac{a}{b}`, roots, matrices and   any 2D layout are out of scope.  
 • **Colors, mirroring, emoji**: in LaTeX these are rendering instructions applicable to *any* glyph. In uniscript they only   succeed for the  
   select combinations Unicode happens to encode (♡ + brown ⇒ 🤎, but no brown ∑). This is exactly the proliferation   criticized in [[#Fonts]].  
 • **Modes**: LaTeX distinguishes text mode and math mode (`\alpha` fails outside `$…$`, text needs `\textalpha`);   uniscript has one mode.  
@@ -199,7 +213,6 @@ We are hoping to see Unicode extensions to fully support operations such as
 • rotation of characters    
 • plain (undo all styles)    
     
-  
 https://unicode.org/L2/L2016/16018r-three-for-egyptian.pdf    
   
 >>> s = "\U00013379\U000131CB\U000133E0\U00013432\U00013216\U000132B5\U00013432\U000133CF\U00013431  \U000132AA\U000\
@@ -214,7 +227,7 @@ invisible TAG characters U+E0020–E007E select a variant of the character **bef
   
 `A` U+E0072 ⩵ red A, `e` U+E0054 ⩵ turned e ə, `A` U+E004D U+E0072 ⩵ mirrored red A, ⿰犭句 ⩵ 狗    
   
-So `<:red A>` encodes as A followed by TAG r. Hieroglyph groups use Unicode's own joiners (𓀀 U+13430 𓁐 ⩵ one   above the other), rendered by NewGardinerOmni.  
+So `<:red A>` encodes as A followed by TAG r. Hieroglyph groups use Unicode's own joiners (𓀀 U+13430 𓁐 ⩵ one   above the other), rendered by the font [NewGardinerOmni](https://github.com/nederhof/newgardiner)
   
 Contrary to the wish above, the controls come *after* the character. Text engines split lines into runs by script, and  
 script-neutral characters such as TAG join the preceding run, so a prefix is cut off from its character at every script   change (`α ⟨red⟩R`).  
@@ -266,7 +279,7 @@ reads like markup whose `>` is the CANCEL TAG:
 | `<:color #ff8800 A>` | A `:color #ff8800` | attaches to the character before it |
   
 Keys are lower case words; a value is one word of letters, digits and `# . % + - _ , ( ) /` (no spaces, quotes or `;`,  
-so it stays safe in CSS). The keys and how they render live in `entities.wasp` (section `meta`: `font`, `lang`,  
+so it stays safe in CSS). The keys and how they render live in `data/entities/meta.wasp` (section `meta`: `font`, `lang`,  
 `color`, `background`, `angle`, `size`, `weight`, `style`, `features`); the font styles in section `fonts` give each  
 name a BCP 47 language, a CSS font family list and OpenType features.    
   
