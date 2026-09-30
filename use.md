@@ -15,12 +15,12 @@ On the command line it is the same program: `warp use uniscript`.
 ## versions
 
 ```wasp
-use uniscript version 0.2.0   // exactly this version
-use uniscript from 0.2        // this one or later
-use uniscript >= 0.2          // the same
+use uniscript version 1.0.0   // exactly this version
+use uniscript from 1.0        // this one or later
+use uniscript >= 1.0          // the same
 ```
 
-A module declares its own version with a top level `version 0.2.0`. A version its default branch does not satisfy
+A module declares its own version with a top level `version 1.0.0`. A version its default branch does not satisfy
 comes from the matching git tag (`v0.1.0`).
 
 `version` is a soft keyword: a keyword only before a version (`version 1.10`, `version "1.10"`), otherwise a plain
