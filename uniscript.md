@@ -7,7 +7,7 @@ The constituents of uniscript are entities and block types.
 Block types influencing the character stream would be    
     
 • languages          (greek a => α)    
-• modifiers          (upper A => ᴬ , italic A => 𝐴 , bold A => 𝝖 bold+italic A => 𝘼 … )    
+• modifiers          (upper A => ᴬ , italic A => 𝐴 , bold A => 𝐀 , bold italic A => 𝑨 , bold alpha => 𝛂 … )    
 • calligraphic hands (fracture A => 𝔄 , double-struck A => 𝔸 … )    
 • ligature           (ligature ae => æ )    
 • colors             (red circle ○ => 🔴, brown heart ♡ => 🤎)    
@@ -83,12 +83,26 @@ To support interoperability with xml/html the colon in <:/greek> must NOT be omi
 All spaces surrounding entities are only for visual appeal, are not part of the codepoint stream and will thus not be   rendered in the resulting UTF-8
 representation.    
   
+Inside a block, spaces between single letters only separate them (`<:greek> a b g d <:/greek>` ⩵ αβγδ,
+`<:greek th ch ps>` ⩵ θχψ), while spaces next to a word are text and stay as written:
+`<:greek> filosofia kosmos<:/greek>` ⩵ φιλοσοφια κοσμοσ, `<:fracture Hello World>` ⩵ ℌ𝔢𝔩𝔩𝔬 𝔚𝔬𝔯𝔩𝔡.
+A letter is one character, an operand with its own entry in the block (greek th, greek eta), or an entity name.    
+  
 # Greek
   
 `greek` transliterates phonetically: a b g d e z i k l m n x o p r s t u f ⩵ α β γ δ ε ζ ι κ λ μ ν ξ ο π ρ σ τ υ φ,  
 the digraphs th ch ps ⩵ θ χ ψ (also inside words: `<:greek> athos <:/greek>` ⩵ αθοσ), and letter names for the rest:  
 `<:greek eta>` ⩵ η, `<:greek Omega>` ⩵ Ω. Letters without a clear Greek counterpart (c h j q v w y) are not guessed:  
 they stay unchanged, with a warning.    
+  
+# Stacked styles
+  
+Style words stack like effect words. `<:bold italic alpha>` ⩵ 𝜶: the last word styles the operand (italic α ⩵ 𝛼), and
+the others restyle it through the block that combines all styles in any order (bold + italic ⩵ bold-italic, so
+`<:italic bold alpha>` and `<:sans bold italic Alpha>` ⩵ 𝞐 work too; aliases combine: `<:fraktur bold A>` ⩵ 𝕬).
+Styles without a combined block commute: `<:greek bold a>` ⩵ bold(greek a) ⩵ 𝛂, and a style that has already been
+applied is kept: `<:greek bold alpha>` ⩵ 𝛂. The Mathematical Alphanumeric Symbols come from their Unicode
+decomposition (𝛂 is `<font>` α), not from their names, so the Greek alphabets have all their styles.
   
 # Warnings
   
@@ -191,7 +205,7 @@ which you can copy, search and paste anywhere.
   select combinations Unicode happens to encode (♡ + brown ⇒ 🤎, but no brown ∑). This is exactly the proliferation   criticized in [[#Fonts]].  
 • **Modes**: LaTeX distinguishes text mode and math mode (`\alpha` fails outside `$…$`, text needs `\textalpha`);   uniscript has one mode.  
 • **Scoping**: LaTeX uses `{…}` groups and `\begin`/`\end` environments; uniscript uses `<:type> … <:/type>` blocks,   deliberately close to XML/HTML.  
-• **Spaces**: in LaTeX math mode spaces are also ignored, but in text mode they are significant; uniscript drops all   spaces around entities.  
+• **Spaces**: in LaTeX math mode spaces are also ignored, but in text mode they are significant; uniscript drops the spaces around entities and between single letters, and keeps those between words.  
 • **Escaping**: LaTeX reserves ten ASCII characters; uniscript reserves only the pair `<:`, so ordinary prose and code   rarely need escaping.  
 • **Round trip**: uniscript → UTF-8 is a pure transformation and can be reversed by a name lookup; LaTeX → PDF   cannot be recovered to source.  
 • **Weight**: LaTeX needs a TeX distribution and fonts to see anything; uniscript needs only a mapping table and any   Unicode capable display.  
