@@ -119,6 +119,53 @@ unitext plaincode plain-code pluni-code plunicode.
 
 Not to be confused with UTF-7.
 
+# Comparison with LaTeX
+
+LaTeX and uniscript both let you type symbols in ASCII by name, but they produce different things.
+LaTeX is a typesetting language: its output is a laid-out page (PDF/DVI), and `\mathfrak{A}` only *looks* like 𝔄 on paper.
+Uniscript is a character encoding: its output is a plain Unicode codepoint stream, and `<:fracture A>` *is* U+1D504 𝔄,
+which you can copy, search and paste anywhere.
+
+| concept              | LaTeX                                         | uniscript                         | result |
+|----------------------|-----------------------------------------------|-----------------------------------|--------|
+| named entity         | `$\alpha$`, `$\infty$`                        | `<:alpha>`, `\:infinity`          | α ∞    |
+| calligraphic hand    | `$\mathfrak{A}$`, `$\mathbb{Z}$`              | `<:fracture A>`, `<:double Z>`    | 𝔄 ℤ    |
+| style modifier       | `$\mathbf{A}$`, `$\mathit{A}$`, `\textbf{A}`  | `<:bold A>`, `<:italic A>`        | 𝐀 𝐴    |
+| superscript          | `$x^{a}$`, `$x^{10}$`                         | `x<:upper a>`                     | xᵃ     |
+| scoped block         | `\begin{greek} … \end{greek}`, `{\bf …}`      | `<:greek> … <:/greek>`, `<:bold> … <:>` | |
+| ligature             | automatic via font (`ff`, `fi`), `\ae`        | `<:ligature ae>`                  | æ      |
+| color                | `\textcolor{red}{$\circ$}` (xcolor)           | `<:red circle>`                   | 🔴     |
+| mirroring            | `\reflectbox{e}` (graphicx)                   | `<:reverseInPlace e>`             | ɘ      |
+| text direction       | `\RL{…}` (bidi / polyglossia)                 | `<:phonician> … <:/phonician>`    |        |
+| emoji / text style   | no concept (needs the emoji package)          | `<:iconic ⚠>`, `<:plain ⚠️>`      | ⚠️ ⚠   |
+| escaping             | `\ { } $ & # ^ _ % ~` are special             | only `<:` is special              |        |
+
+## Where they agree
+• Both use human readable English names instead of hex codepoints; many names are identical (`alpha`, `aleph`, `forall`, `infinity`/`infty`).
+• Both separate *what* a character is from *how* it is styled via scoped modifiers (`\mathbb`, `<:double>`).
+• Both allow user defined names: LaTeX via `\newcommand`, uniscript via the extension mapping file.
+
+## Where they differ
+• **Output**: LaTeX yields glyphs positioned on a page; uniscript yields codepoints. Uniscript therefore can only express what Unicode has a codepoint for:
+  `<:upper a>` ⩵ ᵃ works, but there is no superscript `q`, so general `x^{n+1}`, fractions `\frac{a}{b}`, roots, matrices and any 2D layout are out of scope.
+• **Colors, mirroring, emoji**: in LaTeX these are rendering instructions applicable to *any* glyph. In uniscript they only succeed for the
+  select combinations Unicode happens to encode (♡ + brown ⇒ 🤎, but no brown ∑). This is exactly the proliferation criticized in [[#Fonts]].
+• **Modes**: LaTeX distinguishes text mode and math mode (`\alpha` fails outside `$…$`, text needs `\textalpha`); uniscript has one mode.
+• **Scoping**: LaTeX uses `{…}` groups and `\begin`/`\end` environments; uniscript uses `<:type> … <:/type>` blocks, deliberately close to XML/HTML.
+• **Spaces**: in LaTeX math mode spaces are also ignored, but in text mode they are significant; uniscript drops all spaces around entities.
+• **Escaping**: LaTeX reserves ten ASCII characters; uniscript reserves only the pair `<:`, so ordinary prose and code rarely need escaping.
+• **Round trip**: uniscript → UTF-8 is a pure transformation and can be reversed by a name lookup; LaTeX → PDF cannot be recovered to source.
+• **Weight**: LaTeX needs a TeX distribution and fonts to see anything; uniscript needs only a mapping table and any Unicode capable display.
+
+## Clash: `\:`
+In LaTeX math mode `\:` is a medium space. The short entity form `\:infinity` would therefore render in LaTeX as " infinity" (a space plus the word),
+so uniscript short entities cannot be pasted into LaTeX math unchanged. The bracket form `<:infinity>` has no such conflict.
+
+## Interoperability
+XeLaTeX/LuaLaTeX with `unicode-math` accept Unicode input directly, so a uniscript document converted to UTF-8 can be fed into LaTeX as is:
+`<:forall> x <:in> <:double R>` ⇒ `∀x∈ℝ` is valid unicode-math input equivalent to `\forall x \in \mathbb{R}`.
+Conversely, a large part of the uniscript entity table could be seeded from LaTeX command names (`unicode-math-table.tex` maps ~2500 LaTeX names to codepoints).
+
 # Unicode extensions
 We are hoping to see Unicode extensions to fully support operations such as
 • combining characters (ligatures) e.g.  狗=⿰犭句  豢=⿱龹豕
