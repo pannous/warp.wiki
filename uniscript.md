@@ -182,6 +182,18 @@ https://unicode.org/L2/L2016/16018r-three-for-egyptian.pdf
 >>> s
 '𓍹𓇋𓏠\U00013432𓈖𓊵\U00013432𓏏\U00013431𓊪𓍺'
 
+# Fonts implementing the extensions
+
+Until Unicode has such controls, fonts can implement them privately: `warp/fonts/uniscript_fonts.py` builds fonts in which
+invisible TAG characters U+E0020–E007E select a variant of the character **before** them (see `warp/fonts/README.md`):
+
+`A` U+E0072 ⩵ red A, `e` U+E0054 ⩵ turned e ə, `A` U+E004D U+E0072 ⩵ mirrored red A, ⿰犭句 ⩵ 狗
+
+So `<:red A>` encodes as A followed by TAG r. Hieroglyph groups use Unicode's own joiners (𓀀 U+13430 𓁐 ⩵ one above the other), rendered by NewGardinerOmni.
+
+Contrary to the wish above, the controls come *after* the character. Text engines split lines into runs by script, and
+script-neutral characters such as TAG join the preceding run, so a prefix is cut off from its character at every script change (`α ⟨red⟩R`).
+
 # Css
 Some of these operations could also be achieved with CSS extensions
 Also see [[#Fonts]] below
