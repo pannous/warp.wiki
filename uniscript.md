@@ -49,13 +49,13 @@ For short sequences of entities there is an inline delineation
 
 <:fracture> A b c <:>  ⩵ 𝔄 𝔟 𝔠
 
-<:greek> a b c <:/greek> ⩵ α β ζ
+<:greek> a b g <:/greek> ⩵ α β γ
 
 # Closing blocks
 
 blocks are closed by repeating the opening type plus a slash:
 
-<:greek> a b c <:/greek> ⩵ α β ζ
+<:greek> a b g <:/greek> ⩵ α β γ
 
 To support interoperability with xml/html the colon in <:/greek> must NOT be omitted!
 
@@ -63,6 +63,26 @@ To support interoperability with xml/html the colon in <:/greek> must NOT be omi
 
 All spaces surrounding entities are only for visual appeal, are not part of the codepoint stream and will thus not be rendered in the resulting UTF-8
 representation.
+
+# Greek
+
+`greek` transliterates phonetically: a b g d e z i k l m n x o p r s t u f ⩵ α β γ δ ε ζ ι κ λ μ ν ξ ο π ρ σ τ υ φ,
+the digraphs th ch ps ⩵ θ χ ψ (also inside words: `<:greek> athos <:/greek>` ⩵ αθοσ), and letter names for the rest:
+`<:greek eta>` ⩵ η, `<:greek Omega>` ⩵ Ω. Letters without a clear Greek counterpart (c h j q v w y) are not guessed:
+they stay unchanged, with a warning.
+
+# Warnings
+
+Whenever a character or combination has no counterpart, the character stays plain and uniscript warns, naming the
+character, the block or effect, and the position:
+
+`<:fracture 7>` ⩵ 7 (warning: no fracture form of 7), `<:greek c>` ⩵ c, `<:red 𓀀>` ⩵ 𓀀 (warning: red does not apply to 𓀀),
+`<:beside a b>` ⩵ ab (warning: no beside group of a).
+
+An unknown name (`<:nosuchthing>`) is always an error.
+
+Warnings can be made errors: `use strict` in wasp source, `warp --strict` on the command line,
+`diagnostic::with_warning_mode(WarningMode::Error, …)` from Rust. The same setting turns compiler lints into errors.
 
 # Fonts
 
@@ -91,7 +111,7 @@ On the other hand
 IDEs may render these brackets beautifully as
 ⟨alpha⟩ ⩵ α
 ⟨fracture A⟩ ⩵ 𝔄
-⟪greek⟫ a b c ⟪/greek⟫ ⩵ α β ζ
+⟪greek⟫ a b g ⟪/greek⟫ ⩵ α β γ
 
 WHY THOUGH?
 
