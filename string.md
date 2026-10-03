@@ -58,12 +58,15 @@ Unicode data is ~1 MB. It's needed to implement all the unicode-aware string fun
 We may get away with some smart workarounds that cover 99.99 % of the use cases
 
 ## templates interpolation
-template string are those which contain dynamic content which can be evaluated ad hoc or later:
+template string are those which contain dynamic content which can be evaluated ad hoc or later.
+Double-quoted text interpolates holes with braces or parentheses (user decision D1, 2026-10-03):
 ```
-"Hello $friend"
-"It took ${time - start}" milliseconds.
-$"{name} is {now as year - born} years old"
+"Hello \(friend)"                  // canonical (Swift) form
+"It took ${time - start} milliseconds"  // accepted, the normalizer hints "\(time - start)"
+"costs $5, not $friend"             // a bare $ is text: "only the one with the curly braces must interpolate the other is text like dollar money"
 ```
+A hole names a value: an unknown name in it is an error, never its own spelling.
+In `sql "…"` and `sh "…"` templates `$name` and `${expr}` are parameters, never pasted text (Footguns: injection).
 Whether a string is a template is checked at construction together with the length at no additional costs.
 Since unicode offers multiple quotation brackets some of them can be used for special templating behavior.
 
