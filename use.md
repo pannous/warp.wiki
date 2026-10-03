@@ -6,14 +6,21 @@
 
 `require` keyword is an alias for import
 
-## folder scope
+## folder, package and project scope
 
-A compiled file sees every definition of the other `.wasp` / `.warp` files in its folder without `use`, like a Go
-package (user, 2026-10-03): `warp shapes/main.wasp` can call `area(3)` defined in `shapes/geometry.wasp`.
-A name comes from a sibling only when the file binds it nowhere itself (the file wins), together with the definitions
-that one needs and the sibling's own `use`s; siblings are read lazily, by name. Two siblings defining a used name
-differently is an error naming both files; the same definition in both is fine. Inline code (`warp "area(3)"`) has no
-folder scope. (`test_folder_scope`, fixtures tests/wasp/folder_*)
+Other files are visible only on request (user, 2026-10-03; an automatic folder scope was tried and revised the same day):
+
+```wasp
+use folder    // every .wasp / .warp file in the folder of this file
+use package   // every file below the package folder: the nearest folder holding <folder name>.wasp
+use project   // every file below the project root: the nearest folder holding .git
+```
+
+A name comes from the scope only when the file binds it nowhere itself (the file wins), together with the definitions
+that one needs and that file's own `use`s; files are read lazily, by name. Two files defining a used name differently
+is an error naming both; the same definition in both is fine. Hidden folders, `packages/`, `target/` and nested
+repositories are outside every scope. Inline code (`warp "use folder; area(3)"`) starts from the working directory.
+(`test_use_scopes`, `test_folder_scope`, fixtures tests/wasp/folder_*, shapes_package, project_scope)
 
 ## packages
 
