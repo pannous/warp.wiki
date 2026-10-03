@@ -23,6 +23,27 @@ An example would be a node of kind [[list]], where all children represent elemen
 other than the [[type]] may be stored, such as whether the list is already ordered or whether all elements adhere to a
 specific [[class]] and if this generic template type is enforced and validated.
 
+# Meta keys on objects
+
+Any object can carry meta information next to its fields. A meta key starts with `@`:
+
+```wasp
+@source("gps") point{x:1 y:2}    // annotation in front
+point{x:1 y:2 @source:"gps"}     // the same, written inside the literal
+p.@source                        // read: "gps"
+p.@source = "manual"             // write
+p@source                         // glued read, in code only
+p["@source"]                     // read by name
+```
+
+A meta key is never a field: `#p` does not count it, `==` ignores it, and the strict construction of a declared
+[[class]] does not validate it. It survives compilation, so `p.@source` works at runtime.
+
+In data, `@` inside a word is just text: `mail: info@pannous.com` stays the word `info@pannous.com`.
+
+Fallback: `p.source` first looks for the field `source`, then for the meta key `@source`. When both exist the field
+wins and the compiler hints `p.@source`; when neither exists it is the error `no field source`.
+
 # todo
 
 How to handle tools trying to use the same meta/annotation key?

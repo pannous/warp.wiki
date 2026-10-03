@@ -9,6 +9,8 @@ Interestingly if the last parameter is untyped, the [[as]] keyword also weakly h
 
 Different [[list]] separators have different bindings: While 1,2,3 binds as one expression, 1;2;3 yields the last element as return value.
 
+`return a, b` returns several values at once ([[multi-value]]): `q, r = divmod(17, 5)` takes them apart, a plain call gets the list `[a b]`.
+
 
 
 A little return top can be specified either c-style in front of the function name or swift style after the function name with the optional keyword `as` `->` or `:`

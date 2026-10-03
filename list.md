@@ -100,7 +100,8 @@ which contains a list of other node_pointer, a [[value]] and or a 'next' node wh
 {a b:c d{e f g}}
 ```
 
-When space, comma, semicolon or newline are used purely unmixed, their usage is equivalent, all forming the same list:`1 2 3 == 1,2,3 == 1;2;3`
+When space, comma, semicolon or newline are used purely unmixed inside list brackets or in data, their usage is equivalent, all forming the same list:`[1 2 3] == [1,2,3] == [1;2;3]`.
+`;` and newline bind loosest. A block literal is a value: `{1;2;3}`, `(1;2;3)` and `[1;2;3]` all keep every item and evaluate to the list `1 2 3`, `{a:1⏎b:2}` stays an object with both keys. Running a block (the program root, a function body, an `if`/`while` branch) evaluates its items in order and yields the last one: the program `1;2;3` evaluates to `3`, `'hello';(1 2 3 4);10` evaluates to `10`, `f:={1;2;3};f()` evaluates to `3`. Space and comma bind tighter and always form value lists; `(1 2, 3 4; 5 6, 7 8)` is a tensor.
 In context however their semantics vary (as seen above in case of the tensor, or ubiquitously in programming code blocks). Comma and space bind more closely than assignment so that a=1,2,3 can be written without braces.
 
 All functions can be fed with lists because of auto broadcasting: If a method does not have a signature which takes explicit lists, each parameter will get applied individually:

@@ -5,3 +5,41 @@
 `include` keyword includes other wasp/text files in place, as they are
 
 `require` keyword is an alias for import
+
+## folder, package and project scope
+
+Other files are visible only on request (user, 2026-10-03; an automatic folder scope was tried and revised the same day):
+
+```wasp
+use folder    // every .wasp / .warp file in the folder of this file
+use package   // every file below the package folder: the nearest folder holding <folder name>.wasp
+use project   // every file below the project root: the nearest folder holding .git
+```
+
+A name comes from the scope only when the file binds it nowhere itself (the file wins), together with the definitions
+that one needs and that file's own `use`s; files are read lazily, by name. Two files defining a used name differently
+is an error naming both; the same definition in both is fine. Hidden folders, `packages/`, `target/` and nested
+repositories are outside every scope. Inline code (`warp "use folder; area(3)"`) starts from the working directory.
+(`test_use_scopes`, `test_folder_scope`, fixtures tests/wasp/folder_*, shapes_package, project_scope)
+
+## packages
+
+A name without a local module (`name.wasp` in `.`, `include`, `lib`, `src`, …) that the package registry knows is a
+package: `use uniscript` fetches its git repository into `packages/uniscript` once and loads its `uniscript.wasp`.
+On the command line it is the same program: `warp use uniscript`.
+
+## versions
+
+```wasp
+use uniscript version 1.0.0   // exactly this version
+use uniscript from 1.0        // this one or later
+use uniscript >= 1.0          // the same
+```
+
+A module declares its own version with a top level `version 1.0.0`. A version its default branch does not satisfy
+comes from the matching git tag (`v0.1.0`).
+
+`version` is a soft keyword: a keyword only before a version (`version 1.10`, `version "1.10"`), otherwise a plain
+name (`version = 2`). A number with two dots or more is a version literal: `1.2.3`, also as git tags write it: `v1.2.3`
+(`v2` and `v1.2` stay names and member access).
+Versions compare part by part: `1.9 < 1.10.0`, `1.2.0 == 1.2`.

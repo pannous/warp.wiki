@@ -1,7 +1,8 @@
 The concepts [[class]] and type are synonymous and represent prototypic [[schema]]tics of data.
 
-[[data]] in [[angle]] is a tree of [[node]]s.
-A node has a [[type]], which is itself a node.
+[[code]] and [[data]] in [[angle]] is a tree of [[node]]s.
+A node has a [[type]], which is itself a node (object/class), 
+not to be confused with the [[kind]] of a node which are primitive internal type enums used in serialization.
 
 # Types
 
@@ -241,7 +242,9 @@ Internal representation
 Typed arrays have Node kind `Type::arrays` and any Node type.
 
 ### Todo `in` and as operators for typing
-
+Usually the "[[in]]" operator checks the existence in lists.
+Usually the "[[as]]" operator casts to a different type.
+Todo: can they have a double function as such: ?
 ```
 person{
     age in years
@@ -251,4 +254,4 @@ person{
 
 ### Representation
 
-In object space types are just references to [[Node]] of internal Type (NodeTypes.h) classe.
+In object space types are just references to [[Node]] of internal Type enum in Rust (NodeTypes.h class in C++).

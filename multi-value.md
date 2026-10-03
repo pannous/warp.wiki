@@ -27,6 +27,19 @@ The following snippets are only valid under the new rules introduced in the mult
 
 Functions can just leave n elements on the stack for n-tuples returns.
 
+Implemented (decision "Tuple returns"): `return a, b` gives a function one wasm result per value, and
+`x, y = f()` stores them straight into x and y, without allocating a list:
+```
+divmod(a, b) := return a//b, a%b
+q, r = divmod(17, 5)    // q = 3, r = 2
+divmod(17, 5)           // used whole: the list [3 2]
+x, y = y, x             // several values on the right: all evaluated first, so this swaps
+```
+`divmod` compiles to `(func $divmod (param i64 i64) (result i64 i64))`. A function that returns several values does so
+on every `return` and ends with one; a destructuring with the wrong number of names is an error
+(`x, y, z = divmod(17, 5)`: divmod returns 2 values, not 3). A bare `a=1,2,3` still asks list or statements (D12):
+only a `return` or names before the `=` make the comma a tuple.
+
 # multi-value for typed returns and status / error propagation
 
 Functions can and do leave an extra value besides the return value:
