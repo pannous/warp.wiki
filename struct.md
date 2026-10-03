@@ -75,6 +75,7 @@ f(tomorrow) == f{time:tomorrow}
 # unification of structs enums and interfaces prototypes and classes
 
 interfaces are just classes without concrete fields and without implementations
+(implemented as [[trait]]: Comparable, Equatable and declared traits)
 
 structs are just classes without header internally, so they should ONLY be used in extern FFI abi calls, right?
 

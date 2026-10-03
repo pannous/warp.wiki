@@ -1,0 +1,80 @@
+# trait
+
+A trait names what a value can do: Rust calls it a trait, Haskell a typeclass, Swift a protocol, Java, Go and
+TypeScript an interface, JavaScript builds it from prototypes. Wasp writes `trait`; `interface`, `protocol`,
+`typeclass`, `prototype`, `capability`, `aspect` and `feature` mean the same and are hinted toward `trait`.
+
+As [[struct]] puts it: interfaces are just classes without concrete fields and without implementations.
+
+## Built-in traits
+
+| trait      | operation           | who conforms                                              |
+|------------|---------------------|-----------------------------------------------------------|
+| Comparable | `compare(a:T, b:T)` | numbers by value, texts and characters by code points     |
+| Equatable  | `equals(a:T, b:T)`  | every value, an instance field by field                   |
+
+`sort`, `min`, `max` and `<` need Comparable values, `==` Equatable ones.
+
+```wasp
+sort ["b" "a"]          // ["a" "b"]
+3 is Comparable          // true
+[1 2] is Comparable      // false
+```
+
+## Conforming
+
+A [[class]] conforms by defining the operation for itself, no declaration needed (structural conformance, also
+retroactively for a type written elsewhere):
+
+```wasp
+class person{name age:int}
+compare(a:person, b:person) := a.age - b.age    // negative, 0 or positive
+people = [person("Ann" 40) person("Bob" 30)]
+youngest = (sort people)#1                      // Bob
+person("Ann" 40) > person("Bob" 30)             // true
+```
+
+Equality is field by field unless the type defines `equals`:
+
+```wasp
+class word{spelling}
+equals(a:word, b:word) := a.spelling.lower == b.spelling.lower
+word("Hi") == word("hi")                         // true
+```
+
+Using a value that does not conform is a compile error naming the trait and the definition to write:
+
+```wasp
+class dot{x:int}
+sort [dot(2) dot(1)]
+// dot is not Comparable: sort needs compare(a:dot, b:dot)
+// fix: define compare(a:dot, b:dot) := … (negative, 0 or positive)
+```
+
+A class may claim a trait; the claim is checked:
+
+```wasp
+class dot{x:int} is Comparable    // error until compare(a:dot, b:dot) is defined
+```
+
+## Declaring a trait
+
+```wasp
+trait shape{area perimeter}
+class square{side:int}
+area(s:square) := s.side*s.side
+perimeter(s:square) := 4*s.side
+area(square(3))       // 9
+square(1) is shape    // true
+```
+
+Each type defines its own `area`; a call picks the one of its argument's type.
+
+## Dispatch
+
+Where the type of a value is known at compile time the call goes straight to the type's operation. Where it is not
+(the items of a list sorted at run time), Comparable dispatches through a witness table in the module. Implementation
+notes: notes/traits.md in the warp repository.
+
+Not yet: default operations inside a trait, a Printable trait for text forms, constraints like
+`sort(xs: Comparable list)`.
