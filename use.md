@@ -6,6 +6,15 @@
 
 `require` keyword is an alias for import
 
+## folder scope
+
+A compiled file sees every definition of the other `.wasp` / `.warp` files in its folder without `use`, like a Go
+package (user, 2026-10-03): `warp shapes/main.wasp` can call `area(3)` defined in `shapes/geometry.wasp`.
+A name comes from a sibling only when the file binds it nowhere itself (the file wins), together with the definitions
+that one needs and the sibling's own `use`s; siblings are read lazily, by name. Two siblings defining a used name
+differently is an error naming both files; the same definition in both is fine. Inline code (`warp "area(3)"`) has no
+folder scope. (`test_folder_scope`, fixtures tests/wasp/folder_*)
+
 ## packages
 
 A name without a local module (`name.wasp` in `.`, `include`, `lib`, `src`, …) that the package registry knows is a
