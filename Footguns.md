@@ -108,8 +108,10 @@ as in C; `&` bitwise and tighter than `==`, answer `false` as in Python, breaks 
 
 ### Chained comparison
 **C, JS**: `3 > 2 > 1` → *false* (`true > 1`)  
-Warp: `3>2>1` → `true`, `1<3<2` → `false`: mathematical chaining as in Python, `a<b<c` means `a<b and b<c`; all comparisons
-share one precedence level so `1<2==2` → `true` chains too. Explicit grouping does not chain: `(3>2)>1` → `false`. (`test_chained_comparison`)
+Warp: `3>2>1` → `true`, `1<3<2` → `false`: mathematical chaining as in Python, `a<b<c` means `a<b and b<c` (also with `<=` `>=`); `==` and `!=`
+never chain with them (user, 2026-10-03): `1<2==2` is `(1<2)==2` → `false`, `1<2 == 2<3` compares the two results and
+`1==1==1` is refused as ambiguous. Explicit grouping does not chain: `(3>2)>1` → `false`.
+(`test_chained_comparison`, `test_equality_never_chains`)
 
 ### Assignment in a condition
 **C, JS**: `if (x = 2)` → *always true, x overwritten*  
@@ -278,8 +280,12 @@ Warp before: `[1 2]+[3]` → `5`, `[1 2 3]*2` → `6` (the list was evaluated as
 Warp: `[1 2]+[3]` → `[1 2 3]` (`list_concat` copies the left cells and shares the right list, `a+b` leaves `a` unchanged);
 `[1 2 3]*2` → `Error('type error: list * int: lists only concatenate with lists (+), element-wise arithmetic needs an explicit map')`,
 element-wise lifting only through a law-governed rule ([wiki/broadcasting.md](wiki/broadcasting.md)).
-Not yet: `pixel + 4` (append a scalar, expected by the ignored `test_array_operations`) is a type error.
-(`test_list_plus_concatenates`)
+`[1 2 3]+4` asks (user, 2026-10-03): append or add to each element? Unanswered it is an error naming both explicit forms,
+`[1 2 3] + [4]` (concatenates) and `[1 2 3] .+ 4` (element-wise; also `.-` `.*` `./`). A list variable plus a number
+(`pixel + 4`, the ignored `test_array_operations`) stays a type error.
+`1 -1` (a space before the sign, none after) asks list or arithmetic; unanswered it is the list `[1 -1]` with a warning,
+the subtraction is written `1 - 1`. Only after a number literal: `x -1` subtracts.
+(`test_list_plus_concatenates`, `test_list_plus_number`, `test_signed_operand_list`)
 
 ### Compound assignment to an element
 Warp before: `a=(1 2);a#1 += 1;a#1` → compiler panic `Expected symbol in compound assignment`.  

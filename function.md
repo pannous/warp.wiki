@@ -29,6 +29,6 @@ Functions are unary prefix [[operators]], that is in an expression
 Every function generates a suffix operator:
 square 2 == 2 squared
 
-[[Todo]] : do they have the same precedence? I.e. does  
-`square 1+2 == 1+2 squared`  
-`square 1+2 == 1 + (2 squared)` ?
+The suffix word is the function name plus `d` or `ed` (`squared`, `sorted`) for any function taking an argument.
+An ungrouped mix with arithmetic, `1+2 squared`, is ambiguous: the compiler asks whether it means `1+(2 squared)` or
+`(1+2) squared` (user, 2026-10-03); unanswered it is an error naming both forms. `2 squared+1` is `(2 squared)+1`.
