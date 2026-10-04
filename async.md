@@ -32,7 +32,9 @@ Values are copied, never shared: the arguments are copied into the task and the 
 and an error inside the task is the error of `await` (`task f: index out of range`). A task nobody awaits still
 finishes before the program ends. Numbers, texts, characters and lists of them cross; `stop job`, `pause job` and
 `resume job` control a running task (awaiting a stopped one is the error `task f: task stopped`). Functions taking a
-list parameter or a function still run where they are started, and in the browser every task does, until Workers.
+function still run where they are started. `try await job else …` catches a task's failure, and `once job finishes:` /
+`on job.stop:` run at the first statement that sees the event. In the browser tasks run on Workers too (the playground
+isolates itself for shared memory); pausing a task works natively only.
 
 The `go` keyword implicitly creates [[signal]] handlers which can be listened to via [[once]] etc:
 ```
