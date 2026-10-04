@@ -19,6 +19,10 @@ html=await job
 Here `await` makes sure the task is started (if it was paused) and waits for its value.
 (Decided 2026-10-03: `!` after a function mutates in place and `{…}!` evaluates, so `job!` is not await.)
 
+Implemented (warp, 2026-10-04): a module runs on one thread, so `go f(x)` runs the task to its end where it starts;
+`await job` is then its value, and a task auto-casts to its value (`job + 1`). Signals (`once the download finishes`)
+and stopping a task are not implemented yet.
+
 The `go` keyword implicitly creates [[signal]] handlers which can be listened to via [[once]] etc:
 ```
 once the download finishes:  print "done!"
