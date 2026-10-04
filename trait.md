@@ -76,5 +76,16 @@ Where the type of a value is known at compile time the call goes straight to the
 (the items of a list sorted at run time), Comparable dispatches through a witness table in the module. Implementation
 notes: notes/traits.md in the warp repository.
 
-Not yet: default operations inside a trait, a Printable trait for text forms, constraints like
-`sort(xs: Comparable list)`.
+## Constraints
+
+A parameter can ask for a list of values that conform to a trait:
+
+```wasp
+smallest(xs: Comparable list) := (sort xs)#1
+smallest([age(3) age(1)])   // fine: compare(a:age, b:age) exists
+smallest([dot(3) dot(1)])   // compile error: dot is not Comparable: … needs compare(a:dot, b:dot)
+```
+
+A trait may give an operation a default body: `trait shape{area; describe(s) := area(s) * 2}`.
+
+Not yet: a Printable trait for text forms.
