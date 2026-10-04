@@ -36,6 +36,9 @@ function still run where they are started. `try await job else …` catches a ta
 `on job.stop:` run at the first statement that sees the event. In the browser tasks run on Workers too (the playground
 isolates itself for shared memory); pausing a task works natively only.
 
+Shared arrays are the one thing tasks share: `shared hits = int[1]` makes Ints every task reaches, `go count(hits)`
+passes the same array, and `hits#1 += 1` adds atomically, so two tasks counting to 1000 each leave 2000 (P44).
+
 The `go` keyword implicitly creates [[signal]] handlers which can be listened to via [[once]] etc:
 ```
 once the download finishes:  print "done!"
