@@ -23,7 +23,15 @@ Implemented (warp, 2026-10-04): a module runs on one thread, so `go f(x)` runs t
 `await job` is then its value, and a task auto-casts to its value (`job + 1`). `once job finishes: …` (also `once the
 download finishes:` for `go download(url)`) runs at once, the task being done; a handler of a pause or stop
 (`on download.stop : …`) never runs and `stop job` / `job.stop()` have nothing to stop: both are warnings (errors under
-`use strict`). Real concurrency (threads, or an event loop in the browser) is a later decision.
+`use strict`).
+
+Real threads (warp, 2026-10-04, user decision; design in notes/threads.md): `go f(x)` of a function that takes and
+gives Ints runs f on its own thread, in a fresh instance of the program, so `a = go f(1000); b = go f(1000)` overlap.
+Values are copied, never shared: the arguments are copied into the task and the result is copied back by `await`
+(or by using the task as its value). The task sees the program's initial variables, not later changes of the caller,
+and an error inside the task is the error of `await` (`task f: index out of range`). A task nobody awaits still
+finishes before the program ends. Functions of other values (texts, lists, objects) still run where they are started,
+and in the browser every task does, until the next steps (lists across tasks, stop/pause, Workers).
 
 The `go` keyword implicitly creates [[signal]] handlers which can be listened to via [[once]] etc:
 ```
