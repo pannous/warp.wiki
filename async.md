@@ -30,8 +30,9 @@ gives Ints runs f on its own thread, in a fresh instance of the program, so `a =
 Values are copied, never shared: the arguments are copied into the task and the result is copied back by `await`
 (or by using the task as its value). The task sees the program's initial variables, not later changes of the caller,
 and an error inside the task is the error of `await` (`task f: index out of range`). A task nobody awaits still
-finishes before the program ends. Functions of other values (texts, lists, objects) still run where they are started,
-and in the browser every task does, until the next steps (lists across tasks, stop/pause, Workers).
+finishes before the program ends. Numbers, texts, characters and lists of them cross; `stop job`, `pause job` and
+`resume job` control a running task (awaiting a stopped one is the error `task f: task stopped`). Functions taking a
+list parameter or a function still run where they are started, and in the browser every task does, until Workers.
 
 The `go` keyword implicitly creates [[signal]] handlers which can be listened to via [[once]] etc:
 ```
