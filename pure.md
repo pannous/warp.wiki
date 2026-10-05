@@ -4,7 +4,7 @@ The opposite of **pure** [[function]]s are [[input]] [[output]] [[io]] and [[ran
 
 Operators are usually [[pure]] meaning that they are side effects free and do not use global information.
 
-Purity can be declared or **inferred**
+Purity can be declared or **inferred** (empty [[effects]] set = Pure; State, Eval, IO, … are not pure — see [[effects]], [[charged]] §3)
 
 ```
 square x = x*x

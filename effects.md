@@ -1,21 +1,61 @@
 # Effects guide
 
-Code: `src/effects.rs` · Tests: `tests/test_effects.rs` · Design: DESIGN.md "Effects", "Effects as enforced capabilities"
+Code: `src/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/functions/test_precomputed.rs`, `tests/control/test_run_time_blocks.rs` · Design: DESIGN.md "Effects", "Effects as enforced capabilities" · Timing/folding: [[charged]] §3 / §5 · Related: [[pure]], [[evaluation]]
 
 ## Model
-- Closed set `Effect { State, Allocation, IO, FFI, Async, Unsafe }`, `EffectSet` is a u8 bitset, `Pure` = empty set.
-- Trusted signatures: `TRUSTED_EXTERNALS` (fetch → Host/IO, puts/puti/putl/putf → Wasi/IO, fd_write → Wasi/IO+Unsafe).
-  FFI functions declared by `import f from lib` / `use lib` get `FFI` (via `analyzer::extract_ffi_imports`).
+- Closed set `Effect { State, Allocation, IO, FFI, Async, Unsafe, Div, Eval }`, `EffectSet` is a u8 bitset, `Pure` = empty set.
+- Trusted signatures: `TRUSTED_EXTERNALS` (fetch/read/warning → Host/IO, print/puts/puti/putl/putf → Wasi/IO, fd_write → Wasi/IO+Unsafe, execute → Sql/IO, exec → Process/IO).
+  FFI functions declared by `import f from lib` / `use lib` get `FFI` (via `analyzer::extract_ffi_imports`), except libm which is Pure (capability Libm).
+  The host word `run_block` (run-time `!` / `interpret`) gets `Eval` (capability Host).
 - Resolution reuses `analyzer::extract_user_functions`; every symbol naming a user function or external
   counts as a call. Nested definitions and `import`/`use` statements are skipped. Top-level code is the
   pseudo-function `main`, so defining an IO function is not IO; calling it is.
 - Effects = union over callees, iterated to a fixpoint (recursion safe).
-- Only `State` (the `global` keyword) is inferred beyond calls; Allocation/Async are not inferred yet.
+- Inferred on the body itself (`own`), beyond callees:
+  - **State** — the `global` keyword, or reading a main-level `global` that is not a parameter (State-from-global, [[charged]] §3)
+  - **Div** — a `while` that may run, self-recursion that does not shrink a measure toward a guarded base case, or mutual recursion
+  - **Eval** — only via the `run_block` call (below); Allocation/Async are not inferred yet
+
+## Effect Eval (run-time `!`)
+A block known only at run time is compiled and run through the host import `run_block` ([[charged]] §5, `src/lowering/run_time_blocks.rs`). That call carries effect **Eval**: the function and every caller are not [[pure]].
+
+```wasp
+f(xs) := interpret(xs#1)
+effects of f   // Eval
+```
+
+Compile-time `!` of a constant block is inlined (no Eval). Run-time `!` / `interpret` of an unknown block is never folded or memoized.
+
+## State-from-global
+Reading a variable declared `global` at the main level (or reading a free variable after `global y` in the body) is **State**: shared state at call time ([[charged]] §3). Such a function is not Pure, so it is neither folded nor memoized.
+
+```wasp
+global y = 1
+f() := y * 2
+effects of f   // State
+
+y = 3
+def z(){ global y; y * y }
+effects of z   // State
+
+y = 1
+f() := y * 2
+effects of f   // Pure — y is a constant free variable, not global
+```
+
+A parameter that shadows a global does not count as a State read (`global y=1; f(y) := y*2` → Pure).
+
+## Fold rules (as implemented)
+[[charged]] §3 is the meaning; effects decide what the compiler may precompute:
+
+* **Pure** (empty `EffectSet`) parts with known inputs may be folded, hoisted, or memoized. The compiler decides alone — there is **no** user memoization syntax.
+* **Never precomputed:** anything with effects (I/O, `now`, `random`, mutation, task operations, **run-time `!` / Eval**, **State** reads of a reassigned / `global` variable) runs at every call, in order.
+* Query check: `effects of f` reports `State` for a global reader and `Eval` for a function with run-time `!`; both stay out of the fold path (`tests/functions/test_precomputed.rs`).
 
 ## API
 - `EffectReport::of(&node)` → `effects_of(name)`, `entry_effects()`, `needs(Capability)`, `call_chain(f, effect)`, `violations`.
 - `effects::effects_of(code, "f")` convenience.
-- Source query: last statement `effects of f` evaluates to `Pure`, `IO`, or `(IO FFI)`.
+- Source query: last statement `effects of f` evaluates to `Pure`, `IO`, `Eval`, `State`, or `(IO FFI)`.
 
 ## Constraints
 `f(x) := … ! Pure` / `! IO, FFI` (the comma form parses as `[(def ! IO), FFI]` and is re-joined).

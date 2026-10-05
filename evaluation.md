@@ -6,8 +6,8 @@ the vocabulary, are specified in [[charged]].
 * `( … )` groups are evaluated on the spot; `{ … }` is data or a [[block]] by default; `[ … ]` lists evaluate their
   elements.
 * `x!` runs a block once, `x!!` fully ([[full-evaluation]]); `do x` is `x!` ([[do]]).
-* The compiler computes [[pure]] parts as early as it can (constant folding, hoisting, memoization); this never changes
-  what a program observes ([[charged]] section 3).
+* The compiler computes [[pure]] parts as early as it can (constant folding, hoisting, memoization; compiler-only, no user memoization syntax); this never changes
+  what a program observes ([[charged]] section 3). Effects such as State and Eval block that path ([[effects]]).
 * The [[shell]] can keep assignments symbolic and show the evaluation step by step.
 
 Related keywords: [[result]] (the last value), [[it]] (the implicit argument).
