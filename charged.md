@@ -44,7 +44,7 @@ One rule everywhere in code, brackets change nothing:
 * **A word on its own is a symbol:** `red`, `[red green]`, `{color: red}` with `red` undefined are the symbol `red`
   (enum-like data). A got-it warning appears only when it is one edit away from a defined name (`{age: agee}` → "did
   you mean age?").
-* **A word applied to an argument is an error:** `cube 3`, `cube(3)`, `[cube 3]` with `cube` undefined are the error
+* **A word applied to an argument, or called with empty parentheses, is an error:** `cube 3`, `cube(3)`, `cube()`, `[cube 3]` with `cube` undefined are the error
   `undefined function: cube`. Write `data [cube 3]` for the data.
 
 ## 2. Value, charged, uncharged
