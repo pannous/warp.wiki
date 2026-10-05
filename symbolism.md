@@ -1,8 +1,8 @@
 # Angle symbolism specification
 
-⚠️ The following is a hypothetical symbolism framework which is not currently implemented!!
+⚠️ **Evaluation timing is specified in [[charged]].** Where this page disagrees with [[charged]] (especially §§4–6: `{}` data by default, `x!`, groups vs blocks), [[charged]] wins. Bracket roles, left/right application, and other design notes below are historical or aspirational unless they match [[charged]].
 
-Many details of the specification are to be found in separate articles like [[data]], [[list]] ...
+Many details of the symbolism/data shape are in separate articles like [[data]], [[list]], [[block]] …
 
 ## data=code format
 ```angle
@@ -41,23 +41,30 @@ for static content `,` `;` ` ` are identical
 {1 2 3} == {1,2,3} == {1;2;3}
 
 ## brackets: lists maps blocks
-for static content [],(),{} are identical
+
+In a **data file**, `[]`, `()`, `{}` are similar (lists / maps), as [[data]] describes:
 
 `[1,2,3]==(1,2,3)=={1,2,3}`
 `[a:3]==(a:3)=={a:3}`
 
-If attatched to objects, [],(),{} have different semantics:
+In a **program** they differ ([[charged]] §6):
+
+| bracket | in a program |
+|---|---|
+| `( … )` | group or call, **evaluated on the spot** |
+| `[ … ]` | list of **evaluated** elements; plain words are symbols |
+| `{ … }` | **data by default**: an object ([[charged]] §4) or a [[block]] of statements |
+
+If attached to objects, surface roles still differ (attributes / params / body):
 
 `[export]square(a:int){a*a}`
 
 ### brackets
 * […] attributes meta modifiers decorators annotations adjectives adverbs
 * (…) groups parameters signatures attributes lists head
-* {…} body blocks maps lambdas closures children node_pointer
+* {…} maps / objects / statement blocks (not “always deferred”: see Evaluation time)
 * «…» other brackets behave like ()/{} until specified
 * x[…] index patterns selectors matches 
-
-brackets: content of () is evaluated, {} is deferred (block/lambda)
 
 ### optional order
 [a]b == b[a] == a b  if a is modifier/operator
@@ -109,37 +116,42 @@ cdr(list)=rest of list=list…
 
 ### Evaluation time
 
-To make sure an object is evaluated, invoke it with `!` or `()`
-a=7
-x={a+1}
-print x  // {a+1}
-print x! // 8
-a=8
-print x! // 9
+Authority: [[charged]] §§4–6 (and [[evaluation]], [[block]]). Spot-check against that page, not the older notes in this file.
 
-parameters are evaluated if given in () and deferred if given as {}
-print x  // 9
-print(x) // 9
-print{x} // {a+1}
-print[x] // print has no property {a+1}
+`{}` is **data by default** in a program:
 
-objects are evaluated if given in () and deferred if given as {}
-y=(a+1)  // 8
+* `key: value` — uncharged ([[block]] / literal / symbol); force with `o.key!` when it is a block
+* `key = value` and `key := value` — **values**, evaluated **now** where the object is written (`:=` inside an object is the same as `=`)
+* bare statements — a [[block]]: `x = {1+2}` is the block `1+2`; `x!` → 3
+* control flow already takes `block` parameters: `if c {…}`, `while c {…}`, `for x in xs {…}`, `def f {…}`
 
-NOTE: Everything inside {blocks} is deferred, including (groups)
-a=7;x={print(a+1)};a=1;x() // 2
-For instant template evaluation inside {blocks} use `$` :
-a=7;x={print($a+1)};a=1;x() // 8
+```wasp
+a = 7
+x = {a+1}     // block of statements
+print x       // the block a+1
+print x!      // 8 — x! forces once ([[charged]] §5)
+a = 8
+print x!      // 9 — names resolve where ! is written
+```
 
-NOTE: Everything inside (groups) is evaluated, including {blocks}
-z={x} print(z) // ({a+1}) (8+1) (9) 9
+**Groups vs braces** (not “everything in `{}` is deferred” / “everything in `()` evaluates blocks”):
+
+* `(a+1)` — group, evaluated on the spot → value
+* `{a+1}` — statements → block; run with `!` (not with a trailing bare `()`)
+* `{s: a+1}` — object; `s` uncharged; `s!` runs the block
+* `{s = a+1}` — object; `s` is the value evaluated now
+
+**Call arguments** are evaluated before the call unless the parameter is declared `block` ([[charged]] §5). Bracket shape alone does **not** defer: `print(x)` and `print x` both pass the value of `x`. `print{x}` is not “pass x deferred”; write a `block` parameter (or use control-flow forms) for unevaluated arguments.
+
+`x!` forces once (run a block / unwrap an optional / keep a plain value); `x!!` fully ([[full-evaluation]]).
 
 ### Blocks
-block is a builtin data type similar to 'object' (inspired by ruby)
 
-Every group […] (…) {…} «…» is a block at first until special semantics are given.
+A **[[block]]** is unevaluated code meant to run later (`x : expr`, statement braces, `code`/`block` prefix, or a `block` parameter). Timing and `!` are in [[charged]] §§4–5; this subsection does not redefine them.
 
-A block is basically a deferred multiline lambda
+⚠️ **History / design notes** (pre-[[charged]]). Left/right application, treating every bracket shape as “a block at first”, and `(){}` vs `{}()` below are design history — not the current specification. Prefer [[block]] and [[charged]].
+
+A block is unevaluated code (not “every `[…]` `(…)` `{…}` is a block at first”).
 
 f a b = f(a b) if f is a functor
 example functor:
@@ -173,14 +185,14 @@ example:
 This is particularily important because normaly () is just the empty object ø, but
 {go}() will EXECUTE the block containing the statement 'go'; if 'go' was declared as function before, it will return the result of 'go'
 
+# history (contradicts charged §4: `a=b` inside `{}` is a value entry evaluated now)
+# Prefer: x = {a: b}  // uncharged; x.a! reads b where ! is written
+#      or x = {a = b} // value now
 b=7
-x={a=b}
-x.a # b (here:7)
-y=x!
-y=={a=7}
-b=5
-x.a # b (here:5)
-y=={a=7} # unchanged because b was resolved
+x={a:b}
+x.a    # the block b
+y=x.a!
+# y == 7; later b=5; x.a! == 5 (resolve at !)
 
 
 blocks can be applied to lists from left or from right
@@ -191,31 +203,29 @@ blocks can be applied to lists from left or from right
 While some blocks might look identical to javascript, the underlying logic is much more unified. Read the rest of this document for details.
 
 
-`a={b:1,c:d()}`
-Has near identical behavior in javascript and angle:
-a variable('node'/'object') with name 'a' is created and has the properties b and c. while b is static, c recieves the dynamic value of d() at construction.
+`a={b:1, c = d()}` — under [[charged]] §4, `b:1` is an uncharged literal entry and `c = d()` (or `c := d()`) is a **value** entry evaluated where the object is written. The JS-looking form `a={b:1,c:d()}` would keep `c` as the uncharged block `d()` (got-it warning on the computed `:`), not run `d()` at construction.
 
 ### Differences to json
 json sucks, angle is more like ecmascript:
 
 ### Differences to javascript
 
-`a={b:1,c:d()}` legal angle and javascript
+`a={b:1, c = d()}` legal angle (value entry); the JS form `c:d()` is legal angle too but **uncharged** under [[charged]], unlike JS.
 legal syntax only in angle:
 `a:{b=1,c{d()}}`
 `hello:world` root maps
 `{1:i i^2:-1}` no restriction on map keys
-`{a:b}` values are symbolic until evaluated (see above)!
+`{a:b}` — under [[charged]], `:` entries are uncharged; a plain word `b` is a [[symbol]] (or a block if computed). Not “deferred by brace shape alone”.
 
 Attention:
 
 objects can be constructed with a{} a={} a:{} mostly equivalently 
 in javascript '=' is used for variable setters and ':' is used for fields
 
-Groups, blocks, lists
-() Node *param == group attributes meta modifiers decorators annotations
-{} Node *children == block body content 'set':setters!=Set? [[Setter Problem]]
-[] Node *list == selector pattern match
+Groups, blocks, lists (surface roles; program eval per [[charged]] §6)
+() Node *param == group (evaluated on the spot) / attributes meta modifiers …
+{} Node *children == object data by default, or statement [[block]]; not “always block body” — [[Setter Problem]] is design history
+[] Node *list == selector pattern match / list of evaluated elements in a program
 a[b]=c == a.b=c
 a[[b]]=c (a that b)=c  a@b a~b=c (a.filter(b))=c
 
@@ -244,6 +254,8 @@ These are EQUIVALENT unless there is a constructor, e.g.
 This is an example of class name as variable name. In this context color is both a variable with name 'color' and of type Color.
 
 ## Setter Problem
+
+⚠️ **History / design notes** — not current eval rules. Object `=` / `:` / `:=` entries follow [[charged]] §4.
 `cats=[cat{color=brown},cat{color=yellow}]` ok, two cats
 `cats={cat{color=brown};cat{color=yellow}}` danger, cat property gets reassigned! really?
 `cats(){color=green;sleep 1;color=blue}` ok, two setters in sequence
