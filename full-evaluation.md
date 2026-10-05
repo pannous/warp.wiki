@@ -1,3 +1,5 @@
+> When code runs (charged, deferred, uncharged, `!`) is specified in [[charged]]; where this page disagrees, [[charged]] wins.
+
 ### full instant [[evaluation]]
 
 Un[[charged]] [[data]], [[block]]s or [[quote]]d [[code]] can be forced to be fully evaluated with the `interpret` keyword or with the `!!` sigil. This is usually not necessary: in most [[pure]] functions it is ok to treat symbols as lazily un-evaluated until the very last moment.

@@ -1,3 +1,5 @@
+> When code runs (charged, deferred, uncharged, `!`) is specified in [[charged]]; where this page disagrees, [[charged]] wins.
+
 A quote is an uninterpreted, unevaluated and possibly unanalyzed and unparsed block of data.
 In a sense, a [[block]] is a first-level quote of code as data.
 

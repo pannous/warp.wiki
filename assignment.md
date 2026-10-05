@@ -1,3 +1,5 @@
+> When code runs (charged, deferred, uncharged, `!`) is specified in [[charged]]; where this page disagrees, [[charged]] wins.
+
 In the [[shell]], [[assignment]]s [[declaration]]s are treated [[symbolic]]ally!
 
 # : := =
@@ -34,7 +36,7 @@ x = y*y  # immediate
 z := y*y # delayed [[lambda]] [[closure]]
 y = 4
 x == 9   # Calculated before whye y was 3
-z == 14 # re-evaluate it in every expression!
+z == 16 # re-evaluated at every use
 ```
 
 
@@ -57,7 +59,7 @@ Direct assignment `=` evaluates all symbols not occurring on the left hand side 
 
 ```
 square x = x*x # ok
-square = x*x # todo: error, unknown symbol x, or treat as := 
+square = x*x # error: undefined variable x (programs are code)
 x=3
 square = x*x # ok, use symbol x from context
 square == 9

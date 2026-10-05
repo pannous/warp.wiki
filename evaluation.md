@@ -1,3 +1,5 @@
+> When code runs (charged, deferred, uncharged, `!`) is specified in [[charged]]; where this page disagrees, [[charged]] wins.
+
 Code is Data that is charged.
 Code that is evaluated is Data.
 
@@ -66,7 +68,7 @@ If in doubt, objects can be evaluated on the spot (in the current [[context]]) w
 The lisp concepts of quoted code as data closely resemble Angle's concept of uncharged symbols aka data.
 [Unlike lisp](https://stackoverflow.com/questions/18515295/why-isnt-there-an-unquote-lisp-primitive) in Angle charging and unchanging (un-quoting and quoting) are equal parts of the language.
 
-While lisp is "function default" angle is "data default", that is: anything which is not a [[function]] is treated as data, unless (explicitly) evaluated in which case that data is treated as code.
+Programs are code by default, data files are data by default ([[charged]] section 1): inside a program an unknown word applied to a value is an error, and data is written explicitly (`quote`, `x : expr`, words in object fields).
 
 The difference between code and charged symbols is subtle: A symbol which holds data is code once the symbol is evaluated. A charged symbol gets evaluated whenever it occurs. Code gets evaluated without being attached to a symbol. What sounds complicated shall be obvious in the examples from above
 ```
@@ -77,8 +79,7 @@ to help={print "there is no help "} # charged symbol, call with help! or just `h
 info:{get help} # code evaluated on the spot
 ```
 
-() denotes code by default
-{} denotes data by default
+In a program `()` groups or calls, `[]` is a list, `{}` is an object or block; in a data file all three are lists ([[charged]] section 6).
 
 ### [[closure]]s
 Is it possible to write [[closure]]s as `x : x*x` ?

@@ -1,3 +1,5 @@
+> When code runs (charged, deferred, uncharged, `!`) is specified in [[charged]]; where this page disagrees, [[charged]] wins.
+
 [[block]], [[code]] and [[closure]] are very similar concepts:  
 * every [[data]] with the intention of being [evaluated](evaluation) is a [[block]]
 * every [[block]] with concrete binding is [[code]]
@@ -6,13 +8,12 @@
 Code is Data that is charged.
 
 Charging depends on assignment:  
-`f : now` # uncharged data, evaluated only when `f()` or `f!` occurs, or via [[full evaluation]] with !!  
-`f := now` # semi charged [[:=]] evaluated upon normal [[evaluation]] of the parent context  
-`def f:{now()}` # charged code, evaluated upon partial [[evaluation]] of the parent context  
-`f = now` # charged symbol/variable: evaluated to the time whenever the symbol f occurs   
-`f = now` # resolved to current time immediately in the [[REPL]], or whenever `f!` occurs  
+`f : now` # uncharged: the expression `now` as data, evaluated only by `f!` (or fully by `f!!`)  
+`f := now` # deferred: evaluated at every use of f  
+`def f(): now()` # deferred definition (def = deferred): evaluated at every call, like Python  
+`f = now` # charged: evaluated now, once  
   
-See [[evaluation]] for details.
+See [[charged]] for the specification.
 
 While code can visually appear in different forms, under the hood these are identical after parsing
 ```

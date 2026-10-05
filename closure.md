@@ -1,3 +1,5 @@
+> When code runs (charged, deferred, uncharged, `!`) is specified in [[charged]]; where this page disagrees, [[charged]] wins.
+
 
 [[block]], [[code]] and [[closure]] are very similar concepts:  
 * every [[data]] with the intention of being [evaluated](evaluation) is a [[block]]
