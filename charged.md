@@ -47,9 +47,18 @@ w!             // 16
 
 ## 3. Deferred bodies behave like Python functions
 
-* **Free variables are read at call time** (Python's late binding): `y=3; def z(): y*y; y=4; z()` → 16.
-  This replaces the by-value capture of D7 (open_decisions.md, 2026-10-02).
-* **Except loop variables:** a function created inside a loop that reads the loop variable captures that iteration's
+* **Free variables are read at call time** (Python's late binding), but a free variable that **changes** after the
+  definition must be declared: `y=3; def z(): y*y; y=4; z()` is a compile error at `y=4`: "z reads y (line 1):
+  declare `global y` in z to read its current value, or pass y as a parameter". With
+  `y=3; def z(): global y; y*y; y=4; z()` → 16. This replaces the by-value capture of D7 (open_decisions.md,
+  2026-10-02). Details:
+  * a free variable that is never reassigned needs no declaration (it is a constant, see below);
+  * in-place mutation counts as a change (`xs.add(1)` for a list z reads);
+  * a variable of an enclosing function is declared `nonlocal y` (Python);
+  * `global y` marks z as reading shared state: z is not [[pure]], so it is neither folded nor memoized.
+  Python needs `global` only for writes; wasp also for reading a changing variable, so the dependency on later
+  state is always visible in the function.
+* **Loop variables need no declaration:** a function created inside a loop that reads the loop variable captures that iteration's
   value. `fs = []; for i in 0..3 { fs.add(x => x + i) }; fs#1(0), fs#2(0), fs#3(0)` gives 0, 1, 2, not
   Python's 2, 2, 2.
 * **Assigning an outer variable** inside a body needs `global x` (Python's `global`); without it the assignment is a
@@ -57,8 +66,6 @@ w!             // 16
 * **Default arguments are evaluated per call**, not once at definition (Python's shared mutable default is a
   footgun; wiki/Footguns.md) ✅.
 * **Call arguments are evaluated before the call** (strict), unless the parameter is declared `block` (section 5).
-* **Warning:** reassigning a variable that an existing deferred definition reads gets a one-time got-it note at the
-  reassignment, `z reads y: z now gives 16`, so the late binding is never a surprise.
 * **Effectful getters:** a deferred field or zero-parameter definition whose body has effects (`{id := next_id()}`,
   `now`) is allowed but gets a got-it warning at the definition: "id runs next_id() at every read; write id = … for
   one value". Pure bodies get none: for a pure expression the timing cannot be observed (wasp's [[effects]]).
@@ -71,7 +78,8 @@ can tell the difference, that is for every [[pure]] part whose inputs are known:
 * **Constant calls are folded:** a pure call with constant arguments is computed at compile time and replaced by its
   value (`def fib(n): …; fib(10)` compiles to `55`).
 * **Constant free variables are folded:** a free variable that is never reassigned after the definition (no
-  late binding can be observed) is inlined as its value; a variable that is reassigned stays a read at call time.
+  late binding can be observed) is inlined as its value; a reassigned one must be declared `global` (above) and
+  stays a read at call time.
 * **Invariant parts are hoisted:** inside a body, a pure subexpression that depends on neither the parameters nor a
   reassigned variable is computed once (at compile time, or at the first call), not at every call.
 * **Pure functions may be memoized:** results of a pure function may be cached per argument (`fib` without
