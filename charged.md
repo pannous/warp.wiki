@@ -60,7 +60,7 @@ Charged means it carries code that fires later, at every use. Uncharged means an
 `!` charges it. A value has already fired.
 
 `:=` and `def` share one timing: `:=` is the expression form, `def` the statement form. Both behave like Python's
-`def` (section 3).
+`def` (section 3). Inside an object, `key := value` is a value entry like `key = value` (section 4).
 
 ```wasp
 y = 3
@@ -97,10 +97,10 @@ w!             // 9
 * **Default arguments are evaluated per call**, not once at definition (Python's shared mutable default is a
   footgun, [[Footguns]]).
 * **Call arguments are evaluated before the call** (strict), unless the parameter is declared `block` (section 5).
-* **Effectful getters:** a charged field or zero-parameter definition whose body has effects (`{id := next_id()}`,
-  `now`) is allowed but gets a got-it warning at the definition: "id runs next_id() at every read; write id = … for
+* **Effectful getters:** a zero-parameter charged definition whose body has effects (`id := next_id()`, `now`) is
+  allowed but gets a got-it warning at the definition: "id runs next_id() at every read; write id = … for
   one value". Pure bodies get none: for a pure expression the timing cannot be observed (wasp's [[effects]]).
-* **Needless charging:** a charged field or zero-parameter definition whose body is pure and reads only constants
+* **Needless charging:** a zero-parameter charged definition whose body is pure and reads only constants
   (`area := 3*4`) is computed once (folding, below) and gets a got-it note at the definition: "area never changes:
   write area = 3*4".
 
@@ -124,7 +124,7 @@ can tell the difference, that is for every [[pure]] part whose inputs are known:
   every read of a variable that is reassigned; these run at every call, in order.
 
 So `def` is Python's semantics with a compiler's speed: the observable behaviour is per call, the work is done as
-early as purity allows. The same applies to `:=` and to charged object fields.
+early as purity allows. The same applies to `:=`.
 
 ## 4. Blocks and data inside programs
 
@@ -142,7 +142,9 @@ Both are unevaluated Nodes; the difference is the intention, which decides the w
 `{ … }` in a program is data unless an entry says otherwise:
 
 * `key: value` entries are uncharged (a literal or a plain word is simply that value or symbol);
-* `key = value` entries are values, evaluated now; `key := value` entries are charged (getters);
+* `key = value` and `key := value` entries are values, evaluated now, once, where the object is written: in an
+  object `:=` is the same as `=` (`o = {a: 1, s := clock()}` holds the time of its creation in `o.s`); a charged
+  binding (section 2) is written outside the object;
 * statements make a block: `x = {1+2}` is the block `1+2` (`x!` → 3), while the group `(1+2)` is evaluated on the
   spot (blocks are passed around lazily, groups get evaluated on the spot);
 * control flow takes blocks as `block` parameters (section 5): `if c {…}`, `while c {…}`, `for x in xs {…}` and
@@ -152,7 +154,7 @@ Both are unevaluated Nodes; the difference is the intention, which decides the w
 a = 1; b = 2
 o = {
   s1: a+b     // uncharged: the block a+b; o.s1! is 3
-  s2 := a+b   // charged getter: computed at every read
+  s2 := a+b   // value: 3, the same as s2 = a+b
   s3 = a+b    // value: 3
   age: 3      // a literal is the same under every form: no warning
   color: red  // the symbol red
