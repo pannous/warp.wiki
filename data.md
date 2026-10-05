@@ -1,6 +1,5 @@
-> When code runs (charged, deferred, uncharged, `!`) is specified in [[charged]]; where this page disagrees, [[charged]] wins.
-
-Angle usually uses the [wasp](https://github.com/pannous/) data format:
+**Data** is unevaluated content never meant to run (vocabulary: [[charged]]): a data file, `data e` in a program,
+and plain words ([[symbol]]s). Angle usually uses the [wasp](https://github.com/pannous/) data format:
 
 ```
 person{name="Joe"}
@@ -17,25 +16,13 @@ In data, without [[evaluation]] these groupings are similar:
 `{1 2 3} [1 2 3] (1 2 3)` all denote a [[list]] with 3 elements.  
 `{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements.
 
-However upon [[evaluation]], [[compilation]] and [[interpretation]] they can have different semantics.
-`{}` is the most ambitious of those three groupings:
+In a program they differ: `()` is a group evaluated on the spot, `[]` a list of evaluated elements, and `{}` is data by
+default, an object whose `:` entries are uncharged, or a [[block]] of statements ([[charged]] sections 4 and 6).
 
-[[block]], [[code]] and [[closure]] denoted by `{}` are very similar concepts:
+## data inside a program
 
-* every [[data]] with the intention of being [evaluated](evaluation) is a [[block]]
-* every [[block]] with concrete binding is [[code]]
-* every [[code]] with a local-only binding is a [[closure]]
-
-## active data
-
-Active data means that elements will or can be [[evaluated]] at compile or runtime:
-`print(now)` in an active context evaluates `now` to the current time
-
-Whether data acts as active evaluated or evaluatable [[code]] depends on the context.
-
-## passive data
-
-To force data being read / passed verbatim, without semantic analysis, use the `data` `quote` keyword.
+A program is code; data is marked: `data [cube 3]` keeps the list unevaluated, and a word on its own is a [[symbol]]
+(`colors = [red green blue]`). `!` on data runs it as code, with a warning.
 
 ## Significant colon
 

@@ -7,7 +7,8 @@ fun={x*y}
 fun(x:2 y:3) == 6
 ```
 
-Todo: what exactly is symbol binding and what is the Relationship with un[[charged]] [[block]]s
+Names inside an uncharged [[block]] are bound where `!` runs it; names inside a [[closure]] are bound where it was
+written and read at call time ([[charged]]).
 
 see [[function]]/[[operator]] [[keyword]] [[precedence]]
 

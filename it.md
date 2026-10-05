@@ -1,9 +1,9 @@
-In [lambda](closures) expression, the `it` keyword refers to the first (implicit) argument, otherwise it refers
-to [[self]] or the last [[result]], which can be very ambivalent:
+In a [[closure]] or a charged definition, `it` is the first, implicit argument; otherwise it refers to [[self]] or the
+last [[result]], which can be ambiguous ([[ambiguity]]).
 
 ```
-double:=it*2 # ok, implicit argument for function 'double'
-double:it*2 # may interpret to anything later
-double=it*2 # ok, [interpret](evaluation) immediately?
+double := it*2      // charged: a function of one argument, double(3) is 6
+map [1 2 3] {it*it} // a block using it is a one-parameter closure: [1 4 9]
+double : it*2       // uncharged block; it is resolved where double! runs
+double = it*2       // a value, now: it is self or the last result
 ```
-Todo: [[ambiguity]]?

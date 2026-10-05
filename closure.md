@@ -1,12 +1,7 @@
-> When code runs (charged, deferred, uncharged, `!`) is specified in [[charged]]; where this page disagrees, [[charged]] wins.
-
-
-[[block]], [[code]] and [[closure]] are very similar concepts:  
-* every [[data]] with the intention of being [evaluated](evaluation) is a [[block]]
-* every [[block]] with concrete [[binding]] is [[code]]
-* every [[code]] with a local-only binding is a [[closure]]
-
-lambdas are closures are blocks with parameters/arguments:
+A **closure** is a function value (a lambda) together with the variables it reads (vocabulary: [[charged]]). It reads
+them at call time, Python's late binding; a variable that changes after the closure was made must be declared
+`global`/`nonlocal` in it, and a loop variable is captured per iteration ([[charged]] section 3). Unlike a [[block]],
+a closure has parameters:
 ```
 (x,y)=>{x+y}
 
@@ -19,16 +14,8 @@ Todo: is a closure bound to a [[variable]] identical to a function?
 The javascript closures notation x => x*x is beautiful but a bit hard to type   
 `square = x :: x*x` better alternative?
 
-Are the concepts of map and closure unifyable? If so one might simply write  
-`square = x : x*x`
-
-Is it possible to write closure as `x : x*x`? so  
-`{x:x*x}(3) == 9` ?   
-`map [1 2 3] {x:x*x}  == [1 4 9]` or even  
-`map [1 2 3] x:x*x  == [1 4 9]` ?
-`map [1 2 3] {it*it}`
-`map [1 2 3] square` # fine but no closure
-[[todo]]
+`x : x*x` is not a lambda: `:` makes an uncharged [[block]]. Lambdas are written `x => x*x`, `(x y) -> x+y`, or as a
+block with the implicit parameter `it`: `map [1 2 3] {it*it}`; a named function works too: `map [1 2 3] square`.
 
 potential alternative syntax for closures:
 ```
@@ -52,8 +39,7 @@ map [1 2 3] x into x*x # nice! speakable but as argument (put x into y := ...)
 
 ```
 
-To understand the difference between
-`map [1 2 3] {it*it}` and `map [1 2 3] it*it # no!` see un[[charged]] [[block]] [[evaluation]]
+`map [1 2 3] {it*it}` passes a block; `map [1 2 3] it*it` would evaluate `it*it` on the spot ([[charged]]).
 
  # [[beauty]]ful [[swift]]
 

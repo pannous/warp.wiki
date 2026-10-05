@@ -1,9 +1,9 @@
-The `do` keyword evaluates a passive [[data]] [[block]] as [[code]]
+The `do` keyword runs an uncharged [[block]]: `do x` is `x!` ([[charged]]).
 
 ```
 test: {print "OK"}
-do test
+do test     // prints OK, same as test!
 
 test1 := print "OK"
-test1 // active, no 'do' required'
+test1       // charged: prints OK at every use, no `do` needed
 ```

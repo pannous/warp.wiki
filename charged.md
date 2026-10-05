@@ -8,6 +8,24 @@ Goal: as general as lisp (code is data, data can be run, functions can take unev
 as possible: the timing of every expression is visible where it is written, a typo never silently becomes data, and
 every surprising case is a loud diagnostic at the place where it was written.
 
+## Vocabulary
+
+Every page of this wiki uses these words in this sense:
+
+| word | meaning |
+|---|---|
+| **value** | the result of an evaluation: `x = 1+2` binds the value 3 |
+| **charged** | carries code that fires at every use or call: `f := e`, `def f …`, a function |
+| **uncharged** | inert until `!` fires it: `x : e` |
+| **[[block]]** | unevaluated code meant to run (`x : e`, `{statements}`, `code e`, a `block` parameter); its type is `block` |
+| **[[data]]** | unevaluated content never meant to run: a data file, `data e`, plain words |
+| **[[code]]** | what a program consists of; `code e` is a synonym of `block e` |
+| **[[closure]]** | a function value (lambda) together with the variables it reads |
+| **group** | `( … )`: evaluated on the spot |
+| **[[symbol]]** | an unknown word on its own: `red` |
+| **`!` / `!!`** | run a block once / fully, including nested blocks ([[full-evaluation]]) |
+| **[[quote]]** | text taken literally: strings, templates, literal arguments (`import graphics`) |
+
 ## 1. Default: programs are code, data files are data
 
 * A program (a `.wasp` file run or compiled, the playground, `eval`) is **code**.
