@@ -23,7 +23,7 @@ Every page of this wiki uses these words in this sense:
 | **[[closure]]** | a function value (lambda) together with the variables it reads |
 | **group** | `( … )`: evaluated on the spot |
 | **[[symbol]]** | an unknown word on its own: `red` |
-| **`!` / `!!`** | run a block once / fully, including nested blocks ([[full-evaluation]]) |
+| **`!` / `!!`** | force: run a block (once / fully, [[full-evaluation]]), unwrap an [[optional]], a plain value stays itself |
 | **[[literal]]** | text taken literally: strings, templates, literal arguments (`import graphics`) |
 
 ## 1. Default: programs are code, data files are data
@@ -117,7 +117,7 @@ can tell the difference, that is for every [[pure]] part whose inputs are known:
 * **Invariant parts are hoisted:** inside a body, a pure subexpression that depends on neither the parameters nor a
   reassigned variable is computed once (at compile time, or at the first call), not at every call.
 * **Pure functions may be memoized:** results of a pure function may be cached per argument (`fib` without
-  exponential blow-up), at the compiler's discretion or on request.
+  exponential blow-up); the compiler decides alone, there is no syntax for it.
 * **Specialized paths:** a call with some constant arguments may get its own precompiled variant (partial
   evaluation), e.g. `power(x, 3)` → `x*x*x`.
 * **Never precomputed:** anything with effects (I/O, `now`, `random`, mutation, task operations, run-time `!`) and
@@ -172,6 +172,8 @@ Footgun guards:
 
 ## 5. Running blocks: `!`, and `block` parameters
 
+* `x!` **forces** x, "get the real value now": a block runs, an [[optional]] gives its value or the error
+  `unwrapped ø`, a plain value is itself. The kind decides, statically where it is known, else at run time.
 * `x!` runs a block **once**: one level is removed. `x!!` (or `interpret x`) evaluates fully, including nested
   blocks ([[full-evaluation]]).
 * **Names inside a block resolve where `!` is written** (lisp's eval, not a closure). Because this is not hygienic,
