@@ -2,8 +2,7 @@
 
 [[Code]] is [[data]] that is charged: it carries code that fires later. This page is the specification of *when* an
 expression is evaluated. Where another page ([[evaluation]], [[assignment]], [[quote]], [[data]], [[code]],
-[[block]], [[full-evaluation]]) disagrees, this page wins. Decided by the user on 2026-10-05; not implemented yet
-unless marked ✅.
+[[block]], [[full-evaluation]]) disagrees, this page wins.
 
 Goal: as general as lisp (code is data, data can be run, functions can take unevaluated arguments), and as foolproof
 as possible: the timing of every expression is visible where it is written, a typo never silently becomes data, and
@@ -43,8 +42,7 @@ Charged means it carries code that fires later, at every use. Uncharged means an
 `!` charges it. A value has already fired.
 
 `:=` and `def` share one timing: `:=` is the expression form, `def` the statement form. Both behave like Python's
-`def` (section 3). A once-lazy `def` (evaluated on first use, then cached) is not part of the language: its
-evaluation order would be hidden.
+`def` (section 3).
 
 ```wasp
 y = 3
@@ -62,8 +60,7 @@ w!             // 9
 * **Free variables are read at call time** (Python's late binding), but a free variable that **changes** after the
   definition must be declared: `y=3; def z(): y*y; y=4; z()` is a compile error at `y=4`: "z reads y (line 1):
   declare `global y` in z to read its current value, or pass y as a parameter". With
-  `y=3; def z(): global y; y*y; y=4; z()` → 16. This replaces the by-value capture of D7 (open_decisions.md,
-  2026-10-02). Details:
+  `y=3; def z(): global y; y*y; y=4; z()` → 16. Details:
   * a free variable that is never reassigned needs no declaration (it is a constant, see below);
   * in-place mutation counts as a change (`xs.add(1)` for a list z reads);
   * a variable of an enclosing function is declared `nonlocal y` (Python);
@@ -74,9 +71,9 @@ w!             // 9
   that iteration's value. `fs = []; for i in 0..3 { fs.add(x => x + i) }; fs#1(0), fs#2(0), fs#3(0)` gives 0, 1, 2,
   not Python's 2, 2, 2.
 * **Assigning an outer variable** inside a body needs `global x` (Python's `global`); without it the assignment is a
-  local and a hint names `global x` ✅ (analyzer).
+  local and a hint names `global x`.
 * **Default arguments are evaluated per call**, not once at definition (Python's shared mutable default is a
-  footgun; wiki/Footguns.md) ✅.
+  footgun, [[Footguns]]).
 * **Call arguments are evaluated before the call** (strict), unless the parameter is declared `block` (section 5).
 * **Effectful getters:** a charged field or zero-parameter definition whose body has effects (`{id := next_id()}`,
   `now`) is allowed but gets a got-it warning at the definition: "id runs next_id() at every read; write id = … for
@@ -165,8 +162,7 @@ Footgun guards:
 ### Run-time `!`
 
 A block known only at run time (built by the program, read from input) is compiled when `!` runs it: the program
-hands it to warp's compiler through a host import and runs the result in the same store, sharing its values
-(feasibility: notes/runtime_eval.md, about 10–15 agent-days). Decided:
+hands it to warp's compiler through a host import and runs the result in the same store, sharing its values:
 
 * **Rights:** a block that arrives at run time is pure by default: no I/O, files or FFI unless the program grants
   them explicitly (`x! with io`); data read at run time is tainted (like `eval_untrusted`).
@@ -174,8 +170,7 @@ hands it to warp's compiler through a host import and runs the result in the sam
   shared compiler lazily the first time `!` runs.
 * Run-time `!` is an effect: its function and every caller are not [[pure]] (no folding, no memoizing), and
   everything visible at the `!` site stays in the module.
-* Open: may a run-time block assign the `!` site's local variables (recommended: no, it reads a snapshot and assigns
-  only declared globals)?
+* A run-time block reads the `!` site's local variables as they are when `!` runs and assigns only declared globals.
 
 ## 6. Brackets in code
 
@@ -184,19 +179,3 @@ hands it to warp's compiler through a host import and runs the result in the sam
 | `( … )` | list | group or call, evaluated on the spot |
 | `[ … ]` | list | list of evaluated elements; plain words are symbols (section 1) |
 | `{ … }` | list / map | data by default: an object (section 4) or a block |
-
-## 7. Removed from the wiki
-
-* "angle is *data default*: anything which is not a function is treated as data" ([[evaluation]]) → section 1.
-* `f = now # charged symbol: evaluated whenever the symbol f occurs` → `=` is a value, evaluated now; charged is
-  `:=`.
-* "semi charged `:=` … charged code `def` … evaluated upon partial evaluation of the parent context" → section 2.
-* `{} denotes data by default` → kept and made precise in section 4.
-* `square = x*x # todo: error, or treat as :=` → error `undefined variable: x` (programs are code).
-* The word `quote` for blocks → `block` / `code`, and `data` for what never runs (section 4).
-
-## Open
-
-* Script mode (shell): symbolic assignments, symbolic printing (evaluation.md's `z = y*y` before `y`).
-* Whether a run-time block may assign the `!` site's locals (section 5).
-* A comma tuple `(frobnicate, 3)` in code (P63).
