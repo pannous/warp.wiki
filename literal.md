@@ -1,7 +1,7 @@
 A **literal** is text taken literally, uninterpreted (vocabulary: [[charged]]). Unevaluated *code* is a [[block]];
 unevaluated content never meant to run is [[data]].
 
-**[[String]]s** are the extreme form of quotes, in which every character is literally uninterpreted.
+**[[String]]s** are the extreme form of literals, in which every character is literally uninterpreted.
 **[[Template]]s** are strings in which some parts ($values) are interpreted: `"I am ${age} years old"`.
 There is a historic reason why strings are denoted with double-quotes: "example".
 
