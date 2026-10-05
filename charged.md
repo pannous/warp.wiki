@@ -1,10 +1,139 @@
-[[Code]] is Data that is charged.
+# Charged and uncharged: when code runs
 
-Charging depends on assignment:  
-`f : now` # uncharged data, evaluated only when `f()` or `f!` occurs, or via [[full evaluation]] with !!  
-`f := now` # semi charged [[:=]] evaluated upon normal [[evaluation]] of the parent context  
-`def f:{now()}` # charged code, evaluated upon partial [[evaluation]] of the parent context  
-`f = now` # charged symbol/variable: evaluated to the time whenever the symbol f occurs   
-`f = now` # resolved to current time immediately in the [[REPL]], or whenever `f!` occurs  
-  
-See [[evaluation]] for details.
+[[Code]] is [[data]] that is charged. This page is the specification of *when* an expression is evaluated.
+Where another page ([[evaluation]], [[assignment]], [[quote]], [[data]], [[code]], [[full-evaluation]]) disagrees,
+this page wins. Decided by the user on 2026-10-05; not implemented yet unless marked ✅.
+
+Goal: as general as lisp (code is data, data can be run, functions can take unevaluated arguments), and as foolproof
+as possible: the timing of every expression is visible where it is written, a typo never silently becomes data, and
+every surprising case is a loud diagnostic at the place where it was written.
+
+## 1. Default: programs are code, data files are data
+
+* A program (a `.wasp` file run or compiled, the playground, `eval`) is **code**: every word must resolve. An unknown
+  word applied to a value (`cube 3`, `cube(3)`) is the error `undefined function: cube`.
+* A data file (`warp data <file>`, `parse_data`, `ParserOptions::data()`) is **data**: nothing is evaluated, `(cube 3)`
+  `[cube 3]` `{cube 3}` are lists, `print 3` is the symbol `print` and the number 3.
+* Inside a program, data is written explicitly (section 4). A later *script mode* (the shell, [[REPL]]) may keep
+  assignments symbolic as [[evaluation]] describes; it is not defined yet.
+
+This is the main difference to lisp: lisp quotes data inside code; wasp needs to quote it only there, and a whole
+file of data needs no quoting at all.
+
+## 2. Three timings, four forms
+
+| form | name | evaluated | type of the name |
+|---|---|---|---|
+| `x = expr` | charged value | **now**, once | the value's type `T` |
+| `f := expr`, `f x := expr`, `f be expr` | deferred (expression form) | on **every use** | a function `() → T` / `X → T` |
+| `def f(x): …`, `def f {…}`, `to f x: …`, `fun f(x){…}` | deferred definition (*def = deferred*) | on **every call** | a function |
+| `x : expr` | uncharged | **never**, until `x!` | `quote` |
+
+`:=` and `def` share one timing: `:=` is the expression form, `def` the statement form. Both behave like Python's
+`def` (section 3). The once-lazy reading of `def` (evaluated on first use, then cached) is dropped: its evaluation
+order would be hidden.
+
+```wasp
+y = 3
+x = y*y        // 9, now
+z := y*y       // deferred
+w : y*y        // uncharged: the expression y*y
+y = 4
+x              // 9
+z              // 16, evaluated at this use
+w              // y*y, a quote
+w!             // 16
+```
+
+## 3. Deferred bodies behave like Python functions
+
+* **Free variables are read at call time** (Python's late binding): `y=3; def z(): y*y; y=4; z()` → 16.
+  This replaces the by-value capture of D7 (open_decisions.md, 2026-10-02).
+* **Except loop variables:** a function created inside a loop that reads the loop variable captures that iteration's
+  value. `fs = []; for i in 0..3 { fs.add(x => x + i) }; fs#1(0), fs#2(0), fs#3(0)` gives 0, 1, 2, not
+  Python's 2, 2, 2.
+* **Assigning an outer variable** inside a body needs `global x` (Python's `global`); without it the assignment is a
+  local and a hint names `global x` ✅ (analyzer).
+* **Default arguments are evaluated per call**, not once at definition (Python's shared mutable default is a
+  footgun; wiki/Footguns.md) ✅.
+* **Call arguments are evaluated before the call** (strict), unless the parameter is declared `block` (section 5).
+* **Warning:** reassigning a variable that an existing deferred definition reads gets a one-time got-it note at the
+  reassignment, `z reads y: z now gives 16`, so the late binding is never a surprise.
+* **Effectful getters:** a deferred field or zero-parameter definition whose body has effects (`{id := next_id()}`,
+  `now`) is allowed but gets a got-it warning at the definition: "id runs next_id() at every read; write id = … for
+  one value". Pure bodies get none: for a pure expression the timing cannot be observed (wasp's [[effects]]).
+
+## 4. Uncharged data inside programs
+
+Three ways, one meaning: an unevaluated Node of type `quote`.
+
+* `x : expr`: the binding is uncharged.
+* `quote expr` / `data expr` prefix (synonyms; the name `quote` is provisional).
+* **Words in object fields:** `{color: red}`, `[red, green, blue]` with `red` undefined: the word is the symbol `red`.
+  A got-it warning appears only when it is one edit away from a defined name (`{age: agee}` → "did you mean age?").
+
+Inside objects the same four operators apply:
+
+```wasp
+a = 1; b = 2
+o = {
+  s1: a+b     // uncharged: the expression a+b; o.s1! is 3
+  s2 := a+b   // deferred getter: computed at every read
+  s3 = a+b    // charged: 3
+  age: 3      // a literal is the same under every form: no warning
+}
+```
+
+Footgun guards:
+
+* **At the definition, not at the use:** a *computed* expression after `:` in code (`s1: a+b`, not a literal and
+  not a plain word) gets a got-it warning where it is written: "s1 keeps the expression a+b; write s1 = a+b for its
+  value". Literals and words never warn, so JSON-shaped data stays silent.
+* **The type is visible:** using a `quote` where a value is needed (`o.s1 + 1`) is a type error with the fix
+  (`o.s1!` or `s1 = …`), never an automatic evaluation.
+* **Not uncharged:** `:` keeps its other meanings, decided by position: a type after a field name declares a field
+  (`person{name:text age:int}`), named call arguments are evaluated (`f(x: a+b)`, call arguments are strict), the
+  colon of a block or branch (`to square x: x*x`, `if c: x else y`) is syntax, and a data file is all data anyway.
+
+## 5. Running data: `!`, and `block` parameters
+
+* `x!` evaluates a quote **once**: one level of quoting is removed. `x!!` (or `interpret x`) evaluates fully,
+  including nested quotes ([[full-evaluation]]).
+* **Names inside a quote resolve where `!` is written** (it is data, not a closure; lisp's eval). Because this is
+  not hygienic, when the quote is a constant (known at compile time, the usual case) every name is resolved at
+  compile time at the `!` site and an unresolved one is an error there; a name that resolves to a *different*
+  binding than one visible where the quote was written gets a got-it warning.
+* `!` on a quote known only at run time needs an interpreter inside the WASM module: later. Until then it is the
+  error "x is only known at run time: `!` needs a constant quote".
+* `help = {print: "there is help"}; help!` runs the object as code: each `key: value` becomes the call
+  `key(value)` (`print "there is help"`).
+* **Lisp macros without macros:** a parameter declared `block` (synonyms `code`, `quote`) receives its argument
+  unevaluated, as a quote that the body runs with `!` when it wants to:
+  `unless(c, body:block) := if !c: body!`. The laziness is visible in the signature, so the call site looks normal
+  and the IDE marks such arguments.
+
+## 6. Brackets in code
+
+| | data file | program |
+|---|---|---|
+| `( … )` | list | group or call |
+| `[ … ]` | list | list of *evaluated* elements; plain words are symbols (section 4) |
+| `{ … }` | list / map | object (`key: value` entries) or block (statements, evaluated now with `=`, deferred with `:=`) |
+
+A word applied to a value inside brackets is code too: `[cube 3]` with `cube` undefined is the error (P62); write
+`quote [cube 3]` for the data. A comma tuple `(frobnicate, 3)` is code as well (open: P63).
+
+## 7. Removed from the wiki
+
+* "angle is *data default*: anything which is not a function is treated as data" ([[evaluation]]) → section 1.
+* `f = now # charged symbol: evaluated whenever the symbol f occurs` → `=` evaluates now; deferred is `:=`.
+* "semi charged `:=` … charged code `def` … evaluated upon partial evaluation of the parent context" → section 2.
+* `{} denotes data by default` → section 6.
+* `square = x*x # todo: error, or treat as :=` → error `undefined variable: x` (programs are code).
+
+## Open
+
+* The word `quote` (user: "not sure if I like the word quote for data that could be code"): alternatives `data`,
+  `uncharged`, `code`, `literal`.
+* Script mode (shell): symbolic assignments, symbolic printing (evaluation.md's `z = y*y` before `y`).
+* Run-time `!` (an interpreter in WASM).
