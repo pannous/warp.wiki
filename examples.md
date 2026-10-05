@@ -19,10 +19,10 @@ All unicode brackets are parsed as [[list]]s〚…〛〖…〗『…』「…」
 
 ## types
 data can be [[type]]d as classes or [[wit]] [[schema]].
-```text
-# not yet: `flags` / enum-like virtue sets as typed data
-flags virtues={fast, safe}
+```wasp
+flags virtues={fast, safe, cheap}
 virtues angle_goal = fast+safe
+angle_goal.safe   # 1: a flags value is a record of bools (wit `flags`), {fast:1 safe:1 cheap:0}
 ```
 
 ## data selectors
