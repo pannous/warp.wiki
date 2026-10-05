@@ -55,8 +55,8 @@ person{
 }
 ```
 
-Todo: in and as operators for typing
-```
+Todo: in and as operators for typing (**not yet** under `warp eval`):
+```text
 person{
     age in years
     name as string

@@ -11,10 +11,12 @@ Correct way of handling [[thread]]s: See [[zig]] and [[go]], hell, even [[Java]]
 ```goable figure (){}; await figure()``` wrong
 
 In the angle language, a concurrent call is created by the [[go]] keyword, whether in a thread or not should be of no concern when writing code! It creates a typed [[task]] object wich can be stopped etc and can be assigned to its value type through auto [[cast]]ing:
-```
-job=go download url
+```wasp
+job=go download "https://example.com"
 html=await job
 ```
+
+(`url` must be a string with a scheme; a bare identifier is not a URI.)
 
 Here `await` makes sure the task is started (if it was paused) and waits for its value.
 (Decided 2026-10-03: `!` after a function mutates in place and `{…}!` evaluates, so `job!` is not await.)
@@ -74,8 +76,11 @@ await b
 hits#1
 ```
 
-The `go` keyword implicitly creates [[signal]] handlers which can be listened to via [[once]] etc:
-```
+The `go` keyword implicitly creates [[signal]] handlers which can be listened to via [[once]] etc.
+English handlers that name the callee (`once the download finishes`) are **not yet** wired without a prior `go download(...)` bound to a job; use `once job finishes:` / `on job.stop:` on a task value (see examples above):
+
+```text
+# not yet: bare verb / English task name without an in-scope job
 once the download finishes:  print "done!"
 once the download pauses:  print "holup!"
 on download.stop : print "cancelled"

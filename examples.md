@@ -19,7 +19,8 @@ All unicode brackets are parsed as [[list]]s〚…〛〖…〗『…』「…」
 
 ## types
 data can be [[type]]d as classes or [[wit]] [[schema]].
-```
+```text
+# not yet: `flags` / enum-like virtue sets as typed data
 flags virtues={fast, safe}
 virtues angle_goal = fast+safe
 ```
@@ -40,17 +41,20 @@ x='abcde';x#4 == 'd'
 
 ## broadcasting
 Functions operating on single elements are automatically applicable to lists
+```wasp
+square x:=x*x
+square [1 2 3] == [1 4 9]
 ```
-square x:=x²
-square 1 2 3 == 1 4 9
-```
+
+Bare `square 1 2 3` is **not yet** broadcasting (arity error); pass a list. `x²` may need `x*x` depending on input method.
 Behavior can be refined via [[overloading]]
 
 ## folding (left associative)
+```wasp
+sum := fold +; sum [1 2 3]
 ```
-sum := fold +
-sum 1 2 3 == 6
-```
+
+`fold +` takes one list argument (result `6`). Bare `sum 1 2 3` is **not yet** an auto-collected fold; keep the definition and call on one evaluation unit (`:`=`…; …`).
 ## similarity operator
 `⅓ ≈ .33333`
 

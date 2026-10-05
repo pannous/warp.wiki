@@ -31,10 +31,14 @@ letters = [char]
 
 ## fixed length typed lists
 
-```
+```wasp
 upcases = 26 * char
-friends = 3 * person
 letters = char[3]
+```
+
+```text
+# not yet: `N * person` needs a defined person type/value that multiplies like char
+friends = 3 * person
 ```
 
 # typed arguments
@@ -148,7 +152,8 @@ x.even=true // meta information
 ```  
 This will internally be represented as (psydocode:)
 
-```
+```text
+# pseudocode (not runnable): internal node shape
 {node name="x" value=4 kind=long children=[{even=true}]}
 ```
 
@@ -208,10 +213,14 @@ equal, because the root name is considered the variable name and the fields x=3.
 Record types in Angle are the same as other class types, as all methods live outside classes, just like in [[julia]],
 via multi-[[dispatch]]:
 
+```wasp
+class person{}
+class dog{}
+to kill a person{ "BYE!"}
+to kill a dog{ "WUF!"}
 ```
-to kill a person{ tell him: "BYE!"}
-to kill a dog{ tell it: "WUF!"}
-```
+
+(`tell him` / `tell it` English forms are separate; the dispatch needs declared classes.)
 
 The register for functions including their [[properties]] exists separately in memory.
 
@@ -221,7 +230,8 @@ The internal value [[type]] known as node “kind” corresponds losely with the
 node.  
 Example pseudocode:
 
-```
+```text
+# pseudocode (not runnable): internal value kind vs type pointer
 node{
     value.longy=1
     kind=longs,
@@ -245,7 +255,8 @@ Typed arrays have Node kind `Type::arrays` and any Node type.
 Usually the "[[in]]" operator checks the existence in lists.
 Usually the "[[as]]" operator casts to a different type.
 Todo: can they have a double function as such: ?
-```
+```text
+# not yet: `in` / `as` as field typing (same as [[field]])
 person{
     age in years
     name as string

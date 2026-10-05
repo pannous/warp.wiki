@@ -42,7 +42,8 @@ higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
 
 # custom enclosures
 Utf has a variety of enclosures, angle supports them out of the box. 
-```
+```text
+# not yet / partial: many Unicode enclosures still fail under warp eval (e.g. ﴾ ﴿)
 () ﴾ ﴿ ﹙﹚（ ） ⁽ ⁾  ⸨ ⸩
 {} ﹛﹜｛｝    ﹝﹞〔〕〘〙  
 [] 〚〛〖〗【】『』「」｢｣ ⁅⁆
@@ -65,10 +66,12 @@ x*y = 11 // 1*3+2*4
 ```
 
 All functions automatically consume lists via auto [[broadcasting]]:
-```
+```wasp
 square:=it*it
-square 1 2 3 == 1 4 9
+square [1 2 3] == [1 4 9]
 ```
+
+Bare `square 1 2 3` still errors (arity); broadcasting needs a list argument — see [[broadcasting]].
 
 lists have outer operators, inner operators and element wise operators:
 ```
@@ -83,11 +86,13 @@ x /+ x = (2 3; 3 4) // outer addition
 
 
 The following is typical data with implicit lists in [[wasp]]:
-```
-v=1,2,3
+```wasp
+v=[1,2,3]
 m=(1 2 3, 4 5 6)
 t=(1 2, 3 4; 5 6, 7 8)
 ```
+
+Unbracketed `v=1,2,3` is **not yet** accepted (ambiguous list vs statements); use `v=[1,2,3]`.
 
 Because space, comma, semicolon and Newline have decreasing [[binding]], they can be used to form arrays, matrices,
 tensors of three, four or higher dimension.
@@ -182,7 +187,15 @@ enum Type {
 
 # List initialization
 As angle is both a high level and low level programming language, it allows abstract arrays and construction of memory bound arrays:
+```wasp
+person{
+    numbers
+    addresses
+}
 ```
+
+```text
+# not yet in this field position under warp eval: fixed-length typed field
 person{
     numbers
     addresses
@@ -191,7 +204,8 @@ person{
 ```
 
 Speakable syntax for list initialization:
-```
+```text
+# not yet: speakable fixed-length list init
     id of 8 numbers
     id is 8 numbers
     id as 8 numbers
