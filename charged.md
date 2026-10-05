@@ -69,7 +69,7 @@ w!             // 16
 can tell the difference, that is for every [[pure]] part whose inputs are known:
 
 * **Constant calls are folded:** a pure call with constant arguments is computed at compile time and replaced by its
-  value (`def fib(n): …; fib(10)` compiles to `55`) ✅ for constant expressions today.
+  value (`def fib(n): …; fib(10)` compiles to `55`).
 * **Constant free variables are folded:** a free variable that is never reassigned after the definition (no
   late binding can be observed) is inlined as its value; a variable that is reassigned stays a read at call time.
 * **Invariant parts are hoisted:** inside a body, a pure subexpression that depends on neither the parameters nor a
