@@ -3,7 +3,8 @@ Sigils are those ugly often unspeakable special chars (!@#$%^&*[}...) of other l
 The [[Angle]] programming language strives to avoid all sigils ([[operator]] symbols / signs)
 
 this seems ironic since the underlying data format [[wasp]] heavily relies on structured braces for trees. The main insight is that these trees can be represented completely without braces with indentation:
-```
+```text
+# sketch: equivalent notations
 a{b;(c,d,e)}
 
 is equivalent to
@@ -31,7 +32,8 @@ or just as
 via universal [[broadcasting]]  
 
 The equivalent keywords for sigil operators have the exact same [[precedence]] associativity etc:
-```
+```text
+# not yet: number words
 2+3×4==14
 two plus three times four is fourteen
 ```

@@ -8,7 +8,8 @@ Or internally: a [[node]] with parent, children and values.
 
 is internally represented as
 
-```
+```text
+# sketch: a nested node (cut short)
 Node{
  name="Peter"
  children={
@@ -30,7 +31,8 @@ The map [[functor]] of other programing languages is not necessary because it is
 
 All functions are automatically [[broadcasting]] on [[list]]s and [[pair]] values:
 
-```
+```text
+# not yet: run `…` shell commands
 square number=number*number
 square [1 2 3] == [1 4 9]
 

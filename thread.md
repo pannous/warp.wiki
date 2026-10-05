@@ -2,7 +2,8 @@
 On the callee side, functions are agnostic whether they are called in a synchronous or asynchronous way.  
 This way function coloring and the huge syntactic and semantic async/await overhead mess is avoided:
 
-```
+```text
+# not yet: durations and after … return
 go { sleep 1s and print "second"; done = true }
 print "first"
 last = after done return "third"

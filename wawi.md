@@ -13,7 +13,7 @@ API functions for wasp (or any other wasm language) to communicate with the Web:
 ```
 
 ### Examples
-```
+```html
 <script type="wasp">
     fetch test.com
     alert √9

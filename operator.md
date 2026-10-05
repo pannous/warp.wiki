@@ -111,7 +111,8 @@ suffix operator ³ := it*it*it
 
 Note that suffix operators correspond to (prefix) functions:
 
-```
+```text
+# x stands for any variable
 x² = square x 
 ```
 

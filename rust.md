@@ -27,7 +27,7 @@ Functions return results, which may be ok. This should be an invisible fundament
 Oddly this ugliness is often mixed with modern beautiful expressiveness;
 ```for i in 0 to 10 {}```
 
-```
+```rust
 Product {
        id: 1,
        name: "Apple".to_string(),

@@ -33,7 +33,7 @@ distinctions between different typed [[null]]s, and different [[missing]] / [[un
 
 We can distinguish between
 
-```
+```javascript
 [0, 1].find(el => el == 0) == 0
 [0, 1].find(el => el == 2) == undefined
 ```

@@ -1,7 +1,7 @@
 The ability to write code that can operate on different types is called polymorphism.
 
 In dynamic languages you often find beasts such as:
-```
+```text
 function foo(x)
     if x is Integer
         x + x
@@ -15,7 +15,8 @@ function foo(x)
 end
 ```
 This is clearly unidiomatic and should be written as
-```
+```text
+# not yet: foo of any as the fallback variant
 foo of int = it + it
 foo of float = it / 2.0
 foo of string = its length
@@ -34,7 +35,8 @@ One big disadvantage of the functional approach, besides discoverability, is lac
 
 Thanks to return polymorphism, the concepts of arguments, functions and their return type become unified in a general [[matching]] framework:
 
-```
+```text
+# not yet: to … as … definitions
 to render text as pdf:
  return createPdf(text)
 

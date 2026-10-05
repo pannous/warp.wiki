@@ -49,7 +49,8 @@ class example{
 
 whereas in structs, int is really resolved as type int32
 
-```
+```text
+# sketch
 struct example{
   level:int #int32
 }
@@ -63,7 +64,8 @@ Compare with NamedTuple(x: Int32, y: String) in ruby and [[record]] in C#
 
 Todo: can angle distinguish between un-[[charged]] data and implicit struct template prototypes?
 
-```
+```text
+# sketch
 f:{time:now} # passive declaration syntax
 f.time! ≈ now!
 
@@ -187,7 +189,8 @@ stretch_y point{1,2}  # extra file, don't pass class, but just POINTER to data a
 
 Both old and new gnu style initialization of instances is valid, the later giving more savety:
 
-```
+```text
+# sketch
 ParserOptions{use_tags = true, kebab_case = true}
 ParserOptions{.use_tags = true, .kebab_case = true}
 ```

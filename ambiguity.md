@@ -50,13 +50,16 @@ both seam like reasonably natural groupings.
 
 Problematic is the [[ambiguity]] in mixing 'and', comma and other operators
 
-```
+```text
+# two readings of one expression
 x, y == a, b 
 x, (y == a) , b   
 ```
 
 The last reading is sometimes the desired one, e.g. in argument lists
 
+```text
+# readings, not a program
 x, y as point == x, (y as point) or x, y as point == (x, y) as point == point(x,y)
 
 ```
@@ -79,7 +82,8 @@ Only the last case where functions are inter-mixed needs special attention:
 
 ### resolution: braces via IDE
 One way to resolve ambiguities is by making the IDE suggest and insert braces
-```
+```text
+# sketch: the braces an IDE would show
 square 3 + 4 times 3
 square(3 + (4 times 3))
 ```
@@ -135,7 +139,8 @@ or `f(a=3)==2`  because the last expression of the block is returned.
 
 Broadcasting applies to functions but not to basic operators:
 
-```
+```text
+# sketch: list operators (list + item is an ambiguity error now)
 [1,2,3]+4 == [1,2,3,4]
 [1,2,3]>>1 == [2, 3]
 [1,2,3]++ == [2, 3]

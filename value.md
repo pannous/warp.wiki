@@ -52,7 +52,8 @@ enum Type {// todo: merge Node.kind with Node.class(?)
 
 The internal value [[type]] known as node “kind” corresponds losely with the node “type” which is a pointer to another node.
 Example pseudocode:
-```
+```text
+# sketch: an internal node layout
 node{
     value.longy=1
     kind=longs,

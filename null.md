@@ -50,7 +50,8 @@ if possibly_email {
 ```
 
 Conversely to test if an [[optional]] value `may_be_missing` is empty, check with
-```
+```text
+# sketch: alternative absence tests
 if may_be_missing empty {}
 if may_be_missing absent {}
 if may_be_missing missing {}

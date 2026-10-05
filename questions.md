@@ -14,7 +14,8 @@ a{x:1} == a:{x:1} solved: last one is key ++ a{x}{y} == a({x} {y})  vs a(x y)
 
 consider
 
-```
+```text
+# question
 get first character in string
 get first 'a' in string 
 ```
@@ -52,7 +53,8 @@ square=x*x    # only once: x is context variable, or twice?
 Related :
 ### tainted io arguments
 [[Todo]] Pure functions can/cannot[[?]] be tainted by io arguments
-```
+```text
+# question
 square x:=x*x # pure
 square random # pure: random is only invoked once as argument
 square random() # same
@@ -65,7 +67,8 @@ square &random == random()*random()
 ### gap filling
 [[gap filling ]] is probably a [[bad]] idea
 What is the point of providing arguments, when unbound external symbols are resolved anyways?
-```
+```text
+# not yet: parameters fed from same-named locals
 f y:= y*y+v
 f(y=2,v=3) # 7
 y=2,v=3;f() # 7

@@ -47,7 +47,8 @@ The :: syntax is nice because it matches the 'block' semantic and is easy to typ
 Special superfluous symbols 𐬺 𐬻 𐬼 𐬽 𝄈 ⣤⠶⠛⠭⣉⣒
 
 What about two parameter?
-```
+```text
+# sketch: alternative lambda notations
 \x \y x+y
 (x y)->x+y  
 «x y» x+y

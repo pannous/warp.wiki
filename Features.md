@@ -29,7 +29,8 @@ Exampes:
 Julia made the beginning with allowing \alpha in the console (repl), now this approach shall become universally available in language identifiers and template
 strings:
 
-```
+```text
+# not yet: \alpha entity names (written \:alpha now)
 \alpha = `4\beta+1`
 α=="4β+1"  #true
 \beta = \{aleph}a
@@ -54,7 +55,8 @@ Like in swift and julia, most unicode symbols can be used as operators or functi
 lets you define **prefix**, **infix** and **suffix** operators with precedence on the spot. Now we can define within the
 language, without bloating the parts o and compile:
 
-```
+```text
+# not yet: a declared precedence for the built-in ++
 prefix operator ++ of a number reference n := increase n by one 
 operator ++ has precedence above operator *
 
@@ -66,7 +68,8 @@ language seem less ad hoc, but instead like lisp complex syntax arises from very
 One experimental feature (which may rose eyebrows and needs further investigation) is the automatic alignment of
 arguments:
 
-```
+```text
+# not yet: add as a function word
 add 1 2
 1 add 2
 1 2 add
@@ -115,7 +118,8 @@ Following the above equivalence of certain symbols with [[keywords]], 'as' is th
 Because of [[optional typing]] and [[type inference]] this is mostly superfluous, but can speed up compile time and stabilize APIs.
 Similar to how the '+' operator is just a synonym for the [overloadable](polymorphism) _add_ function, if one says `9 as string` it calls a `convert` function if available. In this case `convert number to string: return atoi(number)`.
 As is a bit of a special case because it also denotes return types and arguments:
-```
+```text
+# not yet: to … as … definitions
 to render text as pdf:
  return createPdf(text)
 ```
@@ -123,7 +127,8 @@ to render text as pdf:
 Again using [types as parameter names](inventions)
 
 Thanks to **return** [[polymorphism]], the concepts of arguments, functions and their return type become unified in a general [matching](matching) framework:
-```
+```text
+# not yet: to … as … definitions
 to render text as docx:
  return createDocx(text)
 

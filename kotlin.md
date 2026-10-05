@@ -3,7 +3,7 @@ https://github.com/pannous/cheats/blob/master/cheats.kotlin
 Good language except some fundamentals:
 Not all of the following [[math]] assertions hold in kotlin:
 
-```
+```kotlin
     assert_is("1 ⋁ 1 ∧ 0", 1);
     assert_is("1 ⋁ 0 ∧ 1", 1);
     assert_is("1 ⋁ 0 ∧ 0", 1);

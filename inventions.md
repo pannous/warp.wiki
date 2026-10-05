@@ -6,7 +6,8 @@ Those [adoptions](features) include **it** keyword in closures, multiple dispatc
 ### Match by type name:
 Merge the concept of type and variable (name) in simple functions:
 
-```angle
+```text
+# not yet: English definitions (To …:)
 To assign a photo to a contact:
 contact.image = photo
 ```
@@ -56,13 +57,15 @@ Number {
 
 In contemporary dynamic programming languages there is often uncertainty what exactly a for loop iterates over:  
 `for(x in y)` or `for(x of y)` can mean:  
-```
+```text
+# not yet: for over a map
 for key in map: print it
 for key, value in map: print key 
 for pair in map: print pair.key 
 ```
 Thus in angle loop iteration takes type hints:
-```
+```text
+# not yet: for each byte/char and polymorphic each
 for each byte in "Hello" : print byte
 for each char in "你好" : print char
 for codepoint1 in "你好" : print it
@@ -99,13 +102,15 @@ Instead of throwing a compile error when faced with ambiguities, the compiler si
 
 ### To keyword
 '**to**' keyword to define verb functions
-```angle
+```text
+# not yet: English definitions (To …:)
 To square a number: return it times it
 ```
 
 
 ### Code completion on dispatch methods
-```angle
+```text
+# not yet: English definitions and tab completion
 To square a number: return it times it
 
 3.squ<tab>
@@ -155,14 +160,16 @@ Color#1 is red
 ### Gap filling
 [[Gap filling]] :
 Use local variables as missing arguments to functions
-```
+```text
+# not yet: parameters fed from same-named locals
 f(x):=x*x
 x=7;f() # 7
 ```
 
 ### Gap Feeding
 Gap Feeding of missing arguments with locals in [[function]] [[call]]s
-```
+```text
+# not yet: parameters fed from same-named locals
 to integrate a function from a to b ...
 from = 1
 to = 2
@@ -184,7 +191,8 @@ peter's friend == friend of peter == peter[friend]
 
 ### universal broadcasting
 All functions are automatically broadcasting on lists and pair values:
-```
+```text
+# not yet: run `…` shell commands
 square number=number*number
 square [1 2 3] == [1 4 9]
 
@@ -194,7 +202,8 @@ delete file = run `rm $file.name`
 delete files in ls /   # 🧐
 ```
 Use [[all]]all keyword and polymorphism if fine-grained behavior is required:
-```
+```text
+# not yet: printf
 print numbers = print "one at a time please"
 print number  = printf("%d",d)
 
@@ -213,7 +222,8 @@ print a=123  // true
 
 mutating modifying member functions are to be suffixed with an exclamation point (by the linter?)
 
-```
+```text
+# sketch: a C-like class
 class string{
   data chars
   void upper!{

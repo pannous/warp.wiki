@@ -44,7 +44,8 @@ word("Hi") == word("hi")                         // true
 
 Using a value that does not conform is a compile error naming the trait and the definition to write:
 
-```wasp
+```text
+# fails on purpose: the error it shows
 class dot{x:int}
 sort [dot(2) dot(1)]
 // dot is not Comparable: sort needs compare(a:dot, b:dot)

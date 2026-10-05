@@ -11,7 +11,8 @@ Or internally: a [[node]] with internal [[kind]], parent, children and values.
 
 is internally represented as
 
-```
+```text
+# sketch: a nested node (cut short)
 Node{
  name="Peter"
  children={

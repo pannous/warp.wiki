@@ -16,7 +16,7 @@ minor issues:
 * next = break
 * the block mechanism is cumbersome:
 
-```
+```crystal
 def twice(&block)
   yield
   yield

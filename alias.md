@@ -30,7 +30,8 @@ internal keywords can have aliases too, similar to c's `#define`, but they need 
 
 same syntax as other aliases:
 
-```
+```text
+# not yet: alias declarations
 alias u32  => unsigned int
 alias i32u => u32
 ```
@@ -56,7 +57,7 @@ range
 
 To express aliases inside wast/wasm use the `_alias_` naming convention prefix:
 
-```
+```wasm
 	(export "log10"        (func $log10))
   (export "_alias_log₁₀" (func $log10))
   (export "_alias_₁₀⌞"   (func $log10))

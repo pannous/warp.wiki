@@ -121,7 +121,7 @@ https://github.com/WebAssembly/component-model/blob/main/design/mvp/canonical-ab
 WasmEdge OK
 supported by wat2wasm but not wasm-as
 
-```
+```wasm
 (module (@name "Gümüsü")
   (func $lambda (@name "λ") (@js ignore) )
 )
@@ -155,7 +155,7 @@ https://docs.rs/wasix/latest/wasix/index.html
 
 Shared memory works in many environments even with 'threads' proposal not fully implemented.
 
-```
+```wasm
 (import "env" "memory" (memory (;0;) 1 1 shared))
 …
 const memory = new WebAssembly.Memory({ initial: 1, maximum: 1, shared:true });
@@ -181,7 +181,7 @@ With the newly-added externref, WebAssembly can import JavaScript functions that
 passed to the Web IDL functions via the ECMAScript Binding, but the performance of this approach may be even worse than
 the JIT-optimized glue code.
 
-```
+```wasm
 (type $Coord (record (field "x" s32) (field "y" s32)))
 ```
 
@@ -215,7 +215,7 @@ string ≡ (list char)
 
 The intention of the [wit format](https://github.com/bytecodealliance/wit-bindgen/blob/main/WIT.md) is that it maps down to interface types, so the goal of name resolution is to effectively create the type section of a wasm module using interface types. Definitions of named types such as record foo { ... } are intended to map roughly to declarations in the type section of new types.
 
-```
+```text
 record person {
   name: string,
   age: u32,
@@ -226,7 +226,7 @@ hello: function(who: person) -> string
 
 # interface type adapter module with adapter functions
 
-```
+```wasm
 (adapter_module
   (module $CORE
 	;; …
@@ -269,7 +269,7 @@ variant.lift $Variant $case $liftCase? $destructor? : [ T:<type>* ] -> [ $Varian
 variant.lower $Variant $lowerCase* : [ T:<type>*, $Variant ] -> [ U:<type>* ]
 ```
 
-```
+```wasm
 (module
   (func $foo (param i32 f32))
 
@@ -318,7 +318,7 @@ ref.is_null 0xd3 ref.as_non_null : [(ref null ht)] -> [(ref ht)]
 
 https://github.com/WebAssembly/proposal-type-imports/blob/master/proposals/type-imports/Overview.md
 
-```
+```wasm
 (import "..." "..." (type $t))
 (export "..." (type <heaptype>))
 (type $t (private <type>*))
@@ -326,7 +326,7 @@ https://github.com/WebAssembly/proposal-type-imports/blob/master/proposals/type-
 
 E.g. a file API might look like
 
-```
+```wasm
 (import "file" "File" (type $File any))
 (import "file" "open" (func $open (param $name i32) (result (ref $File))))
 (import "file" "read_byte" (func $read (param (ref $File)) (result i32)))
@@ -334,7 +334,7 @@ E.g. a file API might look like
 
 with private implementation
 
-```
+```wasm
   (type $File (export "File") (private i32))  ;; file handle
 ```
 
@@ -358,7 +358,7 @@ https://github.com/WebAssembly/module-linking/blob/main/design/proposals/module-
 
 https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration
 
-```
+```text
 import {foo} from "./myModule.wasm";
 <script type=wasm src="myModule.wasm"> 
 
@@ -412,7 +412,7 @@ Alternatively connect directly to v8's MemMove function
 
 # example data to memory
 
-```
+```wasm
 (import "a" "global" (global i32))  ;; global 0
 (memory 1)
 (data (i32.const 0) "hello")   ;; data segment 0, is active so always copied
@@ -445,7 +445,7 @@ allowing arbitrary arguments:
 
 https://webassembly.github.io/spec/core/exec/runtime.html#syntax-instr-admin
 
-```
+```wasm
 trap
 ref funcaddr
 ref.extern funcaddr

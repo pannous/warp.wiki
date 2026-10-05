@@ -21,7 +21,7 @@ The IDE was very lackluster (and bizarrely replaced source code with compiled co
 
 While application Scripting Dictionaries are fantastic for discoverability, they seem not to be integrated with the IDE.
 Even after enabling code completion (needs explicit enabling in settings!?!) nothing appears when typing in the editor.
-```
+```applescript
 set x to "Hello, world"
 x. # now what?
 ```
@@ -42,7 +42,7 @@ In any case Applescript is more beautiful than JavaScript for Automation (JXA).
 Given that it is still evolving it might see a revival: It has finally sane comment syntax ('#' instead of '--').
 
 ## The good stuff
-```
+```applescript
 characters of "Hello" # 'H' 'e' 'l' 'l' 'o'
 length of "Hello" # 5
 offset of "el" in "Hello" # 2

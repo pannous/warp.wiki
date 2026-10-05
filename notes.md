@@ -40,7 +40,7 @@ case "boolean": return obj ? 1231 : 1237;
 
 # Long braces
 
-```
+```text
   <div class="form-group"> Text
         
   div{ class:"form-group" "Text"

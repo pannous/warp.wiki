@@ -1,5 +1,6 @@
 
-```
+```text
+# not yet: say (print works)
 color=red
 switch color {
 green: print "woods!"

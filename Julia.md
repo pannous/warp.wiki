@@ -42,7 +42,7 @@ This leads to many GO like re-implementations!
 dot syntax https://github.com/JuliaLang/julia/issues/37993
 
 Use objects to find functions, FFS
-```
+```julia
 using Dates
 t=DateTime(2013,7,1,12)
 Dates.year(t)

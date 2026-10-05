@@ -10,7 +10,8 @@ Angle is build on core principles: The wasp [[data]] format has multible layers 
 * tab '\t'
 * newline '\n'
 
-```
+```text
+# sketch: alternative list notations
 items=1,2,3
 items=1;2;3
 items=1 2 3
@@ -36,7 +37,7 @@ Say you have a heterogenous list of objects
 What is the benefit compared to wrapping every list in their own brace (as in [[lisp]])?
 
 One might say this is subjectively a matter of taste:
-```
+```lisp
     (let
     ((F1 (fibonacci (- N 1)))
      (F2 (fibonacci (- N 2))))

@@ -3,7 +3,8 @@ Function calls in Angle are [[Julia]] style: they belong to all arguments. => sh
 
 ### Gap Feeding of missing arguments with locals
 
-```
+```text
+# not yet: parameters fed from same-named locals
 to integrate a function from a to b ...
 from = 1
 to = 2
@@ -19,7 +20,7 @@ Currently [[Angle]] is a compiled language. The (optional!) runtime does contain
 implementation) sharing the same parse -> analyze pipeline. All dynamic calls should probably be passed through that
 eval mechanism.
 
-```
+```text
 getstatic java/lang/System/out Ljava/io/PrintStream;
 invokevirtual java/io/PrintStream/println(F)V
 ```

@@ -1,6 +1,6 @@
 While beauty is in the eye of the beholder, we believe in a thing such as universal beauty.
 
-```
+```javascript
             ctx.line_to(offset_x, offset_y);
             ctx.stroke();
             ctx.begin_path();
@@ -9,7 +9,8 @@ While beauty is in the eye of the beholder, we believe in a thing such as univer
 
 can be beautified in Angle as
 
-```
+```text
+# not yet: with … do blocks
 with context do 
   line to offset.x offset.y
   stroke

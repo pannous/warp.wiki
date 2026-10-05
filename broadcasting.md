@@ -34,20 +34,21 @@ Interesting or [[bad]] [[idea]] ?
 
 how to apply broadcasting on maps?
 
-```
+```text
+# open question: what should these give?
 square [1:a 2:b 3:c] == ?
 square [1:1 2:2 3:3] == ?
 ```
 
 Broadcasting applies to functions but not to basic operators:
 
-```
+```text
+# sketch: list + item is an ambiguity error now
 [1,2,3]+4 == [1,2,3,4]
 [1,2,3]>>1 == [2, 3] (maybe)
 [1,2,3]++ == [2, 3]
 ```
 
-```
 In these cases one does have to use the keywords [[map]] or [[each]] or wrap the operator into it a [[closure]]:
 ```
 

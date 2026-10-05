@@ -24,7 +24,8 @@ x="bye" # error: variable was immutable
 ```
 
 Both properties can be combined with the `constant` keyword or with the [[:=]] sigil:
-```
+```text
+# fails on purpose: the errors it shows
 constant x = "hello"
 x := "hello" # ok redundant redeclaration
 x+="ok" # error: immutable value
@@ -56,7 +57,8 @@ let x=2 # error
 
 Immutable lists are equivalent to **tuples** in other languages and can be defined as such:
 
-```
+```text
+# not yet: immutable / tuple declarations
 immutable a=(1,2,3)
 const b=(1,2,3)
 tuple c(1,2,3)
@@ -86,7 +88,8 @@ print x
 
 The following are identical:
 
-```
+```text
+# sketch: alternative mutating calls
 x.uppercase!
 uppercase x!
 uppercase! x

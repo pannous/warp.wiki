@@ -16,7 +16,7 @@ However for the majority of use cases we argue that Rust is overkill in a not fl
 Corollary: Syntax matters.
 
 Anyone with a half decent taste must be repelled by code such as the following:
-```
+```rust
 impl<T> Debug for List<T> {
     fn fmt(&self, _: &mut Formatter<'_>) -> Result<(), std::fmt::Error> {
         todo!()
@@ -31,7 +31,7 @@ Similar `std::fmt::` either you provide clear Error handling as first class citi
 
 This pattern of horrid verbosity seems to be the leitmotif of Rust
 even without remembering to set `export RUST_BACKTRACE=short` the stacktraces (or 'stack backtraces' as Rust funnily coins them) are just …
-```
+```text
 stack backtrace:
 0:        0x10065bafc - std::backtrace_rs::backtrace::libunwind::trace::hfb13038f037c000a
    at /rustc/a15f484b918a4533ad633ea903ccce82910af342/library/std/src/../../backtrace/src/backtrace/libunwind.rs:90:5

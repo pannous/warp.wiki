@@ -7,7 +7,8 @@ There is a historic reason why strings are denoted with double-quotes: "example"
 
 **Literals** are strings without quotes. They occur where no code is expected, after auto-quoting keywords and
 functions:
-```
+```text
+# sketch: import forms
 import "test.h"
 import test.h
 import graphics

@@ -18,7 +18,8 @@ In key-pairs the key is always a symbol, in true pairs it can be any object.
 In the [[node]] representation, the key is just the name string of the key node, unless the key also has children, in
 which case the the child is the key. This is useful for complex [[matching]] :
 
-```
+```text
+# sketch
 switch x:
  x > 1 : 
 

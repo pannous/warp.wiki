@@ -132,7 +132,8 @@ potence / logical and / logical not
 
 # allow binary ops as unary
 
-```
+```text
+# todo ideas
 ø + 1 == +1 == 1
 /7 = 1/7
 ```
@@ -176,7 +177,7 @@ Currently [[Angle]] is a compiled language. The (optional!) runtime does contain
 implementation) sharing the same parse -> analyze pipeline. All dynamic calls should probably be passed through that
 eval mechanism.
 
-```
+```text
 getstatic java/lang/System/out Ljava/io/PrintStream;
 invokevirtual java/io/PrintStream/println(F)V
 ```

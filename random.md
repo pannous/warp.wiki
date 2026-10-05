@@ -11,7 +11,8 @@ time.output? false
 Are not all input functions random? No, in some cases, some stability can be assumed on the input.
 
 [[Todo]] Pure functions can/cannot[[?]] be tainted by io arguments
-```
+```text
+# sketch
 square:=x*x # pure
 square random # pure: random is only invoked once as argument
 vs

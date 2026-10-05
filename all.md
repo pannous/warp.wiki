@@ -8,7 +8,8 @@ The `all` keyword is a destructor, splicing a list into its items.
 It is usually not needed: 
 
 All functions are automatically [[broadcasting]] on lists and pair values:
-```
+```text
+# not yet: run `…` shell commands
 square number=number*number
 square [1 2 3] == [1 4 9]
 
@@ -20,7 +21,8 @@ delete files in ls /   # 🧐
 
 In some cases the destructor `all` can differentiate between function signatures:
 
-```
+```text
+# not yet: printf, print dispatching on a list
 print numbers = print "one at a time please"
 print number  = printf("%d",d)
 

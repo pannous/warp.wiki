@@ -19,7 +19,8 @@ Many [[border-case]]s might be ill defined:
 
 Problematic is the [[ambiguity]] in mixing 'and', comma and other operators
 
-```
+```text
+# two readings of one expression
 x, y == a, b 
 x, (y == a) , b   
 ```

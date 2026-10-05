@@ -1,12 +1,14 @@
 as in [[julia]] and [[math]], a number next to an object means multiplication:
 
-```
+```text
+# x stands for any variable
 3x == 3*x
 ```
 
 we have a problem with [[significant whitespace]] though:
 
-```
+```text
+# x stands for any variable
 3 x == [3 x]
 ```
 
@@ -17,7 +19,7 @@ this should be a typical case of [[ambiguity]] handled by the compiler by asking
 since the first case is unambivalent it works out of the box and is especially useful for [[unit]]s:
 
 ```
-3km+10m = 3010 meters
+3km+10m == 3010 meters
 ```
 
 ## Runs today (warp)

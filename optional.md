@@ -15,7 +15,8 @@ class car{
 Semantically optional types (should) always belong to variables or parameters: It makes sense that someone is maybe a person, but less so to say that someone is a "maybe-person".
 
 Fields can be made required in function declarations via `with` [[keyword]] or nested [[schemas]]:
-```
+```text
+# not yet: of … with definitions
 age of car with year = car.year
 age of car{year} = car.year
 ```
@@ -29,12 +30,14 @@ The [[untyped]] variant would just be
 Relying on deep [[accessor]] [[indexing]] 
 
 make optionally as `unknown` default but enable way to specify the requirement of fields:
-```
+```text
+# sketch
 to get movie time of user with name and zip:...
 to place order for user with last name and address:...
 ```
 Julia style
-```
+```text
+# sketch
 movie-time (user:{name, address: zip} ) = ...
 ```
 

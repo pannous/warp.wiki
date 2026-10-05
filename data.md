@@ -1,7 +1,8 @@
 **Data** is unevaluated content never meant to run (vocabulary: [[charged]]): a data file, `data e` in a program,
 and plain words ([[symbol]]s). Angle usually uses the [wasp](https://github.com/pannous/) data format:
 
-```
+```text
+# … stands for more fields
 person{name="Joe"}
 person{name:"Joe" number:12345 address:{street=…}}
 ```

@@ -6,7 +6,8 @@ square 2|root = root(square(2))
 ```
 
 It is essentially the same as the dot notation in object oriented languages
-```
+```text
+# sketch: square is no builtin
 2.square().root()
 
 2.square.root # if () are optional

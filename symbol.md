@@ -43,7 +43,8 @@ All words on the left hand side of [[assignment]]s are treated as [[symbol]]s:
 
 What is the point of providing arguments, when unbound external symbols are resolved
 
-```
+```text
+# not yet: parameters fed from same-named locals
 x y z := y*y+u
 x(y=2,u=3) # 7
 y=2,u=3;x() # 7

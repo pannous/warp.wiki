@@ -8,7 +8,8 @@ see [[type inference]]
 
 Merge the concept of type and variable (name) in simple functions:
 
-```angle
+```text
+# not yet: English definitions (To …:)
 To assign a photo to a contact:
 contact.image = photo
 ```
@@ -86,7 +87,8 @@ fn value_in_cents(coin: Coin) -> u8 {
 }
 ```
 
-```angle
+```text
+# not yet: match on enum cases
 to get value of coin in cents:
     match coin {
         Penny : 1

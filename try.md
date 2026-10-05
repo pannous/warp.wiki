@@ -14,7 +14,7 @@ calling e.g. `item.count` without [[elvis]] operator `.?` activates the throwing
 
 
 Instead of 
-```
+```swift
         guard item.count > 0 else {
             throw VendingMachineError.outOfStock
         }
