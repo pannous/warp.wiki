@@ -100,6 +100,9 @@ w!             // 9
 * **Effectful getters:** a charged field or zero-parameter definition whose body has effects (`{id := next_id()}`,
   `now`) is allowed but gets a got-it warning at the definition: "id runs next_id() at every read; write id = … for
   one value". Pure bodies get none: for a pure expression the timing cannot be observed (wasp's [[effects]]).
+* **Needless charging:** a charged field or zero-parameter definition whose body is pure and reads only constants
+  (`area := 3*4`) is computed once (folding, below) and gets a got-it note at the definition: "area never changes:
+  write area = 3*4".
 
 ### Precomputed and precompiled paths
 
