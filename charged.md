@@ -1,7 +1,7 @@
 # Charged and uncharged: when code runs
 
 [[Code]] is [[data]] that is charged: it carries code that fires later. This page is the specification of *when* an
-expression is evaluated. Where another page ([[evaluation]], [[assignment]], [[quote]], [[data]], [[code]],
+expression is evaluated. Where another page ([[evaluation]], [[assignment]], [[literal]], [[data]], [[code]],
 [[block]], [[full-evaluation]]) disagrees, this page wins.
 
 Goal: as general as lisp (code is data, data can be run, functions can take unevaluated arguments), and as foolproof
@@ -24,7 +24,7 @@ Every page of this wiki uses these words in this sense:
 | **group** | `( … )`: evaluated on the spot |
 | **[[symbol]]** | an unknown word on its own: `red` |
 | **`!` / `!!`** | run a block once / fully, including nested blocks ([[full-evaluation]]) |
-| **[[quote]]** | text taken literally: strings, templates, literal arguments (`import graphics`) |
+| **[[literal]]** | text taken literally: strings, templates, literal arguments (`import graphics`) |
 
 ## 1. Default: programs are code, data files are data
 
@@ -128,7 +128,7 @@ Two words for two intentions:
 * **data** is never meant to run: the prefix `data expr` (`data [cube 3]`), and plain words (section 1). `!` on data
   is allowed but gets a got-it warning ("running data as code").
 
-Both are unevaluated Nodes; the difference is the intention, which decides the warnings. The word `quote` is not used.
+Both are unevaluated Nodes; the difference is the intention, which decides the warnings. The word `quote` is not used ([[quote]] redirects here).
 
 ### `{}` is data by default
 
@@ -137,7 +137,7 @@ Both are unevaluated Nodes; the difference is the intention, which decides the w
 * `key: value` entries are uncharged (a literal or a plain word is simply that value or symbol);
 * `key = value` entries are values, evaluated now; `key := value` entries are charged (getters);
 * statements make a block: `x = {1+2}` is the block `1+2` (`x!` → 3), while the group `(1+2)` is evaluated on the
-  spot ([[quote]]: "blocks are passed around lazily, groups get evaluated on the spot");
+  spot (blocks are passed around lazily, groups get evaluated on the spot);
 * control flow takes blocks as `block` parameters (section 5): `if c {…}`, `while c {…}`, `for x in xs {…}` and
   `def f {…}` run their block when they decide to, so they need no special rule.
 

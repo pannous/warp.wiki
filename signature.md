@@ -32,4 +32,4 @@ Note that the keywords `as` and `return` in
 `to add number to number... returns number`
 Act differently to how the would act in a function body:
 Here `as` is the [[cast]] operator and [[return]] does control flow.
-In a sense the triple dot [[quote]]s these keywords.
+In a sense the triple dot takes these keywords as [[literal]]s.
