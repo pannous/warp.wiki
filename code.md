@@ -8,10 +8,10 @@
 Code is Data that is charged.
 
 Charging depends on assignment:  
-`f : now` # uncharged: the expression `now` as data, evaluated only by `f!` (or fully by `f!!`)  
-`f := now` # deferred: evaluated at every use of f  
-`def f(): now()` # deferred definition (def = deferred): evaluated at every call, like Python  
-`f = now` # charged: evaluated now, once  
+`f : now` # uncharged: the block `now`, run only by `f!` (or fully by `f!!`)  
+`f := now` # charged: evaluated at every use of f  
+`def f(): now()` # charged definition (def = deferred): evaluated at every call, like Python  
+`f = now` # a value: evaluated now, once  
   
 See [[charged]] for the specification.
 
