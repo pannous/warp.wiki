@@ -63,6 +63,27 @@ w!             // 16
   `now`) is allowed but gets a got-it warning at the definition: "id runs next_id() at every read; write id = … for
   one value". Pure bodies get none: for a pure expression the timing cannot be observed (wasp's [[effects]]).
 
+### Precomputed and precompiled paths
+
+"Every call" is the *meaning*, not the machine code. The compiler may compute anything earlier whenever no program
+can tell the difference, that is for every [[pure]] part whose inputs are known:
+
+* **Constant calls are folded:** a pure call with constant arguments is computed at compile time and replaced by its
+  value (`def fib(n): …; fib(10)` compiles to `55`) ✅ for constant expressions today.
+* **Constant free variables are folded:** a free variable that is never reassigned after the definition (no
+  late binding can be observed) is inlined as its value; a variable that is reassigned stays a read at call time.
+* **Invariant parts are hoisted:** inside a body, a pure subexpression that depends on neither the parameters nor a
+  reassigned variable is computed once (at compile time, or at the first call), not at every call.
+* **Pure functions may be memoized:** results of a pure function may be cached per argument (`fib` without
+  exponential blow-up), at the compiler's discretion or on request.
+* **Specialized paths:** a call with some constant arguments may get its own precompiled variant (partial
+  evaluation), e.g. `power(x, 3)` → `x*x*x`.
+* **Never precomputed:** anything with effects (I/O, `now`, `random`, mutation, task operations) and every read of a
+  variable that is reassigned; these run at every call, in order.
+
+So `def` is Python's semantics with a compiler's speed: the observable behaviour is per call, the work is done as
+early as purity allows. The same applies to `:=` and to deferred object fields.
+
 ## 4. Uncharged data inside programs
 
 Three ways, one meaning: an unevaluated Node of type `quote`.
