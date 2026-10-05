@@ -25,19 +25,54 @@ download finishes:` for `go download(url)`) runs at once, the task being done; a
 (`on download.stop : …`) never runs and `stop job` / `job.stop()` have nothing to stop: both are warnings (errors under
 `use strict`).
 
-Real threads (warp, 2026-10-04, user decision; design in notes/threads.md): `go f(x)` of a function that takes and
-gives Ints runs f on its own thread, in a fresh instance of the program, so `a = go f(1000); b = go f(1000)` overlap.
-Values are copied, never shared: the arguments are copied into the task and the result is copied back by `await`
-(or by using the task as its value). The task sees the program's initial variables, not later changes of the caller,
-and an error inside the task is the error of `await` (`task f: index out of range`). A task nobody awaits still
-finishes before the program ends. Numbers, texts, characters and lists of them cross; `stop job`, `pause job` and
-`resume job` control a running task (awaiting a stopped one is the error `task f: task stopped`). Functions taking a
-function still run where they are started. `try await job else …` catches a task's failure, and `once job finishes:` /
-`on job.stop:` run at the first statement that sees the event. In the browser tasks run on Workers too (the playground
-isolates itself for shared memory); pausing a task works natively only.
+Real threads (warp, 2026-10-04, user decision; design in notes/threads.md): `go f(x)` runs f on its own thread, in a
+fresh instance of the program, so two tasks overlap:
 
-Shared arrays are the one thing tasks share: `shared hits = int[1]` makes Ints every task reaches, `go count(hits)`
-passes the same array, and `hits#1 += 1` adds atomically, so two tasks counting to 1000 each leave 2000 (P44).
+```wasp
+f(ms) := { sleep(ms); ms }
+a = go f(200)
+b = go f(200)
+a + b
+```
+
+Values are copied, never shared: the arguments are copied into the task and the result is copied back by `await` (or
+by using the task as its value). The task sees the program's initial variables, not later changes of the caller, and
+an error inside the task is the error of `await` (`task f: index out of range`), which `try` catches. A task nobody
+awaits still finishes before the program ends. Numbers, texts, characters, lists and functions (with what they
+capture) cross; an exact number beyond the 63-bit integers (a ratio like `1.5`, a big integer) is a clear error for now:
+
+```wasp
+shout = s => s + "!"
+apply(g, v) := g(v)
+await go apply(shout, "hey")
+```
+
+`stop job`, `pause job` and `resume job` control a running task; awaiting a stopped one is the error
+`task f: task stopped`. A task pauses where a loop starts, natively and in the browser:
+
+```wasp
+spin(n) := { i = 0; while i < n { i += 1 }; i }
+job = go spin(3000000)
+pause job
+resume job
+await job
+```
+
+`once job finishes:` and `on job.stop:` run at the first statement that sees the event. In the browser tasks run on
+Workers (the playground isolates itself for shared memory).
+
+Shared arrays are the one thing tasks share (P44): `shared hits = int[1]` makes Ints every task reaches (`float[n]`
+makes floats), `go count(hits)` passes the same array, and `hits#1 += 1` adds atomically:
+
+```wasp
+shared hits = int[1]
+count(xs) := { for i in 0..1000 { xs#1 += 1 }; 0 }
+a = go count(hits)
+b = go count(hits)
+await a
+await b
+hits#1
+```
 
 The `go` keyword implicitly creates [[signal]] handlers which can be listened to via [[once]] etc:
 ```

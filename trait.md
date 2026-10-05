@@ -88,4 +88,26 @@ smallest([dot(3) dot(1)])   // compile error: dot is not Comparable: … needs c
 
 A trait may give an operation a default body: `trait shape{area; describe(s) := area(s) * 2}`.
 
-Not yet: a Printable trait for text forms.
+## Printable
+
+A type gives its own text by defining `text` for itself (P31): `as text`, `str`, `text`, `print` and an interpolation
+hole all call it; every other value keeps its own text.
+
+```wasp
+class person{name:text}
+text(p:person) := "P " + p.name
+x = person{name:"a"}
+"is \(x)"
+```
+
+## Iterable
+
+A type defining `iterate` for itself is walked by `for x in b` and searched by `x in b`, through the list it gives:
+
+```wasp
+class bag{a:int b:int}
+iterate(g:bag) := [g.a, g.b]
+s = 0
+for x in bag(3, 4) { s += x }
+s
+```
