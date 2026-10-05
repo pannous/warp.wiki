@@ -53,3 +53,15 @@ test()
 
 Todo:  shall event listeners be registrable post-hoc? that is should they semantically be pre inserted before the code by the compiler?
 The rational behind this is that events might be over before the listeners are properly registered
+
+## Variable listeners (warp)
+
+`once cond {…}` runs its block the first time the condition holds after a write of a variable it reads;
+`whenever cond {…}` every time. The checks follow each later write, loops included:
+
+```wasp
+x = 1
+once x == 5 { print "halfway" }
+for i in 1..10 { x = i }
+x
+```

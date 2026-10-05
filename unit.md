@@ -18,3 +18,19 @@ since the first case is unambivalent it works out of the box and is especially u
 
 ```
 3km+10m = 3010 meters
+```
+
+## Runs today (warp)
+
+A quantity is a number with a unit, written glued (`3km`) or spaced with the short or long name (`3010 meters`).
+A unit after an expression belongs to its last amount, so it binds tighter than a comparison; `in` converts:
+
+```wasp
+3km + 10m == 3010 meters
+```
+
+```wasp
+90 minutes in hours
+```
+
+A variable or parameter named like a unit is the variable: `meters = 5; meters + 1` is 6, `s => s + 1` takes s.

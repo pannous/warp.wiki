@@ -64,3 +64,21 @@ https://fennel-lang.org/tutorial#tables
 https://janet-lang.org/docs/data_structures/structs.html
 
 
+
+## Maps in warp
+
+A map is written with braces; its text is "{a:1 b:2}" in `str`, `print` and interpolation:
+
+```wasp
+m = {a:1, b:{c:2, d:3}}
+print m
+```
+
+A map variable built by its own entries (`m = {}`, then `m[k] = v` with name keys) is a hash table: setting and
+finding an entry take constant time, so millions of keys are fine. Used as a whole value it is the same map:
+
+```wasp
+m = {}
+for i in 0..1000 { m["k\(i)"] = i }
+m["k999"] + count(m)
+```

@@ -50,3 +50,16 @@ for (it>2) in [1,2,3,4] : print it
 ```
 for (even number) in [1,2,3,4] : print it 
 ```
+
+## Runs today (warp)
+
+In `for x in xs` the variable is also `it`; a block or lambda inside the body keeps its own `it`.
+`print name in text` prints each item, as `for name in text: print it`:
+
+```wasp
+for word in ["a", "b"]: print it
+```
+
+```wasp
+print chars in "hey"
+```

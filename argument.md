@@ -33,3 +33,19 @@ call person {name:"Dick"} //  compile error: missing argument field phone
 default values are allowed on all parameters.
 
 Angle seeks to encourage point-free (“argument-less”) tacit programming, especially by automatic [[broadcasting]] but also by (inverse) function [[composition]] via [[and]] & [[pipe]].
+
+## Named arguments (warp, decision P37)
+
+A call may name its arguments, in any order; a name may also set a free variable of the function's body:
+
+```wasp
+f(a, b) := a - b
+f(b=1, a=10)
+```
+
+```wasp
+f y := y*y + v
+f(y=2, v=3)
+```
+
+A missing argument stays an error: a local variable of the same name is not taken implicitly (see [[gap-filling]]).
