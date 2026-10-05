@@ -181,17 +181,23 @@ Explicit `as i64` values still wrap and are not exported yet. Details in `notes/
 (`test_proof_model_matches_unbounded_int`, `tests/test_law.rs`)
 
 ### Closures capturing loop variables
-**Python, JS `var`, Go < 1.22**: `[lambda: i for i in range(3)]` → all return *2*  
-Warp: functions capture the outer variables they read by value, at the point of definition:
-`x=1;f(y):=x+y;x=5;f(1)` → `2`; a function defined in a loop sees that iteration's value:
-`x=0;r=0;i=0;while i<3 { i+=1; x=i; f(y):=x+y; x=100; r+=f(0) }; r` → `6` (by reference: 300).
-Captured lists and texts work too: `xs=(1 2 3);f(i):=xs#i;f(2)` → `2`.
-(`test_closures_capture_values`, `test_closures_in_loop_capture_each_iteration`)  
-Decision: capture by value at definition time, matching DESIGN.md "immutable local bindings"; a name bound to a function is
-its latest definition (functions are not yet first-class values).
-(alternatives: capture by reference, as wiki/assignment.md sketches for `z := y*y` re-evaluating with the current `y`, which
-reintroduces this footgun; or no capture at all, the old behaviour.)
-Implementation: each captured variable gets a WASM global per function, set where the function is defined.
+**Python, JS `var`, Go < 1.22**: `[lambda: i for i in range(3)]` → all return *2*
+Warp: free variables are read at call time (Python's late binding, [[charged]] §3). A free variable that **changes**
+after the definition must be declared `global` in the reading function (or `nonlocal` in a nested def); otherwise the
+change is a compile error where a later call would see it:
+`x=1;f(y):=x+y;x=5;f(1)` → error "f reads x … declare `global x` in f"; with `global x=1;f(y):=x+y;x=5;f(1)` → `6`.
+A free variable that never changes needs no declaration: `x=1;f(y):=x+y;f(1)` → `2`. Lists and texts work the same
+(`xs=(1 2 3);f(i):=xs#i;f(2)` → `2`); mutating them after the def also needs `global`.
+Loop variables need no declaration: a function created inside a loop captures that iteration's value, so the classic
+footgun does not apply:
+`fs = []; for i in 0..3 { fs.add(x => x + i) }; fs#1(0), fs#2(0), fs#3(0)` → `0, 1, 2` (Python: 2, 2, 2);
+`x=0;r=0;i=0;while i<3 { i+=1; x=i; f(y):=x+y; x=100; r+=f(0) }; r` → `6` (shared late binding without per-iteration: 300).
+(`test_closures_capture_values`, `test_closures_in_loop_capture_each_iteration`, `tests/functions/test_late_binding.rs`)
+Decision: late binding with an explicit `global`/`nonlocal` for any free variable that changes after the definition
+([[charged]] §3, revising the earlier capture-by-value D7/#33); loop variables are captured per iteration so this
+footgun stays closed. Default arguments stay evaluated per call (see Mutable default arguments below).
+(alternatives: silent late binding like Python — the loop footgun returns; snapshotting free variables with no
+`global` path — hides dependency on later state; no capture at all.)
 
 ### Mutable default arguments
 **Python**: `def f(a=[]): a.append(1); return a` → second call returns *[1, 1]*  
