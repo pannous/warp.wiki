@@ -79,7 +79,11 @@ w!             // 9
   definition must be declared: `y=3; def z(): y*y; y=4; z()` is a compile error at `y=4`: "z reads y (line 1):
   declare `global y` in z to read its current value, or pass y as a parameter". With
   `y=3; def z(): global y; y*y; y=4; z()` → 16. Details:
+  * a change counts only where a later call can see it: a call in a later statement, or a loop that both changes
+    the variable and calls the function (`x=1; inc:={x+1}; x=inc(); x` is 2, no error);
   * a free variable that is never reassigned needs no declaration (it is a constant, see below);
+  * `global` may stand on either side: in the reading function (`def z(): global y; …`) or on the variable at the
+    main level (`global limit = 10; def ok(x){x < limit}`), which makes it shared for every function;
   * in-place mutation counts as a change (`xs.add(1)` for a list z reads);
   * a variable of an enclosing function is declared `nonlocal y` (Python);
   * `global y` marks z as reading shared state: z is not [[pure]], so it is neither folded nor memoized.
