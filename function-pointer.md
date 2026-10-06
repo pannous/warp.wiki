@@ -1,8 +1,6 @@
 Functions in Angle are [[charged]], like in ruby/[[crystal]]:  
 :warning: **Functions are invoked without parentheses!**
-Not yet: `now` is evaluated at compile time only, so this getter is a loud error until `now` reads the clock at run
-time (`clock()` does: `t := clock()` reads it at every use).
-```text
+```
 time := now
 time # prints 2020-11-11|11:00.12 or similar
 time # prints 2020-11-11|11:00.13 or similar
