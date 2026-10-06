@@ -696,9 +696,10 @@ is designed but not implemented. Each entry names the intended resolution. Entri
 
 ## Events, signals and channels (not yet)
 
-### 🐞 Removing a listener that does not exist
-Warp today: `remove h from listeners of tick` (no `h`) → `Error("wasm trap: cast failure")`.  
-Intended: a compile error "h is no named listener of tick".
+### Removing a listener that does not exist
+**Warp (solved):** `remove h from listeners of tick` (or `remove h from tick`) where h is no handler of tick is the compile
+error "h is no named listener of tick". `listeners of tick` is the list of its handlers' places, so any handler, also an
+unnamed one, is removed by its place (`remove 2 from listeners of tick`); a removed place does nothing.
 
 ### "The" length of a string
 There is no single right answer (bytes, UTF-16 units, codepoints, grapheme clusters), segmentation changes with Unicode versions,
