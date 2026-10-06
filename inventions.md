@@ -20,7 +20,8 @@ As in other languages, class types are capitalized (not just by convention)
 
 (In cases of ambiguity) one can explicitly access types as such:
 
-```angle
+```text
+# sketch: needs an image and a Photo type in context
 image.kind = Photo
 image.kind = photo type
 image.kind = type of photo

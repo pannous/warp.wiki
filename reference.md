@@ -20,14 +20,16 @@ This concept is WIP and subject to changing.
 
 Ephemeral examples of a cyclic graph:
 
-```
+```text
+# sketch: references are not implemented yet (card wiki-references)
 a {
 	b
 	c { parent=$a }
 }
 ```
 
-```
+```text
+# sketch: references are not implemented yet (card wiki-references)
 a[id=1]{
 	b
 	c { parent=$1 }
