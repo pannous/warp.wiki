@@ -58,7 +58,30 @@ The rational behind this is that events might be over before the listeners are p
 ## Variable listeners (warp)
 
 `once cond {…}` runs its block the first time the condition holds after a write of a variable it reads;
-`whenever cond {…}` every time. The checks follow each later write, loops included:
+`whenever cond {…}` each time the condition becomes true (P156: an edge, like an interrupt line; a write while it
+already holds does not run it again). The checks follow each later write, loops included.
+
+What to write for the other behaviours (each checked with `warp eval`):
+
+| you want | write | with `x = 6; x = 7; x = 7; x = 3; x = 8` |
+|---|---|---|
+| each time the condition becomes true | `whenever x > 5 {…}` | runs 2 times (6, 8) |
+| at every change while it holds | `on change x { if x > 5 {…} }` | 3 times (6, 7, 8) |
+| at every write while it holds | `on set x { if x > 5 {…} }` | 4 times (6, 7, 7, 8) |
+| repeatedly, as long as it holds | `on every 1 second { if x > 5 {…} }` (a timer), or a loop `while x > 5 {…}` | |
+
+```wasp
+x = 0
+n = 0
+whenever x > 5 { n += 1 }
+x = 6
+x = 7
+x = 3
+x = 8
+n
+```
+
+
 
 ```wasp
 x = 1

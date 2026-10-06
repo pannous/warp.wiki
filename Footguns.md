@@ -65,6 +65,21 @@ with its error: `go { 1/0 }; sleep(50 ms); 0` → `Error("task go block 1: divid
 Warp: `on interrupt {…}` is ordinary code, run at the program's next check point (a loop start, a sleep cut short),
 never in the middle of a statement (`tests/control/test_system_signals.rs`).
 
+### Level or edge: when does a condition watcher run?
+**Watchers that fire at every write while the condition holds** spam their handler, also for writes that changed
+nothing  
+Warp: `whenever cond {…}` runs each time the condition becomes true (P156, decided 2026-10-06):
+`x = 0; n = 0; whenever x > 5 { n += 1 }; x = 6; x = 7; x = 3; x = 8; n` → `2`; also inside functions, as a named
+listener and on `shared` values (`test_event_footguns.rs`). The other behaviours have their own forms:
+What to write for the other behaviours (each checked with `warp eval`):
+
+| you want | write | with `x = 6; x = 7; x = 7; x = 3; x = 8` |
+|---|---|---|
+| each time the condition becomes true | `whenever x > 5 {…}` | runs 2 times (6, 8) |
+| at every change while it holds | `on change x { if x > 5 {…} }` | 3 times (6, 7, 8) |
+| at every write while it holds | `on set x { if x > 5 {…} }` | 4 times (6, 7, 7, 8) |
+| repeatedly, as long as it holds | `on every 1 second { if x > 5 {…} }` (a timer), or a loop `while x > 5 {…}` | |
+
 ### Signals: hidden and conditional dependencies
 **Solid**: a read after an `if` or inside a helper is not tracked until it runs once; **Vue**: a destructured ref loses
 reactivity  
@@ -672,13 +687,6 @@ Intended: a compile error "h is no named listener of tick".
 Warp today: `n = 0; for i in 1 to 100 { on tick { n += 1 } }; raise tick; n` → `100`, silently (a handler in a block
 subscribes each time the block runs, by design).  
 Intended: a got-it note at compile time that a handler inside a loop subscribes once per pass.
-
-### `whenever` runs at every write while true
-**Level vs edge triggers**: a condition watcher fires at every write while it holds, also for a write that changed
-nothing  
-Warp today: `x = 0; whenever x > 5 { print "big" }; x = 6; x = 7; x = 3; x = 8` prints `big` three times;
-`a = 0; b = 0; whenever a + b == 1 {…}; a = 1; b = 0` runs twice.  
-Open question (Interviewer): keep "at each write while it holds", or "each time it becomes true" (an edge).
 
 ### Coalesced signals
 **Unix**: two SIGCHLD before the handler runs → *one handler call*  
