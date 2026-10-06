@@ -65,7 +65,7 @@ However the english variants or mathematical signs are usually prefered.
 
 Keywords that resolve to operators depending on context:
 
-```
+```text
 is in of to from sub super
 ```
 
