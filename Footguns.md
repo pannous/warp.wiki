@@ -315,8 +315,11 @@ its value; `[4]` stays a list. Not yet: `()` parses as ø, so `a=();a.add(1)` is
 
 ### Data races
 **C, C++, Go, Java**: two threads incrementing a shared counter → *lost updates*  
-Warp: currently vacuous: generated modules are single threaded and share no memory. The plan keeps it that way: parallelism
-is only inferred for code proved pure ([DESIGN.md → Cautions](DESIGN.md#cautions)).
+Warp: tasks (`go f(x)`, `go { … }`) run on real threads, but each in its own instance with copies of its inputs
+([[thread]], P33): two tasks never write the same variable. What tasks share must be declared `shared` (a value,
+`shared n = 0`, P106, or an array, `shared xs = int[8]`, P44), and every write to it is atomic in the host, so
+`n += 1` from two tasks never loses an update (`test_shared_values`). Parallelism beyond that is only inferred for code
+proved pure ([DESIGN.md → Cautions](DESIGN.md#cautions)).
 
 ### String comparison
 **Java**: `new String("abc") == "abc"` → *false*; **Python**: `a is b` works for `256` but not `257`; **JS**: `[1,2]==[1,2]` → *false*  
