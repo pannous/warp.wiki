@@ -126,6 +126,15 @@ Warp: a handler in a block subscribes each time the block runs (by design); in a
 `n = 0; for i in 1 to 100 { on tick { n += 1 } }; emit tick; n` → `100`, with "a handler in a loop subscribes once per
 pass: each emit tick runs all of them; subscribe before the loop unless that is meant".
 
+### Channels: deadlocks, closing, ranging
+**Go**: "all goroutines are asleep - deadlock!", send on a closed channel panics, closing twice panics, `range ch`
+over a channel nobody closes hangs  
+Warp (P155, native build): `ch = channel(); go { ch.send(42) }; ch.receive()` → `42`; `for v in ch {…}` receives
+until the sender's `ch.close()`. A receive or send while no task is left to answer is an error naming it
+("ch.receive() waits forever: no task is left to answer it"), a send on a closed channel and a second close are
+errors, tasks still waiting when the program ends stop. `chat = channel "chat"` is the machine-wide channel with the
+same words. The playground says channels inside a program need the native build.
+
 # NOT YET.
 
 ### Integer division
@@ -688,13 +697,6 @@ Intended: a compile error "h is no named listener of tick".
 **Unix**: two SIGCHLD before the handler runs → *one handler call*  
 Warp today: listeners on `shared` values poll at check points: several writes between two check points are one change.  
 Intended: a write counter per shared value, so `on set` sees every write.
-
-### Channels: deadlocks, closing, ranging
-**Go**: "all goroutines are asleep - deadlock!", send on a closed channel panics, closing twice panics, `range ch`
-over a channel nobody closes hangs  
-Warp: channels are being built (P155, notes/channels.md): a receive or send in the program while no task is left to
-answer is an error naming it, a send on a closed channel and a second close are errors, tasks still waiting when the
-program ends stop.
 
 # "Impossible"
 Solvable:
