@@ -5,7 +5,7 @@ In angle they can be symbolic and subject to structural [[matching]]
 They take the same semantics of [[optional]], [[required]], [[constant]] and [[mutable]] as other [[variable]]s:
 
 ```
-to call person{name?, phone number, email?, mutable status} do
+to call person{name?, phone text, email?, mutable status} do
   telephone.dial person.phone
   person.status = called
 ```
