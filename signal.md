@@ -66,3 +66,17 @@ once x == 5 { print "halfway" }
 for i in 1..10 { x = i }
 x
 ```
+
+### Derived signals and change listeners
+
+A `:=` value ([[charged]]) is a derived signal: a listener on it watches the variables its definition reads.
+`on change x {…}` runs after a write that changed the value of `x` (a variable or a `:=` value); `value` is the new value.
+
+```wasp
+price = 3
+count = 2
+total := price * count
+whenever total > 10 { print "big order: " total }
+on change total { print "total is now " value }
+count = 5
+```
