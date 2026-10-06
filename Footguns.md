@@ -135,6 +135,17 @@ until the sender's `ch.close()`. A receive or send while no task is left to answ
 errors, tasks still waiting when the program ends stop. `chat = channel "chat"` is the machine-wide channel with the
 same words. The playground says channels inside a program need the native build.
 
+### Signals: listening to an expression
+**Vue**: `watch(() => b + c, …)` needs a getter, a plain `b + c` is watched once  
+Warp: `on change b + c {…}` watches the expression as a `:=` value of its own:
+`b = 1; c = 2; n = 0; on change b + c { n += 1 }; b = 5; c = 2; b = 7; n` → `2` (`on set b + c` runs at every write).
+
+### Coalesced signals
+**Unix**: two SIGCHLD before the handler runs → *one handler call*  
+Warp: `on set` of a `shared` value runs once per write, also for writes a task made between two polls (each shared
+value counts its writes): `shared n = 0; count = 0; on set n { count += 1 }; job = go { for i in 1 to 5 { n += 1 } };
+await job; sleep(50 ms); count` → `5`. `on change` compares values and still sees the latest one.
+
 # NOT YET.
 
 ### Integer division
@@ -685,21 +696,9 @@ is designed but not implemented. Each entry names the intended resolution. Entri
 
 ## Events, signals and channels (not yet)
 
-### Signals: listening to an expression
-Warp today: `on change b + c {…}` → `Error("undefined variable: on")`. Intended: either watch the expression
-(`on change` of any value) or say "on change needs a variable or a `:=` value; write `total := b + c`".
-
 ### 🐞 Removing a listener that does not exist
 Warp today: `remove h from listeners of tick` (no `h`) → `Error("wasm trap: cast failure")`.  
 Intended: a compile error "h is no named listener of tick".
-
-### Coalesced signals
-**Unix**: two SIGCHLD before the handler runs → *one handler call*  
-Warp today: listeners on `shared` values poll at check points: several writes between two check points are one change.  
-Intended: a write counter per shared value, so `on set` sees every write.
-
-# "Impossible"
-Solvable:
 
 ### "The" length of a string
 There is no single right answer (bytes, UTF-16 units, codepoints, grapheme clusters), segmentation changes with Unicode versions,
