@@ -133,7 +133,7 @@ Warp (P155, native build): `ch = channel(); go { ch.send(42) }; ch.receive()` â†
 until the sender's `ch.close()`. A receive or send while no task is left to answer is an error naming it
 ("ch.receive() waits forever: no task is left to answer it"), a send on a closed channel and a second close are
 errors, tasks still waiting when the program ends stop. `chat = channel "chat"` is the machine-wide channel with the
-same words. The playground says channels inside a program need the native build.
+same words. The playground runs local channels too (SharedArrayBuffer and Atomics.wait between its task Workers).
 
 ### Signals: listening to an expression
 **Vue**: `watch(() => b + c, â€¦)` needs a getter, a plain `b + c` is watched once  
