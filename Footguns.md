@@ -114,6 +114,18 @@ a listener made in a function changes the program's variables and subscribes at 
 **React, Vue**: a fresh object with equal fields counts as a change  
 Warp: `on change` compares by value: `p = {age: 1}; n = 0; on change p { n += 1 }; p = {age: 1}; n` → `0`.
 
+### Events emitting each other forever
+**Any emitter**: `a` handler emits `b`, `b` handler emits `a` → *stack overflow at run time*  
+Warp: handlers that emit each other without a condition are a compile error naming the cycle:
+`on a { emit b }; on b { emit a }; emit a` → "endless emit loop: on a emits b, on b emits a; emit one of them under a
+condition". An emit under `if` or in a `once` handler breaks the cycle.
+
+### Listener leaks
+**Node**: `MaxListenersExceededWarning`; **React**: an effect without cleanup subscribes at every render  
+Warp: a handler in a block subscribes each time the block runs (by design); in a loop it gets a got-it note:
+`n = 0; for i in 1 to 100 { on tick { n += 1 } }; emit tick; n` → `100`, with "a handler in a loop subscribes once per
+pass: each emit tick runs all of them; subscribe before the loop unless that is meant".
+
 # NOT YET.
 
 ### Integer division
@@ -668,20 +680,9 @@ is designed but not implemented. Each entry names the intended resolution. Entri
 Warp today: `on change b + c {…}` → `Error("undefined variable: on")`. Intended: either watch the expression
 (`on change` of any value) or say "on change needs a variable or a `:=` value; write `total := b + c`".
 
-### Events raising each other forever
-**Any emitter**: `a` handler emits `b`, `b` handler emits `a` → *stack overflow at run time*  
-Warp today: `on a { emit b }; on b { emit a }; emit a` → `Error("wasm trap: call stack exhausted")`.  
-Intended: a compile-time error naming the cycle `a → b → a` when the emits are unconditional.
-
 ### 🐞 Removing a listener that does not exist
 Warp today: `remove h from listeners of tick` (no `h`) → `Error("wasm trap: cast failure")`.  
 Intended: a compile error "h is no named listener of tick".
-
-### Listener leaks
-**Node**: `MaxListenersExceededWarning`; **React**: an effect without cleanup subscribes at every render  
-Warp today: `n = 0; for i in 1 to 100 { on tick { n += 1 } }; emit tick; n` → `100`, silently (a handler in a block
-subscribes each time the block runs, by design).  
-Intended: a got-it note at compile time that a handler inside a loop subscribes once per pass.
 
 ### Coalesced signals
 **Unix**: two SIGCHLD before the handler runs → *one handler call*  
