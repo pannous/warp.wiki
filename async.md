@@ -76,6 +76,21 @@ await b
 hits#1
 ```
 
+A block starts as a task too: `go { … }` runs while the program goes on, and the program waits for its tasks before
+it ends. The block gets copies of the variables it reads, as they are when it starts:
+
+```wasp
+def hi: {sleep(1000 ms); print("hi")}
+go {
+  hi()
+}
+print("faster")
+```
+
+prints faster, then hi a second later. `sleep` takes a duration (`sleep 1s`, `sleep(2 seconds)`) or milliseconds.
+`job = go { … }` names the task, `jobs.add(go { … })` collects tasks, and `shared n = 0` is a value every task shares
+(P106), as `shared xs = int[n]` shares an array.
+
 The `go` keyword implicitly creates [[signal]] handlers which can be listened to via [[once]] etc.
 English handlers that name the callee (`once the download finishes`) are **not yet** wired without a prior `go download(...)` bound to a job; use `once job finishes:` / `on job.stop:` on a task value (see examples above):
 

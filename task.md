@@ -1,8 +1,8 @@
 A task object holds the state of [[async]] function calls. Very similar to c# and java [[thread]]s, slightly similar to javascripts broken promises.
 
-```text
-# not yet: job.stop (write stop job)
-job=go download url
+```wasp
+download(url) := { sleep(100); url }
+job = go download("https://example.com")
 job.stop
 ```
 
