@@ -34,8 +34,11 @@ fresh instance of the program, so two tasks overlap:
 f(ms) := { sleep(ms); ms }
 a = go f(200)
 b = go f(200)
-a + b
+await a + await b
 ```
+
+A task can also stand for its value (`a + b`), but then the program waits there without saying so: warp warns
+(`a is used as its value: the program waits for the task here; write await a to say so`), an error under `use strict`.
 
 Values are copied, never shared: the arguments are copied into the task and the result is copied back by `await` (or
 by using the task as its value). The task sees the program's initial variables, not later changes of the caller, and
