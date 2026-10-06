@@ -16,18 +16,18 @@ Every Warp answer below was produced by running the real compiler (`target/debug
 Only entries whose Warp answer was verified are listed here; everything else is under ## Events, signals and channels
 Verified 2026-10-06 with `warp eval` ([[signal]], notes/signals.md, notes/system_signals.md).
 
-### Event raised before its listener exists
+### Event emitted before its listener exists
 **Node**: `emit` in a constructor before the caller's `.on(…)`; **DOM**: `img.onload` set after `img.src` → *the event is missed*  
-Warp: handlers are program-wide, like function definitions: `raise ping; on ping { print "got it" }` prints `got it`.
+Warp: handlers are program-wide, like function definitions: `emit ping; on ping { print "got it" }` prints `got it`.
 
 ### Handlers capturing a loop variable
 **JS `var`**: `for (var i…) el.onclick = () => use(i)` → *every handler sees the last i*  
 Warp: a handler made in a loop keeps its own iteration's variable (P70c):
-`fs = 0; for i in 1 to 3 { on click { fs += i } }; raise click; fs` → `6`.
+`fs = 0; for i in 1 to 3 { on click { fs += i } }; emit click; fs` → `6`.
 
 ### Stale state in handlers
 **React**: a `useEffect` listener reads the state of the render that subscribed it  
-Warp: a handler reads variables when it runs: `x = 1; on ping { print x }; x = 2; raise ping` prints `2`.
+Warp: a handler reads variables when it runs: `x = 1; on ping { print x }; x = 2; emit ping` prints `2`.
 
 ### A listener that writes what it watches
 **Vue**: "Maximum recursive updates exceeded"; **React**: `setState` in an effect on that state → *endless loop*  
@@ -35,7 +35,7 @@ Warp: a listener's own writes do not run it again: `x = 0; on change x { x = x +
 
 ### Removing a listener while the event is dispatched
 **Hand-written emitters** that splice the array they iterate → *the next listener is skipped*  
-Warp: `n = 0; h = on tick { n += 1; remove h from listeners of tick }; on tick { n += 10 }; raise tick; raise tick; n`
+Warp: `n = 0; h = on tick { n += 1; remove h from listeners of tick }; on tick { n += 10 }; emit tick; emit tick; n`
 → `21`: the second listener runs both times.
 
 ### Removing an anonymous listener
@@ -45,20 +45,38 @@ Warp: only a named handler can be removed, by its name: `h = on alarm {…}` …
 
 ### Synchronous or asynchronous dispatch?
 **Node** `emit` and **DOM** `dispatchEvent` are synchronous, promises are not → *code assumes the wrong order*  
-Warp: one rule, synchronous in declaration order: `on e { print "handler" }; print "before"; raise e; print "after"`
-prints `before handler after`. An event raised in a task reaches the program's handlers at its next check point
+Warp: one rule, synchronous in declaration order: `on e { print "handler" }; print "before"; emit e; print "after"`
+prints `before handler after`. An event emitted in a task reaches the program's handlers at its next check point
 (await, loop start, end of the run).
 
 ### A change that is no change
 **Many watchers** fire on every assignment  
 Warp: `on change x` runs only when the value differs (`x = 1; on change x {…}; x = 1; x = 2` runs once); `on set x`
-runs at every write. `once e {…}` runs at the first raise only.
+runs at every write. `once e {…}` runs at the first emit only.
 
-### Unhandled events and failures in async handlers
-**Node**: `emit("error")` without a listener throws; **JS**: a rejected promise nobody awaits → *a warning, or
-nothing*  
-Warp: a `raise` with no handler is the catchable exception (P110); a task failing that nobody awaited ends the run
-with its error: `go { 1/0 }; sleep(50 ms); 0` → `Error("task go block 1: divide by zero")`.
+### Events or errors?
+**Node**: `emit("error")` without a listener throws; **Common Lisp** `signal` vs `error`; one word for both makes adding
+a handler somewhere change what every raise means  
+Warp (P163): `emit alarm{…}` (or `send alarm{…}` without `to`) sends an event: the `on alarm` handlers run and the
+program goes on; an emit nobody handles does nothing. `raise` and `throw` are errors only: `on alarm {…}` never
+catches `raise alarm`, and says so ("`raise alarm` is an error, `emit alarm` sends the event"). `fire`, `trigger`
+and `signal` work as `emit` with a note. A task failing that nobody awaited ends the run with its error:
+`go { 1/0 }; sleep(50 ms); 0` → `Error("task go block 1: divide by zero")`.
+
+### Handlers share one mutable event
+**DOM**: one listener changes the event object, the next sees the change  
+Warp: each handler gets the event as emitted: `seen = 0; on e { event.x = 2 }; on e { seen = event.x }; emit e{x:1}; seen` → `1`.
+
+### A change through a method is not seen
+**Vue 2**: `arr[i] = v` is not reactive; **React**: state mutated in place does not re-render  
+Warp: `x.add(v)` (`append`, `push`, `insert`, `pop`, `remove`) is a write of x:
+`n = 0; x = [1]; on change x { n += 1 }; x.add(2); n` → `1`.
+
+### Misspelled event names
+**Node**: `emitter.on("conect", …)` → *never fires, silently*  
+Warp: `on conect {…}` with nothing emitting conect is a warning, "nothing emits conect, so this handler never runs;
+did you mean connect?", and the handler is dropped. Page and system events (`on click`, `on interrupt`) come from
+outside and stay quiet.
 
 ### What a signal handler may do
 **C/POSIX**: a signal handler may only call async-signal-safe functions (`printf`, `malloc` → *deadlock*)  
@@ -86,6 +104,11 @@ reactivity
 Warp: dependencies are found at compile time, through `:=` values and called functions:
 `g() := x * 2; x = 1; n = 0; whenever g() > 5 { n += 1 }; x = 3; n` → `1`;
 `d := if flag then x else y` follows flag, x and y. A plain copy `y = x` is a value and does not follow x; `y := x` does.
+
+### Signals: derived values and listeners in functions
+Warp: a `:=` value read in a method's argument is its value (`a = 1; b := a * 2; log = []; on change a { log.add([b, a]) }; a = 2; log` → `[[4 2]]`);
+a listener made in a function changes the program's variables and subscribes at every call, loops included
+(`n = 0; watch(s) := on change s { n += 1 }; x = 1; for i in 1 to 3 { watch(x) }; x = 2; n` → `3`).
 
 ### Signals: a new object with the same content
 **React, Vue**: a fresh object with equal fields counts as a change  
@@ -641,42 +664,14 @@ is designed but not implemented. Each entry names the intended resolution. Entri
 
 ## Events, signals and channels (not yet)
 
-### 🐞 A derived value inside a list in a listener stays a name
-Warp today: `a = 1; b := a * 2; log = []; on change a { log.add([b, a]) }; a = 2; log` → `[[b 2]]`
-(outside a listener `[b, a]` is `[2 1]`). Intended: `[[4 2]]`.
-
-### 🐞 A listener made in a function cannot count in a main-level variable
-Warp today: `n = 0; watch(s) := { global n; on change s { n += 1 } }; x = 1; watch(x); x = 2; n` →
-the error "declare it `global n`", which it already is. Intended: `1`.
-
-### 🐞 Subscribing in a loop loses one subscription
-Warp today: `watch(s) := on change s { print "seen" }; x = 1; for i in 1 to 3 { watch(x) }; x = 2` prints `seen`
-twice; three plain calls `watch(x); watch(x); watch(x)` print it three times. Intended: three times.
-
 ### Signals: listening to an expression
 Warp today: `on change b + c {…}` → `Error("undefined variable: on")`. Intended: either watch the expression
 (`on change` of any value) or say "on change needs a variable or a `:=` value; write `total := b + c`".
 
-### 🐞 Handlers share one mutable event
-**DOM**: one listener changes the event object, the next sees the change  
-Warp today: `on e { event.x = 2 }; on e { print event.x }; raise e{x:1}` prints `2`.  
-Intended: each handler gets the raised value (value semantics, as in Aliasing above): prints `1`.
-
-### 🐞 A change through a method is not seen
-**Vue 2**: `arr[i] = v` is not reactive; **React**: state mutated in place does not re-render  
-Warp today: `x = [1]; on change x { print "list changed" }; x.add(2); x` prints nothing.  
-Intended: `x.add(v)` is the write `x = x + [v]`, so the listener runs.
-
-### Misspelled event names
-**Node**: `emitter.on("conect", …)` → *never fires, silently*  
-Warp today: `on conect {…}; raise connect` → `Error("connect")` with no hint, and `on conect` alone is silent.  
-Intended: a note at compile time, "nothing raises conect; did you mean connect?", and the unhandled raise names the
-near handler. Page and system events (`on click`, `on interrupt`) are raised by the host and stay quiet.
-
 ### Events raising each other forever
 **Any emitter**: `a` handler emits `b`, `b` handler emits `a` → *stack overflow at run time*  
-Warp today: `on a { raise b }; on b { raise a }; raise a` → `Error("wasm trap: call stack exhausted")`.  
-Intended: a compile-time error naming the cycle `a → b → a` when the raises are unconditional.
+Warp today: `on a { emit b }; on b { emit a }; emit a` → `Error("wasm trap: call stack exhausted")`.  
+Intended: a compile-time error naming the cycle `a → b → a` when the emits are unconditional.
 
 ### 🐞 Removing a listener that does not exist
 Warp today: `remove h from listeners of tick` (no `h`) → `Error("wasm trap: cast failure")`.  
@@ -684,7 +679,7 @@ Intended: a compile error "h is no named listener of tick".
 
 ### Listener leaks
 **Node**: `MaxListenersExceededWarning`; **React**: an effect without cleanup subscribes at every render  
-Warp today: `n = 0; for i in 1 to 100 { on tick { n += 1 } }; raise tick; n` → `100`, silently (a handler in a block
+Warp today: `n = 0; for i in 1 to 100 { on tick { n += 1 } }; emit tick; n` → `100`, silently (a handler in a block
 subscribes each time the block runs, by design).  
 Intended: a got-it note at compile time that a handler inside a loop subscribes once per pass.
 

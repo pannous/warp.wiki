@@ -1,11 +1,12 @@
-Signals can be broadcasted from any branch of any [[thread]] at any time using `send` `raise` or `throw`.
+Signals can be sent from any branch of any [[thread]] at any time using `emit` (or `send` without `to`); `raise` and
+`throw` are for errors only (P163). `fire`, `trigger` and `signal` work as `emit`, with a note.
 They can be received in multiple locations using the `catch` and `on` keywords.
 Unlike [[error]]s, which are value types, exceptions are special [[signals]] which can only be received higher up in the call stack.
 
 ```
 fun check the surroundings {
   if man nearby: 
-    raise stop the machine!
+    emit stop the machine!
 }
 
 fun main {
@@ -20,10 +21,11 @@ fun main {
 
 Because errors have their own value mechanism, using signals for control flow is encouraged.
 
-By default a signals type is its name which need not be quoted. `raise stop the machine` => `catch stop the machine`
+By default a signals type is its name which need not be quoted. `emit stop the machine` => `on stop the machine`.
+An emit nobody handles does nothing; a `raise` is an error, which `try` catches, never an `on` handler.
 As everything in angle, Signals can be structured data as well, and metadata can be added effortlessly:
 
-`raise stop the machine{ time:now reason:"human in danger!"}`
+`emit stop the machine{ time:now reason:"human in danger!"}`
 
 Signals can also be broadcast outside the application and runtime context, via the `broadcast` function and via well configured repeaters.
 Signals can also be received from outside the application and runtime context, via well configured channel listeners. This functionality is part of the standard library and not of the language abi (except for standardized serialization) and seemingless integration with the above `on` keyword, as well as `when` `before` `after` `during` `once` and `whenever`. (todo)
