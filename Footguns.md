@@ -65,6 +65,17 @@ with its error: `go { 1/0 }; sleep(50 ms); 0` → `Error("task go block 1: divid
 Warp: `on interrupt {…}` is ordinary code, run at the program's next check point (a loop start, a sleep cut short),
 never in the middle of a statement (`tests/control/test_system_signals.rs`).
 
+### Signals: hidden and conditional dependencies
+**Solid**: a read after an `if` or inside a helper is not tracked until it runs once; **Vue**: a destructured ref loses
+reactivity  
+Warp: dependencies are found at compile time, through `:=` values and called functions:
+`g() := x * 2; x = 1; n = 0; whenever g() > 5 { n += 1 }; x = 3; n` → `1`;
+`d := if flag then x else y` follows flag, x and y. A plain copy `y = x` is a value and does not follow x; `y := x` does.
+
+### Signals: a new object with the same content
+**React, Vue**: a fresh object with equal fields counts as a change  
+Warp: `on change` compares by value: `p = {age: 1}; n = 0; on change p { n += 1 }; p = {age: 1}; n` → `0`.
+
 # NOT YET.
 
 ### Integer division
@@ -614,6 +625,22 @@ Footguns Warp still has (verified with the probes above: the Warp answer shown i
 is designed but not implemented. Each entry names the intended resolution. Entries marked 🐞 are plain bugs, not design questions.
 
 ## Events, signals and channels (not yet)
+
+### 🐞 A derived value inside a list in a listener stays a name
+Warp today: `a = 1; b := a * 2; log = []; on change a { log.add([b, a]) }; a = 2; log` → `[[b 2]]`
+(outside a listener `[b, a]` is `[2 1]`). Intended: `[[4 2]]`.
+
+### 🐞 A listener made in a function cannot count in a main-level variable
+Warp today: `n = 0; watch(s) := { global n; on change s { n += 1 } }; x = 1; watch(x); x = 2; n` →
+the error "declare it `global n`", which it already is. Intended: `1`.
+
+### 🐞 Subscribing in a loop loses one subscription
+Warp today: `watch(s) := on change s { print "seen" }; x = 1; for i in 1 to 3 { watch(x) }; x = 2` prints `seen`
+twice; three plain calls `watch(x); watch(x); watch(x)` print it three times. Intended: three times.
+
+### Signals: listening to an expression
+Warp today: `on change b + c {…}` → `Error("undefined variable: on")`. Intended: either watch the expression
+(`on change` of any value) or say "on change needs a variable or a `:=` value; write `total := b + c`".
 
 ### 🐞 Handlers share one mutable event
 **DOM**: one listener changes the event object, the next sees the change  
