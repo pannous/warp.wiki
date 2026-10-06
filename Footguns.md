@@ -13,7 +13,59 @@ Every Warp answer below was produced by running the real compiler (`target/debug
 * `probes/footguns/footguns.sh` evaluates all cases in `probes/footguns/cases.warp`, output in `probes/footguns/results.txt`
 * `tests/probe_footguns.rs` pins the Solved entries as `is!` tests; its `#[ignore = "next"]` tests are the NOT YET entries with a clear intended answer
 
-Only entries whose Warp answer was verified are listed here; everything else is under # NOT YET.
+Only entries whose Warp answer was verified are listed here; everything else is under ## Events, signals and channels
+Verified 2026-10-06 with `warp eval` ([[signal]], notes/signals.md, notes/system_signals.md).
+
+### Event raised before its listener exists
+**Node**: `emit` in a constructor before the caller's `.on(…)`; **DOM**: `img.onload` set after `img.src` → *the event is missed*  
+Warp: handlers are program-wide, like function definitions: `raise ping; on ping { print "got it" }` prints `got it`.
+
+### Handlers capturing a loop variable
+**JS `var`**: `for (var i…) el.onclick = () => use(i)` → *every handler sees the last i*  
+Warp: a handler made in a loop keeps its own iteration's variable (P70c):
+`fs = 0; for i in 1 to 3 { on click { fs += i } }; raise click; fs` → `6`.
+
+### Stale state in handlers
+**React**: a `useEffect` listener reads the state of the render that subscribed it  
+Warp: a handler reads variables when it runs: `x = 1; on ping { print x }; x = 2; raise ping` prints `2`.
+
+### A listener that writes what it watches
+**Vue**: "Maximum recursive updates exceeded"; **React**: `setState` in an effect on that state → *endless loop*  
+Warp: a listener's own writes do not run it again: `x = 0; on change x { x = x + 1 }; x = 1; x` → `2`.
+
+### Removing a listener while the event is dispatched
+**Hand-written emitters** that splice the array they iterate → *the next listener is skipped*  
+Warp: `n = 0; h = on tick { n += 1; remove h from listeners of tick }; on tick { n += 10 }; raise tick; raise tick; n`
+→ `21`: the second listener runs both times.
+
+### Removing an anonymous listener
+**DOM**: `removeEventListener("click", () => f())` or `f.bind(this)` → *removes nothing, silently*  
+Warp: only a named handler can be removed, by its name: `h = on alarm {…}` … `remove h from listeners of alarm`
+(`clear listeners of alarm` removes all).
+
+### Synchronous or asynchronous dispatch?
+**Node** `emit` and **DOM** `dispatchEvent` are synchronous, promises are not → *code assumes the wrong order*  
+Warp: one rule, synchronous in declaration order: `on e { print "handler" }; print "before"; raise e; print "after"`
+prints `before handler after`. An event raised in a task reaches the program's handlers at its next check point
+(await, loop start, end of the run).
+
+### A change that is no change
+**Many watchers** fire on every assignment  
+Warp: `on change x` runs only when the value differs (`x = 1; on change x {…}; x = 1; x = 2` runs once); `on set x`
+runs at every write. `once e {…}` runs at the first raise only.
+
+### Unhandled events and failures in async handlers
+**Node**: `emit("error")` without a listener throws; **JS**: a rejected promise nobody awaits → *a warning, or
+nothing*  
+Warp: a `raise` with no handler is the catchable exception (P110); a task failing that nobody awaited ends the run
+with its error: `go { 1/0 }; sleep(50 ms); 0` → `Error("task go block 1: divide by zero")`.
+
+### What a signal handler may do
+**C/POSIX**: a signal handler may only call async-signal-safe functions (`printf`, `malloc` → *deadlock*)  
+Warp: `on interrupt {…}` is ordinary code, run at the program's next check point (a loop start, a sleep cut short),
+never in the middle of a statement (`tests/control/test_system_signals.rs`).
+
+# NOT YET.
 
 ### Integer division
 **C, Java, Go, Python 2**: `7/2` → *3*  
@@ -560,6 +612,58 @@ Currently all resolved, Except for these that are "impossible" and might be solv
 
 Footguns Warp still has (verified with the probes above: the Warp answer shown is today's output), or where the fix
 is designed but not implemented. Each entry names the intended resolution. Entries marked 🐞 are plain bugs, not design questions.
+
+## Events, signals and channels (not yet)
+
+### 🐞 Handlers share one mutable event
+**DOM**: one listener changes the event object, the next sees the change  
+Warp today: `on e { event.x = 2 }; on e { print event.x }; raise e{x:1}` prints `2`.  
+Intended: each handler gets the raised value (value semantics, as in Aliasing above): prints `1`.
+
+### 🐞 A change through a method is not seen
+**Vue 2**: `arr[i] = v` is not reactive; **React**: state mutated in place does not re-render  
+Warp today: `x = [1]; on change x { print "list changed" }; x.add(2); x` prints nothing.  
+Intended: `x.add(v)` is the write `x = x + [v]`, so the listener runs.
+
+### Misspelled event names
+**Node**: `emitter.on("conect", …)` → *never fires, silently*  
+Warp today: `on conect {…}; raise connect` → `Error("connect")` with no hint, and `on conect` alone is silent.  
+Intended: a note at compile time, "nothing raises conect; did you mean connect?", and the unhandled raise names the
+near handler. Page and system events (`on click`, `on interrupt`) are raised by the host and stay quiet.
+
+### Events raising each other forever
+**Any emitter**: `a` handler emits `b`, `b` handler emits `a` → *stack overflow at run time*  
+Warp today: `on a { raise b }; on b { raise a }; raise a` → `Error("wasm trap: call stack exhausted")`.  
+Intended: a compile-time error naming the cycle `a → b → a` when the raises are unconditional.
+
+### 🐞 Removing a listener that does not exist
+Warp today: `remove h from listeners of tick` (no `h`) → `Error("wasm trap: cast failure")`.  
+Intended: a compile error "h is no named listener of tick".
+
+### Listener leaks
+**Node**: `MaxListenersExceededWarning`; **React**: an effect without cleanup subscribes at every render  
+Warp today: `n = 0; for i in 1 to 100 { on tick { n += 1 } }; raise tick; n` → `100`, silently (a handler in a block
+subscribes each time the block runs, by design).  
+Intended: a got-it note at compile time that a handler inside a loop subscribes once per pass.
+
+### `whenever` runs at every write while true
+**Level vs edge triggers**: a condition watcher fires at every write while it holds, also for a write that changed
+nothing  
+Warp today: `x = 0; whenever x > 5 { print "big" }; x = 6; x = 7; x = 3; x = 8` prints `big` three times;
+`a = 0; b = 0; whenever a + b == 1 {…}; a = 1; b = 0` runs twice.  
+Open question (Interviewer): keep "at each write while it holds", or "each time it becomes true" (an edge).
+
+### Coalesced signals
+**Unix**: two SIGCHLD before the handler runs → *one handler call*  
+Warp today: listeners on `shared` values poll at check points: several writes between two check points are one change.  
+Intended: a write counter per shared value, so `on set` sees every write.
+
+### Channels: deadlocks, closing, ranging
+**Go**: "all goroutines are asleep - deadlock!", send on a closed channel panics, closing twice panics, `range ch`
+over a channel nobody closes hangs  
+Warp: channels are being built (P155, notes/channels.md): a receive or send in the program while no task is left to
+answer is an error naming it, a send on a closed channel and a second close are errors, tasks still waiting when the
+program ends stop.
 
 # "Impossible"
 Solvable:
