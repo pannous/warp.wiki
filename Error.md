@@ -24,6 +24,14 @@ fun do_dirty_stuff(){
 }
 ```
 
+Works now: a handler attached to a function from outside. Every call of the function that fails has the handler's value, as if its body were `try body else handler`:
+```wasp
+divide(x) := 10/x
+on error of divide { 0 }
+divide(0) + divide(5)   # 2
+```
+`on error of f: 0` and `on error of f do 0` are the same.
+
 Exceptions can be converted (back) into errors with the `try` keyword:
 `int? i=try parse (string)`  needs no further catch block
 
