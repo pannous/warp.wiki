@@ -11,7 +11,7 @@ naturally, the data should be of length and format height×width×4bytes (RGBA)
 The browsers Angle runtime expects the same interface. If not used these two imports can be turned into an empty shim in
 custom environments:
 
-```
+```js
 let nop_ = x=>x
 imports={env:{init_graphics:nop_,paint:nop_}}
 ```

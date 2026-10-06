@@ -74,7 +74,7 @@ reserved/unused.
 As for multiplication, the expected type of int28*int28 should be int60 and int60*int60->[[bignum]].
 For signed/negative int, maybe the hex 0xF / 0xFF should be reserved.
 
-```
+```text
 0xB0123456.789ABCDE = i60 number : i64 minus 4 bit 0xB header for BigNum ;)
 0xD0000000.DEADBEEF = 32 bit pointer to i64 value in linear memory 
 0xE0000012.DEADBEEF = pointer to object of type 12 ([[Node]] of [[real]]s or custom ⁽ᵘˢᵉʳ⁾ class)

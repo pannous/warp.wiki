@@ -14,7 +14,7 @@ Since the meta field is a [[node]] itself, it can store arbitrary data including
 Tools using the meta field should assume/enforce it to be a map and add itself (and a potentially existing meta node)
 as [[key]]:
 
-```
+```cpp
 if(not node.meta) node.meta=*new Node();
 (*node.meta)["my_annotation"]=my_annotation;
 ```

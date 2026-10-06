@@ -69,7 +69,7 @@ The operator -> and => shall be the default way to denote lambdas
 «x y» x+y  remains hard to type, otherwise nice addition. planned for template [[string]]s though?
 
 [[Rust]] and [[ruby]] style:
-```
+```rust
 let sum = [1, 4, 2, 3].iter().cloned()
     .filter(|x| x % 2 == 0)
     .fold(0, |sum, i| sum + i);

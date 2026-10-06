@@ -19,7 +19,7 @@ E.g. since only very recently you can access fields via dot syntax:
 There are some kinds of polymorphism that Haskell doesn't support, or at least not natively, e.g. inclusion polymorphism and subtyping, common in OO languages, where values of one type can act as values of another type. 
 
 The following example, while beautiful, only works for pairs of numbers:
-```
+```haskell
 newtype Pair a b = Pair (a,b)  deriving (Eq,Show) 
 instance (Num a, Num b) => Num (Pair a b) where
    Pair (a,b) + Pair (c,d) = Pair (a+c,b+d)

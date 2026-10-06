@@ -185,7 +185,7 @@ the JIT-optimized glue code.
 (type $Coord (record (field "x" s32) (field "y" s32)))
 ```
 
-```
+```text
 intertype ::= u8 | s8 | s16 | u16 | s32 | u32 | s64 | u64 | f32 | f64
 			|  char
 			|  (list <intertype>)
