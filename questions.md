@@ -43,11 +43,12 @@ the keyword `it` represents the argument to the setter of the property
 `hash[peter]=123` # [[reference]] peter 
 
 ### repeated symbol execution
-In which situations does a symbol get executed multiple times?
-```
+In which situations does a symbol get executed multiple times? Answered by [[charged]] (P71): `square:=x*x` is a
+getter, run at every use. The lines are alternatives, not one program:
+```text
 square x:=x*x # only once: x is argument
 square x=x*x  # only once: x is argument
-square:=x*x   # twice (or never if kept symbolically)
+square:=x*x   # at every use: a getter (P71)
 square=x*x    # only once: x is context variable, or twice?
 ```
 Related :
