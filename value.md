@@ -6,7 +6,7 @@ It is used to hold primitive raw data and the value node of [[key]]-value [[pair
 
 ## Implementation details:
 
-```
+```c
 union Value {
     Node *node = 0;
     String *string;

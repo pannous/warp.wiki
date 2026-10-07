@@ -16,7 +16,7 @@ https://gankra.github.io/blah/swift-abi/
 
 Angle [[data]] in the wasm linear memory (and in host memory) is stored in a canonical univeral format:
 
-```
+```c
 struct Any_Header {
     Type header;// type / kind OF the object / container, e.g. Array, String, [[Node]]
     Type type;  // type WITHIN the container, e.g. generics or Node{.type=
