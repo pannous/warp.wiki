@@ -34,7 +34,9 @@ List of operators and their variants (see aliases.wasp):
 * div / ÷
 * mod modulo %
 * equal equals ≟ == ≡ ﹦ 
-* similar circa ~ ⋍ ≈ ~~ approximately
+* approximately circa ≈ ⋍ : numbers within 1e-9 relative (`tolerance`), texts ignoring case and accents
+* similar ~ ~~ : looser, numbers within 1% (`rough_tolerance`), texts also ignoring surrounding whitespace and punctuation: `"Hello!" ~ "hello"`.
+  A class's `approximately` or `similar` method, if it defines only one, serves both
 * more bigger >
 * less smaller <
 * exp / to the power ^
