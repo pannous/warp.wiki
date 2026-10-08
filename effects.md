@@ -14,7 +14,9 @@ Code: `src/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/funct
 - Inferred on the body itself (`own`), beyond callees:
   - **State** — the `global` keyword, or reading a main-level `global` that is not a parameter (State-from-global, [[charged]] §3)
   - **Div** — a `while` that may run, self-recursion that does not shrink a measure toward a guarded base case, or mutual recursion
-  - **Eval** — only via the `run_block` call (below); Allocation/Async are not inferred yet
+  - **Eval** — only via the `run_block` call (below)
+  - **Allocation** — a list `[a b]`, record `{name: a}` or text join `"hi " + n` written in the function: reported by `effects of f`, but construction is [[pure]], so `! Pure`, folding and memoization ignore it
+  - **Async** — starting, awaiting or controlling a task (`go`, `await`, `stop`, …), signals and channels ([[async]]): not pure
 
 ## Effect Eval (run-time `!`)
 A block known only at run time is compiled and run through the host import `run_block` ([[charged]] §5, `src/lowering/run_time_blocks.rs`). That call carries effect **Eval**: the function and every caller are not [[pure]].
