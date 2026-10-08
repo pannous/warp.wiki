@@ -12,6 +12,8 @@
 
 [[keyword]]s
 
+[[standard library|standard-library]]
+
 [[iteration]]
 
 [[task]]s
