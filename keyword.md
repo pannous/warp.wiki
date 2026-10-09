@@ -63,8 +63,8 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 | val | | a variable (Kotlin) | `val v = 8; v` → `8` |
 | const | constant | a value that never changes | `const z = 7; z` → `7` |
 | global | | a module-wide variable | `global n = 1; n` → `1` |
-| true | yes | truth | `1 + 1 is 2` → `yes` |
-| false | no | falsehood | `true and false` → `no` |
+| true | yes, ⊤, ✓, ✔, ✅, ☑ | truth | `x = ✅; x and ⊤` → `yes` |
+| false | no, ⊥, ❌, ✗ | falsehood | `not ❌` → `yes` |
 | null | nil, ø, none, nothing, void, nul, nill, nix, nada | no value | `null` |
 | use | import, require | load a module | `use math; sqrt(16)` → `4` |
 | include | | insert a file's code, `#include` too | `include "helpers.warp"` |
@@ -282,9 +282,5 @@ bytes, characters, codepoints (lib/units.warp has the full table).
 
 ## Listed but unused
 
-The constants table of the parser (`check_constants`) lists these, but no program can write them yet (card
-keyword-glyphs):
-
-- `⊤ ⊥ ⊨ ⊭` (true, false): "Unexpected character";
-- `✓ ✔ ✓️ 🗸 🗹 ☑ ✅` (true) and `❌` (false): read as codepoints, so `not ❌` is `no`;
-- `⚠️ ⚡` (an error): read as text.
+None at the moment: every word above parses. A word that a table in warp's sources lists but no pass gives a meaning
+belongs here (and on the to-do board), not in the tables above.
