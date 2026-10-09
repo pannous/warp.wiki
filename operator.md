@@ -89,6 +89,16 @@ while until unless
 ## Infix operators
 Infix operators in Angle (as in Julia) are simply functions that can be used with an alternative syntax.
 
+A word can be an infix operator too, its operands named as a function's parameters:
+```warp
+infix operator divides(d:int, n:int) := n % d == 0
+3 divides 12    // yes
+5 divides 12    // no
+```
+Without parameters the operands are `left` and `right`: `infix operator times := left * right`. A declared operator
+binds like `+` and is known in the whole file. `infix divides(d, n) := …` works too, with a note naming
+`infix operator divides`.
+
 ## Operator overloading
 
 The behavior of operators can be documented or changed by declaring either the symbol or the name
