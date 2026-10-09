@@ -1,5 +1,5 @@
-A guiding philosophy of angle is to make sigil special chars (!@#$%^&*[}...) completely optional.
-A [[guiding principle]] of [[wasp]] is to make julia like beautiful math possible.
+A guiding philosophy of warp is to make sigil special chars (!@#$%^&*[}...) completely optional.
+A [[guiding principle]] of [[warp]] is to make julia like beautiful math possible.
 
 Keywords are just predefined [[functors]] or [[operators]] which cannot be redefined, but whose behavior can be _
 refined_ ⚠:
@@ -27,3 +27,264 @@ And, there are many more usages. The technical word linguists use for the role w
 https://en.wikipedia.org/wiki/Coordination_(linguistics)
 
 https://news.ycombinator.com/item?id=25406211
+
+# The keywords of warp
+
+Three kinds of words (P165, `src/lowering/soft_keywords.rs`):
+
+- **hard** keywords are reserved: no program may name anything with them;
+- **soft** keywords mean something, but a local variable, parameter or field may still use the word (you get a
+  "got it" note); only defining one at the top level is an error;
+- every other word below is a **contextual** word: it means something only in its spot (`by` after `sort`, `of` after
+  `effects`) and is an ordinary name everywhere else.
+
+Aliases are other spellings of the same word: they work, and some of them suggest the canonical word in a hint.
+Each example shows its result after → (warp's probes/keyword_examples.py runs them all; the Sublime plugin's
+scripts/update_words.py fails when a keyword of warp's sources is missing here).
+
+## Hard keywords
+
+| word | aliases | meaning | example |
+|---|---|---|---|
+| if | | condition | `if 2 > 1 {'yes'} else {'no'}` → `"yes"` |
+| then | | the branch after a condition | `x = 2; if x > 1 then 'big' else 'small'` → `"big"` |
+| else | | the other branch; also the fallback of `try` | `r = try 1/0 else 0; r` → `0` |
+| while | | loop while true | `x = 0; while x < 3 { x += 1 }; x` → `3` |
+| for | | loop over items | `s = 0; for i in 1 to 3 { s += i }; s` → `6` |
+| in | | the items of a loop, membership | `2 in [1, 2]` → `2` |
+| return | | leave a function with a value | `def f(x) { return x + 1 }; f(1)` → `2` |
+| break | | leave a loop | `x = 0; loop { x += 1; if x == 4 { break } }; x` → `4` |
+| continue | | next round of a loop | `s = 0; for i in 1..4 { if i == 2 { continue }; s += i }; s` → `4` |
+| def | define, function, func | define a function | `def f(x) { x * 2 }; f(4)` → `8` |
+| fun | fn | define a function | `fun g(x) = x * 3; g(2)` → `6` |
+| class | struct | declare a type | `class Point { x: int; y: int }; Point(1, 2).y` → `2` |
+| var | | a variable | `var x = 1; x = 2; x` → `2` |
+| let | | a variable | `let y = 5; y` → `5` |
+| val | | a variable (Kotlin) | `val v = 8; v` → `8` |
+| const | constant | a value that never changes | `const z = 7; z` → `7` |
+| global | | a module-wide variable | `global n = 1; n` → `1` |
+| true | yes | truth | `1 + 1 is 2` → `yes` |
+| false | no | falsehood | `true and false` → `no` |
+| null | nil, ø, none, nothing, void, nul, nill, nix, nada | no value | `null` |
+| use | import, require | load a module | `use math; sqrt(16)` → `4` |
+| include | | insert a file's code, `#include` too | `include "helpers.warp"` |
+
+`f(x) := x * 2` defines a function without any keyword.
+
+## Soft keywords
+
+| word | aliases | meaning | example |
+|---|---|---|---|
+| emit | send; fire, trigger, signal | send an event to its handlers | `n=0; on alarm {n+=1}; emit alarm; emit alarm; n` → `2` |
+| broadcast | | send an event to other programs | `broadcast {text: 'hi'} on 'room'` |
+| every | | repeat on a schedule | `on every 1000 ms { print 'tick' }` |
+| whenever | | run each time a condition becomes true | `x=0; hits=0; whenever x>1 {hits+=1}; x=1; x=2; x=3; x=0; hits` → `1` |
+| init | constructor, initialize | a class's constructor | `class P { x=0; init(v) := { x = v * 2 } }; P(3).x` → `6` |
+| new | | make an instance (other languages' spelling) | `new Point(1, 2)` |
+| root | | the page's root element | `root.add(p{'hi'})` |
+| listeners | | the handlers of an event | `on alarm {1}; on alarm {2}; count alarm.listeners` → `2` |
+| stored | | a variable kept across runs | `stored theme = 'dark'; theme` → `"dark"` |
+| undo | | the variable's previous value | `x = 1; x = 2; undo x; x` → `1` |
+| redo | | take back an undo | `x = 1; x = 2; undo x; redo x; x` → `2` |
+
+## Contextual words
+
+### Control flow
+
+| word | aliases | meaning | example |
+|---|---|---|---|
+| unless | | `if not`, also after a statement | `x = 3; x unless x > 5` → `3` |
+| until | | `while not` | `x = 0; until x >= 3 { x += 1 }; x` → `3` |
+| elif | elsif, elseif | else if | `x = 5; if x < 3 {'a'} elif x < 6 {'b'} else {'c'}` → `'b'` |
+| do | | run a block on the spot; `do … end` blocks | `x = 0; while x < 2 do x += 1 end; x` → `2` |
+| end | | closes `do` / `then` (Ruby, Lua) | |
+| loop | | loop forever | `x = 0; loop { x += 1; if x == 4 { break } }; x` → `4` |
+| times | | repeat n times | `3 times { print 'hi' }` |
+| switch | match | pick a branch by value | `x = 2; switch x { 1: 'one' 2: 'two' default: 'many' }` → `"two"` |
+| case | | a variant of an enum (Swift) | `enum Shape { case circle(radius: int); case square(side: int) }; s = Shape::square(4); s.side` → `4` |
+| default | `_` | the switch branch for every other value | `x = 7; match x { 1: 'one' _: 'many' }` → `"many"` |
+| try | | catch an error | `try { 1/0 } catch { 'caught' }` → `"caught"` |
+| catch | except | handle the error of `try` | `try { raise 'oops' } catch e { e }` → `Error("oops")` |
+| finally | | runs after try either way | |
+| raise | throw | make an error | `throw 'bad'` → `Error("bad")` |
+| assert | check | stop when false | `assert 1 + 1 == 2` → `1` |
+| yield | | call the block a function was given | `twice(f) := { yield 1; yield 2 }` |
+| once | | run when a condition first becomes true | `x=0; hits=0; once x==5 {hits+=1}; for i in 1..10 { x = i }; hits` → `1` |
+
+### Declarations
+
+| word | aliases | meaning | example |
+|---|---|---|---|
+| record | data | a class from its fields | `record Pair(a: int, b: int); Pair(1, 2).b` → `2` |
+| enum | | named alternatives | `enum Color { red green blue }; Color.green` → `1` |
+| trait | interface, protocol, typeclass, prototype, capability, aspect, feature | what a class promises | `trait Shape { area() }; class Square implements Shape { side: int; area() := side * side }; Square(3).area()` → `9` |
+| extends | | inherit from a class | `class Shape { name: text }; class Circle extends Shape { r: int }; Circle('c', 2).name` → `'c'` |
+| implements | | claim a trait | see trait |
+| mixin | | fields and methods to mix in | `mixin Walker{ steps:int=0; walk() := 'walks' }; class Cat with Walker { name: text }; Cat('tom').walk()` → `"walks"` |
+| with | | mix in; scoped resource | see mixin |
+| get, set | | accessors of a field | |
+| operator | | define an operator | `class V{x:int; operator +(o) := V(x + o.x)}; (V(1) + V(2)).x` → `3` |
+| prefix, infix, suffix | | the kind of a new operator | `suffix operator ‼ := it*2; 3‼` → `6` |
+| above, below | | the precedence of a new operator | |
+| lambda | | an anonymous function (Python) | `f = lambda x: x * 2; f(3)` → `6` |
+| law | | a property a function promises | `square(x) := x*x; law square(-x) == square(x); square(3)` → `9` |
+| extension | | methods added to an existing type | |
+
+### Modifiers
+
+| word | aliases | meaning | example |
+|---|---|---|---|
+| export | | visible to importers | `export f(x) := x; f(1)` → `1` |
+| mutable | mut | may change (after a declaration word) | `let mut x = 1; x = 2; x` → `2` |
+| final | | never reassigned | `final k = 3; k` → `3` |
+| static | | belongs to the class, not its instances | `static k = 3; k` → `3` |
+| nonlocal | | assign the enclosing function's variable | |
+| shared | | one value every task sees | `shared n = 0; go { n += 1 }; sleep(50 ms); n` → `1` |
+| linear | | an array in linear memory | `linear xs = float[8]` |
+| async | | accepted, tasks need no marking | |
+
+Other languages' modifiers are accepted and skipped with a warning ("public has no meaning in warp"): public,
+private, protected, internal, fileprivate, open, sealed, abstract, override, virtual, inline, extern, external,
+local, native, atomic, synchronized, transient, volatile, thread_local, constexpr.
+
+### Implicit names
+
+| word | aliases | meaning | example |
+|---|---|---|---|
+| it | | the one parameter of a function or block | `square := it*it; square(3)` → `9` |
+| self | this | the instance in its methods | `class C { n: int = 1; double() := self.n * 2 }; C().double()` → `2` |
+| super | | the parent class | |
+| result | | the value of the statement before | `f(x) := x*x; f(3); result` → `9` |
+| event | | the event inside its handler | `level=0; on alarm {level=event.level}; emit alarm{level:3}; level` → `3` |
+| value, old | previous, was | the new and the old value in a change handler | |
+
+### Operators as words
+
+| word | aliases | meaning | example |
+|---|---|---|---|
+| and | ∧ | both | `true and false` → `no` |
+| or | ∨ | either | |
+| xor | ⊻ | exactly one | `1 xor 0` → `1` |
+| not | ¬ | negation | `not true` → `no` |
+| nand | ⊼ | not both | `true nand true` → `no` |
+| is | equals | equal, or of a type | `1 + 1 is 2` → `yes` |
+| same | same as, is the same as | identical | `x = 1; x same as 1` → `yes` |
+| greater than | is greater than | `>` | `5 is greater than 3` → `yes` |
+| less than | is less than | `<` | |
+| at least, at most | | `>=`, `<=` | `5 is at least 5` → `yes` |
+| plus | | `+` | `3 plus 4` → `7` |
+| minus | | `-` | `9 minus 4` → `5` |
+| times | | `*` (hint: prefer `*`) | |
+| divided by | | `/` | `8 divided by 2` → `4` |
+| mod | | remainder, sign of the divisor | `5 mod 3` → `2` |
+| rem | | remainder, sign of the dividend | `7 rem 3` → `1` |
+| div | | whole division | `7 div 2` → `3` |
+| contains | has, includes | membership | `[1, 2] contains 2` → `1` |
+| to | through | inclusive range | `1 to 3` → `[1 2 3]` |
+| upto | | exclusive range (warns) | |
+| down to | | falling range | `3 down to 1` → `[3 2 1]` |
+| circa | approximately, ≈ | equal up to rounding | `0.1 + 0.2 circa 0.3` → `yes` |
+| as | | convert | `3 as text` → `"3"` |
+| interpret | | run data as code at run time | `y = data 6*7; interpret y` → `42` |
+| a, an | | type test article | `3 is an int` → `yes` |
+| empty | missing, absent, unknown, undefined, failed | test for no value or error | `x = []; x is empty` → `yes` |
+
+### Phrases on lists
+
+| word | aliases | meaning | example |
+|---|---|---|---|
+| where | | filter | `[1, 2, 3, 4] where it > 2` → `[3 4]` |
+| keep … only | | filter by a property | `[1, -2, 3].keep only even` → `[-2]` |
+| positive, negative, even, odd | | properties for keep and loops | `s=0; for (even number) in [1,2,3,4] { s += it }; s` → `6` |
+| sort … by | | sort by a key | `["bbb", "a", "cc"].sort by size` → `['a' "cc" "bbb"]` |
+| take first | | the first n items | `[1, 2, 3, 4].take first 2` → `[1 2]` |
+| add … to | | append | `xs = [1, 2]; add 3 to xs; xs` → `[1 2 3]` |
+| all | | apply to every item | `add(a, b) := a + b; add(all [1, 2], 10)` → `[11 12]` |
+| each | for each | loop over items, `each` is the item | `s = 0; for each in [1, 2] { s = s + each }; s` → `3` |
+| for … if | | comprehension | `[x * 2 for x in 1..4 if x > 1]` → `[4 6]` |
+
+### Events and signals
+
+| word | aliases | meaning | example |
+|---|---|---|---|
+| on | | handle an event or a change | `x = 1; on change x { print 'changed' }; x = 2` |
+| set, change | changes | the variable events | |
+| before, after | | run around a function call | `log=0; def save(x): x; before save: log=1; save(5); log` → `1` |
+| remove … from listeners | | drop a handler | |
+| at | | a time of day | `on every friday at 17:00 { … }` |
+| weekday, weekend, am, pm | | schedule words | |
+| click, key, input | | page events | |
+| interrupt, exit | | system events | |
+
+### Tasks
+
+| word | aliases | meaning | example |
+|---|---|---|---|
+| go | | start a task | `f(x):=x*2; job = go f(3); await job` → `6` |
+| await | | wait for a task; `await all`, `await any` | see go |
+| within | | a time limit for await | `await job within 100 ms or 0` |
+| finishes | finished, completes, ends, done | the task event | `job = go 3; once job finishes: x = 7; x` → `7` |
+| stop, pause, cancel, resume | | control a task | |
+| sleep | | wait | `sleep(50 ms)` |
+
+### Reflection
+
+| word | aliases | meaning | example |
+|---|---|---|---|
+| effects | effects of | what a function may do | `f(x) := x; effects of f` → `Pure` |
+| fields | attributes, members | the field names | `class P { x:int; y:int }; p = P(1,2); p.fields` → `["x" "y"]` |
+| methods | | the method names | `class P { x:int; sq() := x*x }; P.methods` → `["sq"]` |
+| params | parameters | a function's parameter names | `f(a:int, b:int) := a+b; f.params` → `["a" "b"]` |
+| signature | | a function's type | `f(a:int, b:int) := a+b; f.signature` → `"(a:int, b:int) -> int"` |
+| type | class | the type of a value | `class P { x:int }; p = P(1); p.type` → `P` |
+| dir | keys | the names a value or module has | `dir {a: 1, b: 2}` |
+| body, definition, doc | | a function's code and its comment | |
+| exports, functions, classes | | what a module holds | |
+| meta | `@name` | meta information on a value | |
+| ref | `$name` | a reference to an enclosing node | `x = a{ b:2 c{ parent=ref a } }; x.c.parent.b` → `2` |
+
+### Server and database
+
+| word | aliases | meaning | example |
+|---|---|---|---|
+| serve | server | run the program as a web server | `serve` |
+| get, post, put, delete, patch | | a route of the server | `get "/hi" { "hello" }` |
+| request, path | | the request inside a route | |
+| route, outlet | | client-side page routes | |
+| database | indexedDB | values or tables in a database | `database people = [...]` |
+| local storage, session | | where `stored` keeps a value | |
+| save | | write a table row | |
+
+### Modules
+
+| word | aliases | meaning | example |
+|---|---|---|---|
+| use | import, require | load a module, `#import` too | `use math; sqrt(16)` → `4` |
+| include | | insert a file's code | |
+| folder, package, project | | the scope of a module search | |
+
+### Constants
+
+| word | aliases | meaning | example |
+|---|---|---|---|
+| pi | π | | `pi` → `π` |
+| tau | τ | 2π | `tau` → `2π` |
+| euler | ℯ | | `euler` → `ℯ` |
+| ⅈ | | the imaginary unit | `ⅈ * ⅈ` → `-1` |
+| ε, ω | | infinitesimal, infinite | `ε` → `ε` |
+| ∞ | | infinity | |
+
+### Units
+
+Number words after a literal: `3 m + 20 cm` → `320cm`, `2 hours + 30 minutes` → `2 hours 30 minutes`.
+Time units: second, minute, hour, day, week, month, year (and plurals); others: m, cm, mm, km, g, kg, mg, ms, s, h,
+bytes, characters, codepoints (lib/units.warp has the full table).
+
+## Listed but unused
+
+The constants table of the parser (`check_constants`) lists these, but no program can write them yet (card
+keyword-glyphs):
+
+- `⊤ ⊥ ⊨ ⊭` (true, false): "Unexpected character";
+- `✓ ✔ ✓️ 🗸 🗹 ☑ ✅` (true) and `❌` (false): read as codepoints, so `not ❌` is `no`;
+- `⚠️ ⚡` (an error): read as text.
