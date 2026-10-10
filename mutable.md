@@ -13,18 +13,19 @@ x="bye" # ok, variable was mutable
 ## syntax
 <!-- TODO: REWORK THIS SECTION -->
 
-A `final` (or `val`) variable is never assigned again:
+A `let` (or `final`, `val`) variable is never changed again: assigning, `+=`, `++` and item updates are errors whose fix is `var x`.
 
 ```text
-# fails on purpose: the error it shows
-final x="hello"
-x="bye" # error: x is const
-```
-
-A `let` variable is mutable, as in JS; `var` says so more clearly:
-
-```
+# fails on purpose: the errors it shows
 let x="hello"
+x="bye"      # error: x is immutable, use var x
+x+=" world"  # error
+```
+
+A `var` variable is mutable:
+
+```
+var x="hello"
 x+=" world"  # ok
 x="bye"      # ok
 ```

@@ -59,7 +59,7 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 | fun | fn | define a function | `fun g(x) = x * 3; g(2)` → `6` |
 | class | struct | declare a type | `class Point { x: int; y: int }; Point(1, 2).y` → `2` |
 | var | | a variable | `var x = 1; x = 2; x` → `2` |
-| let | | a variable | `let y = 5; y` → `5` |
+| let | | an immutable variable (var changes) | `let y = 5; y` → `5` |
 | val | | a variable (Kotlin) | `val v = 8; v` → `8` |
 | const | constant | a value that never changes | `const z = 7; z` → `7` |
 | global | | a module-wide variable | `global n = 1; n` → `1` |
