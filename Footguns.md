@@ -524,7 +524,7 @@ Decision: keep "empty is falsy", uniformly (alternatives: (b) only `bool` is a c
 [wiki/null.md](wiki/null.md) builds optional narrowing on `if x {…}`; the Solved entry `"0" is falsy` pins `if "0"` → then branch,
 which (b) would turn into an error; DESIGN.md's "arbitrary truthiness" objection targets per-type emitter heuristics, which one
 rule defined in one place is not. The ambiguous `a and b or c` idiom is linted instead (next entry). Revisit with (b) if a
-`bool` kind is introduced (NOT YET → Booleans are integers).
+`bool` kind is introduced (it now is, as a shallow type: Booleans count as 1/0).
 
 ### `and`/`or` as ternary
 **Python, Lua**: `cond and x or y` → *y* when `x` is falsy  
@@ -670,18 +670,15 @@ Decision (maintainer, 2026-09-28): `%` is Euclidean as in mathematics. Alternati
 (`-7 % 3` → `-1`, the previous behavior), floored like Python/Haskell `mod` (`7 % -3` → `-2`).
 (`test_modulo_and_remainder_are_both_named`, `test_negative_modulo_is_linted`, `test_law_lean_export_modulo_is_euclidean`)
 
-### Booleans are integers
+### Booleans count as 1/0
 **Python, C, JS**: `True + True` → *2*  
-Warp before: `true + true` → `2` (booleans are encoded as Int 1/0).  
-Warp: arithmetic on a boolean is a compile error with a fix-it: `true + true` → `Error('arithmetic on a boolean: true+true at 1:1; fix: int(true) + int(true)')`,
-likewise `(1<2) + 1` and `(not 1) + 2`. Booleans are still used as conditions (`x = 1 < 2; if x {1} else {2}`).  
-Decision: reject arithmetic on booleans in the analyzer, keep the Int 1/0 runtime encoding (alternatives: a distinct
-`Kind::Bool` with its own payload, which DESIGN.md's `Bool` semantic type calls for, but True/False are Int 1/0 at the
-Node boundary, pinned by `tests/test_node_operators.rs` (`&True + &True == 2`) and by every boolean-returning `is!` test;
-keep and document).
-Not yet: the check sees boolean literals, comparisons and `not`, not variables holding booleans (no semantic `Bool`
-type yet); `false == 0` → `1` still compares across kinds.
-(`test_booleans_are_not_numbers`)
+Warp: `true + true` → `2`, `false * 3` → `0`, `(1<2) + 1` → `2`: in arithmetic a bool counts as 1 or 0, a literal like a
+variable (P195). `bool` is a shallow type of its own: `type(yes)` → `bool`, and a bool prints as `yes`/`no`
+(`3 > 2` → `yes`); `true`/`false` stay accepted as input. `==` stays loose, `===` compares the type too (P196):
+`0 == false` → `yes`, `0 === false` → `no`.  
+Decision (user, card bool-type): "Yes is 1, no is 0", with bool as its own type; the earlier analyzer error "arithmetic
+on a boolean" and the Int 1/0 encoding are gone.
+(`test_booleans_count_as_numbers`, `test_bool_is_a_type_of_its_own`, `test_strict_equality_compares_the_type`)
 
 # NOT YET
 ...
