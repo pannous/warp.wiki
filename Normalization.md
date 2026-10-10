@@ -63,11 +63,11 @@ To do: one should also educate the user about exact/precise numbers
 | Non-canonical | Canonical | Style Option |
 |---------------|-----------|--------------|
 | `let x = 5` | `x := 5` | `VarStyle::ColonEquals` |
-| `var x = 5` | `x := 5` | |
+| `var x = 5` | `x = 5` | |
 
 `x := 5` is charged: it cannot be assigned and runs again at every use, so it stands for a `let` only while the value
-does not change between uses (`let t = now()` is no `t := now()`). The `var` row changes the meaning (a variable
-becomes unassignable): card var-hint-immutable.
+does not change between uses (`let t = now()` is no `t := now()`). A variable stays one: `var x = 5` becomes the plain
+assignment `x = 5`, never `let` or `:=`, because a style hint never changes a program's meaning.
 
 ### Function Definition
 
