@@ -187,7 +187,8 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | as | | convert | `3 as text` → `"3"` |
 | interpret | | run data as code at run time | `y = data 6*7; interpret y` → `42` |
 | a, an | | type test article | `3 is an int` → `yes` |
-| empty | missing, absent, unknown, undefined, failed | test for no value or error | `x = []; x is empty` → `yes` |
+| empty | missing, absent, unknown, undefined | test for no value | `x = []; x is empty` → `yes` |
+| failed | | test for an error value: the no-catch way to handle errors ([[Error]]) | `r = error("neg"); if r failed then 1 else 2` → `1` |
 
 ### Phrases on lists
 

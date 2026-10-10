@@ -1,3 +1,13 @@
+### No exception needed: `failed`
+Most errors need not be thrown at all: return one as a value and let the caller test it.
+```wasp
+f(x) := if x < 0 then error("neg") else x
+r = f(-1)
+if r failed then 1 else 2   # 1
+```
+Only a raised error (`raise`, `1/0`, an index out of range) propagates; [[try]] `… else` or `catch` handles that.
+
+### In the ABI
 Exceptions can be represented and handled in the [[ABI]] via [[smart pointer]]s.
 We do not need extensions to the WASM MVP in order for this to work:
 

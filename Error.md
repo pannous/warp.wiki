@@ -1,3 +1,13 @@
+An error is a value: a function returns it, and the caller asks `failed`, no try or catch needed.
+```wasp
+f(x) := if x < 0 then error("neg") else x
+r = f(-1)
+if r failed then 1 else 2   # 1
+```
+`r.message` is its text (`"neg"`), `r is failed` the same test, `f(3)` fails nothing (2). A *raised* error (`raise "neg"`,
+`1/0`, an index out of range) is not handed back as a value: it propagates, and `try … else` or `catch` handles it
+([[try]], [[Exception]]).
+
 Errors and exceptions in angle are tightly linked with the concept of optionally in variables:
 
 The function `parse string as int?` either returns an int or a typed error "missing int" `!int` with associated (?todo) type format error or number to large etc
