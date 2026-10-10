@@ -20,6 +20,12 @@ Only in specific situations, when accessing other APIs or system calls should sp
 
 If developers interact with different types, the integration (casting) should be made seamless by the compiler.
 
+# Decimals and fractions
+
+Integer division stays exact: `1/3 + 1/3` is `2/3`. A number with a decimal point is a [[float]] (f64): fast, but
+rounded, so compare floats with `≈` (`0.1 + 0.2 ≈ 0.3` is yes); `==` on floats warns with the fix "use ≈". A fraction
+meeting a float gives a float. (Decision exact-default, 2026-10-10; before, decimals were exact fractions.)
+
 # Upcasting
 
 Upcasting always works and downcasting may is_declared a warning.

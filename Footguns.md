@@ -629,9 +629,8 @@ rules, no southern-hemisphere DST): unknown zones are errors, the full IANA data
 `test_date_and_time_types_are_distinct`, `test_date_literal_needs_strict_form`)
 
 ### Exact results at the Node boundary
-Since exact rationals, `3.14+2` returns the exact `Number::Quotient(257, 50)` (prints `5.14`), not `Number::Float`.
-Decision (user, 2026-09-28): results stay exact at the API; `tests/test_type_upgrading.rs`'s helper also accepts `Quotient` and compares it as f64 (8c8a18bb).
-(alternatives: convert non-integer results to f64 when leaving WASM, silently dropping exactness; decimal literals stay f64, giving up `0.1+0.2==0.3`.)
+`7/2+2` returns the exact `Number::Quotient(11, 2)` (prints `5.5`), `3.14+2` the float 5.14 (decimals are floats).
+Decision (user, 2026-09-28): exact results stay exact at the API.
 
 ### Variance
 **Java**: `Object[] a = new String[1]; a[0] = 1;` → *ArrayStoreException at runtime*  
@@ -741,8 +740,9 @@ Under floats this stays false forever; the choice is exact numbers (slower) or f
 Alleviation: Have simple, memorable names for both: float (f64) and real
 Alleviation: Pick either fast or lawful float `fast x=3.3` or `x=3.3 as float` vs  `real x=3.3`  `x=3.3 as real` `exact x=3.3` `x=3.3:exact`
 `x = 3.3` fast or real, which should be the default??
-Decision (2026-09-28): exact is the default, floats are the explicit opt-in, both declaration syntaxes are allowed.
-Warp: `(0.1+0.2)+0.3 == 0.1+(0.2+0.3)` → `1`; `fast a=0.1; fast b=0.2; fast c=0.3; (a+b)+c == a+(b+c)` → `0`, likewise `0.1f`.
+Decision (exact-default, 2026-10-10, superseding 2026-09-28's exact decimals): a decimal is a float; fractions of
+integers stay exact. Warp: `(0.1+0.2)+0.3 == 0.1+(0.2+0.3)` → `no`, with the warning "use ≈"; `(1/10+2/10)+3/10 ==
+1/10+(2/10+3/10)` → `yes`; `exact x = 0.1` keeps a decimal exact.
 Names: `exact` (alias `real`, strictly ℚ plus π, ℯ and roots, not all of ℝ) and `float` (aliases `fast`, `f64`, `double`).
 Spellings: `exact x=3.3`, `x:exact=3.3`, `x=3.3 as exact`; `fast x=3.3`, `x:float=3.3`, `x=3.3 as float`.
 `as` converts the whole expression to its left (`2 * 1.5 as int` → `3`, with a warning offering both readings); the tight form sits
