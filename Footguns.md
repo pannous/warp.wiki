@@ -159,26 +159,20 @@ Warp: `1/4+1/4` → `0.5`: type inference knows `/` never yields an Int (`analyz
 
 ### Decimal fractions
 **Python, JS, Java, C, …**: `0.1 + 0.2 == 0.3` → *false* (`0.30000000000000004`), `1/3*3 == 1` → *false* in some cases  
-Warp before this change: `0.1+0.2==0.3` → `0`, `1/3*3==1` → `0`.  
-Warp: numbers are exact rationals by default ([DESIGN.md → Exact numbers by default](DESIGN.md#exact-numbers-by-default)):
-`0.1+0.2==0.3` → `1`, `0.1+0.2` → `0.3`, `1/3*3==1` → `1`, `1/3` → `1/3` (`Number::Quotient`), `2^-2` → `0.25`.
+Warp: integer division is exact, decimals are floats (decision exact-default, 2026-10-10):
+`1/3 + 1/3` → `2/3`, `1/3*3==1` → `yes`, `2^-2` → `0.25`; `0.1+0.2` → `0.30000000000000004`, `0.1+0.2 ≈ 0.3` → `yes`.
+`==` on floats warns, fix: use `≈`. A ratio meeting a float gives a float.
+Why not exact decimals everywhere (2026-09-28 to 2026-10-10): every decimal became a fraction on a heap that was never
+freed, and fraction math was ~90% of a finger-paint stroke's time.
 An Int handle may point at a `$Ratio` next to the `$BigInt`s, so integers keep the i64 fast path and only the slow paths
-see ratios (`src/wasm_emitter/exact.rs`). A decimal literal with up to 15 significant digits is exact; f64 only comes from
-`sqrt`/FFI float functions, irrational constants (`π`) and `as float`, and an f64 operand makes the result an f64.
-`x /= y` keeps an integer `x` an integer (truncating), `as int` truncates a ratio.
-Still inexact: `3 == 3.0000000000000001` → `1`, the literal is parsed to f64 before it becomes exact.
-Ratios whose parts exceed i64 come back from WASM as an f64 approximation (with a warning) because `Quotient` is `(i64, i64)`.
-(`test_exact_decimal_arithmetic`, `test_exact_rationals_stay_exact`)
+see ratios (`src/wasm_emitter/exact.rs`). `x /= y` keeps an integer `x` an integer (truncating), `as int` truncates a ratio.
 
 ### NaN and infinity
 **IEEE 754 everywhere**: `NaN == NaN` → *false*, `1/0` → *Infinity*, `sqrt(-1)` → *NaN*, and NaN poisons all later math quietly.  
-Warp before this change: `x=0.0/0.0; x==x` → `0`, `1/0` → `inf` (an f64).  
-Warp: exact division by zero gives the extended rationals ±∞ = ±1/0 and NaN = 0/0 ([wiki/int60.md](wiki/int60.md) reserves ±∞ and NaN too):
-`1/0` → `∞`, `-1/0` → `-∞`, `1/0 > 10^100` → `1`, `1/(1/0)` → `0`, `1/0 - 1/0` → `NaN`; NaN equals only itself:
-`x=0/0; x==x` → `1`, `0/0 == 1` → `0`. Truncating ∞ or NaN to an integer (`(1/0) as int`) traps.
-Left open: `sqrt(-1)` → `NaN` is still the f64 of the float path (`√-1` could be `i` since `Complex` exists), and
-ordering against NaN is not total (`0/0 < 1` → `0` but `0/0 > 1` → `1`).
-(`test_division_by_zero_is_extended_rational`, `tests/test_types.rs::test_auto_type_nan`)
+Warp: exact numbers (ints and ratios) raise `divide by zero`, an error `try` catches: `1/0`, `-1/0` and `0/0` are
+`Error("divide by zero")`, `try 1/0 else 0` → `0` (decision footgun-divzero, P66). A computed IEEE float keeps IEEE:
+`x = 1.0 as float; x/0` → `inf`, `x = 0.0 as float; x/0` → `NaN`, and NaN never equals itself (`y == y` → `no`).
+`sqrt(-1)` → `ⅈ`, the exact imaginary unit, not NaN.
 
 ### Octal literals
 **C, Java, sloppy JS**: `010` → *8*  
