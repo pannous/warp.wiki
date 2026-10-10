@@ -5,7 +5,8 @@ f(x) := if x < 0 then error("neg") else x
 r = f(-1)
 if r failed then 1 else 2   # 1
 ```
-Only a raised error (`raise`, `1/0`, an index out of range) propagates; [[try]] `… else` or `catch` handles that.
+Only a raised error (`raise`, `1/0`, an index out of range) propagates; a bare [[try]] keeps it as a value
+(`r = try 10/0; if r failed then 1 else 2` is 1), `try … else` or `catch` handles it.
 
 ### In the ABI
 Exceptions can be represented and handled in the [[ABI]] via [[smart pointer]]s.

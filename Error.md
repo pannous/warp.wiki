@@ -5,8 +5,12 @@ r = f(-1)
 if r failed then 1 else 2   # 1
 ```
 `r.message` is its text (`"neg"`), `r is failed` the same test, `f(3)` fails nothing (2). A *raised* error (`raise "neg"`,
-`1/0`, an index out of range) is not handed back as a value: it propagates, and `try … else` or `catch` handles it
-([[try]], [[Exception]]).
+`1/0`, an index out of range) is not handed back as a value: `r = 10/0` stops the program. A bare `try` turns it back
+into a value, `try … else` or `catch` handles it ([[try]], [[Exception]]):
+```wasp
+r = try 10/0
+if r failed then r.message else 2   # "divide by zero"
+```
 
 Errors and exceptions in angle are tightly linked with the concept of optionally in variables:
 

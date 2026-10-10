@@ -32,3 +32,8 @@ r = f(-1)
 if r failed then 1 else 2   # 1
 ```
 `try` is for raised errors (`raise`, `1/0`, an index out of range), which propagate instead ([[Error]]).
+A bare `try`, no `else`, keeps the raised error as its value, so `failed` tests it the same way:
+```wasp
+r = try 10/0
+if r failed then 1 else 2   # 1
+```
