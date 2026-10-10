@@ -135,7 +135,7 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 | word | aliases | meaning | example |
 |---|---|---|---|
 | export | | visible to importers | `export f(x) := x; f(1)` → `1` |
-| mutable | mut | may change (after a declaration word) | `let mut x = 1; x = 2; x` → `2` |
+| mutable | mut | may change (after a declaration word) | `var x = 1; x = 2; x` → `2` (`let mut x` works as `var x`, with a note: write var) |
 | final | | never reassigned | `final k = 3; k` → `3` |
 | static | | belongs to the class, not its instances | `static k = 3; k` → `3` |
 | nonlocal | | assign the enclosing function's variable | |
