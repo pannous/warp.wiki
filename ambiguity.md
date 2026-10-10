@@ -104,9 +104,9 @@ In [lambda](closures) expression, the `it` keyword refers to the first (implicit
 to [[self]] or the last [[result]], which can be very ambivalent:
 
 ```
-double=it*2 # ok, [interpret](evaluation) immediately?
-double:it*2 # may interpret to anything later
-double:=it*2 # ok, implicit argument for function 'double'
+twice=it*2 # ok, [interpret](evaluation) immediately?
+twice:it*2 # may interpret to anything later
+twice:=it*2 # ok, implicit argument for function 'twice'
 ```
 
 ### functions or functors

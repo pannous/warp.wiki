@@ -3,15 +3,15 @@ Both are a lightweight classes pointing to utf8 arrays, together with some meta 
 
 ### different aspects of Unicode
 
-Strings can be queried for their length in bytes chars graphemes and codepoint1:
+Strings can be queried for their length in bytes, chars, graphemes and codepoints:
 ```
 text="你好👋"
 print size of text in bytes
 print length of text in chars
-print count codepoint1 in text
+print count codepoints in text
 ```
 
-size defaults to byte length, length defaults to codepoint1 (todo: graphemes).
+size defaults to byte length, length defaults to codepoints (todo: graphemes).
 otherwise `size length and count` are identical and can be used to access all aspects
 
 ### iteration
@@ -25,7 +25,7 @@ text="你好👋"
 for bytes in text: print it
 for chars in text: print it
 for graphemes in text: print it
-for codepoint1 in text: print it
+for codepoints in text: print it
 ```
 Note that for extremely long texts, getting the different representations can become computationally expensive, but it is done only once internally.
 

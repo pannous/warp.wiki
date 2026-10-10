@@ -3,8 +3,8 @@
 [[block]]s are data ready for [[evaluation]], or delayed [[code]]
 
 ```
-fun={x*y}
-fun(x:2 y:3) == 6
+area={x*y}
+area(x:2 y:3) == 6
 ```
 
 Names inside an uncharged [[block]] are bound where `!` runs it; names inside a [[closure]] are bound where it was
