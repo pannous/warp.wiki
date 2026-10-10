@@ -18,3 +18,15 @@ half(3)
 fs = [x => x + 1, x => x * 2]
 fs[1](3)
 ```
+
+A block that uses `it` is a function of one item: `{it.length}` is `x => x.length`.
+`sort` with such a function orders by its value (Python `key=len`); a function of two items is a comparison (Swift
+`by: >`) or a comparator whose negative result means "before" (JavaScript `(a, b) => a - b`):
+
+```wasp
+words = ["banana" "fig" "apple" "kiwi"]
+sort(words, {it.length})           // ["fig" "kiwi" "apple" "banana"]
+sort(words, (a, b) => a > b)       // ["kiwi" "fig" "banana" "apple"]
+sort([3 1 2], (a, b) => b - a)     // [3 2 1]
+words.sort by length               // the same as {it.length}
+```
