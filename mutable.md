@@ -13,14 +13,20 @@ x="bye" # ok, variable was mutable
 ## syntax
 <!-- TODO: REWORK THIS SECTION -->
 
-The first variant is called 'let' variable:
+A `final` (or `val`) variable is never assigned again:
+
+```text
+# fails on purpose: the error it shows
+final x="hello"
+x="bye" # error: x is const
+```
+
+A `let` variable is mutable, as in JS; `var` says so more clearly:
 
 ```
-final x="hello"
-val x="hello"
 let x="hello"
-x+=" world"  # ok, value was mutable
-x="bye" # error: variable was immutable
+x+=" world"  # ok
+x="bye"      # ok
 ```
 
 Both properties can be combined with the `constant` keyword or with the [[:=]] sigil:

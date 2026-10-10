@@ -627,9 +627,9 @@ How: `parse_number` lexes the strict RFC 3339 / RFC 9557 form into a `TimeLitera
 `date(…)`), and an integer followed by a unit word (`year month week day hour minute second`, singular or plural) into a
 `Duration` (months, days, exact nanoseconds). `src/time.rs` evaluates programs that use them at compile time
 (`time::answer`, before emission); the calendar core is `src/time/calendar.rs` (no dependencies).
-Not yet: dates have no WASM GC runtime representation, so a date program is folded at compile time and anything the folder
-does not know (functions, loops, lists of dates) is an error saying so; `now` reads the compiler's clock (needs a host clock
-import and a clock effect); the tz database is an embedded table of ~40 zones with today's EU/US rules only (no historical
+Planned (card runtime-dates): dates as run-time values, so functions, loops and lists of dates work and `now` reads the
+clock when the program runs; today such a program gives the error 'dates and times are evaluated at compile time only'.
+Also not yet: the tz database is an embedded table of ~40 zones with today's EU/US rules only (no historical
 rules, no southern-hemisphere DST): unknown zones are errors, the full IANA database via a host import is future work.
 (`test_months_are_one_based`, `test_calendar_overflow_is_explicit`, `test_no_implicit_time_zone`,
 `test_date_and_time_types_are_distinct`, `test_date_literal_needs_strict_form`)
