@@ -11,8 +11,8 @@ print length of text in chars
 print count codepoints in text
 ```
 
-size defaults to byte length, length defaults to codepoints (todo: graphemes).
-otherwise `size length and count` are identical and can be used to access all aspects
+`size`, `length`, `count` and `#` are identical and default to graphemes (`size "👍🏽"` → 1);
+bytes are named: `text.bytes`, `byte count of text`, `byte_size(text)` (decision P40).
 
 ### iteration
 

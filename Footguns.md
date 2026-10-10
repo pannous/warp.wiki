@@ -488,18 +488,18 @@ counts user-perceived characters (see Bytes vs graphemes below). (`test_characte
 Warp before: `size "👍🏽"` → `8` (by accident: one node × 8), `#x` of a text → `1` whatever the text, `'héllo'.length` not
 evaluated, `'👍🏽'#1` → the thumb without its skin tone modifier.  
 Warp: `'👍🏽'#1` → `"👍🏽"`, `x='a👍🏽b';x#3` → `'b'`, `#x`, `count x`, `x.length` of `"👍🏽"` → `1`, `count "🇩🇪🇫🇷"` → `2`,
-`"q\u{301}".length` → `1`; `size "👍🏽"` → `8`. Explicit units: `x.bytes` → `8`, `x.chars` → `2` (code points), `x.graphemes` → `1`.
+`"q\u{301}".length` → `1`, `size "👍🏽"` → `1`. Explicit units: `x.bytes` → `8`, `byte count of x` → `8`, `x.chars` → `2` (code points), `x.graphemes` → `1`.
 A grapheme of one code point is a `Codepoint` (`'héllo'#2` → `'é'`), a longer cluster is `Text` sharing the bytes.
 Segmentation is UAX #29 abridged (combining marks of common scripts, variation selectors, skin tone modifiers, tags, ZWJ
 emoji sequences, flag pairs, CR LF): one table, `strings::GRAPHEME_EXTEND`, drives both `grapheme_clusters` in Rust and the
 emitted `grapheme_end` runtime, no new crate. (`test_text_is_indexed_by_grapheme`, `test_text_units_are_explicit`)  
-Decision: `#`, `count` and `length` count graphemes, `size` counts bytes (alternatives: (a) everything by code point, like
-Python 3 and Warp before, wrong for `👍🏽` and flags; (b) `size` by grapheme too, making all three synonyms as wiki/length.md
-says; (c) no default unit, `#` on text a type error until the unit is named, like Swift's views). Reasons:
+Decision: `#`, `count`, `length` and `size` count graphemes; bytes only under their name, `x.bytes` / `byte count of x` /
+`byte_size(x)` (user, P40: "size = count"; alternatives: (a) everything by code point, like
+Python 3 and Warp before, wrong for `👍🏽` and flags; (b) `size` counts bytes, as wiki/string.md first said; (c) no default unit, `#` on text a type error until the unit is named, like Swift's views). Reasons:
 [wiki/string.md](https://github.com/pannous/wasp/wiki/string) specifies "size defaults to byte length, length defaults to
 codepoint (todo: graphemes)", wiki/char.md asks for `count graphemes` and wiki/ABI.md calls "UTF-8 + iterator of grapheme
-clusters" ideal; Footguns' intent "`#` by grapheme" keeps `x#(#x)` the last visible character. `size` stays memory
-(lists: 8 bytes per element, `size(pixels)` → `24`). Not yet: `[]` is still `#` shifted by one, not the byte access
+clusters" ideal; Footguns' intent "`#` by grapheme" keeps `x#(#x)` the last visible character. Memory is `byte_size`
+(lists: 8 bytes per element, `byte_size(pixels)` → `24`, `size(pixels)` → `3`). Not yet: `[]` is still `#` shifted by one, not the byte access
 wiki/indexing.md describes; typed iteration (`for byte in text`) and the wiki's `count bytes of x` phrasing; Hangul jamo,
 Indic conjuncts and Prepend marks beyond the table.
 
@@ -712,8 +712,8 @@ e.g. `#(text as bytes)`
 e.g. `number of chars in text`
 e.g. `number of graphemes in text`
 `"👍🏽"` is 8 bytes (Go `len`), 4 UTF-16 units (JS `.length`), 2 code points (Python `len`), 1 grapheme (Swift `.count`).
-**Warp (solved):** the unit is named when it matters. `#t`, `count t`, `length t`, `number of t` count graphemes, the same
-unit `t#i` indexes by; `size t` counts bytes. Explicit units: `number of bytes in t` / `#(byte in t)` / `#(t as bytes)` /
+**Warp (solved):** the unit is named when it matters. `#t`, `count t`, `length t`, `size t`, `number of t` count graphemes,
+the same unit `t#i` indexes by. Explicit units: `number of bytes in t` / `#(byte in t)` / `#(t as bytes)` /
 `t.bytes`; `number of chars in t` = `number of codepoints in t` = `t.chars`; `number of graphemes in t` = `t.graphemes`.
 `number of chars in "héllo"` → 5, `number of bytes in "héllo"` → 6, `number of codepoints in "👍🏽"` → 2,
 `number of graphemes in "👍🏽"` → 1. A `char` is a code point; a user-perceived character is a grapheme.
