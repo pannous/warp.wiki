@@ -602,8 +602,9 @@ Decision: four distinct types, modelled on JS Temporal / java.time and TOML's li
 Literals are the RFC 3339 / RFC 9557 forms only (4-digit year, 2-digit month and day, no spaces), so `2024-01-31` is a date
 while `2024 - 1 - 31` stays arithmetic and `SEPT2` stays a symbol; `date(y,m,d)` is the constructor.
 Months are 1-based (`2024-02-29.month` → 2); invalid fields are errors, never rolled over (`date(2024,2,30)` → error, JS: March 1).
-No implicit zone: `now` is an `instant`, which has no `year`/`hour` until placed in a zone (`t in "Europe/Berlin"` → zoned time);
-nothing reads the host's zone. Types never convert implicitly: `date < local time` and `local time < instant` are errors.
+One implicit zone, the environment's: `now` is an `instant`; its `year`/`hour` are the wall clock of the time zone the program
+runs in (TZ, the system's, the browser's; user, 2026-10-10), any other zone is spelled out (`t in "Europe/Berlin"` → zoned time).
+Types never convert implicitly: `date < local time` and `local time < instant` are errors.
 Calendar arithmetic rejects overflow by default: `2024-01-31 + 1 month` → error naming `2024-02-31`; clamping is spelled out,
 `add(2024-01-31, 1 month, overflow: clamp)` → `2024-02-29` (Temporal's `overflow: "constrain"`). A nonexistent wall time in a
 DST gap is an error for literals, never a silent shift; `1 day` on a zoned time is a calendar day, `24 hours` is exact.
@@ -614,15 +615,15 @@ constructor-only dates with no literal (safe but verbose; the RFC 3339 form is a
 Warp: implemented as decided. `2024-02-29.month` → `2`, `date(2024,0,1)` → `Error('month out of range: 0 …')`,
 `date(2024,2,30)` → `Error('day out of range: 2024-02-30')`, `2024-01-31 + 1 month` → `Error('2024-02-31 does not exist: use
 add(…, overflow: clamp) …')`, `add(2024-01-31, 1 month, overflow: clamp) == 2024-02-29` → true (Int 1, as all eval booleans), `2024-03-01 - 2024-02-01` → `29`,
-`now.hour` → `Error('instant has no hour …')`, `(2024-03-31T01:30Z in "Europe/Berlin").hour` → `3`,
+`now.hour` → the hour where the program runs, `(2024-03-31T01:30Z in "Europe/Berlin").hour` → `3`,
 `2024-03-31T02:30[Europe/Berlin]` → `Error('… does not exist in Europe/Berlin …')`, `date < local time` and
 `local time < instant` → errors naming both kinds, `2024-01-31T10:00+01:00 == 2024-01-31T09:00Z` → true; `2024-1-31` is still `1992`.
 How: `parse_number` lexes the strict RFC 3339 / RFC 9557 form into a `TimeLiteral` data node (validated on evaluation, like
 `date(…)`), and an integer followed by a unit word (`year month week day hour minute second`, singular or plural) into a
-`Duration` (months, days, exact nanoseconds). `src/time.rs` evaluates programs that use them at compile time
-(`time::answer`, before emission); the calendar core is `src/time/calendar.rs` (no dependencies).
-Planned (card runtime-dates): dates as run-time values, so functions, loops and lists of dates work and `now` reads the
-clock when the program runs; today such a program gives the error 'dates and times are evaluated at compile time only'.
+`Duration` (months, days, exact nanoseconds). `src/time.rs` evaluates what it can at compile time and folds the constant
+time expressions of a program that runs (`time::lower`); the calendar core is `src/time/calendar.rs`. `now` reads the clock
+when the program runs; dates, local times and instants are run-time values (prints, loops, variables, fields, comparisons).
+Planned (card run-time-dates): durations, arithmetic and zones at run time.
 Also not yet: the tz database is an embedded table of ~40 zones with today's EU/US rules only (no historical
 rules, no southern-hemisphere DST): unknown zones are errors, the full IANA database via a host import is future work.
 (`test_months_are_one_based`, `test_calendar_overflow_is_explicit`, `test_no_implicit_time_zone`,
