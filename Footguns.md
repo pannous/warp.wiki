@@ -420,7 +420,9 @@ Warp: `[1 2]+[3]` → `[1 2 3]` (`list_concat` copies the left cells and shares 
 `[1 2 3]*2` → `Error('type error: list * int: lists only concatenate with lists (+), element-wise arithmetic needs an explicit map')`,
 element-wise lifting only through a law-governed rule ([wiki/broadcasting.md](wiki/broadcasting.md)).
 `[1 2 3]+4` asks (user, 2026-10-03): append or add to each element? Unanswered it is an error naming both explicit forms,
-`[1 2 3] + [4]` (concatenates) and `[1 2 3] .+ 4` (element-wise; also `.-` `.*` `./`). A list variable plus a number
+`[1 2 3] + [4]` (concatenates) and `[1 2 3] .+ 4` (element-wise; also `.-` `.*` `./`).
+`./` glued to what follows, not to an operand before it, is a file path (card play-mozart): `play ./mozart.mp3`,
+`xs ./2` is the list `[xs "./2"]`; divide each with a space, `xs ./ 2`, or glued to the operand, `xs./2`. A list variable plus a number
 (`pixel + 4`, the ignored `test_array_operations`) stays a type error.
 `1 -1` (a space before the sign, none after) asks list or arithmetic; unanswered it is the list `[1 -1]` with a warning,
 the subtraction is written `1 - 1`. Only after a number literal: `x -1` subtracts.
