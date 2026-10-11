@@ -38,6 +38,14 @@ Counterexamples come from property tests evaluated in wasm. Lean either proves t
 
 - Laws caught a real bug: in `:=` functions, `x:float` parameters are compiled as Int, so `half(x:float) := x/2; half(1.0)` returns 0. See the ignored test `test_law_float_parameters_are_tested`. The cause is that `UserFunctionDef.params` keeps only defaults, not types, and `infer_function_return_kind` assumes Int.
 
+## Prior art: Bend/HVM
+
+[Bend](https://github.com/bendlang/bend) 2 (HigherOrderCO, Victor Taelin) states laws the same way: `law name: for x: T {lhs == rhs}`,
+proved by a def of the same name (reflexivity, rewrites, a recursive call as the induction hypothesis), checked by its
+Lean-verified kernel BendTT. Its project convention, a `LAWS` file the human writes and a `PROOF` file the AI writes,
+with `ALL PROOFS CHECK` as the gate, is the model for warp's next steps: the `for x: T` quantifier and proofs as defs
+for recursive functions, which the Lean export skips today. Ideas taken, no code copied.
+
 ## Next
 
 - Attach laws to `FunctionDecl` in `src/semantic/` once that IR exists. Persist the verdict in the Wasp-serialized artifact instead of `target/lean`.

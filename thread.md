@@ -29,3 +29,15 @@ Concurrent or asynchronous [[task]]s can be paused, stopped, etc
 
 Avoiding Function coloring:
 https://news.ycombinator.com/item?id=28657358
+
+## Prior art: Bend/HVM
+
+The parallel let comes from [Bend](https://github.com/bendlang/bend) 2 (HigherOrderCO, Victor Taelin):
+
+```warp
+a b = sum(d - 1) sum(d - 1)
+```
+
+runs both calls at once: the first as a [[task]], the second on the current thread, then waits for the first. As in
+Bend's runtime BendRT, a fork met while all cores are busy runs as a plain call, so a recursive split forks only its
+top levels. Bend's earlier runtime HVM (interaction nets) is not used: Bend itself left it. Ideas taken, no code copied.
