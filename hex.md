@@ -1,7 +1,7 @@
 a hex is half a byte, 4 bits, 16 values 0...15 or 0... 9 A B C D E F (F=15)
 
-the hex [[literal]] keyword is the same as the 0x prefix:
-hex 1010 = 0x1010 = 2^12 + 2^4
+`hex x` is the hex constructor, the same as `hex(x)` and `x as hex`: the number x, shown in hex (`hex 255` is 0xFF).
+Hex [[literal]]s are written with the 0x prefix: 0x1010 = 2^12 + 2^4 = 4112
 
 [[int60]] is a [[smart pointer]] 0xB0000000.00000000 in which the first [[hex]] 0xB is used to denote the type and 15 of the 16 hexes are used for the numeric value (15*4 bit = 60 bit [[bignum]])
 
