@@ -159,11 +159,14 @@ Warp: `1/4+1/4` → `0.5`: type inference knows `/` never yields an Int (`analyz
 
 ### Decimal fractions
 **Python, JS, Java, C, …**: `0.1 + 0.2 == 0.3` → *false* (`0.30000000000000004`), `1/3*3 == 1` → *false* in some cases  
-Warp: integer division is exact, decimals are floats (decision exact-default, 2026-10-10):
-`1/3 + 1/3` → `2/3`, `1/3*3==1` → `yes`, `2^-2` → `0.25`; `0.1+0.2` → `0.30000000000000004`, `0.1+0.2 ≈ 0.3` → `yes`.
-`==` on floats warns, fix: use `≈`. A ratio meeting a float gives a float.
-Why not exact decimals everywhere (2026-09-28 to 2026-10-10): every decimal became a fraction on a heap that was never
-freed, and fraction math was ~90% of a finger-paint stroke's time.
+Warp: decimals and divisions are exact (decision exact-decimals, 2026-10-10): `0.1+0.2` → `0.3`, `0.1+0.2 == 0.3` → `yes`,
+`1/3 + 1/3` → `2/3`, `1/3*3==1` → `yes`, `2^-2` → `0.25`.
+Floats come only from float sources: `sin` and other transcendental functions, `sqrt` of a non-square, fractional powers,
+host values (`mouse_x`, time, audio samples), `as float`, the suffix `f` (`1.0f`) and e-notation (`1.5e-7`). A float spreads
+to what it meets, only where it meets it: `0.1f+0.2` → `0.30000000000000004`, `mouse_x + 0.5` is a float; `==` warns only
+when a float is involved, fix: use `≈`.
+Footgun kept small: exact math is slower than f64 in a hot loop, so a host value or `as float` puts a pixel or sample loop on
+floats (a finger-paint stroke 3.3 → 0.3 ms).
 An Int handle may point at a `$Ratio` next to the `$BigInt`s, so integers keep the i64 fast path and only the slow paths
 see ratios (`src/wasm_emitter/exact.rs`). `x /= y` keeps an integer `x` an integer (truncating), `as int` truncates a ratio.
 
@@ -630,7 +633,7 @@ rules, no southern-hemisphere DST): unknown zones are errors, the full IANA data
 `test_date_and_time_types_are_distinct`, `test_date_literal_needs_strict_form`)
 
 ### Exact results at the Node boundary
-`7/2+2` returns the exact `Number::Quotient(11, 2)` (prints `5.5`), `3.14+2` the float 5.14 (decimals are floats).
+`7/2+2` returns the exact `Number::Quotient(11, 2)` (prints `5.5`), `3.14+2` the exact 5.14 (decimals are exact), `3.14f+2` the float 5.14.
 Decision (user, 2026-09-28): exact results stay exact at the API.
 
 ### Variance

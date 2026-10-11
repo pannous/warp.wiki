@@ -22,9 +22,11 @@ If developers interact with different types, the integration (casting) should be
 
 # Decimals and fractions
 
-Integer division stays exact: `1/3 + 1/3` is `2/3`. A number with a decimal point is a [[float]] (f64): fast, but
-rounded, so compare floats with `≈` (`0.1 + 0.2 ≈ 0.3` is yes); `==` on floats warns with the fix "use ≈". A fraction
-meeting a float gives a float. (Decision exact-default, 2026-10-10; before, decimals were exact fractions.)
+Decimals and divisions are exact: `0.1 + 0.2 == 0.3` is yes, `1/3 + 1/3` is `2/3`. A [[float]] (f64, fast but rounded)
+comes only from a float source: `sin` and the other transcendental functions, `sqrt` of a non-square, fractional powers,
+host values (mouse, time, audio), `as float`, the suffix `f` (`1.0f`) and e-notation (`1.5e-7`). An exact number meeting a
+float gives a float (`0.1f + 0.2` is 0.30000000000000004); compare floats with `≈`, `==` on them warns.
+(Decision exact-decimals, 2026-10-10.)
 
 # Upcasting
 
