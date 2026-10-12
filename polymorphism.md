@@ -23,6 +23,7 @@ foo of string = its length
 foo of any = 1 
 ```
 
+Functions dispatch on the class of their first argument ([[function#Methods]]): `sort(d:Deck)` and `sort` of lists are one function.
 This kind of overloading / polymorphism is called [[multiple dispatch]] if more arguments are involved.
 Unlike in object orientated languages multiple dispatch functions can "belong" to multiple objects.
 

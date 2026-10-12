@@ -32,3 +32,38 @@ square 2 == 2 squared
 The suffix word is the function name plus `d` or `ed` (`squared`, `sorted`) for any function taking an argument.
 An ungrouped mix with arithmetic, `1+2 squared`, is ambiguous: the compiler asks whether it means `1+(2 squared)` or
 `(1+2) squared` (user, 2026-10-03); unanswered it is an error naming both forms. `2 squared+1` is `(2 squared)+1`.
+
+## Methods
+
+A function taking a class as its first argument is a method of that class. There is no separate method syntax to learn:
+`x.f(a)` is just another way to write `f(x, a)`.
+```
+class Deck { cards:int }
+sort(d:Deck) := "shuffled " + d.cards + " cards"
+sort(Deck(52))      # shuffled 52 cards
+Deck(3).sort()      # the same call
+```
+
+A definition for a class adds a method to the function, it never replaces it: `sort` still sorts lists.
+```
+[3, 1, 2].sort()    # [1 2 3]
+```
+
+A method written inside the class body is the same thing, with `self` and the fields at hand:
+```
+class Deck { cards:int; take(k) := cards - k }
+Deck(5).take(2) == take(Deck(5), 2)
+```
+
+The most specific method wins: a class's own method beats its parent's, a typed one beats an untyped definition.
+```
+class Animal { name }
+class Dog extends Animal {}
+speak(a:Animal) := a.name + " makes a sound"
+speak(d:Dog) := d.name + " barks"
+for pet in [Animal("Kitty"), Dog("Rex")] { print speak(pet) }   # decided at run time
+```
+
+When no method fits, or two fit equally well, the error names the methods and the definition that would settle it.
+The standard functions of lists, maps and texts (`unique`, `take`, `merge`, `words`…) need no `use`, called either way.
+See [[polymorphism]] and samples/dispatch.warp.
