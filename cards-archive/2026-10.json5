@@ -8658,5 +8658,891 @@
    "type": "DraftIssue"
   },
   "left_board": "2026-10-12"
+ },
+ "error-handler-outside": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_ADRM",
+  "title": "Error handler outside function attaches cat",
+  "updated": "2026-10-10T15:48:39Z",
+  "key": "error-handler-outside",
+  "agent": "warp-fc",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-06T23:48:51Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTCfY",
+   "title": "Error handler outside function attaches cat",
+   "body": "Original title: on error of function attaches a cat handler from outside\n\nFixed in [feb550355](https://github.com/pannous/warp/commit/feb5503550a663c84fe848ee928164a253aeef44): test: baseline 2937 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "over-keys": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AGVA",
+  "title": "Keys of one-entry map give no iteration",
+  "updated": "2026-10-10T15:48:39Z",
+  "key": "over-keys",
+  "agent": "warp-fc",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-06T22:54:13Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTCtI",
+   "title": "Keys of one-entry map give no iteration",
+   "body": "Original title: for over keys of a one-entry map argument runs no iteration: g(m) := { for k in keys(m) { print k }; 0 }; g({b: 2}) prints nothing (two entries work; ks = keys(m); for k in ks works). Found writing std/map.wasp\n\nFixed in [1b43aba26](https://github.com/pannous/warp/commit/1b43aba26c4232f18a68d9fb304810b7e251f990): fix: a parameter every call passes a map keeps key lookups: no list copy for it, so `m[k]` and `for k in keys(m)` work for a one-entry map (cards over-keys, inside-loop)\n\nFixed in [348ce7b6b](https://github.com/pannous/warp/commit/348ce7b6b520087a7a061209172f560379a16d1d): fix: m[k] with k from keys(m) looks a key up in a function given a one-entry map (the parameter was copied as a list, {b: 2} its two items b and 2), and gets no indexing hint (cards over-keys, index-hint)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "index-hint": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AGYw",
+  "title": "Index hint suggests positional for map key",
+  "updated": "2026-10-10T15:48:40Z",
+  "key": "index-hint",
+  "agent": "warp-fc",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-06T22:57:16Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTCtM",
+   "title": "Index hint suggests positional for map key",
+   "body": "Original title: the index hint proposes positional indexing for a map key: in merge(a, b) := { out = a; for k in keys(b) { out[k] = b[k] }; out } it says 'prefer out#(k+1) over out[k]' though k is a text key\n\nFixed in [348ce7b6b](https://github.com/pannous/warp/commit/348ce7b6b520087a7a061209172f560379a16d1d): fix: m[k] with k from keys(m) looks a key up in a function given a one-entry map (the parameter was copied as a list, {b: 2} its two items b and 2), and gets no indexing hint (cards over-keys, index-hint)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "inside-loop": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AHt0",
+  "title": "m[k] in loop over one-entry map fails",
+  "updated": "2026-10-10T15:48:40Z",
+  "key": "inside-loop",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-06T22:54:18Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTCwU",
+   "title": "m[k] in loop over one-entry map fails",
+   "body": "Original title: m[k] inside a for loop over keys of a one-entry map parameter is 'key not found': g(b) := { ks = keys(b); out = 0; for k in ks { out = b[k] }; out }; g({b: 2}) (b.get(k) works, so does b[k] outside the loop); related to card over-keys\n\nFixed in [1b43aba26](https://github.com/pannous/warp/commit/1b43aba26c4232f18a68d9fb304810b7e251f990): fix: a parameter every call passes a map keeps key lookups: no list copy for it, so `m[k]` and `for k in keys(m)` work for a one-entry map (cards over-keys, inside-loop)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "key-unit": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AM58",
+  "title": "Unit word after number read as unit",
+  "updated": "2026-10-10T15:48:41Z",
+  "key": "key-unit",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-06T23:01:09Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTC2s",
+   "title": "Unit word after number read as unit",
+   "body": "Original title: a key that is a unit word after a number value is read as a unit: {year:1970 month:1 day:1} is 'cannot apply : to a symbol and a duration' (1970 month → 1970 months); with commas {month:1, day:2} works\n\nFixed in [982291298](https://github.com/pannous/warp/commit/9822912989417e77009f0eec9d3521b470823146): fix: a time unit word that starts the next entry is a key: {year:1970 month:1 day:1} (card key-unit)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "declaration-type": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AOxk",
+  "title": "Typed declarations reject type() words",
+  "updated": "2026-10-10T15:48:41Z",
+  "key": "declaration-type",
+  "agent": "warp-f0",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T00:00:39Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTC_I",
+   "title": "Typed declarations reject type() words",
+   "body": "Original title: declaration-type-words: map data = {key: \"v\"}, dict d = {…}, array xs = [1 2], tuple t = (1, 2, 3) are 'undefined variable: map/array/…' although type({key:\"v\"}) answers 'map of text'; list xs = [1 2] works only as the library word list(…). Typed declarations should take every word type() answers, with array→list, dict→map as alias words (samples/sample.wasp)\n\nFixed in [a448f3510](https://github.com/pannous/warp/commit/a448f35102e10ef36935c46e3dd0fb9eb9ff3b0d): test: baseline 2947 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "sum-types": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_APK4",
+  "title": "Variant types with payloads unsupported",
+  "updated": "2026-10-10T15:30:27Z",
+  "key": "sum-types",
+  "agent": "warp-0e",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T08:05:57Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTC_Y",
+   "title": "Variant types with payloads unsupported",
+   "body": "Original title: sum-types: variant types with payloads (samples/types.wasp): type Option[T] = Some(T) | None; Some(3) is 'undefined function: Some'; also generic type definitions with [T] (type List[T]: {items: [T]} → 'key not found'), function types (type Predicate[T] = T -> bool → 'not an object') and match over the variants (rgb(r, g, b) => …)\n\nFixed in [faf14937f](https://github.com/pannous/warp/commit/faf14937f53f15f320eff0ed7601f65a175e5617): test: baseline 3149 passed, 0 failed\n\nFixed in [e27402cbe](https://github.com/pannous/warp/commit/e27402cbe0821c83b7635aa425b4065be826dd49): Merge remote-tracking branch 'origin/main' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "drawing-words": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_APN4",
+  "title": "Drawing API missing canvas and frames",
+  "updated": "2026-10-10T15:48:42Z",
+  "key": "drawing-words",
+  "agent": "warp-7d",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T00:59:01Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTC_g",
+   "title": "Drawing API missing canvas and frames",
+   "body": "Original title: drawing-words: samples/particles.wasp sketches a drawing API: canvas(w, h), clear(black), circle(x, y, r, color), hsv(h, s, v) colors with with_alpha, on_click((x, y) => …), mouse_down / mouse_x, loop { … sleep(16) } as frames; today only paint(pixels, w, h) exists (see web-apis)\n\nFixed in [89c6402f1](https://github.com/pannous/warp/commit/89c6402f1052116a4429850b007f334ab08a2a7f): test: baseline 3020 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "wasm-interop": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_APRY",
+  "title": "Wasm-level declarations give Empty symbol",
+  "updated": "2026-10-10T15:48:43Z",
+  "key": "wasm-interop",
+  "agent": "warp-7d",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T01:24:15Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTC_8",
+   "title": "Wasm-level declarations give Empty symbol",
+   "body": "Original title: wasm-interop-sketch: samples/wasm_interop.wasp sketches wasm-level declarations: use { memory, table } from \"env\", export def add(a: i32, b: i32) -> i32, memory.slice / string.from_utf8, type Node: gc struct {left: ref Node?}, interface calculator {…} as WIT, component my_component { import host: {…} export api: calculator }; error today 'Empty symbol'\n\nFixed in [77b8339c5](https://github.com/pannous/warp/commit/77b8339c59345798b9d38260a2eeb96335ff897e): test: baseline 3027 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "inference-untyped": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_APaQ",
+  "title": "Untyped parameter inferred as int",
+  "updated": "2026-10-10T15:48:43Z",
+  "key": "inference-untyped",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-06T23:35:21Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTDAg",
+   "title": "Untyped parameter inferred as int",
+   "body": "Original title: inference: an untyped parameter given a list literal or a loop variable is taken as int: put(ys, x) := ys + [x]; put([1], 3) and out = []; put(out, \"ab\") give 'int + list'; out = [1]; put(out, 3) works. A class method called from init in a for loop (Counter init(xs) := {for x in xs {add(x)}}) gives 'not an int' for texts. Found by classes (warp-41) building std collections\n\nFixed in [54af30aa6](https://github.com/pannous/warp/commit/54af30aa6563a99693c541c9feb5450305187f7e): fix: k.counts#i += 1 writes the changed list back to its field (lowering field_elements)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "variable-named": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_ATtk",
+  "title": "Type-word variable misread in list literal",
+  "updated": "2026-10-10T15:48:44Z",
+  "key": "variable-named",
+  "agent": "warp-f0",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T00:00:29Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTDGk",
+   "title": "Type-word variable misread in list literal",
+   "body": "Original title: a variable named like a type word at the head of a list literal is misread: int = 3; count([int, 4]) gives 1 (want 2); m(text, pattern) := std_pure(\"regex\", \"matches\", [text, pattern]) passes one argument (std/regex.wasp avoids the name)\n\nFixed in [a448f3510](https://github.com/pannous/warp/commit/a448f35102e10ef36935c46e3dd0fb9eb9ff3b0d): test: baseline 2947 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "leading-gt": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AU98",
+  "title": "Leading > silently drops operator",
+  "updated": "2026-10-10T15:30:31Z",
+  "key": "leading-gt",
+  "agent": "warp-fc",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-06T23:43:11Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTDKI",
+   "title": "Leading > silently drops operator",
+   "body": "Original title: leading-gt: a statement or match arm starting with > drops the operator silently: match v { > 100 => \"big\" } parses as 100 => \"big\", and a line '> 100' after x = 3 parses as 100 (atoms.rs: '>' => Empty). It should compare with the subject in a match arm, or be a loud error\n\nFixed in [f12fbf204](https://github.com/pannous/warp/commit/f12fbf20489e23b3ebccf20a32594011c539f8b3): fix: a comparison without its left side is no longer dropped silently: in a match arm > 100 => compares the subject (C#'s relational pattern), elsewhere it is the error '> 100 compares nothing' (card leading-gt)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "xs-where": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AVEw",
+  "title": "where without a filter silently unfiltered",
+  "updated": "2026-10-10T15:48:45Z",
+  "key": "xs-where",
+  "agent": "warp-59",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-06T23:50:05Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTDKs",
+   "title": "where without a filter silently unfiltered",
+   "body": "Original title: xs where it != \"\" silently yields the list unfiltered with 'where 1' (it != \"\" evaluates without 'undefined variable: it'), while xs where it > 1 errors: where is no filter; either a filter or a clear error\n\nFixed in [0a6814fda](https://github.com/pannous/warp/commit/0a6814fda510e10d195871e1f643b40bd4d1af81): feature(minor): xs where it > 1 filters (was silently nothing); a condition without it is an error",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "destructure-return": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AW68",
+  "title": "Destructured pair returns both values",
+  "updated": "2026-10-10T15:48:45Z",
+  "key": "destructure-return",
+  "agent": "warp-fc",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-06T23:47:39Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTDQg",
+   "title": "Destructured pair returns both values",
+   "body": "Original title: destructure-return: a function returning the last of a destructured pair gives both: def fw() { return ([1.0], 0.4) }; def t(target) { (h, o) = fw(); o }; t(1) is {0.4 0.4}, not 0.4 (without the parameter target it works). Blocks samples/neural_net.wasp\n\nFixed in [8e3451e2e](https://github.com/pannous/warp/commit/8e3451e2e5cb97b3bfdf18e8e8b8312885a56039): fix: (h, o) = fw() in a function body is a statement, so the body gives its last value; it was a data block of both values ({0.4 0.4}, or 'not an int' in arithmetic) (cards destructure-return, destructure-exp)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "destructure-exp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AW_Y",
+  "title": "Destructured float gives not-an-int",
+  "updated": "2026-10-10T15:48:46Z",
+  "key": "destructure-exp",
+  "agent": "warp-fc",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-06T23:47:43Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTDQs",
+   "title": "Destructured float gives not-an-int",
+   "body": "Original title: destructure-exp-int: 'not an int' at run time: def sig(x) := 1.0/(1.0+exp(-x)); def fw() { return ([1.0], sig(0.2)) }; def t(target) { (h, o) = fw(); target - o }; t(1) (with sig(x) := x*2.0 it is 0.6). Blocks samples/neural_net.wasp\n\nFixed in [8e3451e2e](https://github.com/pannous/warp/commit/8e3451e2e5cb97b3bfdf18e8e8b8312885a56039): fix: (h, o) = fw() in a function body is a statement, so the body gives its last value; it was a data block of both values ({0.4 0.4}, or 'not an int' in arithmetic) (cards destructure-return, destructure-exp)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "down-crash": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AXHg",
+  "title": "Countdown with down to crashes WASM validation",
+  "updated": "2026-10-10T15:48:46Z",
+  "key": "down-crash",
+  "agent": "warp-fc",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-06T23:40:27Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTDRA",
+   "title": "Countdown with down to crashes WASM validation",
+   "body": "Original title: down-to-crash: countdown = 10 down to 1 is an internal error (WASM validation failed: type mismatch: expected i64, found (ref $type)); should be the range 10, 9, … 1 or a loud 'down to' error\n\nFixed in [dc5be6f4c](https://github.com/pannous/warp/commit/dc5be6f4c46084a2d68cc370db1a3c0c9a5b9b0f): fix: 10 down to 1 counts down (it was a crash: down was read as an undefined range start), letters make ranges ('a' to 'e', c to 'z'), and a range from an undefined name is the error naming it, no longer a WASM validation failure (card down-to-crash)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "collections-method": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AacI",
+  "title": "Collection method aliases and len missing",
+  "updated": "2026-10-10T15:48:47Z",
+  "key": "collections-method",
+  "agent": "warp-41",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T00:43:26Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTDWs",
+   "title": "Collection method aliases and len missing",
+   "body": "Original title: collections: method aliases of the std collections (Python append/appendleft/popleft, Java offer/poll/addFirst/pollLast/contains, JS delete) and len(s)/s.len() of an instance; a delegating method (append(x) := push_back(x)) loses the change, since self = push_back(self, x) is no field assignment (card g-1nug)\n\nFixed in [e8bffdbae](https://github.com/pannous/warp/commit/e8bffdbaef49b0b11510080af6e7084596bf93e4): test: baseline 3005 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "nested-index": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Aj2Y",
+  "title": "Nested index set silently does nothing",
+  "updated": "2026-10-10T15:48:48Z",
+  "key": "nested-index",
+  "agent": "warp-f0",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T01:23:29Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTDsU",
+   "title": "Nested index set silently does nothing",
+   "body": "Original title: nested-index-set: m = [[1,2],[3,4]]; m[1][0] = 9 silently changes nothing (m stays [[1 2] [3 4]]); it should set the inner item or be a loud error. Found rewriting samples/neural_net.wasp\n\nFixed in [77b8339c5](https://github.com/pannous/warp/commit/77b8339c59345798b9d38260a2eeb96335ff897e): test: baseline 3027 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "samples-sample": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AkQE",
+  "title": "Sample redefines constant PI",
+  "updated": "2026-10-10T15:30:36Z",
+  "key": "samples-sample",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-07T00:02:26Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTDtE",
+   "title": "Sample redefines constant PI",
+   "body": "Original title: samples/sample.wasp: float64 PI = 3.14159 is \"PI is a constant at 12:9\" (the sample redefines the constant PI); after declaration-type the sample gets that far\n\nFixed in [feb550355](https://github.com/pannous/warp/commit/feb5503550a663c84fe848ee928164a253aeef44): test: baseline 2937 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "float-calls": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Akbs",
+  "title": "Float call list read as int in function",
+  "updated": "2026-10-10T15:48:48Z",
+  "key": "float-calls",
+  "agent": "warp-7d",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T00:35:35Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTDtY",
+   "title": "Float call list read as int in function",
+   "body": "Original title: float-calls-list: a list of user-function calls returning floats is read as Ints inside a function: w() := random() - 1; xs = [w(), w()]; f(j) := { t = xs[j]; t + 1 }; f(1) is the error 't is a float where an exact Int is expected' (with [random(), random()] or [0.5, 0.25] it works). Found rewriting samples/neural_net.wasp\n\nFixed in [29aba2b33](https://github.com/pannous/warp/commit/29aba2b33c8285afb95cdf2b77d450e46ed0ef65): fix: a main-level list of the program's float-returning calls is a list of floats inside functions (w() := random() - 1; xs = [w(), w()]; f(j) := xs[j] + 1 was 'not an int'): the closure captures type main's variables knowing the return kinds, and the return kinds are refined once more with them (card float-calls)\n\nFixed in [95f52a222](https://github.com/pannous/warp/commit/95f52a2222e80f4e780b0a44b7647b0398e6cea8): test: baseline 2967 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "std-function": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AsBY",
+  "title": "Template type with function type fails parse",
+  "updated": "2026-10-10T15:48:49Z",
+  "key": "std-function",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-07T01:43:49Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTD5w",
+   "title": "Template type with function type fails parse",
+   "body": "Original title: C++ std::function<int(int)> sq = [](int x) {…}: parse error '`>` is missing' (template type with a call type inside <…>); probes/function_calls_round8.md last FAIL\n\nFixed in [e827e8f95](https://github.com/pannous/warp/commit/e827e8f95b0df8338b03da3779a36a4b3954835f): feature(minor): C++ std::function<int(int)> sq = [](int x) {…}: the type application takes a function type, the declared type before a lambda is dropped like auto (card std-function)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "elixir-block": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AsEs",
+  "title": "Elixir do-block def fails",
+  "updated": "2026-10-10T15:30:38Z",
+  "key": "elixir-block",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-07T01:39:42Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTD58",
+   "title": "Elixir do-block def fails",
+   "body": "Original title: Elixir block def: def sq(x) do x * x end; sq(3) fails (the one-line def sq(x), do: … works)\n\nFixed in [4050dfc57](https://github.com/pannous/warp/commit/4050dfc57f89383cc1c1cb8b0b37d670d63eade7): feature(minor): Elixir's block def: def sq(x) do x * x end and defp … do … end (card elixir-block)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "string-str": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AsHQ",
+  "title": "x.string and x.str() undefined",
+  "updated": "2026-10-10T15:48:50Z",
+  "key": "string-str",
+  "agent": "warp-f0",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T00:12:38Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTD6A",
+   "title": "x.string and x.str() undefined",
+   "body": "Original title: x.string / x.str() method form of a conversion: 'undefined function: string' while string(x) works\n\nFixed in [3250c2cdf](https://github.com/pannous/warp/commit/3250c2cdf6eac26c7c3b05c9fc0f47effd44d82f): fix: x.string, t.int, x.float(), x.str() call the conversion (were 'undefined function')",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "await-hang": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Asg4",
+  "title": "Await any over plain tasks hangs",
+  "updated": "2026-10-10T15:30:39Z",
+  "key": "await-hang",
+  "agent": "warp-f0",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T00:35:40Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTD7I",
+   "title": "Await any over plain tasks hangs",
+   "body": "Original title: await-any-hang: await any over tasks of plain expressions never returns: 'await any [go 1+1, go 2+2]' and 'a = go 1+1; b = go 2+2; await any [a, b]' hang in warp eval (await all [a, b] gives [2 4]; go f() tasks race fine, tests/control/test_await_any_variables.rs)\n\nFixed in [95f52a222](https://github.com/pannous/warp/commit/95f52a2222e80f4e780b0a44b7647b0398e6cea8): test: baseline 2967 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "global-comprehension": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AtYM",
+  "title": "Global comprehension breaks function writes",
+  "updated": "2026-10-10T15:48:50Z",
+  "key": "global-comprehension",
+  "agent": "warp-c6",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T00:59:22Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTD-I",
+   "title": "Global comprehension breaks function writes",
+   "body": "Original title: global-comprehension: a global list built by a comprehension and written from a function goes wrong: hb = [random() for j in 0..4]; def f() { t = hb[1]; t + 1 }; def g() { global hb; hb[1] = hb[1] + 0.5 }; g(); f() is 'text + int', and with hb[1] = 0.5 in g 'wasm trap: cast failure' (with hb = [0.5, 0.25] both work). Found rewriting samples/neural_net.wasp\n\nFixed in [89c6402f1](https://github.com/pannous/warp/commit/89c6402f1052116a4429850b007f334ab08a2a7f): test: baseline 3020 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "float-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AvGk",
+  "title": "Float list annotation yields wrong value",
+  "updated": "2026-10-10T15:48:51Z",
+  "key": "float-list",
+  "agent": "warp-fd",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T02:20:46Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTEBo",
+   "title": "Float list annotation yields wrong value",
+   "body": "Original title: float-list-annotation: xs:float list = [0.5 as float, 0.25 as float]; f(j) := xs#j; f(1) gives 'x' (a character!), xs:floats = […] gives 0.5; the annotation 'float list' is misread somewhere (wrong value, no error)\n\nFixed in [2eb4fb0f0](https://github.com/pannous/warp/commit/2eb4fb0f071ac194ca27f338839b1778a3016f8c): fix: the postfix list annotation xs:float list = […] declares a list of floats (it assigned to a variable named list and left xs a symbol: f(1) gave 'x') (card float-list)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "global-function-inside": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AwBo",
+  "title": "Global declaration in function ignored",
+  "updated": "2026-10-10T15:48:51Z",
+  "key": "global-function-inside",
+  "agent": "warp-fd",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T02:43:06Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTEC0",
+   "title": "Global declaration in function ignored",
+   "body": "Original title: global-in-function: inside a function 'global n = 5' does not change main's n (n = 0; f() := { global n = 5 }; f(); n → 0, no error), and two global statements in one function are 'duplicate key global' (def f() { global n; global m; n = 5; m = 6 }); 'global n; n = 5' with one global and a main-level 'global n = 0' work. The error for neural_net.wasp recommends exactly these forms\n\nFixed in [446f26ffa](https://github.com/pannous/warp/commit/446f26ffa3e90b3888c06a136187623e62c2fc25): fix: global n = 5 in a function body sets main's n, as global n; n = 5 does (it silently stayed the function's own) (card global-function-inside)\n\nFixed in [8c6d97ed8](https://github.com/pannous/warp/commit/8c6d97ed8151a50dd000cad259ce2251d063bfbb): fix: a lambda capturing a function local copied from a main-level variable gets its kind (under = paper was an internal WASM validation error, or a null reference with an if) (card captured-copy)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "call-name": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AyXo",
+  "title": "Unknown libm name compiles to last argument",
+  "updated": "2026-10-10T15:48:52Z",
+  "key": "call-name",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-07T01:58:32Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTEKs",
+   "title": "Unknown libm name compiles to last argument",
+   "body": "Original title: A call of a name only the C headers know (exp2(3), any libm function not in LIBM_F64_FUNCTIONS) compiles to its last argument silently instead of linking or an 'undefined function' error; also the glibc fallback table (ffi/link.rs LIBM_UNARY/BINARY) lacks the 12 functions added in LIBM_F64_FUNCTIONS (Linux: link error)\n\nFixed in [291d6ec32](https://github.com/pannous/warp/commit/291d6ec32444d41e9fe0bec01e14b021dbb808a9): test: baseline 3038 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "captured-copy": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_AydM",
+  "title": "Lambda capturing copied global fails validation",
+  "updated": "2026-10-10T15:48:52Z",
+  "key": "captured-copy",
+  "agent": "warp-fd",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T02:45:38Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTEKw",
+   "title": "Lambda capturing copied global fails validation",
+   "body": "Original title: captured-copy-of-global: a lambda capturing a function local that copies a main-level variable fails: paper = 7; def f(below) { under = paper; mix = (s) => under + s; mix(1) }; f(0) is 'internal error: WASM validation failed: type mismatch: expected i64, found (ref null $type)'; with under = if below == 0 then paper else below it is 'wasm trap: null reference'; with under = 7 it gives 8\n\nFixed in [8c6d97ed8](https://github.com/pannous/warp/commit/8c6d97ed8151a50dd000cad259ce2251d063bfbb): fix: a lambda capturing a function local copied from a main-level variable gets its kind (under = paper was an internal WASM validation error, or a null reference with an if) (card captured-copy)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "global-arrays": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_A2lo",
+  "title": "Global typed array rebuilt on each write",
+  "updated": "2026-10-10T15:48:53Z",
+  "key": "global-arrays",
+  "agent": "warp-67",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T04:36:39Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTEQ8",
+   "title": "Global typed array rebuilt on each write",
+   "body": "Original title: global-arrays: a main-level int[n] that functions write to becomes a Node list: each s[i] = v inside a function rebuilds it (node_with_at, O(n) per write), so global s = int[20000]; def f() { for i in 0..20000 { s[i] = 1 } } runs out of fuel in 1 s, while the same loop at main level takes 0.1 s. Keep a global's typed array (a wasm global of the GC array type). Blocks use draw on canvases beyond ~60×40 (std/draw.wasp keeps its pixels in a global)\n\nFixed in [f9ce6d536](https://github.com/pannous/warp/commit/f9ce6d5366dfec726e12fb7e4dbf2a6b27484405): fix: a global array a function writes by index stays a typed array (each write rebuilt a Node list, so global s = int[20000] filled in a function ran out of fuel; now 0.25 s) (card global-arrays)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "float-nodes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_A2ms",
+  "title": "Float into Node-held global list fails",
+  "updated": "2026-10-10T15:48:54Z",
+  "key": "float-nodes",
+  "agent": "warp-c6",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T00:59:27Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTERA",
+   "title": "Float into Node-held global list fails",
+   "body": "Original title: float-into-nodes: a function writing a machine float into a global list held as Nodes fails: hb = [random()*0.0+0.5 for j in 0..2]; def g() { global hb; hb[1] = hb[1] + 0.5 }; g() is \"not an int\": the generic index assignment calls node_with_at / list_with_at with an i64 value (new_int); needs a Node-valued list_with_at and the assignment value as a Node (tests/lists/test_global_comprehension.rs, ignored next). Blocks samples/neural_net.wasp\n\nFixed in [89c6402f1](https://github.com/pannous/warp/commit/89c6402f1052116a4429850b007f334ab08a2a7f): test: baseline 3020 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "destructured-float": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_A9Fc",
+  "title": "Float tuple element traps not-an-int",
+  "updated": "2026-10-10T15:48:54Z",
+  "key": "destructured-float",
+  "agent": "warp-c6",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-07T02:23:26Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTEZc",
+   "title": "Float tuple element traps not-an-int",
+   "body": "Original title: destructured-float: a float element of a returned tuple assigned to an exact variable traps 'not an int': def f(x) { return ([1], 1.0/(1.0+exp(x))) }; def t() { (h, o) = f(1); b = 0.5; b = b + o }; t()  (o's kind is unknown, b stays Int; blocks probes/neural_net_flat.wasp) — warp-c6\n\nFixed in [65faa82af](https://github.com/pannous/warp/commit/65faa82af0ab2dad85882b8ef0c7de71aeb41dec): test: baseline 3078 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
  }
 }
