@@ -17182,5 +17182,1623 @@
    "type": "Issue"
   },
   "left_board": "2026-10-12"
+ },
+ "concat-unchecked": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_aadw",
+  "title": "Concatenating named list skips element check",
+  "updated": "2026-10-12T08:36:38Z",
+  "key": "concat-unchecked",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T15:44:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlmKcw",
+   "title": "Concatenating named list skips element check",
+   "body": "Original title: concat-unchecked: `xs: ints = [1]; ys = [\"a\"]; xs = xs + ys; xs` gives [1 'a']: concatenating a named list skips the declared element check, while `xs = ys` and `xs = xs + [\"a\"]` are refused. Type model KNOWN_HOLES.\n\nFixed in [5fa4d2451](https://github.com/pannous/warp/commit/5fa4d2451dc0508da245660ee40ed9d6b4e7484d): fix: a declared list given another list checks its items: `xs + ys` of two lists has their common element type (list of node when they differ, its items no longer read as ints), `xs += ys` is checked as `xs = xs + ys` (card concat-unchecked)\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)\n\nFixed in [6cf6c7e1f](https://github.com/pannous/warp/commit/6cf6c7e1f0facc93c44859384456ded1f7045a05): Merge remote-tracking branch 'origin/concat-unchecked' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "def-method": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_acLA",
+  "title": "def method in class body not found",
+  "updated": "2026-10-10T15:51:01Z",
+  "key": "def-method",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:44:06Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUa3c",
+   "title": "def method in class body not found",
+   "body": "Original title: def-method: a method written with def in a class body is not found: class P{x:int; def f(): x + 1}; P(3).f() gives Error(no field f) (f() := … works)\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "loop-text": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_ahdo",
+  "title": "Loop body text + int checked wrongly",
+  "updated": "2026-10-12T08:37:14Z",
+  "key": "loop-text",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:10:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlmliQ",
+   "title": "Loop body text + int checked wrongly",
+   "body": "Original title: loop-text-add: `for c in [\"a\"] { c + 1 }` is a compile error (\"text + int: no implicit conversion\") and `for c in \"ab\" { c + \"!\" }` too (\"text + codepoint\"), while `c = \"a\"; c + 1` gives \"a1\" and `s = \"x\"; for c in \"ab\" { s = c + 1 }; s` gives \"b1\": the loop body's last expression is checked by another rule. The type model accepts all (text + anything is a text).\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "text-crashes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_ahps",
+  "title": "s -= 1 on text crashes",
+  "updated": "2026-10-10T15:51:02Z",
+  "key": "text-crashes",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:12:48Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUbBg",
+   "title": "s -= 1 on text crashes",
+   "body": "Original title: s -= 1 of a text crashes (WASM validation: expected i64, found ref); s = s - 1 gives the proper type error \"text - int: no implicit conversion\". Same for s-- (= s -= 1). Found with card inc-text.\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "loop-value": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_apPU",
+  "title": "For loop value not its last text",
+  "updated": "2026-10-12T08:37:17Z",
+  "key": "loop-value",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:10:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlmoKg",
+   "title": "For loop value not its last text",
+   "body": "Original title: loop-value: the value of a for loop whose body ends in a text is not that text: `for c in [\"a\"] { c }` gives 1 and `s = \"\"; for c in \"ab\" { s += c }` gives 2 (the iteration count), `for c in [\"a\"] { \"x\" }` gives 120 (the code point of x). A numeric body gives its last value (`for i in 1..3 { i * 2 }` is 4). Found with card loop-text.\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "gpu-vectors": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_aufE",
+  "title": "WebGPU acceleration for large vectors",
+  "updated": "2026-10-12T08:44:04Z",
+  "key": "gpu-vectors",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T08:37:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlrueg",
+   "title": "WebGPU acceleration for large vectors",
+   "body": "Original title: gpu-vectors: GPU acceleration of vectors (user 2026-10-08): broadcasting and list arithmetic on large number lists (xs * 2, xs + ys, sum, dot, map of a pure numeric function) run as WebGPU compute (wgpu natively, WebGPU in the playground) above a size threshold, CPU below and without an adapter; same results as the CPU path (tests compare both); builds on gpu_compute / gpu_render\n\nFixed in [56b61036d](https://github.com/pannous/warp/commit/56b61036d09ac51be5675b2ab606e65709f2a779): Merge remote-tracking branch 'origin/gpu-vectors' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "loop-value-kind": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_a03k",
+  "title": "Nested loop kind follows analyzer number",
+  "updated": "2026-10-10T15:51:04Z",
+  "key": "loop-value-kind",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:10:46Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUbso",
+   "title": "Nested loop kind follows analyzer number",
+   "body": "Original title: loop-value-kind: a loop's own kind is a number to the analyzer, so a loop ending in a text gives a number where it is a nested loop's or a function's value: `for x in [1 2] { for y in [\"a\"] { y + x } }` gives 1, `f(xs) := for x in xs { x + \"!\" }; f([\"a\" \"b\"])` gives 2. The top-level loop gives its text (card loop-value); the kind of Key(_, Do, body) should follow the body.\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "data-string": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_a6k0",
+  "title": "string of quoted code loses operator",
+  "updated": "2026-10-10T15:51:04Z",
+  "key": "data-string",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T15:35:45Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUb1s",
+   "title": "string of quoted code loses operator",
+   "body": "Original title: data-string: string(data x+1) gives \"x:1\" (a quoted operation's text loses its operator; q itself prints x+1); also string(f.body)\n\nFixed in [8977df748](https://github.com/pannous/warp/commit/8977df748a0e271c15e4b778e0e5381a6930dbf7): fix: the text of quoted code keeps its operators: string(data x+1) and string(f.body) are \"x+1\", a run-time entry joins by its operator (card data-string)\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "loop-param": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_a7yY",
+  "title": "For loop over list parameter wrong value",
+  "updated": "2026-10-12T08:37:10Z",
+  "key": "loop-param",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:10:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlmjJw",
+   "title": "For loop over list parameter wrong value",
+   "body": "Original title: loop-param: a for loop over a list parameter gives the wrong value (P55): `f(xs) := for x in xs { x + 1 }; f([1, 2])` is 2, while `xs = [1, 2]; for x in xs { x + 1 }` and `f(n) := for x in [1, 2] { x + n }; f(1)` give 3. Type model KNOWN_VALUE_DIFFERENCES.\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "loop-empty": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_a778",
+  "title": "Empty loop gives 0 not empty",
+  "updated": "2026-10-12T08:37:07Z",
+  "key": "loop-empty",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:09:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlmgmw",
+   "title": "Empty loop gives 0 not empty",
+   "body": "Original title: loop-empty: a loop that never ran gives 0, P55 says empty (ø): `x = for i in [] { i }; x` and `i = 5; w = while i < 3 { i += 1 }; w` print 0.\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "shared-lists-follow": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_bGyg",
+  "title": "Field or item list does not grow in place",
+  "updated": "2026-10-12T08:40:50Z",
+  "key": "shared-lists-follow",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:12:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlpKXg",
+   "title": "Field or item list does not grow in place",
+   "body": "Original title: shared-lists follow-up: a list held by a field or item does not grow in place: class Bag{items:list}; b=Bag([1]); xs=b.items; b.items.add(2); count(xs) gives 1 (P200b wants 2), same for map fields p.xs.add(5). b.items.add lowers to b#(items+1) += [2] which concatenates (key_emitter compound += fallback). Attempt (list_extend call as the assigned value): warp.worktrees.noindex/types/scratch/member-extend.patch, failed via node_with_at/struct field paths\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlompQ",
+    "title": "Classes with methods (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "copy-shallow": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_YsrI",
+  "title": "copy(shallow) special syntax",
+  "updated": "2026-10-10T15:51:07Z",
+  "key": "copy-shallow",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:08:39Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUVnY",
+   "title": "copy(shallow) special syntax",
+   "body": "Original title: copy(shallow: true)  should be callable through special syntax copy(shallow)\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "hide-html": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_bdow",
+  "title": "Hide html elements in result display",
+  "updated": "2026-10-10T15:33:33Z",
+  "key": "hide-html",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:09:19Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUdKU",
+   "title": "Hide html elements in result display",
+   "body": "Original title: hide html elements from the result display, if necessary, wrap the element with an html{} warp tag so it's easier to detect.\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "param-assign": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_bQ08",
+  "title": "Parameter reassigned another type compiles",
+  "updated": "2026-10-10T15:51:07Z",
+  "key": "param-assign",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:11:33Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUczk",
+   "title": "Parameter reassigned another type compiles",
+   "body": "Original title: param-assign-unchecked: assigning another type to a parameter compiles: f(n: int) := { n = \"x\"; n }; f(3) gives 120 (codepoint into int), f(n) := { n = \"x\"; n } too, f(n: int) := { n = 2.5; n } compiles; W0 rejects (P45/P203). In tests/types/test_type_model.rs KNOWN_HOLES.\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)\n\nFixed in [6cf6c7e1f](https://github.com/pannous/warp/commit/6cf6c7e1f0facc93c44859384456ded1f7045a05): Merge remote-tracking branch 'origin/concat-unchecked' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "p215-user": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_bQ5Q",
+  "title": "Shared lists unsound for covariant lists",
+  "updated": "2026-10-12T08:37:21Z",
+  "key": "p215-user",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:11:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlmqfg",
+   "title": "Shared lists unsound for covariant lists",
+   "body": "Original title: P215 (user decision, notes/decisions.md bf09f7f54): shared lists make covariant lists unsound. Compile error where the alias is visible (ys: [Shape] = xs of a [Circle] list, unless ys is read-only); otherwise a loud runtime check of the declared element type at each write (add/insert/xs#i = v)\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "sample-url": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_bYpo",
+  "title": "Playground sample selection via URL",
+  "updated": "2026-10-10T15:51:08Z",
+  "key": "sample-url",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:12:10Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUdBw",
+   "title": "Playground sample selection via URL",
+   "body": "Original title: make playground samples selectable from the URL and reflect the currently selected sample in the URL.\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "html-dsl-style": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_bZKE",
+  "title": "Style sheet loads or inlines",
+  "updated": "2026-10-10T15:51:09Z",
+  "key": "html-dsl-style",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:09:32Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUdCQ",
+   "title": "Style sheet loads or inlines",
+   "body": "Original title: the html_dsl example: can't load the style sheet. Either make it loadable or make it inline.\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "named-constructor": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_beac",
+  "title": "Class constructor takes named args",
+  "updated": "2026-10-10T15:51:10Z",
+  "key": "named-constructor",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:10:55Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUdL0",
+   "title": "Class constructor takes named args",
+   "body": "Original title: named-constructor-args: class constructors don't take named arguments: class P { x: int; y: int }; P(y=2, x=7) → 'undefined variable: y' (functions do: f(b=1, a=5) works)\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "route-sample": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_bjKQ",
+  "title": "Server routes reuse the route mechanism",
+  "updated": "2026-10-12T08:18:07Z",
+  "key": "route-sample",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:00:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlYlRg",
+   "title": "Server routes reuse the route mechanism",
+   "body": "Original title: route \"/\" { div{ h1{ \"Users\" } a{ href: \"/users/2\" \"Bo\" } } } route \"/users/🆔int\" { div{ h1{ users#id } a{ href: \"/\" \"back\" } } } Can we reuse this very elegant mechanism for a server too? How would we add JavaScript on the client end and WASP backend logic on the server? Figure it out elegantly.\n\nFixed in [366c0efdc](https://github.com/pannous/warp/commit/366c0efdc94e5104e804d5611d29c75a4699ec03): fix: a page build takes a server def as a function of the page (one source for server and page, card route-sample)\n\nFixed in [a79796b02](https://github.com/pannous/warp/commit/a79796b024d2ab903867e75a9665f85381447f32): test: baseline 3761 passed, 0 failed (batch 21; browser 3223 passed, tours 120/120 Chrome + Firefox)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "loop-if": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_boZc",
+  "title": "Loop-if updates lose the list value",
+  "updated": "2026-10-10T15:51:11Z",
+  "key": "loop-if",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:10:01Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUdes",
+   "title": "Loop-if updates lose the list value",
+   "body": "Original title: loop-if-value: a loop whose body ends in `if c then {…}` updating a text or list (the step of filter, map and their lowerings) gives a number, not its last body value (P55). Holding the value on every pass would turn the list into a Node each time (O(n²)); read the updated variable after the loop instead, but only when the last pass took the branch (else ø). Found with card loop-value-kind.\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "style-selectors": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_bpB0",
+  "title": "Style selectors for id and class",
+  "updated": "2026-10-10T15:51:11Z",
+  "key": "style-selectors",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T21:22:22Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUdfo",
+   "title": "Style selectors for id and class",
+   "body": "Original title: style{ #done=\"red\"} in fine_updates sample we need style selectors like in CSS, so special logic must apply here for .done #done done !?\n\nFixed in [53664e7eb](https://github.com/pannous/warp/commit/53664e7eb5f6571fbb17c2b2227b4a53951c3800): feature(minor): a class or id selector with a lone value is its color: style{ #done = \"red\" } (card style-selectors)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "shared-lists-typed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_bvaw",
+  "title": "Typed list alias is a snapshot",
+  "updated": "2026-10-10T15:51:12Z",
+  "key": "shared-lists-typed",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:12:38Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUdys",
+   "title": "Typed list alias is a snapshot",
+   "body": "Original title: shared lists: a typed list read from a field or item is a snapshot: p = {xs: [1, 2]}; ys = p.xs; p.xs#1 = 7; ys#1 gives 1 (P200b: 7). ys is an int array converted from p.xs (list_dispatch find_typed_lists: Source::Converted{fresh:false} stays typed unless updated). Keeping such sources as Nodes is correct but makes row = grid#i; row#j loops O(n) per access; needs a design (e.g. drop to Node only when the source place is changed while the alias lives)\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "reflection-def": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_byFE",
+  "title": "Reflect typed-result def params",
+  "updated": "2026-10-10T15:51:12Z",
+  "key": "reflection-def",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T15:49:46Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUd6U",
+   "title": "Reflect typed-result def params",
+   "body": "Original title: reflection: 'def add(a:int) -> int { a }; add.params' is 'undefined function: params' — the early reflection::lower runs before declarations lowers def … -> T {…}; extract_user_functions misses the :T result head\n\nFixed in [b247e010d](https://github.com/pannous/warp/commit/b247e010d5f1e0fde8110f2377407bcd77153760): fix: f.params and f.signature of a definition with its result type written (def add(a:int) -> int {…}) (card reflection-def)\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "reflection-classes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_byM8",
+  "title": "Reflect imported module classes",
+  "updated": "2026-10-12T08:46:30Z",
+  "key": "reflection-classes",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T21:21:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWltm4A",
+   "title": "Reflect imported module classes",
+   "body": "Original title: reflection: classes of an imported warp module (m.P.fields from its warp.meta classes entry) not reflected yet; imported params lack wasm local names\n\nFixed in [30e32b9e4](https://github.com/pannous/warp/commit/30e32b9e4de9613f5d3e13ef6c2a0f6f40fbfa85): feature(minor): a module compiled from warp reflects its classes and parameters to an importer: shapes.P.fields, shapes.P.methods, dir(shapes.P) from its warp.meta classes entry, shapes.twice.params and named arguments from the name section's local names; importing such a module no longer panics on its GC types (card reflection-classes)\n\nFixed in [8f3866ab7](https://github.com/pannous/warp/commit/8f3866ab71c38e003a9abcd92531ce6e6f0e4e95): Merge remote-tracking branch 'origin/reflection-classes' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWltQrg",
+    "title": "Reflection words (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "list-retype": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_b9jM",
+  "title": "List retyped keeps old element type",
+  "updated": "2026-10-10T15:51:13Z",
+  "key": "list-retype",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T19:24:11Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUehw",
+   "title": "List retyped keeps old element type",
+   "body": "Original title: list-retype: a list variable given a list of another element type keeps the first element type: `ys = [\"a\"]; ys = [3]; ys#1 + 1` is \"wasm trap: cast failure\"; `xs: ints = [1]; ys = [\"a\"]; ys = [3]; xs = ys` the error \"cannot hold an item that is no int\". Found by warp-fixer on concat-unchecked.\n\nFixed in [a79796b02](https://github.com/pannous/warp/commit/a79796b024d2ab903867e75a9665f85381447f32): test: baseline 3761 passed, 0 failed (batch 21; browser 3223 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "data-quoting": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cABo",
+  "title": "data quotes whole expression",
+  "updated": "2026-10-10T15:51:14Z",
+  "key": "data-quoting",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T21:20:25Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUenM",
+   "title": "data quotes whole expression",
+   "body": "Original title: data quoting: 'data (a and b)' as string gives Error 'not a joinable item'; 'data a and b' parses as (data a) and b; string(data point{x:1}) gives '{point:{x:1}}' not 'point{x:1}'; '\"{q}\"' interpolation of a variable stays '{q}'\n\nFixed in [ec910e783](https://github.com/pannous/warp/commit/ec910e783159c5011e49391ebd9ae5b615c94f82): fix: data takes the whole expression after it and reads as written (card data-quoting)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "version-commit": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cCxo",
+  "title": "Show playground commit in gray",
+  "updated": "2026-10-10T15:51:14Z",
+  "key": "version-commit",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:12:56Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUetA",
+   "title": "Show playground commit in gray",
+   "body": "Original title: ⋯ more  should show the commit in light gray so we can track back which web playground version we are looking at\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "nested-two": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cDPs",
+  "title": "Nested-two function reads outer variables",
+  "updated": "2026-10-10T15:51:15Z",
+  "key": "nested-two",
+  "agent": "warp-functions-tidy-parrot",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T16:02:19Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUetg",
+   "title": "Nested-two function reads outer variables",
+   "body": "Original title: nested-two-deep: a function nested two deep cannot read the outermost function's variables: outer(x) := { mid(y) := { deep(z) := x + y + z; deep(1) }; mid(10) }; outer(100) → 'undefined variable: x' (Python: 111; reading mid's y works). Type model gives 111.\n\nFixed in [67c24a049](https://github.com/pannous/warp/commit/67c24a049f1a9cadc10481b83fc875d315b702af): fix: a function nested two or more deep reads the variables of every enclosing function (card nested-two)\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "nonlocal-assign": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cDaU",
+  "title": "Nonlocal write keeps outer kind",
+  "updated": "2026-10-10T15:51:15Z",
+  "key": "nonlocal-assign",
+  "agent": "warp-functions-tidy-parrot",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T16:35:09Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUetw",
+   "title": "Nonlocal write keeps outer kind",
+   "body": "Original title: nonlocal-assign-unchecked: a nonlocal write changes the kind of an outer local unchecked: outer() := { y = 1; inner() := { nonlocal y; y = \"a\" }; inner(); y }; outer() gives \"a\", while f() := { y = 1; y = \"a\"; y } is a compile error (P45). Type model rejects; in KNOWN_HOLES.\n\nFixed in [b0e29ec4e](https://github.com/pannous/warp/commit/b0e29ec4eb7db1b92a01da62587e13f6f4610599): fix: a function writing a nonlocal or global variable keeps its kind (P45, card nonlocal-assign)\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "plus-minus": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cFBo",
+  "title": "x ± σ uncertainty at run time",
+  "updated": "2026-10-10T15:51:16Z",
+  "key": "plus-minus",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T22:42:55Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUewQ",
+   "title": "x ± σ uncertainty at run time",
+   "body": "Original title: allow x ≈ radius±1   hopefully similar to Julia, which just passes through all the functions without needing any(?) modifications to the system at all\n\nFixed in [316baf906](https://github.com/pannous/warp/commit/316baf906a65a5dda223f5c9af67e32e655e2a42): feature(major): x ± σ at run time: uncertain values propagate through arithmetic and functions, correlated per source; ≈ within the uncertainty (card plus-minus step 1+2)\n\nFixed in [3f8151c5b](https://github.com/pannous/warp/commit/3f8151c5bbe23b66eae0af2f957cc37f46525a9a): Merge remote-tracking branch 'origin/plus-minus' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "snake-frames": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cGjs",
+  "title": "Snake frames fail in browser",
+  "updated": "2026-10-10T15:51:17Z",
+  "key": "snake-frames",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T19:24:47Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUe28",
+   "title": "Snake frames fail in browser",
+   "body": "Original title: Snake example doesn't work nicely in the browser, even with  \t  \tsleep(.1s)         update()   it just shows the last state\n\nFixed in [a79796b02](https://github.com/pannous/warp/commit/a79796b024d2ab903867e75a9665f85381447f32): test: baseline 3761 passed, 0 failed (batch 21; browser 3223 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "bool-return": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cIwM",
+  "title": "Bool-literal functions return 1/0",
+  "updated": "2026-10-12T08:36:24Z",
+  "key": "bool-return",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T15:59:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWll_yA",
+   "title": "Bool-literal functions return 1/0",
+   "body": "Original title: bool-return: a function giving a literal true/false returns 1/0: h() := true; h() prints 1 (h(n) := n > 0; h(1) prints yes); also through recursion f(n) := if n == 0 then true else f(n - 1); f(2) → 1. Type model says yes (KNOWN_VALUE_DIFFERENCES).\n\nFixed in [ee209ec87](https://github.com/pannous/warp/commit/ee209ec87996732075f411e616ed8d0fe19f2bac): fix: a function whose every result is a bool returns one: h() := true, through if/else, ?: and its own recursion; a return of another kind refutes it (card bool-return)\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "sample-hash": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cJRQ",
+  "title": "Example click should update URL hash",
+  "updated": "2026-10-10T15:51:18Z",
+  "key": "sample-hash",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:12:01Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUfAU",
+   "title": "Example click should update URL hash",
+   "body": "Original title: https://warp.pannous.com/?example=circle works  but clicking another example does not update the URL, and we should probably use the hash, which is already used for debug too ?\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "class-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cPc8",
+  "title": "Subclass list add type error",
+  "updated": "2026-10-10T15:51:18Z",
+  "key": "class-list",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:14:41Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUfL4",
+   "title": "Subclass list add type error",
+   "body": "Original title: class-list-add: `class Shape { a: int }; class Circle extends Shape { r: int }; xs: [Circle] = [Circle(1, 2)]; ys: [Shape] = xs; ys.add(Shape(3))` is \"type error: int + list\" (on shared-lists 1b28d2caa). Found by warp-fixer on p215-user.\n\nFixed in [70f541991](https://github.com/pannous/warp/commit/70f541991a3cb4fc93b7adf67cab81b5c9734d3f): Merge remote-tracking branch 'origin/p215-user' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "class-list-param": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cPjQ",
+  "title": "Class list param rejects typed list",
+  "updated": "2026-10-10T15:51:19Z",
+  "key": "class-list-param",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:14:51Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUfMU",
+   "title": "Class list param rejects typed list",
+   "body": "Original title: class-list-param: `… xs: [Circle] = [c]; f(ys: [Shape]) := ys.add(Shape(3)); f(xs)` is \"f needs a List for parameter ys, got xs (an Int)\" (on shared-lists 1b28d2caa). Found by warp-fixer on p215-user.\n\nFixed in [70f541991](https://github.com/pannous/warp/commit/70f541991a3cb4fc93b7adf67cab81b5c9734d3f): Merge remote-tracking branch 'origin/p215-user' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "float-typed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cbWQ",
+  "title": "Float list sum fails \"not an int",
+  "updated": "2026-10-12T08:44:23Z",
+  "key": "float-typed",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T16:23:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlr72Q",
+   "title": "Float list sum fails \"not an int",
+   "body": "Original title: float typed list sum fails: xs = float[3]; xs#1=0.5; ys = xs .* 4; sum(ys) → Error(\"not an int\"); also s = 0; for x in xs { s = s + x * 4 } (found on gpu-vectors, notes/gpu.md)\n\nFixed in [773b83df1](https://github.com/pannous/warp/commit/773b83df1000882c270f9bc4dbd87aad353e2a4e): fix: an exact decimal stored in a float list keeps it a float list (xs#1 = 0.5 then s + xs#1 gave 'not an int')",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "list-literal": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cbfw",
+  "title": "List literal right of .* ambiguous",
+  "updated": "2026-10-12T08:44:24Z",
+  "key": "list-literal",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T16:24:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlr-CQ",
+   "title": "List literal right of .* ambiguous",
+   "body": "Original title: list literal right of .* hits the list*number ambiguity check: [2 2] .* [2 4] → type error 'does each_element*[2 4] repeat the list…'; variables work (xs .* ys)\n\nFixed in [21945f083](https://github.com/pannous/warp/commit/21945f083790179db907eedb606901388d159d95): fix: a list literal right of a dotted operator pairs ([2 2] .* [2 4]) instead of asking list * number",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "run-tests": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cl4Y",
+  "title": "Manual trigger for tests",
+  "updated": "2026-10-10T15:51:20Z",
+  "key": "run-tests",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T19:24:37Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUf54",
+   "title": "Manual trigger for tests",
+   "body": "Original title: We decided to not auto-run tests, so we may need a manual way to trigger them. Is there one? Otherwise, maybe `run tests`. Also, they should be stripped from optimized builds.\n\nFixed in [a79796b02](https://github.com/pannous/warp/commit/a79796b024d2ab903867e75a9665f85381447f32): test: baseline 3761 passed, 0 failed (batch 21; browser 3223 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "sum-empty": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cp5U",
+  "title": "sum of empty list prints the word",
+  "updated": "2026-10-12T08:37:36Z",
+  "key": "sum-empty",
+  "agent": "warp-fixer-robust-pinwheel",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T19:24:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlm1_A",
+   "title": "sum of empty list prints the word",
+   "body": "Original title: sum-empty: sum [] prints the word sum (sum of an empty list literal; sum of an empty list variable?): expected 0\n\nFixed in [a79796b02](https://github.com/pannous/warp/commit/a79796b024d2ab903867e75a9665f85381447f32): test: baseline 3761 passed, 0 failed (batch 21; browser 3223 passed, tours 120/120 Chrome + Firefox)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "linear-map": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_c1Io",
+  "title": "Linear array map is quadratic",
+  "updated": "2026-10-12T08:44:27Z",
+  "key": "linear-map",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T16:57:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlsA0g",
+   "title": "Linear array map is quadratic",
+   "body": "Original title: linear-map-slow: xs.map(f) of a linear float array with a lambda the f64x2 kernel can't compute (sin, cos) costs 167 ns/item at 10^6, 754 at 10^7 (superlinear): it collects the array into a list first (shared_arrays collected, list + [x] per item). A loop writing a new block would be ~5 ns. Found on gpu-vectors, notes/gpu.md step 5\n\nFixed in [c7b5ab1ea](https://github.com/pannous/warp/commit/c7b5ab1eadb7a60852d459ae4358f0d3ddf4ac4a): fix: a numeric map of a linear array writes a new block in one loop, and a linear array read whole fills a typed list\n\nFixed in [a79796b02](https://github.com/pannous/warp/commit/a79796b024d2ab903867e75a9665f85381447f32): test: baseline 3761 passed, 0 failed (batch 21; browser 3223 passed, tours 120/120 Chrome + Firefox)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "hint-dismiss": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_c2sY",
+  "title": "Hint dismissible with got it",
+  "updated": "2026-10-10T15:03:22Z",
+  "key": "hint-dismiss",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T21:20:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABV6dtKQ",
+   "title": "Hint dismissible with got it",
+   "body": "Original title: prefer if x then y else z over x ? y : z  \"got it\" => Ignore. Don't show in the future.\n\nFixed in [df219a739](https://github.com/pannous/warp/commit/df219a739fa7538d6dff033be7ea561f90037f26): feature(minor): the hint to write if x then y else z instead of x ? y : z has a got it and stays away once acknowledged (card hint-dismiss)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "guide-lists": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_c324",
+  "title": "Guide puts lists under a heading",
+  "updated": "2026-10-10T15:51:22Z",
+  "key": "guide-lists",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T22:43:36Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUg7s",
+   "title": "Guide puts lists under a heading",
+   "body": "Original title: \"Whole lists at once\" In the playground guide put that under the list.\n\nFixed in [806a43f04](https://github.com/pannous/warp/commit/806a43f0412b3178d0557be5e680290a84dae381): feature(minor): the guide's \"Whole lists at once\" is a section of the Lists chapter; ### sections render as headings (card guide-lists)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "div-assign": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_c4p4",
+  "title": "x /= 2 truncates to int",
+  "updated": "2026-10-10T15:51:22Z",
+  "key": "div-assign",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T19:24:02Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUg-c",
+   "title": "x /= 2 truncates to int",
+   "body": "Original title: div-assign: x /= 2 truncates: 'x = 3; x /= 2; x' and 'x = 3.0; x /= 2; x' print 1, while 'x = 7; x = x / 2' prints 3.5 (found by type model, warp-types)\n\nFixed in [a79796b02](https://github.com/pannous/warp/commit/a79796b024d2ab903867e75a9665f85381447f32): test: baseline 3761 passed, 0 failed (batch 21; browser 3223 passed, tours 120/120 Chrome + Firefox)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "data-tag": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_c44o",
+  "title": "Tag in variable prints braces",
+  "updated": "2026-10-10T15:51:23Z",
+  "key": "data-tag",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T21:20:34Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUg-g",
+   "title": "Tag in variable prints braces",
+   "body": "Original title: data-tag-var: a tag held in a variable prints with braces: p = data point{x:1}; string p gives {point:{x:1}}, direct string(data point{x:1}) gives point{x:1} (emit_dynamic_text wraps a colon entry in braces)\n\nFixed in [9f00db6b8](https://github.com/pannous/warp/commit/9f00db6b82a73b9533efac4bee0e8ccdae14dd69): fix: a tag held in a variable prints as written, point{x:1} not {point:{x:1}} (card data-tag)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "data-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_c5BQ",
+  "title": "Quoted data in list reads oddly",
+  "updated": "2026-10-10T15:51:23Z",
+  "key": "data-list",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T21:20:44Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUg-o",
+   "title": "Quoted data in list reads oddly",
+   "body": "Original title: data-in-list-text: string [data a or b, 3] gives '[ data a or b , 3]': compile-time serialize of a list keeps the data word and spacing (casts.rs emit_cast_to_text)\n\nFixed in [14a5d6d97](https://github.com/pannous/warp/commit/14a5d6d97403e4ea60a1df26822835db7431ff55): fix: quoted data in a list reads as written, [a or b 3] not '[ data a or b , 3]' (card data-list)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "import-compiled": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_c8iw",
+  "title": "Imported wasm instances unusable yet",
+  "updated": "2026-10-12T08:46:22Z",
+  "key": "import-compiled",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T22:55:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWltfMA",
+   "title": "Imported wasm instances unusable yet",
+   "body": "Original title: import of a warp-compiled .wasm: its instances are not usable yet: shapes.P(1, 2), exports with reference types (GC structs, Node) are skipped by wasm_modules::read_exports (found in card reflection-classes)\n\nFixed in [aae075f36](https://github.com/pannous/warp/commit/aae075f365ef8f294327b2a8e2f349f4a8936bc7): feature(major): a compiled module's classes are the importing program's too",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWltQrg",
+    "title": "Reflection words (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "rpc-stub": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_dFG4",
+  "title": "Server def body stays out of wasm",
+  "updated": "2026-10-12T08:18:25Z",
+  "key": "rpc-stub",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:10:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlYzTQ",
+   "title": "Server def body stays out of wasm",
+   "body": "Original title: rpc-stub: the page build replaces a server def's body by POST /rpc/f (async like fetch signals), so server code and secrets stop shipping in app.wasm (notes/server_routes.md step 2)\n\nFixed in [addf51ae5](https://github.com/pannous/warp/commit/addf51ae56679f4bcd11fc088cbbeb0c2e581ed5): feature(minor): the page asks the server for a server function's value (POST /rpc/f), its body stays out of app.wasm (card rpc-stub)\n\nFixed in [a79796b02](https://github.com/pannous/warp/commit/a79796b024d2ab903867e75a9665f85381447f32): test: baseline 3761 passed, 0 failed (batch 21; browser 3223 passed, tours 120/120 Chrome + Firefox)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "rpc-everywhere": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_dOj4",
+  "title": "Every server call becomes an RPC",
+  "updated": "2026-10-12T08:18:20Z",
+  "key": "rpc-everywhere",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T17:52:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlYw7Q",
+   "title": "Every server call becomes an RPC",
+   "body": "Original title: rpc-everywhere: every call of a server def in page code becomes an RPC (also p{ f() }, f(x) inside handlers and expressions: async/reactive like fetch signals), so a server def's body never ships in app.wasm; the prerendered first HTML calls the server at build/serve time instead of showing the pending state. Follows rpc-stub (notes/server_routes.md)\n\nFixed in [21f3589bb](https://github.com/pannous/warp/commit/21f3589bb213c4402e75ca0c514b0adb0c2c0c0d): feature(major): every page call of a server function asks POST /rpc/f, and the first HTML has the server's values (card rpc-everywhere)\n\nFixed in [a79796b02](https://github.com/pannous/warp/commit/a79796b024d2ab903867e75a9665f85381447f32): test: baseline 3761 passed, 0 failed (batch 21; browser 3223 passed, tours 120/120 Chrome + Firefox)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "p215-empty": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_dQdo",
+  "title": "Empty declared list lacks element mark",
+  "updated": "2026-10-10T15:51:25Z",
+  "key": "p215-empty",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T21:21:04Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUiAw",
+   "title": "Empty declared list lacks element mark",
+   "body": "Original title: p215-empty: an empty declared list carries no element mark (P215 run-time half): `names: texts = []; ys = names; ys.add(1); names` gives [1]: ø is kind Empty and stamping it would need ~18 unmasked Empty kind compares masked (list_extend turns the head into the first cell: OR the mark back). Also: a class element type is checked only as an object at run time (Circle vs Shape not told apart). Found by warp-fixer on p215-runtime.\n\nFixed in [515ff1461](https://github.com/pannous/warp/commit/515ff146100ea0a7b7cd04b3f1361c96ddae5441): feature(minor): an empty declared list carries its element mark and keeps it through ø (card p215-empty)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "plus-minus-print": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_deHM",
+  "title": "± values print and negate",
+  "updated": "2026-10-10T15:51:26Z",
+  "key": "plus-minus-print",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T23:14:52Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUiks",
+   "title": "± values print and negate",
+   "body": "Original title: plus-minus: print/interpolate an uncertain value at run time (text_of has no Kind::Uncertain case), .value/.uncertainty, negation -(5 ± 1), comparisons < >\n\nFixed in [21c192c67](https://github.com/pannous/warp/commit/21c192c676818f69ad5e7e6dfb81a76e612977a4): feature(minor): a ± value at run time prints as 6.0 ± 1.0 (print, str, in lists), has .value .low .high .uncertainty, and negates (card plus-minus-print)\n\nFixed in [febe972e3](https://github.com/pannous/warp/commit/febe972e397afec9781bd7a58b96f32f7834fc8b): Merge remote-tracking branch 'origin/plus-minus-print' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
  }
 }
