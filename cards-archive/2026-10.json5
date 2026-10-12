@@ -22774,5 +22774,92 @@
    "type": "DraftIssue"
   },
   "left_board": "2026-10-12"
+ },
+ "request-fields": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_mQ9U",
+  "title": "$title is the request's field title",
+  "updated": "2026-10-10T15:52:30Z",
+  "key": "request-fields",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T12:31:58Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU5P4",
+   "title": "$title is the request's field title",
+   "body": "Original title: request.body.title => $title  special context variable in servers  maybe create a general mechanism for special context variables in other contexts too. Let's discuss, but first implement this.\n\nFixed in [d6a958425](https://github.com/pannous/warp/commit/d6a95842520d9c8b3f6548d4168c8801b6d68931): feature(minor): $title in a served route is the request's field title, of a get its query, else its body; the todo sample uses it (card g_mQ9U)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "compound-accumulator": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_nTHE",
+  "title": "Compound update takes unknown-kind floats",
+  "updated": "2026-10-10T15:52:34Z",
+  "key": "compound-accumulator",
+  "agent": "warp-types",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T12:31:52Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU7aE",
+   "title": "Compound update takes unknown-kind floats",
+   "body": "Original title: compound-accumulator: a function's accumulator updated by a compound assignment keeps refusing floats of unknown origin: s(xs) := { out = 0; for x in xs { out += x }; out }; s([float(1.5), float(2)]) is Error('not an int') (out = out + x works since float-accumulator). Widening the local to a Node on += too broke emission (if-block kinds: 'expected i64, found ref' in s += it inside if, control/test_for_it) and made 0 += text concatenate; needs the compound paths (values.rs, arithmetic.rs emit_compound) to take a Node local (found by warp-web)\n\nFixed in [4db6815f4](https://github.com/pannous/warp/commit/4db6815f4b5adfe56d41f6d00d5dd9bc357c1ae3): fix: out += x of a number of run-time kind widens the accumulator to a Node, and any compound update of a Node local is x = x op y (card compound-accumulator)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "graphics-names": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_o-LY",
+  "title": "paint takes WGSL shader, use graphics",
+  "updated": "2026-10-10T15:52:44Z",
+  "key": "graphics-names",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T12:45:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU_yo",
+   "title": "paint takes WGSL shader, use graphics",
+   "body": "Original title: graphics-names: user's TODOs in samples/webgpu.warp: 'use graphics' (or similar) to import paint / gpu_render; and merge gpu_render into render or even paint? (discuss: elegance, but not black magic) — design via Interviewer, then implement\n\nFixed in [00564deed](https://github.com/pannous/warp/commit/00564deed8b5044ce0fb9272b6f3dfe33c06ab5f): feature(minor): paint also takes a WGSL fragment shader, renders it on the GPU and shows it: paint(shader, w, h, values) natively and in the playground, gpu_render kept for the pixels (P234); use graphics is use draw (card graphics-names)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
  }
 }
