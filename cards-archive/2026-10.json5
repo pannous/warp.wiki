@@ -41,7 +41,7 @@
  "classes": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzg-1nug",
   "title": "classes",
-  "updated": "2026-10-06T17:45:11Z",
+  "updated": "2026-10-12T12:15:51Z",
   "key": "classes",
   "agent": "warp-32",
   "try": "",
@@ -52,9 +52,27 @@
   "column": "Done",
   "column_since": "2026-10-06T17:45:11Z",
   "content": {
-   "type": "Issue",
+   "__typename": "Issue",
    "id": "I_kwDOLOquxM8AAAABVUn1ng",
-   "body": "// trees are values: insert returns the tree with the value added; an empty tree is ø\ntype Tree {\n    value: int\n    left?\n    right?\n}\n\ndef node(value) := Tree { value: value }\n\ndef insert(tree, value) {\n    if tree == ø { return node(value) }\n    if value < tree.value {\n        tree.left = insert(tree.left, value)\n    } else if value > tree.value {\n        tree.right = insert(tree.right, value)\n    }\n    return tree\n}\n\nAre we ready to define proper classes with methods?\n\nFixed in [01ea3df91](https://github.com/pannous/warp/commit/01ea3df91d49320effbc3b5001c4b05accaa6970): feature(minor): class inheritance 'class dog extends animal {…}' (P117): the subclass gets its parent's fields and methods, overrides them, and is accepted where the parent is wanted; a class's own method shadows a library word of the same name (card g-1nug)"
+   "title": "classes",
+   "body": "// trees are values: insert returns the tree with the value added; an empty tree is ø\ntype Tree {\n    value: int\n    left?\n    right?\n}\n\ndef node(value) := Tree { value: value }\n\ndef insert(tree, value) {\n    if tree == ø { return node(value) }\n    if value < tree.value {\n        tree.left = insert(tree.left, value)\n    } else if value > tree.value {\n        tree.right = insert(tree.right, value)\n    }\n    return tree\n}\n\nAre we ready to define proper classes with methods?\n\nFixed in [01ea3df91](https://github.com/pannous/warp/commit/01ea3df91d49320effbc3b5001c4b05accaa6970): feature(minor): class inheritance 'class dog extends animal {…}' (P117): the subclass gets its parent's fields and methods, overrides them, and is accepted where the parent is wanted; a class's own method shadows a library word of the same name (card g-1nug)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlompQ",
+    "title": "Classes with methods (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
   },
   "left_board": "2026-10-12"
  },
@@ -93,6 +111,1160 @@
    "type": "DraftIssue",
    "id": "DI_lAHOAAfgFs4BlzNRzgLSNWs",
    "body": "Original title: Closures: the result kind of `closure_call_n` is joined over all closures of arity n in …\n\nClosures: the result kind of `closure_call_n` is joined over all closures of arity n in the program (Data when they differ); a per-variable flow analysis of the reachable targets would type each call site. (closures 2026-10-03)\n\nFixed in [7d69dee02](https://github.com/pannous/warp/commit/7d69dee0237ba4ab6586e093558f814947635d86): fix(closures): per-site closure_call_n result kinds (g-qUfo)"
+  },
+  "left_board": "2026-10-12"
+ },
+ "wiki-sweep": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qUiQ",
+  "title": "Wiki code blocks failing under warp",
+  "updated": "2026-10-10T15:46:05Z",
+  "key": "wiki-sweep",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T16:11:11Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSNWw",
+   "title": "Wiki code blocks failing under warp",
+   "body": "Original title: Wiki sweep (late night 2026-10-04, `python3 probes/wiki_blocks.py`: 150 of 329 code …\n\nWiki sweep (late night 2026-10-04, `python3 probes/wiki_blocks.py`: 150 of 329 code blocks end in an error, most of them design notes, other languages or C++-era syntax). Still documented but not running: type-name patterns in for (`for friend in [foe1, friend1]`, wiki/for.md), `for (it>2) in xs`, `all numbers > 2: print it` (wiki/iteration.md), `print all characters in \"hello\"`, `once the download finishes:` without a task (wiki/async.md), `age in years` fields (wiki/field.md, type.md), `flags virtues={fast, safe}` (wiki/examples.md), broadcasting `square 1 2 3 4 5` (wiki/list.md, examples.md). Done tonight: `result`, `fibonacci number = …`, unit conversion, `for chars in text`.\n\nFixed in [17e371403](https://github.com/pannous/warp/commit/17e37140315d7f5487205778d6138b54a582d42f): feature(minor): memoization (P72, the compiler decides): a pure recursive function of one Int calling itself more than once (fib-shaped) caches results 0..4095; fib(40) is instant, same values; nothing else is cached",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "charged-object": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qUmA",
+  "title": "Charged object fields read as text",
+  "updated": "2026-10-10T15:46:05Z",
+  "key": "charged-object",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T15:34:19Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSNW4",
+   "title": "Charged object fields read as text",
+   "body": "Original title: Charged object fields `{a: 1, s := clock()}` are \"cannot extract a numeric value from …\n\nCharged object fields `{a: 1, s := clock()}` are \"cannot extract a numeric value from a:1\": the effectful-getter warning and per-read timing exist only for main-level `name := expr` so far. (late-binding, 2026-10-05)\n\nFixed in [72a856af0](https://github.com/pannous/warp/commit/72a856af024e26dea2821a262c71074c3aed22a4): fix(blocks): object := fields are value-now like = (g-qUmA)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "global-effects": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qUpU",
+  "title": "Global readers reported Pure by effects of",
+  "updated": "2026-10-10T15:46:06Z",
+  "key": "global-effects",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T15:07:48Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSNXA",
+   "title": "Global readers reported Pure by effects of",
+   "body": "Original title: A function reading a `global` is reported Pure by `effects of`; charged.md §3 says it …\n\nA function reading a `global` is reported Pure by `effects of`; charged.md §3 says it reads shared state and must be neither folded nor memoized (package 3). (late-binding, 2026-10-05)\n\nFixed in [d1cbc3f5d](https://github.com/pannous/warp/commit/d1cbc3f5d4a2fc0d9c01cd2e18a94dfefec29ccd): feature(minor): a function reading a main-level global performs State (wiki/charged.md §3): never folded nor memoized",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "late-binding": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qUrk",
+  "title": "Late binding misses definitions in functions",
+  "updated": "2026-10-10T15:46:07Z",
+  "key": "late-binding",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T16:01:14Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSNXU",
+   "title": "Late binding misses definitions in functions",
+   "body": "Original title: Late binding is checked for main-level definitions only; a definition inside a function …\n\nLate binding is checked for main-level definitions only; a definition inside a function body (`inner := y*2` in a def, then `y=2`) still snapshots silently. (late-binding, 2026-10-05)\n\nFixed in [3d2110f4e](https://github.com/pannous/warp/commit/3d2110f4e899e611c65327b172493de604a204b4): fix: check late binding of definitions inside function bodies",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "precomputed-paths": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qUs4",
+  "title": "Precomputed paths still open",
+  "updated": "2026-10-10T14:57:21Z",
+  "key": "precomputed-paths",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T16:09:39Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSNXc",
+   "title": "Precomputed paths still open",
+   "body": "Original title: Precomputed paths still open (wiki/charged.md §3, package 3): hoisting pure invariant …\n\nPrecomputed paths still open (wiki/charged.md §3, package 3): hoisting pure invariant subexpressions out of bodies, memoizing pure functions (needs the \"on request\" syntax: Interviewer), specialized variants for constant arguments (`power(x, 3)` → `x*x*x`). Folding exists for compiled modules only (src/lowering/folding.rs: main-level calls of pure functions without free variables, constant Int/Float/Text/Char arguments and results). (precomputed, 2026-10-05)\n\nFixed in [17e371403](https://github.com/pannous/warp/commit/17e37140315d7f5487205778d6138b54a582d42f): feature(minor): memoization (P72, the compiler decides): a pure recursive function of one Int calling itself more than once (fib-shaped) caches results 0..4095; fib(40) is instant, same values; nothing else is cached",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "task-overlap": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qUvY",
+  "title": "Task-overlap tests depend on wall clock",
+  "updated": "2026-10-10T15:46:07Z",
+  "key": "task-overlap",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:12:17Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSNXk",
+   "title": "Task-overlap tests depend on wall clock",
+   "body": "Original title: The task-overlap tests control::test_task_values::two_tasks_overlap and …\n\nThe task-overlap tests control::test_task_values::two_tasks_overlap and control::test_job_lists::jobs_in_a_list_run_at_the_same_time measure wall clock (bounds 2.x s), so a loaded or niced full suite fails them (3.07 s / 2.28 s under nice 10, 2026-10-05). They could check start/end order instead; editing them needs a user OK. Meanwhile tests/queue.sh runs the full suite at normal priority. (integrator 2026-10-05)\n\nFixed in [626581f3b](https://github.com/pannous/warp/commit/626581f3b9d9db82d420a9072e0e89764bb0dba9): test: two_tasks_overlap and jobs_in_a_list_run_at_the_same_time prove the overlap by start times, not wall time (user decision on g-qUvY)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "silent-wrong": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qUxg",
+  "title": "Suffix ! parsed as Not",
+  "updated": "2026-10-10T15:46:08Z",
+  "key": "silent-wrong",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T15:06:49Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSNXs",
+   "title": "Suffix ! parsed as Not",
+   "body": "Original title: Silent wrong `!`: `y = data 1+2; y!` gives `1+2`, `xs#2!` and `5!` give \"… not ø\" (suffix …\n\nSilent wrong `!`: `y = data 1+2; y!` gives `1+2`, `xs#2!` and `5!` give \"… not ø\" (suffix `!` parsed as Not). warp-90 marks every suffix `!` in blocks stage 3; run-time ones become run_block (package 4, warp-29). (run-block-0, 2026-10-05)\n\nFixed in [1310e273a](https://github.com/pannous/warp/commit/1310e273a2e94eda1a06d6f2eb5d2f733ee4577b): feature(minor): a ! known only at run time forces through the host (P73): xs#2! and a name holding an element of a list of data run the block, ø is unwrapped ø, a value is itself; names stay mutation.rs's pure unwrap",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "run-block": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qUzk",
+  "title": "run_block hands back exact ratios",
+  "updated": "2026-10-10T15:46:08Z",
+  "key": "run-block",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T16:06:15Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSNX4",
+   "title": "run_block hands back exact ratios",
+   "body": "Original title: run_block hands values back through the task constructors (tasks.rs TaskValue): an exact …\n\nrun_block hands values back through the task constructors (tasks.rs TaskValue): an exact ratio or big Int result (`interpret(data 7/2)`) is the loud error \"a value run_block cannot hand back yet\". (run-block-1, 2026-10-05)\n\nFixed in [0ea6fe584](https://github.com/pannous/warp/commit/0ea6fe584ac3eab327e8575ce31b4dac64f41672): feature(minor): a run-time block calls the program's functions (their definitions travel along as data) and hands back exact ratios and big Ints, composed from fixnums with exported Int operations, natively and in the browser",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "missing-fixes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qU1o",
+  "title": "Fixes not offered yet",
+  "updated": "2026-10-10T15:46:09Z",
+  "key": "missing-fixes",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:36:06Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSNYE",
+   "title": "Fixes not offered yet",
+   "body": "Original title: Fixes not offered yet (notes/fixits.md \"No fix yet\"): the kebab data key `a-b:2` (both …\n\nFixes not offered yet (notes/fixits.md \"No fix yet\"): the kebab data key `a-b:2` (both readings need edits at the key and its reads), the type-filter loop `for int in xs` (the explicit form needs the body), a missing/extra field of `like`-checked data, task control that never happens, folder-scope module warnings. (fixits 2026-10-05)\n\nFixed in [7e744cb88](https://github.com/pannous/warp/commit/7e744cb8891638b6d899abf1e0febaa3eff74d1c): test: baseline 2204 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "nonlocal-wiki": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qUkY",
+  "title": "nonlocal waits for nested functions",
+  "updated": "2026-10-10T15:27:24Z",
+  "key": "nonlocal-wiki",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T16:17:25Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSNW0",
+   "title": "nonlocal waits for nested functions",
+   "body": "Original title: `nonlocal y` (wiki/charged.md §3) waits for nested function definitions: `def outer(){ …\n\n`nonlocal y` (wiki/charged.md §3) waits for nested function definitions: `def outer(){ y=1; def inner(){ y }; inner() }` is \"expected a variable to assign to, got (inner)\"; ignored test test_late_binding::nonlocal_reads_the_enclosing_functions_current_value. (late-binding, 2026-10-05)\n\nStep 1 (nested def extraction) landed in [285418949](https://github.com/pannous/warp/commit/285418949429be06554204e685f15cc56fe0f038): mangled outer·inner. Nonlocal step 2 still open.\n\nFixed in [987ec92b7](https://github.com/pannous/warp/commit/987ec92b77a834a56cbb2bc9d43d3929ecf0454f): feature(minor): nonlocal y lets a nested def read the enclosing function's current value",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "ratio-beyond": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qU7E",
+  "title": "Ratios beyond i64 read back as Float",
+  "updated": "2026-10-10T15:46:11Z",
+  "key": "ratio-beyond",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T15:49:15Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSNYU",
+   "title": "Ratios beyond i64 read back as Float",
+   "body": "Original title: A ratio beyond i64 (`(0-2^70)/3`) reads back as a Float: Number::Quotient holds two i64, …\n\nA ratio beyond i64 (`(0-2^70)/3`) reads back as a Float: Number::Quotient holds two i64, so the CLI shows -393530540239137100000 and run_block hands back the Float. (run-block-4, 2026-10-05)\n\nFixed in [45c090e30](https://github.com/pannous/warp/commit/45c090e3080e21e93f7bb162b0b5491de3eec398): fix: keep ratios beyond i64 as BigQuotient",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "aot-share": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qV5Y",
+  "title": "Share one gc_engine per process",
+  "updated": "2026-10-10T15:46:12Z",
+  "key": "aot-share",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T16:07:57Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSNag",
+   "title": "Share one gc_engine per process",
+   "body": "Original title: aot: share one gc_engine per process so a module-cache hit is a map lookup (notes/aot.md)\n\nFixed in [54b345dce](https://github.com/pannous/warp/commit/54b345dceaf00162df10f5bda29e05387dad4946): feature(minor): one shared gc_engine per process; its compiled modules stay in memory, so a repeated run is a lookup\n\nFixed in [0e791c18e](https://github.com/pannous/warp/commit/0e791c18ee619ab7c7f3298e98f8f033984f9824): test: baseline 2183 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "aot-build": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qV8Y",
+  "title": "warp build --exe with host imports",
+  "updated": "2026-10-10T15:46:13Z",
+  "key": "aot-build",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:12:24Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSNao",
+   "title": "warp build --exe with host imports",
+   "body": "Original title: aot: warp build --exe: host imports in a compiler-less runtime crate + appended .cwasm (notes/aot.md, probes/aot/standalone.sh)\n\nFixed in [0e791c18e](https://github.com/pannous/warp/commit/0e791c18ee619ab7c7f3298e98f8f033984f9824): test: baseline 2183 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "shared-runtime": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qV-s",
+  "title": "Shared runtime module instead of per-module copy",
+  "updated": "2026-10-10T15:46:13Z",
+  "key": "shared-runtime",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:27:34Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSNa0",
+   "title": "Shared runtime module instead of per-module copy",
+   "body": "Original title: aot: one shared runtime module instead of warp's runtime in every module (.cwasm is 10x the .wasm)\n\nFixed in [e2d551b3f](https://github.com/pannous/warp/commit/e2d551b3fc8e8e111a91c2a2a6d89dc3e52908d9): test: baseline 2197 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "hijack-stdlib": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-qvxA",
+  "title": "hijacking existing standard libraries",
+  "updated": "2026-10-12T08:47:36Z",
+  "key": "hijack-stdlib",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-06T19:24:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWluanA",
+   "title": "hijacking existing standard libraries",
+   "body": "We should write connectors to different libraries. We already have the FFI mechanism, but we might also try to use Python, JavaScript, Rust, and native libraries, maybe with a shallow wrapper or a general mechanism. Investigate what would be elegant and feasible. We want to have lots of functionality soon.\n\nThis should coordinate with the ahead-of-time compilation and with the WASP binary, so we can give it a mode in which we allow access to anything.\n\nThis is a very general new feature request concept and has nothing to do with:\n [25c54a62f](https://github.com/pannous/warp/commit/25c54a62f8ad943a576b1ef7248456dd58b8236c)\n\nFixed in [fdc7a1977](https://github.com/pannous/warp/commit/fdc7a197705f15a9f0d64cdc37152eb098629181): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "task-exact": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-rH6E",
+  "title": "go/await Exact TaskValue handback",
+  "updated": "2026-10-05T17:18:58Z",
+  "key": "task-exact",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:18:53Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSPDA",
+   "title": "go/await Exact TaskValue handback",
+   "body": "Exact ratios/big Ints fail across go/await (run_block path already Done via 0ea6fe58). Native: tasks.rs Builders::read via new_int→TaskValue::Exact; Exact→handle on TASK_AWAIT/TASK_SPAWN; export_exact_builders for TASK_AWAIT+TASK_SPAWN. New tests tests/control/test_task_exact.rs. BLOCKED for green main: existing an_exact_number_beyond_the_fixnums_cannot_cross_yet asserts the old error — needs user OK to flip to is!(…, 3.5). Until OK: only add new tests / ship behind ignore, or park. Browser task path deferred. Do not reopen g-qUzk.\n\nFixed in [37da0381d](https://github.com/pannous/warp/commit/37da0381dfbffb62c5bf0ded4bf89cd30b601e46): test: baseline 2191 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "precomputed-paths-remaining": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-rKEY",
+  "title": "Precomputed paths remaining (after P72 memo)",
+  "updated": "2026-10-05T17:18:32Z",
+  "key": "precomputed-paths-remaining",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T16:21:21Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSPMY",
+   "title": "Precomputed paths remaining (after P72 memo)",
+   "body": "Follow-up after g-qUs4 Done @ 17e371403 (P72 memoization). Still open from charged.md §3 / package 3: constant free-var fold; broader invariant hoist beyond fold-in-bodies. Body/loop fold and specialise power·n3 already on main earlier. Do not reopen g-qUs4.\n\nFixed in [516fbec3b](https://github.com/pannous/warp/commit/516fbec3b3e455c60db6af90f9e912058193251e): feature(minor): constant free variables folded (precomputed paths, charged §3): a main-level variable bound once to a constant before a def and never changed is read as that constant in the body (k=3; def f(x){x+k} → x+3), constant Int arithmetic and conditions computed after; global, changed, typed or non-constant variables stay",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "wiki-footguns": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-rK-Q",
+  "title": "Footguns closures to late binding",
+  "updated": "2026-10-10T15:46:15Z",
+  "key": "wiki-footguns",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T16:20:48Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSPP8",
+   "title": "Footguns closures to late binding",
+   "body": "Original title: Wiki: Footguns closures → late binding (charged §3)\n\nParent: g-qUiQ. Pages: wiki/Footguns.md (Closures capturing loop variables, ~L183–194). Replace capture-by-value decision/examples with charged.md §3: free vars read at call time; reassignment after def needs global/nonlocal (compile error naming global); loop vars captured per iteration; defaults still per-call. Point to test_late_binding / test_closures_* that match. Acceptance: no remaining 'capture by value at definition time' claim; examples match warp; optional one-line sync in notes/footguns.md if it still says Decided: capture by value. Leave g-qUcM alone.\n\nFixed in [d0cdcbd9b](https://github.com/pannous/warp/commit/d0cdcbd9b588e5a4290c099e29ba9bc85b3d1650): docs: Footguns notes sync closures → late binding",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "wiki-reconcile": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-rLA4",
+  "title": "Wiki: reconcile charged.md object := with g-qUmA",
+  "updated": "2026-10-05T17:18:33Z",
+  "key": "wiki-reconcile",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T16:33:20Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSPQM",
+   "title": "Wiki: reconcile charged.md object := with g-qUmA",
+   "body": "Parent: g-qUiQ. Pages: wiki/charged.md §4 (key := value charged getters; example s2 := a+b), any data.md cross-refs. Impl (72a856af / g-qUmA): object := entries are value-now like =; top-level P71 := unchanged; tests/control/test_object_blocks.rs. Acceptance: either (a) update charged.md so object := matches value-now + keep top-level := charged, or (b) if getters still desired, park for Interviewer and mark wiki as desired-not-shipped. Do not change code here. Leave g-rKEY/g-qUkY alone.\n\nFixed in [71829efc6](https://github.com/pannous/warp/commit/71829efc65f0db298107ca06edb0340a98884f3c): docs(notes): P71 object := entries follow option (1), value-now (g-qUmA)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "wiki-effects": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-rLCk",
+  "title": "Wiki effects.md: Eval and State",
+  "updated": "2026-10-10T15:46:16Z",
+  "key": "wiki-effects",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:13:33Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSPQQ",
+   "title": "Wiki effects.md: Eval and State",
+   "body": "Original title: Wiki: effects.md Eval, State-from-global, fold rules\n\nParent: g-qUiQ. Page: wiki/effects.md (cross-link pure.md / evaluation.md if needed). Sync with src/effects.rs + charged.md §3/§5: add Effect Eval (run-time ! / run_block); reading a reassigned/global var is State (never folded/memoized); never-precomputed includes effects and run-time !. Acceptance: Effect set lists Eval; prose matches 'effects of' for a global reader and a function with run-time !; no user memoization syntax (compiler-only). Leftover free-var fold/hoist impl is g-rKEY, not this card.\n\nFixed in wiki 7d70306 (wiki master, 18:35): docs(effects): Eval, State-from-global, fold rules; verified by warp-90 against tests on main.",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "wiki-caveat": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-rLEk",
+  "title": "Wiki caveat aspirational examples",
+  "updated": "2026-10-10T15:46:17Z",
+  "key": "wiki-caveat",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T18:05:07Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSPQg",
+   "title": "Wiki caveat aspirational examples",
+   "body": "Original title: Wiki: caveat aspirational examples (wiki_blocks leftovers)\n\nParent: g-qUiQ. for.md / iteration.md / async.md / field.md+type.md / examples.md / list.md: mark not-yet or fix so each example runs under warp eval (bare square 1 2 3 still errors; square [1 2 3] works). No feature impl. Re-run probes/wiki_blocks.py on those pages after.\n\nFixed in wiki [13fe332](https://github.com/pannous/warp/wiki/_compare/13fe332): caveats: async, examples, field, iteration, list, type (verified by warp-90: wiki_blocks.py 0/48 errors)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "wiki-symbolism": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-rLGQ",
+  "title": "Wiki: symbolism.md align or quarantine vs charged",
+  "updated": "2026-10-05T18:05:09Z",
+  "key": "wiki-symbolism",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T18:05:09Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSPQo",
+   "title": "Wiki: symbolism.md align or quarantine vs charged",
+   "body": "Parent: g-qUiQ. wiki/symbolism.md: rewrite eval-time sections to charged.md or stronger history banner; spot-check {} data-by-default, x!, groups vs blocks match charged §§4–6.\n\nFixed in wiki [33635e2](https://github.com/pannous/warp/wiki/_compare/33635e2): symbolism aligned with charged §§4–6 (verified by warp-90: wiki_blocks.py 0/48 errors)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "nonlocal-sync": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-rQ-U",
+  "title": "nonlocal sync on every outer assign",
+  "updated": "2026-10-10T15:46:17Z",
+  "key": "nonlocal-sync",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:22:17Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSPnI",
+   "title": "nonlocal sync on every outer assign",
+   "body": "Original title: nonlocal: sync capture on every outer assign / passed-around inner\n\nFollow-up after g-qUkY @ 987ec92b7. Landed: copy-once before each call of inner from outer's body (not GlobalSet on every outer assign). Equivalent for normal reads; stale if inner is passed around or called by a sibling. Also: write-from-inner via nonlocal still deferred; nested read of main-level var still 0 (pre-existing).\n\nFixed in [3aff2004f](https://github.com/pannous/warp/commit/3aff2004fa0cd97089df52b00f8f20266cfb4f17): feature(minor): a nested function is reachable from siblings and as a value, and nonlocal reads the current value there; it reads main-level variables (g-rQ-U)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "wasm-cast": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-rT0c",
+  "title": "wasm cast trap: free limit in if-then-else arms",
+  "updated": "2026-10-05T17:18:36Z",
+  "key": "wasm-cast",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:12:43Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSPyM",
+   "title": "wasm cast trap: free limit in if-then-else arms",
+   "body": "Repro: limit=10; def capped(x){ if x > limit then limit else x }; capped(13) — eval/compile traps (wasm cast); after free-var fold (g-rKEY) compiles to constants and returns 13, hiding the bug. Free `limit` appears in cond and then-branch. Fix the typed/cast path for shared free vars across if arms (not a fold workaround). New tests only; do not edit existing asserts. From Warp Code side-find after g-rKEY.\n\nFixed in [dbe29a906](https://github.com/pannous/warp/commit/dbe29a906d4917947efa6fddd143b66f2482c27a): fix: an if branch block {1;2;3} is typed by its last statement again, keeping g-rT0c's capture globals (test_branch_block_yields_its_last_item)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "bare-panics": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-rj8A",
+  "title": "bare ø! panics in wasp_parser (force Empty)",
+  "updated": "2026-10-05T17:18:37Z",
+  "key": "bare-panics",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:12:20Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSQx8",
+   "title": "bare ø! panics in wasp_parser (force Empty)",
+   "body": "Bug: bare ø! panics in wasp_parser.rs (continue_expr rhs_written slice OOB). x=ø; x! already → unwrapped ø. Cause: try_parse_evaluate_bang sets is_evaluable = is_field || !Empty, so literal ø skips force-bang; ! falls through as infix Op::Not then RHS past EOF panics. Fix: treat Node::Empty as forceable (P73); optional clamp rhs_written; new test fails_with(\"ø!\", \"unwrapped ø\") only — no existing-test edits. Skip wiki/g-rH6E/g-qUcM. Park g-qV-s while this lands.\n\nFixed in [ccbb9f4d8](https://github.com/pannous/warp/commit/ccbb9f4d87f0bf6368056399a4dcb447cb2e8142): fix(parser): ø! force-unwraps instead of panicking (g-rj8A)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "build-exe": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-rlBo",
+  "title": "warp build --exe",
+  "updated": "2026-10-06T09:47:51Z",
+  "key": "build-exe",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:12:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABVK_Psw",
+   "title": "warp build --exe",
+   "body": "warp build --exe \nget rid of the extra flex. Just build everything when calling.\n\nFixed in [b1e6de824](https://github.com/pannous/warp/commit/b1e6de824aba7a2deb0671d1c076b4194f00f036): feature(minor): warp <file> runs the program and leaves its standalone executable next to it, no extension on macOS/Linux; build/compile make it too, --wasm or --aot for the module (P102, P103)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "max-starts": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-r7NY",
+  "title": "max/min of await all jobs wrong",
+  "updated": "2026-10-10T15:46:18Z",
+  "key": "max-starts",
+  "agent": "warp-d9",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-06T09:38:15Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSR6U",
+   "title": "max/min of await all jobs wrong",
+   "body": "Original title: max(starts)/min(starts) over the results of await all jobs (f returns clock()) give a value not in the list (~1 s later than every start); on a literal list they are right. Probe: f(ms) := { t = clock(); sleep(ms); t }; jobs = []; for i in 1 to 3 { jobs.add(go f(1000)) }; starts = await all jobs; max(starts) - min(starts) fails with text - text\n\nFixed in [0e791c18e](https://github.com/pannous/warp/commit/0e791c18ee619ab7c7f3298e98f8f033984f9824): test: baseline 2183 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "object-functions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-r7Ok",
+  "title": "Object function entries not callable",
+  "updated": "2026-10-10T15:27:35Z",
+  "key": "object-functions",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:12:30Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSR6c",
+   "title": "Object function entries not callable",
+   "body": "Original title: o = {a: 1, f := it*2}; o.f(3) gives 'undefined function: f': function entries in objects can't be called (found by warp-90)\n\nFixed in [0e791c18e](https://github.com/pannous/warp/commit/0e791c18ee619ab7c7f3298e98f8f033984f9824): test: baseline 2183 passed, 0 failed\n\nFixed in [5e48ebd3e](https://github.com/pannous/warp/commit/5e48ebd3e51a36aecb22842cf1d3dc7563a2beac): feature(minor): function entries of object literals are callable: o = {a: 1, f := it*2}; o.f(3), fields in scope of the body",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "global-fields": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-r7Po",
+  "title": "Global object field read as text",
+  "updated": "2026-10-10T15:46:19Z",
+  "key": "global-fields",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:12:32Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSR6o",
+   "title": "Global object field read as text",
+   "body": "Original title: global object field read in a top-level function is text: k = {a: 10}; g := it*k.a; g(3) gives \"101010\", expected 30 (found by warp-90)\n\nFixed in [0e791c18e](https://github.com/pannous/warp/commit/0e791c18ee619ab7c7f3298e98f8f033984f9824): test: baseline 2183 passed, 0 failed\n\nFixed in [4772df87e](https://github.com/pannous/warp/commit/4772df87ed9e98b546c0e25f6b36b48d89ba1295): fix: a main-level object or list a function reads keeps its type there (k = {a: 10}; g := it*k.a; g(3) is 30, not \"101010\")",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "exe-codesign": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-r7RE",
+  "title": "build --exe fails macOS codesign",
+  "updated": "2026-10-10T15:46:19Z",
+  "key": "exe-codesign",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:34:35Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSR64",
+   "title": "build --exe fails macOS codesign",
+   "body": "Original title: aot: build --exe on macOS: appended machine code fails codesign strict validation; put it in a Mach-O section for signed releases (notes/aot.md)\n\nFixed in [7e744cb88](https://github.com/pannous/warp/commit/7e744cb8891638b6d899abf1e0febaa3eff74d1c): test: baseline 2204 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "if-branch": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-r7So",
+  "title": "if with ø branch fails",
+  "updated": "2026-10-10T15:27:37Z",
+  "key": "if-branch",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:12:35Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSR7E",
+   "title": "if with ø branch fails",
+   "body": "Original title: if with an ø branch fails 'cannot extract a numeric value from ø': if 1>2 then 3 else ø; if 1>2 then ø else ø; x = if 1<2 then ø else 3; x (found by warp-2d)\n\nFixed in [6faa90226](https://github.com/pannous/warp/commit/6faa902265d47793fe773b463c9ad76fedf7b4e2): Merge remote-tracking branch 'origin/main' into HEAD\n\nFixed in [637f0be3c](https://github.com/pannous/warp/commit/637f0be3c97232cbb20cf7994b3c65388d390e30): fix: an if with a ø branch (if c then 3 else ø) yields a Node, ø or the number, instead of failing to extract a number from ø",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "browser-tests": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-r7T4",
+  "title": "main fails 23 browser tests",
+  "updated": "2026-10-10T15:46:20Z",
+  "key": "browser-tests",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:15:09Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSR7Q",
+   "title": "main fails 23 browser tests",
+   "body": "Original title: main fails 23 browser tests (cargo browser-test 1818 passed, 23 failed: mostly control::test_run_time_blocks, test_block_parameters); browser suite is no merge gate (found by warp-c1)\n\nFixed in [616a4988c](https://github.com/pannous/warp/commit/616a4988c2619c48cd945c513365131c1fbcff5c): fix: test.sh counts a passed test whose program output lands between its ok and its time\n\nFixed in [33bbd6b31](https://github.com/pannous/warp/commit/33bbd6b31e69dd96ead54213a2d61518177e67d9): Merge remote-tracking branch 'origin/main' into HEAD\n\nFixed in [11aa87303](https://github.com/pannous/warp/commit/11aa87303cf84b89bffd4a721abd8a78b066117b): test: baseline 2293 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "nonlocal-inner": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sA-I",
+  "title": "nonlocal written back after outer returns",
+  "updated": "2026-10-10T15:46:20Z",
+  "key": "nonlocal-inner",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:31:12Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSSXs",
+   "title": "nonlocal written back after outer returns",
+   "body": "Original title: nonlocal: inner writes y back to outer, and inner called after outer returned (escaping closure keeps its cell)\n\nDeferred from nonlocal-sync (warp-90, branch nonlocal-sync 3aff2004f): writes from inner and calls after outer returned.\n\nFixed in [02a50a05c](https://github.com/pannous/warp/commit/02a50a05c19b624fd5eac30b630747a74cfb8a1c): feature(minor): nonlocal y written by a nested function changes outer's y (a shared cell), and a nested function returned from outer keeps its own values and cell",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "inside-nested": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sD9U",
+  "title": "it undefined in nested for-in block",
+  "updated": "2026-10-10T15:27:38Z",
+  "key": "inside-nested",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:42:30Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSSlg",
+   "title": "it undefined in nested for-in block",
+   "body": "Original title: Inside a nested block of a for-in body, it is undefined: `xs=[1,\"a\",2]; s=0; for x in xs { if x is int { s += it } }; s` and the filter loop with braces `for int in xs { s += it }` fail with 'undefined variable: it'; the colon forms (`for int in xs: s += it`) and a flat braced body work\n\nFixed in [36f7c5358](https://github.com/pannous/warp/commit/36f7c53585bf6e9ee45ef9cce36600e4449e2058): Merge remote-tracking branch 'origin/main' into HEAD\n\nFixed in [1dcd65782](https://github.com/pannous/warp/commit/1dcd65782378537734635ccf059336f1bd96160e): fix: inside an if block of a for-in body, it is the loop variable too (for x in xs { if x is int { s += it } }), as in the body itself; lambdas and blocks keep their own it",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "nonlocal-cells": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sHRA",
+  "title": "nonlocal cells hold any value",
+  "updated": "2026-10-10T15:46:21Z",
+  "key": "nonlocal-cells",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:42:48Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSS2M",
+   "title": "nonlocal cells hold any value",
+   "body": "Original title: nonlocal cells for any value: text/list/node nonlocals changed by inner\n\nFixed in [322f91163](https://github.com/pannous/warp/commit/322f9116375ede670c3a782f7068fdd66d51adb0): feature(minor): nonlocal cells hold any value (a Node cell in the module, also in the browser): a nested function changes a nonlocal text or list",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "suite-wall": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sI14",
+  "title": "Full suite wall clock too long",
+  "updated": "2026-10-10T15:46:21Z",
+  "key": "suite-wall",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T18:12:05Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSS5U",
+   "title": "Full suite wall clock too long",
+   "body": "Original title: suite wall clock: full suite is bound by its slowest tests (compile 17 s + run 36 s); find and speed up the slowest ones\n\nwarp-ec: test.sh lists the slowest tests; notes/aot.md. Module cache and dead-function elimination didn't change wall clock.\n\nFixed in [1e0dea73f](https://github.com/pannous/warp/commit/1e0dea73f2f9cb2b034fde2113d22d52fa1738a1): test: baseline 2234 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "closures-untyped": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sLzg",
+  "title": "Untyped closure parameter inferred as number",
+  "updated": "2026-10-10T15:46:22Z",
+  "key": "closures-untyped",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:45:47Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSTBg",
+   "title": "Untyped closure parameter inferred as number",
+   "body": "Original title: closures: an untyped parameter of a closure reached as a value is inferred as a number (make = () => (t => t + \"!\"); a = make(); a(\"x\") fails WASM validation)\n\nFixed in [7b6af530e](https://github.com/pannous/warp/commit/7b6af530e50e072881bc4144fd1daeb33b6b2b8a): fix: a closure reached as a value takes any argument: closure_call_n keeps its Node parameters unless type_closure_calls types them (make = () => (t => t + \"!\"); make()(\"x\"))",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "returning-top": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sL1w",
+  "title": "Returning top-level function from function",
+  "updated": "2026-10-10T15:46:22Z",
+  "key": "returning-top",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:48:48Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSTBo",
+   "title": "Returning top-level function from function",
+   "body": "Original title: returning a top-level function from a function: def add(t){…}; def make(){ add }; make()(\"x\") is \"add needs 1 argument\"\n\nFixed in [6a36ab869](https://github.com/pannous/warp/commit/6a36ab869d18780ac5665fe9e2273299399fbbbb): test: returned functions are written function inc / function add (user decision P82: a bare name needing arguments is an error, a reference is explicit)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "if-parses": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sNxs",
+  "title": "Compound assignment in if branch misparses",
+  "updated": "2026-10-10T15:46:23Z",
+  "key": "if-parses",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:45:52Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSTH8",
+   "title": "Compound assignment in if branch misparses",
+   "body": "Original title: `if x > 0 then s += it` parses as `(if x>0 then s) += it`: 'expected a variable to update, got ø if x>0 then s'; a compound assignment in a then-branch without braces should be the branch\n\nFixed in [471fe677b](https://github.com/pannous/warp/commit/471fe677bb91aa49e61b3b6ec51370d4e8970a11): test: baseline 2214 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "anonymous-function": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sWFc",
+  "title": "Anonymous function applied directly",
+  "updated": "2026-10-10T15:27:42Z",
+  "key": "anonymous-function",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T17:59:30Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSTj8",
+   "title": "Anonymous function applied directly",
+   "body": "Original title: anonymous function applied directly: {it*2} 3 → 6, {it^2}[1 2 3] → [1 4 9], (x => x*2)[1 2 3] → [2 4 6] (wiki row 23)\n\nFixed in [27189f0de](https://github.com/pannous/warp/commit/27189f0deb4363423d73c05f93c32d931e585ee4): feature(minor): an anonymous function applies where it stands: {it*2} 3 → 6, {it^2}[1 2 3] broadcasts (wiki row 23)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "map-phrase": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sWHg",
+  "title": "map F on L phrase",
+  "updated": "2026-10-10T15:27:42Z",
+  "key": "map-phrase",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T18:05:18Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSTkE",
+   "title": "map F on L phrase",
+   "body": "Original title: map F on L phrase: map square on [1 2 3], map function square on [1 2 3] → [1 4 9] (function-pointer.md)\n\nFixed in [d091cbd74](https://github.com/pannous/warp/commit/d091cbd7434b01af31d586aa96485e14bc66c906): chore: restore Cargo.toml, Cargo.lock and the warp-runtime version (a worktree build tweak slipped into d63c80630)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "range-units": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sWn8",
+  "title": "Ranges with units equal tolerance values",
+  "updated": "2026-10-10T15:46:24Z",
+  "key": "range-units",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T18:08:08Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSTlM",
+   "title": "Ranges with units equal tolerance values",
+   "body": "Original title: range-units: a range with units equals a value with tolerance: `1900 - 2000 AD == 1950 AD ± 50` and `1900 - 2000 cm == 1950 cm ± 50` should be true (numbers::test_math::test_hyphen_units, ignored); now 'arithmetic on a value with tolerance or a range is not supported: =='\n\nFixed in [6a1a0a139](https://github.com/pannous/warp/commit/6a1a0a13900522c4fe904c3e3ec2cc9bed4fb718): test: baseline 2224 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "node-roundtrip": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sWp8",
+  "title": "Node read-back differs from parse",
+  "updated": "2026-10-10T15:46:24Z",
+  "key": "node-roundtrip",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T18:00:40Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSTlY",
+   "title": "Node read-back differs from parse",
+   "body": "Original title: node-roundtrip: `is!(\"y:{x:2 z:3}\", parse(\"y:{x:2 z:3}\"))` fails though both serialize as y{x:2 z:3}: the value read back from wasm differs structurally from the parse (wasm::test_wasm::test_node_data_binary_reconstruction, ignored)\n\nFixed in [9417e43f9](https://github.com/pannous/warp/commit/9417e43f9d343c8214eb743747477f94377ff275): test: baseline 2221 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "add-text": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sfTY",
+  "title": "add x to text variable",
+  "updated": "2026-10-10T15:46:25Z",
+  "key": "add-text",
+  "agent": "warp-functions-mighty-token",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T14:09:59Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLST6Y",
+   "title": "add x to text variable",
+   "body": "Original title: add x to text: x=\"ab\"; add \"c\" to x; x → \"abc\" (wiki row 29 text form; now a text + list type error)\n\nFixed in [86f79f2e7](https://github.com/pannous/warp/commit/86f79f2e7fc38f7d2f283dc10cba23a4e06ebd74): feature(minor): add \"c\" to x and x.add(\"c\") of a text variable grow the text; of a list they append (wiki row 29)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "wit-flags": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-si5w",
+  "title": "WIT flags record of bools",
+  "updated": "2026-10-10T15:46:26Z",
+  "key": "wit-flags",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T18:12:15Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSUC4",
+   "title": "WIT flags record of bools",
+   "body": "Original title: WIT flags: flags virtues={fast, safe} (wiki examples.md, wasm.md: flags = record of bools); undefined variable flags today\n\nFixed in [d57d83a20](https://github.com/pannous/warp/commit/d57d83a202139f7f8769f8356bc9fbd69302fc62): feature(minor): WIT flags: flags virtues={fast, safe} declares a record of bools, virtues goal = fast+safe sets those flags (wiki examples.md, wasm.md)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "superscript-power": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-slfE",
+  "title": "Superscript exponent reads as undefined variable",
+  "updated": "2026-10-10T15:46:26Z",
+  "key": "superscript-power",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T18:14:58Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSUJ4",
+   "title": "Superscript exponent reads as undefined variable",
+   "body": "Original title: superscript-power: a superscript variable as exponent: `n=3;2ⁿ` → 8, `n=3.0;2.0ⁿ` → 8 (now 'undefined variable: ⁿ'; skipped in wasm::test_wasm::test_square)\n\nFixed in [6990275d9](https://github.com/pannous/warp/commit/6990275d917ac2a031226a5267305e980e86ef87): test: test_square runs its i=-9;√-i, n=3;2ⁿ and 2.0ⁿ cases, which pass now (standing rule: a passing skipped case is un-skipped)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "node-len": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sljQ",
+  "title": "Node::len and Node::size are not unified",
+  "updated": "2026-10-10T15:46:28Z",
+  "key": "node-len",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T18:18:01Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSUKE",
+   "title": "Node::len and Node::size are not unified",
+   "body": "Original title: node-len-size: src/node.rs FIXMEs: unify Node::len with Node::size, and one variant that counts meta comment nodes, one that ignores them\n\nFixed in [5b0060506](https://github.com/pannous/warp/commit/5b0060506a92d32bc6fed365cb60c997e1be34e4): fix: test.sh counts a test whose result a program's output pushed onto the next line",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "wisp-defn": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sllo",
+  "title": "def square (typed x int) params vs body ambiguous",
+  "updated": "2026-10-10T15:46:28Z",
+  "key": "wisp-defn",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T18:22:05Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSUKU",
+   "title": "def square (typed x int) params vs body ambiguous",
+   "body": "Original title: wisp-defn: wisp_parser test_wisp_defn (ignored): `(def square (typed x int) (mul it it))` must tell the parameter list from the body (todo in src/wisp_parser.rs)\n\nFixed in [5e74fe62b](https://github.com/pannous/warp/commit/5e74fe62b643f8b8a4bf73394bdb31c30481c743): test: baseline 2239 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "node-add": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-slnM",
+  "title": "Node::add panics on non-numeric, non-text pairs",
+  "updated": "2026-10-10T15:46:29Z",
+  "key": "node-add",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-05T18:23:33Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSUKY",
+   "title": "Node::add panics on non-numeric, non-text pairs",
+   "body": "Original title: node-add: Node::add panics (todo!) for two non-list values other than number+number, text+text, e.g. Symbol + Number; decision with warp-08: make it the list (a b), or an Error node\n\nFixed in [08a0a32c9](https://github.com/pannous/warp/commit/08a0a32c996a3a7a653683359c2f1621ffeda1b9): test: baseline 2240 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
   },
   "left_board": "2026-10-12"
  }
