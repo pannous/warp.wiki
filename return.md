@@ -35,3 +35,6 @@ fun calculate(a as int, b as real) as real {
 fun calculate(a: int, b: real) : real {
     return a + b * 2.0
 }
+```
+
+The result type after the parameters is written with `as`, a union with `or` (or `|`) too: `def f(x) as int or text { … }`, `f(x) as int or text := …`. `->` and `:` keep working; `->` hints toward `as`. A union result checks each returned value, it converts nothing; a fraction reaching an `int` result is an error, other results convert when nothing is lost.
