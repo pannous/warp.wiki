@@ -7,7 +7,8 @@ Angle offers
 An index (from 0) and a position (from 1) are both ints, and warp tracks which one a value is. `xs.index_of(x)`
 gives a position. `argmax(xs)` and `argmin(xs)` give an index. `xs.insert(v, at: i)` takes an index. A variable
 can be declared either one: `p: position`, `i: index`. When one meets the other's brackets it is converted, so
-`xs = [10 20 30]; xs[xs.index_of(20)]` is 20. Arithmetic gives a plain int.
+`xs = [10 20 30]; xs[xs.index_of(20)]` is 20. Arithmetic keeps the kind: `xs[xs.index_of(10) + 1]` is 20, the
+next item. The difference of two positions is a plain count.
 * map field object accessors:
 
 
