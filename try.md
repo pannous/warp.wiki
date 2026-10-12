@@ -27,7 +27,7 @@ assert item.count > 0 else outOfStock
 ### Without try: `failed`
 A function that returns an error value needs no try at all: the caller tests the result.
 ```wasp
-f(x) := if x < 0 then error("neg") else x
+f(x) := if x < 0 then error "neg" else x
 r = f(-1)
 if r failed then 1 else 2   # 1
 ```

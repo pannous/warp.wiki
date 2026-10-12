@@ -1,6 +1,6 @@
 An error is a value: a function returns it, and the caller asks `failed`, no try or catch needed.
 ```wasp
-f(x) := if x < 0 then error("neg") else x
+f(x) := if x < 0 then error "neg" else x
 r = f(-1)
 if r failed then 1 else 2   # 1
 ```

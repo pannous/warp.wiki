@@ -106,7 +106,8 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 | try | | catch an error; a bare `try` keeps it as the value | `try { 1/0 } catch { 'caught' }` → `"caught"`, `r = try 10/0; r failed` → `yes` |
 | catch | except | handle the error of `try` | `try { raise 'oops' } catch e { e }` → `Error("oops")` |
 | finally | | runs after try either way | |
-| raise | throw | make an error | `throw 'bad'` → `Error("bad")` |
+| raise | throw, fail, panic | make an error | `throw 'bad'` → `Error("bad")` |
+| warning | warn | report a problem and continue (an error under `use strict`) | `warn "careful"; 1` → `warning: careful`, then `1` |
 | assert | check | stop when false | `assert 1 + 1 == 2` → `1` |
 | yield | | call the block a function was given | `twice(f) := { yield 1; yield 2 }` |
 | once | | run when a condition first becomes true | `x=0; hits=0; once x==5 {hits+=1}; for i in 1..10 { x = i }; hits` → `1` |
@@ -188,7 +189,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | interpret | | run data as code at run time | `y = data 6*7; interpret y` → `42` |
 | a, an | | type test article | `3 is an int` → `yes` |
 | empty | missing, absent, unknown, undefined | test for no value | `x = []; x is empty` → `yes` |
-| failed | | test for an error value: the no-catch way to handle errors ([[Error]]) | `r = error("neg"); if r failed then 1 else 2` → `1` |
+| failed | | test for an error value: the no-catch way to handle errors ([[Error]]) | `r = error "neg"; if r failed then 1 else 2` → `1` |
 
 ### Phrases on lists
 
