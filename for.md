@@ -21,7 +21,7 @@ While the [[in]] operator may return lists compatible with `for`, it may also re
 binds with `for` to iterate over all such items:
 
 ``` 
-3 in [1,2,3,4] // true == (3 at postion 3)
+3 in [1,2,3,4] // yes; the position comes from [1,2,3,4].index_of(3) == 3
 for x in [1,2,3,4] : print x // different situation
 ```
 
