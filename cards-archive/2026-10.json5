@@ -21850,5 +21850,929 @@
    "type": "DraftIssue"
   },
   "left_board": "2026-10-12"
+ },
+ "orm-letter": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_kFkY",
+  "title": "One-letter table columns fail insert",
+  "updated": "2026-10-10T15:52:17Z",
+  "key": "orm-letter",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T06:02:51Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU0TI",
+   "title": "One-letter table columns fail insert",
+   "body": "Original title: orm-one-letter-column: a stored class with a one-letter field fails on add: class Cup{label: text; n: int}; cups: [Cup] = database.c; cups.add(Cup(\"big\", 2)) → 'table.insert: needs a text, got 'n'' (the column name \"n\" becomes the character 'n' in the insert's column list) (found by warp-web on orm-optional)\n\nFixed in [5e86961a3](https://github.com/pannous/warp/commit/5e86961a35aaf419d18aa5e54e54072d4f388f97): fix: one-letter table and column names (parsed as characters) work as texts in the table host calls (card orm-one-letter-column)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "where-assigned": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_kIAY",
+  "title": "Assigned where-not filter misparses",
+  "updated": "2026-10-12T08:19:03Z",
+  "key": "where-assigned",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T05:27:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlZQsg",
+   "title": "Assigned where-not filter misparses",
+   "body": "Original title: where-not-assigned: `waiting = xs where not it` (an assignment of a filter whose condition starts with not) fails with \"misplaced effect constraint: waiting is not a function, \\`! Pure\\` needs a function definition\"; the same filter as a block's value (`get \"/open\" { todos where not done }`) works\n\nFixed in [3efdbb29f](https://github.com/pannous/warp/commit/3efdbb29f780bed99fb5bf18691dea89d0e39b23): fix: the word not after where negates the condition in an assignment, no effect constraint (card where-assigned)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "first-first": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_kLSM",
+  "title": "First n items fails",
+  "updated": "2026-10-10T15:52:18Z",
+  "key": "first-first",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:46:59Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU0bA",
+   "title": "First n items fails",
+   "body": "Original title: first-n: first(3) fails \"first takes 1 argument\" and first 3 of xs fails \"undefined: of\"; both should give the first 3 items (found by warp-class in break-samples)\n\nFixed in [5ed4b46ef](https://github.com/pannous/warp/commit/5ed4b46ef947c1dd36e8b2175cb202daa9b5b567): fix: first sorted xs stays first(sorted(xs)): a library word after first prefixes its argument; first_items/last_items are called by a test (batch 41 failures)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "unit-field": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_kOyk",
+  "title": "Optional unit field fails compile",
+  "updated": "2026-10-12T08:42:45Z",
+  "key": "unit-field",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T06:52:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlqtFw",
+   "title": "Optional unit field fails compile",
+   "body": "Original title: unit-field-optional: an optional unit field fails at compile time: class Run{distance: km?} → 'unknown type: km? of field distance' (type_manager field_def_to_wasm_field); km works. The stored column would be nullable NUMERIC km (orm-optional + unit-fields) (found by warp-web on browser-unit)\n\nFixed in [b2b2e7dc3](https://github.com/pannous/warp/commit/b2b2e7dc37d0bf2fb08283fa7195a7542a62e986): Merge remote-tracking branch 'origin/unit-field' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlqTqQ",
+    "title": "Plain classes as database tables (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "trailing-symbol": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_kWoU",
+  "title": "Trailing symbol silently dropped",
+  "updated": "2026-10-10T15:52:19Z",
+  "key": "trailing-symbol",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T06:03:02Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU0qw",
+   "title": "Trailing symbol silently dropped",
+   "body": "Original title: trailing-symbol-dropped: `y = 1 σ; y` gives 1 and `x = 5 ± 1 σ` an interval: the parser reads `(y = 1) σ` and the trailing symbol is dropped silently (found in plus-minus-gaussian; `5 ± 1σ` without the space works)\n\nFixed in [336281ebf](https://github.com/pannous/warp/commit/336281ebf44153ee112aaaf9801df4a71dec6157): fix: a word after an assignment's value is never dropped silently: 5 ± 1 σ is the Gaussian 5 ± 1σ, any other word is an error (card trailing-symbol)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "compound-unit": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_kpQI",
+  "title": "Compound unit after as misbinds",
+  "updated": "2026-10-10T15:52:20Z",
+  "key": "compound-unit",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T07:49:42Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU1Lk",
+   "title": "Compound unit after as misbinds",
+   "body": "Original title: as-compound-unit: 60 mi/h as km/h parses as (60 mi/h as km)/h; a compound unit after as must bind whole like after in (found by warp-fixer in units-text)\n\nFixed in [051a0d7fd](https://github.com/pannous/warp/commit/051a0d7fdf4ed01b497c1d800e2f7e7d477c4622): Merge remote-tracking branch 'origin/main' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "web-playground": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_kqlU",
+  "title": "Playground probe markup mismatch",
+  "updated": "2026-10-10T15:52:20Z",
+  "key": "web-playground",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T07:50:02Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU1Os",
+   "title": "Playground probe markup mismatch",
+   "body": "Original title: web-playground-probe: probes/web_playground.py shows DIFF for samples/server.warp and samples/html.warp: the CLI's eval prints markup as HTML (<div>…) while the playground page shows the markup node (div{…}); values agree, one side of the probe needs updating (found by warp-class)\n\nFixed in [051a0d7fd](https://github.com/pannous/warp/commit/051a0d7fdf4ed01b497c1d800e2f7e7d477c4622): Merge remote-tracking branch 'origin/main' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "firefox-hello-again": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_krMk",
+  "title": "Firefox hello intermittent timeout",
+  "updated": "2026-10-10T15:52:21Z",
+  "key": "firefox-hello-again",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T06:53:14Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU1Qk",
+   "title": "Firefox hello intermittent timeout",
+   "body": "Original title: firefox-hello-again: the runner's headless Firefox still sometimes gets no answer from playground.chooseExample(\"hello\") after firefox-hello ba187a69a: main 682095f62 deploy run 37889901014 build job (2026-10-09 05:50), while batch37b's own runner run passed. Intermittent; capture the browser console / worker state on that timeout\n\nFixed in [b2b2e7dc3](https://github.com/pannous/warp/commit/b2b2e7dc37d0bf2fb08283fa7195a7542a62e986): Merge remote-tracking branch 'origin/unit-field' into HEAD\n\nFixed in [fe52a9ba9](https://github.com/pannous/warp/commit/fe52a9ba9928f920307d3dea752e0c63f0f6282c): fix: a playground worker silent for 60 s while starting is started again once with a warning naming its stage, then its runs fail naming it: the first example no longer waits for ever on a stalled compiler download (card firefox-hello-hang)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "quantity-falls": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_lNBs",
+  "title": "Quantity operations fall off units path",
+  "updated": "2026-10-10T15:52:22Z",
+  "key": "quantity-falls",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T11:36:49Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU2_c",
+   "title": "Quantity operations fall off units path",
+   "body": "Original title: ± on a quantity falls off the static units path: `rope = 5 m ± 1 cm` then `rope as cm`, `(rope / 2 s) as km/h` → 'a plain number cannot be converted'; `rope certainly > 4 m` → 'a plain number > m'; `sum([5 m ± 1 cm, 3 m ± 2 cm])` → 'not a number'; `rope.low` → 'no field low'; a unit field given one, `Rope(5 m ± 1 cm)` → 'Rope.length holds m, is given a plain number'; `class Part{length: m ± 1 mm}` drops the tolerance silently; a Gaussian quantity shows `12.00 ± 0.60σm` (σ glued to the unit) (card units-stress)\n\nFixed in [98a1f9b8f](https://github.com/pannous/warp/commit/98a1f9b8fe147dd5beb9a44fe029be68e28150a0): fix: a run-time quantity converts with as/in (q.to) and joins a text as its text: rope = 5 m ± 1 cm; rope as cm and (rope / 2 s) as km/h no longer fall off to 'a plain number cannot be converted' (card quantity-falls)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "unit-value": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_lNL4",
+  "title": "Unit field shows SI base units",
+  "updated": "2026-10-10T15:52:22Z",
+  "key": "unit-value",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T11:36:59Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU2_w",
+   "title": "Unit field shows SI base units",
+   "body": "Original title: A unit value read off a typed list or stored table shows SI base units: `runs#2.distance` of `distance: km` shows 1500m after a loop over runs (1.5km without), `total = 0 km; for run in runs { total += run.distance }` shows 18500m, `max(runs.map(r => r.distance))` 12000m; the declared unit should be kept for display (card units-stress)\n\nFixed in [67a37a00f](https://github.com/pannous/warp/commit/67a37a00f1d3a7e4b52c5abe02d5b02b05b1e636): fix: a unit field shows in its declared unit: constructor-argument units no longer pick the display unit, one-line loop bodies and mapped lists keep the unit (card unit-value)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "average-undefined": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_lNV4",
+  "title": "Average undefined and loses unit",
+  "updated": "2026-10-10T15:52:23Z",
+  "key": "average-undefined",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T11:37:08Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU3Ac",
+   "title": "Average undefined and loses unit",
+   "body": "Original title: `average` is undefined and `mean` needs `use list`: a user averaging a unit column (`average(runs.map(r => r.distance))`) gets 'undefined'; the average of a unit column shows an exact fraction (37/6)km where a user expects 6.17km (card units-stress)\n\nFixed in [9527956a2](https://github.com/pannous/warp/commit/9527956a2b146c4d5f1c6ea21bb73baf46cf7647): feature(minor): mean, also spelled average, needs no `use list`; the average and sum of quantities (a list literal, a unit column) keep their unit (card average-undefined)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "print-km": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_lNc0",
+  "title": "Text join takes conversion",
+  "updated": "2026-10-10T15:52:23Z",
+  "key": "print-km",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T11:37:18Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU3Ak",
+   "title": "Text join takes conversion",
+   "body": "Original title: `print \"a: \" + x as km` parses as (\"a: \" + x) as km and fails 'DimensionError: a plain number cannot be converted to m': the message should name the text, or lint the ungrouped mix (card units-stress)\n\nFixed in [7209906aa](https://github.com/pannous/warp/commit/7209906aab18a4bc48053e2e06b3d4a520e51eb5): fix: \"a: \" + x as km converts x, not the text join: a conversion after a text join takes the last operand (card print-km)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "dir-function": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_lQfc",
+  "title": "dir of a function breaks earlier line",
+  "updated": "2026-10-12T08:46:09Z",
+  "key": "dir-function",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:47:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWltUfA",
+   "title": "dir of a function breaks earlier line",
+   "body": "Original title: dir-function: dir(area) on a function breaks an earlier line (user, samples/reflection.warp): adding print dir(area) after print \"area takes \\(area.params): \\(area.signature)\" fails \"area needs 2 arguments at 15:7\" on that earlier line; a minimal probe gives \"undefined function: dir\". dir of a function should list params, signature, effects etc.; repro probes/dir_function/\n\nFixed in [ca1987700](https://github.com/pannous/warp/commit/ca1987700638c9377244129a4062ccce07d71764): fix: dir(f) and type(f) of a user function answer what reflection knows and function, taking f itself, never its call (P83): dir(area) was undefined, or with a class in the program called the bare area (card dir-function)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWltQrg",
+    "title": "Reflection words (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "ci-linux": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_layw",
+  "title": "Linux CI libm and SDL header tests",
+  "updated": "2026-10-10T15:52:24Z",
+  "key": "ci-linux",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:24:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU3d0",
+   "title": "Linux CI libm and SDL header tests",
+   "body": "Original title: ci-linux-headers: Rust CI on Linux (nightly since 2026-10-05, tags v1.2.3 and v1.2.4) fails 5 tests: ffi::test_libm_header_functions (a_c_function_with_float_and_int_parameters, a_libm_function_of_the_headers_links_by_itself, a_libm_function_with_an_int_parameter_says_so) and modules::test_header_search (the_sdl_headers_declare_the_window_functions, an_import_nothing_declares_says_why). Neighbouring tests skip with 'needs the macOS C headers'; these don't, and the runner has no SDL2 headers (libsdl2-dev). Log: data/integrator/ci_v124.log, run 37895937339 (found by warp-integrator)\n\nFixed in [81b6561e4](https://github.com/pannous/warp/commit/81b6561e46359440d1283994ed27409e5ffa1f1a): Merge branch 'ci-linux-headers' into web",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "brace-hole": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_lhmE",
+  "title": "Accept \\{…} as interpolation hole",
+  "updated": "2026-10-10T15:52:25Z",
+  "key": "brace-hole",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:47:18Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU3qE",
+   "title": "Accept \\{…} as interpolation hole",
+   "body": "Original title: brace-hole: \"\\{x+1}\" in a text prints {x+1} literally; accept it as an interpolation hole like ${…} $(…) \\(…) (alias, hint \"prefer \\(x+1)\") — user listed all four forms 2026-10-09; the Sublime syntax already highlights it\n\nNo more preference hints for that, already commented out. \n\nTODO what about \\[...]  $[] for Consistency?\n\nFixed in [6c7129347](https://github.com/pannous/warp/commit/6c71293473b39263c85223de34481287c3aa113b): feature(minor): \"\\{x+1}\" is an interpolation hole like \\(…), ${…} and $(…), with the hint that \\(…) is canonical (card brace-hole)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "help-help": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_lk8g",
+  "title": "help(x) describes class or value",
+  "updated": "2026-10-12T08:46:18Z",
+  "key": "help-help",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T11:37:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWltcRg",
+   "title": "help(x) describes class or value",
+   "body": "Original title: help(x): `help(Point)`, `help(p)` show a class's or value's documentation (the user's TODO in samples/reflection.warp)\n\nFixed in [0bfca44bc](https://github.com/pannous/warp/commit/0bfca44bc23d435e8b026b3f3102a15eb800ff5a): feature(minor): help(x) describes a class, instance or function as text (card help-help)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWltQrg",
+    "title": "Reflection words (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "keywords-doc": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_llq4",
+  "title": "Document keywords in wiki, Sublime plugin",
+  "updated": "2026-10-10T15:52:26Z",
+  "key": "keywords-doc",
+  "agent": "warp-keywords",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T07:33:45Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU3zE",
+   "title": "Document keywords in wiki, Sublime plugin",
+   "body": "Original title: keywords-doc: collect all keywords and soft keywords, document them in wiki/keyword.md, use them in the Sublime plugin\n\nFixed in [29e0cb4](https://github.com/pannous/warp.wiki/commit/29e0cb4)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "hints-toggle": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_lmaM",
+  "title": "Hints toggle, off by default",
+  "updated": "2026-10-10T15:35:08Z",
+  "key": "hints-toggle",
+  "agent": "warp-integrator",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T07:49:24Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU30Q",
+   "title": "Hints toggle, off by default",
+   "body": "Original title: create a toggle for showing hints and disable it by default, with no extra parameters for the standard warp app. Give that to the integrator with the highest priority.\n\nFixed in [051a0d7fd](https://github.com/pannous/warp/commit/051a0d7fdf4ed01b497c1d800e2f7e7d477c4622): Merge remote-tracking branch 'origin/main' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "keyword-glyphs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_ltyg",
+  "title": "Truth glyphs parse as true/false",
+  "updated": "2026-10-10T15:52:27Z",
+  "key": "keyword-glyphs",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:44:43Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU4Bk",
+   "title": "Truth glyphs parse as true/false",
+   "body": "Original title: keyword-glyphs: check_constants lists ⊤ ⊥ ⊨ ⊭ (Unexpected character), ✓ ✔ ✅ 🗸 🗹 ☑ ❌ (read as codepoints: not ❌ is no) and ⚠️ ⚡ (read as text); make them parse as true/false/error or drop them (wiki/keyword.md 'Listed but unused')\n\nFixed in [f2502ca3c](https://github.com/pannous/warp/commit/f2502ca3c0a214f467b9d422f947c39598c7d755): feature(minor): truth glyphs ⊤ ✓ ✔ ✅ ☑ 🗸 🗹 are true and ⊥ ❌ ✗ false, also as emoji; ⊨ ⊭ ⚠️ ⚡ leave the constants table, no program could write them (card keyword-glyphs)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "playground-two": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_lxdE",
+  "title": "Two playground tabs keep writes",
+  "updated": "2026-10-10T15:52:27Z",
+  "key": "playground-two",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:23:52Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU4I0",
+   "title": "Two playground tabs keep writes",
+   "body": "Original title: playground: two tabs of a stored-table program lose writes: each worker keeps the whole table in memory (host-files.js databaseValues) and writes it back whole, so a second tab's add is overwritten and both tabs hand out the same id (todo_app: tab 1 adds jam, tab 2 adds tea → only tea stays, both id 3). Read-modify-write against IndexedDB per op, or BroadcastChannel the change\n\nFixed in [293eba3b1](https://github.com/pannous/warp/commit/293eba3b12b8dcd2ede38b21c5df96609ac44942): fix: two playground tabs of a stored table keep each other's writes: every row is its own IndexedDB key, so a change writes only its row, and a BroadcastChannel tells the other tabs' workers, whose next id is past the other tab's rows (card playground-two; probe probes/playground_two/two_tabs.py)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "served-route": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_lx9A",
+  "title": "Refused requests answer by cause",
+  "updated": "2026-10-10T15:52:28Z",
+  "key": "served-route",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T08:01:45Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU4JQ",
+   "title": "Refused requests answer by cause",
+   "body": "Original title: served: a route's raise for a browser form (todo_app empty title) answers a bare text 500 page: the page is gone. The playground now keeps the page and shows the message beside it; natively 400 plus the page with the message (or 303 back with a flash) would match. Also: a missing form field answers 500 \"no field title\", a delete of an unknown id 500 \"index out of range\" (404?). Decision pending via supervisor\n\nFixed in [96052714a](https://github.com/pannous/warp/commit/96052714a7dff0e6da1d8ec9b1d5112b3996235e): feature(minor): a refused request answers by its cause: a raise to a browser's form 400 with the page and the message, a missing form field 400, a path parameter's lookup that finds nothing 404; a bug stays 500",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "float-accumulator": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_mIKY",
+  "title": "Accumulator takes floats of unknown origin",
+  "updated": "2026-10-10T15:52:29Z",
+  "key": "float-accumulator",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:23:42Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU4sw",
+   "title": "Accumulator takes floats of unknown origin",
+   "body": "Original title: float-accumulator: in a function, an accumulator started `out = 0` refuses floats of unknown origin: `s(xs) := { out = 0; for x in xs { out = out + x }; out }; s([float(1.5), float(2)])` gives Error(\"not an int\"), and lib/list.warp's sum_by with a float lambda result too; at main level the local widens to float. Explicit float locals give 'm is a float where an exact Int is expected' (found by warp-web, card average-undefined)\n\nFixed in [c5e598aa9](https://github.com/pannous/warp/commit/c5e598aa9f36795add6fa77c9cfff233362d96f5): fix: an exact local assigned a number of run-time kind (out = out + x of an element of unknown kind, out += x) widens to a Node, so a function's accumulator takes floats of unknown origin as a main-level one does; sum_by of a float lambda too (card float-accumulator)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "text-join": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_mjvo",
+  "title": "Second quantity in text join fails",
+  "updated": "2026-10-10T15:35:16Z",
+  "key": "text-join",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T11:37:50Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU5uc",
+   "title": "Second quantity in text join fails",
+   "body": "Original title: text-join-quantity: a second quantity in a text join fails: `x = 2 km; \"a: \" + x + \" or \" + x` → DimensionError \"a plain number + m\" (one quantity joins fine); found by warp-fixer (card print-km)\n\nFixed in [54501e0d3](https://github.com/pannous/warp/commit/54501e0d329804f46e5c370c194a04363bf8279d): Merge branch 'print-km' into text-join: one joins_text for both",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "captured-node": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_muDo",
+  "title": "Nested function returns captured Node kind",
+  "updated": "2026-10-10T15:52:32Z",
+  "key": "captured-node",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:08:23Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU6LY",
+   "title": "Nested function returns captured Node kind",
+   "body": "Original title: captured-node-return: a nested function's return kind ignores that a captured variable holds a Node: v(xs) := { m = mean(xs); f = x => x - m; f(1) }; v([float(1), float(4)]) is Error('not an int') (v·f is compiled as returning an Int, m unboxed with get_int_value), so use list; variance([float(1), float(3)]) fails; refine_return_kinds sees no capture bindings (found by warp-web on float-accumulator)\n\nFixed in [645acc871](https://github.com/pannous/warp/commit/645acc871a0595ec1475dbffaea28e0314d6c288): fix: a nested function sees the kinds its enclosing function's calls give the variables it captures: f = x => x - m with m = mean(xs) of floats returns a float, no longer 'not an int' (card captured-node-return)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "kind-name": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_m05s",
+  "title": "Conversion-bound name keeps its kind",
+  "updated": "2026-10-12T08:37:04Z",
+  "key": "kind-name",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T12:25:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlmePQ",
+   "title": "Conversion-bound name keeps its kind",
+   "body": "Original title: as-kind: a name first bound to a conversion takes any kind later: 'x = 3.7 as int; x = \"a\"' compiles (P45 refuses 'x = 1; x = \"a\"'); the analyzer does not type 'e as T' as T. Found by the type model (W0 rejects it), KNOWN_HOLES in tests/types/test_type_model.rs\n\nFixed in [c72cea1f7](https://github.com/pannous/warp/commit/c72cea1f74001f1c31bede259333aa6a77a48a7b): fix: a name first bound to a conversion e as T has T's kind: x = 3.7 as int; x = \"a\" is P45's kind change error (card kind-name)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "bool-conversion": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_m1HE",
+  "title": "Conversion to bool prints yes/no",
+  "updated": "2026-10-12T08:36:21Z",
+  "key": "bool-conversion",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T11:44:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWll9JA",
+   "title": "Conversion to bool prints yes/no",
+   "body": "Original title: as-bool: a conversion to bool prints an int: '2 as bool' and 'def f(x) -> bool { x }; f(2)' give 1, not yes (bools print yes/no, notes/bool_type.md). Found by the type model, KNOWN_VALUE_DIFFERENCES in tests/types/test_type_model.rs\n\nFixed in [d79bcb9b2](https://github.com/pannous/warp/commit/d79bcb9b2d16171e30634261586264f8cb6e66ff): fix: a conversion to bool is a bool: 2 as bool, bool(2) and a function declared -> bool print yes/no, not 1/0 (card bool-conversion)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "entity-table": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_nepU",
+  "title": "Entity table test fails in browser",
+  "updated": "2026-10-10T15:35:20Z",
+  "key": "entity-table",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T09:51:23Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU7ok",
+   "title": "Entity table test fails in browser",
+   "body": "Original title: entity-table-browser: parser::test_entity_table::the_entity_table_is_the_pinned_uniscript_index fails under cargo browser-test (fetch_package_into unwrap at tests/parser/test_entity_table.rs:20, a package fetch into scratch/ cannot run in the browser): the test needs cfg(feature = \"native\") or a browser path; same code on origin/main 80ba4d219 (found by warp-web)\n\nFixed in [9a8d748e2](https://github.com/pannous/warp/commit/9a8d748e27596b86ae7c964b2c0f32ad964e232c): test: the entity table check is ignored in the browser build, which cannot fetch the uniscript package (card entity-table)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "dir-task": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_oOJs",
+  "title": "dir(task) lists what a task takes",
+  "updated": "2026-10-10T15:52:38Z",
+  "key": "dir-task",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T11:37:37Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU9tQ",
+   "title": "dir(task) lists what a task takes",
+   "body": "Original title: dir(task)  Error(\"undefined function: dir at 6:5   assumed at 0:0: task is used as its value: the program waits for the task here; write `await task` to say so (taking wait here); fix: await task\")\n\nFixed in [fb4c3d98c](https://github.com/pannous/warp/commit/fb4c3d98c784415da48f316ba4d4fddc48d6cd4f): fix: dir(task) lists what a task takes (await, its controls, finishes) instead of 'undefined function: dir' and an implicit wait (card g_oOJs)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "shader-speed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_odW4",
+  "title": "Speed up shader pixel transfer",
+  "updated": "2026-10-10T15:52:40Z",
+  "key": "shader-speed",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T12:31:01Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU-qs",
+   "title": "Speed up shader pixel transfer",
+   "body": "Original title: The shade is very slow both on the web and on the Mac\n\nFixed in [23e768cab](https://github.com/pannous/warp/commit/23e768cab1915a3676feb5618c565cf40079f481): fix: gpu_render's and paint's pixels cross between host and module in one call (ints_to_list, list_to_ints over scratch memory above the text heap) instead of two calls a pixel: a 256×256 frame takes 5 instead of 43 ms natively, 7 instead of 31 in Chrome (card g_odW4)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "render-frames": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_oldM",
+  "title": "Playground shows painting while running",
+  "updated": "2026-10-10T15:52:41Z",
+  "key": "render-frames",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T11:59:29Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU-28",
+   "title": "Playground shows painting while running",
+   "body": "Original title: if frame % 6 == 0 { render() }  render doesn't run asynchronously in the background so we only see the final frame\n\nFixed in [2dc14010d](https://github.com/pannous/warp/commit/2dc14010d425450c2c46f31e32b128a6ceb36bff): fix: the playground shows each painting while the program runs, one the size of the last replacing it as the native window does: samples/particles' render() every sixth step animates without a sleep (card g_oldM)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
  }
 }
