@@ -35,3 +35,23 @@ Scala example:
      case first :: second :: Nil => first - second
      case first :: second :: rest => first * second + sum(rest)
    }
+In warp a rest `...rest` (or `*rest`) takes the items the other names leave:
+
+```warp
+total(xs) := match xs { [] => 0; [first, ...rest] => first + total(rest) }
+total([1, 2, 3])  # 6
+```
+
+Items after the rest count from the end, a bare `..` takes the rest unnamed:
+
+```warp
+match [1, 2, 3] { [.., last] => last }  # 3
+```
+
+Of an instance, `..` leaves the other fields out:
+
+```warp
+class Point{x:int; y:int}
+p = Point(3, 4)
+match p { Point{x, ..} => x }  # 3
+```
