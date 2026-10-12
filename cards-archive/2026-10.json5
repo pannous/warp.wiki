@@ -14075,5 +14075,1566 @@
    "type": "DraftIssue"
   },
   "left_board": "2026-10-12"
+ },
+ "class-field-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_URlQ",
+  "title": "List-of field type splits fields",
+  "updated": "2026-10-10T15:50:11Z",
+  "key": "class-field-list",
+  "agent": "warp-7c",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T06:37:45Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUCY8",
+   "title": "List-of field type splits fields",
+   "body": "Original title: class-field-list-of: class bag { items: list of text }; bag([\"hi\"]) gives 'bag takes 3 fields, got 1': the field type list of text splits into 3 fields (items: texts works)\n\nFixed in [22237f078](https://github.com/pannous/warp/commit/22237f0788ec07e6b401fd0f4aa2c92a2c62aa21): fix: a field type written in words is one type: class bag { items: list of text } has the one field items, like items: texts (card class-field-list)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "uncalled-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_URqU",
+  "title": "Unused list param fails to compile",
+  "updated": "2026-10-10T15:50:12Z",
+  "key": "uncalled-list",
+  "agent": "warp-7c",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T06:02:42Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUCZY",
+   "title": "Unused list param fails to compile",
+   "body": "Original title: uncalled-list-param: f(xs) := { xs.add(420); xs }; 5 fails to compile: 'int + list: lists only concatenate with lists' (an unused function with an untyped list parameter; called, f([1]) works). Also grow() := { names.add(420) } on a global list: 'error + list'\n\nFixed in [cbe494d70](https://github.com/pannous/warp/commit/cbe494d70dc6fba656b20c89d8106b6ec7153829): fix: a parameter joined to a list literal is a list, called or not: an unused f(xs) := { xs.add(420); xs } compiles; a function's xs.add on a main-level list asks for global xs like an assignment (was error + list) (card uncalled-list-param)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "map-function": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_URvM",
+  "title": "Library word as map function fails",
+  "updated": "2026-10-10T15:50:12Z",
+  "key": "map-function",
+  "agent": "warp-7c",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T06:02:35Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUCZc",
+   "title": "Library word as map function fails",
+   "body": "Original title: map-function-name: [\"hi\"].map(upper) and map([\"hi\"], upper) give Error not a function; also for n in [\"hi\"] { print upper n } gives Error not an int (print(upper n) works)\n\nFixed in [9fc4ca063](https://github.com/pannous/warp/commit/9fc4ca0637a6b81e171797c6b177289edf75b7f9): fix: a library word passed to map or filter is its function: [\"hi\"].map(upper), map(xs, upper), filter(is_digit); { print upper n } prints the one expression (card map-function-name)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "list-element-runtime": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_UhdY",
+  "title": "Runtime list element checks gaps",
+  "updated": "2026-10-10T15:50:15Z",
+  "key": "list-element-runtime",
+  "agent": "warp-c1",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T06:39:17Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUE28",
+   "title": "Runtime list element checks gaps",
+   "body": "Original title: list-element-runtime-gaps: declared list element checks (card list-element-types) leave these unchecked: run-time items appended to a list field (class bag{items: texts}; b.items.add(f())), the items of other in names = other + [v], and list parameters (f(xs: texts) := xs; f([420]) passes)\n\nFixed in [73915d10b](https://github.com/pannous/warp/commit/73915d10b0b9e121220405eac12c82a13640b846): feature(minor): check run-time items of list fields and of other lists added to a declared list",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "param-types": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_UhwY",
+  "title": "Scalar param type unchecked",
+  "updated": "2026-10-12T08:37:26Z",
+  "key": "param-types",
+  "agent": "warp-7c",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T06:30:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlmuag",
+   "title": "Scalar param type unchecked",
+   "body": "Original title: param-types: a declared scalar parameter type is checked only for int (P49) and classes (traits.rs admit): f(x: text) := x; f(3) compiles and gives 3 (found by the type model, notes/type_theory.md holes)\n\nFixed in [8fcf8e832](https://github.com/pannous/warp/commit/8fcf8e83204c09c15da65570ad52fbd81805b3f2): fix: a declared list parameter refuses a list of other elements at compile time: f(xs: texts) := xs; f([420]); the empty list fits every declared list (was ø refused as an Int) (card param-types)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "bool-assign": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Uh2Q",
+  "title": "Bool accepts int assignment",
+  "updated": "2026-10-12T08:36:17Z",
+  "key": "bool-assign",
+  "agent": "warp-c6",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T07:29:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWll6qQ",
+   "title": "Bool accepts int assignment",
+   "body": "Original title: bool-assign: b = true; b = 2 compiles and b prints yes; x: bool = 1 is accepted (bool is Int kind in builtin_type_kind). The type model says int ≰ bool (notes/type_theory.md holes)\n\nFixed in [a65326eb3](https://github.com/pannous/warp/commit/a65326eb33d2296db00a7c2feca73c2437b001e5): test: baseline 3452 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "use-path": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Uh4c",
+  "title": "Quoted use path not resolved",
+  "updated": "2026-10-10T15:32:25Z",
+  "key": "use-path",
+  "agent": "warp-ce",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T06:30:32Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUE4g",
+   "title": "Quoted use path not resolved",
+   "body": "Original title: use with a path: use \"/absolute/path/x.wasp\" and use \"./rel.wasp\" say module not found; a quoted path should resolve as that file (relative to the program file folder)\n\nFixed in [4c3939e7f](https://github.com/pannous/warp/commit/4c3939e7f3434d292a6c1fb34267f06289121e6d): fix: use \"./helper.wasp\" and use \"/absolute/helper.wasp\" load that file, ./ from the including file's folder (card use-path)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "call-result": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Uh6M",
+  "title": "Call result loses kind for checks",
+  "updated": "2026-10-12T08:36:29Z",
+  "key": "call-result",
+  "agent": "warp-7c",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T06:30:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlmC9g",
+   "title": "Call result loses kind for checks",
+   "body": "Original title: call-result-kind: f(x: int) := x + 1; y = f(2); y = \"a\" compiles: a call result has no evident kind for P45 check_kind_changes (notes/type_theory.md holes)\n\nFixed in [622aa645b](https://github.com/pannous/warp/commit/622aa645b4458be2bf67aa7279fc950df1ba276a): fix: a variable keeps the kind of a call result: f(x: int) := x + 1; y = f(2); y = \"a\" is refused like y = 2; y = \"a\" (card call-result)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "list-field": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Ut_4",
+  "title": "List field element check gaps",
+  "updated": "2026-10-10T15:50:17Z",
+  "key": "list-field",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-08T06:55:55Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUGgA",
+   "title": "List field element check gaps",
+   "body": "Original title: list-field-element-gaps: declared list field items unchecked when the instance's class is unknown in list_element_checks (unannotated parameter, returned instance) and for whole field assignment b.items = f()\n\nFixed in [0a64a9a27](https://github.com/pannous/warp/commit/0a64a9a27a35e8e2c7650dd936a161a8fb3f3a10): feature(minor): check list field items of instances of unknown class and whole field stores",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "list-element-field": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Uuds",
+  "title": "Field append check gaps on unknown class",
+  "updated": "2026-10-10T15:50:18Z",
+  "key": "list-element-field",
+  "agent": "warp-c1",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T06:55:48Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUGnI",
+   "title": "Field append check gaps on unknown class",
+   "body": "Original title: list-element-field-gaps: declared list element checks still miss field appends on instances of unknown class (x.items.add(f()) where x's class isn't known statically) and whole field assignment b.items = f() (notes/typed_lists.md)\n\nFixed in [0a64a9a27](https://github.com/pannous/warp/commit/0a64a9a27a35e8e2c7650dd936a161a8fb3f3a10): feature(minor): check list field items of instances of unknown class and whole field stores",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "down-wasm": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_UzW0",
+  "title": "Countdown range fails WASM validation",
+  "updated": "2026-10-10T15:50:18Z",
+  "key": "down-wasm",
+  "agent": "warp-58",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T06:42:51Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUHNo",
+   "title": "Countdown range fails WASM validation",
+   "body": "Original title: down-to-wasm: '10 down to 1' fails WASM validation (compiler bug, found in samples/natural.wasp; card natural-phrases)\n\nFixed in [dc5be6f4c](https://github.com/pannous/warp/commit/dc5be6f4c46084a2d68cc370db1a3c0c9a5b9b0f): fix: 10 down to 1 counts down (it was a crash: down was read as an undefined range start), letters make ranges ('a' to 'e', c to 'z'), and a range from an undefined name is the error naming it, no longer a WASM validation failure (card down-to-crash)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "node-console": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_U1qA",
+  "title": "console.log corrupts foreign JSON protocol",
+  "updated": "2026-10-10T15:50:19Z",
+  "key": "node-console",
+  "agent": "warp-58",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T06:55:30Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUHdc",
+   "title": "console.log corrupts foreign JSON protocol",
+   "body": "Original title: node-console-log: use js console; console.log(1) natively fails: node's console.log writes to the stdout the foreign_call JSON protocol reads (\"js answered no JSON: trailing characters\"); FOREIGN_JS_LOOP should send its answers on another fd or redirect console to stderr (found by warp-95)\n\nFixed in [f22d9c3ee](https://github.com/pannous/warp/commit/f22d9c3ee42a804f2ce0c71b860e3ff65fa79a9c): fix: what a foreign js or python module prints goes to stderr, so console.log(1) no longer corrupts the foreign_call answers on stdout (card node-console)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "instance-field": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_U2b8",
+  "title": "Callee field append not visible to caller",
+  "updated": "2026-10-10T15:50:19Z",
+  "key": "instance-field",
+  "agent": "warp-c6",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T08:47:01Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUHjc",
+   "title": "Callee field append not visible to caller",
+   "body": "Original title: instance-field-mutation: class bag{items: texts}; put(x, v) := x.items.add(v); b = bag([\"hi\"]); put(b, \"yo\"); b.items gives [\"hi\"]: a callee's field append doesn't reach the caller's instance. Value semantics by design or a bug? (found on list-element-field)\n\nFixed in [b32e40617](https://github.com/pannous/warp/commit/b32e40617163560fe52448bb07b17b7208d2cd65): test: baseline 3491 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "samples-run": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_U2cE",
+  "title": "Sweep samples and fix natural.wasp",
+  "updated": "2026-10-10T15:50:20Z",
+  "key": "samples-run",
+  "agent": "warp-c1",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T08:02:21Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUHjg",
+   "title": "Sweep samples and fix natural.wasp",
+   "body": "Original title: samples-run: samples/natural.wasp stops at line 10 (undefined variable: age); sweep samples/*.wasp, fix compiler bugs found, list the phrases that need decisions on card natural-phrases\n\nFixed in [c8ce6f49f](https://github.com/pannous/warp/commit/c8ce6f49f49c4af8b9ec303c76d7cb70892f7003): chore: samples/natural.wasp defines the data its phrases talk about and runs to the undecided send email phrase; excluded samples and notes/samples.md updated (card samples-run)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "list-field-receivers": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_U2to",
+  "title": "Field element checks skip non-variable receivers",
+  "updated": "2026-10-10T15:50:21Z",
+  "key": "list-field-receivers",
+  "agent": "warp-c6",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T07:57:50Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUHoA",
+   "title": "Field element checks skip non-variable receivers",
+   "body": "Original title: list-field-receivers: declared list-field element checks skip receivers that aren't variables: bags#1.items.add(v), make().items.add(v) (notes/typed_lists.md)\n\nFixed in [ccc06eedb](https://github.com/pannous/warp/commit/ccc06eedbe39d75c106b384e0d861fafce116734): test: baseline 3476 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "internal-name": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_U2yE",
+  "title": "Generated temp name leaks in hint",
+  "updated": "2026-10-10T15:50:21Z",
+  "key": "internal-name",
+  "agent": "warp-58",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T06:49:30Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUHpY",
+   "title": "Generated temp name leaks in hint",
+   "body": "Original title: internal name leaks into a hint: numbers = [3 4]; result = numbers.keep only positive ... prints 'prefer var comprehension_list_0 over let comprehension_list_0' (samples/natural.wasp method chain); hints about generated temporaries should be suppressed\n\nFixed in [a64a9bc97](https://github.com/pannous/warp/commit/a64a9bc976e3d7e583e7d0ec7cb9dac03e972652): fix: a comprehension or where builds its list in a var, so no hint teaches var for the compiler's own comprehension_list_0 (card internal-name)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "method-broadcast": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_U-G4",
+  "title": "Method form of scalar word over list",
+  "updated": "2026-10-10T15:50:22Z",
+  "key": "method-broadcast",
+  "agent": "warp-c9",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T07:12:41Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUIlY",
+   "title": "Method form of scalar word over list",
+   "body": "Original title: method-broadcast: names = [\"hi\", \"yo\"]; names.upper gives Error(\"not a text\") while upper names gives [\"HI\" \"YO\"]; should the method form of a scalar library word (upper lower trim floor ceil round) broadcast over a list too? (found on card typed-list-upper)\n\nFixed in [8ca2d1a9b](https://github.com/pannous/warp/commit/8ca2d1a9be564a2b914e1858869df6411fef18fd): test: baseline 3447 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "inline-union": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_U_ZA",
+  "title": "Inline union annotations silently wrong",
+  "updated": "2026-10-10T15:50:22Z",
+  "key": "inline-union",
+  "agent": "warp-58",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T07:23:09Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUIwI",
+   "title": "Inline union annotations silently wrong",
+   "body": "Original title: inline-union: x: int | text = 3; x gives 0 and x: int or text = 3; x gives 0 (silently wrong); x: (int | text) = 3; x = \"ab\" errors 'cannot extract a numeric value'. Either support an inline union type or reject the annotation loudly (found by types, warp-94)\n\nFixed in [32e946e10](https://github.com/pannous/warp/commit/32e946e10855544cf7abaa54636d1dae45e0b3bd): feature(minor): inline unions: x: int | text (or int or text) holds either kind and refuses a value fitting no part, at assignment and as a parameter; a covered part is dropped (int | float is float), ø makes it optional, a class part is a loud error for now; a list literal fits no declared scalar (x: int = [1 2] gave 2) (card inline-union)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "int-spaces": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_VBME",
+  "title": "Spaces around = in typed declaration",
+  "updated": "2026-10-10T15:50:23Z",
+  "key": "int-spaces",
+  "agent": "warp-c9",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T08:57:49Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUI_o",
+   "title": "Spaces around = in typed declaration",
+   "body": "Original title: x: int? = 3 (spaces around =) fails to parse: Unexpected character '='; x:int?=3 works (found on inline-union)\n\nFixed in [b32e40617](https://github.com/pannous/warp/commit/b32e40617163560fe52448bb07b17b7208d2cd65): test: baseline 3491 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "upcast-field": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_VG7w",
+  "title": "Subclass field read via parent type",
+  "updated": "2026-10-12T08:41:00Z",
+  "key": "upcast-field",
+  "agent": "warp-58",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T10:31:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlpRgg",
+   "title": "Subclass field read via parent type",
+   "body": "Original title: upcast-field: a field of a subclass or variant read through the parent type compiles and is looked up at run time: class Shape{name: text}; class Circle extends Shape{r: int}; s: Shape = Circle(\"a\", 2); s.r gives 2; type Color = red | rgb(r: int, g: int, b: int); c: Color = rgb(1, 2, 3); c.r gives 1. The type model W0 rejects both statically, as Java/Kotlin/TS do. Decide: a compile error (with the hint to match or cast), or a run-time-checked access (the model then elaborates it to a cast). Pinned in tests/types/test_type_model.rs KNOWN_HOLES (types, warp-94)\n\nFixed in [1c0184fe9](https://github.com/pannous/warp/commit/1c0184fe990984192f0904c9f7e82a5bc984a7a8): Merge remote-tracking branch 'origin/upcast-field' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlompQ",
+    "title": "Classes with methods (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "effects-infer": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_VIZQ",
+  "title": "Infer Allocation and Async effects",
+  "updated": "2026-10-10T15:50:23Z",
+  "key": "effects-infer",
+  "agent": "warp-c9",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T08:04:20Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUJtI",
+   "title": "Infer Allocation and Async effects",
+   "body": "Original title: effects-infer: Allocation and Async are in the Effect set but never inferred (notes/effects.md): infer Allocation from list/text/struct construction and Async from task/await/spawn words, so effects of f and ! Pure reflect them\n\nFixed in [ccc06eedb](https://github.com/pannous/warp/commit/ccc06eedbe39d75c106b384e0d861fafce116734): test: baseline 3476 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "increment-element": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_VY0c",
+  "title": "Increment applies to whole place",
+  "updated": "2026-10-10T15:50:24Z",
+  "key": "increment-element",
+  "agent": "warp-c1",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T08:51:31Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLULlM",
+   "title": "Increment applies to whole place",
+   "body": "Original title: increment-of-element: xs#1++ is 'expected a variable to increment or decrement, got 1', and bags#1.n++ parses as bags#1.(n++) (a no-op); b.n++ on a variable works. ++/-- should apply to the whole place xs#1 / bags#1.n\n\nFixed in [2b1070b78](https://github.com/pannous/warp/commit/2b1070b78330d6b0735f921c694633b8a0acab58): fix: ++, --, += and = change the whole place: xs#1++ (was an error), bags#1.n++ (parsed as bags#1.(n++), a no-op), bags#1.n = 5, p.b.n += 2, p.items#1.n = 3 and xs#1#2 += 5 (silently did nothing) (card increment-element)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "type-value": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_VZi8",
+  "title": "type() of Node-held value empty",
+  "updated": "2026-10-10T15:50:24Z",
+  "key": "type-value",
+  "agent": "warp-c9",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T08:57:56Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLULn8",
+   "title": "type() of Node-held value empty",
+   "body": "Original title: type(x) of a value held as a Node reports empty: x:int?=3; type(x), f(x:any) := type(x); f(3), x: int|text = 3; type(x) all give empty instead of int (found on inline-union)\n\nFixed in [b32e40617](https://github.com/pannous/warp/commit/b32e40617163560fe52448bb07b17b7208d2cd65): test: baseline 3491 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "crypto-randomuuid": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_VbUQ",
+  "title": "Dotted foreign call in interpolation",
+  "updated": "2026-10-10T15:50:25Z",
+  "key": "crypto-randomuuid",
+  "agent": "warp-8a",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T08:03:11Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUL10",
+   "title": "Dotted foreign call in interpolation",
+   "body": "Original title: \"{crypto.randomUUID()}\": a dotted foreign call inside text interpolation is not interpolated (gives the literal text)\n\nFixed in [2e92662cc](https://github.com/pannous/warp/commit/2e92662ccb0e53a48bfe7369b5a5266f3a88f4fd): fix: an interpolation hole may call a foreign module: \"m \\(Math.max(1, 5))\" of use js Math is m 5, not an undefined variable (card crypto-randomuuid)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "signals-shape": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Veiw",
+  "title": "when by shape: on vs whenever",
+  "updated": "2026-10-10T15:50:26Z",
+  "key": "signals-shape",
+  "agent": "warp-e4",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T08:42:01Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUMGU",
+   "title": "when by shape: on vs whenever",
+   "body": "Original title: when-signals: `when` by shape (user 2026-10-08): `when click {…}` = `on click`, `when x > 3 {…}` = `whenever` (edge-triggered, P156); a block of -> arms stays Kotlin's switch (welcome_forms.rs). wiki/signal.md lists when among the signal words\n\nFixed in [10a72ed5c](https://github.com/pannous/warp/commit/10a72ed5cf4ad8f9d7aa8319bf9373bb34a0e5ab): Merge remote-tracking branch 'origin/main' into functions2",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "effect-handlers": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Vevc",
+  "title": "Block-scoped on handlers with named effects",
+  "updated": "2026-10-12T08:48:48Z",
+  "key": "effect-handlers",
+  "agent": "warp-e4",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T08:42:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlvScA",
+   "title": "Block-scoped on handlers with named effects",
+   "body": "Original title: effect-handlers: steps 1+2 (user 2026-10-08): block-scoped on handlers (on ask {42} in {compute()}, innermost wins, handler stack or hidden parameter) and emitted events as named effects in effects.rs (emit ask adds ask, an enclosing handler removes it; effects of f shows (IO ask); ! Pure catches unhandled). Tail-resumptive, lowered to plain calls. Later: aborting handlers via WASM exceptions, resumable via stack switching\n\nFixed in [952f684bb](https://github.com/pannous/warp/commit/952f684bb5b444328358e23ef1951e02e4078716): feature(major): emitted events are named effects: effects of f shows (IO ask), a call inside on ask {…} in {…} does not pass ask on, ! Pure reports an unhandled event and ! ask allows it; the handler plumbing's globals stay State for folding but are not reported (card effect-handlers step 2)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlvQ_g",
+    "title": "Effect handlers (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "text-generally": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_ViU4",
+  "title": "Cast to nullable text unparseable",
+  "updated": "2026-10-12T08:18:55Z",
+  "key": "text-generally",
+  "agent": "warp-8a",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T08:03:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlZMLw",
+   "title": "Cast to nullable text unparseable",
+   "body": "Original title: x as text? (as T? generally): a cast that keeps ø, so WebIDL nullable results (localStorage.getItem: DOMString?) can be typed text-or-ø; today `as text?` is a parse error\n\nFixed in [b7abf2d19](https://github.com/pannous/warp/commit/b7abf2d19856277b02423113c61ddf0d68b47d31): feature(minor): x as T? keeps ø and casts any other value to T, auto-unwrapping like an optional (card text-generally)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "fails-extract": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_VlfU",
+  "title": "Function returning ø fails extract",
+  "updated": "2026-10-10T15:50:27Z",
+  "key": "fails-extract",
+  "agent": "warp-8a",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T08:03:26Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUM8o",
+   "title": "Function returning ø fails extract",
+   "body": "Original title: f() = ø; f() fails: \"cannot extract a numeric value from ø\" (a function returning ø, also t = f(); t == ø)\n\nFixed in [20f85d459](https://github.com/pannous/warp/commit/20f85d459e4c9e5d51aedc76525d1c0c1080e089): fix: a function whose body is ø returns ø: f() = ø no longer fails as a number function (card fails-extract)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "bool-literal": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Vndk",
+  "title": "Bool params and assignment keep 1/0",
+  "updated": "2026-10-10T15:50:27Z",
+  "key": "bool-literal",
+  "agent": "warp-c6",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T09:31:39Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUNOU",
+   "title": "Bool params and assignment keep 1/0",
+   "body": "Original title: bool-literal-value: P199 takes 1/0 as yes/no in bool places, but (a) a bool parameter given 1 holds 1: f(b: bool) := b; y = f(1); y gives 1 (expected yes); (b) the assignment expression gives the literal, not the stored bool: x: bool = 1 gives 1 while x is yes afterwards. Found by the type model's value comparison (tests/types/test_type_model.rs KNOWN_VALUE_DIFFERENCES; types, warp-94)\n\nFixed in [cf5daffa4](https://github.com/pannous/warp/commit/cf5daffa499045abfeee63508db00cb1f5378c02): test: baseline 3507 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "field-square": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Vr1A",
+  "title": "Postfix ² binds before field access",
+  "updated": "2026-10-10T15:32:40Z",
+  "key": "field-square",
+  "agent": "warp-99",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T09:09:45Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUNrY",
+   "title": "Postfix ² binds before field access",
+   "body": "Original title: field-square: p = {x: 3}; p.x² parses as p.(x²) (undefined variable x) and xs#2² as xs#(2²), while p.x^2 is (p.x)^2. Postfix ²/³ bind at 200, above . and #; lowering them below . and # (as ++ got on increment-element) would turn √x² into (√x)², so it needs care\n\nFixed in [9c2b8b564](https://github.com/pannous/warp/commit/9c2b8b564b7da2926cceb2efbb9b5eedd63d9ef5): fix: postfix ² and ³ raise the whole place: p.x² is (p.x)² (was undefined variable x), xs#2² is (xs#2)²; prefix √ binds between ^ and them, so √x² stays √(x²), √x^2 stays (√x)^2 and √p.x is √(p.x) (was (√p).x) (card field-square)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "emit-operand": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_V1Xo",
+  "title": "emit as operand in arithmetic",
+  "updated": "2026-10-12T08:48:54Z",
+  "key": "emit-operand",
+  "agent": "warp-e4",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T09:05:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlvXSw",
+   "title": "emit as operand in arithmetic",
+   "body": "Original title: emit as an operand: on ask { 42 }; x = 1 + emit ask parses as (1+emit) ask → 'undefined variable: emit'; 1 + (emit ask) is a type error int + list. x = emit ask; 1 + x works (found on effect-handlers)\n\nFixed in [992d3b134](https://github.com/pannous/warp/commit/992d3b134b45747a9443f14c2e64e3e867cafdcb): feature(minor): emit is an operand: x = 1 + emit ask and 3 * emit ask + 1 take the handler's value, a program-wide handler gives its last statement's value, not a one-item block (card emit-operand)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlvQ_g",
+    "title": "Effect handlers (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "type-static": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_V8o8",
+  "title": "Static type() disagrees with values",
+  "updated": "2026-10-10T15:32:42Z",
+  "key": "type-static",
+  "agent": "warp-79",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T08:58:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUOkE",
+   "title": "Static type() disagrees with values",
+   "body": "Original title: type-static: static type() disagrees with values: x = 1.5; type(x) says int (type(1.5) says rational), type(ø) says int, a class instance p = P(1); type(p) says key instead of P\n\nFixed in [b32e40617](https://github.com/pannous/warp/commit/b32e40617163560fe52448bb07b17b7208d2cd65): test: baseline 3491 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "js-callbacks": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_WFIY",
+  "title": "JS callbacks into warp over node pipe",
+  "updated": "2026-10-12T08:17:53Z",
+  "key": "js-callbacks",
+  "agent": "warp-70",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T10:03:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlYa1Q",
+   "title": "JS callbacks into warp over node pipe",
+   "body": "Original title: JS→warp callbacks: a JavaScript event handler (ws.onmessage, addEventListener) cannot call back into warp over the node pipe, and in the browser host a foreign call cannot await a promise (no JSPI): JS WebSocket instances and promises stay untyped/unusable there\n\nFixed in [661cba7bc](https://github.com/pannous/warp/commit/661cba7bc4b73a584b5fece95206333dd728511b): feature(minor): natively a warp function given to node is called back: it crosses as {$warp_function: i}, node asks with a callback line and waits for the answer on its stdin (card js-callbacks)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "run-clears-output": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_WFjo",
+  "title": "Playground Run clears previous output",
+  "updated": "2026-10-10T15:50:29Z",
+  "key": "run-clears-output",
+  "agent": "warp-8a",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T08:43:14Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUPCg",
+   "title": "Playground Run clears previous output",
+   "body": "Original title: output ... in Webdomo when pressing Run to not confuse previous result.\n\nFixed in [fbdf951c4](https://github.com/pannous/warp/commit/fbdf951c4e10671b8f0606beb6ec3dcc6662b0f8): feature(minor): pressing Run in the playground shows … as the value at once, so the previous result is not taken for the new one (card g_WFjo)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "real-references": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_WLGI",
+  "title": "Real references for class instances",
+  "updated": "2026-10-12T08:40:44Z",
+  "key": "real-references",
+  "agent": "warp-58",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T11:25:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlpFlg",
+   "title": "Real references for class instances",
+   "body": "Original title: real references for class instances (P200 follow-up): use struct_backend's mutable per-class structs by default so aliases share (q = p; q.x = 7 changes p) and list items write back; replaces copy-in/copy-out\n\nPlan (user approved 2026-10-08, P200): (1) make $Node.value mutable (src/wasm_emitter/type_manager.rs); (2) lower `p.x = 7` to an in-place struct.set on the existing key node instead of `p = field_with(p, \"x\", 7)` (src/lowering/library_words.rs field_assignment/stored); (3) copy literal objects at construction so shared constants are not mutated; (4) tests pinning value semantics (`q = p; q.x = 7` leaves p) change meaning under P200, commit naming P200. Copy-in/copy-out goes away. struct_backend is not needed.\n\nFixed in [4cce53e56](https://github.com/pannous/warp/commit/4cce53e566ec3d54323c5a7b1eaded6cf0d00d88): test: baseline 3565 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlompQ",
+    "title": "Classes with methods (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "type-word": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_WSLU",
+  "title": "unit, nil, ø as empty type aliases",
+  "updated": "2026-10-10T15:50:30Z",
+  "key": "type-word",
+  "agent": "warp-79",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T09:39:02Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUPtI",
+   "title": "unit, nil, ø as empty type aliases",
+   "body": "Original title: type-word aliases: accept unit, nil, ø as aliases of the type name 'empty' where a type name is read (x is unit, x:nil?) — warp-e9 decision, type(ø) prints empty\n\nFixed in [cf5daffa4](https://github.com/pannous/warp/commit/cf5daffa499045abfeee63508db00cb1f5378c02): test: baseline 3507 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "function-whose": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_WTk4",
+  "title": "ø-body function breaks later statements",
+  "updated": "2026-10-10T15:50:30Z",
+  "key": "function-whose",
+  "agent": "warp-e4",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T09:10:17Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUPzs",
+   "title": "ø-body function breaks later statements",
+   "body": "Original title: a function whose body is ø breaks an unrelated program: f() := ø then 3 gives 'cannot extract a numeric value from ø' (also compute() := emit ask with no handler, the emit lowers to ø) (found on effect-handlers)\n\nFixed in [6746e294e](https://github.com/pannous/warp/commit/6746e294e5e8d06e4080a4768a030f7923522610): test: a function whose body is ø leaves the rest of the program alone; already fixed on main, pinned here (card function-whose)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "type-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_We_I",
+  "title": "Element kind ignores ø in lists",
+  "updated": "2026-10-10T15:50:31Z",
+  "key": "type-list",
+  "agent": "warp-74",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T11:07:52Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUQA8",
+   "title": "Element kind ignores ø in lists",
+   "body": "Original title: type of a list item ø: xs=[1,ø] is 'list of int' and type(xs#2) says int (xs#2 is ø); the element kind ignores ø\n\nFixed in [76e7150d2](https://github.com/pannous/warp/commit/76e7150d2ff711e6c1c35cae0c6797d67c6d0757): test: baseline 3517 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "handler-annotated": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Wy1Y",
+  "title": "Handler updates annotated global",
+  "updated": "2026-10-12T08:36:54Z",
+  "key": "handler-annotated",
+  "agent": "warp-e4",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T09:18:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlmW_A",
+   "title": "Handler updates annotated global",
+   "body": "Original title: handler-annotated-global: a program-wide handler doesn't update an annotated global: `level: int = 0; on alarm {level=7}; emit alarm; level` gives 0 (unannotated `level = 0` gives 7). Found by the type model (warp-16).\n\nFixed in [e99ccd0bb](https://github.com/pannous/warp/commit/e99ccd0bbb2ac295ac0882f0aaa535c21ff42955): fix: a handler writes an annotated main-level variable: level: int = 0; on alarm {level=7}; emit alarm; level gives 7 (card handler-annotated)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "int-unchecked": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Wy-M",
+  "title": "any value unchecked when stored in int",
+  "updated": "2026-10-12T08:37:02Z",
+  "key": "int-unchecked",
+  "agent": "warp-74",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T11:07:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlmcLQ",
+   "title": "any value unchecked when stored in int",
+   "body": "Original title: any-to-int-unchecked: a value of static type any stored into an annotated int is not checked at run time: `y: any = \"a\"; x: int = 0; x = y; x` gives 97 (the codepoint). W0 types it as a run-time cast that fails. Found by the type model (warp-16).\n\nFixed in [df5eb9609](https://github.com/pannous/warp/commit/df5eb96091d0de919ad9c51cfba89b5687a25f6a): test: baseline 3556 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "handler-global": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_WzFY",
+  "title": "Global assigned from emit in handler",
+  "updated": "2026-10-10T15:50:33Z",
+  "key": "handler-global",
+  "agent": "warp-e4",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T09:18:12Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUQuo",
+   "title": "Global assigned from emit in handler",
+   "body": "Original title: handler-global-emit: `y=0; on ask { 1 } in { on ask { y = emit ask; y + 10 } in { emit ask } }` is rejected 'cannot extract a numeric value from ø' although the same without `y=0` gives 11: assigning a global from emit inside a handler body loses the outer handler. Found by the type model (warp-16).\n\nFixed in [67f32f2d1](https://github.com/pannous/warp/commit/67f32f2d14b0f2d21f27100fdf9791108242337b): fix: a ø branch where a number is wanted fails when it runs, not at compile time: y=0 then y = emit ask in a nested handler gives 11 (card handler-global)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "effect-handlers-abort": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_W16Y",
+  "title": "Aborting handlers unwind via exceptions",
+  "updated": "2026-10-12T08:48:51Z",
+  "key": "effect-handlers-abort",
+  "agent": "warp-e4",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T09:50:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlvVEA",
+   "title": "Aborting handlers unwind via exceptions",
+   "body": "Original title: effect-handlers-abort: step 3: a handler that doesn't resume (on fail { stop value } style, keyword per decisions/Error.md) unwinds to the handler's block via WASM exceptions (notes/wasm_exceptions.md, notes/effect_handlers.md); on error of f becomes this case\n\nFixed in [c17abd0be](https://github.com/pannous/warp/commit/c17abd0be82d20c4c3788d1f2b381bd75d55ceca): feature(major): aborting effect handlers: break value in on fail {…} in {…} ends the block with value however deep the emit, an outer block's abort passes inner ones, a try inside does not catch it (card effect-handlers-abort, step 3)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlvQ_g",
+    "title": "Effect handlers (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "js-nested": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_W9aA",
+  "title": "Nested JS calls from node callbacks",
+  "updated": "2026-10-10T15:50:34Z",
+  "key": "js-nested",
+  "agent": "warp-70",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T10:29:32Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLURSQ",
+   "title": "Nested JS calls from node callbacks",
+   "body": "Original title: js-nested-callbacks: natively a warp function called back by node cannot call foreign code itself (node waits for the answer on stdin; Rust holds the runtime lock) — clear error now, works in the page\n\nFixed in [dc4ba51c9](https://github.com/pannous/warp/commit/dc4ba51c919e88bfb181000ff515c93613252033): feature(minor): natively a warp function called back by node may call JavaScript itself: node answers those requests while it waits, the Rust side lends the child to that thread (other threads wait); a promise there is a clear error (card js-nested)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "construction-default": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_XNX4",
+  "title": "Field default construction not evaluated",
+  "updated": "2026-10-10T15:50:35Z",
+  "key": "construction-default",
+  "agent": "warp-70",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T10:29:40Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUSYc",
+   "title": "Field default construction not evaluated",
+   "body": "Original title: construction-default: a field default that is a construction stays an unevaluated call: class Point { x: int }; class A { p: Point = Point(0) }; a = A(); a.p gives (Point 0), a.p.x is 'no field x' (found on real-references)\n\nFixed in [c9c67a03f](https://github.com/pannous/warp/commit/c9c67a03f07c491699e688dc2a2a2caf57966127): fix: a field default that constructs an instance (p: Point = Point(0)) is constructed, anew by each construction leaving the field out, so no two instances share it (card construction-default)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "p204-beyond": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_XOhk",
+  "title": "any values unchecked into other types",
+  "updated": "2026-10-10T15:50:36Z",
+  "key": "p204-beyond",
+  "agent": "warp-74",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T12:03:36Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUScg",
+   "title": "any values unchecked into other types",
+   "body": "Original title: P204 beyond int: a value of type any into other annotated places is unchecked: y: any = 3; x: text = y gives 3; also float targets, fields (level = event.level); int-unchecked covers declared int locals and int parameters\n\nW0 (warp-16) checks any at run time in assignment x = v, binding x: T = v and argument f(v) for f(n: T), T = int, float/number, text, bool, list types, classes; field writes not cast in W0. Probes: y: any = \"a\"; x: float = 0.5; x = y (error); y: any = 2.5; t: text = \"b\"; t = y (error); y: any = \"a\"; f(s: text) := s; f(y) (ok a); class P { x: int }; y: any = 3; p: P = P(1); p = y (error not a P).\n\nFixed in [31d49b57b](https://github.com/pannous/warp/commit/31d49b57be15f87da8e9acb08b346de4e211cac3): Merge remote-tracking branch 'origin/main' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "float-wasm": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_XO-g",
+  "title": "any-to-float WASM validation failure",
+  "updated": "2026-10-10T15:50:36Z",
+  "key": "float-wasm",
+  "agent": "warp-74",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T12:03:44Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUSdw",
+   "title": "any-to-float WASM validation failure",
+   "body": "Original title: any-float-wasm: `y: any = \"a\"; x: float = 0.5; x = y` fails compile with 'internal error: WASM validation failed: type mismatch: expected f64, found i64'; should compile with a run-time check (P204). Found by the type model (warp-16).\n\nFixed in [31d49b57b](https://github.com/pannous/warp/commit/31d49b57be15f87da8e9acb08b346de4e211cac3): Merge remote-tracking branch 'origin/main' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "std-use": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_XrKk",
+  "title": "One use names several modules",
+  "updated": "2026-10-10T15:50:37Z",
+  "key": "std-use",
+  "agent": "warp-a2",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T11:25:41Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUTgI",
+   "title": "One use names several modules",
+   "body": "Original title: std-use-several: `use list, text` and `use list text` load each module (now only the first; error 'repeat is in … text'). notes/stdlib.md §8\n\nFixed in [514d4c849](https://github.com/pannous/warp/commit/514d4c8496c52f4b97ea3f26c810329d607df626): feature(minor): one use names several modules: use list, text / use list text (card std-use)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "std-import": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_XrRE",
+  "title": "from module import words",
+  "updated": "2026-10-10T15:50:38Z",
+  "key": "std-import",
+  "agent": "warp-a2",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T11:25:49Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUTgg",
+   "title": "from module import words",
+   "body": "Original title: std-from-import: `from list import zip, unique` brings only those words of the module (no from-import form yet; also `from collections import Counter`). notes/stdlib.md §8\n\nFixed in [217b02cad](https://github.com/pannous/warp/commit/217b02cad554349337ed61fa7bf6672c2d3ce728): feature(minor): from list import zip, unique brings only those words of a module (card std-import)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "std-module": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_XrXw",
+  "title": "Std module uses another module",
+  "updated": "2026-10-10T15:50:38Z",
+  "key": "std-module",
+  "agent": "warp-da",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T10:33:40Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUThA",
+   "title": "Std module uses another module",
+   "body": "Original title: std-module-uses-module: a std module may `use` another module and call its words (camel_case cannot use list's drop today). notes/stdlib.md §8\n\nFixed in [a74af9bf0](https://github.com/pannous/warp/commit/a74af9bf03b3b6ea071a99fe0952ffeed9e78e9b): feature(minor): a std module uses another (text's camel_case calls list's drop); a module only std modules use stays hidden from the program, its bare word the error naming the module (card std-module-uses-module)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "std-prelude": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_Xrfs",
+  "title": "Prelude module for needed words",
+  "updated": "2026-10-12T11:15:17Z",
+  "key": "std-prelude",
+  "agent": "warp-da",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-08T11:34:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWnfE9w",
+   "title": "Prelude module for needed words",
+   "body": "Original title: std-prelude-module: lib/prelude.wasp always loaded (needed words only): move library_words EXPANDED_WORDS templates (round_to first last is_digit …) and PRELUDE_WORDS write/exists there; a program's word still wins. notes/stdlib.md §8\n\nFixed in [3ede10e58](https://github.com/pannous/warp/commit/3ede10e58f98c8ca202b82d2995e2d1083c794e2): feature(major): lib/prelude.wasp: first last round_to replace is_digit is_alpha is_alphanumeric are wasp definitions instead of compiler templates, loaded when mentioned in any spelling, named prelude·word apart from the program's names; module words inside interpolations now load (card std-prelude-module)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
  }
 }
