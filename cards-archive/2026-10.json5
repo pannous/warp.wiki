@@ -20307,5 +20307,1548 @@
    "type": "Issue"
   },
   "left_board": "2026-10-12"
+ },
+ "print-error": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_hzEs",
+  "title": "print ø fails with not a joinable item",
+  "updated": "2026-10-10T15:51:51Z",
+  "key": "print-error",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T02:23:49Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUu_Y",
+   "title": "print ø fails with not a joinable item",
+   "body": "Original title: print ø is an error: Error(\"not a joinable item\") (warp run) and a trap in list_join via print_value (executable); should print ø\n\nFixed in [b74d3de76](https://github.com/pannous/warp/commit/b74d3de760ac347f5bc9c5960dd36a6fa0ac7139): fix: print ø prints ø instead of failing with 'not a joinable item': a literal ø prints as itself, since infer_type calls it an Int (card print-error)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "units-dynamic": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_h7Nw",
+  "title": "Run-time quantities carry unit as data",
+  "updated": "2026-10-10T15:51:51Z",
+  "key": "units-dynamic",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T02:24:07Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUvNU",
+   "title": "Run-time quantities carry unit as data",
+   "body": "Original title: units-dynamic: run-time quantities (the dynamic struct of notes/units_runtime.md): a quantity whose unit is known only at run time (parsed input, '5 m' read from text, a column of unit type) carries its unit as data, so ± with units (card plus-minus-units) and ORM unit migrations (km → m, warp-fixer step 7) work. Static units stay as they are where known at compile time\n\nFixed in [ba9d9441e](https://github.com/pannous/warp/commit/ba9d9441ee767ea16832caf8598314f995eb031f): chore: sample units_dynamic.warp and notes/units_runtime.md Stage 8 (card units-dynamic)\n\nFixed in [bef75b9da](https://github.com/pannous/warp/commit/bef75b9da8edd4da3c65570d804c05667dcfba49): Merge remote-tracking branch 'origin/units-dynamic' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "number-variable": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_iJWU",
+  "title": "4\" as number in variable fails",
+  "updated": "2026-10-10T15:51:52Z",
+  "key": "number-variable",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T02:23:57Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUvr0",
+   "title": "4\" as number in variable fails",
+   "body": "Original title: as-number-variable: n = \"4\" as number; V(n).x with class V{x:int} fails \"cannot extract a numeric value from '4' as number\", while V(\"4\" as number).x works; a parameter t:text gives \"not an int\"\n\nFixed in [38aeff5ee](https://github.com/pannous/warp/commit/38aeff5ee7cb309bade6957df5f08b3bbd164dd7): fix: \"4\" as number held in a variable, and t as number of a text known at run time, are the number: the literal cast is typed by the number it spells, a run-time text becomes an Int when whole, else a Float (card number-variable)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "annotation-html": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_iJaY",
+  "title": "Typed variable named like tag warns",
+  "updated": "2026-10-10T15:51:52Z",
+  "key": "annotation-html",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T02:24:16Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUvr8",
+   "title": "Typed variable named like tag warns",
+   "body": "Original title: a-annotation-html: a:V = parsed(\"4\") warns \"a without href: not reachable by keyboard\" (the variable a with a class annotation read as an HTML a tag)\n\nFixed in [d5299fe5a](https://github.com/pannous/warp/commit/d5299fe5ab4549f8ab90a8af76126c044b7926d5): fix: a typed variable named like a tag (a:V = …) draws no accessibility warning: the target of an assignment is no markup, as the head of := is not (card annotation-html)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "task-hang-channels": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_iKms",
+  "title": "Channel receive waits on stalled task",
+  "updated": "2026-10-12T08:45:40Z",
+  "key": "task-hang-channels",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T01:31:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWls9fg",
+   "title": "Channel receive waits on stalled task",
+   "body": "Original title: task-hang-channels: browser: a channel receive (host-tasks.js channelWait) waiting for a task that never started (out of Wasm memory, or never taken by its Worker) still waits forever; finishedTask rescues stalled tasks since add21cfe5, channelWait doesn't (notes/threads.md)\n\nFixed in [6591a1d53](https://github.com/pannous/warp/commit/6591a1d53ebe3281b75b60a2c24ce4d8162c636b): fix: browser channels: a send or receive waiting on a channel runs the run's stalled tasks too, so a go block that never started cannot leave it waiting forever (card task-hang-channels)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWls1ig",
+    "title": "Real threads for go (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "deploy-firefox": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_iLqs",
+  "title": "Firefox deploy verify step hangs",
+  "updated": "2026-10-10T15:51:54Z",
+  "key": "deploy-firefox",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T11:40:55Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUvvs",
+   "title": "Firefox deploy verify step hangs",
+   "body": "Original title: deploy-firefox-hang: the Playground deploy's Firefox verify step hung 45+ min on batch 25 (run of 38d2fa044, Chrome verify passed) and was cancelled by the Integrator; find why (a sample or tour step waiting forever in Firefox, WebGPU absent, a dialog) and give the step a timeout that fails loudly\n\nFixed in [e17f8a691](https://github.com/pannous/warp/commit/e17f8a6917494ac56a21124b82ab083f53d906ac): fix: the Firefox tour check can no longer hang a deploy: a command unanswered in 120 s, or a Firefox gone away, stops it loudly; verdicts show as they come; each Firefox step times out after 15 minutes (card deploy-firefox-hang)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "param-named": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_iQA0",
+  "title": "Parameter takes global variable's type",
+  "updated": "2026-10-10T15:51:54Z",
+  "key": "param-named",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T03:35:00Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUwQo",
+   "title": "Parameter takes global variable's type",
+   "body": "Original title: param-named-like-global: with lib/units.warp (units-dynamic) defining unit_product(a, b) := if a == b then a + \"²\" else a + \"·\" + b, the program a = quantity(2, \"m\") * quantity(3, \"m\"); print a fails \"key + codepoint\" at a + \"²\": the parameter a takes the global a's type; a small class V copy of it works, so something in the library context\n\nFixed in [3cd7ca3a3](https://github.com/pannous/warp/commit/3cd7ca3a3384b0afe6e5a16a26fe86715742ac11): fix: a function's parameter is its own value, whatever a program variable of the same name holds: an instance's == no longer dispatches to its equality witness, a list variable's name no longer broadcasts the definition (card param-named-like-global)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "fraction-number": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_iQ2k",
+  "title": "1/3\" as number silently 0",
+  "updated": "2026-10-10T15:51:54Z",
+  "key": "fraction-number",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T02:07:00Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUwYQ",
+   "title": "1/3\" as number silently 0",
+   "body": "Original title: fraction-as-number: \"1/3\" as number is silently 0; it should be the exact 1/3 (or a loud error)\n\nFixed in [e7ce4dc33](https://github.com/pannous/warp/commit/e7ce4dc334d8272e9f66bd2624635db5c7f2e0f5): fix: \"1/3\" as number is the exact 1/3, and a text that spells no number is the error invalid number instead of a silent 0 (card fraction-number)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "firefox-worker": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_iR6E",
+  "title": "Worker reload aborts request in Firefox",
+  "updated": "2026-10-12T08:50:13Z",
+  "key": "firefox-worker",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T01:42:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlwTeQ",
+   "title": "Worker reload aborts request in Firefox",
+   "body": "Original title: firefox-worker-abort: the Firefox tour check against the live site reports 'console error: NS_BINDING_ABORTED (https://warp.pannous.com/worker.js?slow_start=2000)' while loading the page (locally 2026-10-09; coi-serviceworker's reload aborting the worker request?), failing (loading the page)\n\nFixed in [90a670bac](https://github.com/pannous/warp/commit/90a670bace738b52b97d4e7d90f5fc3a528960e3): fix: playground and built sites start their Worker only once no reload for cross-origin isolation is coming, so the reload no longer aborts its request (Firefox NS_BINDING_ABORTED, card firefox-worker)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlv8Ng",
+    "title": "Browser playground (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "stub-race": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_iacY",
+  "title": "Executable tests race on shared stub",
+  "updated": "2026-10-10T15:51:55Z",
+  "key": "stub-race",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T02:23:41Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUw9o",
+   "title": "Executable tests race on shared stub",
+   "body": "Original title: stub-race: the executable tests (test_executable_output, test_executable_size, test_standalone_executable) use the shared target/debug/warp-runtime stub, which another worktree's build replaces mid-run: batch 28's full gate failed all 12 with empty output, rerun green. Key the stub per checkout like tests/common warp_command does for warp (checkout_build). Found by warp-integrator\n\nFixed on branch stub-race (75cb16dfb). Left open on purpose: warp's own build_runtime_stub (src/main.rs, used without WARP_RUNTIME_STUB, only by test_runtime_stub_found) still takes cargo's shared release path; real warp build users don't race (supervisor 2026-10-09).",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "infer-type": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_ia0E",
+  "title": "infer_type mistypes literal ø",
+  "updated": "2026-10-10T15:51:56Z",
+  "key": "infer-type",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T02:40:23Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUw_4",
+   "title": "infer_type mistypes literal ø",
+   "body": "Original title: infer_type calls a literal ø an Int (src/analyzer/inference.rs catch-all); constructors' field placeholders depend on it (6 types:: tests fail with Node::Empty => Kind::Empty); a literal ø elsewhere may be mis-typed like print ø was\n\nFixed in [7d377fff4](https://github.com/pannous/warp/commit/7d377fff4f1416e776a2888b903d37b6bb74997f): fix: infer_type calls a literal ø the empty value, not an Int, so a branch giving ø gives it instead of failing with not a number; a constructor's unset number field starts at an explicit 0 (card infer-type)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "param-text": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_icOU",
+  "title": "Parameter q:V prints record not text()",
+  "updated": "2026-10-10T15:51:56Z",
+  "key": "param-text",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T02:40:57Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUxCM",
+   "title": "Parameter q:V prints record not text()",
+   "body": "Original title: param-text-witness: str(q) / \"\\(q)\" / q.text() of a parameter q:V prints the record V{x:1}, not V's text() witness (class V{x:int; text() := \"v\" + str(x)}; f(q:V) := str(q); f(V(1))); a variable v = V(1) gets it. Found in units-dynamic (lib/units.warp works around it with quantity_text)\n\nFixed in [add6c4e25](https://github.com/pannous/warp/commit/add6c4e255926de44b5625310f5ad35d546648f9): fix: str(q), q.text(), q as text and \"\\(q)\" of a parameter q:V use V's text() method; parameter types hold only inside their own function (card param-text)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "number-field": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_icVA",
+  "title": "Field number:number float fails arithmetic",
+  "updated": "2026-10-10T15:51:57Z",
+  "key": "number-field",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T03:35:09Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUxCU",
+   "title": "Field number:number float fails arithmetic",
+   "body": "Original title: number-field-float: a field amount:number holding a Float (\"2.5\" as number) fails 'not an int' when read in arithmetic (class Q{amount:number}; n = \"5\" as number; Q(n).amount / 2); the analyzer reads number as Int (user_functions.rs), builtin_type_kind as Float. Found in units-dynamic\n\nFixed in [b1d971c11](https://github.com/pannous/warp/commit/b1d971c11ba030ff8f5f3a8a98e1256bc55bd0f2): fix: a field amount:number holding a float reads as that float, and \"5\" as number works as a number (card number-field)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "instance-result": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_iidM",
+  "title": "Method result instance prints record not text()",
+  "updated": "2026-10-10T15:51:57Z",
+  "key": "instance-result",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T02:41:07Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUxSc",
+   "title": "Method result instance prints record not text()",
+   "body": "Original title: instance-result-text: an interpolated or printed method result that is an instance prints the record, not its class's text(): print \"\\(speed.to(\\\"km/h\\\"))\" gives Quantity{…} (q = speed.to(…); \"\\(q)\" works). Found in units-dynamic\n\nFixed in [9250ee06c](https://github.com/pannous/warp/commit/9250ee06cba4127dadf0e81690613cbc39b17179): fix: a method result that is an instance interpolates with its class's text(): \"\\(q.to(\"km\"))\" knows the shape the method returns, as a variable holding it did (card instance-result)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "try-print": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_iilI",
+  "title": "Print of try else shows the fallback text",
+  "updated": "2026-10-10T15:51:58Z",
+  "key": "try-print",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T02:41:17Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUxSk",
+   "title": "Print of try else shows the fallback text",
+   "body": "Original title: try-print-quoted: try print a + b else print \"msg\" prints the else text quoted (\"msg\") instead of msg, as if the try's value were shown. Found in units-dynamic (samples/units_dynamic.warp)\n\nFixed in [bd81631a3](https://github.com/pannous/warp/commit/bd81631a3fcec186bda55d2ea3f7d479a6ce20dc): fix: try X else print \"msg\" prints msg: the fallback is read as a braceless call like the guarded part, not one word with the text left over as the program's value (card try-print)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "units-mixed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_ijXU",
+  "title": "Run-time quantity meets a unit literal",
+  "updated": "2026-10-10T15:51:59Z",
+  "key": "units-mixed",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T03:35:19Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUxT4",
+   "title": "Run-time quantity meets a unit literal",
+   "body": "Original title: units-mixed: a static unit literal with a run-time quantity (quantity(\"5 km\") + 1 m) is a DimensionError 'm == a plain number'; it could become quantity(1, \"m\") there. Follow-up of units-dynamic (notes/units_runtime.md Stage 8)\n\nFixed in [61a61e84c](https://github.com/pannous/warp/commit/61a61e84cdaaed006dd85673ad434c20d9f1bb64): feature(minor): a unit written in the program meeting a run-time quantity becomes one (quantity(\"5 km\") + 1 m, 2 km < q, 1 min == q) instead of a DimensionError (card units-mixed)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "runtime-text": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_ivqw",
+  "title": "Text as number held in a variable",
+  "updated": "2026-10-10T15:51:59Z",
+  "key": "runtime-text",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T02:33:01Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUx3k",
+   "title": "Text as number held in a variable",
+   "body": "Original title: runtime-text-as-number: `t = \"7\"; t as number` of a text held in a variable passes the text through unchanged (casts.rs emit_cast_to_number's fallback), so (t as number) * 3 fails with invalid number; it needs a runtime text_as_number (Int, float or exact ratio \"1/3\") like text_as_int/text_as_float\n\nFixed in [38aeff5ee](https://github.com/pannous/warp/commit/38aeff5ee7cb309bade6957df5f08b3bbd164dd7): fix: \"4\" as number held in a variable, and t as number of a text known at run time, are the number: the literal cast is typed by the number it spells, a run-time text becomes an Int when whole, else a Float (card number-variable)\n\nFixed in [0ae9603fb](https://github.com/pannous/warp/commit/0ae9603fb9c725dadec74cc295be8472f7f13db9): Merge remote-tracking branch 'origin/annotation-html' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "try-catch": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_izFA",
+  "title": "try catches adapter failures",
+  "updated": "2026-10-10T15:51:59Z",
+  "key": "try-catch",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:04:38Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUx_4",
+   "title": "try catches adapter failures",
+   "body": "Original title: try does not catch a host adapter failure: `try agent \"hi\" else 0` with a wrong key (net.post: HTTP status 401) stays an error, while a raise inside is caught (found by warp-web, card g_X_F0)\n\nFixed in [7245dd9a9](https://github.com/pannous/warp/commit/7245dd9a9c63258568ca50729c9d7471740c4cfb): feature(minor): try catches a failed standard library adapter (json.parse, file.write, net.post's 401)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "effects-value": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_i6AY",
+  "title": "Effects of a function as a value",
+  "updated": "2026-10-12T08:46:12Z",
+  "key": "effects-value",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:29:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWltXDg",
+   "title": "Effects of a function as a value",
+   "body": "Original title: effects-of-value: effects of f (f.effects) works only as the program's last statement, and there it replaces the whole program: print \"a\"; f() := emit x; effects of f prints only x (the print never runs, hints say no handler). Assigned (e = f.effects) it is a type error int * list, printed or interpolated undefined: effects (probes/effects_last.warp)\n\nFixed in [38db80da9](https://github.com/pannous/warp/commit/38db80da91470307fcfce00a677e6761230ad3f1): fix: effects of f (f.effects) is a value anywhere: assigned, printed, interpolated; as the last statement it no longer replaces the program, whose prints run. The answer is texts (\"IO\", [\"IO\" \"ask\"]) like the other reflection words; a program whose top level does nothing still answers at compile time (card effects-value)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWltQrg",
+    "title": "Reflection words (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "operand-effect": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_i6F8",
+  "title": "On-in operand in an operator",
+  "updated": "2026-10-10T15:52:01Z",
+  "key": "operand-effect",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:29:21Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUySQ",
+   "title": "On-in operand in an operator",
+   "body": "Original title: on-in-operand: an effect block is no operand: print \"x \" + on tax_rate { 0.2 } in { price(100) } is 'undefined variable: on'; it works only assigned (home = on … in {…})\n\nFixed in [1774d951f](https://github.com/pannous/warp/commit/1774d951f7a41ded930bd16e8aa0ccbad333f94b): fix: on ev {…} in {…} is an operand: of an operator (\"x \" + on …), an argument of print; the parser's split phrase is put back in the place of its on (card operand-effect)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "interpolation-source": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_i7ow",
+  "title": "Interpolated holes read as source",
+  "updated": "2026-10-12T08:46:24Z",
+  "key": "interpolation-source",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:29:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlthnQ",
+   "title": "Interpolated holes read as source",
+   "body": "Original title: interpolation-source-passes: text interpolation is lowered after SOURCE_PASSES (pipeline.rs: interpolation::lower after run_passes), so an interpolated expression misses every source pass: \"\\(area.params)\", \"\\(dir(p))\", \"\\(price.effects)\" are 'undefined function: params/dir/effects' while print area.params works (probes/reflection_sample)\n\nFixed in [52ab601ea](https://github.com/pannous/warp/commit/52ab601ea8474c9b8708e03a78dae09b21404e3a): fix: text interpolation is the first source pass, so every pass reads a hole as code: \"\\(area.params)\", \"\\(dir(p))\" and \"\\(f.effects)\" work like the plain statements (card interpolation-source)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWltQrg",
+    "title": "Reflection words (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "firefox-profile": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jBY4",
+  "title": "Firefox profile removal fails",
+  "updated": "2026-10-10T15:52:02Z",
+  "key": "firefox-profile",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:04:47Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUyYY",
+   "title": "Firefox profile removal fails",
+   "body": "Original title: firefox-profile-rmdir: web/playground firefox_driver.mjs close throws ENOTEMPTY removing its profile directory after a run (does not fail the step; seen by warp-fixer on run 37874322544). Found by warp-fixer\n\nFixed in [afedcd8e8](https://github.com/pannous/warp/commit/afedcd8e8bab45e36cb2733ecac532619614661d): fix: firefox_driver.mjs waits for Firefox to exit (open -W on macOS) before it removes its profile, and a profile that still cannot go is a warning naming it, not a crash (card firefox-profile)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "runtime-text-ratio": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jC0Y",
+  "title": "Run-time text ratio as number",
+  "updated": "2026-10-10T15:52:02Z",
+  "key": "runtime-text-ratio",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:04:56Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUyaA",
+   "title": "Run-time text ratio as number",
+   "body": "Original title: runtime-text-ratio: a text known only at run time that spells a ratio is invalid number: f(x) := x; t = f(\"1/3\"); (t as number) * 3 fails (casts.rs emit_runtime_text_as_number goes through text_as_float only); the literal '1/3' as number is the exact 1/3\n\nFixed in [6c587cf90](https://github.com/pannous/warp/commit/6c587cf904541ad73fac5077c09bd5d9ab91f242): fix: a text known only at run time that spells a ratio is the exact ratio as number: text_as_number reads \"1/3\" as exact_div of its two integers, else the Int or Float as before; t as number is of run-time kind, so arithmetic on it is node arithmetic (card runtime-text-ratio)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "unit-fields": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jJjE",
+  "title": "Unit-typed class fields",
+  "updated": "2026-10-12T08:42:50Z",
+  "key": "unit-fields",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:58:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlqwdQ",
+   "title": "Unit-typed class fields",
+   "body": "Original title: unit-fields: class fields typed with a unit (class Run{distance: km}) are 'unknown type: km of field distance'; a unit field holds the SI amount like static units, r.distance carries the signature; a stored table keeps the unit in the column type (REAL km): km → m needs no rewrite, km → kg is a loud error, a plain number → km scales (orm step 7, samples/orm_units.warp)\n\nFixed in [c1ca3447b](https://github.com/pannous/warp/commit/c1ca3447b2314c86ee567a947902baf6a43450d6): feature(minor): stored unit fields: the column is NUMERIC km; km → m keeps the amounts, plain numbers given a unit are read as it with a warning, another quantity or a dropped unit is a loud error; sample orm_units (card unit-fields)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlqTqQ",
+    "title": "Plain classes as database tables (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "todo-app": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jJ64",
+  "title": "Full-stack todo sample",
+  "updated": "2026-10-12T08:19:00Z",
+  "key": "todo-app",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T05:15:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlZOZw",
+   "title": "Full-stack todo sample",
+   "body": "Original title: todo-app: samples/todo_app.warp, a full-stack sample under warp serve and in the playground: stored Todo table, list page, form POSTing a todo, toggle route, todos where not done; curl check in the integrator's samples check\n\nFixed in [9bacfe76a](https://github.com/pannous/warp/commit/9bacfe76a57ddd678f93a962c2640503b0f1afaa): fix: todo sample curl check fails loudly when the server exits instead of waiting forever\n\nFixed in [839093e38](https://github.com/pannous/warp/commit/839093e38e33dba16cb3d8a66ba5b6f8f4dfe217): feature(minor): samples/todo_app.warp, a full-stack todo list from one source: stored table, list page, form POST, toggle route, open filter; under warp serve and in the playground; checked by test the_todo_sample_creates_toggles_and_lists and probes/todo_app/check_served.sh (card todo-app)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "instance-final": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jNeY",
+  "title": "Final instance shows its text",
+  "updated": "2026-10-10T15:52:04Z",
+  "key": "instance-final",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:05:05Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUyqE",
+   "title": "Final instance shows its text",
+   "body": "Original title: instance-final-text: a program whose final value is an instance shows the record, not its class's text(): x = 5 m ± 1 cm; x * 2 shows Quantity{amount:10.000 ± 0.020 dims:1 unit:\"m\" scale:1} (str(x * 2) gives 10.000 ± 0.020m). Found in plus-minus-units\n\nFixed in [0c759f389](https://github.com/pannous/warp/commit/0c759f389e952e76a2dc3d33c0b9fe5207f2ce8c): fix: a program whose value is an instance of a type with text() shows that text, as str() does (card instance-final)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "cli-error": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jWak",
+  "title": "CLI exits 0 on error",
+  "updated": "2026-10-10T15:52:05Z",
+  "key": "cli-error",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:05:13Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUy68",
+   "title": "CLI exits 0 on error",
+   "body": "Original title: cli-error-exit: 'warp file.warp' ends with exit status 0 after an uncaught error: raise \"boom\" (or a failed json.parse) prints Error(\"boom\") and stops but exits 0; scripts and CI can't tell it failed. Expected a nonzero status (seen 2026-10-09, warp-web)\n\nFixed in [44b4c74e8](https://github.com/pannous/warp/commit/44b4c74e83dd9b502388e2ec382fd54e7fcea8cc): fix: an uncaught error exits the CLI with status 1",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "samples-uncaught": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jcf8",
+  "title": "Samples end in uncaught errors",
+  "updated": "2026-10-10T15:52:05Z",
+  "key": "samples-uncaught",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T06:08:13Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUzHQ",
+   "title": "Samples end in uncaught errors",
+   "body": "Original title: samples-uncaught: four samples end in an uncaught error (visible now that the CLI exits 1 on one, card cli-error-exit): natural.warp (undefined: send in 'send email to …'), modules.warp (module not found: super.colors), netbase.warp ('results where country is germany' needs it.country), life_kotlin_ranges.warp (index out of range: 64 not in 1…63). errors.warp fails on purpose (broken input demo). test_samples_run_cleanly only rejects compiler errors, so it passes\n\nFixed in [fa56a31b2](https://github.com/pannous/warp/commit/fa56a31b250edd55587c90c0f4acb1f8a691d1c6): fix: samples natural and modules run without an uncaught error: send email became a to phrase (send is a keyword), modules shows the module forms that work and its module-system sketch moved to notes/module_manager.md; both back in the playground menu (card samples-uncaught)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "serve-error": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jclQ",
+  "title": "Failing route answers the trace",
+  "updated": "2026-10-10T15:52:06Z",
+  "key": "serve-error",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:29:40Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUzHY",
+   "title": "Failing route answers the trace",
+   "body": "Original title: serve-error-body: a route that fails (get \"/fail\" { raise \"boom\" }) answers 500 with the wasm backtrace (returned_error, route·0, main) as its body instead of the error's message 'boom'; the server keeps running (probes/cli_exit/serve_fails.warp)\n\nFixed in [7f3480129](https://github.com/pannous/warp/commit/7f3480129920485668766e60c4171f2161424855): fix: a failing route answers 500 with its error message, the trace only in the server log",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "orm-sample": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jdzc",
+  "title": "Parallel orm sample database locks",
+  "updated": "2026-10-12T08:42:56Z",
+  "key": "orm-sample",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:29:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlq2Cw",
+   "title": "Parallel orm sample database locks",
+   "body": "Original title: orm-sample-lock: the full suite failed once with 'orm: table.migrate: sql: database is locked' in every_playground_sample_runs_without_an_error (batch 33, 236cf42e3; passes alone): parallel tests running samples/orm.warp share samples/orm.database.sqlite. Give each run its own database file, or retry/wait on SQLITE_BUSY (sqlite3_busy_timeout)\n\nFixed in [29cf35df5](https://github.com/pannous/warp/commit/29cf35df5c54e64297a32476ed75b39a5bed5426): fix: parallel runs of samples/orm.warp no longer fail with database is locked: a connection waits up to 5 s for another's write (sqlite3_busy_timeout), and under cargo's tests each test thread keeps a sample's tables in its own copy under data/test_tables (WARP_TEST_TABLES) (card orm-sample-lock)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlqTqQ",
+    "title": "Plain classes as database tables (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "mixed-arguments": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jfLg",
+  "title": "Function called with quantity and number",
+  "updated": "2026-10-10T15:52:07Z",
+  "key": "mixed-arguments",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:30:00Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUzLA",
+   "title": "Function called with quantity and number",
+   "body": "Original title: mixed-arguments: a function called with a run-time quantity and with a plain number fails 'not an int': f(x) := x * 2; a = f(5 m ± 1 cm); b = f(3) (one call alone works; the parameter takes the operator class only when every call agrees). Found in plus-minus-units\n\nFixed in [4ba79f1ca](https://github.com/pannous/warp/commit/4ba79f1ca9570a707c2bb71f67d1ce7eac6f02d4): fix: a function called with a quantity and with a plain number serves both (card mixed-arguments)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "phrase-colon": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jmE0",
+  "title": "To-phrase colon body misruns",
+  "updated": "2026-10-10T15:52:08Z",
+  "key": "phrase-colon",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:30:10Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUzYo",
+   "title": "To-phrase colon body misruns",
+   "body": "Original title: phrase-colon-body: a to phrase with a colon body that is a braceless call runs the wrong thing: `to mail x to address: print address; mail \"hi\" to \"a@b\"` prints 'print' (braces work). Also `to move x from a to b { print b }; move 1 from 2 to 3` prints 3 then Error(\"not an int\"). Found on card samples-uncaught, probes/samples_uncaught\n\nFixed in [e2e8a94cf](https://github.com/pannous/warp/commit/e2e8a94cf36f103ebbb324bf50667adfd6971f49): fix: a 'to' phrase's colon body is the whole statement; a block of one call returns that call's value",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "phrase-multiword": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jmKE",
+  "title": "Two-word slot after a preposition",
+  "updated": "2026-10-10T15:52:08Z",
+  "key": "phrase-multiword",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:58:54Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUzYw",
+   "title": "Two-word slot after a preposition",
+   "body": "Original title: phrase-multiword-slot: `to mail x to address with subject title { print \"\\(address)\" }` → 'cannot cast symbol to string: address as string has no runtime text yet'; `to email address with subject text {…}` called with 'with \"Hello\"' → 'needs a value for parameter text'. A slot after with/of etc. that has two words breaks the phrase. Found on card samples-uncaught\n\nFixed in [b5f08d1eb](https://github.com/pannous/warp/commit/b5f08d1eb00c8fffdd3ce476159187e5cd6c8b90): feature(minor): a word after a preposition that the body never uses belongs to the phrase",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "runtime-stub": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jmO0",
+  "title": "Runtime stub note printed each run",
+  "updated": "2026-10-10T15:52:09Z",
+  "key": "runtime-stub",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:30:19Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUzY4",
+   "title": "Runtime stub note printed each run",
+   "body": "Original title: runtime-stub-note: every CLI run of a program prints 'note: building the runtime stub for executables once (cargo build -p warp-runtime)', not once (seen in a worktree on 2026-10-09)\n\nFixed in [2fdc67487](https://github.com/pannous/warp/commit/2fdc6748714212496ac611aed4c1a389024f4be0): fix: the runtime stub note comes only before the stub's first build, not with every new executable (card runtime-stub-note)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "fourth-root": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jq1A",
+  "title": "Fourth root ∜ unsupported",
+  "updated": "2026-10-10T15:52:09Z",
+  "key": "fourth-root",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T04:59:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUzcc",
+   "title": "Fourth root ∜ unsupported",
+   "body": "Original title: fourth-root: ∜16 fails 'Unexpected character ∜' while ∛27 → 3 works; add ∜ next to √ ∛ (found by the interviewer while discussing root notation)\n\nFixed in [e4c0997b5](https://github.com/pannous/warp/commit/e4c0997b5adcaff430b83f81aae5f2b8d2907038): feature(minor): ∜x, the fourth root, read as √√x next to √ and ∛ (card fourth-root)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "browser-unit": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jsa8",
+  "title": "Playground unit column migration",
+  "updated": "2026-10-10T15:52:10Z",
+  "key": "browser-unit",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T06:02:42Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUzgk",
+   "title": "Playground unit column migration",
+   "body": "Original title: browser-unit-migrations: the playground's table store (web/playground/host-files.js convertColumn) refuses a unit column change (km → m, int → km) loudly; natively src/database.rs conversion_factor converts. Needs the quantity and SI factor in the migrate schema\n\nFixed in [e4a9d2fd6](https://github.com/pannous/warp/commit/e4a9d2fd6d1ef1fb9ac8b35b51643b8d6165f686): feature(minor): the playground's table store migrates unit columns as SQLite does",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "sorted-phrase": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jww8",
+  "title": "Sorted-by phrase undefined",
+  "updated": "2026-10-10T15:52:10Z",
+  "key": "sorted-phrase",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:45:29Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUzlM",
+   "title": "Sorted-by phrase undefined",
+   "body": "Original title: sorted-by-phrase: `people sorted by it.age` / `sort by -it.age` was 'undefined: by' (branch break-samples)\n\nFixed in [6509f784b](https://github.com/pannous/warp/commit/6509f784baa44cfe87823de18a5235f36fd766cc): feature(minor): xs sorted by <key> and sort by -key phrases sort by a key of it",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "if-instance": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jw4Q",
+  "title": "Instance in if-branch prints as data",
+  "updated": "2026-10-10T15:34:51Z",
+  "key": "if-instance",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:45:39Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUzlU",
+   "title": "Instance in if-branch prints as data",
+   "body": "Original title: if-instance-branch: an instance in an if-branch printed as data {T:{…}} (ORM row foreign key), two instance branches typed as text (branch break-samples)\n\nFixed in [6ec460966](https://github.com/pannous/warp/commit/6ec460966960dfe3da210b8e73bdac0d9e212777): fix: an instance in an if-branch stays an instance; two instance branches are no text",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "orm-optional": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_jw_I",
+  "title": "Optional stored text field fails",
+  "updated": "2026-10-12T08:42:39Z",
+  "key": "orm-optional",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T05:43:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlqnxw",
+   "title": "Optional stored text field fails",
+   "body": "Original title: orm-optional-scalar: a stored class field `email: text?` fails 'table.migrate: a field of type text? is no column yet' (src/database.rs column_of); nullable column wanted\n\nFixed in [11ea8140e](https://github.com/pannous/warp/commit/11ea8140ed3f331256ff7450a6a04a9b0c0891d2): feature(minor): an optional stored field (email: text?) is a nullable column, ø where no value",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlqTqQ",
+    "title": "Plain classes as database tables (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "table-remove": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_j02Y",
+  "title": "Table remove is a C function",
+  "updated": "2026-10-12T08:42:42Z",
+  "key": "table-remove",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:45:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlqqNQ",
+   "title": "Table remove is a C function",
+   "body": "Original title: table-remove: people.remove(p) on a stored table failed 'remove is a C function' (branch break-samples)\n\nFixed in [7a1fd176e](https://github.com/pannous/warp/commit/7a1fd176e006b40e9326b43fcd87d3b0bd001fe2): feature(minor): people.remove(p) deletes p's table row, natively and in IndexedDB",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlqTqQ",
+    "title": "Plain classes as database tables (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "where-xs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_j0-I",
+  "title": "For-loop where filter undefined",
+  "updated": "2026-10-10T15:52:12Z",
+  "key": "where-xs",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:45:59Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUzvU",
+   "title": "For-loop where filter undefined",
+   "body": "Original title: for-where: for x in xs where cond {…} was 'undefined variable: where' at 1:1 (branch break-samples)\n\nFixed in [767f51fe9](https://github.com/pannous/warp/commit/767f51fe92a95644668792ad19eec6143abe01b6): feature(minor): for x in xs where cond { … } walks the filtered elements",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "firefox-hello": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_j1c4",
+  "title": "Firefox hello example hangs",
+  "updated": "2026-10-10T15:52:13Z",
+  "key": "firefox-hello",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T11:46:15Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUzxs",
+   "title": "Firefox hello example hangs",
+   "body": "Original title: firefox-hello-hang: the runner's 'The same in headless Firefox' step sometimes gets no answer from playground.chooseExample(\"hello\") for 120 s right after loading the page (deploy verify of f815094bb run 37882152088, passed on rerun; batches 29/30 the same). Local Firefox tours pass. Find what the first example waits for in a cold headless Firefox (worker start, wasm compile, service worker coi reload?) and make the driver or the page answer\n\nFixed in [ba187a69a](https://github.com/pannous/warp/commit/ba187a69a418de666a99cc76582ef0d73b9bff40): fix: a playground worker that fails to load fails the first run at once instead of leaving it waiting forever, and a Firefox command that gets no answer reports the page's state and console (card firefox-hello-hang)\n\nFixed in [fe52a9ba9](https://github.com/pannous/warp/commit/fe52a9ba9928f920307d3dea752e0c63f0f6282c): fix: a playground worker silent for 60 s while starting is started again once with a warning naming its stage, then its runs fail naming it: the first example no longer waits for ever on a stalled compiler download (card firefox-hello-hang)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "units-text": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_j484",
+  "title": "Units inside text concatenation",
+  "updated": "2026-10-10T15:52:13Z",
+  "key": "units-text",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T06:24:58Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUz0w",
+   "title": "Units inside text concatenation",
+   "body": "Original title: units-in-text: \"total: \" + (total as km) inside a text concatenation is unsupported by static units, and mi (mile) is no unit yet; samples/orm_units.warp has to use print total as km (found by warp-fixer)\n\nFixed in [e205d88c9](https://github.com/pannous/warp/commit/e205d88c944ea084d7c6df5c345d585dd87abfab): fix: SOURCE_PASSES holds 95 passes: functions2's bind_path_parameters and units-text's lower_unit_aliases both counted 94 (batch 39)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "units-text-total": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_j5uI",
+  "title": "Unit aliases in text concatenation",
+  "updated": "2026-10-10T15:52:14Z",
+  "key": "units-text-total",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-09T06:25:09Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUz2M",
+   "title": "Unit aliases in text concatenation",
+   "body": "Original title: units-text: \"total: \" + (total as km) works inside texts; common units mi, ft, in, lb, mph (h if missing); samples/orm_units.warp uses the text form\n\nFixed in [e205d88c9](https://github.com/pannous/warp/commit/e205d88c944ea084d7c6df5c345d585dd87abfab): fix: SOURCE_PASSES holds 95 passes: functions2's bind_path_parameters and units-text's lower_unit_aliases both counted 94 (batch 39)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "phrase-call": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_j6uw",
+  "title": "List phrases as call arguments",
+  "updated": "2026-10-10T15:52:14Z",
+  "key": "phrase-call",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:46:09Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUz4s",
+   "title": "List phrases as call arguments",
+   "body": "Original title: phrase-in-call: str(xs.take first 3) and xs.sort by it/-it failed (branch break-samples)\n\nFixed in [669239087](https://github.com/pannous/warp/commit/6692390877960cc926ebce1c466e7023596f8b25): feature(minor): list phrases as a call's argument; sort by an expression of it",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "table-key": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_j60A",
+  "title": "Table where compares foreign key",
+  "updated": "2026-10-10T15:52:15Z",
+  "key": "table-key",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:46:18Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLUz4w",
+   "title": "Table where compares foreign key",
+   "body": "Original title: table-key-filter: people where it.team == red sent the instance to SQL (branch break-samples)\n\nFixed in [fd6e2afc2](https://github.com/pannous/warp/commit/fd6e2afc29923865c18e3c18d647070a348a3763): fix: people where it.team == red compares the foreign key column with red's row id",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "missing-row": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_j_us",
+  "title": "Missing served row gives 500",
+  "updated": "2026-10-10T15:52:15Z",
+  "key": "missing-row",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:46:29Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU0Cw",
+   "title": "Missing served row gives 500",
+   "body": "Original title: missing-row-404: served /users/9 of a missing row was 500 'trap detail: 9:3' (branch break-samples)\n\nFixed in [44e938ed7](https://github.com/pannous/warp/commit/44e938ed70dc138e2f488216a28c190291c42de6): fix: a served page or route whose lookup finds nothing answers 404 with the readable error",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "server-path": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_j_0A",
+  "title": "Typed path parameters never match",
+  "updated": "2026-10-12T08:18:37Z",
+  "key": "server-path",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:46:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlY8yw",
+   "title": "Typed path parameters never match",
+   "body": "Original title: server-path-params: get/post \"/api/users/:id:int\" { users#id } never matches (web_server.rs compares paths exactly; only page routes take :params) — needs matching, binding id (typed), playground too\n\nFixed in [3a48b3aff](https://github.com/pannous/warp/commit/3a48b3afff36fd0ff7ebb4a1843fdb240a9888b5): fix: get \"/api/users/:id:int\" matches and binds a typed id; API JSON shows instances as plain objects; a page path no route matches is 404",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "route-star": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_j_4k",
+  "title": "Catch-all route status",
+  "updated": "2026-10-12T08:18:09Z",
+  "key": "route-star",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T10:46:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlYnqQ",
+   "title": "Catch-all route status",
+   "body": "Original title: route-star-status: route \"*\" { p{\"no such page\"} } and a typed param given text (/users/abc) answer 200; a catch-all page could answer 404\n\nFixed in [3a48b3aff](https://github.com/pannous/warp/commit/3a48b3afff36fd0ff7ebb4a1843fdb240a9888b5): fix: get \"/api/users/:id:int\" matches and binds a typed id; API JSON shows instances as plain objects; a page path no route matches is 404",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-12"
+ },
+ "orm-size": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_kFZY",
+  "title": "Field named size reads builtin",
+  "updated": "2026-10-10T15:52:17Z",
+  "key": "orm-size",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-09T06:25:18Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU0S0",
+   "title": "Field named size reads builtin",
+   "body": "Original title: orm-size-field: a stored class's field named like a builtin word reads the word: class Cup{size: text}; cups: [Cup] = database.c; cups.add(Cup(\"big\")); cups#1.size gives 1 (the instance's size), while Cup(\"big\").size is \"big\" (found by warp-web on orm-optional)\n\nFixed in [e205d88c9](https://github.com/pannous/warp/commit/e205d88c944ea084d7c6df5c345d585dd87abfab): fix: SOURCE_PASSES holds 95 passes: functions2's bind_path_parameters and units-text's lower_unit_aliases both counted 94 (batch 39)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-12"
  }
 }
