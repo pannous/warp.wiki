@@ -1,0 +1,84 @@
+// Cards that left the warp board (todo archive); `todo restore <key>` brings one back.
+{
+ " core feature": {
+  "key": " core feature",
+  "title": "Language docs left navigation bar",
+  "column": "Done",
+  "since": "2026-10-07T08:52:28Z",
+  "agent": "warp-19",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "item": "PVTI_lAHOAAfgFs4BlzNRzg_FKmA",
+  "type": "DraftIssue",
+  "content": "DI_lAHOAAfgFs4BlzNRzgLTPRU",
+  "body": "Original title: language documentary on the main page https://warp.pannous.com/ should have a left navigation bar with all the language features, as explained in other languages, going from easy to simple: - hello literals - int strings - text - and so on  slightly less technical than other languages, but still obviously showing all the technical details Extandable\n\nTODO: can we merge this with our Wikipedia MD files, or is that too technical? Otherwise, we would link all the language features to the more technical Wikipedia documentary. Let's discuss this, but we can start implementing anyway.\n\nFixed in [45bc6a27a](https://github.com/pannous/warp/commit/45bc6a27a3760d38fe5deabd5c08fec8df00ee2f): test: baseline 3330 passed, 0 failed",
+  "left_board": "2026-10-12"
+ },
+ "shared-artifact": {
+  "key": "shared-artifact",
+  "title": "Workers' copies share one warp artifact",
+  "column": "Done",
+  "since": "2026-10-05T15:40:00Z",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "item": "PVTI_lAHOAAfgFs4BlzNRzg-qUZM",
+  "type": "DraftIssue",
+  "content": "DI_lAHOAAfgFs4BlzNRzgLSNWk",
+  "body": "Original title: Workers' copies share one warp artifact in the shared target dir (cdylib writes an …\n\nWorkers' copies share one warp artifact in the shared target dir (cdylib writes an unhashed libwarp.rlib; the root package metadata ignores its path): a copy builds with `version = \"0.1.1-<name>\"` and `crate-type = [\"rlib\"]` in its uncommitted Cargo.toml. The warp binary itself (debug/warp) is still one file for all copies: copy it right after building. (impl-types 2026-10-03)\n\nFixed in [603fba48a](https://github.com/pannous/warp/commit/603fba48a62bfa2ab167f940be9e90b3e64827fc): fix(build): add scripts/own-warp.sh for a private CLI copy",
+  "left_board": "2026-10-12"
+ },
+ "classes": {
+  "key": "classes",
+  "title": "classes",
+  "column": "Done",
+  "since": "2026-10-06T17:45:11Z",
+  "agent": "warp-32",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "item": "PVTI_lAHOAAfgFs4BlzNRzg-1nug",
+  "type": "Issue",
+  "content": "I_kwDOLOquxM8AAAABVUn1ng",
+  "body": "// trees are values: insert returns the tree with the value added; an empty tree is ø\ntype Tree {\n    value: int\n    left?\n    right?\n}\n\ndef node(value) := Tree { value: value }\n\ndef insert(tree, value) {\n    if tree == ø { return node(value) }\n    if value < tree.value {\n        tree.left = insert(tree.left, value)\n    } else if value > tree.value {\n        tree.right = insert(tree.right, value)\n    }\n    return tree\n}\n\nAre we ready to define proper classes with methods?\n\nFixed in [01ea3df91](https://github.com/pannous/warp/commit/01ea3df91d49320effbc3b5001c4b05accaa6970): feature(minor): class inheritance 'class dog extends animal {…}' (P117): the subclass gets its parent's fields and methods, overrides them, and is accepted where the parent is wanted; a class's own method shadows a library word of the same name (card g-1nug)",
+  "left_board": "2026-10-12"
+ },
+ "code-quality": {
+  "key": "code-quality",
+  "title": "Open code-quality proposals need decisions",
+  "column": "Done",
+  "since": "2026-10-06T09:26:20Z",
+  "agent": "warp-40",
+  "try": "",
+  "repeat": "",
+  "assignees": [
+   "pannous"
+  ],
+  "item": "PVTI_lAHOAAfgFs4BlzNRzg-qUcM",
+  "type": "DraftIssue",
+  "content": "DI_lAHOAAfgFs4BlzNRzgLSNWo",
+  "body": "Original title: Open code-quality proposals that need a decision or test edits: notes/code_quality.md …\n\nOpen code-quality proposals that need a decision or test edits: notes/code_quality.md \"Status\" (feature flags, module moves/splits, panics in Node operators, tests/ regrouping, GcObject vs gc_traits, extensions dead traits). (code-quality 2026-10-03)\n\nFixed in [c8bbf6f3a](https://github.com/pannous/warp/commit/c8bbf6f3a8f3981b6bd56229ce4b2a20b2f4c9de): Merge remote-tracking branch 'origin/parser-split' into HEAD",
+  "left_board": "2026-10-12"
+ },
+ "closures-result": {
+  "key": "closures-result",
+  "title": "Closure call result kind per call site",
+  "column": "Done",
+  "since": "2026-10-05T15:32:14Z",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "assignees": [],
+  "item": "PVTI_lAHOAAfgFs4BlzNRzg-qUfo",
+  "type": "DraftIssue",
+  "content": "DI_lAHOAAfgFs4BlzNRzgLSNWs",
+  "body": "Original title: Closures: the result kind of `closure_call_n` is joined over all closures of arity n in …\n\nClosures: the result kind of `closure_call_n` is joined over all closures of arity n in the program (Data when they differ); a per-variable flow analysis of the reachable targets would type each call site. (closures 2026-10-03)\n\nFixed in [7d69dee02](https://github.com/pannous/warp/commit/7d69dee0237ba4ab6586e093558f814947635d86): fix(closures): per-site closure_call_n result kinds (g-qUfo)",
+  "left_board": "2026-10-12"
+ }
+}
