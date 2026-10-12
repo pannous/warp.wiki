@@ -1,6 +1,6 @@
 # Standard library
 
-Made by `warp help --markdown` from lib/*.wasp: each module with its words, a word with the comment line above it. A module comes with `use <module>`; the prelude needs none.
+Made by `warp help --markdown` from lib/*.warp: each module with its words, a word with the comment line above it. A module comes with `use <module>`; the prelude needs none.
 
 ## prelude
 
@@ -8,15 +8,25 @@ The prelude (notes/stdlib.md §8): words every program has without `use`; only t
 
 - `first(xs)`
 - `last(xs)`
+- `first_items(xs, n)`: the first or last n items (fewer when xs has fewer): `xs.first(3)`, `first 3 of xs`
+- `last_items(xs, n)`
 - `round_to(x, places)`: x rounded to that many digits after the point
+- `mean(xs)`: the arithmetic mean, also spelled average
 - `replace(t, old, new)`
 - `is_digit(c)`: ASCII character tests; a character compares by its code point
 - `is_alpha(c)`
 - `is_alphanumeric(c)`
+- `nearest(x, kind, limit = 0, within = 0)`: x as a fraction, by its continued fraction (src/real.rs computes it exactly for √2, π, … written in the program):
+- `dict(pairs)`: Python's dict(pairs) (card python-stdlib): a map of [key value] pairs
+- `fromkeys(ks, value)`: Python's dict.fromkeys(ks, value) (card python-aliases): a map of each key with the one value
+- `popped_position(xs, i)`: Python's xs.pop(i) and m.pop(k) (card python-aliases, declaration_lowering removed_key): the element at the 0-based
+- `popped_item(x, k)`
+- `popped_rest(x, k)`
+- `cleared(x)`: Python's xs.clear() and m.clear() (card python-aliases, declaration_lowering cleared_collection): the empty list or map
 
 ## memory
 
-Linear memory by its bytes (samples/wasm_interop.wasp): `memory.slice(ptr, end)` reads the bytes ptr…end-1, `memory.copy(bytes, ptr)` writes them from ptr on; addresses are 0-based byte offsets
+Linear memory by its bytes (samples/wasm_interop.warp): `memory.slice(ptr, end)` reads the bytes ptr…end-1, `memory.copy(bytes, ptr)` writes them from ptr on; addresses are 0-based byte offsets
 
 
 ## net
@@ -24,6 +34,7 @@ Linear memory by its bytes (samples/wasm_interop.wasp): `memory.slice(ptr, end)`
 The standard library module net (notes/stdlib.md section 7): `use net`; fetch (GET) is a prelude word. post sends a text through the adapter std_io and gives the answer's text (ureq natively, a synchronous request in the browser)
 
 - `post(url:any, body:any)`
+- `post(url:any, body:any, headers:any)`: post(url, body, {"x-api-key": key}): the map's pairs are the request's headers; an answer of status >= 400 is the
 
 ## collections
 
@@ -34,7 +45,7 @@ The standard library module collections (notes/stdlib.md): `use collections`, cl
 - `class Deque`
 - `class Set`
 - `class Counter`
-- `OrderedMap()`: wasp maps keep insertion order: an ordered map is a map
+- `OrderedMap()`: warp maps keep insertion order: an ordered map is a map
 
 ## hash
 
@@ -64,7 +75,7 @@ The standard library module file (notes/stdlib.md section 7): `use file`, or a f
 
 ## json
 
-The standard library module json (notes/stdlib.md section 7): `use json`. Wasp data is a superset of JSON; the adapter std_pure parses and writes it (serde_json natively, JSON.parse / JSON.stringify in the browser)
+The standard library module json (notes/stdlib.md section 7): `use json`. Warp data is a superset of JSON; the adapter std_pure parses and writes it (serde_json natively, JSON.parse / JSON.stringify in the browser); parse reads JSON5 too (comments, single quotes, trailing commas, bare keys), and `json(t)` is json.parse(t) without `use json`
 
 - `parse_json(text:any)`
 - `to_json(value:any)`
@@ -72,19 +83,20 @@ The standard library module json (notes/stdlib.md section 7): `use json`. Wasp d
 
 ## os
 
-The standard library module os (notes/stdlib.md section 7): `use os`, through the adapter std_io; the browser has no environment (env gives ø)
+The standard library module os (notes/stdlib.md section 7): `use os`, through the adapter std_io; the browser has no environment (env gives ø) and no command line (args gives [])
 
 - `env(name:any)`
+- `args`: the command line arguments after the program file: `warp run prog.warp a b` gives ["a" "b"]
+- `exec(command:any)`: `exec sh "crontab -l"`: the command (a sh template, its argument vector) run without a shell, what it printed; natively
 
 ## list
 
-The standard library module list (notes/stdlib.md): `use list`
+The standard library module list (notes/stdlib.md): standard functions of every program, `unique(xs)` or `xs.unique()`, no `use` needed (`use list` only for the qualified `list.zip(a, b)`)
 
 - `unique(xs)`
 - `zip(a, b)`
 - `enumerate(xs)`
 - `product(xs)`
-- `mean(xs)`
 - `take(xs, n)`
 - `drop(xs, n)`
 - `flatten(xs)`
@@ -118,6 +130,8 @@ The standard library module list (notes/stdlib.md): `use list`
 - `last_n(xs, n)`
 - `fill(n, value)`: n copies of value: fill(3, 0) is [0 0 0]
 - `minmax(xs)`: [smallest, greatest]
+- `extend(xs, ys)`: Python's list methods (card python-stdlib): extend appends each of ys in place, index is the position from 0
+- `index(xs, x)`
 
 ## math
 
@@ -144,8 +158,11 @@ The standard library module math (notes/stdlib.md): `use math`, together with th
 - `divisors(n)`
 - `prime_factors(n)`
 - `to_base(n, base)`: the digits of n in a base up to 36: to_base(255, 16) is "ff"
+- `bit_count(n)`: the one bits of whole numbers ≥ 0 (`&` and `|` are logical, `xor` is bitwise already): bit_count(6) is 2
+- `bit_and(a, b)`
+- `bit_or(a, b)`
 - `from_base(t, base)`
-- `square(x)`: P169/P191: descriptive names; they forward to the C library (use cmath) until wasp has its own implementations.
+- `square(x)`: P169/P191: descriptive names; they forward to the C library (use cmath) until warp has its own implementations.
 - `square_root(x)`
 - `cube_root(x)`
 - `power(base, exponent)`
@@ -160,6 +177,9 @@ The standard library module math (notes/stdlib.md): `use math`, together with th
 - `arc_sine(x)`
 - `arc_cosine(x)`
 - `arc_tangent(x)`
+- `arcsin`
+- `arccos`
+- `arctan`
 - `angle(x, y)`: the angle of the point (x, y) from the x axis, in radians: C's atan2(y, x)
 - `hyperbolic_sine(x)`
 - `hyperbolic_cosine(x)`
@@ -171,7 +191,7 @@ The standard library module math (notes/stdlib.md): `use math`, together with th
 
 ## text
 
-The standard library module text (notes/stdlib.md): `use text`
+The standard library module text (notes/stdlib.md): standard functions of every program, `repeat(t, 2)` or `t.repeat(2)`, no `use` needed (`use text` only for the qualified `text.repeat(t, 2)`)
 
 - `repeat(t, n)`
 - `pad_left(t, width)`
@@ -211,7 +231,7 @@ The standard library module random (notes/stdlib.md): `use random`, over the hos
 
 ## map
 
-The standard library module map (notes/stdlib.md): `use map`
+The standard library module map (notes/stdlib.md): standard functions of every program, `merge(a, b)` or `a.merge(b)`, no `use` needed (`use map` only for the qualified `map.merge(a, b)`)
 
 - `merge(a, b)`
 - `map_values(m, f)`
@@ -223,6 +243,10 @@ The standard library module map (notes/stdlib.md): `use map`
 - `entries(m)`: {a:1 b:2} → [["a", 1] ["b", 2]], the opposite of from_pairs
 - `get_or(m, key, fallback)`: the value of key, or fallback when m has none
 - `find_key(m, f)`: the first key whose value f holds for, ø when none
+- `update(m, other)`: Python's dict methods (card python-stdlib): update merges in place, items are the entries, setdefault keeps the
+- `items(m)`
+- `setdefault(m, key, fallback)`
+- `popitem(m)`: the last entry as [key value], removed from m in place (Python's dict.popitem)
 
 ## time
 
@@ -285,32 +309,36 @@ The standard library module draw (notes/stdlib.md, card drawing-words): `use dra
 
 ## markup
 
-The standard library module markup (card web-ssr, notes/web_framework.md "Built sites"): `use markup` (not `html`, which samples/html.wasp would shadow). to_html(value) is the HTML of a markup value, `div{ class:"box" h1{"Hi"} }` → <div class="box"><h1>Hi</h1></div>, any other value as escaped text. Written in wasp, so a page renders itself: the same function makes a built site's index.html at build time and its updates in the browser (page·html). A key named after an HTML element is an element; inside it a key named after an attribute with a plain value is an attribute (`style: { fontSize: 12 }` inline CSS), anything else a child in order.
+The standard library module markup (card web-ssr, notes/web_framework.md "Built sites"): `use markup` (not `html`, which samples/html.warp would shadow). to_html(value) is the HTML of a markup value, `div{ class:"box" h1{"Hi"} }` → <div class="box"><h1>Hi</h1></div>, any other value as escaped text. Written in warp, so a page renders itself: the same function makes a built site's index.html at build time and its updates in the browser (page·html). A key named after an HTML element is an element; inside it a key named after an attribute with a plain value is an attribute (`style: { fontSize: 12 }` inline CSS), anything else a child in order.
 
 - `html_elements`
+- `html_raw_text_elements`: elements whose content is their own language as written (JavaScript, CSS), not escaped text
 - `html_void_elements`: elements without content or closing tag
 - `html_attributes`
 - `html_boolean_attributes`: attributes that are present or absent: `checked: done`
 - `html_unitless_properties`: CSS properties whose number has no unit; any other number is pixels
 - `to_html(value:any)`
-- `html_render(value:any, scope:any)`: `scope`: the component whose elements a style sheet styles (data-wasp-scope, card web-scoped)
+- `html_render(value:any, scope:any)`: `scope`: the component whose elements a style sheet styles (data-warp-scope, card web-scoped)
 - `html_is_element(value:any)`
 - `html_element(tag:any, content:any, scope:any)`
-- `html_items(content:any)`: the items of an element's block, or its one item
+- `html_items(content:any)`: the items of an element's block, or its one item; a line of pairs (`form{ method:"post" action:"/t"` before more
+- `html_is_group(value:any)`: a block `{…}` or a list `[…]`: at run time a block is a map, no list (card inside-function)
 - `html_is_attribute(item:any, tag:any)`: `class:"box"` inside an element: an attribute when its name is one and its value plain (or inline CSS for style)
 - `html_holds_pairs(value:any)`: `class:["btn" "btn-info"]` is an attribute, `style{ ".card": {…} }` an element: its items are rules
 - `html_attribute(item:any)`
-- `html_attribute_name(name:any)`: `li{ key: todo.id … }` names a list item: the attribute data-wasp-key, by which the page moves its element
+- `html_attribute_name(name:any)`: `li{ key: todo.id … }` names a list item: the attribute data-warp-key, by which the page moves its element
 - `html_is_declarations(value:any)`: `{ color: theme padding: 8 }`: a block of CSS properties with plain values
 - `html_css(value:any)`: `color: red; padding: 8px`: camelCase names in kebab-case, numbers in pixels unless the property has no unit
+- `html_declaration(item:any)`
 - `html_css_value(property:any, value:any)`: a number in pixels unless the property has no unit
 - `html_style_rule(rule:any, scope:any)`: `style{ ".card": { padding: 8 } }`: a rule `selector { declarations }`; a text is CSS as written
-- `html_scoped(selectors:any, scope:any)`: `h2, p` in the component Card: `[data-wasp-scope="Card"] h2, [data-wasp-scope="Card"] p`
+- `html_scoped(selectors:any, scope:any)`: `h2, p` in the component Card: `[data-warp-scope="Card"] h2, [data-warp-scope="Card"] p`
 - `html_kebab(name:any)`
 - `html_attribute_value(value:any)`: `class:['btn' 'btn-info']` is the attribute `btn btn-info`
-- `html_plain(value:any)`: a value as the text it shows: a text without quotes, anything else as wasp writes it
+- `html_plain(value:any)`: a value as the text it shows: a text without quotes, anything else as warp writes it
 - `html_is_true(value:any)`
 - `html_escaped(text:any)`
+- `html_tag(name:any)`: `js{…}` is the element script
 
 ## router
 
@@ -326,6 +354,21 @@ The standard library module router (card web-router, notes/web_framework.md "Rou
 - `route_number(segment:any, dots:any)`: whether a path part is all digits, with at most `dots` decimal points among them
 - `route_fits(kind:any, segment:any)`: whether a path part fits the declared type of its parameter
 
+## wagi
+
+The standard library module wagi (card fermyon-hosting, notes/hosting.md "Fermyon"): `warp build --wagi` makes a program's routes answer one request the WAGI way (Spin's wagi executor, Akamai Functions): the request comes in the environment (REQUEST_METHOD, PATH_INFO, QUERY_STRING), the answer goes CGI-style to stdout: headers, a blank line, the body. A text answers as text, anything else as JSON, as `warp serve` answers (src/web_server.rs Answer::of). Not yet: request bodies (stdin), percent-decoded query values.
+
+- `wagi_variable(name:any)`
+- `wagi_query(query:any)`
+- `wagi_request()`
+- `wagi_json_text(t:any)`
+- `wagi_holds_pairs(value:any)`: a map (`{n: 1, k: 2}` in a route) is a list of pairs; ["a", "b"] holds none
+- `wagi_json_fields(value:any)`
+- `wagi_json(value:any)`
+- `wagi_reply(status:any, content_type:any, body:any)`
+- `wagi_answer(value:any)`
+- `wagi_failed(message:any)`: lowering/serve.rs page·submitted throws "no route answers …" for a request no route takes
+
 ## i18n
 
 The standard library module i18n (card web-i18n, notes/i18n.md): `use i18n`. Translations are data, one map per language; a message is a text with {name} holes, or a map of plural categories (Unicode CLDR: zero one two few many other) chosen by the value `count`: messages = { en: { cart: { one: "{count} item", other: "{count} items" } }, de: { cart: { one: "{count} Artikel", other: "{count} Artikel" } } } translate(messages, "de", "cart", { count: 3 }) → "3 Artikel" A language the messages lack, or a message one language lacks, comes from the first language (de-AT reads de first).
@@ -335,3 +378,96 @@ The standard library module i18n (card web-i18n, notes/i18n.md): `use i18n`. Tra
 - `i18n_plural_form(forms:any, category:text)`: A plural message's form for the category, else its form other
 - `i18n_filled(message:text, values:any)`: The text with each {name} replaced by the value named name
 - `plural_category(language:text, n:int)`: The CLDR plural category of a whole number in a language: "one", "few", "other", …
+
+## units
+
+The standard library units module (card units-dynamic, notes/units_runtime.md): quantities whose unit is known only at run time, `quantity("5 km")` read from text or `quantity(5, unit)` of a unit named by data. A quantity carries its unit as data: the amount in SI base units (exact where the text is), its dimension and the unit it shows in. Units written in the program stay static (src/units): checked at compile time, plain numbers at run time.
+
+- `unit_names`: The units by name, their SI amount and dimension: the dimension packs the powers of length, mass and time as
+- `unit_scales`
+- `unit_dimensions`
+- `class Quantity`
+- `same_dimension(q:Quantity, o:any, action)`: o when it measures what q measures, else the loud DimensionError
+- `bound_of(x, bound)`: the bound of an amount with tolerance by name (inside Quantity, `amount.low` would call its method low)
+- `quantity_text(q:Quantity)`: "5km": the amount in its own unit (str(q) of a parameter q:Quantity misses the text witness, card param-text-witness);
+- `unit_product(first, second)`: `m·m` is `m²`
+- `unit_factor(u)`: one unit by name, a power of one (`m²`, `s^2`) or a product of them (`m·kg`, `kg*m`): [its SI amount, its dimension]
+- `unit_measure(u)`: a unit as written, `km/h` or `m/s²`: [its SI amount, its dimension]
+- `quantity(amount, u)`: `quantity(5, "km")`: amount of the unit u; `quantity("5 km")`, `quantity("2.5km/h")`: read from text
+- `quantity(t:text)`
+- `exact_decimal(t:text)`: "-2.5" as the exact -5/2 (`as number` would read a float)
+
+## agent
+
+The standard library module agent (card g_X_F0): `agent "summarize this text"` sends the prompt as given to Claude (the Anthropic Messages API) and gives its answer as text; `agent(prompt, "claude-opus-5-5")` names another model; with an expected type (`x:int = agent "33/3"`, `agent "…" as bool`) it answers a value of that type (agent_as). The key is ANTHROPIC_API_KEY: natively the environment's (a terminal's `export ANTHROPIC_API_KEY=sk-ant-…`, in ~/.zshrc to keep it), in the browser the API key field of the playground's ⋯ menu (kept in that browser only). Loaded when a program calls agent, like units
+
+- `agent(prompt:text)`
+- `agent(prompt:text, model:text)`
+- `agent_as(prompt:text, type:text)`: card int-let: a call with an expected type calls this companion (lowering/overloads.rs): `x:int = agent "33/3"`
+
+## sound
+
+The standard library module sound (card basic-sound): `play 440Hz for 0.5s`, `play C4`, `play [C4 E4 G4]` (a chord, as in Sonic Pi), `play note("C#4")`, `melody [C4 E4 G4]` (one note after another), `beep`, `tone(frequency, seconds, "square")`. Frequencies and durations are numbers or quantities (440Hz, 0.5s, 250ms), read by si_amount as plain numbers (src/units/static_units.rs). The samples are made here and played by the host word sound_samples: natively a WAV file and the system's player (src/sound.rs; silent under tests and WARP_NO_WINDOW), in the browser WebAudio. Loaded when a program calls one of its words (src/modules.rs SOUND_WORDS)
+
+- `beat_seconds(beats)`
+- `bar_seconds(bars)`
+- `sample_offset`: the samples cross to the host as whole numbers ≥ 0: amplitude + 32768 (src/sound.rs SAMPLE_OFFSET), a stereo sound's
+- `loudest_sample`
+- `scale_letters`: a note letter's semitone above C is its place here, from 0
+- `midi_hertz(n)`: the frequency of MIDI note n (C4 is 60) at the tuning, equal-tempered, to a hundredth of a Hz as tables write it
+- `midi(pitch)`: the MIDI note nearest a frequency: midi(C4) is 60, midi(440Hz) 69
+- `note_names`: the name of the note nearest a frequency, with sharps: note_name(Eb4) is "D#4"
+- `note_name(pitch)`
+- `note(name)`: the frequency of a note name: note("A4") is 440, note("C#4") a semitone above C4, note("Eb5") one below E5
+- `transpose(pitch, semitones)`: a pitch (or list of them) semitones higher, lower when negative: a note stays that note (transpose(C4, 12) == C5),
+- `transposed(frequency, semitones)`
+- `chord_intervals`: the semitones of a chord's notes above its root, and of a scale's up to its octave: chord(C4, major7), scale(D4, dorian)
+- `scale_intervals`
+- `chord(root, kind)`
+- `scale(root, kind)`
+- `transpose_each(root, intervals)`
+- `decibels(level)`: the gain factor of decibels: loudness = -6 dB is about half (src/lowering/music_words.rs reads `-6 dB`)
+- `wave(shape, p, dt = 0.0)`: one wave at phase p (0 to 1) of its period, from -1 to 1, a sample advancing the phase by dt; the jumps of square
+- `step_smoothing(p, dt)`: the correction of a wave's upward jump of 2 at phase 0 within a sample of it (PolyBLEP): a sharp jump has harmonics
+- `sample_time(i)`: the seconds at sample i: a float source (decision exact-decimals), so the samples' math runs in f64, not in ratios
+- `ramp(steps, seconds)`: how far a ramp of seconds has come after steps samples: 0 to 1
+- `envelope(i, n)`: the level of sample i of n (ADSR): 0 at both ends
+- `phase(f, i)`: the cycles a wave of frequency f has run at sample i, its vibrato included: the integral of f · (1 + c·sin(2π r t))
+- `tremolo_gain(i)`: the gain of the tremolo at sample i: 1 at the start, 1 - tremolo at its lowest
+- `voices_of(pitches)`
+- `chord_samples(pitches, duration, shape)`: the samples of frequencies sounding together
+- `echo_floor`: floats (1.0f): exact ratios can't cross into a `go` task in the browser yet
+- `max_echoes`
+- `reverb_seconds`
+- `reverb_delays`: the delays (seconds) and the feedback of the four parallel combs of the reverb (Schroeder)
+- `reverb_feedback`
+- `effects_on()`
+- `echoes_of(feedback)`: the number of repeats until a feedback has died below echo_floor
+- `dry_at(amplitudes, i)`
+- `panned(samples)`: the samples for the speakers: mono in the middle, else interleaved left, right, the far side quieter by the pan
+- `sound(samples)`
+- `tone(pitch, duration, shape)`: one wave shape: tone 440Hz for 0.5s (a sine), tone(220Hz, 100ms, "square")
+- `beep()`
+- `pitches_of(x)`: a frequency, or a list of them sounding together (a chord)
+- `play_file(path)`: a music file in the background (wav, mp3, ogg, flac, aiff, m4a): play "song.mp3"; stop_sound stops it
+- `stop_sound(handle = 0)`: play gives the sound's handle: h = play C4 for 2s; stop_sound(h) stops that one alone, stop_sound (handle 0) all
+- `sound_queued()`: play returns at once, its sound queued behind those before it: sound_queued() is how many seconds its voice still sounds,
+- `wait_sound()`
+- `render_sound(path)`: the sounds since the last render (or the start) one after another in one WAV file, offline (also without speakers):
+- `sound_at(seconds)`: `at 2 beats play C4`, `at 1 bar { … }` (card sample-accurate): the statement's sounds start that many seconds after
+- `sound_at_end()`
+- `melody_samples(notes, seconds)`: one note (or chord) after another: melody [C4 E4 G4], melody [C4 E4 G4] each 250ms (or melody([C4 E4 G4], 0.25s))
+- `pattern_note(word)`: a pattern item is [0, items] (a group) or [1, frequencies] (a sound, no frequencies: a rest)
+- `pattern_euclid(item, k, n)`: k notes over n steps as evenly as possible: step i sounds when (i * k) mod n < k
+- `pattern_end(text: text, from: int, stops: text)`
+- `silence(n)`
+- `midi_send(status, data1, data2 = 0, port = "")`: MIDI (card midi-out): midi_on C4, midi_off C4, midi_send(144, 60, 100) to the first output device (or the browser's
+- `midi_on(pitch, velocity = 100, channel = 1)`
+- `midi_off(pitch, channel = 1)`
+- `midi_outputs()`
+- `midi_receive()`: the next message [status, data1, data2] waiting at the input, ø when none (fails where there is no MIDI input)
+- `write_midi(path, notes)`: a Standard MIDI File of notes [start, pitch, length, velocity] (seconds, frequency or note, seconds, 1 to 127) at
+- `read_midi(path)`
+- `spectrum_window`: the samples a spectrum looks at: 512 at 22050 Hz are 23 ms, bands 43 Hz apart are still told apart
+- `band_frequency(i, count)`: the middle frequency of band i of count
+- `nearest_band(frequency, count)`: the band whose middle frequency is nearest in pitch
