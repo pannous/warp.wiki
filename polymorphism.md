@@ -23,8 +23,8 @@ foo of string = its length
 foo of any = 1 
 ```
 
-Functions dispatch on the class of their first argument ([[function#Methods]]): `sort(d:Deck)` and `sort` of lists are one function.
-This kind of overloading / polymorphism is called [[multiple dispatch]] if more arguments are involved.
+Functions dispatch on the classes of their arguments ([[function#Methods]]): `sort(d:Deck)` and `sort` of lists are one function,
+and `collide(a:Ship, b:Rock)` picks its method by both arguments. This is called [[multiple dispatch]].
 Unlike in object orientated languages multiple dispatch functions can "belong" to multiple objects.
 
 For example a generic function `slice fruit with tool {...}` would live outside the fruit and tool classes and be applicable to both.
