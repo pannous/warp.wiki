@@ -34,5 +34,7 @@ chord(left, right, t) := for i in 1 to #left {
 play chord for 3s
 ```
 
+Both run as samples: `warp samples/siren_sound.warp` and `warp samples/stereo_sound.warp`.
+
 `play [left, right] for 2s` plays a pair of functions of the time in stereo. `render_sound "song.wav"` writes what
 played into a WAV file, signals included.
