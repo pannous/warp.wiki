@@ -2,7 +2,7 @@
 
 A trait names what a value can do: Rust calls it a trait, Haskell a typeclass, Swift a protocol, Java, Go and
 TypeScript an interface, JavaScript builds it from prototypes. Wasp writes `trait`; `interface`, `protocol`,
-`typeclass`, `prototype`, `capability`, `aspect` and `feature` mean the same and are hinted toward `trait`.
+`typeclass`, `prototype`, `capability`, `ability`, `aspect` and `feature` mean the same and are hinted toward `trait`.
 
 As [[struct]] puts it: interfaces are just classes without concrete fields and without implementations.
 
@@ -10,10 +10,37 @@ As [[struct]] puts it: interfaces are just classes without concrete fields and w
 
 | trait      | operation           | who conforms                                              |
 |------------|---------------------|-----------------------------------------------------------|
-| Comparable | `compare(a:T, b:T)` | numbers by value, texts and characters by code points     |
 | Equatable  | `equals(a:T, b:T)`  | every value, an instance field by field                   |
+| Orderable    | `less(a:T, b:T)`       | numbers, texts, characters, ordered records           |
+| Comparable | `compare(a:T, b:T)` | `Equatable + Orderable`  # Sortable    follows   
+| Stringable | `string(a:T)` | every value with a textual representation TODO |
+| Formattable   | `format(a:T, f:F)`          | numbers, dates, structured values                 |
+| Printable    | `print(a:T)`           | every value with a textual representation                 |
+| Serializable | `serialize(a:T)`       | values with a defined external representation (as string?) |
+| Hashable     | `hash(a:T)`            | immutable values with stable equality                     |
+| Cloneable    | `clone(a:T)`           | values that can be duplicated                             |
+| Iterable     | `iterate(a:T)`         | collections, ranges, generators                           |
+| Sized        | `size(a:T)`            | collections and other finite containers                   |
+| Iterable      | `iterate(a:T)`              | sequences, collections, ranges, generators        |
+| Indexable    | `get(a:T, i:I)`        | arrays, lists, texts, maps                                |
+| Addable      | `add(a:T, b:T)`        | numbers; texts and collections by concatenation           |
+| Callable     | `call(f:T, args…)`     | functions, closures, callable objects                     |
+| Parsable      | `parse(s:Text):T`           | values constructible from text                    |
+| Approximable 	| `circa(a:T,b:T, criterion=default)` |  values with some notion of similarity  ≈ ~
 
 `sort`, `min`, `max` and `<` need Comparable values, `==` Equatable ones.
+
+trait Comparable {
+    requires compare or equals and less  # Default implementations can/must be overwritten
+    compare(a, b) → {-1,0,+1} = equals(a,b) ? 0 : less(a,b) ? -1 : 1
+    equals(a, b)  = compare(a,b) == 0
+    less(a, b)    = compare(a,b) < 0
+}
+
+compare(a,b) → {-1,0,+1}
+equals(a,b) := compare(a,b) == 0
+less(a,b)   := compare(a,b) < 0
+compare(a,b) → a == b ? 0 : a > b ? 1 : -1  # => We just need either of these definitions!
 
 ```wasp
 sort ["b" "a"]          // ["a" "b"]
@@ -28,7 +55,7 @@ retroactively for a type written elsewhere):
 
 ```wasp
 class person{name age:int}
-compare(a:person, b:person) := a.age - b.age    // negative, 0 or positive
+compare(a:person, b:person) := a.age - b.age    // negative, 0 or positive ≈ < == >
 people = [person("Ann" 40) person("Bob" 30)]
 youngest = (sort people)#1                      // Bob
 person("Ann" 40) > person("Bob" 30)             // true
