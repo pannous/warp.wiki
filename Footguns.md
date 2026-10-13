@@ -790,6 +790,8 @@ Compile time: the effect system has Koka's `Div`. Recursion that moves one param
 literal bound (`fib(n) := n<2 ? n : fib(n-1)+fib(n-2)`) is total; `while`, unguarded or unbounded recursion
 (`f(n) := n==0 ? 1 : n*f(n-1)` diverges for n<0) and mutual recursion are Div. `f ! Pure` rejects a function that may
 diverge, `effects of f` reports `Div`. Conservative: when unsure, Div.
+Deep recursion: the warp command gives a program a 512 MB stack, so `f(n) := if n == 0 then 0 else 1 + f(n - 1)` runs
+`f(1000000)` (a million frames) without overflowing.
 Tests: test_infinite_loop_runs_out_of_fuel, test_fuel_budget_can_be_raised, test_shrinking_recursion_is_total,
 test_unproven_recursion_may_diverge, test_while_loop_may_diverge, test_pure_rejects_divergence.
 

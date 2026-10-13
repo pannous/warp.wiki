@@ -33,9 +33,25 @@ x == data(n * 1)   // yes
 x.op               // *
 ```
 
-A text known at compile time is parsed then; any other text at run time (the host word `parse_code`), and a text that
-does not parse is an Error that `try` catches: `try parse(t) else "bad"`. For a constant text that does not parse,
-the whole program fails instead (card parse-error-try).
+A text known at compile time is parsed then, any other text at run time (the host word `parse_code`). A text that
+does not parse is an Error that `try` catches:
+
+```warp
+try parse("(1 2") else "bad"    // "bad"
+```
+
+Quoted code remembers where it was written and the comment above it:
+
+```warp
+code = data (n * 1)
+code.line          // 1
+code.column        // 14
+settings = data {
+	// how many
+	count: 3
+}
+settings#1.comment // how many
+```
 
 ## Significant colon
 

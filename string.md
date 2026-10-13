@@ -73,3 +73,21 @@ Since unicode offers multiple quotation brackets some of them can be used for sp
 To avoid accidental interpolation use single quotes '$100' or special quotes “no $interpolation"
 ⚠️ $0 is a special keyword to access the first argument in functions (same for $1 … )
 ⚠️ TODO also use in interpolation? Conflict with zero dollars!
+
+## Reading a text step by step: Cursor
+
+A `Cursor` is a reading position in a text, for scanners and parsers. `take_while` reads while a test holds,
+`peek` shows the next character without reading it, `advance` reads one:
+
+```warp
+c = Cursor("ab12 cd")
+c.take_while(is_letter)   // ab
+c.take_while(is_digit)    // 12
+c.skip(" ")               // yes
+c.looking_at("cd")        // yes
+c.advance()               // c
+c.rest()                  // d
+```
+
+`skip_while(is_space)` reads blanks and gives how many, `at_end()` tells whether all is read, and `at` is the index of
+the next character.

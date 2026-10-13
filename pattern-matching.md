@@ -154,6 +154,17 @@ page find {type: "image", src}         // ["logo.png" "cat.jpg"]
 [[1, 2], [3, [1, 5]]] find [1, x]      // [2 5]
 ```
 
+## Replace
+
+`replace … with …` rewrites every match at any depth, the children first; the names bound by the pattern can be used
+in the replacement:
+
+```warp
+[[1, 2], [3, [1, 5]]] replace [1, x] with x                            // [2 [3 5]]
+page = {body: [{type: "image", src: "cat.jpg"}]}
+page replace {type: "image", src} with {type: "link", href: src}       // {body:[{type:"link" href:"cat.jpg"}]}
+```
+
 ## Code
 
 In a `data(…)` pattern, `$name` is a hole that takes the code at its place; a hole used twice must match equal code:
@@ -163,6 +174,8 @@ simplify(code) := match code { data($a + 0) => a; data($a * 1) => a; _ => code }
 simplify(data(n * 1))                                          // n
 match data(g(y, y)) { data($f($x, $x)) => "twice"; _ => "no" }  // twice
 ```
+
+With `replace`, holes rewrite code: `code replace data($a * 1) with a` turns `n * 1 + k * 1` into `n + k`.
 
 ## In parameters
 
