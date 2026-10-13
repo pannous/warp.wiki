@@ -24,7 +24,16 @@ CLI: `warp verify file.wasp` (or inline code) prints the reports and exits 1 if 
 - The law becomes `theorem f_law (vars : Int) : prop := by try simp only [defs]; all_goals first | (t; done) | …`. Every tactic is wrapped in `; done` because `simp` can rewrite a goal without closing it and still count as success.
 - Tactics are core Lean only: `rfl decide ac_rfl grind simp`, plus a small checked helper for `0 ≤ x*x`; no Mathlib is required. Unlike finite `BitVec`, arbitrary `Int` cannot be exhaustively decided. A law that generated tests do not refute and Lean cannot prove therefore remains `Tested/Unknown` rather than producing a spurious finite-word counterexample.
 - Results are cached by the hash of the Lean source in `target/lean/law_<hash>.{lean,result}`. This is the "proof result recorded" step until the semantic artifact exists.
-- Not exported, so the law stays at the Tested level: recursive functions (Lean would need termination proofs), Float parameters, `/`, and anything outside the term subset.
+- Recursive functions are proved by induction over their own recursion: the function is exported with the sum of its
+  parameters' sizes as termination measure, and the recursive call is the induction hypothesis.
+- A law proved before is a lemma of the laws after it. `fact(n) > 0` stays Tested alone; with a helper law first, both
+  are Proved:
+  ```warp
+  fact(n) := if n <= 0 then 1 else n * fact(n - 1)
+  law x > 0 and y > 0 => x * y > 0
+  law fact(n) > 0
+  ```
+- Not exported, so the law stays at the Tested level: Float parameters, `/`, and anything outside the term subset.
 
 ## Verdicts
 
