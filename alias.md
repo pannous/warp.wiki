@@ -82,7 +82,7 @@ when to warn developers about the standard form and when not:
 4. convert all  log10 to log₁₀
 5. ignore this
 6. ignore all alias warnings for log₁₀
-Your choice will be stored in alias-preferences.wasp and can be edited any time. 
+Your choice will be stored in alias-preferences.wasp and can be edited any time. (*planned*, card alias-preferences) 
 Your preferences it will still be normed to the Angle default standard alias when using git.
 "
 ```
