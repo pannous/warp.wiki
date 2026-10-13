@@ -64,7 +64,7 @@ we have a problem with [[significant whitespace]] though:
 ```
 as defined by commaless [[list]] semantics
 
-this should be a typical case of [[ambiguity]] handled by the compiler by asking the user to specify the intent
+so spaced, `3 x` stays the list; only a unit multiplies when spaced (`5 m` is 5m, with a hint to write `5m`), decisions #3.
 
 since the first case is unambivalent it works out of the box and is especially useful for [[unit]]s:
 ```

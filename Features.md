@@ -172,7 +172,7 @@ Difficult to implement and mention, but could bring performance boost in version
 
 ### online packages
 `use units` looks up package units in default packages, local packages and online resources like
-http://github.com/angle/units and other sources. Downloading, compilation, installation and caching will happen in the background and usually should not need user intervention.
+http://github.com/angle/units and other sources. Downloading, compilation, installation and caching will happen in the background and usually should not need user intervention. *Planned* (card package-manager).
 The mapping of package names to versions and sources can of course be configured in [[package files]].
 
 

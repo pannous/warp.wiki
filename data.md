@@ -48,7 +48,7 @@ constructs the person **via a [[constructor]]**, if available.
 
 So if previously [[type]] person is defined like
 ``` a person has a random id ```
-then Joe will automatically derive that id if constructed as person{name:"Joe"}.
+then Joe will automatically derive that id if constructed as person{name:"Joe"} (*planned*, card english-type-facts).
 The pure data built with person:{name="Joe"} only has a [[soft-type]] of person, an elusive unenforced type hint.
 
 Apart from the above canonical format, Angle can also consume [[lisp]]/[wasp](https://github.com/pannous/wasp)

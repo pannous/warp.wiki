@@ -33,8 +33,7 @@ Bracket indexing is as a general rule close to metal:
 "abc"[1]='B' manipultates the byte sequence blindly, whereas
 "abc"#2='β' sets the [[character]] unicode safely.
 
-"abc"[1]='β' should give a strong compiler warning!
-⚠️ [[todo]] inject codepoint or internally switch from utf-8 to codepoint representation
+`s[1] = "β"` works too, with the hint "prefer s#2 over s[1]".
 
 Likewise
 "aβc"#2 == 'β' is safe but
