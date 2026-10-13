@@ -118,29 +118,27 @@ Following the above equivalence of certain symbols with [[keywords]], 'as' is th
 Because of [[optional typing]] and [[type inference]] this is mostly superfluous, but can speed up compile time and stabilize APIs.
 Similar to how the '+' operator is just a synonym for the [overloadable](polymorphism) _add_ function, if one says `9 as string` it calls a `convert` function if available. In this case `convert number to string: return atoi(number)`.
 As is a bit of a special case because it also denotes return types and arguments:
-```text
-# not yet: to … as … definitions
+```warp
+class pdf{body:text}
 to render text as pdf:
- return createPdf(text)
+ return pdf("%PDF " + text)
 ```
 
 Again using [types as parameter names](inventions)
 
 Thanks to **return** [[polymorphism]], the concepts of arguments, functions and their return type become unified in a general [matching](matching) framework:
-```text
-# not yet: to … as … definitions
+```warp
+class docx{body:text}
 to render text as docx:
- return createDocx(text)
+ return docx("<w:t>" + text + "</w:t>")
 
-render "hello" as pdf
-type of result == pdf
+result = render "hello" as pdf
+type of result   # pdf
 
 docx example = render "hello MS"
 
-render "now what"   # error or interactive compiler question: 
-# 1. render text as docx or 
-# 2. render text as pdf
-
+render "now what"   # takes the first variant, pdf, with the warning:
+# render has variants returning pdf, docx: which does `render "now what"` mean? (taking pdf); fix: render "now what" as pdf
 ```
 
 ### of keyword
