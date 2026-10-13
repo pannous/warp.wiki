@@ -28,7 +28,17 @@ internal keywords can have aliases too, similar to c's `#define`, but they need 
 
 # type aliases
 
-same syntax as other aliases:
+`type Age = int` names a type; `is` tests the type it names, enums too:
+
+```warp
+type Age = int
+x = 3
+x is Age        // yes
+"a" is Age      // no
+```
+
+A literal on the left, `30 is Age`, still says no (card alias-is-literal).
+The `alias` syntax of other aliases is planned too:
 
 ```text
 # not yet: alias declarations (card alias-declaration)
