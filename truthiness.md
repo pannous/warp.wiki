@@ -2,7 +2,7 @@
 Angle stays close to python truthiness: 
 
 [[Falsey]] values are:
-```
+```text
 ''==false
 0==false
 0.0==false

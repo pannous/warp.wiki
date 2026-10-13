@@ -41,7 +41,7 @@ To achieve this, on can split 64 bit pointers into two parts: A type part and a 
 The first 32 bits could be used for types, the second 32 bits for values.
 so 'find' would return (for example) :
 
-```
+```text
 0x00000000.00000000 == int60,0,null OR
 0x00000000.10000000 == int32,2^28)  
 0x7F000000.FFFFFFFF == signed int32,2^32-1   OR

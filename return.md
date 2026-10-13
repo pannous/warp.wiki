@@ -14,7 +14,8 @@ Different [[list]] separators have different bindings: While 1,2,3 binds as one 
 
 
 A little return top can be specified either c-style in front of the function name or swift style after the function name with the optional keyword `as` `->` or `:`
-```
+*Planned:* the phrase form (card phrase-typed-params) and `a as int` parameters (card param-as-type); the other forms work.
+```text
 // preferred wasp style:
 to calculate number a, number b as real:
     return a + b * 2.0

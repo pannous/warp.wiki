@@ -110,7 +110,7 @@ A parameter can ask for a list of values that conform to a trait:
 
 ```wasp
 smallest(xs: Comparable list) := (sort xs)#1
-smallest([age(3) age(1)])   // fine: compare(a:age, b:age) exists
+smallest([person("Ann", 3) person("Bo", 1)])   // fine: compare(a:person, b:person) exists
 smallest([dot(3) dot(1)])   // compile error: dot is not Comparable: … needs compare(a:dot, b:dot)
 ```
 

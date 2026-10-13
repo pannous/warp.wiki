@@ -5,7 +5,7 @@ The preferred term for the neologism [[repl]] is shell or [[console]].
 In a program, `z = y*y` before `y` exists is the error `undefined variable: y` ([[charged]]). The shell will have a
 *symbolic mode* in which assignments stay symbolic until their value is asked for:
 
-```
+```text
 >>> z = y*y
 >>> y = x+x
 >>> x = 3

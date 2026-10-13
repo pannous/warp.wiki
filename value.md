@@ -20,7 +20,7 @@ Number types such as [[bool]] [[byte]] [[int]] are using the same longy slot. Up
 
 The [[type]] of the value struct corresponds to the internal [[kind]] of the node:
 
-```
+```cpp
 enum Type {// todo: merge Node.kind with Node.class(?)
     // plurals because of namespace clash
     nils = 0,

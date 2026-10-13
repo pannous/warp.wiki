@@ -3,7 +3,7 @@ Monads are basically **wrappers** with some [algebraic properties](https://en.wi
 Examples of monads familiar to most programmers should be Promises, Lists, Optionals, Closures and IO.
 
 In all cases, the '[[pure]]' monad is boring:
-```
+```text
 1 => Promise(1)
 1 => [1]
 1 => Some(1)
@@ -12,7 +12,7 @@ readFileMock := "haha, no real IO"
 ```
 
 In all cases, asking for a _value_ of non-pure monads directly makes little sense:
-```
+```text
 x := anyPromise(); x.value(); // async task may not have finished yet!
 x := [1, 2, 3]; x.value(); // which one??
 x := maybeAnswer(); x.value(); // might be null or error, check first!

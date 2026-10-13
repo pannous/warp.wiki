@@ -49,7 +49,8 @@ The differences being:
 * In Angle it is allowed to re-declare a variable IF the value is identical.
 * In JavaScript it is allowed to modify the values of constant variables
 * In JavaScript it is allowed to re-declare variables without let:
-```
+```text
+# Angle beside JavaScript
 const x=7
 x=7 # ok in Angle, error in JS
 

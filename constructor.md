@@ -56,5 +56,5 @@ Instead it should be moved to class functions, traits or even avoided altogether
 works perfectly fine if we have
 ```
 name is a string
-capitalized string = it.upperCase
+capitalized string = it.upper
 ```

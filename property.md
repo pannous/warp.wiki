@@ -2,7 +2,8 @@ A property is a [[field]] with get and set methods.
 
 Because functions in angle can be invoked without parenthesis, 
 properties, fields and functions are opaque to the developer, allowing for refactoring and ABI changes without breaking compatibility. Getter functions do not need a special keyword:
-```
+*Planned:* the `get` form (card property-get).
+```text
 person{ age:{date - 1996} } // is the same as
 person{ age:get{date - 1996} }
 ```

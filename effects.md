@@ -59,11 +59,13 @@ Reading a variable declared `global` at the main level (or reading a free variab
 global y = 1
 f() := y * 2
 effects of f   // State
-
+```
+```warp
 y = 3
 def z(){ global y; y * y }
 effects of z   // State
-
+```
+```warp
 y = 1
 f() := y * 2
 effects of f   // Pure — y is a constant free variable, not global

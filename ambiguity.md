@@ -103,7 +103,7 @@ sets c to 0 or 1 because and binds stronger than assignment!!
 In [lambda](closures) expression, the `it` keyword refers to the first (implicit argument), otherwise it refers
 to [[self]] or the last [[result]], which can be very ambivalent:
 
-```
+```text
 twice=it*2 # ok, [interpret](evaluation) immediately?
 twice:it*2 # may interpret to anything later
 twice:=it*2 # ok, implicit argument for function 'twice'
@@ -150,14 +150,14 @@ Broadcasting applies to functions but not to basic operators:
 
 Because √ and ^ lack graphical [[grouping]] or closure in text, their usage is ambivalent:
 
-```
+```text
 
 √1+2 ≠ √(1+2)
 2^x+1 ≠ 2^(x+1)
 
 ```
 
-The default is that they are strongly [[binding]] (high precedence), but a warning shall be emitted!
+The default is that they are strongly [[binding]] (high precedence), but a warning shall be emitted! *Planned:* the warning (card root-power-warning).
 
 ### [[similar]] operators
 
@@ -177,7 +177,7 @@ BUT 2 km??
 Can wasp solve the problem of recognizing mutating functions vs pure functions?
 The problem: it is a priority not known whether a method modifies the object or returns and new object.
 
-```
+```text
 "abc".upper()
 [1,2,3].append(4)
 ```

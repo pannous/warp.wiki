@@ -18,7 +18,7 @@ The javascript closures notation x => x*x is beautiful but a bit hard to type
 block with the implicit parameter `it`: `map [1 2 3] {it*it}`; a named function works too: `map [1 2 3] square`.
 
 potential alternative syntax for closures:
-```
+```text
 map [1 2 3] x:x*x
 map [1 2 3] x::x*x
 map [1 2 3] x=>x*x

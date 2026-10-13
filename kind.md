@@ -1,6 +1,6 @@
 Each [[node]] has one of the following internal types (called **kind** to distinguish it from the external object type) :
 
-```
+```cpp
 enum Type {
 // plurals because of namespace clash
 	// TODO add subtypes of Class:Node Variable:Node etc ^^^

@@ -6,6 +6,8 @@ it runs. Anything annotated (`x: int`, field types, `implements`, a declared par
 enforces. `warp --strict` turns warnings into errors ([[strict]], [[warning]]).
 
 ```warp
+class Shape{name}
+class Circle extends Shape{r:int}
 s = Circle("a", 2); s.r          // lax: works
 s: Shape = Circle("a", 2); s.r   // strict: compile error, Shape has no field r
 ```

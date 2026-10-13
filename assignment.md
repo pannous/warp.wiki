@@ -1,5 +1,6 @@
 The three binding operators differ in *when* the right side is evaluated (vocabulary and specification: [[charged]]):
-```
+```text
+# three ways to bind x, one per line
 x = y*y     # a value: evaluated now
 x := y*y    # charged: evaluated at every use (`x be y*y` is the same)
 x : y*y     # uncharged: the block y*y, evaluated by x!

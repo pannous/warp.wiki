@@ -94,13 +94,5 @@ meet(Dog(), Dog()) # meet(Dog, Dog) is ambiguous: meet(Dog, Animal) and meet(Ani
 A method named like a field keeps both: `b.size` reads the field, `b.size()` and `size(b)` call the method, and the
 definition warns about the double meaning.
 
-Every argument counts, not only the first (multiple dispatch, as in Julia): the method that fits all arguments best wins.
-```
-collide(a:Ship, b:Rock) := "ship hits rock"
-collide(a:Rock, b:Ship) := "rock hits ship"
-collide(Ship(1), Rock(2))    # ship hits rock
-```
-
-When no method fits, or two fit equally well, the error names the methods and the definition that would settle it.
 The standard functions of lists, maps and texts (`unique`, `take`, `merge`, `words`…) need no `use`, called either way.
 See [[polymorphism]] and samples/dispatch.warp.

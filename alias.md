@@ -39,8 +39,8 @@ alias i32u => u32
 # aliases.wasp
 
 #operator alias are important for unicode :
-The following shall be mapped early to minus early in parsing:
-```
+The following shall be mapped early to minus early in parsing (done: `5 – 3` is 2):
+```text
 0x2010  8208    HYPHEN  ‐
 0x2011  8209    NON-BREAKING HYPHEN ‑
 0x2012  8210    FIGURE DASH ‒

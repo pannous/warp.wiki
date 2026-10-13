@@ -6,7 +6,10 @@ square [1 2 3] == [1 4 9]
 square [a:1 b:2 c:3] == [a:1 b:4 c:9]
 
 square.([1 2 3]) // julia style
+```
 
+```text
+# a sketch, not run
 delete file = run `rm $file.name`
 delete all files in ls /   # 🧐
 ```
@@ -50,12 +53,12 @@ Broadcasting applies to functions but not to basic operators:
 ```
 
 In these cases one does have to use the keywords [[map]] or [[each]] or wrap the operator into it a [[closure]]:
+```warp
+map [1,2,3] {it+1}         // [2 3 4]
+for x in [1,2,3] { print x+1 }
 ```
 
-map [1,2,3] {it+1} each [1,2,3] {it+1}
-[1,2,3] {++} // dodgy
-
-```
+`[1,2,3] {++}` is refused: an operator without operands is no function.
 
 MAYBE we adopt ruby style symbols for function pointers too:
 map [1,2,3] :++

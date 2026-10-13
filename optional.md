@@ -1,10 +1,11 @@
 optional [[types]] and [[schemes]]
 
 To avoid null errors Angle offers the swift way
-```
+```text
+# one field per line, written different ways (date? is planned: card optional-date-type)
 class car{
- name:string // default
- name:string! // required 
+ name:string // required: a missing field is an error
+ name:string! // required, said explicitly
  year:date? //optional
  year?:date //optional flow syntax
  ?year:date //ternary syntax conflict 

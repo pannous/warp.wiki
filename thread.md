@@ -34,8 +34,8 @@ https://news.ycombinator.com/item?id=28657358
 
 The parallel let comes from [Bend](https://github.com/bendlang/bend) 2 (HigherOrderCO, Victor Taelin):
 
-```warp
-a b = sum(d - 1) sum(d - 1)
+```text
+a b = sum(d - 1) sum(d - 1)   # Bend
 ```
 
 The parallel let is written without `let`: names on the left, as many calls on the right. `let a b = …` is not it:

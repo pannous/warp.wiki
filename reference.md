@@ -46,7 +46,8 @@ One needs to distinguish between changing the reference and changing the value o
 
 In angle this might be achieved with special keywords `reference` or `value` or `inout`:
 
-```
+*Planned:* (card reference-value-of)
+```text
 peter=person#2
 peter=person#3 // changing reference
 value of peter=James // now person#3 is charged to James (following reference)

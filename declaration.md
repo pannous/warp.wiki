@@ -15,5 +15,5 @@ func: ['ƒ', function, fun, fn, def, defn, define /*!?!*/, to… ]
 
 ```
 func fibonacci:
-     it < 2 ? 1 : fib(it-1) + fib it - 2
+     if it < 2 then 1 else fibonacci(it-1) + fibonacci(it - 2)
 ```

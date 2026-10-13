@@ -119,7 +119,7 @@ Similar to c# 10 namespaces, per file classes can be declared as declarations to
 namespace test; //applies to the whole file
 class Foo; //applies to the whole file
 int bar (){ 42 }
-...
+// …
 int boom (){ -1 } // declares test.Foo.boom
 ```
 
@@ -167,7 +167,8 @@ all aligning to 64 bits in the form of [[smart pointer]]s:
 Adding children to primitive types is allowed yet usually discouraged.
 Since mostly primitive are held by [[reference]]s (in [[variable]] [[pair]]s), this is a non-issue as
 properties can be added to references freely:
-```
+*Planned:* meta on plain values (card meta-on-values).
+```text
 x=4
 x.even=true // meta information
 ```  
@@ -237,8 +238,8 @@ via multi-[[dispatch]]:
 ```wasp
 class person{}
 class dog{}
-to kill a person{ "BYE!"}
-to kill a dog{ "WUF!"}
+to kill a person { "BYE!" }
+to kill a dog { "WUF!" }
 ```
 
 (`tell him` / `tell it` English forms are separate; the dispatch needs declared classes.)

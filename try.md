@@ -1,6 +1,6 @@
 The try keyword, similar to Ruby, extends the simple Java mechanism and even the advanced Swift mechanism:
 Instead of 
-```
+```swift
         guard let item = inventory[name] else {
             throw VendingMachineError.invalidSelection
         }

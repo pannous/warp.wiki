@@ -30,7 +30,8 @@ On the command line it is the same program: `warp use uniscript`.
 
 ## versions
 
-```wasp
+```text
+# one of these
 use uniscript version 1.0.0   // exactly this version
 use uniscript from 1.0        // this one or later
 use uniscript >= 1.0          // the same

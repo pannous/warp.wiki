@@ -198,7 +198,7 @@ transitively immutable.
 
 https://github.com/WebAssembly/interface-types/blob/main/proposals/interface-types/Explainer.md
 
-```
+```text
 the following abbreviations only exist in the concrete formats:
 bool ≡ (variant (case "false") (case "true"))
 string ≡ (list char)
@@ -250,7 +250,7 @@ hello: function(who: person) -> string
 
 # adapter instructions
 
-```
+```text
 rotate $n : [ Tn+1 ... T0 ] -> [ Tn ... T0 Tn+1 ]
 call_adapter $f : [ P* ] -> [ R* ]
 <it>.lift_<ct> : [ ct ] -> [ it ]
@@ -374,7 +374,7 @@ wasm-ld --shared-memory if compiled with 'atomics' or 'bulk-memory'
 
 # bulk-memory
 
-```
+```text
 table.value: copy a region from an element segment
 
 memory.value: copy a region from a data segment

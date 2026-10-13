@@ -7,7 +7,8 @@ As with [[mutability]], there are two kinds of constance:
 
 To simplify the situation, Angle offers the `final` keyword which means both:
 
-```
+```text
+# each marked line is refused
 final x = Node()
 x = 7 // error can't change variable x
 x.y=z // error can't change Node x

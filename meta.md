@@ -28,8 +28,9 @@ specific [[class]] and if this generic template type is enforced and validated.
 Any object can carry meta information next to its fields. A meta key starts with `@`:
 
 ```wasp
-@source("gps") point{x:1 y:2}    // annotation in front
-point{x:1 y:2 @source:"gps"}     // the same, written inside the literal
+class point{x:int y:int}
+p = @source("gps") point{x:1 y:2}    // annotation in front
+p = point{x:1 y:2 @source:"gps"}     // the same, written inside the literal
 p.@source                        // read: "gps"
 p.@source = "manual"             // write
 p@source                         // glued read, in code only
@@ -37,7 +38,7 @@ p["@source"]                     // read by name
 ```
 
 A meta key is never a field: `#p` does not count it, `==` ignores it, and the strict construction of a declared
-[[class]] does not validate it. It survives compilation, so `p.@source` works at runtime.
+[[class]] does not validate it. *Planned:* meta keys on data tagged with an undeclared name (card meta-tagged-data). It survives compilation, so `p.@source` works at runtime.
 
 In data, `@` inside a word is just text: `mail: info@pannous.com` stays the word `info@pannous.com`.
 

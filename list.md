@@ -17,11 +17,11 @@ These different enclosures have slightly different semantics:
 * [] [[pattern]]s are used for [[matching]] and [[indexing]]
 
 However, Without special context, all combinations of enclosures and groupings are identical denotations for lists:
-```
+```text
 a={1 2 3}
 b=[x,y,z]
 c=("u";"v";"w")
-d=1,2,3
+d=1,2,3   // asks: one list or three statements? (bracket it: [1,2,3])
 e=(1;2;3)
 f={
  x=1
@@ -60,9 +60,10 @@ also see ‖…‖ norm, floor and ceiling operators
 within curly braces `{}` all groupings act as column forming!
 otherwise ' ' and ',' act as row forming, whilst ';' and '\n' act as column forming!
 
-```
-x=(1 2) y={3 4} 
-x*y = 11 // 1*3+2*4
+```warp
+x=(1 2)
+y={3 4}
+x*y   // 11, 1*3+2*4
 ```
 
 All functions automatically consume lists via auto [[broadcasting]]:
@@ -74,7 +75,8 @@ square [1 2 3] == [1 4 9]
 Bare `square 1 2 3` still errors (arity); broadcasting needs a list argument — see [[broadcasting]].
 
 lists have outer operators, inner operators and element wise operators:
-```
+*Planned:* the inner `\+` and outer `/+` operators (card inner-outer-operators):
+```text
 x={1 2}
 x x = (1 2; 1 2) // outer concatenation
 x + x = (1 2 1 2)  // list concatenation
@@ -179,8 +181,8 @@ person{
 ```
 means class person has an array of type number and and array of type address as [[field]]
 
-equivalent syntax:
-```
+equivalent syntax (*planned:* `x = number[]` as an empty list and `list of numbers`, card list-type-forms):
+```text
 numbers x  // angle style
 number[] x  // c style
 x : [number]  // Swift style
@@ -196,7 +198,7 @@ x is list of numbers
 Typed arrays have Node kind `Type::arrays` and any Node [[type]].
 
 Untyped arrays and typed vectors are represented via Node kind:
-```
+```cpp
 enum Type {
     // each class can be made into a typed list / vector int => int[] :
     classe, // as Java class,  primitive int vs Node(kind==int) == boxed IntegerType.

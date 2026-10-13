@@ -6,7 +6,8 @@ Operators are usually [[pure]] meaning that they are side effects free and do no
 
 Purity can be declared or **inferred** (empty [[effects]] set = Pure; State, Eval, IO, … are not pure — see [[effects]], [[charged]] §3)
 
-```
+*Planned:* the predicates and `purely` (card purity-predicates); `effects of square` works today ([[effects]]).
+```text
 square x = x*x
 square.pure? true
 
