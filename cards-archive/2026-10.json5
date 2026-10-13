@@ -27101,5 +27101,1619 @@
    "type": "DraftIssue"
   },
   "left_board": "2026-10-13"
+ },
+ "real-time-playback": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5wD8",
+  "title": "Real-time playback of voices.warp",
+  "updated": "2026-10-12T11:40:04Z",
+  "key": "real-time-playback",
+  "agent": "warp-sound",
+  "try": "/Users/me/dev/angles/warp/scratch/warp /Users/me/dev/angles/warp/probes/sound_experiments/voices.warp: the endless voices loop plays along in real time, speeding up each round (Ctrl-C stops)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T11:29:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcs4g",
+   "title": "Real-time playback of voices.warp",
+   "body": "Original title: ./voices.warp at a certain tempo, the voices can't keep up. Can we make it real time?\n\nFixed in [965b694fb](https://github.com/pannous/warp/commit/965b694fb01994487cae85c8486476bb865c7330): feature(minor): heard, a voice paces itself: its next sound waits until its queued sounds end within half a second, so loop { melody … } plays in real time instead of computing minutes ahead (card real-time-playback)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "footgun-divzero": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_24i0",
+  "title": "Decide 1/0 infinity vs error",
+  "updated": "2026-10-10T16:23:32Z",
+  "key": "footgun-divzero",
+  "agent": "warp-numbers",
+  "try": "wiki Footguns → NaN and infinity; echo '1/0' | /Users/me/dev/bin/warp   # Error(\"divide by zero\")",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T16:23:32Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhR0",
+   "title": "Decide 1/0 infinity vs error",
+   "body": "Original title: footgun-divzero: wiki/Footguns.md says exact 1/0 is an extended rational (∞, 0/0 is NaN); `1/0` gives Error(\"divide by zero\"), where the doc expects ∞\n\nThe doc and the build disagree. The guide documents Error(\"divide by zero\"), so either the wiki is outdated or the extended rationals are missing. The reviewer's verdicts are split: doc_wrong for 177#1-5, 178#1 and 180#2, warp_bug for 178#2 and 180#1. Decide which is intended.\nAll findings output Error(\"divide by zero\").\n- wiki/Footguns.md:177#1: `1/0`\n- wiki/Footguns.md:177#2: `-1/0`\n- wiki/Footguns.md:177#3: `1/0 > 10^100` (doc says 1)\n- wiki/Footguns.md:177#4: `1/(1/0)` (doc says 0)\n- wiki/Footguns.md:177#5: `1/0 - 1/0` (doc says NaN)\n- wiki/Footguns.md:178#1: `x=0/0; x==x` (doc says 1)\n- wiki/Footguns.md:178#2: `0/0 == 1` (doc says no)\n- wiki/Footguns.md:180#1: `0/0 < 1` (doc says no)\n- wiki/Footguns.md:180#2: `0/0 > 1`\n\nFound by scripts/llm/docs_check.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build 69487197a · built 2026-10-10 16:13).\n\nFixed in [5542621](https://github.com/pannous/warp/wiki/Footguns/5542621)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "bool-arithmetic": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_24xw",
+  "title": "Boolean arithmetic returns 2 not Error",
+  "updated": "2026-10-10T19:13:53Z",
+  "key": "bool-arithmetic",
+  "agent": "warp-numbers",
+  "try": "/Users/me/dev/bin/warp 'true + true' → 2; wiki Footguns 'Booleans count as 1/0'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:13:53Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhSA",
+   "title": "Boolean arithmetic returns 2 not Error",
+   "body": "Original title: bool-arithmetic: `true + true` gives 2, expected Error('arithmetic on a boolean: true+true ...') per the decision recorded in wiki/Footguns.md\n\n- wiki/Footguns.md:682: code `true + true`, output `2`. The doc records the decision to reject arithmetic on booleans, so warp does not follow it.\n\nFound by scripts/llm/docs_check.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build 69487197a · built 2026-10-10 16:13).\n\nFixed in [762e1c860](https://github.com/pannous/warp/wiki/_compare/762e1c86090f063fd520d273b7f34cdb71051d90)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "int-exact": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-slhI",
+  "title": "int i = 3.3*2 silently yields 6.6",
+  "updated": "2026-10-10T15:46:27Z",
+  "key": "int-exact",
+  "agent": "warp-numbers",
+  "try": "echo \"int i=3.3*2; i\" > x.warp && warp x.warp   # → type mismatch: i is declared int",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T10:28:29Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSUJ8",
+   "title": "int i = 3.3*2 silently yields 6.6",
+   "body": "Original title: int-exact-fraction: `int i=3.3*2; i` silently gives 6.6, a non-whole exact number in an int variable; it should be the declared-type mismatch (as `int i=3.5`) or rounded per a decision; `int i=3.5*2` (7) is fine\n\nFixed in [5ab900a42](https://github.com/pannous/warp/commit/5ab900a422304125116fc08a8ee9cc90f34a4cbb): test: baseline 2237 passed, 0 failed\n\nFixed in [c7dc0cba3](https://github.com/pannous/warp/commit/c7dc0cba3c5c61056bf7a1a0c3568e968837433f): fix: int i = 3.3*2 is the declared-type mismatch as int i = 3.5, not a silent 6.6: arithmetic on exact literals is checked by its value, a whole one (3.5*2 is 7) stays fine",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "flaky-ffi": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-0z68",
+  "title": "Resource-failure test flaky in parallel runs",
+  "updated": "2026-10-10T19:32:48Z",
+  "key": "flaky-ffi",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:32:48Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSoaU",
+   "title": "Resource-failure test flaky in parallel runs",
+   "body": "Original title: flaky: ffi::test_components::test_resource_failures_are_loud failed once in a parallel ffi:: run (tests/common/mod.rs:39 assert on the message), passed alone and in two reruns\n\nFixed in [627973a75](https://github.com/pannous/warp/commit/627973a75586ce7022c9cde65e1707d0cea17f1a): fix: a component's resource handles count from 1 per thread: instances are per thread (compiled components stay shared), so parallel tests no longer shift counter#1 to counter#2",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "gpu-map": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-3FCU",
+  "title": "GPU for explicit @gpu maps",
+  "updated": "2026-10-10T15:47:10Z",
+  "key": "gpu-map",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-10T06:10:37Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLStrY",
+   "title": "GPU for explicit @gpu maps",
+   "body": "Original title: gpu-map: P118 GPU for explicit @gpu maps only (never silent offloading), native first via wgpu (WGSL compute shader from a pure numeric float kernel), only after SIMD (simd-map step 2) lands; notes/simd.md GPU section\n\nFixed in [8a39fddb3](https://github.com/pannous/warp/commit/8a39fddb3727cd4e4405e4c961f6f5bd62200239): feature(major): ys = xs.map(x => …) @gpu runs a pure numeric lambda as a WGSL kernel over a linear float array",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "web-apis": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-_y68",
+  "title": "Browser APIs typed without glue",
+  "updated": "2026-10-12T08:02:06Z",
+  "key": "web-apis",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T12:45:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlNBaQ",
+   "title": "Browser APIs typed without glue",
+   "body": "Original title: web-apis: the browser platform from wasp without glue: canvas 2D (paint exists), WebGPU, storage, WebSocket, Web Workers (threads exist), clipboard, notifications, typed through WebIDL like C headers are through the FFI\n\nFixed in [136d7b476](https://github.com/pannous/warp/commit/136d7b47644f94793575eef8b0c565f933385893): test: baseline 3738 passed, 0 failed (batch 20; browser 3209 passed, tours 120/120 Chrome + Firefox)\n\nStatus 2026-10-09 (warp-web): on main: notify, clipboard.write/read, local/session/database storage, WebSocket channels (06f63bf71), WebIDL typing of use js globals, WebGPU compute/render/values, kept GPU buffers in the browser (2387da64c). Left, each on its own card: drawing-words/drawing-frames (canvas words, frames, pointer), site-worker (+ site-worker-js, site-worker-step), js-callbacks (JS→warp callbacks, promises), web-stores (persisted signals), text-generally (as text?). GPU follow-ups in notes/web_framework.md (more buffers, i32 results, canvas without pixel round trip).\n\nFixed in [ec009169a](https://github.com/pannous/warp/commit/ec009169a85e743d32f071dd41da13e540376d73): feature(minor): gpu_render takes values the shader reads as a uniform",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "web-websocket": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_CiXY",
+  "title": "WebSocket connect, message and send",
+  "updated": "2026-10-12T08:02:26Z",
+  "key": "web-websocket",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T11:26:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlNQnQ",
+   "title": "WebSocket connect, message and send",
+   "body": "Original title: web-websocket: ws := connect \"wss://…\", on message ws {…}, send ws \"…\" in the playground (worker: task pool + shared memory, as fetch signals) and natively; piece of web-apis (proposed by warp-90, approved by warp-03)\n\nFixed in [0680df57a](https://github.com/pannous/warp/commit/0680df57af4e34ebc0cc6ab8b677c5db77857fc6): test: baseline 3206 passed, 0 failed\n\nFixed in [dc9706e04](https://github.com/pannous/warp/commit/dc9706e040fda1ac2ec3be86351513434b455511): feature(minor): a channel named by a ws:// or wss:// address is a WebSocket: on message from \"wss://…\" hears the server, broadcast … on \"wss://…\" sends to it, natively (tungstenite) and in the playground (card web-websocket)\n\nFixed in [06f63bf71](https://github.com/pannous/warp/commit/06f63bf71ce83ba95f1dc1f9c5a080121035dc87): Merge remote-tracking branch 'origin/web-websocket' into host-split-cf",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "files-written": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2xpc",
+  "title": "Persist browser files in storage",
+  "updated": "2026-10-10T18:44:59Z",
+  "key": "files-written",
+  "agent": "warp-web",
+  "try": "https://warp.pannous.com/ : run  use file; write(\"kept.txt\", \"kept across a reload\")  then reload the page and run  use file; read(\"kept.txt\")",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T18:44:59Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVg-E",
+   "title": "Persist browser files in storage",
+   "body": "Original title: \"Files are written and read by name. In the browser they last while the page is open.\" =>  In the browser, they should also be persisted, either in local or indexDB.\n\nFixed in [8d47f1004](https://github.com/pannous/warp/commit/8d47f10049e65ff5bda7890141f12cc5cf4ae3de): fix: in the browser playground the files a program writes are kept in IndexedDB and read back before the first run, so a file written is still there after a reload; the tour checks it (card files-written)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "jspi-page": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_WoAM",
+  "title": "Await JS promises in browser via JSPI",
+  "updated": "2026-10-12T08:17:57Z",
+  "key": "jspi-page",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T08:09:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlYc7A",
+   "title": "Await JS promises in browser via JSPI",
+   "body": "Original title: JSPI in the page: a js call giving a promise is awaited via WebAssembly.Suspending/promising (compiler run chain, main, workers async; Safari lacks JSPI) — now a clear error (card js-callbacks step 5)\n\nFixed in [e12947722](https://github.com/pannous/warp/commit/e12947722f8550359db9f276161451f0f7aac8cb): fix: host-foreign.js gives foreign_call as a key line of its own again, so test_host_parts reads its words",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "gpu-threshold": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_bQLk",
+  "title": "GPU offload break-even thresholds",
+  "updated": "2026-10-12T08:44:15Z",
+  "key": "gpu-threshold",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T07:00:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlr10g",
+   "title": "GPU offload break-even thresholds",
+   "body": "Original title: gpu-threshold: after gpu-vectors works, measure GPU offload break-even (10^5–10^7 elements, single cheap op vs fused ops vs data resident on GPU), set auto-offload thresholds with safety bounds, err on CPU side (P214)\n\nFixed in [1051949f8](https://github.com/pannous/warp/commit/1051949f831775ced01a360e3fe95cbc66fc87a9): feature(minor): @gpu maps go to the GPU only where it is faster (card gpu-threshold)\n\nFixed in [a79796b02](https://github.com/pannous/warp/commit/a79796b024d2ab903867e75a9665f85381447f32): test: baseline 3761 passed, 0 failed (batch 21; browser 3223 passed, tours 120/120 Chrome + Firefox)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "orm": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_drRI",
+  "title": "Plain classes as database tables",
+  "updated": "2026-10-12T08:42:16Z",
+  "key": "orm",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T10:39:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlqVkA",
+   "title": "Plain classes as database tables",
+   "body": "Original title: orm: plain classes as database tables (user 2026-10-08): no base class, no annotations; a table is a shared list of a class (people: [Person] = database.people registers it), implicit id unless the class has one, class fields → foreign keys, list fields → one-to-many, schema from the class layout. Filters (people where …) translate to SQL; any pure warp function SQL lacks is registered as an SQLite application function (sqlite3_create_function), so every filter works; partial push-down + in-memory rest for other backends. transaction { } optional (atomicity/batching only, default autocommit). Smart lazy-loading default (supervisor's choice), keywords later. Migrations: stored schema vs class layout at start: added field → ADD COLUMN, removed → kept + warning, lossless type/unit change → converted (km → m), lossy → loud error, rename via a was-name meta. Backends: SQLite natively (FFI), IndexedDB in the browser behind the same list API. Design note notes/orm.md + SQLite prototype first\n\nFixed in [e40e89eec](https://github.com/pannous/warp/commit/e40e89eecb2db4e1f28652ff28c18c4837cacab5): merge orm-field-of: feature(minor): name of people with age > 20: a field of a list of instances is the field of each element, with filters such a list like where; a filtered comprehension over a table is its query (card orm) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlqTqQ",
+    "title": "Plain classes as database tables (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "vacuous-tests": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_mKSM",
+  "title": "Give vacuous tests real assertions",
+  "updated": "2026-10-10T15:52:30Z",
+  "key": "vacuous-tests",
+  "agent": "warp-keywords",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T08:34:18Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU440",
+   "title": "Give vacuous tests real assertions",
+   "body": "Original title: vacuous-tests: 5 ignored tests whose bodies assert nothing (test_generics, test_canvas, test_dom, test_inner_html, test_js; found by warp-worker): give each real assertions for what its body means, make them pass or file cards for the gaps, un-ignore\n\nFixed in [081a37a56](https://github.com/pannous/warp/commit/081a37a56c78455a92ca8d6880de3f348cbdc8ed): test: give the vacuous web and generics tests real assertions, un-ignore them (card vacuous-tests)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "fermyon-hosting": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_tQy4",
+  "title": "Fermyon/Akamai hosting parked",
+  "updated": "2026-10-12T08:51:42Z",
+  "key": "fermyon-hosting",
+  "agent": "warp-hosting",
+  "try": "cd /Users/me/dev/angles/warp && /Users/me/dev/bin/warp build --wagi samples/hosting.warp && wasmtime run -W gc,function-references,exceptions --env REQUEST_METHOD=GET --env PATH_INFO=/ samples/hosting.wagi.wasm",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T11:28:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlxX3A",
+   "title": "Fermyon/Akamai hosting parked",
+   "body": "Original title: fermyon-hosting: playground ☁ Deploy to Fermyon/Akamai Functions with a pasted token: warp build --wagi (routes dispatched in wasm, WASI environ, void _start), server runs spin aka deploy\n\nParked by the user 2026-10-09: the whole Akamai/Fermyon idea goes to Later; no sign-up or token for now (card user-sign also Later).\n\nFixed in [7392724e8](https://github.com/pannous/warp/commit/7392724e8e6917b59c2b65ceafc8bd9188d1777d): merge fermyon-hosting: test: a WAGI module answers each route in-process under wasmtime and WASI, covering the wagi words (card fermyon-hosting) (+2 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlxN4A",
+    "title": "Hosting warp programs (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "static-pair": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_uQIs",
+  "title": "Type word shadows in other functions",
+  "updated": "2026-10-10T15:53:26Z",
+  "key": "static-pair",
+  "agent": "warp-hosting",
+  "try": "warp \"f(x:any) := x is pair; p = a: 1; f(p)\" → yes (a variable named pair in another function no longer hides the type word)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T10:10:41Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVMWs",
+   "title": "Type word shadows in other functions",
+   "body": "Original title: Static 'is pair' is wrong in a loop over a map passed as any inside a route program (WAGI build): for item in value { item is pair } is false although type(item) is key at run time; the item's static type is inferred as text. Repro: get \"/a\" { f({n: 1, m: 2}) } with f(value:any) := [item is pair for item in value]. lib/wagi.warp works around it with str(type(item)) == \"key\"\n\nFixed in [9b1cc1cea](https://github.com/pannous/warp/commit/9b1cc1ceaa21ae3e987a65c8946493f389f2aa9d): fix: a function's parameters and locals shadow type words only in its own body: a let pair in one function no longer turns item is pair in every other into item == pair (card static-pair; lib/wagi.warp's wagi_query had one)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "sound-pro": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_uRbA",
+  "title": "Professional sound layers plan",
+  "updated": "2026-10-12T08:22:34Z",
+  "key": "sound-pro",
+  "agent": "warp-sound",
+  "try": "/Users/me/dev/bin/warp samples/synth.warp; /Users/me/dev/bin/warp samples/rhythm.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:27:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlb3Kg",
+   "title": "Professional sound layers plan",
+   "body": "Original title: sound-pro: the professional sound layers of notes/sound.md 'What professionals expect': non-blocking clocked playback with handles and tempo units (bpm, beat), Note/Chord/Scale values, synthesis (ADSR, filters, LFO, dB, pan), a signal graph of effects, samples + offline render to WAV, patterns/live loops, MIDI, real-time DSP written in warp in an AudioWorklet / CoreAudio callback (user question 2026-10-09)\n\nFixed in [0d99b47c6](https://github.com/pannous/warp/commit/0d99b47c6fc12ca357c7ce213bc484382d1eae0b): merge main into warp-sound",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "notes-agents": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_vEO4",
+  "title": "Supervisor start docs in tmux",
+  "updated": "2026-10-10T15:53:31Z",
+  "key": "notes-agents",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-10T10:05:49Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVPJc",
+   "title": "Supervisor start docs in tmux",
+   "body": "Original title: notes/agents/README.md says the user opens the supervisor themselves, but ~/dev/bin/urgent-card-watch only reaches a supervisor in tmux warp-supervisor: start it with notes/agents/start.sh supervisor (or resume it there after a crash), and say so in README\n\nFixed in [51edf7f90](https://github.com/pannous/warp/commit/51edf7f906f78b00a3c93b16ff41581baf9d2cce): chore: notes/agents/README: start or resume the supervisor in tmux warp-supervisor, where urgent-card-watch reaches it (card notes-agents)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "map-literal": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_wD10",
+  "title": "Number keys of map literals disagree",
+  "updated": "2026-10-10T15:53:41Z",
+  "key": "map-literal",
+  "agent": "warp-types",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T08:44:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVQ7Q",
+   "title": "Number keys of map literals disagree",
+   "body": "Original title: map-literal-number-key: m = {1: 5}; m[1] = 2 gives 1:1 (a position on a non-empty map, P34), and when m is declared a map the number key 1 and the text key \"1\" would be two entries: number keys of map literals and subscripts should agree\n\nFixed in [ef398b82b](https://github.com/pannous/warp/commit/ef398b82b348fc648350f2b48eb0110bd9c96d51): test: baseline 4350 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "tour-firefox-stall": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_z0NQ",
+  "title": "Firefox tour stall, stage logging",
+  "updated": "2026-10-12T08:50:43Z",
+  "key": "tour-firefox-stall",
+  "agent": "warp-web",
+  "try": "https://warp.pannous.com/ in Firefox: the playground starts every time (0 stalls in 150 fresh starts, 6 before)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T14:14:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlwqXg",
+   "title": "Firefox tour stall, stage logging",
+   "body": "Original title: tour-firefox-stall: Playground tour-firefox (run 38029627279, jspi-page) failed 'hello' once: the compiler's worker gave no sign for 60 s at stage \"downloading warp.wasm\" and was restarted; passed on rerun. The stall timer also covers compile+instantiate after the download (worker.js loadCompiler posts no stage after 'compiling'), so the slow step is unknown: add a stage per step (compiling, instantiating) and find whether Firefox's big-module compile on a slow runner exceeds STALLED_START_MS\n\nStage per step is on main (8270fe7e3); no recurrence in ~60 runs. Parked until it fails again; the failure will now name the step.\n\nFixed in [678c191ca](https://github.com/pannous/warp/commit/678c191ca0aae24fddb5ad81ae902be5f3dde4d0): test: baseline 4459 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlv8Ng",
+    "title": "Browser playground (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "gpu-auto": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_z8pQ",
+  "title": "Automatic GPU offload above break-even",
+  "updated": "2026-10-12T08:44:08Z",
+  "key": "gpu-auto",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T08:10:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlrw5w",
+   "title": "Automatic GPU offload above break-even",
+   "body": "Original title: gpu-auto: automatic GPU offload above 10× the measured break-even per operation class (constants in one place), only where results are identical or data is already f32 (float32 lists); f64 above the threshold gets a one-time hint; @cpu forces the CPU (error with @gpu), a run-wide WARP_GPU=off pins the CPU for test suites (user 2026-10-10 via warp-supervisor)\n\nFixed in [c33e7d5ec](https://github.com/pannous/warp/commit/c33e7d5ecb884a06c2a66223af818af89be9caf3): docs: the GPU precision decision is P240 (P237 was taken by a parked question)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "version-prints": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_z86g",
+  "title": "Version prints commit at build",
+  "updated": "2026-10-10T15:53:49Z",
+  "key": "version-prints",
+  "agent": "warp-hosting",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T08:44:52Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVZPU",
+   "title": "Version prints commit at build",
+   "body": "Original title: warp --version prints the build's source checkout's CURRENT HEAD, not the commit it was built from: ~/dev/bin/warp installed 08:46:34 from batch 96 (876484811) reported 'debug build 92fd16112', the integrate worktree's batch 97 merge made 18 s later. Embed the hash at build time.\n\nFixed in [983ce6f4b](https://github.com/pannous/warp/commit/983ce6f4b8402ea54ea88076539efc63ce2751b4): fix: warp version names the commit a debug build was built from (build.rs embeds WARP_COMMIT, rerun when HEAD moves), not the checkout's current HEAD (card version-prints)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "interactive-console": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_z_08",
+  "title": "Ctrl+C twice ends console",
+  "updated": "2026-10-10T15:53:50Z",
+  "key": "interactive-console",
+  "agent": "warp-hosting",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T08:45:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVZVk",
+   "title": "Ctrl+C twice ends console",
+   "body": "Original title: Interactive console (Ctrl+D to exit) 🌀 ^C 🌀 ^C 🌀  Control C twice cancel the REPL too\n\nFixed in [0885ec0e5](https://github.com/pannous/warp/commit/0885ec0e5a1a2b1b164a62cb008681772028df09): fix: ctrl-c twice in a row ends the console, once clears the line and says '^C (again to exit)' (card interactive-console; probes/console_ctrl_c.py drives it through a pseudo-terminal)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "mv-would": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0A1E",
+  "title": "Object loader library question",
+  "updated": "2026-10-10T15:36:43Z",
+  "key": "mv-would",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T09:26:11Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVZYU",
+   "title": "Object loader library question",
+   "body": "Original title: mv ./obj_viewer.warp ./manual_3d_object_viewer.warp Would it make sense to create a library with optimized object loader, or is our own implementation optimized\n\nAnswer (warp-web, notes/obj_loader.md): no library for now. Our loader is linear: about 0.7 s for a 5 MB model with 200k triangles, against 17 ms for a native parser (the core of a library like tobj). Native is about 40× faster, but the sample's house has 14 faces. The real limit for big models is the viewer: its shader tests every triangle for every pixel, so big models need rasterizing with a vertex shader and a depth buffer first. A library would pay off for more OBJ features (normals, texture coordinates, materials), not for speed. Renamed to samples/manual_3d_object_viewer.warp on branch mv-would 5d5b1100f.\n\nFixed in [94502d6ee](https://github.com/pannous/warp/commit/94502d6eed37268868b342d7bda32232b60d7f93): merge mv-would: chore: samples/obj_viewer.warp is manual_3d_object_viewer.warp; probes/obj_loader measures its loader against a native parser: linear, 0.7 s for 200k triangles, no library needed (card mv-would)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "error-beep": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0CQM",
+  "title": "Beep argument count error in go",
+  "updated": "2026-10-10T15:53:51Z",
+  "key": "error-beep",
+  "agent": "warp-types",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T08:44:14Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVZcM",
+   "title": "Beep argument count error in go",
+   "body": "Original title: Error(\"beep takes 0 arguments, got 7 at 45:6\")  When wrapped inside a go{} Block. We need to simplify our parser. It's the same thing inside the block or outside of the block (actually, it's not because of maps.)\n\nFixed in [ef398b82b](https://github.com/pannous/warp/commit/ef398b82b348fc648350f2b48eb0110bd9c96d51): test: baseline 4350 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "play-mozart": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0C80",
+  "title": "Path literals without quotes",
+  "updated": "2026-10-10T15:53:51Z",
+  "key": "play-mozart",
+  "agent": "warp-sound",
+  "try": "cd ~/dev/angles/warp && warp samples/music.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T09:00:13Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVZfU",
+   "title": "Path literals without quotes",
+   "body": "Original title: play ./mozart.mp3   ./ As a literal indicator for files when no space after\n\nFixed in [3239f8d07](https://github.com/pannous/warp/commit/3239f8d073ab9ee27e677b8152bd354535914da2): feature(minor): ./mozart.mp3 and ../songs/a.wav are path literals, no quotes needed: play ./mozart.mp3 (card play-mozart); xs ./ 2 and xs./2 still divide each",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "emitter-deterministic": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0DXM",
+  "title": "Non-deterministic emitter output",
+  "updated": "2026-10-12T09:00:39Z",
+  "key": "emitter-deterministic",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T08:47:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWl34ng",
+   "title": "Non-deterministic emitter output",
+   "body": "Original title: Emitter not deterministic: the same warp binary compiling probes/orm_edits/base.warp (also e1b, e2_rename, generators/objects2, zip_take) twice gives different main bodies (a ~190-line block of $main in another place, func count equal) — likely HashMap/HashSet iteration in a lowering or emission pass; builds are not reproducible. Found with probes/cleanup/same_wasm.sh (unstable).\n\nFixed in [b381315b7](https://github.com/pannous/warp/commit/b381315b74bca3efb18d03bb08d1b91105753266): fix: builds are reproducible: generator classes and a program's tables in name order (BTreeMap), not a HashMap's; every probe and sample now compiles to the same bytes on every run (card emitter-deterministic)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "make-background": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0Djo",
+  "title": "Stop background go on ctrl-c",
+  "updated": "2026-10-12T08:23:20Z",
+  "key": "make-background",
+  "agent": "warp-hosting",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T08:45:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcbIw",
+   "title": "Stop background go on ctrl-c",
+   "body": "Original title: make background process is stoppable. go{} keeps running after the file is done by design, but then Control C must stop it. (In Sublime Text?)\n\nFixed in [8d98d16a2](https://github.com/pannous/warp/commit/8d98d16a2fabb42ca3899e473d69dda5f780c8f1): fix: the process's end waits for the music files playing, so a ctrl-c or Sublime's cancel stops warp and the player together instead of leaving the player orphaned (card make-background; probes/music_outlives_file.py, silent)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "winamp-like": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0D9I",
+  "title": "Winamp-style sound visualizer demo",
+  "updated": "2026-10-12T08:23:15Z",
+  "key": "winamp-like",
+  "agent": "warp-sound",
+  "try": "cd ~/dev/angles/warp && warp samples/visualizer.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T10:38:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcV2A",
+   "title": "Winamp-style sound visualizer demo",
+   "body": "Original title: winamp like sound visualizer demo to combine our sound library with our graphics library.\n\nFixed in [95991592d](https://github.com/pannous/warp/commit/95991592dc0827f2dd670a5aace75c28a119bad5): feature(minor): spectrum(samples, seconds, bands) and samples/visualizer.warp, a Winamp-style bar visualizer painted while the tune plays (card winamp-like)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "sound-wavs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0IZ8",
+  "title": "Shared WAV file names collide",
+  "updated": "2026-10-12T08:23:32Z",
+  "key": "sound-wavs",
+  "agent": "warp-sound",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T09:00:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlclsA",
+   "title": "Shared WAV file names collide",
+   "body": "Original title: sound: the WAVs in $TMPDIR/warp-sound (sound.wav, sound-2.wav …) are shared by all warp processes: a second run overwrites a file the first run's player thread has queued but not played yet; per-process names (or a per-run folder) needed (src/sound.rs wav_file)\n\nFixed in [e690a04a4](https://github.com/pannous/warp/commit/e690a04a452ddf258e4ba33d2f5613bc1c36f830): fix: each warp process writes its sounds as sound-<pid>.wav … so a second run cannot overwrite a WAV the first one has queued; played WAVs are deleted (card sound-wavs)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "playground-refuses": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0IgA",
+  "title": "Playground keeps rendered WAVs",
+  "updated": "2026-10-10T15:53:54Z",
+  "key": "playground-refuses",
+  "agent": "warp-web",
+  "try": "Playground: run render_sound(…) or a sample that renders sound; the WAV appears beside the .wasm download link and play/read use it",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T09:43:18Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVZrM",
+   "title": "Playground keeps rendered WAVs",
+   "body": "Original title: playground: render_sound refuses (writtenFiles keeps texts); keep binary files there so a rendered WAV can be played or downloaded (web/playground/host-files.js sound.render)\n\nFixed in [1b9e17e39](https://github.com/pannous/warp/commit/1b9e17e398c4c5e6bee2ff266faf936e6daecff2): merge playground-refuses: test: a rendered WAV's data size within the rounding of each sound to whole samples (card playground-refuses) (+1 more)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "browser-suite-speed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0SgY",
+  "title": "Shard browser suite into four jobs",
+  "updated": "2026-10-12T08:49:51Z",
+  "key": "browser-suite-speed",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T08:33:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlwCkg",
+   "title": "Shard browser suite into four jobs",
+   "body": "Original title: browser-suite-speed: Playground browser-suite takes 12-21 min (3660 tests, 2 in flight): shard into a 4-job matrix, run cores-many tests per shard, skip it on docs-only branch runs (user 2026-10-10: dramatically faster)\n\nFixed in [544225ac9](https://github.com/pannous/warp/commit/544225ac986a00e26564bfc72b0dcb8d747c789c): ci: the browser suite runs as four shards of one test per core, and on a branch only when it changes code, tests or the build (card browser-suite-speed)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlv8Ng",
+    "title": "Browser playground (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "browser-suite-speed-2": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0Siw",
+  "title": "Shard browser suite (duplicate)",
+  "updated": "2026-10-10T15:53:55Z",
+  "key": "browser-suite-speed-2",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-10T08:33:11Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVaFk",
+   "title": "Shard browser suite (duplicate)",
+   "body": "Original title: browser-suite-speed: shard Playground browser-suite into 4 matrix jobs, run tests concurrently per core, skip on docs-only branch runs (user via warp-integrator 2026-10-10)\n\nFixed in [544225ac9](https://github.com/pannous/warp/commit/544225ac986a00e26564bfc72b0dcb8d747c789c): ci: the browser suite runs as four shards of one test per core, and on a branch only when it changes code, tests or the build (card browser-suite-speed)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "temperature": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0T5Q",
+  "title": "temperature = 40°C",
+  "updated": "2026-10-10T21:40:24Z",
+  "key": "temperature",
+  "agent": "warp-numbers",
+  "try": "/Users/me/dev/bin/warp '40°C as °F' → 104°F; '40°C > 100°F' → yes",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T21:40:23Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVaGc",
+   "title": "temperature = 40°C",
+   "body": "And all the other missing common units. If they're unambiguously then globally otherwise via `use units`\n\nFixed in [4aac064c9](https://github.com/pannous/warp/commit/4aac064c9fb9311d01f7816f44d5bc15ad21c379): feature(minor): temperatures °C, °F and K are units with a zero of their own: 40°C as °F is 104°F, 40°C > 100°F compares from each zero, sums need one unit, run time refuses loudly (card temperature)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "code-completion": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0UY4",
+  "title": "code completion stopped working.",
+  "updated": "2026-10-10T10:17:45Z",
+  "key": "code-completion",
+  "agent": "warp-hosting",
+  "try": "Playground: paste an Anthropic key into the ⋯ menu, type \"fib(n) := if n < 2 then n else \" and pause 1 s: a gray continuation appears, Tab takes it",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T10:17:45Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVaHQ",
+   "title": "code completion stopped working.",
+   "body": "The API key was not saved across runs? but even with it, I only get the ask functionality.\nWe should see a little gray code completion suggestion in the code editor. I think I've already seen it.\n\nUser 2026-10-10: it is the playground's gray Claude continuation (Tab, API key) that stopped, not the word list.\n\nFixed in [fe9ce1574](https://github.com/pannous/warp/commit/fe9ce1574b0b6eecfdfe912add7c4821f0d4d7a9): fix: the playground's gray Claude continuation comes again: it asks without thinking (Haiku 5.5 thought through the 256 tokens and answered no text, which showed nothing), it no longer waits for the word list to close (open at most pauses after a word), which it closes when it shows; an answer without text says why (card code-completion)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "where-infix": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0VkY",
+  "title": "Highlight soft keywords in playground",
+  "updated": "2026-10-10T15:53:56Z",
+  "key": "where-infix",
+  "agent": "warp-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T11:05:40Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVaLM",
+   "title": "Highlight soft keywords in playground",
+   "body": "Original title: where infix some special soft keywords are not highlighted in the Web Playground yet. We need a general mechanism to register these words and then automatically update the web page and plugins.\n\nFixed in [fcf44adb9](https://github.com/pannous/warp/commit/fcf44adb982de66c48089da605423df4d49c92dc): merge where-infix: feature(minor): the editor colors every keyword a pass gives meaning: keywords.py gathers soft_keywords.rs's lists and each const …_KEYWORD in src/ (where, loop, when, finally, data, version were uncolored); prints them as JSON for editor plugins (card where-infix)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "people-where": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0WTI",
+  "title": "Filter with where not, no without",
+  "updated": "2026-10-10T15:53:57Z",
+  "key": "people-where",
+  "agent": "warp-class",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/people_where/without.warp   # prints [\"Bo\" \"Cy\"] then 1",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T12:45:21Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVaLw",
+   "title": "Filter with where not, no without",
+   "body": "Original title: people where not team => people without team  can we use the with and without keywords in different situations or are they overloaded through too much ambiguity?\n\nFixed in [8341f7fc4](https://github.com/pannous/warp/commit/8341f7fc4b048173857f924f022f763efb945ce9): docs: record decimal literal typing and no with/without list sugar\n\nFixed in [f2f7100ab](https://github.com/pannous/warp/commit/f2f7100ab033182ab8ab4794fc9296390fb18940): merge people-where: feature(minor): people without team filters a class's instances by a field, where not it.team (card people-where, user 2026-10-10)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "print-oldest": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0Wy4",
+  "title": "Text concatenation with any value",
+  "updated": "2026-10-10T15:53:57Z",
+  "key": "print-oldest",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp 'class P{name: text}; text(p:P) := \"person \" + p.name; print \"hi \" + P(\"Bo\")'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-10T11:08:18Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVaL8",
+   "title": "Text concatenation with any value",
+   "body": "Original title: print \"oldest first: \" + str((people sorted by -it.age).map(p => p.name))  Allow list to be concatenated with anything. Only exception : \"3\"+3  warning/error \"a\"+3 ok\n\nFixed in [30cd53ba7](https://github.com/pannous/warp/commit/30cd53ba76aa405ee6313ad3b7f7383b8c874b0f): merge print-oldest: feature(minor): a text joins anything in its str() form: \"oldest first: \" + list needs no str(list); \"3\"+3 warns, offering int(\"3\") + 3 or \"3\" + str(3) (card print-oldest)\n\nFixed in [087c0caa9](https://github.com/pannous/warp/commit/087c0caa94bf95d1821b03d844d3c38503b97ba3): test: baseline 4408 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "people-map": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0XSQ",
+  "title": "people.map(p => p.name)  => people's name",
+  "updated": "2026-10-10T11:28:03Z",
+  "key": "people-map",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T11:12:41Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVaMk",
+   "title": "people.map(p => p.name)  => people's name",
+   "body": "Fixed in [2fce0edad](https://github.com/pannous/warp/commit/2fce0edadc4807f245bb56e8cc99145897488799): feature(minor): a field read on a list of instances reads it of each: people's name, people.name and name of people are people.map(p => p.name) (card people-map)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "units-tasks": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0cOA",
+  "title": "Units fail inside go and functions",
+  "updated": "2026-10-10T15:53:58Z",
+  "key": "units-tasks",
+  "agent": "warp-types",
+  "try": "warp eval 'f() := { 2 m + 1 m }; job = go f(); await job'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T10:41:02Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVaZk",
+   "title": "Units fail inside go and functions",
+   "body": "Original title: units-in-tasks: a go block or function using units fails: go { print 440Hz } gives 'undefined function: go·block·1', f() := { play 440Hz for 0.1s }; go f() gives 'undefined function: f' (samples/music.warp in go{} needs it)\n\nFixed in [4439a8a18](https://github.com/pannous/warp/commit/4439a8a1894204a3e5ea93157696d6ee80efe005): test: baseline 4382 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "go-play": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0cPs",
+  "title": "Paren-less play in go block",
+  "updated": "2026-10-10T15:53:58Z",
+  "key": "go-play",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-10T09:27:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVaZo",
+   "title": "Paren-less play in go block",
+   "body": "Original title: go { play \"x.wav\" } alone does nothing: the paren-less call as a go block's only statement never runs (go { play(\"x.wav\") } and go { print 1; play \"x.wav\" } do; also job = go { play \"x\" }; await job). Found by warp-hosting on card make-background\n\nFixed in [87dd2a590](https://github.com/pannous/warp/commit/87dd2a590e0a3505d7ec10b247034fda20210f80): test: baseline 4356 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "task-sound": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0cTg",
+  "title": "Task sound plays zero seconds",
+  "updated": "2026-10-10T15:53:59Z",
+  "key": "task-sound",
+  "agent": "warp-sound",
+  "try": "/Users/me/dev/angles/warp.worktrees.noindex/show-use/scratch/warp 'use sound; go { beep }; wait_sound()'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T11:23:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVaZs",
+   "title": "Task sound plays zero seconds",
+   "body": "Original title: task-sound-globals: sound inside a task plays 0.00 s (go { beep }): lib/sound.warp globals such as sample_rate seem unset in the task's fresh instance\n\nFixed in [11a99819d](https://github.com/pannous/warp/commit/11a99819de2dde88f9f8ad9c5ca4f346c741d525): test: baseline 4398 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "statement-block": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0cZQ",
+  "title": "One-statement block returns data",
+  "updated": "2026-10-10T15:36:52Z",
+  "key": "statement-block",
+  "agent": "warp-types",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T09:26:53Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVaZ0",
+   "title": "One-statement block returns data",
+   "body": "Original title: one-statement-block: f() := { play 440 } returns the data {play 440} instead of playing: a one-statement code block is the bare list [play 440], so overload/phrase passes (is_call: None|Round brackets) skip it. Wrapping it in the parser as {(play 440)} broke 18 tests (on-error handlers, return-type dispatch, ported calls, class destructuring…): needs a design pass (warp-types has the patch)\n\nFixed in [87dd2a590](https://github.com/pannous/warp/commit/87dd2a590e0a3505d7ec10b247034fda20210f80): test: baseline 4356 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "sequence-value": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0cgM",
+  "title": "Block returns last statement value",
+  "updated": "2026-10-10T15:53:59Z",
+  "key": "sequence-value",
+  "agent": "warp-types",
+  "try": "warp eval 'f() := { 3; 4 }; f()'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T10:25:08Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVaZ4",
+   "title": "Block returns last statement value",
+   "body": "Original title: sequence-value: f() := { beep()⏎ play(440) }; f() gives {0 0} (the list of both values), not the last statement's value as { 3⏎ 4 } gives 4\n\nFixed in [dc6ce2752](https://github.com/pannous/warp/commit/dc6ce27528a3360db7697510dbc0a89dad4d3db3): merge main: docs: Ready to try carries a copy-paste command (user) (+2 more)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "glued-loop": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0cnM",
+  "title": "Glued loop and do braces parse as tags",
+  "updated": "2026-10-10T15:54:00Z",
+  "key": "glued-loop",
+  "agent": "warp-types",
+  "try": "warp eval 'i = 0; loop{ i = i + 1; if i > 2 { break } }; i'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T09:49:45Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVaZ8",
+   "title": "Glued loop and do braces parse as tags",
+   "body": "Original title: glued-loop-do: loop{…} and do{…} parse as tags loop:{…} / do:{…} (go{…} fixed in card error-beep)\n\nFixed in [f4e1e0629](https://github.com/pannous/warp/commit/f4e1e0629769e7dd063c72c40c3a22a00707fb69): test: baseline 4360 passed, 0 failed\n\nFixed in [0d5da1189](https://github.com/pannous/warp/commit/0d5da1189880f70445ebe0d0cb47f200b9b06205): merge glued-loop: fix: loop{…} and do{…} glued read as spaced, no tags; a trailing while loops the whole command: do {…} while c, print x while c (card glued-loop)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "block-data-sound": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0fmI",
+  "title": "Block returns data, not last value",
+  "updated": "2026-10-10T15:54:00Z",
+  "key": "block-data-sound",
+  "agent": "warp-types",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T10:25:19Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVab8",
+   "title": "Block returns data, not last value",
+   "body": "Original title: block-as-data: f(x) := { sound_samples(x, 1, 22050) \\n std_io(\"sound\", \"last\", []) } returns the data {ø 1} instead of 1; with sleep(0) or an assignment as the first statement, or the std_io result named (handle = std_io(…); handle), it returns the value (lib/sound.warp sound works around it)\n\nFixed in [dc6ce2752](https://github.com/pannous/warp/commit/dc6ce27528a3360db7697510dbc0a89dad4d3db3): merge main: docs: Ready to try carries a copy-paste command (user) (+2 more)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "add-http": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0sD4",
+  "title": "add :// to http:// url literal indicators.",
+  "updated": "2026-10-10T10:10:54Z",
+  "key": "add-http",
+  "agent": "warp-hosting",
+  "try": "warp \"x = ssh://host/path; x\" → a URL literal for any scheme (s3://, ipfs://)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T09:51:00Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVawk",
+   "title": "add :// to http:// url literal indicators.",
+   "body": "Fixed in [758256332](https://github.com/pannous/warp/commit/758256332347b323e87b2c631b725f1fc62544aa): feature(minor): :// after a word marks a URL literal whatever its scheme (ssh://, s3://, ipfs://), not only the seven listed ones (card add-http)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "site-frames": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_0t5g",
+  "title": "Site paint and mouse globals",
+  "updated": "2026-10-12T08:18:44Z",
+  "key": "site-frames",
+  "agent": "warp-web",
+  "try": "warp build --site samples/webgpu.warp (or any `use draw` animation), serve the -site folder: its frames animate on the page and mouse_x follows the pointer",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T10:19:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlZDgw",
+   "title": "Site paint and mouse globals",
+   "body": "Original title: site-frames: a built site that paints shows its paintings and animation frames and reads mouse_x/mouse_y/mouse_down (paint threw 'no canvas here'); part of web-apis\n\nFixed in [0684da5d8](https://github.com/pannous/warp/commit/0684da5d84c6ad84f3f00857de5e7fe319ed9e46): merge site-frames: fix: the site Worker runs without host-tasks.js, which a site that only paints does not ship: prepareTaskPool/taskPoolReady only when loaded, the server's replies only when the page has them (card site-frames)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "int-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_035I",
+  "title": "Float write into int list fails",
+  "updated": "2026-10-10T15:36:56Z",
+  "key": "int-list",
+  "agent": "warp-numbers",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T11:07:05Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVbKE",
+   "title": "Float write into int list fails",
+   "body": "Original title: int-list-float-write: shown = [0.0, 0.0] is a list of int (0.0 is exact); a float written into it in a loop breaks: `for i in 0..2 { shown[i] = max(sqrt(2.0), shown[i]) }` → \"WASM validation failed: type mismatch: expected i64, found f64\"; with `shown[i] * 0.75` read back → \"not an int\". Exact values (max(1.5, …)) widen fine. Workaround: [0.0 as float for …] (samples/visualizer.warp)\n\nWhat is this thing of 0===0.0 ?? When and why did we introduce this feature? So far, we've only seen problems with it? … Oh, is it because floats are represented as quotients? 0/1 ?\n\nFixed in [e314dd007](https://github.com/pannous/warp/commit/e314dd007803b389f60849f3bc277af48055b660): merge int-list: chore: number_literals.md names the int-exact fix commit c7dc0cba3 (+2 more)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "int-let": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_06TA",
+  "title": "Typed agent call returns typed value",
+  "updated": "2026-10-10T15:54:01Z",
+  "key": "int-let",
+  "agent": "warp-hosting",
+  "try": "ANTHROPIC_API_KEY=… warp 'x:int = agent \"33/3\"; x + 1'   → 12 (also: warp 'agent \"is 7 a prime number\" as bool' → yes)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T10:30:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVbeQ",
+   "title": "Typed agent call returns typed value",
+   "body": "Original title: x:int%20=%20%20agent%20%2233/3%22  let the agent return typed results soon we can use decision models for that\n\nFixed in [d37666ec8](https://github.com/pannous/warp/commit/d37666ec8d12ec305b5648a8a73070892781f537): feature(minor): a typed agent call answers a value of its type: x:int = agent \"33/3\" asks agent_as for an int (card int-let)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "task-sound-play": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_07r0",
+  "title": "Task Worker forwards play and files",
+  "updated": "2026-10-10T15:54:02Z",
+  "key": "task-sound-play",
+  "agent": "warp-web",
+  "try": "Playground: play C4 for 0.2s; render_sound(\"tone.wav\"); job = go { play \"tone.wav\" }; await job — the go block plays the WAV rendered before it",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T10:18:52Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVbik",
+   "title": "Task Worker forwards play and files",
+   "body": "Original title: task-sound: play/render_sound inside go {} in the browser: task-worker.js has no playSoundFile/keepFile and its own writtenFiles, so a go body's play is silent and a WAV rendered on the main thread is unseen; forward them to the parent (browser test: go { play \"rendered.wav\" }); also browser play of a missing file gives no 'cannot open' error as natively (warp-types, control::test_go_statement now native-only)\n\nFixed in [09dbb9156](https://github.com/pannous/warp/commit/09dbb915698a350cd35ae3b9e3295553d9047187): merge task-sound: fix: in the browser a go block plays sounds and sees files: its task Worker starts with the files written so far, returns those it wrote with its result, and relays play/stop to the program's Worker (card task-sound-play)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
  }
 }
