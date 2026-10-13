@@ -57,6 +57,7 @@ match response { {status: 200, data: {user: {name}}} => name; _ => "?" }   // An
 ```
 
 `{name}` binds the field to its own name, `{name: n}` to `n`, `{name: "Ann"}` requires that value.
+A unit word stays the unit: `{host: h}` compares host with the hour and warns; bind with `{host: $h}` or another name.
 
 ## Instances and enum cases
 
