@@ -1,6 +1,6 @@
 # Standard library
 
-Made by `warp help --markdown` from lib/*.warp: each module with its words, a word with the comment line above it. A module comes with `use <module>`; the prelude needs none.
+Made by `warp help --markdown` from lib/*.warp: each module with its words, a word with the comment above it. A module comes with `use <module>`; the prelude needs none.
 
 ## prelude
 
@@ -16,10 +16,11 @@ The prelude (notes/stdlib.md §8): words every program has without `use`; only t
 - `is_digit(c)`: ASCII character tests; a character compares by its code point
 - `is_alpha(c)`
 - `is_alphanumeric(c)`
-- `nearest(x, kind, limit = 0, within = 0)`: x as a fraction, by its continued fraction (src/real.rs computes it exactly for √2, π, … written in the program):
+- `is_space(c)`
+- `nearest(x, kind, limit = 0, within = 0)`: x as a fraction, by its continued fraction (src/real.rs computes it exactly for √2, π, … written in the program): `within: 1e-6` the first convergent that close, a limit the closest fraction whose denominator is at most that (Python's limit_denominator), neither the first convergent that is the same float; 0 means not given
 - `dict(pairs)`: Python's dict(pairs) (card python-stdlib): a map of [key value] pairs
 - `fromkeys(ks, value)`: Python's dict.fromkeys(ks, value) (card python-aliases): a map of each key with the one value
-- `popped_position(xs, i)`: Python's xs.pop(i) and m.pop(k) (card python-aliases, declaration_lowering removed_key): the element at the 0-based
+- `popped_position(xs, i)`: Python's xs.pop(i) and m.pop(k) (card python-aliases, declaration_lowering removed_key): the element at the 0-based position i (-1 the last) or the value of the key k, and the list or map without it
 - `popped_item(x, k)`
 - `popped_rest(x, k)`
 - `cleared(x)`: Python's xs.clear() and m.clear() (card python-aliases, declaration_lowering cleared_collection): the empty list or map
@@ -34,7 +35,7 @@ Linear memory by its bytes (samples/wasm_interop.warp): `memory.slice(ptr, end)`
 The standard library module net (notes/stdlib.md section 7): `use net`; fetch (GET) is a prelude word. post sends a text through the adapter std_io and gives the answer's text (ureq natively, a synchronous request in the browser)
 
 - `post(url:any, body:any)`
-- `post(url:any, body:any, headers:any)`: post(url, body, {"x-api-key": key}): the map's pairs are the request's headers; an answer of status >= 400 is the
+- `post(url:any, body:any, headers:any)`: post(url, body, {"x-api-key": key}): the map's pairs are the request's headers; an answer of status >= 400 is the error, with the answer's text
 
 ## collections
 
@@ -57,9 +58,6 @@ The standard library module hash (notes/stdlib.md section 7): `use hash`, throug
 ## regex
 
 The standard library module regex (notes/stdlib.md section 7): `use regex`, through the adapter std_pure: Rust's regex natively, JS RegExp in the browser, held to what both do alike (no look-around, no backreferences)
-
-An infix word of a used module is infix: `use regex; "abc" matches "a.c"` (it gives 1/0 today, not yes/no: card
-matches-bool).
 
 - `matches(subject:any, pattern:any)`
 - `first_match(subject:any, pattern:any)`
@@ -92,7 +90,7 @@ The standard library module os (notes/stdlib.md section 7): `use os`, through th
 
 - `env(name:any)`
 - `args`: the command line arguments after the program file: `warp run prog.warp a b` gives ["a" "b"]
-- `exec(command:any)`: `exec sh "crontab -l"`: the command (a sh template, its argument vector) run without a shell, what it printed; natively
+- `exec(command:any)`: `exec sh "crontab -l"`: the command (a sh template, its argument vector) run without a shell, what it printed; natively only, the browser runs no processes
 
 ## list
 
@@ -168,7 +166,7 @@ The standard library module math (notes/stdlib.md): `use math`, together with th
 - `bit_and(a, b)`: two's-complement bits of any whole numbers, by a + b = (a xor b) + 2 * bit_and(a, b): bit_and(-129, 127) is 127
 - `bit_or(a, b)`
 - `from_base(t, base)`
-- `square(x)`: P169/P191: descriptive names; they forward to the C library (use cmath) until warp has its own implementations.
+- `square(x)`: The C names still work after `use math`, each with a note naming the word here (modules STD_ALIASES)
 - `square_root(x)`
 - `cube_root(x)`
 - `power(base, exponent)`
@@ -225,6 +223,7 @@ The standard library module text (notes/stdlib.md): standard functions of every 
 - `is_numeric(t)`: a whole or decimal number, optionally signed: "12.5", "-3"
 - `between(t, opening, closing)`: the text between the first opening and the next closing after it, "" when either is missing
 - `wrap(t, width)`: the words in lines of at most width characters
+- `class Cursor`: a reading position in a text, for scanners and parsers: `c = Cursor("ab12"); c.take_while(is_letter)` is "ab", then `c.peek()` is '1'; `at` counts the characters read (an index)
 
 ## random
 
@@ -249,7 +248,7 @@ The standard library module map (notes/stdlib.md): standard functions of every p
 - `entries(m)`: {a:1 b:2} → [["a", 1] ["b", 2]], the opposite of from_pairs
 - `get_or(m, key, fallback)`: the value of key, or fallback when m has none
 - `find_key(m, f)`: the first key whose value f holds for, ø when none
-- `update(m, other)`: Python's dict methods (card python-stdlib): update merges in place, items are the entries, setdefault keeps the
+- `update(m, other)`: Python's dict methods (card python-stdlib): update merges in place, items are the entries, setdefault keeps the default for a missing key and gives the key's value
 - `items(m)`
 - `setdefault(m, key, fallback)`
 - `popitem(m)`: the last entry as [key value], removed from m in place (Python's dict.popitem)
@@ -326,16 +325,16 @@ The standard library module markup (card web-ssr, notes/web_framework.md "Built 
 - `html_void_elements`: elements without content or closing tag
 - `html_attributes`
 - `html_boolean_attributes`: attributes that are present or absent: `checked: done`
-- `html_meta_attributes`: CSS properties whose number has no unit; any other number is pixels
+- `html_meta_attributes`: a meta element's own attributes: `meta{ charset: "utf-8" }` stays the element, `meta: { author: "Ann" }` names metas
 - `html_unitless_properties`
 - `to_html(value:any)`
-- `html_render(value:any, scope:any, chosen:any)`: `scope`: the component whose elements a style sheet styles (data-warp-scope, card web-scoped); `chosen`: the value
+- `html_render(value:any, scope:any, chosen:any)`: `scope`: the component whose elements a style sheet styles (data-warp-scope, card web-scoped); `chosen`: the value of the select around, whose option is selected (`select{ bind: fruit }`, card web-bind-select)
 - `html_is_element(value:any)`
 - `html_element(tag:any, content:any, scope:any, chosen:any)`
 - `html_is_page_fact(item:any)`: `html{ title: "Shop" description: "…" meta: { author: "Ann" } }`: facts about the page, for its head (card html-meta)
 - `html_page_fact(name:any, value:any)`
 - `html_names_any(value:any, names:any)`: does a block of pairs name any of `names`
-- `html_items(content:any)`: the items of an element's block, or its one item; a line of pairs (`form{ method:"post" action:"/t"` before more
+- `html_items(content:any)`: the items of an element's block, or its one item; a line of pairs (`form{ method:"post" action:"/t"` before more lines) is its pairs, attributes among them
 - `html_is_group(value:any)`: a block `{…}` or a list `[…]`: at run time a block is a map, no list (card inside-function)
 - `html_is_attribute(item:any, tag:any)`: `class:"box"` inside an element: an attribute when its name is one and its value plain (or inline CSS for style)
 - `html_holds_pairs(value:any)`: `class:["btn" "btn-info"]` is an attribute, `style{ ".card": {…} }` an element: its items are rules
@@ -353,7 +352,7 @@ The standard library module markup (card web-ssr, notes/web_framework.md "Built 
 - `html_is_true(value:any)`
 - `html_escaped(text:any)`
 - `html_tag(name:any)`: `js{…}` is the element script
-- `html_element_at(value:any, path:any)`: The playground reads a component's holes from the page's rendering (card web-fine-components,
+- `html_element_at(value:any, path:any)`: The playground reads a component's holes from the page's rendering (card web-fine-components, lowering/component_state.rs): the element at `path`, its element indices from the root down as the page's `children` count them, and the text after `after` of its child elements
 - `html_text_at(value:any, path:any, after:any)`
 - `html_child_elements(element:any)`
 - `html_child_items(element:any)`: an element's items that are no attributes
@@ -366,10 +365,10 @@ The standard library module router (card web-router, notes/web_framework.md "Rou
 - `route_segments(path:any)`
 - `route_matches(pattern:any, path:any)`
 - `route_segment(pattern:any, path:any, name:any)`: the part of the path the parameter `:name` of the pattern stands for, as text; ø when the pattern has none
-- `route_parameter(pattern:any, path:any, name:any)`: the parameter `:name` without a declared type: a number when it is digits ("/users/7" gives id 7), else its text
+- `route_parameter(pattern:any, path:any, name:any)`: the parameter `:name` without a declared type: a number when it is digits ("/users/7" gives id 7), else its text (lowering/routes.rs converts a typed one itself)
 - `route_part_name(part:any)`: the name of the parameter a pattern part declares (":id:int", ":id(\\d+)", ":id?" → "id"), "" for a fixed part
 - `route_part_type(part:any)`: the type a parameter declares (":id:int" → "int"), "" when it declares none (nor with a URLPattern mark or group)
-- `route_part_mark(part:any)`: how often the last part of a pattern may come (URLPattern): "?" at most once, "*" any number, "+" at least once,
+- `route_part_mark(part:any)`: how often the last part of a pattern may come (URLPattern): "?" at most once, "*" any number, "+" at least once, "" exactly once
 - `route_number(segment:any, dots:any)`: whether a path part is all digits, with at most `dots` decimal points among them
 - `route_fits(kind:any, segment:any)`: whether a path part fits the declared type of its parameter
 
@@ -403,13 +402,13 @@ The standard library module i18n (card web-i18n, notes/i18n.md): `use i18n`. Tra
 
 The standard library units module (card units-dynamic, notes/units_runtime.md): quantities whose unit is known only at run time, `quantity("5 km")` read from text or `quantity(5, unit)` of a unit named by data. A quantity carries its unit as data: the amount in SI base units (exact where the text is), its dimension and the unit it shows in. Units written in the program stay static (src/units): checked at compile time, plain numbers at run time.
 
-- `unit_names`: The units by name, their SI amount and dimension: the dimension packs the powers of length, mass and time as
+- `unit_names`: The units by name, their SI amount and dimension: the dimension packs the powers of length, mass and time as length + 256·mass + 65536·time, so multiplying quantities adds dimensions
 - `unit_scales`
 - `unit_dimensions`
 - `class Quantity`
 - `same_dimension(q:Quantity, o:any, action)`: o when it measures what q measures, else the loud DimensionError
 - `bound_of(x, bound)`: the bound of an amount with tolerance by name (inside Quantity, `amount.low` would call its method low)
-- `quantity_text(q:Quantity)`: "5km": the amount in its own unit (str(q) of a parameter q:Quantity misses the text witness, card param-text-witness);
+- `quantity_text(q:Quantity)`: "5km": the amount in its own unit (str(q) of a parameter q:Quantity misses the text witness, card param-text-witness); a Gaussian amount keeps its σ apart from the unit, "12.00 ± 0.60σ m"
 - `unit_product(first, second)`: `m·m` is `m²`
 - `unit_factor(u)`: one unit by name, a power of one (`m²`, `s^2`) or a product of them (`m·kg`, `kg*m`): [its SI amount, its dimension]
 - `unit_measure(u)`: a unit as written, `km/h` or `m/s²`: [its SI amount, its dimension]
@@ -423,32 +422,32 @@ The standard library module agent (card g_X_F0): `agent "summarize this text"` s
 
 - `agent(prompt:text)`
 - `agent(prompt:text, model:text)`
-- `agent_as(prompt:text, type:text)`: card int-let: a call with an expected type calls this companion (lowering/overloads.rs): `x:int = agent "33/3"`
+- `agent_as(prompt:text, type:text)`: card int-let: a call with an expected type calls this companion (lowering/overloads.rs): `x:int = agent "33/3"` asks for a value of that type written as JSON and gives it as that value; text asks as agent does
 
 ## sound
 
-The standard library module sound (card basic-sound): `play 440Hz for 0.5s`, `play C4`, `play [C4 E4 G4]` (a chord, as in Sonic Pi), `play note("C#4")`, `melody [C4 E4 G4]` (one note after another), `beep`, `tone(frequency, seconds, "square")`. Frequencies and durations are numbers or quantities (440Hz, 0.5s, 250ms), read by si_amount as plain numbers (src/units/static_units.rs). The samples are made here and played by the host word sound_samples: natively a WAV file and the system's player (src/sound.rs; silent under tests and WARP_NO_WINDOW), in the browser WebAudio. Loaded when a program calls one of its words (src/modules.rs SOUND_WORDS)
+The standard library module sound (card basic-sound): `play 440Hz for 0.5s`, `play C4`, `play [C4 E4 G4]` (a chord, as in Sonic Pi), `play note("C#4")`, `melody [C4 E4 G4]` (one note after another), `beep`, `tone(frequency, seconds, "square")`. Frequencies and durations are numbers or quantities (440Hz, 0.5s, 250ms), read by si_amount as plain numbers (src/units/static_units.rs). The samples are made here and played by the host word sound_samples: natively a WAV file and the system's player (src/sound/mod.rs; silent under tests and WARP_NO_WINDOW), in the browser WebAudio. Loaded when a program calls one of its words (src/modules.rs SOUND_WORDS)
 
 - `beat_seconds(beats)`
 - `bar_seconds(bars)`
-- `sample_offset`: the samples cross to the host as whole numbers ≥ 0: amplitude + 32768 (src/sound/mod.rs SAMPLE_OFFSET), a stereo sound's
+- `sample_offset`: the samples cross to the host as whole numbers ≥ 0: amplitude + 32768 (src/sound/mod.rs SAMPLE_OFFSET), a stereo sound's interleaved left, right
 - `loudest_sample`
 - `scale_letters`: a note letter's semitone above C is its place here, from 0
-- `midi_hertz(n)`: the frequency of MIDI note n (C4 is 60) at the tuning, equal-tempered, to a hundredth of a Hz as tables write it
+- `midi_hertz(n)`: the frequency of MIDI note n (C4 is 60) at the tuning, equal-tempered, to a hundredth of a Hz as tables write it (C4 = 261.63): a note name lowers to it (src/lowering/music_words.rs)
 - `midi(pitch)`: the MIDI note nearest a frequency: midi(C4) is 60, midi(440Hz) 69
 - `note_names`: the name of the note nearest a frequency, with sharps: note_name(Eb4) is "D#4"
 - `note_name(pitch)`
 - `note(name)`: the frequency of a note name: note("A4") is 440, note("C#4") a semitone above C4, note("Eb5") one below E5
-- `transpose(pitch, semitones)`: a pitch (or list of them) semitones higher, lower when negative: a note stays that note (transpose(C4, 12) == C5),
+- `transpose(pitch, semitones)`: a pitch (or list of them) semitones higher, lower when negative: a note stays that note (transpose(C4, 12) == C5), any other frequency is multiplied (transpose(300Hz, 12) is 600)
 - `transposed(frequency, semitones)`
-- `chord_intervals`: the semitones of a chord's notes above its root, and of a scale's up to its octave: chord(C4, major7), scale(D4, dorian)
+- `chord_intervals`: the semitones of a chord's notes above its root, and of a scale's up to its octave: chord(C4, major7), scale(D4, dorian) (a kind word the program doesn't define is its text, src/lowering/music_words.rs)
 - `scale_intervals`
 - `chord(root, kind)`
 - `scale(root, kind)`
 - `transpose_each(root, intervals)`
 - `decibels(level)`: the gain factor of decibels: loudness = -6 dB is about half (src/lowering/music_words.rs reads `-6 dB`)
-- `wave(shape, p, dt = 0.0)`: one wave at phase p (0 to 1) of its period, from -1 to 1, a sample advancing the phase by dt; the jumps of square
-- `step_smoothing(p, dt)`: the correction of a wave's upward jump of 2 at phase 0 within a sample of it (PolyBLEP): a sharp jump has harmonics
+- `wave(shape, p, dt = 0.0)`: one wave at phase p (0 to 1) of its period, from -1 to 1, a sample advancing the phase by dt; the jumps of square and sawtooth are band-limited (card reason-beep), sharp without dt
+- `step_smoothing(p, dt)`: the correction of a wave's upward jump of 2 at phase 0 within a sample of it (PolyBLEP): a sharp jump has harmonics above half the sample rate, which fold back as an inharmonic buzz (880 Hz beep at 22050 samples a second)
 - `sample_time(i)`: the seconds at sample i: a float source (decision exact-decimals), so the samples' math runs in f64, not in ratios
 - `ramp(steps, seconds)`: how far a ramp of seconds has come after steps samples: 0 to 1
 - `envelope(i, n)`: the level of sample i of n (ADSR): 0 at both ends
@@ -456,7 +455,7 @@ The standard library module sound (card basic-sound): `play 440Hz for 0.5s`, `pl
 - `tremolo_gain(i)`: the gain of the tremolo at sample i: 1 at the start, 1 - tremolo at its lowest
 - `voices_of(pitches)`
 - `chord_samples(pitches, duration, shape)`: the samples of frequencies sounding together
-- `echo_floor`: floats (1.0f): exact ratios can't cross into a `go` task in the browser yet
+- `echo_floor`: below this share of the level the echoes and the room's tail are cut off
 - `max_echoes`
 - `reverb_seconds`
 - `reverb_delays`: the delays (seconds) and the feedback of the four parallel combs of the reverb (Schroeder)
@@ -471,24 +470,24 @@ The standard library module sound (card basic-sound): `play 440Hz for 0.5s`, `pl
 - `pitches_of(x)`: a frequency, or a list of them sounding together (a chord)
 - `play_file(path)`: a music file in the background (wav, mp3, ogg, flac, aiff, m4a): play "song.mp3"; stop_sound stops it
 - `stop_sound(handle = 0)`: play gives the sound's handle: h = play C4 for 2s; stop_sound(h) stops that one alone, stop_sound (handle 0) all
-- `fade_sound(handle, gain, seconds = 0.05)`: a playing sound's gain ramps to gain (1 as played, 0 silent) over the seconds, sample by sample: h = play C4 for 4s;
-- `play_signal(signal, seconds)`: a signal computed while it plays (card real-time): hum(t) := 0.3 * sin(2 * pi * 220 * t); play hum for 2s (or
-- `sound_queued()`: block-wise: hum(block, t) := for i in 1 to #block { block#i = 0.3 * sin(2 * pi * 220 * (t + (i - 1) / sample_rate)) };
+- `fade_sound(handle, gain, seconds = 0.05)`: a playing sound's gain ramps to gain (1 as played, 0 silent) over the seconds, sample by sample: h = play C4 for 4s; fade_sound(h, 0, 2) fades it out over 2 seconds; handle 0 fades all. render_sound writes the fade too
+- `play_signal(signal, seconds)`: a signal computed while it plays (card real-time): hum(t) := 0.3 * sin(2 * pi * 220 * t); play hum for 2s (or play_signal(hum, 2s); play [left, right] for 2s in stereo) calls hum for every sample, t its time in seconds, a block ahead of the speaker; returns the handle when the last is queued
+- `sound_queued()`: play returns at once, its sound queued behind those before it: sound_queued() is how many seconds its voice still sounds, wait_sound waits for them (a program's end does too)
 - `wait_sound()`
-- `render_sound(path)`: the sounds since the last render (or the start) one after another in one WAV file, offline (also without speakers):
-- `sound_at(seconds)`: `at 2 beats play C4`, `at 1 bar { … }` (card sample-accurate): the statement's sounds start that many seconds after
+- `render_sound(path)`: the sounds since the last render (or the start) one after another in one WAV file, offline (also without speakers): render_sound("song.wav") gives its seconds
+- `sound_at(seconds)`: `at 2 beats play C4`, `at 1 bar { … }` (card sample-accurate): the statement's sounds start that many seconds after the voice's first sound, exactly so in render_sound; the voice goes on where it stood (src/lowering/music_words.rs)
 - `sound_at_end()`
-- `melody_samples(notes, seconds)`: one note (or chord) after another: melody [C4 E4 G4], melody [C4 E4 G4] each 250ms (or melody([C4 E4 G4], 0.25s))
+- `melody_samples(notes, seconds)`: one note (or chord) after another: melody [C4 E4 G4], melody [C4 E4 G4] each 250ms (or melody([C4 E4 G4], 0.25s)) plain seconds: the unit check reads a quantity parameter in a loop as unsupported (notes/units_runtime.md)
 - `pattern_note(word)`: a pattern item is [0, items] (a group) or [1, frequencies] (a sound, no frequencies: a rest)
 - `pattern_euclid(item, k, n)`: k notes over n steps as evenly as possible: step i sounds when (i * k) mod n < k
 - `pattern_end(text: text, from: int, stops: text)`
 - `silence(n)`
-- `midi_send(status, data1, data2 = 0, port = "")`: MIDI (card midi-out): midi_on C4, midi_off C4, midi_send(144, 60, 100) to the first output device (or the browser's
+- `midi_send(status, data1, data2 = 0, port = "")`: MIDI (card midi-out): midi_on C4, midi_off C4, midi_send(144, 60, 100) to the first output device (or the browser's Web MIDI output), midi_outputs() their names; channels count from 1, velocity 1 to 127
 - `midi_on(pitch, velocity = 100, channel = 1)`
 - `midi_off(pitch, channel = 1)`
 - `midi_outputs()`
 - `midi_receive()`: the next message [status, data1, data2] waiting at the input, ø when none (fails where there is no MIDI input)
-- `write_midi(path, notes)`: a Standard MIDI File of notes [start, pitch, length, velocity] (seconds, frequency or note, seconds, 1 to 127) at
+- `write_midi(path, notes)`: a Standard MIDI File of notes [start, pitch, length, velocity] (seconds, frequency or note, seconds, 1 to 127) at 120 beats a minute, and the notes of such a file the same way: write_midi("tune.mid", [[0, C4, 0.5, 100]])
 - `read_midi(path)`
 - `spectrum_window`: the samples a spectrum looks at: 512 at 22050 Hz are 23 ms, bands 43 Hz apart are still told apart
 - `band_frequency(i, count)`: the middle frequency of band i of count

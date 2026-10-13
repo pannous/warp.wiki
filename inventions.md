@@ -66,7 +66,7 @@ for pair in map: print pair.key
 ```
 Thus in angle loop iteration takes type hints:
 ```text
-# not yet: for each byte/char and polymorphic each (card each-byte-in-text)
+# works: for each byte/char/codepoint; not yet: the polymorphic each below
 for each byte in "Hello" : print byte
 for each char in "你好" : print char
 for codepoint1 in "你好" : print it
