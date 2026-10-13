@@ -24,8 +24,8 @@ foo("abc")   # 3
 Each line adds a variant of `foo`; a call picks the one its argument's type fits. The written form
 `foo(x:int) := x + x` does the same.
 
-*Planned:* `foo of any = 1` as the variant for every other value (card of-any-variant), and an untyped `foo(x) := 1`
-next to typed variants as their fallback (card untyped-variant-fallback); today the untyped one takes every call.
+`foo of any = 1` is the variant for every other value, and so is an untyped `foo(x) := 1` next to typed variants:
+`foo("abc")` takes the text variant, `foo(2.5)` the fallback.
 
 Functions dispatch on the classes of their arguments ([[function#Methods]]): `sort(d:Deck)` and `sort` of lists are one function,
 and `collide(a:Ship, b:Rock)` picks its method by both arguments. This is called [[multiple dispatch]].
