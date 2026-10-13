@@ -25,6 +25,15 @@ there, and `$previous(at)` is the color the shader left at that pixel the frame 
 let kept = max($previous(at.xy).rgb - vec3f(0.01), vec3f(0.0));
 ```
 
+A mistake in the WGSL is a warp error at its line and column in the program, underlined like any other
+(probes/gpu/shader_error.warp):
+
+```text
+Error("paint: expected `{`, found \":\" at 7:22")
+  7 | 	fn level(band: f32) : f32 {
+    | 	                    ^
+```
+
 ## Input and frames
 
 `on frame { … }` runs each frame while the window shows. `mouse_x`, `mouse_y`, `mouse_down` are the pointer;
