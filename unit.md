@@ -47,3 +47,30 @@ A conversion and a comparison read each amount from its zero:
 gives `104°F`, and `0°C == 32°F` is yes. Temperatures add only in one unit: `20°C + 5°C` is `25°C`, while
 `20°C + 50°F` is an error that asks to convert one first (`50°F as °C`). They compute at compile time only for now:
 in a loop or a function a temperature is a loud error.
+
+## In variables, loops and functions
+
+Quantities compute at run time too; the compiler checks their units, so a mismatch is an error before the program
+runs. A unit is written on its number (`5m`); `5 m` works with a hint.
+
+```warp
+speed(d, t) := d/t
+speed(10km, 2h)       # 5km/h
+total = 0m
+for i in 1..3 { total += 5m }
+total                 # 10m
+```
+
+`as` picks the unit shown (`2500m as km` is 2.5km), `"${d}"` shows the unit, lists and object fields keep theirs
+(`p = {dist: 0m}; p.dist += 250m`). `3m + 2s` is a DimensionError.
+
+Units known only at run time, such as input text, go through `quantity`:
+
+```warp
+q = quantity("5 km") + quantity("500 m")
+q.in("m")             # 5500
+```
+
+## Angles
+
+`°` is π/180, exact: `30° == π/6`, `sin(30°)` is 0.5, and `sin(x°)` takes a variable in degrees.
