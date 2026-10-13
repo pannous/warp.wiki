@@ -144,6 +144,17 @@ match [3, "b"] { [int, x] => x; _ => "no" }                           // b
 match {code: 302} { {code: 301 | 302} => "moved"; _ => "other" }      // moved
 ```
 
+## Schemas
+
+A named map pattern of types is a schema; a field written `name?:` may be missing:
+
+```warp
+pattern Config = {port: int, host: text, debug?: bool}
+json('{"port": 8080, "host": "localhost"}') is Config   // yes
+{port: "80", host: "x"} is Config                       // no
+{port: 80, host: "x", debug: 3} is Config               // no
+```
+
 ## At any depth: find
 
 `find` matches a pattern at every depth of maps, pairs and lists and gives the list of what it bound:
