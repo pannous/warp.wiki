@@ -35,9 +35,9 @@ type Age = int
 x = 3
 x is Age        // yes
 "a" is Age      // no
+30 is Age       // yes
 ```
 
-A literal on the left, `30 is Age`, still says no (card alias-is-literal).
 The `alias` syntax of other aliases is planned too:
 
 ```text

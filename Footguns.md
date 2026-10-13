@@ -208,6 +208,8 @@ Warp: `f := it*10; f 3-1` → `20`, the call takes the whole argument expression
 ### Parameter shadowing
 **Many languages** accidentally read the outer variable when a parameter has the same name.  
 Warp: `x=1;f(x):=x*2;f(5)+x` → `11`, the parameter shadows, the outer `x` is untouched. (`test_parameter_shadows_outer_variable`)
+A local variable or parameter named like a library word hides it only in its own function:
+`f() := { words = ["a" "b"]; words#1 }` gives "a", while `words("a b")` elsewhere still splits the text.
 
 ### "0" is falsy
 **PHP, Perl**: `if ("0")` → *false*  

@@ -164,6 +164,16 @@ Note that in angle, [[char]] is shorthand for utf-8 character ( [[codepoint]] )
 
 Internal note: Angle arrays are allocated in wasm linear memory, thus on 'heap' so to speak.
 
+## Spread
+
+A spread splices a list into a list literal, written `...xs` as in JavaScript or `*xs` as in Python:
+
+```warp
+xs = [1 2]
+[...xs, 4]    // [1 2 4]
+[0, *xs]      // [0 1 2]
+```
+
 ## Python's words
 
 `a = []` and `b = {}` start empty, and Python's list and dict words work as aliases: `xs.pop(i)`, `xs.clear()`,

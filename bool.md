@@ -15,7 +15,8 @@ numeric value from ø".
 `bool(x)` gives the truthiness of any value: `bool([])` is no and `bool([0])` is yes (*planned* for collections,
 card bool-of-collection).
 
-A text becomes a bool with `as bool`: the words no, false and 0 and the empty text are no, any other text is yes:
+A text becomes a bool with `as bool` (an `if` still takes every non-empty text as yes, `"0"` too; question sent to
+the Interviewer): the words no, false and 0 and the empty text are no, any other text is yes:
 
 ```warp
 "no" as bool       // no
