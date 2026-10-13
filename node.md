@@ -33,3 +33,16 @@ The value property can hold many different [[type]]s and will soon be unified wi
 
 `{a{b c} d:e} => a(children:[b c] next:d(value:e))` =>
 `{a{b c} d:e} => a(value:(b next:c) next:d(value:e))`
+## Nodes from warp code
+
+`data …` keeps code as a node instead of running it; warp code reads its parts and builds new ones:
+
+```warp
+p = data (x: 3)
+[p.key, p.value, p.op, p.name]   // [x 3 ":" "x"]
+c = data f(1, 2)
+c.bracket                        // "("
+```
+
+`symbol("x")`, `key(left, op, right)` and `bracketed(items, "(")` build nodes; a list keeps its separator
+(`commas = data [a, b]` gives `commas.separator` ","), and `separated(list, ";")` sets another.
