@@ -156,6 +156,13 @@ json('{"port": 8080, "host": "localhost"}') is Config   // yes
 {port: 80, host: "x", debug: 3} is Config               // no
 ```
 
+`is` tests strictly; `as` converts field by field where `as` converts, or fails naming the field:
+
+```warp
+{port: "80", host: "x"} as Config      // {port:80 host:"x"}
+{port: "abc", host: "x"} as Config     // error: port of Config takes an int, got "abc"
+```
+
 ## At any depth: find
 
 `find` matches a pattern at every depth of maps, pairs and lists and gives the list of what it bound:

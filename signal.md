@@ -39,7 +39,7 @@ while x-->0 : print x
 
 Other than conditionals, listeners can react on access: set, get and change
 ```text
-# not yet: on set handlers, 👍 (card on-set-value)
+# not yet: a while without a body, 👍 (card while-without); on set works
 x=10
 on set x {print "x changed to " value}
 while x-->0 👍🏻  
