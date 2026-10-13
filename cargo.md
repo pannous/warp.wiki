@@ -35,8 +35,10 @@ function whose types can cross into warp: texts, numbers, bools, bytes, lists, o
 crate constructs. It is built once per machine into a WebAssembly component (`~/.cache/warp/crates`) and loaded like
 [[wasm]] components (`use wasm "lib.wasm"`). The generated interface lies next to it, as `<crate>@<version>.wit`.
 
-The first `use` of a crate needs cargo and `rustup target add wasm32-wasip2`, and takes 10 to 60 seconds. After that,
-the crate loads at once, offline too.
+Common crates come prebuilt: the first `use` downloads the component (checked against its published SHA-256) and needs
+no Rust at all. Any other crate is built on the first `use`, which needs cargo and `rustup target add wasm32-wasip2`
+and takes 10 to 60 seconds. Either way the crate loads at once after that, offline too. `WARP_BUILD_CRATES=1` always
+builds locally.
 
 A crate whose API is only traits or generics (sha2) is refused with a message that says so.
 Not yet: picking a version in the `use` line, and the browser playground.
