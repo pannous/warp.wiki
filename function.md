@@ -33,6 +33,19 @@ The suffix word is the function name plus `d` or `ed` (`squared`, `sorted`) for 
 An ungrouped mix with arithmetic, `1+2 squared`, is ambiguous: the compiler asks whether it means `1+(2 squared)` or
 `(1+2) squared` (user, 2026-10-03); unanswered it is an error naming both forms. `2 squared+1` is `(2 squared)+1`.
 
+## Partial application
+
+A `_` leaves an argument open and makes a new function:
+
+```warp
+add(a, b) := a + b
+inc := add(1, _)
+inc 5   // 6
+```
+
+Without the hole, `add 1` is the error "add needs a value for parameter b". `twice := double_it` names a
+function under a second name, as `twice = &double_it` does.
+
 ## Methods
 
 A function taking a class as its first argument is a method of that class. There is no separate method syntax to learn:

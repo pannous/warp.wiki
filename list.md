@@ -109,6 +109,16 @@ When space, comma, semicolon or newline are used purely unmixed inside list brac
 `;` and newline bind loosest. A block literal is a value: `{1;2;3}`, `(1;2;3)` and `[1;2;3]` all keep every item and evaluate to the list `1 2 3`, `{a:1⏎b:2}` stays an object with both keys. Running a block (the program root, a function body, an `if`/`while` branch) evaluates its items in order and yields the last one: the program `1;2;3` evaluates to `3`, `'hello';(1 2 3 4);10` evaluates to `10`, `f:={1;2;3};f()` evaluates to `3`. Space and comma bind tighter and always form value lists; `(1 2, 3 4; 5 6, 7 8)` is a tensor.
 In context however their semantics vary (as seen above in case of the tensor, or ubiquitously in programming code blocks). Comma and space bind more closely than assignment so that a=1,2,3 can be written without braces.
 
+Inside a list without commas, a space before a glued sign starts a new item, whatever stands before it:
+
+```warp
+a = 5
+[a -1]   // [5 -1]
+[a - 1]  // [4]
+```
+
+`[a-1]` and `[a - 1]` subtract; outside brackets `x -1` subtracts too.
+
 All functions can be fed with lists because of auto broadcasting: If a method does not have a signature which takes explicit lists, each parameter will get applied individually:
 square(1,2,3)==1 4 9
 
@@ -132,6 +142,13 @@ To be safe angle has explicit element wise operations .+ etc
 Todo: can the ++ operator be overloaded for tuple concatenation ? Conflicts with element wise increase
 
 # Arrays and Vectors
+In warp a list holds any elements, numbers unboxed, so there is no separate vector type: a list of ints is `ints`
+or `list of int`. Ported `Vec<int>`, `vector<int>`, `Array<int>` and `ArrayList<int>` read as that list, with the note
+"warp says list".
+
+The list words are there without `use`, as a method or a function alike: `[3 1 1 2].unique()` and
+`unique([3 1 1 2])` are both `[3 1 2]`.
+
 Arrays are lists of fixed type and possibly predefined length.
 Vectors are (numerical) lists of fixed length and fixed type.
 

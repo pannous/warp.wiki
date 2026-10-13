@@ -63,3 +63,13 @@ person{
 }
 ```
 
+
+## Dashes
+
+A dash between a field and a name is never a silent subtraction. Without a field `phone-number` it is an error:
+
+```warp
+p = {phone: 5}
+number = 2
+p.phone-number   // error: p has no field phone-number; fix: p.phone - number
+```

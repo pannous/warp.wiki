@@ -53,6 +53,9 @@ for (even number) in [1,2,3,4] : print it
 
 ## Runs today (warp)
 
+The end of a range is read once, before the first round, as in Python: `n = 3; for i in 0..n { n = 10 }` runs three
+rounds.
+
 In `for x in xs` the variable is also `it`; a block or lambda inside the body keeps its own `it`.
 `print name in text` prints each item, as `for name in text: print it`:
 

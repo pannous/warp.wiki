@@ -44,8 +44,8 @@ match (3, 4) { (a, b) => a + b }       // 7
 A map pattern names only the fields it needs; the others are ignored, at any depth:
 
 ```warp
-response = {status: 200, body: {user: {name: "Ann"}}}
-match response { {status: 200, body: {user: {name}}} => name; _ => "?" }   // Ann
+response = {status: 200, data: {user: {name: "Ann"}}}
+match response { {status: 200, data: {user: {name}}} => name; _ => "?" }   // Ann
 ```
 
 `{name}` binds the field to its own name, `{name: n}` to `n`, `{name: "Ann"}` requires that value.

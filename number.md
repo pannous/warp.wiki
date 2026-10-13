@@ -28,6 +28,9 @@ host values (mouse, time, audio), `as float`, the suffix `f` (`1.0f`) and e-nota
 float gives a float (`0.1f + 0.2` is 0.30000000000000004); compare floats with `≈`, `==` on them warns.
 (Decision exact-decimals, 2026-10-10.)
 
+A repeating decimal is written with an overline on its period (U+0305 after each repeating digit) and is the exact
+ratio: `0.3̅ * 3` is 1, and `1/3 as decimal` writes `0.3̅`. `0.(3)` is no repeating decimal.
+
 # Upcasting
 
 Upcasting always works and downcasting may is_declared a warning.

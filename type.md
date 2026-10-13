@@ -92,6 +92,27 @@ Here email has inferred type Email but optional values:
 It can be [[absent]] or [[missing]] or [[empty]], which is internally expressed by different kinds of typed [[null]]:  
 A [[missing]] person can never be handed to a function which expects numbers.
 
+### Unions
+
+`or` (or `|`) joins types: the place takes a value of either, and refuses others:
+
+```warp
+s: int or text = 3     // fine, as is "three"
+p: int | text = [1]    // error: a list is no int or text
+```
+
+Unions work for variables, fields, parameters and result types (`def f(x) as int or text {…}`), and with classes:
+`s: Circle or Square`. `x is (int or text)` tests one.
+
+### Empty fields
+
+A field holds ø only when its type says so with `?`. A class whose field needs its own class can never be built:
+
+```warp
+class Tree{left: Tree?; v:int}   // left may be ø
+class Node{next: Node; v:int}    // error: next can never be filled; fix: next: Node?
+```
+
 ### type declarations
 Similar to c# 10 namespaces, per file classes can be declared as declarations to get rid of unnecessary indentation:
 ```
