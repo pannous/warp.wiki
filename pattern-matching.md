@@ -131,7 +131,18 @@ match ["tag", "red", 1] { Tagged => label; _ => "none" } // red
 ```
 
 Without the keyword, `Pair = [_, _]` is a plain list, and `x is Pair` then asks for `pattern Pair = …`.
-*Planned:* comparisons as field patterns, `pattern Adult = {age: >= 18}` (card pattern-field-comparison).
+
+## Conditions inside
+
+Inside a pattern, a comparison, a range, a type or alternatives with `|` stand for a part:
+
+```warp
+pattern Adult = {age: >= 18}
+{age: 20} is Adult                                                    // yes
+match {age: 30} { {age: 18..65} => "working age"; _ => "?" }          // working age
+match [3, "b"] { [int, x] => x; _ => "no" }                           // b
+match {code: 302} { {code: 301 | 302} => "moved"; _ => "other" }      // moved
+```
 
 ## At any depth: find
 
