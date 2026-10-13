@@ -24,7 +24,7 @@
 
 [[html]] pages
 
-[[cli|the warp command]]
+[[the warp command|cli]]
 
 [[examples]]
 
