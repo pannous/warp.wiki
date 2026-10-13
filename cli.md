@@ -27,3 +27,16 @@ shell how it went. Any other result, a float too, exits 0; a failed run exits 1.
 
 `exec sh "ls -l"` runs a command (without a shell) and gives what it printed; a failing command is an error with its
 exit status.
+
+## Proofs
+
+`warp verify file.warp` tests and proves the file's [[laws]] with Lean. `warp types file.warp` shows the program in W0,
+warp's type model proved in Lean, and compares the model's verdict and value with warp's own:
+
+```text
+W0: [.bind "x" .var none (.int (3)) false, …]
+model: Accepted("int")
+warp: Accepted
+```
+
+The first run builds the model, which takes minutes (card types-first-run).
