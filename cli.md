@@ -7,6 +7,7 @@ warp app.warp              # run it
 warp build app.warp        # the executable app plus app.wasm next to it
 warp dev page.warp         # serve a page, reloaded when it changes
 warp serve app.warp        # serve its page and routes
+warp app page.warp         # show its page in a window of its own (macOS web view)
 ```
 
 `warp build` makes a standalone executable (no warp needed to run it) and writes the WebAssembly module beside it;
@@ -16,3 +17,13 @@ A plain run writes no executable unless `WARP_EXECUTABLE=1` is set.
 ## Warnings
 
 `--no-hints`, `--warnings=<level>` and `--strict[=<level>]` choose which warnings show and which fail: [[warning]].
+
+## Exit status
+
+A whole-number result is the program's exit status: a file ending in `42` exits with 42, so a script can tell the
+shell how it went. Any other result, a float too, exits 0; a failed run exits 1.
+
+## Other programs
+
+`exec sh "ls -l"` runs a command (without a shell) and gives what it printed; a failing command is an error with its
+exit status.
