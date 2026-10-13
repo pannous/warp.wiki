@@ -8,10 +8,12 @@ see [[type inference]]
 
 Merge the concept of type and variable (name) in simple functions:
 
-```text
-# not yet: English definitions (To …:)
-To assign a photo to a contact:
-contact.image = photo
+```warp
+class contact{name:text; image:text}
+to assign a photo to a contact: contact.image = photo
+c = contact("Ann", "")
+assign "me.png" to c
+c.image   // me.png
 ```
 
 Here both photo and contact act as matching types and as variable identifiers. What sounds pretty complicated is very
@@ -19,8 +21,9 @@ obvious in code (see above).
 
 Fibonacci in Angle is
 
-```
-fibonacci number = if number<2 : 0 else fibonacci(number - 1) + fibonacci it - 2
+```warp
+fibonacci number = if number<2 : number else fibonacci(number - 1) + fibonacci(number - 2)
+fibonacci 10   // 55
 ```
 
 Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by
@@ -28,8 +31,9 @@ type name. Note how the unique [[argument]] `number` can be accessed via `it` ke
 
 [Auto typed](type-inference) fibonacci in Angle is
 
-```
-fib := if it<2 : 0 else fib(it-1) + fib it - 2
+```warp
+fib := if it<2 : it else fib(it-1) + fib(it-2)
+fib 10   // 55
 ```
 
 A typical [[class]] [[record]] with [[optional]] fields can be expressed like this
@@ -87,8 +91,10 @@ fn value_in_cents(coin: Coin) -> u8 {
 }
 ```
 
-```text
-# not yet: match on enum cases
+In warp:
+
+```warp
+enum Coin { Penny, Nickel, Dime, Quarter }
 to get value of coin in cents:
     match coin {
         Penny : 1
@@ -96,9 +102,12 @@ to get value of coin in cents:
         Dime : 10
         Quarter : 25
     }
+cents = get value of Dime in cents
+cents   // 10
 ```
-For such simple pattern matching, [[switch]] is identical to match.
-Use match to evaluate and match more complex expressions:
+
+`switch` is a synonym of `match`. Keys made of values, alternatives, ranges and types: [[switch]]; lists, tuples, maps
+and enum cases with values: [[pattern-matching]].
 
 
 Other pattern matching implementations:

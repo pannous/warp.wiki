@@ -1,57 +1,132 @@
 # Pattern matching
 
-Pattern matching is different to [[matching]] by type name in that it matches against data [[schemes]].
+Pattern matching goes beyond [[matching]] by type name: a case key describes the shape of the data, and the names in
+it take the parts. For keys made of values, ranges and types see [[switch]].
 
-Pattern matching goes significantly beyond checking a values type. It adds the ability to specify exactly what case you’re dealing with. For example, a list of length three where the first and last elements are empty strings. Having to specify this with a series of if statements often leads to verbose and error-prone code, but it’s trivial in a language like reasonml:
+## Lists
 
-    switch (mylist) {
-      | ["", _, ""] => x
-      | _ => y
-    }
-    
-Moreover, pattern matching usually involves pulling information out of the object at the same time. In the above example, maybe you want to do something with the middle element:
+A list pattern fits a list of that length; a name takes the item at its place, a value must be equal:
 
-    switch (mylist) {
-      | ["", middle, ""] => middle ++ "!"
-      | ["foo", x] => String.reverseInPlace(x)
-      | _ => "never mind"
-    }
-    
-    
-All of this would be possible to do with a series of if conditions, but significantly harder to read and implement correctly.
-The power of pattern matching grows clearer as more complex data and rules are introduced. For example, it works just as well with nested lists:
+```warp
+match ["", "x", ""] { ["", middle, ""] => middle + "!"; _ => "never mind" }   // x!
+```
 
-    switch (mylist) {
-      | [outer, [middle, [inner]]] => outer ++ middle ++ inner ++ "!"
-      | _ => "never mind"
-    }
-    
-    
-Scala example:
+Patterns nest, `_` takes any item without naming it:
 
-   myList match {
-     case Nil => 0
-     case first :: Nil => first * 3
-     case first :: second :: Nil => first - second
-     case first :: second :: rest => first * second + sum(rest)
-   }
-In warp a rest `...rest` (or `*rest`) takes the items the other names leave:
+```warp
+match [1, [2, [3]]] { [outer, [middle, [inner]]] => outer + middle + inner; _ => 0 }   // 6
+```
+
+A rest `...rest` (or `*rest`) takes the items the other names leave:
 
 ```warp
 total(xs) := match xs { [] => 0; [first, ...rest] => first + total(rest) }
-total([1, 2, 3])  # 6
+total([1, 2, 3])  // 6
 ```
 
 Items after the rest count from the end, a bare `..` takes the rest unnamed:
 
 ```warp
-match [1, 2, 3] { [.., last] => last }  # 3
+match [1, 2, 3] { [.., last] => last }  // 3
 ```
+
+## Tuples
+
+A tuple pattern fits a tuple of its length:
+
+```warp
+match (1, 2) { (1, t) => t; _ => 0 }   // 2
+match (3, 4) { (a, b) => a + b }       // 7
+```
+
+## Maps
+
+A map pattern names only the fields it needs; the others are ignored, at any depth:
+
+```warp
+response = {status: 200, body: {user: {name: "Ann"}}}
+match response { {status: 200, body: {user: {name}}} => name; _ => "?" }   // Ann
+```
+
+`{name}` binds the field to its own name, `{name: n}` to `n`, `{name: "Ann"}` requires that value.
+
+## Instances and enum cases
 
 Of an instance, `..` leaves the other fields out:
 
 ```warp
 class Point{x:int; y:int}
 p = Point(3, 4)
-match p { Point{x, ..} => x }  # 3
+match p { Point{x, ..} => x }  // 3
 ```
+
+An [[enum]] case with values gives them to its names:
+
+```warp
+enum Shape { Circle(r), Dot }
+area(s) := match s { Circle(r) => r * r; Dot => 0 }
+area(Circle(2))   // 4
+```
+
+## Every case
+
+A match on an enum or a sealed set of classes must name every case, or end with a catch-all:
+
+```warp
+enum Shape { Circle(r), Dot }
+area(s: Shape) := match s { Circle(r) => r * r }
+```
+
+This is the compile error "match on Shape misses Dot", and its fix adds the missing arm or `other: …`. A subject of
+unknown type keeps the run-time error "no case for …".
+
+## is
+
+`is` tests one pattern outside a match. With names, it binds them for the `then` branch:
+
+```warp
+xs = [1, 2]
+xs is [_, 2]                      // yes
+if xs is [a, b] then b else 0     // 2
+```
+
+Map patterns work the same: `if x is {age} then age else 0`.
+
+## The whole value
+
+Inside an arm the subject's name still means the whole value, and the word `value` means it for any subject:
+
+```warp
+xs = [1, 2]
+match xs { [a, b] => xs.length }                   // 2
+match [4, 5, 6] { [a, ...rest] => value.length }   // 3
+```
+
+A bare name as an arm takes the value when its body uses it, and `match name = …` names a computed subject:
+
+```warp
+match "bob" { "alice" => "hi Al"; name => "hi " + name }   // hi bob
+match all = [4, 5] { [a, b] => all.length }                // 2
+```
+
+In nested matches `value` is the innermost one's; a program variable named `value` wins.
+
+## Named patterns
+
+*Planned:* the keyword `pattern` names a pattern, for `is`, `where` and arms (card patterns-values):
+
+```warp planned
+pattern Adult = {age: >= 18}
+{age: 20} is Adult   // yes
+```
+
+## Not by definitions
+
+A function is defined once. A second definition of the same shape is the error "fib is defined twice", whose fix
+joins the cases in a match:
+
+```warp
+fib(n) := match n { 0 => 0; 1 => 1; _ => fib(n - 1) + fib(n - 2) }
+```
+
+Overloads by parameter type are different shapes and stay allowed, see [[overloading]].

@@ -1,20 +1,74 @@
+# switch and match
 
-```text
-# not yet: say (print works)
-color=red
-switch color {
-green: print "woods!"
-red: say "fire!"
-}
+`switch` and `match` pick the first case whose key fits the value. The two words are synonyms.
+
+```warp
+color = red
+switch color { green: "woods!"; red: "fire!" }   // fire!
 ```
 
-the switch operator in wasp is similar to map indexing:
+A case is written `key: value` or `key => value`, as in Rust.
+
+## Catch-all
+
+`other`, `_`, `default` and `else` take whatever no other case took:
+
+```warp
+match 3 { 1 => "one"; other => "many" }   // many
 ```
-action_map={
-green: print "woods!"
-red: say "fire!"
-}
-switch color action_map == action_map[color] or action_map[default] !
-get color within action_map 
+
+Without a catch-all, a value no case fits is the run-time error "no case for …". A match on an [[enum]] or a sealed
+set of classes must name every case: leaving one out is a compile error, see [[pattern-matching]].
+
+## Alternatives
+
+`|`, `or` and a comma list several keys for one case:
+
+```warp
+match 2 { 1 | 2 => "small"; _ => "big" }    // small
+match 2 { 1 or 2 => "small"; _ => "big" }   // small
+match 2 { 1, 2 => "small"; _ => "big" }     // small
 ```
-the difference between the switch operator and map indexing is that it is always an execution context and if no key matches it tries the ' default' key.
+
+Inside a case key `|` separates alternatives; elsewhere it stays the logical or. A computed comparison goes in a guard
+(below).
+
+## Ranges
+
+A range as key takes every value in it:
+
+```warp
+age = 15
+match age { 0 to 12 => "child"; 13 to 19 => "teen"; other => "adult" }   // teen
+```
+
+`13 to 19` and `13...19` include 19, `13..20` stops before 20, `65..` has no end.
+
+## Guards
+
+`if` after a key adds a condition:
+
+```warp
+f(n) := match n { 0 => "zero"; n if n < 0 => "negative"; _ => "positive" }
+f(-5)   // negative
+```
+
+## Types
+
+A type word as key tests the value's type; `name: type` also names it:
+
+```warp
+describe(v) := match v { i: int => i + 1; t: text => t + "!" }
+describe(3)     // 4
+describe("a")   // a!
+```
+
+Class names test instances (`Circle => …`), and types mix with values: `0 or text => …`. The same test outside a
+match is `is`: `x is (int or text)`.
+
+Lists, tuples, maps and enum cases with values are matched by their shape: [[pattern-matching]].
+
+## Like map indexing
+
+A switch is close to indexing a map of actions, `{green: "woods!", red: "fire!"}[color]`. The difference: a switch
+runs only the case it picks, and falls back to its catch-all where the map fails with "key not found".

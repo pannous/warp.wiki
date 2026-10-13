@@ -102,12 +102,12 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 | times | | repeat n times | `3 times { print 'hi' }` |
 | switch | match | pick a branch by value | `x = 2; switch x { 1: 'one' 2: 'two' default: 'many' }` → `"two"` |
 | case | | a variant of an enum (Swift) | `enum Shape { case circle(radius: int); case square(side: int) }; s = Shape::square(4); s.side` → `4` |
-| default | `_` | the switch branch for every other value | `x = 7; match x { 1: 'one' _: 'many' }` → `"many"` |
+| default | `_`, other, else | the switch branch for every other value | `x = 7; match x { 1: 'one' _: 'many' }` → `"many"` |
 | try | | catch an error; a bare `try` keeps it as the value | `try { 1/0 } catch { 'caught' }` → `"caught"`, `r = try 10/0; r failed` → `yes` |
 | catch | except | handle the error of `try` | `try { raise 'oops' } catch e { e }` → `Error("oops")` |
 | finally | | runs after try either way | |
 | raise | throw, fail, panic | make an error | `throw 'bad'` → `Error("bad")` |
-| warning | warn | report a problem and continue (an error under `use strict`) | `warn "careful"; 1` → `warning: careful`, then `1` |
+| warning | warn | report a problem and continue (an error under `use strict`; levels: [[warning]]) | `warn "careful"; 1` → `warning: careful`, then `1` |
 | assert | check | stop when false | `assert 1 + 1 == 2` → `1` |
 | yield | | call the block a function was given | `twice(f) := { yield 1; yield 2 }` |
 | once | | run when a condition first becomes true | `x=0; hits=0; once x==5 {hits+=1}; for i in 1..10 { x = i }; hits` → `1` |
@@ -168,7 +168,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | xor | ⊻ | exactly one | `1 xor 0` → `1` |
 | not | ¬ | negation | `not true` → `no` |
 | nand | ⊼ | not both | `true nand true` → `no` |
-| is | equals | equal, or of a type | `1 + 1 is 2` → `yes` |
+| is | equals | equal, of a type, or fitting a pattern ([[pattern-matching]]) | `1 + 1 is 2` → `yes` |
 | same | same as, is the same as | identical | `x = 1; x same as 1` → `yes` |
 | greater than | is greater than | `>` | `5 is greater than 3` → `yes` |
 | less than | is less than | `<` | |

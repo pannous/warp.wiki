@@ -16,6 +16,10 @@
 
 [[iteration]]
 
+[[switch]] & [[pattern matching|pattern-matching]]
+
+[[warning]]s & [[strict]]
+
 [[task]]s
 
 [[examples]]

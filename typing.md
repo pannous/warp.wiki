@@ -3,7 +3,7 @@
 
 Annotations make code strict, everything else is lax. Unannotated code behaves like Python: values are checked when
 it runs. Anything annotated (`x: int`, field types, `implements`, a declared parent type) is a promise the compiler
-enforces. `warp --strict` adds warnings for the lax spots.
+enforces. `warp --strict` turns warnings into errors ([[strict]], [[warning]]).
 
 ```warp
 s = Circle("a", 2); s.r          // lax: works
