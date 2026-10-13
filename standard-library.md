@@ -294,7 +294,7 @@ The standard library matrix module (notes/stdlib.md): `use matrix`. A matrix is 
 
 The standard library module draw (notes/stdlib.md, card drawing-words): `use draw`, a canvas of colored pixels shown by paint (the playground's canvas, natively a PNG). A color is a number 0xAARRGGBB: rgb, hsv, the named colors, with_alpha
 
-- `paper`: paper: the canvas before anything is drawn, as paint shows 0 (src/paint.rs PAPER)
+- `paper`: paper: the canvas before anything is drawn, as paint shows 0 (src/graphics/paint.rs PAPER)
 - `black`
 - `white`
 - `gray`
@@ -308,7 +308,7 @@ The standard library module draw (notes/stdlib.md, card drawing-words): `use dra
 - `rgb(r, g, b)`: r, g, b from 0 to 255
 - `with_alpha(color, alpha)`: alpha from 0 (invisible) to 1 (opaque)
 - `alpha_of(color)`
-- `clear_shape`: what draw_shape's kind says (src/gpu_canvas.rs)
+- `clear_shape`: what draw_shape's kind says (src/graphics/gpu_canvas.rs)
 - `rect_shape`
 - `circle_shape`
 - `pixels_for(width, height)`: the pixels the canvas keeps here: none when they are on the GPU
@@ -372,7 +372,7 @@ The standard library module router (card web-router, notes/web_framework.md "Rou
 
 ## wagi
 
-The standard library module wagi (card fermyon-hosting, notes/hosting.md "Fermyon"): `warp build --wagi` makes a program's routes answer one request the WAGI way (Spin's wagi executor, Akamai Functions): the request comes in the environment (REQUEST_METHOD, PATH_INFO, QUERY_STRING), the answer goes CGI-style to stdout: headers, a blank line, the body. A text answers as text, anything else as JSON, as `warp serve` answers (src/web_server.rs Answer::of). A route's `status 418` and `header "name" "value"` (card wagi-build, lowering/serve.rs with_answer_headers) are wagi_header calls: the answer carries them. Not yet: request bodies (stdin), percent-decoded query values.
+The standard library module wagi (card fermyon-hosting, notes/hosting.md "Fermyon"): `warp build --wagi` makes a program's routes answer one request the WAGI way (Spin's wagi executor, Akamai Functions): the request comes in the environment (REQUEST_METHOD, PATH_INFO, QUERY_STRING), the answer goes CGI-style to stdout: headers, a blank line, the body. A text answers as text, anything else as JSON, as `warp serve` answers (src/web/web_server.rs Answer::of). A route's `status 418` and `header "name" "value"` (card wagi-build, lowering/serve.rs with_answer_headers) are wagi_header calls: the answer carries them. Not yet: request bodies (stdin), percent-decoded query values.
 
 - `wagi_header(name:any, value:any)`
 - `wagi_variable(name:any)`
@@ -428,7 +428,7 @@ The standard library module sound (card basic-sound): `play 440Hz for 0.5s`, `pl
 
 - `beat_seconds(beats)`
 - `bar_seconds(bars)`
-- `sample_offset`: the samples cross to the host as whole numbers ≥ 0: amplitude + 32768 (src/sound.rs SAMPLE_OFFSET), a stereo sound's
+- `sample_offset`: the samples cross to the host as whole numbers ≥ 0: amplitude + 32768 (src/sound/mod.rs SAMPLE_OFFSET), a stereo sound's
 - `loudest_sample`
 - `scale_letters`: a note letter's semitone above C is its place here, from 0
 - `midi_hertz(n)`: the frequency of MIDI note n (C4 is 60) at the tuning, equal-tempered, to a hundredth of a Hz as tables write it
