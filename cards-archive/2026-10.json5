@@ -33332,5 +33332,1514 @@
    "type": "DraftIssue"
   },
   "left_board": "2026-10-13"
+ },
+ "quantity-global": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_6N2I",
+  "title": "Quantity global assignment to plain number fails",
+  "updated": "2026-10-12T06:08:26Z",
+  "key": "quantity-global",
+  "agent": "warp-numbers",
+  "try": "echo 'global cutoff = 1000Hz; cutoff' | /Users/me/dev/bin/warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T06:08:25Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVqnc",
+   "title": "Quantity global assignment to plain number fails",
+   "body": "Original title: a quantity assigned to a plain-number global fails: lib sound's cutoff = 1.2kHz gives DimensionError (cutoff was a plain number, is given 1/s); quantity globals (global x = 1000Hz) don't compile either. Users write cutoff = 1200 for now\n\nFixed in [d96ffd613](https://github.com/pannous/warp/commit/d96ffd6130d00bf6d40c246ce6def7d81a4b9264): merge quantity-global: fix: a global holds a quantity: global cutoff = 1000Hz compiles, a function writing or reading it keeps its unit (it dropped the unit or wrote a plain number silently), and a plain number given a unit says to give its first value one (card quantity-global)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "hint-misfires": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_6N9o",
+  "title": "Hint misfires on comments starting with \"a",
+  "updated": "2026-10-10T23:06:44Z",
+  "key": "hint-misfires",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp 'x = 4 // peaks'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T23:06:44Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVqn0",
+   "title": "Hint misfires on comments starting with \"a",
+   "body": "Original title: hint 'prefer a//b over a // b' fires on a comment that starts with the word a: resonance = 4.0  // a peak at …\n\nCorrection: it fires on any end-of-line comment that starts with a name ('x = 4 // peaks', 'x = 4.0 // a peak'), not on 'x = 4 // to it'. It may be intended as an ambiguity hint (floor division by peaks), but it fires on ordinary comments in samples. Workaround in samples/filters.warp: reword the comment.\n\nSeen again: 'cutoff = 900 // Hz' hints too; 'cutoff = 900 // in Hz' does not.\n\nFixed in [b560f3a75](https://github.com/pannous/warp/commit/b560f3a7546f4f6839e1a235a26a5d3947ed8b65): fix: a single word with an operator (// n*2) keeps the floor-division note; only a plain word (// Hz) stays quiet (card hint-misfires)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "comprehension-variable": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_6QeE",
+  "title": "Comprehension variable shadows function",
+  "updated": "2026-10-10T23:06:30Z",
+  "key": "comprehension-variable",
+  "agent": "warp-lists",
+  "try": "/Users/me/dev/bin/warp 'f(n) := n*2; xs=[1 2]; for f in xs { print f }'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T23:06:30Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVqtU",
+   "title": "Comprehension variable shadows function",
+   "body": "Original title: a comprehension variable named like a function (f) is the function: 'f(s) := s * 2' then 'print([g(f) for f in [1, 2]])' fails 'not a joinable item' (probes/shadow.warp); library code broke when a program defined f (lib/sound.warp now uses longer names)\n\nwarp-lists probe (main d9efed379): it is the for loop, not only the comprehension. With f(s) := s*2 and g(x) := x defined, both loops below pass the function f instead of the loop variable: [g(f) for f in [1, 2]] gives [f f]; for f in [1 2] { s += g(f) } fails with 'int + function'. A parameter does shadow: h(f) := g(f); h(3) gives 3. Look at how a call argument resolves a for-loop variable (comprehensions.rs lowers to that loop).\n\nFixed in [7490a6c02](https://github.com/pannous/warp/commit/7490a6c02b7038d8da388d45ea2c577425f47188): fix: a for-loop or comprehension variable named like a program function is the variable: [str f for f in xs] beside f(n) := … (card comprehension-variable)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "angles-degrees": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_6UVM",
+  "title": "Angles in degrees: 30° is π/6 (sin(30°) = 0.5)",
+  "updated": "2026-10-12T06:08:41Z",
+  "key": "angles-degrees",
+  "agent": "warp-numbers",
+  "try": "echo 'sin(30°)' | /Users/me/dev/bin/warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T06:08:41Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVrC4",
+   "title": "Angles in degrees: 30° is π/6 (sin(30°) = 0.5)",
+   "body": "postfix ° = /180*π with Unit 'degree' ? <>\nτ tau turn marked number\n\nFixed in [fa15b11a4](https://github.com/pannous/warp/commit/fa15b11a401dc43d9fc610af564c8c293ea8ee26): merge degrees: feature(minor): angles in degrees: ° is the exact π/180, so 30° is π/6, sin(30°) is 0.5 and sin(x°) takes a variable in degrees (card angles-degrees)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "how-store": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_6Wxg",
+  "title": "how to get all Store values",
+  "updated": "2026-10-11T13:57:58Z",
+  "key": "how-store",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp 'session[\"a\"] = 20; session[\"b\"] = 22; sum(values(session))'   # 42",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T13:57:58Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVrHw",
+   "title": "how to get all Store values",
+   "body": "Fixed in [1ca939ac7](https://github.com/pannous/warp/commit/1ca939ac70161c1d65f27b1f0f9c50dd9c044846): test: baseline 4709 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "stereo-pan": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_6XC0",
+  "title": "Stereo pan and polyphony voice stealing",
+  "updated": "2026-10-12T08:23:02Z",
+  "key": "stereo-pan",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp run samples/filters.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-10T22:38:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcM0Q",
+   "title": "Stereo pan and polyphony voice stealing",
+   "body": "Original title: stereo-pan: stereo sound (pan setting, two-channel WAV/WebAudio buffers, render mixing in stereo) and polyphony with voice stealing for live playing; the rest of card synth-filters (notes/sound.md layer 3)\n\nFixed in [95a7dca8e](https://github.com/pannous/warp/commit/95a7dca8ed59f4d03cc83eaf278a4d56548ee1be): Merge remote-tracking branch 'origin/main' into warp-sound",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "out-variable": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_6o_Y",
+  "title": "out variable clashes with sound module local",
+  "updated": "2026-10-10T23:26:11Z",
+  "key": "out-variable",
+  "agent": "warp-out-variable",
+  "try": "/Users/me/dev/bin/warp eval 'out = 3; out'  → 3 beside the sound filters' own out",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T23:26:10Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVro4",
+   "title": "out variable clashes with sound module local",
+   "body": "Original title: A program variable named out (use sound, then out = through_effects(x); count(out)) traps \"null reference\": clashes with the out local of the sound module functions (found by warp-sound, card signal-graph)\n\nFixed in [c6e658920](https://github.com/pannous/warp/commit/c6e6589203f8ea8356df0896dc294fbc9d9318f5): test: a program variable named out survives the sound filter's own out; no trap reproduces on current main (card out-variable)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "play-def": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_61Bs",
+  "title": "play in def breaks value + 1",
+  "updated": "2026-10-11T00:05:51Z",
+  "key": "play-def",
+  "agent": "warp-play-def",
+  "try": "/Users/me/dev/bin/warp eval $'def f(v) {\\n  play 440Hz for 0.05s\\n  v + 1\\n}\\nf(2)'  → 3",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T00:05:51Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVsOQ",
+   "title": "play in def breaks value + 1",
+   "body": "Original title: play 440Hz for 0.05s inside a def with a value + 1 after it fails 'not a list' (def h(value) { play 440Hz for 0.05s; value + 1 }; h(2)); beep()/tone() in the same spot work\n\nFixed in [0534f9976](https://github.com/pannous/warp/commit/0534f9976d72d3016647c9b9835db499044a7460): fix: the for of play 440Hz for 0.05s owns no indented lines below, so a def body's next line is a statement again (card play-def)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "clock-starts": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_666Y",
+  "title": "Clock starts before binary lookup",
+  "updated": "2026-10-11T00:06:16Z",
+  "key": "clock-starts",
+  "agent": "warp-clock-starts",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T00:06:16Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVsg4",
+   "title": "Clock starts before binary lookup",
+   "body": "Original title: flaky waiting_headless_takes_no_time: printed() starts the clock before warp_command(), so the first caller times the OnceLock binary lookup (warp version per candidate + 212 MB hard link): 3.2-3.7 s vs 0.9 s for the run itself. Fix: build the command, then start the clock (tests/programs/test_sound_clock.rs printed)\n\nFixed in [7be35d9b4](https://github.com/pannous/warp/commit/7be35d9b429771d054ee26f672251778e57a3063): test: waiting_headless_takes_no_time uses a 30 s sound against a fixed 10 s limit, robust under suite load (standing test-upgrade rule; card clock-starts)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "play-c4": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_67Cg",
+  "title": "Play C4 inside def breaks result",
+  "updated": "2026-10-11T00:06:04Z",
+  "key": "play-c4",
+  "agent": "warp-play-c4",
+  "try": "/Users/me/dev/bin/warp eval 'def h(v) { play C4; 5 }; h(2)'  → 5, C4 plays",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T00:06:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVshQ",
+   "title": "Play C4 inside def breaks result",
+   "body": "Original title: play C4 in a def breaks the result: def h(v) { play C4; 5 }; h(2) gives 'not a number' (play 440 works, := form works)\n\nFixed in [fd210ad94](https://github.com/pannous/warp/commit/fd210ad9476e376421d1d2fa2a1983ab4e4814e0): fix: a note name in a def body (def h(v) { play C4 }) is a note: the body no longer counts as defining names (card play-c4)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "quadratic-out": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_7CIc",
+  "title": "Quadratic out.push in loop",
+  "updated": "2026-10-11T07:51:07Z",
+  "key": "quadratic-out",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp eval 'rooms = [[1,2,3,4] for i in 1..5000]; s = 0; for room in rooms { s += room[2] }; s'  → 14997 in about 0.3 s (lists read by turns no longer walk from the head)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T07:51:06Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVsz8",
+   "title": "Quadratic out.push in loop",
+   "body": "Original title: push-quadratic: out.push in a loop is quadratic (signal_graph comb() ran out of 100G fuel on a reverb chord); list push should be amortized O(1)\n\nFixed in [1be2d0173](https://github.com/pannous/warp/commit/1be2d0173565bd7c7932e1e0b32aca522acaf113): fix: four read cursors instead of one, so lists read by turns walk on in each: [sum([room[i] for room in rooms]) for i in 0..n] of two 20000-item lists 2659 → 12 ms; the quadratic was these reads, not push (card quadratic-out)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "exact-decimal": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_7FkA",
+  "title": "Exact-decimal hot paths slow",
+  "updated": "2026-10-11T07:07:22Z",
+  "key": "exact-decimal",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp samples/finger_paint.warp  → strokes as fast as with floats (mouse values are floats)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T07:07:22Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVs64",
+   "title": "Exact-decimal hot paths slow",
+   "body": "Original title: exact-decimal hot paths (follow-up of decimals-exact): finger paint stroke is 5 ms exact vs 0.3 ms float; circle's per-pixel col + 0.5 - x does exact math. Options: scaled-decimal i64 representation (decision's design), or hoisting the exact→float conversion out of float paths. exact_cmp has no small shortcut (hello-world budget). Benchmarks: probes/perf/finger_paint_bench.warp, probes/perf/decimal_hot_loop.warp; notes/performance.md\n\nHandover from decimals-exact (branch decimals-exact 0540c59b6, queued in Integrator batch 191). Still open from decision exact-decimals (interviewer, 2026-10-10): (1) host values (mouse_x/mouse_y, time, audio samples) as float sources, so circle's col + 0.5 - x with a mouse x is float math. Check where the exact path enters (cell(), the canvas loop variables). (2) The scaled-decimal i64 representation (mantissa + power-of-ten scale, inline, no gcd) is the decided design, not optional. (3) Emit exact_cmp only when a program uses it, like float_text, then give it the small i64 shortcut too (exact.rs small_shortcut; dropped because of the hello-world budget). (4) Document as float and e-notation; 1.25f stays as an alias. Target: stroke near 0.3 ms (now 5 ms). Done in the branch: i64 small-operand shortcut for exact add/sub/mul (hot loop 135 → 11 ms).\n\nFixed in [3e9882881](https://github.com/pannous/warp/commit/3e988288116cbb36893c289b195b601ddda8ebcd): test: float-shortest's float divisions are 1.0f / 3 under exact decimals, and mouse_x lowers to a float reading (meaning changes under decision exact-decimals, card exact-decimal)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "flaky-viewer": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_9ewM",
+  "title": "Flaky 3d-viewer test: dead Instance ref",
+  "updated": "2026-10-11T10:42:18Z",
+  "key": "flaky-viewer",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T10:42:18Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVzuY",
+   "title": "Flaky 3d-viewer test: dead Instance ref",
+   "body": "Original title: flaky tour-chrome manual_3d_object_viewer: 'A valid external Instance reference no longer exists' (batch 195 only, green in 196)\n\nSame symptom as card flaky-deploy (deploy verify after 0ab3359e8; rerun 168/168): one card would be enough.\n\nFixed in [a62a11fda](https://github.com/pannous/warp/commit/a62a11fda70babeb1a9f9a1685d0b77576f06816): fix: the tour check tolerates Chrome's 'A valid external Instance reference no longer exists.': Dawn logs it when the next example ends an animating GPU sample's worker mid-frame (cards flaky-viewer, flaky-deploy)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "big-exact": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_9e-8",
+  "title": "Big exact numbers can't cross tasks",
+  "updated": "2026-10-11T10:16:21Z",
+  "key": "big-exact",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T10:16:21Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVzug",
+   "title": "Big exact numbers can't cross tasks",
+   "body": "Original title: exact ratio beyond fixnum range cannot cross to another task (go/task): 'an exact number beyond the fixnum range cannot cross to another task'; signal-graph sample sidestepped it with float constants\n\nFixed in [fa6f354d2](https://github.com/pannous/warp/commit/fa6f354d2cb0c2a5635350368f2ab7c7d412237c): fix: a task's exact result beyond the fixnums leaves its instance as its parts, rebuilt where it is awaited (browser)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "lower-parallel": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_9f3s",
+  "title": "Lower parallel let onto go/await",
+  "updated": "2026-10-11T10:16:08Z",
+  "key": "lower-parallel",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/samples/parallel_let.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T10:16:07Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVzwM",
+   "title": "Lower parallel let onto go/await",
+   "body": "Original title: parallel let 'a b = f(x) g(y)' (Bend 2): lower onto go/await with a fork-depth cutoff, sample samples/parallel_let.warp (tree sum/pow2), timing probe native vs sequential (notes/bend.md §4, first card)\n\nFixed in [460c56ef3](https://github.com/pannous/warp/commit/460c56ef3b3754c45085bdd21a62dd8795483ac5): feature(major): the parallel let a b = f(x) g(y) runs its calls in tasks while cores are free (task_forks cutoff), from Bend 2 (card lower-parallel)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "bend-style": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_9f9Q",
+  "title": "Bend-style quantifier alias and LAWS.warp",
+  "updated": "2026-10-11T11:27:43Z",
+  "key": "bend-style",
+  "agent": "codex-root",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T11:27:43Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVzwQ",
+   "title": "Bend-style quantifier alias and LAWS.warp",
+   "body": "Original title: laws: Bend-style 'for x: T' quantifier alias, LAWS.warp file convention (AI must not edit), warp verify gate wording all/some proofs check (notes/bend.md §3 D2)\n\nFixed in [74abb0920](https://github.com/pannous/warp/commit/74abb0920c3baeddda148e92ca687a6f46b925a2): feature(minor): add Bend-style quantified law gate (card bend-style)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "recursive-laws": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_9gCo",
+  "title": "Recursive laws as proof defs",
+  "updated": "2026-10-11T11:04:48Z",
+  "key": "recursive-laws",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T11:04:48Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVzwY",
+   "title": "Recursive laws as proof defs",
+   "body": "Original title: laws: proofs as warp defs for recursive laws (equality, rewrite, induction by recursive call), checked via Lean export; closes 'recursive functions stay Tested' (notes/bend.md, notes/laws.md)\n\nFixed in [948d77cea](https://github.com/pannous/warp/commit/948d77cea2fc86395878058ae1a1cad1ba35a0e6): feature(minor): a law proved before is a lemma of the laws after it, fact(n) > 0 proved from x*y > 0 (card recursive-laws, step 2)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "fork-join": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_9gMU",
+  "title": "Fork-join scheduler with fixed thread pool",
+  "updated": "2026-10-12T08:45:32Z",
+  "key": "fork-join",
+  "agent": "codex",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T06:33:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWls3XA",
+   "title": "Fork-join scheduler with fixed thread pool",
+   "body": "Original title: go: fork-join scheduler with a fixed thread pool, balanced splits, no stealing (BendRT cube idea) instead of a thread per task (notes/bend.md, notes/threads.md)\n\nFixed in [a04f43882](https://github.com/pannous/warp/commit/a04f43882ec45173fd74231e43d056a431f7f638): merge classes: fix: warp app no longer crashes when its window loses focus\n\nFixed in [811baeb9b](https://github.com/pannous/warp/commit/811baeb9bc9f214eefa9a420ea7904e8c564aa30): feature(major): run native tasks on a fixed worker pool",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWls1ig",
+    "title": "Real threads for go (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "bend-hvm": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_9gRc",
+  "title": "Bend/HVM credit missing on laws and threads pages",
+  "updated": "2026-10-11T10:15:38Z",
+  "key": "bend-hvm",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T10:15:38Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVzww",
+   "title": "Bend/HVM credit missing on laws and threads pages",
+   "body": "Original title: wiki: 'Prior art: Bend/HVM' credit on the laws and threads pages (notes/bend.md)\n\nFixed in [8a6b58d97](https://github.com/pannous/warp/wiki/_compare/8a6b58d97b78f8b73ed896ff14560a1508bc5928)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "flaky-parallel": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_9h88",
+  "title": "Flaky test_import_compiled parallel file race",
+  "updated": "2026-10-11T09:22:05Z",
+  "key": "flaky-parallel",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T09:22:05Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVzzk",
+   "title": "Flaky test_import_compiled parallel file race",
+   "body": "Original title: flaky test_import_compiled: a_compiled_modules_functions_take_and_give_values and a_compiled_modules_classes_are_the_programs_too both write scratch_directory(\"import_compiled\")/shapes.wasm in parallel; one truncates it while the other reads ('shapes.wasm: unexpected end-of-file', then 'undefined function: area/width'). Fix: a file name per test, or write once via OnceLock (tests/modules/test_import_compiled.rs imported())\n\nFixed in [d68a2b2a7](https://github.com/pannous/warp/commit/d68a2b2a71c78610a92f985aaeb168d3ec9a23b0): test: each test_import_compiled test compiles its module into its own folder: two wrote one shapes.wasm in parallel (card flaky-parallel)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "flaky-deploy": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_-MIo",
+  "title": "Flaky deploy verify on WebGPU warning",
+  "updated": "2026-10-11T10:42:31Z",
+  "key": "flaky-deploy",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T10:42:31Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV2go",
+   "title": "Flaky deploy verify on WebGPU warning",
+   "body": "Original title: Flaky deploy verify: samples/manual_3d_object_viewer logged the WebGPU warning 'A valid external Instance reference no longer exists' on the live-site check (run 38128236931, main 0ab3359e8); a rerun passed 168/168. Either ignore this runner GPU warning in verify, or have the sample release its GPU device cleanly\n\nFixed in [a62a11fda](https://github.com/pannous/warp/commit/a62a11fda70babeb1a9f9a1685d0b77576f06816): fix: the tour check tolerates Chrome's 'A valid external Instance reference no longer exists.': Dawn logs it when the next example ends an animating GPU sample's worker mid-frame (cards flaky-viewer, flaky-deploy)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "guide-test": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_-Vuc",
+  "title": "guide test leaves shopping.txt in the checkout",
+  "updated": "2026-10-11T10:33:24Z",
+  "key": "guide-test",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T10:33:24Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV3UI",
+   "title": "guide test leaves shopping.txt in the checkout",
+   "body": "web/playground/guide.md:518 write(\"shopping.txt\", \"milk\") is run by the guide snippet test in the test's working directory: every worktree that runs it gets an untracked shopping.txt (seen in exact-decimal-storage and dates-b4), and worktree remove then needs a manual rm. Run guide snippets in a scratch directory, or delete the file after.\n\nFixed in [d9fc90220](https://github.com/pannous/warp/commit/d9fc90220299f904f73dc58959b3c93479c34e04): test: guide snippets write their files into a scratch directory, not the checkout: write(\"shopping.txt\", …) left an untracked file in every worktree (card guide-test)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "headless-wait": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_-k2o",
+  "title": "Headless wait takes too long",
+  "updated": "2026-10-12T08:23:17Z",
+  "key": "headless-wait",
+  "agent": "codex-root",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T10:54:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcYEA",
+   "title": "Headless wait takes too long",
+   "body": "Original title: waiting_headless_takes_no_time flaky again: 10.39 s vs its 10 s limit in the batch 204 full suite (passes alone, but test_sound_clock's 3 tests take 8.4 s alone). A headless 'play C4 for 30s; wait_sound' should take well under a second: find what still waits or renders (the audio clock? sample synthesis of the whole 30 s?) rather than raising the limit\n\nFixed in [59efc48fa](https://github.com/pannous/warp/commit/59efc48fa72e2ccfc4809f1bdc34efbdc3163adb): test: measure headless wait without compile time (card headless-wait)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "python-stdlib": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg__AGM",
+  "title": "Python stdlib list/map/tuple aliases",
+  "updated": "2026-10-11T16:09:08Z",
+  "key": "python-stdlib",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp 'd = dict([[\"a\", 1]]); d.update({b: 2}); d.items()'   # [[\"a\" 1] [\"b\" 2]]",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T15:12:50Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV5S0",
+   "title": "Python stdlib list/map/tuple aliases",
+   "body": "Original title: Python standard library implement the all the functions for list, map, tuple as aliases to our own functions.\n\nFixed in [01011e1d0](https://github.com/pannous/warp/commit/01011e1d033e057d37c8a66487cc52fb763dd33f): test: baseline 4715 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "unknown-word": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg__BoU",
+  "title": "Unknown `as` word prints silently",
+  "updated": "2026-10-11T13:22:23Z",
+  "key": "unknown-word",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp '255 as banana'   # error naming the known types; '255 as byte' → 0xFF",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T13:22:23Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV5UI",
+   "title": "Unknown `as` word prints silently",
+   "body": "Original title: unknown as-word stays silent: `255 as hex` prints `255 as hex` instead of an error naming the known conversions (found on card repeating-decimals)\n\nFixed in [44da139e7](https://github.com/pannous/warp/commit/44da139e7e97d6140229701b4089a8cbf9b77fe7): test: baseline 4704 passed, 1 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "hex-printing": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg__QhA",
+  "title": "Hex-printing int type",
+  "updated": "2026-10-11T13:22:37Z",
+  "key": "hex-printing",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp '255 as hex'   # 0xFF; 'x = 255 as hex; x + 1' → 256",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T13:22:36Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV7vA",
+   "title": "Hex-printing int type",
+   "body": "Original title: hex-int: `255 as hex` is an int that behaves exactly like an int but prints as 0xff (user idea 2026-10-11; a marked Int like bool: HEX_INFO kind bits, runtime text, readback)\n\nUser, 2026-10-11: the same for the ephemeral fast type byte: a byte prints as 0xFF; it is represented as a plain WebAssembly integer, special logic only when crossing to other FFIs.\n\nFixed in [44da139e7](https://github.com/pannous/warp/commit/44da139e7e97d6140229701b4089a8cbf9b77fe7): test: baseline 4704 passed, 1 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "crash-unknown": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg__f9c",
+  "title": "Crash on unknown function as_hex",
+  "updated": "2026-10-11T17:44:14Z",
+  "key": "crash-unknown",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-11T17:44:14Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV80A",
+   "title": "Crash on unknown function as_hex",
+   "body": "Original title: crash in {closure#0} at src/main.rs:137:9: Unknown function: as_hex\n\nFiled by warp's panic hook (src/crash_card.rs).\n\n`scratch/warp-uw --no-ask eval byte b = 10; b`\n\n```\nUnknown function: as_hex\n```\n\n```\n   0: std::backtrace_rs::backtrace::libunwind::trace\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/libunwind.rs:117:9\n   1: std::backtrace_rs::backtrace::trace_unsynchronized::<<std::backtrace::Backtrace>::create::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/mod.rs:66:14\n   2: <std::backtrace::Backtrace>::create\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/backtrace.rs:331:13\n   3: file_card\n             at ./src/crash_card.rs:41:26\n   4: {closure#0}\n             at ./src/crash_card.rs:29:3\n   5: call<(&std::panic::PanicHookInfo), (dyn core::ops::function::Fn<(&std::panic::PanicHookInfo), Output=()> + core::marker::Send + core::marker::Sync), alloc::alloc::Global>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2254:9\n   6: {closure#0}\n             at ./src/main.rs:137:9\n   7: <alloc::boxed::Box<dyn for<'a, 'b> core::ops::function::Fn<(&'a std::panic::PanicHookInfo<'b>,), Output = ()> + core::marker::Send + core::marker::Sync> as core::ops::function::Fn<(&std::panic::PanicHookInfo,)>>::call\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/alloc/src/boxed.rs:2254:9\n   8: std::panicking::panic_with_hook\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:833:13\n   9: std::panicking::panic_handler::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:698:13\n  10: std::sys::backtrace::__rust_end_short_backtrace::<std::panicking::panic_handler::{closure#0}, !>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/sys/backtrace.rs:182:18\n  11: __rustc::rust_begin_unwind\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:689:5\n  12: core::panicking::panic_fmt\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/panicking.rs:80:14\n  13: emit_call\n             at ./src/wasm_emitter/mod.rs:1226:4\n  14: emit_node_instructions\n             at ./src/wasm_emitter/mod.rs:1252:9\n  15: emit_statement_sequence\n             at ./src/wasm_emitter/list_emitter.rs:738:5\n  16: emit_list_node\n             at ./src/wasm_emitter/list_emitter.rs:414:9\n  17: emit_node_value\n             at ./src/wasm_emitter/mod.rs:1361:10\n  18: emit_node_instructions\n             at ./src/wasm_emitter/mod.rs:1246:8\n  19: emit_node_main\n             at ./src/wasm_emitter/mod.rs:1188:8\n  20: emit_for_node\n             at ./src/wasm_emitter/mod.rs:726:8\n  21: {closure#4}\n             at ./src/wasm_emitter/mod.rs:735:45\n  22: without_hints<(), warp::wasm_emitter::{impl#1}::emit_for_node::{closure_env#4}>\n             at ./src/normalize.rs:43:18\n  23: emit_for_node\n             at ./src/wasm_emitter/mod.rs:735:4\n  24: emit_module\n             at ./src/wasm_emitter/mod.rs:1815:10\n  25: eval_program\n             at ./src/pipeline.rs:605:8\n  26: call_once<fn(warp::node::Node) -> warp::node::Node, (warp::node::Node)>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5\n  27: in_program_mode<warp::node::Node, fn(warp::node::Node) -> warp::node::Node>\n             at ./src/diagnostic.rs:702:23\n  28: eval_parsed\n             at ./src/pipeline.rs:587:2\n  29: eval_source\n             at ./src/pipeline.rs:38:26\n  30: eval\n             at ./src/pipeline.rs:26:11\n  31: run_command\n             at ./src/main.rs:423:33\n  32: main\n             at ./src/main.rs:110:17\n  33: call_once<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5\n  34: __rust_begin_short_backtrace<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18\n  35: {closure#0}<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:206:18\n  36: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/ops/function.rs:287:21\n  37: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  38: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  39: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  40: std::rt::lang_start_internal::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:175:24\n  41: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  42: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  43: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  44: std::rt::lang_start_internal\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:171:5\n  45: lang_start<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:205:5\n  46: _main\n\n```\n\nFixed in [1e77af5a4](https://github.com/pannous/warp/commit/1e77af5a4ce05daf64cfc8ade145ba270e6b07ad): feature(minor): `255 as hex` and bytes are ints that show as 0xFF (card hex-printing)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "visualizer-test": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg__hsI",
+  "title": "Visualizer test flaky under load",
+  "updated": "2026-10-11T13:19:50Z",
+  "key": "visualizer-test",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T13:19:50Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV9BY",
+   "title": "Visualizer test flaky under load",
+   "body": "Original title: flaky-visualizer: programs::test_sound_spectrum::the_visualizer_paints_while_it_plays failed once in the full gate of batch 212 (passes alone, 10 s); timing under load, make it load-independent\n\nFixed in [e70a6cbfc](https://github.com/pannous/warp/commit/e70a6cbfc1ccb91f5c2859ee26010ff60e06e9ba): test: baseline 4705 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "broadcast-test": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg__sbg",
+  "title": "Broadcast test flaky under load",
+  "updated": "2026-10-11T13:27:56Z",
+  "key": "broadcast-test",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T13:27:56Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV-Ao",
+   "title": "Broadcast test flaky under load",
+   "body": "Original title: flaky-broadcast: control::test_broadcast::a_broadcast_reaches_another_program failed once in batch 214's full gate, passes alone (3.4 s); cross-process timing under load\n\nFixed in [03f57cc7c](https://github.com/pannous/warp/commit/03f57cc7ce6915b7c7156d5233de13164fc1bfdb): merge broadcast-test: test: the broadcast listener prints when it listens and the test waits for that line, not a fixed 800 ms head start that was too short under load (card broadcast-test)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "empty-store": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg__98E",
+  "title": "Empty store prints nothing",
+  "updated": "2026-10-11T14:19:54Z",
+  "key": "empty-store",
+  "agent": "warp-worker",
+  "try": "a file with 'stored a default 1' then 'values(storage)', run with /Users/me/dev/bin/warp   # [1]",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T14:19:54Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV-wM",
+   "title": "Empty store prints nothing",
+   "body": "Original title: store-stored: `stored a default 1; values(storage)` prints nothing, and a bare empty store word (`storage`) prints nothing at all, not {} (found trying how-store on 1ca939ac7). Should `stored` variables show among storage's values, and should an empty store show as {}?\n\nFixed in [f20c7cf6f](https://github.com/pannous/warp/commit/f20c7cf6fcf26d68f89cb6eab702313b81555019): test: baseline 4710 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "print-empty-map": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAAEhw",
+  "title": "print of empty map errors",
+  "updated": "2026-10-11T14:44:23Z",
+  "key": "print-empty-map",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp 'print({})'   # ø; '\"a\" + {}' → \"aø\"",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T14:44:23Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV_Gk",
+   "title": "print of empty map errors",
+   "body": "Original title: print-empty-map: `print({})` gives the error \"not a joinable item\" instead of printing the empty map (reported by warp-worker while doing empty-store)\n\nFixed in [cb5764495](https://github.com/pannous/warp/commit/cb5764495fb158f724b80c6a40432f0f4047f3cd): test: baseline 4712 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "counting-sort": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_289U",
+  "title": "Comprehension counts in while loop fail",
+  "updated": "2026-10-11T14:44:05Z",
+  "key": "counting-sort",
+  "agent": "warp-lists",
+  "try": "WARP_NO_WINDOW=1 /Users/me/dev/bin/warp 'data = [3 1 2]; s = 0; for x in data { s += x }; s' gives 6",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T17:01:49Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhak",
+   "title": "Comprehension counts in while loop fail",
+   "body": "Original title: counting-sort: for v in 1 to 8 with matches = [x for x in data where x == v]; c = #matches; while loop appending result += [v] gives 'not an int', expected [1 2 2 3 3 4 8]\n\ncounting_sort: data = [4 2 2 8 3 3 1]; result = []; for v in 1 to 8 { matches = [x for x in data where x == v]; c = #matches; j = 0; while j < c { result += [v]; j += 1 } }; print result → Error(\"not an int\").\n\nFound by scripts/llm/corpus.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build ee763751c · built 2026-10-10 16:22).\n\nFixed in [c74949d33](https://github.com/pannous/warp/commit/c74949d336183ae6f3fc20d18a26f916ec82ab1b): merge main: docs: decisions: go tasks are voices (warp-sound default)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "empty-map": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAAEks",
+  "title": "Empty map print errors",
+  "updated": "2026-10-11T14:44:38Z",
+  "key": "empty-map",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-11T14:44:38Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV_Gs",
+   "title": "Empty map print errors",
+   "body": "Original title: print({}) gives Error 'not a joinable item' (print([]) prints ø); an empty map should print like the empty list\n\nFixed in [cb5764495](https://github.com/pannous/warp/commit/cb5764495fb158f724b80c6a40432f0f4047f3cd): test: baseline 4712 passed, 0 failed",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "read-chron": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAAZe8",
+  "title": "Read-only cron tab viewer in WebView",
+  "updated": "2026-10-11T20:37:51Z",
+  "key": "read-chron",
+  "agent": "warp-worker",
+  "try": "warp app samples/crontab.warp (macOS; or warp page.html)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T20:37:50Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV_mo",
+   "title": "Read-only cron tab viewer in WebView",
+   "body": "Original title: create a read-only Chron tab viewer in Warp using HTML in bundled WebView.\n\nSee Wasp or just find the webview repository.\n\nFixed in [52808ee75](https://github.com/pannous/warp/commit/52808ee7553ee59f414278a4c3de3c83104a70ee): feature(major): warp app page.warp and warp page.html show the page in the system web view (WKWebView via wry, macOS); --check prints its text from a hidden window, no window under WARP_NO_WINDOW (card read-chron)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "types-constructor": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAAcxQ",
+  "title": "Types as constructor functions",
+  "updated": "2026-10-11T18:37:12Z",
+  "key": "types-constructor",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp 'hex(123)'   # 0x7B; 'byte(65)' → 0x41; 'decimal(1/6)' → \"0.16̅\"",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T18:37:11Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV_vk",
+   "title": "Types as constructor functions",
+   "body": "Original title: types must act as constructor functions like in Python: hex(123) » Error(\"undefined function: hex at 1:5\")\n\nFixed in [48df4ef60](https://github.com/pannous/warp/commit/48df4ef60fa5df2abedb97f929e9eff600038995): test: baseline 4726 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "python-aliases": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAAe-U",
+  "title": "Python aliases still open",
+  "updated": "2026-10-11T15:47:11Z",
+  "key": "python-aliases",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp 'xs = [1 2 3]; xs.pop(-1); xs'   # [1 2]; 'dict.fromkeys([\"a\" \"b\"], 0)' → {a:0 b:0}",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T15:47:10Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV_y0",
+   "title": "Python aliases still open",
+   "body": "Original title: Python aliases still open (notes/library_words.md): xs.clear()/m.clear() (clear is draw's word), xs.pop(i), m.popitem(), dict.fromkeys(ks, v)\n\nFixed in [6a5df1b53](https://github.com/pannous/warp/commit/6a5df1b53e36d107e773084ea639ea5a2a1154cb): test: baseline 4718 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "variable-prints": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAAgBg",
+  "title": "Variable prints value in REPL",
+  "updated": "2026-10-11T17:49:50Z",
+  "key": "variable-prints",
+  "agent": "codex",
+  "try": "printf 'x = 41\\nx + 1\\n' | /Users/me/dev/bin/warp   # 42: the REPL keeps x",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T17:49:50Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV_1I",
+   "title": "Variable prints value in REPL",
+   "body": "Original title: 🌀a=7 » 7 🌀a » a     Variable should print its value in the warp REPL.\n\nFixed in [7f200853f](https://github.com/pannous/warp/commit/7f200853f12513b66d49adffd2db8d7fdab91d0a): Merge remote-tracking branch 'origin/variable-prints' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "keep-exact": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAAg2U",
+  "title": "Keep exact arithmetic unless speed-critical",
+  "updated": "2026-10-11T19:40:03Z",
+  "key": "keep-exact",
+  "agent": "warp-worker",
+  "try": "warp \"text(4.4215251521521521512)\" keeps all 21 digits; warp \"type(8.33333333332248946124e+01)\" is float",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T19:40:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV_5U",
+   "title": "Keep exact arithmetic unless speed-critical",
+   "body": "Original title: exact should be kept as exact unless speed critical. exact z=43298732986732987632896789327698327639287698271983671298067349108673982016732098673210986732169803721609873126/4.4215251521521521512251521251521512251521251521 exact k=z + 1 assert k===z type(z)\n\nFixed in [751e51d34](https://github.com/pannous/warp/commit/751e51d34ba22e56ea4b4ca36289ef9ce11050e9): fix: a long decimal in scientific notation stays a float, as e-notation means (card keep-exact, test_wasm_variables0)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "delete-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAAwh4",
+  "title": "Delete on list variable does nothing",
+  "updated": "2026-10-11T18:06:32Z",
+  "key": "delete-list",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp 'xs = [1 2 3]; delete xs[1]; xs'   # [1 3]; 'm = {a: 1, b: 2}; delete m.a; m' → {b:2}",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T18:06:31Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWAik",
+   "title": "Delete on list variable does nothing",
+   "body": "Original title: delete xs[i] of a list variable is a silent no-op: xs=[1 2 3]; delete xs[1]; xs gives [1 2 3] (only a hint about #); should remove the element or be an error\n\nFixed in [a87a56fe2](https://github.com/pannous/warp/commit/a87a56fe2cba10ac4928015796c23bdc4011d364): test: baseline 4724 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "aliased-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAAwos",
+  "title": "Aliased list ignores pop and clear",
+  "updated": "2026-10-11T17:01:56Z",
+  "key": "aliased-list",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp 'xs = [1 2 3]; ys = xs; xs.pop(0); ys'   # [2 3]",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T17:01:55Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWAiw",
+   "title": "Aliased list ignores pop and clear",
+   "body": "Original title: In-place pop/clear not visible through an alias: ys = xs; xs.pop(); ys keeps the item (pop, pop(i), clear reassign xs; append/remove are visible to ys)\n\nFixed in [eee472e84](https://github.com/pannous/warp/commit/eee472e8477e597a170b3e075daa2f9f87cad706): test: baseline 4722 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "inside-function": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAAwwU",
+  "title": "Inside a function, list type check fails on map",
+  "updated": "2026-10-11T16:31:36Z",
+  "key": "inside-function",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp 'def kind(x) = x is list; kind({a: 1, b: 2})'   # no",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T16:31:36Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWAi0",
+   "title": "Inside a function, list type check fails on map",
+   "body": "Original title: Inside a function, x is list of a map argument is yes: kind_of(x) := if x is list then 1 else 0; kind_of({a:1}) gives 1 (x is map works)\n\nFixed in [f27db9f40](https://github.com/pannous/warp/commit/f27db9f4045f6143c3ba10892cfd92e8f2ce6a69): test: baseline 4719 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "single-entry": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhABIto",
+  "title": "Single-entry map argument becomes key",
+  "updated": "2026-10-12T07:40:26Z",
+  "key": "single-entry",
+  "agent": "warp-worker",
+  "try": "warp \"f(m:map) := count(m); f({a:1})\" gives 1; warp 'person={name:\"x\"}; person' still prints name:'x'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T07:39:58Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWBi4",
+   "title": "Single-entry map argument becomes key",
+   "body": "Original title: A map of one entry passed to a function is its lone key at run time: type_of(x) := type(x); type_of({a:1}) gives key, m={a:1}; m.pop(\"a\") fails with not comparable; lib/markup.warp relies on a one-pair block being the pair (ignored test a_one_entry_map_argument_is_a_map)\n\nFixed in [64d8588c3](https://github.com/pannous/warp/commit/64d8588c3cb2ec2a8e05fa303d4b8b0a399f5492): merge origin/main into single-entry",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "test-queue": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhABfRA",
+  "title": "Test queue passes --lib to binary",
+  "updated": "2026-10-11T17:12:39Z",
+  "key": "test-queue",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T17:12:39Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWCcY",
+   "title": "Test queue passes --lib to binary",
+   "body": "Original title: Test queue forwards Cargo target flags to test binary\n\ntests/queue.sh -- --lib builds the library test target, then invokes the produced test binary with --lib, which fails as an unrecognized option. The queue should distinguish Cargo selection flags from libtest filters.\n\nFixed in [6f337bc31](https://github.com/pannous/warp/commit/6f337bc315c0c9d534351b424d692a2b720f7bb7): fix: tests/queue.sh moves cargo target flags written after -- (--lib, --test tests …) before it, where cargo reads them (card test-queue)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "homebrew-rustc": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhABlR0",
+  "title": "Homebrew rustc shadows rustup wasm targets",
+  "updated": "2026-10-11T20:02:38Z",
+  "key": "homebrew-rustc",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T20:02:38Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWClc",
+   "title": "Homebrew rustc shadows rustup wasm targets",
+   "body": "The shell resolves /opt/homebrew/bin/rustc 1.99 while cargo is rustup nightly 1.96. A normal wasm32 check falsely says std is missing even though rustup lists wasm32-unknown-unknown installed; setting RUSTC to rustup which rustc makes the check pass. Align PATH/toolchain selection.\n\nFixed in [c63e6de97](https://github.com/pannous/warp/commit/c63e6de97c61c71828c423c519be357cbc7e45f8): fix: test runs and the Codex worker use rustup's toolchain ahead of Homebrew's rust, whose cargo lacks the wasm32 std when /opt/homebrew/bin comes first in PATH (card homebrew-rustc)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "focus-crash": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAHV9g",
+  "title": "Crash on uninitialized instance variable",
+  "updated": "2026-10-12T07:40:38Z",
+  "key": "focus-crash",
+  "agent": "warp-focus-crash",
+  "try": "warp app samples/crontab.warp, then click another window: the page stays, no crash",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T07:40:38Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWUes",
+   "title": "Crash on uninitialized instance variable",
+   "body": "Original title: crash in {closure#0} at src/main.rs:140:9: tried to access uninitialized instance variable\n\nFiled by warp's panic hook (src/crash_card.rs).\n\n`warp app samples/crontab.warp`\n\n```\ntried to access uninitialized instance variable\n```\n\n```\n   0: std::backtrace_rs::backtrace::libunwind::trace\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/libunwind.rs:117:9\n   1: std::backtrace_rs::backtrace::trace_unsynchronized::<<std::backtrace::Backtrace>::create::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/mod.rs:66:14\n   2: <std::backtrace::Backtrace>::create\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/backtrace.rs:331:13\n   3: file_card\n             at ./src/crash_card.rs:41:26\n   4: {closure#0}\n             at ./src/crash_card.rs:29:3\n   5: call<(&std::panic::PanicHookInfo), (dyn core::ops::function::Fn<(&std::panic::PanicHookInfo), Output=()> + core::marker::Send + core::marker::Sync), alloc::alloc::Global>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2254:9\n   6: {closure#0}\n             at ./src/main.rs:140:9\n   7: <alloc::boxed::Box<dyn for<'a, 'b> core::ops::function::Fn<(&'a std::panic::PanicHookInfo<'b>,), Output = ()> + core::marker::Send + core::marker::Sync> as core::ops::function::Fn<(&std::panic::PanicHookInfo,)>>::call\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/alloc/src/boxed.rs:2254:9\n   8: std::panicking::panic_with_hook\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:833:13\n   9: std::panicking::panic_handler::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:691:13\n  10: std::sys::backtrace::__rust_end_short_backtrace::<std::panicking::panic_handler::{closure#0}, !>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/sys/backtrace.rs:182:18\n  11: __rustc::rust_begin_unwind\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:689:5\n  12: core::panicking::panic_fmt\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/panicking.rs:80:14\n  13: get_initialized_ivar_ptr<winit::platform_impl::macos::view::WinitView>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/__macro_helpers/declared_ivars.rs:403:17\n  14: ivars<winit::platform_impl::macos::view::WinitView>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/top_level_traits.rs:340:30\n  15: reset_modifiers\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/view.rs:907:18\n  16: window_did_resign_key\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/window_delegate.rs:225:25\n  17: <unknown>\n  18: <unknown>\n  19: <unknown>\n  20: <unknown>\n  21: <unknown>\n  22: <unknown>\n  23: <unknown>\n  24: <unknown>\n  25: <unknown>\n  26: <unknown>\n  27: send_event\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/app.rs:50:5\n  28: <unknown>\n  29: <unknown>\n  30: __invoke<()>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/encode.rs:437:26\n  31: send<(), ()>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/runtime/message_receiver.rs:173:18\n  32: send_message<*mut objc2::runtime::AnyObject, (), ()>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/runtime/message_receiver.rs:433:38\n  33: send_message<&objc2_app_kit::generated::__NSApplication::NSApplication, (), ()>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/__macro_helpers/msg_send.rs:27:31\n  34: run\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/macros/extern_methods.rs:247:14\n  35: {closure#0}<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/event_loop.rs:299:35\n  36: autoreleasepool<(), winit::platform_impl::macos::event_loop::{impl#5}::run_on_demand::{closure#0}::{closure_env#0}<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/rc/autorelease.rs:438:15\n  37: {closure#0}<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/event_loop.rs:285:13\n  38: set<(), winit::platform_impl::macos::event_loop::map_user_event::{closure_env#0}<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>, winit::platform_impl::macos::event_loop::{impl#5}::run_on_demand::{closure_env#0}<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/event_handler.rs:98:9\n  39: set_event_handler<(), winit::platform_impl::macos::event_loop::map_user_event::{closure_env#0}<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>, winit::platform_impl::macos::event_loop::{impl#5}::run_on_demand::{closure_env#0}<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/app_state.rs:193:36\n  40: run_on_demand<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/event_loop.rs:284:23\n  41: run<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/event_loop.rs:271:14\n  42: run_app<(), warp::webview::Viewer>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/event_loop.rs:265:25\n  43: show\n             at ./src/webview.rs:70:13\n  44: show_program\n             at ./src/webview.rs:31:2\n  45: show_in_webview\n             at ./src/main.rs:703:9\n  46: run_command\n             at ./src/main.rs:285:9\n  47: main\n             at ./src/main.rs:113:17\n  48: call_once<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5\n  49: __rust_begin_short_backtrace<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18\n  50: {closure#0}<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:206:18\n  51: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/ops/function.rs:287:21\n  52: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  53: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  54: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  55: std::rt::lang_start_internal::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:175:24\n  56: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  57: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  58: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  59: std::rt::lang_start_internal\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:171:5\n  60: lang_start<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:205:5\n  61: _main\n\n```\n\nFixed in [7ffd7434a](https://github.com/pannous/warp/commit/7ffd7434abaa01e9c63601eca8e027aa2104cdfe): fix: warp app no longer crashes when its window loses focus",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "css-block": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAHY5g",
+  "title": "# in CSS block read as index operator",
+  "updated": "2026-10-12T08:31:36Z",
+  "key": "css-block",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T08:31:36Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWUi0",
+   "title": "# in CSS block read as index operator",
+   "body": "Original title: a # in a markup style block (td { border: 1px solid #8884 }) is read as the index operator: 'index out of range' with no position (crontab-pretty)\n\nFixed in [ab4377422](https://github.com/pannous/warp/commit/ab4377422e74f565bd7b7096fe5b8bcea8363655): fix: CSS as written in a style sheet: hex colors (#8884, #fff) are colors, not the index operator (card css-block); :root starts a rule, a selector continues across a comma group (h1, :hover), html {…} is a rule without accessibility warning (card markup-style-block)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "markup-style-block": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAHZCA",
+  "title": "Markup style block rejects :root selector",
+  "updated": "2026-10-12T08:31:38Z",
+  "key": "markup-style-block",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T08:31:38Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWUjA",
+   "title": "Markup style block rejects :root selector",
+   "body": "Original title: ':root { … }' in a markup style block fails with \"Unexpected character ':'\" and no position; html { … } there becomes a tag (crontab-pretty)\n\nFixed in [ab4377422](https://github.com/pannous/warp/commit/ab4377422e74f565bd7b7096fe5b8bcea8363655): fix: CSS as written in a style sheet: hex colors (#8884, #fff) are colors, not the index operator (card css-block); :root starts a rule, a selector continues across a comma group (h1, :hover), html {…} is a rule without accessibility warning (card markup-style-block)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "parenthesized-attribute": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAHZKM",
+  "title": "Parenthesized attribute value dropped silently",
+  "updated": "2026-10-12T08:31:39Z",
+  "key": "parenthesized-attribute",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T08:31:39Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWUjQ",
+   "title": "Parenthesized attribute value dropped silently",
+   "body": "Original title: markup attribute with a parenthesized value drops the attribute silently: td{ title:(if c then a else b) (x) } emits <td> without title (crontab-pretty)\n\nFixed in [ab4377422](https://github.com/pannous/warp/commit/ab4377422e74f565bd7b7096fe5b8bcea8363655): fix: CSS as written in a style sheet: hex colors (#8884, #fff) are colors, not the index operator (card css-block); :root starts a rule, a selector continues across a comma group (h1, :hover), html {…} is a rule without accessibility warning (card markup-style-block)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "crash-probe": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAHb8o",
+  "title": "crash probe three for the urgent card watch",
+  "updated": "2026-10-12T06:32:46Z",
+  "key": "crash-probe",
+  "agent": "warp-crash-probe",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T06:32:46Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWUmo",
+   "title": "crash probe three for the urgent card watch",
+   "body": "PROBE by warp-tooling (testing urgent-card-watch crash spawning): no real crash. A worker spawned for this card: do nothing, it will be closed.\n\nAgent session: https://claude.ai/code/session_01V5vnhtFyJs7LWoR9vThUJu\n\nFixed in [946f6a954](https://github.com/pannous/bin/commit/946f6a954e7793fd44af7cdc70bd564e6b06c7cf)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "unknown-function": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAHb-E",
+  "title": "Unknown function map_of_entry panics in closure",
+  "updated": "2026-10-12T07:40:00Z",
+  "key": "unknown-function",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T07:40:00Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWUms",
+   "title": "Unknown function map_of_entry panics in closure",
+   "body": "Original title: crash in {closure#0} at src/main.rs:140:9: Unknown function: map_of_entry\n\nFiled by warp's panic hook (src/crash_card.rs).\n\n`scratch/warp kind_of(x) := if x is map then 1 else 0; kind_of({a:1})`\n\n```\nUnknown function: map_of_entry\n```\n\n```\n   0: std::backtrace_rs::backtrace::libunwind::trace\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/libunwind.rs:117:9\n   1: std::backtrace_rs::backtrace::trace_unsynchronized::<<std::backtrace::Backtrace>::create::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/mod.rs:66:14\n   2: <std::backtrace::Backtrace>::create\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/backtrace.rs:331:13\n   3: file_card\n             at ./src/crash_card.rs:41:26\n   4: {closure#0}\n             at ./src/crash_card.rs:29:3\n   5: call<(&std::panic::PanicHookInfo), (dyn core::ops::function::Fn<(&std::panic::PanicHookInfo), Output=()> + core::marker::Send + core::marker::Sync), alloc::alloc::Global>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2254:9\n   6: {closure#0}\n             at ./src/main.rs:140:9\n   7: <alloc::boxed::Box<dyn for<'a, 'b> core::ops::function::Fn<(&'a std::panic::PanicHookInfo<'b>,), Output = ()> + core::marker::Send + core::marker::Sync> as core::ops::function::Fn<(&std::panic::PanicHookInfo,)>>::call\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/alloc/src/boxed.rs:2254:9\n   8: std::panicking::panic_with_hook\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:833:13\n   9: std::panicking::panic_handler::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:698:13\n  10: std::sys::backtrace::__rust_end_short_backtrace::<std::panicking::panic_handler::{closure#0}, !>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/sys/backtrace.rs:182:18\n  11: __rustc::rust_begin_unwind\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:689:5\n  12: core::panicking::panic_fmt\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/panicking.rs:80:14\n  13: emit_call\n             at ./src/wasm_emitter/mod.rs:1227:4\n  14: emit_library_word_call\n             at ./src/wasm_emitter/list_emitter.rs:100:8\n  15: emit_list_node\n             at ./src/wasm_emitter/list_emitter.rs:323:11\n  16: emit_node_value\n             at ./src/wasm_emitter/mod.rs:1362:10\n  17: emit_node_instructions\n             at ./src/wasm_emitter/mod.rs:1247:8\n  18: emit_value_of_kind\n             at ./src/wasm_emitter/globals.rs:261:9\n  19: emit_declared_value\n             at ./src/wasm_emitter/declared_values.rs:117:79\n  20: emit_user_function_values\n             at ./src/wasm_emitter/user_function_calls.rs:485:9\n  21: emit_user_function_call_inner\n             at ./src/wasm_emitter/user_function_calls.rs:410:8\n  22: emit_defined_user_function_call\n             at ./src/wasm_emitter/user_function_calls.rs:345:8\n  23: emit_user_function_call\n             at ./src/wasm_emitter/user_function_calls.rs:351:28\n  24: emit_function_call\n             at ./src/wasm_emitter/list_emitter.rs:127:9\n  25: emit_list_node\n             at ./src/wasm_emitter/list_emitter.rs:319:11\n  26: emit_node_value\n             at ./src/wasm_emitter/mod.rs:1362:10\n  27: emit_node_instructions\n             at ./src/wasm_emitter/mod.rs:1247:8\n  28: emit_statement_sequence\n             at ./src/wasm_emitter/list_emitter.rs:752:5\n  29: emit_list_node\n             at ./src/wasm_emitter/list_emitter.rs:422:9\n  30: emit_node_value\n             at ./src/wasm_emitter/mod.rs:1362:10\n  31: emit_node_instructions\n             at ./src/wasm_emitter/mod.rs:1247:8\n  32: emit_node_main\n             at ./src/wasm_emitter/mod.rs:1189:8\n  33: emit_for_node\n             at ./src/wasm_emitter/mod.rs:727:8\n  34: {closure#4}\n             at ./src/wasm_emitter/mod.rs:736:45\n  35: without_hints<(), warp::wasm_emitter::{impl#1}::emit_for_node::{closure_env#4}>\n             at ./src/normalize.rs:43:18\n  36: emit_for_node\n             at ./src/wasm_emitter/mod.rs:736:4\n  37: emit_module\n             at ./src/wasm_emitter/mod.rs:1816:10\n  38: eval_program\n             at ./src/pipeline.rs:607:8\n  39: call_once<fn(warp::node::Node) -> warp::node::Node, (warp::node::Node)>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5\n  40: in_program_mode<warp::node::Node, fn(warp::node::Node) -> warp::node::Node>\n             at ./src/diagnostic.rs:702:23\n  41: eval_parsed\n             at ./src/pipeline.rs:589:2\n  42: eval_source\n             at ./src/pipeline.rs:38:26\n  43: eval\n             at ./src/pipeline.rs:26:11\n  44: run_command\n             at ./src/main.rs:461:33\n  45: main\n             at ./src/main.rs:113:17\n  46: call_once<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5\n  47: __rust_begin_short_backtrace<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18\n  48: {closure#0}<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:206:18\n  49: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/ops/function.rs:287:21\n  50: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  51: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  52: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  53: std::rt::lang_start_internal::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:175:24\n  54: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  55: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  56: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  57: std::rt::lang_start_internal\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:171:5\n  58: lang_start<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:205:5\n  59: _main\n\n```\n\nAgent session: https://claude.ai/code/session_01TgHBLU9BpLEj2WWQH6Tw2g\n\nNot on main: map_of_entry exists only in warp-worker's uncommitted single-entry worktree (src/lowering/one_entry_maps.rs). It is required but never registered, so emit_call asserts. Handed to warp-worker, the fix belongs on branch single-entry. On main the same program prints 0 (the {a:1} argument arrives as a key, which is card single-entry).\n\nFixed in [8bf54c6d3](https://github.com/pannous/warp/commit/8bf54c6d3c1e023a4d5c60e5dc2af7fb0a62693a): feature(minor): {a:1} stays its pair and becomes the map of its one entry where a map is needed (user, card single-entry)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
  }
 }
