@@ -9,6 +9,10 @@ gives a position. `argmax(xs)` and `argmin(xs)` give an index. `xs.insert(v, at:
 can be declared either one: `p: position`, `i: index`. When one meets the other's brackets it is converted, so
 `xs = [10 20 30]; xs[xs.index_of(20)]` is 20. Arithmetic keeps the kind: `xs[xs.index_of(10) + 1]` is 20, the
 next item. The difference of two positions is a plain count.
+
+A range takes a slice: `xs#(2 to 3)` and `xs#(2…3)` are positions 2 through 3, `xs[1:3]` indexes 1 up to 3 as in
+Python; both give `[20 30]` for `[10 20 30 40]`. It works on a list of objects too: `people#(11…20)` is a page of
+ten.
 * map field object accessors:
 
 
