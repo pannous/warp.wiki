@@ -8,6 +8,13 @@ switch color { green: "woods!"; red: "fire!" }   // fire!
 ```
 
 A case is written `key: value` or `key => value`, as in Rust.
+The word `case` may stand before any case, as in C and Swift, and Kotlin's `when x { 1 -> … }` is the same match
+(with a warning, since `when` means more than this in warp):
+
+```warp
+x = 1
+match x { case 1: "one"; case 2: "two" }    // "one"
+```
 
 ## Catch-all
 
