@@ -50,5 +50,5 @@ Leaving out `Dime` is the compile error "match on Coin misses Dime".
 
 When one case carries values, the enum is a tagged union, see [[variant]]: `enum Shape { Circle(r), Dot }`.
 
-Not yet: written values, `enum Coin { Penny = 1, Dime = 10 }`. They will convert by value, so that
-`Coin.Dime as int` is its written value 10. C functions taking an enum will convert to and from its int on their own.
+On hold: written values, C's `enum Coin { Penny = 1, Dime = 10 }`. WebAssembly's WIT enums carry no values,
+so a case is known by its name and its place only; an FFI that needs C's numbers works around it.
