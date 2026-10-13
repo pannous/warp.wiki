@@ -18,6 +18,8 @@
 
 [[standard library|standard-library]]
 
+[[use]] modules & [[cargo]] crates
+
 [[iteration]]
 
 [[switch]] & [[pattern matching|pattern-matching]]

@@ -204,6 +204,7 @@ Warp: `x=1⏎-1⏎x` → `1`. A newline ends the statement. (`test_newline_ends_
 ### Braceless call grabbing too little
 **Ruby, Haskell-style juxtaposition** ([wiki/Bad.md](wiki/Bad.md) feared it): `fibonacci number-1` read as *(fibonacci number)-1* → infinite recursion  
 Warp: `f := it*10; f 3-1` → `20`, the call takes the whole argument expression `f(3-1)`. (`test_braceless_call_takes_whole_argument`)
+As an operand the call stays inside it: `1 + count xs` is `1 + (count xs)`.
 
 ### Parameter shadowing
 **Many languages** accidentally read the outer variable when a parameter has the same name.  
