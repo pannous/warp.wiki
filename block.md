@@ -6,6 +6,17 @@ Blocks are written
 * with the prefix `code` or `block`: `xs = [code a+1, code a*2]`
 * as the argument of a parameter declared `block`: `unless(c, body:block) := if !c: body!`
 
+A block written after a call's arguments is its last argument, so your own functions read like control flow
+(samples/block_arguments.warp):
+
+```warp
+repeats(n: int, body: block) := { for i in 1...n { body! } }
+repeats 3 { print "Hello" }
+```
+
+A parameter named `block` is a block too: `repeats(n: int, block) := …` runs it with `block()`. An untyped parameter of
+another name is not one yet (card untyped-block-parameter). The built-in form is `3 times { print "Hi" }`.
+
 A block runs with `!` (once) or `!!` (fully, including nested blocks); names inside it resolve where `!` is written.
 Control flow takes blocks: `if c {…}`, `while c {…}`, `for x in xs {…}`, `def f {…}` run their block when they decide
 to, see [[do]].
