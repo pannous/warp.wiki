@@ -1,0 +1,18 @@
+# The warp command
+
+`warp app.warp` runs a program; `warp eval '…'` runs a line of code; `warp help` lists every command.
+
+```sh
+warp app.warp              # run it
+warp build app.warp        # the executable app plus app.wasm next to it
+warp dev page.warp         # serve a page, reloaded when it changes
+warp serve app.warp        # serve its page and routes
+```
+
+`warp build` makes a standalone executable (no warp needed to run it) and writes the WebAssembly module beside it;
+`--wasm` makes only the module, `--exe` only the executable. A page program builds into an app that shows its page.
+A plain run writes no executable unless `WARP_EXECUTABLE=1` is set.
+
+## Warnings
+
+`--no-hints`, `--warnings=<level>` and `--strict[=<level>]` choose which warnings show and which fail: [[warning]].

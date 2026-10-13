@@ -22,6 +22,10 @@
 
 [[task]]s
 
+[[html]] pages
+
+[[cli|the warp command]]
+
 [[examples]]
 
 [[todo]] : [[bad]] [[ideas]] and open [[questions]]
