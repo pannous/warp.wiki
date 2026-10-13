@@ -1,39 +1,21 @@
 # Truthiness in angle
 Angle stays close to python truthiness: 
 
-[[Falsey]] values are:
-```text
-''==false
-0==false
-0.0==false
-nil==false
-()==false
-{}==false
-[]==false
-x==false  // if x in unbound/unset reference
-{x}==false  // if x in unbound/unset reference
-otherwise created empty objects == false e.g.
-b'' - an empty bytes
-set() - an empty set
-cat{} == false  // empty objects are falsey even if they are of known type
-    objects for which
-        obj.bool() returns False
-        obj.len() returns 0
+[[Falsey]] values are treated as no by `if`, `while` and `and`/`or`:
+
+```warp
+if '' then "truthy" else "falsy"     // "falsy"
+if 0.0 then "truthy" else "falsy"    // "falsy"
+if [] then "truthy" else "falsy"     // "falsy"
+if [0] then "truthy" else "falsy"    // "truthy"
 ```
 
-Pretty much everything else is truthy, including
+Falsy are no, 0 and 0.0, the empty text `''`, ø (nil, an unset reference), the empty groups `()`, `{}`, `[]`, and
+other empty objects, also of a known type (`cat{}`, an empty set or byte list). Everything else is truthy, including
+`{x:1}`, `[1]`, `{x:0}` and `[0]`.
 
-```
-{x:1}
-[1]
-```
-
-Todo:
-```
-{x:0}
-[0]
-```
-
+Falsy is not equal: only the number 0 equals `false` (the [[bool]] no is 0), so `0 == false` is yes while
+`'' == false` and `[] == false` are no.
 
 A "truthy" value will satisfy the check performed by if or while statements. We use "truthy" and "falsy" to
 differentiate from the bool values True and False.

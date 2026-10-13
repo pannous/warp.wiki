@@ -1,35 +1,21 @@
 # constant
 
-As with [[mutability]], there are two kinds of constance:
-
-* 'reference constant': constant variables point to the same objects during their lifetime.
-* 'value constant': constant objects don't change (their inner value) during their lifetime.
-
-To simplify the situation, Angle offers the `final` keyword which means both:
+A `const` name keeps its value for good: it can neither be assigned again nor changed inside. `final` and `let` mean
+the same, and `var` is the changeable one (see [[mutability]]):
 
 ```text
 # each marked line is refused
-final x = Node()
-x = 7 // error can't change variable x
-x.y=z // error can't change Node x
+const xs = [1 2]
+xs = [3 4]     // xs is const, cannot assign it again
+xs#1 = 3       // changing inside is refused too
 ```
 
-In rare cases one may want to combine both concepts though.
-*Planned:* today `const` and `final` are deep, both lines below are refused (card constant-split):
-
-```warp planned
-mutable x = constant Node()
-x = 7 // ok value was constant, not variable
-x.y=z // error can't change inner value
-
-constant x = mutable Node()
-x = 7 // error
-x.y=z // ok can change x
-
+```warp
+var xs = [1 2]
+xs#1 = 3
+xs             // [3 2]
 ```
 
-<!-- ⚠️ in dart `const` means 'value constant' whereas `final` means 'reference constant'!
-final xs=[1,2,3]; xs[0]=0; // OK in dart!
-const xs=[1,2,3]; xs[0]=0; // Error in dart!
-var xs = const [1,2,3]; // same !
-Concepts overlap in `final a=7; a=8; const b=7; b=8; // both error` -->
+Other languages split the two kinds of constance: a constant reference to a changeable object (Java's `final`, Dart's
+`final xs=[1,2,3]; xs[0]=0` is ok) and a constant object in a changeable variable (Dart's `var xs = const [1,2,3]`).
+Angle has one deep `const` instead.

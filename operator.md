@@ -20,7 +20,7 @@ goals
 Operators follow an alias hierarchy, so a & b will try to invoke `et, and, add` and may even fallback to `plus combine concat`, or let the compiler suggest such fallbacks if the functions are not implemented on the object.
 
 List of operators and their variants (see aliases.wasp). *Planned:* the words that do not work yet: et, subtract, mul,
-multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-aliases); increase, reduce, divide … by
+multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-aliases); increase, decrease, divide … by
 (card mutation-phrases); nr and the ordinals 1st 2nd … (card ordinal-index-words).
 
 ```text
@@ -45,8 +45,8 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
 * square_root √ sqrt
 * increase ++ 
 * increase … by  +=
-* reduce --
-* reduce … by  -=
+* decrease --
+* decrease … by  -=
 * divide … by  /=
 * to … / … be :=  
 * to-the ^

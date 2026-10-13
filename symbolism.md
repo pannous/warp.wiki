@@ -63,7 +63,7 @@ If attached to objects, surface roles still differ (attributes / params / body):
 * […] attributes meta modifiers decorators annotations adjectives adverbs
 * (…) groups parameters signatures attributes lists head
 * {…} maps / objects / statement blocks (not “always deferred”: see Evaluation time)
-* «…» other brackets behave like ()/{} until specified
+* «…» quotes its content as data that is not evaluated, a quasi-quote: `«x + 1»` is the expression, not its value; it prints as written and equals its text where a text is expected (*planned*, today a plain text, card quasi-text)
 * x[…] index patterns selectors matches 
 
 ### optional order
