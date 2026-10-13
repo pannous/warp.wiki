@@ -30221,5 +30221,1544 @@
    "type": "DraftIssue"
   },
   "left_board": "2026-10-13"
+ },
+ "failed-docs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2TZM",
+  "title": "Document r failed prominently",
+  "updated": "2026-10-10T15:54:26Z",
+  "key": "failed-docs",
+  "agent": "warp-hosting",
+  "try": "echo 'f(x) := if x < 0 then error(\"neg\") else x; r = f(-1); if r failed then 1 else 2' | /Users/me/dev/bin/warp   → 1 (wiki: Error.md, try.md, Exception.md, keyword.md)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T13:15:34Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVf5I",
+   "title": "Document r failed prominently",
+   "body": "Original title: failed-docs: document 'r failed' prominently (user 2026-10-10): wiki Error.md (lead example, not buried in a code line), try.md and Exception.md (as the no-catch alternative: r = f(-1); if r failed then … ), keyword.md row 'failed' as its own keyword (today only an alias of empty), the playground guide/primer and the completion primer; example: warp 'f(x) := if x < 0 then error(\"neg\") else x; r = f(-1); if r failed then 1 else 2' → 1. Origin: wiki Error.md, 2021-08-30\n\nFixed in [53844e9c0](https://github.com/pannous/warp/commit/53844e9c08475279937bee5a5582f71c0326a35f): docs: the guide and the primer show 'if r failed' as the no-catch way to handle a returned error (card failed-docs)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "failed-raised": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2U7U",
+  "title": "failed misses raised errors",
+  "updated": "2026-10-12T08:36:52Z",
+  "key": "failed-raised",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp 'r = try 10/0; if r failed then 1 else 2'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T13:45:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlmUNQ",
+   "title": "failed misses raised errors",
+   "body": "Original title: failed-raised: 'r = 10/0; r failed' prints Error(\"divide by zero\") instead of yes: failed sees only returned error values (error(\"…\")), a raised one (1/0, raise, [1]#5) propagates past the assignment. Decide: should an assignment keep a raised error as r's value so failed sees it, or stay as documented (wiki Error.md, card failed-docs)?\n\nFixed in [5ef16e10c](https://github.com/pannous/warp/commit/5ef16e10c4baca7b09da414b456e2cebfc5d1a31): merge failed-raised: test: try 1 is 1, no longer refused for a missing else (standing rule: a test is upgraded from not working to working, card failed-raised) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "real-holds": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2XNM",
+  "title": "real refuses sqrt(2), union accepts float",
+  "updated": "2026-10-10T16:15:58Z",
+  "key": "real-holds",
+  "agent": "warp-numbers",
+  "try": "echo 'x: real = sqrt(2); x' | /Users/me/dev/bin/warp   # accepted (stored as a float for now, card typed-real); echo 'x: rational|int = sqrt(2)' | /Users/me/dev/bin/warp   # refused, names nearest(√(2), rational)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T14:29:19Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVgA4",
+   "title": "real refuses sqrt(2), union accepts float",
+   "body": "Original title: real-holds-roots: x: real = sqrt(2) is refused ('a float where an exact real is expected') though real covers √2 (an untyped x = sqrt(2) holds √2 exactly); BUILTIN_TYPES holds real as Int. Also x: rational|int = sqrt(2) stores 1.414… unchecked: a union of exact types should refuse a float like rational does. Found by warp-numbers on card rational-float\n\nFixed in [c2c23f2db](https://github.com/pannous/warp/commit/c2c23f2db247fed6c9d36f9d88490000e4676ff7): Merge remote-tracking branch 'origin/main' into real-holds",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "nearest-helper": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2YlQ",
+  "title": "Add nearest rational helper",
+  "updated": "2026-10-10T21:07:49Z",
+  "key": "nearest-helper",
+  "agent": "warp-numbers",
+  "try": "/Users/me/dev/bin/warp 'sqrt(2).nearest(rational, within: 0.001)' → 41/29",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:28:27Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVgDk",
+   "title": "Add nearest rational helper",
+   "body": "Original title: nearest-helper: user 2026-10-10: `sqrt(2) as rational` errors ('√(2) is an IEEE float, as exact of a float is not supported yet'); the error must hint at a 'nearest' helper, which doesn't exist yet: add nearest(x, rational) → the closest fraction (continued fractions, optional max denominator, default 10^6 as Python's limit_denominator), e.g. nearest(sqrt(2), rational) → 1393/985-style; the 'as rational' and 'x: rational = sqrt(2)' errors both name it: 'use nearest(√(2), rational) for the closest fraction'\n\nFixed in [cb25447c2](https://github.com/pannous/warp/commit/cb25447c2833c11819078eee5f366a4dbf0af337): feature(minor): nearest(x, rational) without a limit is the first convergent that is the same float, within: ε the first that close; an exact √2 or π expands exactly from intervals (p²-2q² = ±1 at 1e-40), not from its float; prelude words take named arguments (user decision relayed by warp-interviewer, card nearest-helper)\n\nFixed in [3835f618f](https://github.com/pannous/warp/commit/3835f618fd5f19ef1bf249d29ddf6dce35a4d136): test: nearest is a method of a variable and of a call's result, sqrt(2).nearest(rational, within: 0.001) is 41/29 (card nearest-rational)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "shader-builtins": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2aRo",
+  "title": "Shader built-ins $width, $time, $mouse",
+  "updated": "2026-10-12T08:44:19Z",
+  "key": "shader-builtins",
+  "agent": "warp-sound",
+  "try": "echo 'use draw; s = shader { @fragment fn main(@builtin(position) at: vec4f) -> @location(0) vec4f { return vec4f(at.x / $width, at.y / $height, f32($mouse_down), 1.0); } }; while true { paint(s, 400, 300); sleep 16ms }' | /Users/me/dev/bin/warp — a red-green gradient that turns blue while the mouse button is held; also $size $time $frame $mouse $key",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T14:32:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlr5MA",
+   "title": "Shader built-ins $width, $time, $mouse",
+   "body": "Original title: shader-builtins: $width, $height, $time and $mouse (and similar) are available in every shader { } block without warp variables of those names: the host fills them per paint (the render size, seconds since start, the pointer), natively and in the playground (user 2026-10-10)\n\nFixed in [4da44ce87](https://github.com/pannous/warp/commit/4da44ce870a5ffc79f7536f5dbe0370ea84deeea): chore: notes on the RGBA paint path, the visualizer's beat reaction and the shader built-ins",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "sqrt-round": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2fHE",
+  "title": "Method on call result lost",
+  "updated": "2026-10-10T19:27:27Z",
+  "key": "sqrt-round",
+  "agent": "warp-class",
+  "try": "/Users/me/dev/bin/warp 'sqrt(2).round(2)'   # 1.41",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T14:25:36Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVgUg",
+   "title": "Method on call result lost",
+   "body": "Original title: sqrt(2).round(2) and sqrt(2).nearest(rational): a method on a call result is lost (prints 1.4142135623730951); on a variable it works\n\nFixed in [45d463bca](https://github.com/pannous/warp/commit/45d463bca8752a8dba432b557a1ef5e3753d9c06): merge sqrt-round: fix: sqrt(2).round(2) rounds sqrt(2): an operator word glued to its parentheses takes only them as operand when a method follows (card sqrt-round)\n\nFixed in [eec7452bd](https://github.com/pannous/warp/commit/eec7452bdf58435acde28c0090c27b58d834e195): fix: sqrt(2).round(2) rounds sqrt(2): an operator word glued to its parentheses takes only them as operand when a method follows (card sqrt-round)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "keys-value": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2g1U",
+  "title": "keys of non-map echoes value",
+  "updated": "2026-10-10T15:54:29Z",
+  "key": "keys-value",
+  "agent": "warp-class",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T15:44:47Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVgWY",
+   "title": "keys of non-map echoes value",
+   "body": "Original title: keys-of-value: x.keys of a value that is no map gives the value itself (x = 3.14; x.keys → 3.14, \"hi\".keys → \"hi\", [1 2].keys → [1 2]); should be the indexes of a list or a loud error, not a silent echo (found on error-undefined-dir, warp-web)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "empty-declared": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2hao",
+  "title": "Empty declared x prints 0",
+  "updated": "2026-10-10T16:39:30Z",
+  "key": "empty-declared",
+  "agent": "warp-numbers",
+  "try": "echo 'x: ø = ø; x is unit' | /Users/me/dev/bin/warp   # yes; echo 'type(ø) == unit' | /Users/me/dev/bin/warp   # yes",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T16:39:29Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVgW4",
+   "title": "Empty declared x prints 0",
+   "body": "Original title: empty-declared: x: ø = ø; x prints 0 instead of ø (main 2026-10-10); found by warp-numbers on card real-holds\n\nFixed in [1068c0b8d](https://github.com/pannous/warp/commit/1068c0b8d1ab01a2ee7e229f3b00f04dd29edc5a): fix: unit := 1 is a user function again: the empty type keeps no held kind in the type table (that made unit a type word clashing with functions, P20); a variable declared ø is held as a Node through the same empty-type test parameters use",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "error-value-kind": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2i7s",
+  "title": "Stored error typed as text",
+  "updated": "2026-10-12T08:36:48Z",
+  "key": "error-value-kind",
+  "agent": "warp-numbers",
+  "try": "/Users/me/dev/bin/warp 'r = error(\"bad value\"); r - 1' fails with bad value; 'r = error(\"bad value\"); type(r) == error' → yes",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:27:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlmRyw",
+   "title": "Stored error typed as text",
+   "body": "Original title: error-value-kind: a stored error is typed as a text at compile time: r = error(\"x\"); then r - 1 and [r] ++ [1] are compile type errors ('text - int'), r * 2 is \"xx\", type(r) is text, -r reports a codepoint, r#1 and for x in r trap (wasm cast failure). Expected (Decided #1, W0 notes/type_theory.md Stored errors): each gives an error when it runs, r + 1 as now. Found by warp-types on type-theory.\n\nFixed in [3b83df1c2](https://github.com/pannous/warp/commit/3b83df1c23b8ce8e957c4213ee232f065229f302): Merge remote-tracking branch 'origin/main' into error-value-kind",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "max-typed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2otQ",
+  "title": "max with float inside loop typed Int",
+  "updated": "2026-10-10T15:54:47Z",
+  "key": "max-typed",
+  "agent": "warp-numbers",
+  "try": "echo 'l=[0.0 as float for c in 0..2]; r=0.0; for b in 0..2 { x = 0.5; r += max(0.0, x - l[b]) }; r' | /Users/me/dev/bin/warp   # 1",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T15:54:47Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVgi0",
+   "title": "max with float inside loop typed Int",
+   "body": "Original title: max(0.0, x - l[b]) typed as Int: 'l=[0.0 as float for c in 0..2]; r=0.0; for b in 0..2 { x = 0.5; r += max(0.0, x - l[b]) }; r' → Error extremum·argument·1 is a float where an exact Int is expected (works with l=[0.0, 0.0], or outside the loop). Found by warp-sound in samples/gpu_visualizer.warp, worked around with if.\n\nFixed in [2859149d2](https://github.com/pannous/warp/commit/2859149d213bf9c0019ecb3cdb8737869eda29ff): chore: gpu_visualizer sums rises with max again, the if workaround for max-typed is gone",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "draw-default": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2s64",
+  "title": "draw default canvas uses window size",
+  "updated": "2026-10-12T08:50:10Z",
+  "key": "draw-default",
+  "agent": "warp-sound",
+  "try": "playground: run 'use draw; circle(100, 100, 50, red); show()' — the canvas fills the output pane (resize the pane, run again); CLI: echo 'use draw; show()' | /Users/me/dev/bin/warp paints 640×480",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T14:32:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlwRNw",
+   "title": "draw default canvas uses window size",
+   "body": "Original title: draw's default canvas takes the playground pane / native window size instead of 640×480 (user 2026-10-10: defaults, no errors): a window-size system value through warp-runtime system_values, also native mouse_x/mouse_y system values from paint_window::input\n\nFixed in [076c07ba5](https://github.com/pannous/warp/commit/076c07ba5014146d816d589eaabe9907906d4ef4): feature(minor): show() without canvas() paints the size of the playground's output pane, natively 640×480: system values view_width, view_height (card draw-default, user 2026-10-10: defaults, no errors)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlv8Ng",
+    "title": "Browser playground (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "stored-visits": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2vrQ",
+  "title": "Clarify stored default syntax",
+  "updated": "2026-10-10T20:47:49Z",
+  "key": "stored-visits",
+  "agent": "warp-class",
+  "try": "printf 'stored visits default 0\\nvisits += 1\\nprint visits\\n' > visits.warp; for i in 1 2 3; do WARP_NO_WINDOW=1 /Users/me/dev/bin/warp visits.warp; done   # prints 1, 2, 3",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T20:47:49Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVg6Q",
+   "title": "Clarify stored default syntax",
+   "body": "Original title: stored visits = 0  very misleading syntax. It suggests a reset every time. It should be  `stored visits default 0`\n\nor stored visits:int  // implicit default initialization.\n\nFixed in [3abb33420](https://github.com/pannous/warp/commit/3abb33420775aa581d715899e6ee85258ef05510): docs: the guide writes stored visits default 0 (card stored-visits)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "native-system": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2xVw",
+  "title": "Native mouse system values",
+  "updated": "2026-10-10T16:14:45Z",
+  "key": "native-system",
+  "agent": "warp-sound",
+  "try": "/Users/me/dev/bin/warp samples/finger_paint.warp  (hold the mouse button in the window: mouse_x/mouse_y/mouse_down follow the pointer)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T16:14:44Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVg9U",
+   "title": "Native mouse system values",
+   "body": "Original title: native mouse_x / mouse_y / mouse_down system values from the paint window (the pointer over the last painted frame, in its pixels; 0 before a window), as in the playground; replaces 'a native run has no canvas'\n\nFixed in [2aebb5d9b](https://github.com/pannous/warp/commit/2aebb5d9bf7e1111c41a0d6eb1cf8729bfc2fa1f): chore: finger_paint writes 16ms as the hint prefers",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "code-completion-should": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2zQs",
+  "title": "Completion sees whole file",
+  "updated": "2026-10-10T19:29:36Z",
+  "key": "code-completion-should",
+  "agent": "warp-web",
+  "try": "playground: write math_square := 1 in the editor, then type math_ and Tab: your own word comes first; ask Claude to complete: it sees the whole program up to 20000 characters",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:29:36Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhCY",
+   "title": "Completion sees whole file",
+   "body": "Original title: the code completion should see the previous the complete file if it's not too big so it can meaningfully complete: use math dir(m ... math!!\n\nFixed in [a309955c5](https://github.com/pannous/warp/commit/a309955c5677564afd8f31f1dec9a85fe78afe98): fix: test_completion_words compiles: the comment no longer swallows the assert's closing bracket; its constant at the top",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "code-completion-must": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2zuk",
+  "title": "code completion must be acceptable while tab!!",
+  "updated": "2026-10-12T08:49:58Z",
+  "key": "code-completion-must",
+  "agent": "warp-web",
+  "try": "playground: type the start of a word (e.g. pri), press Tab: it completes to print; with the list open, Enter takes the chosen entry",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:29:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlwHtw",
+   "title": "code completion must be acceptable while tab!!",
+   "body": "Fixed in [a309955c5](https://github.com/pannous/warp/commit/a309955c5677564afd8f31f1dec9a85fe78afe98): fix: test_completion_words compiles: the comment no longer swallows the assert's closing bracket; its constant at the top",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlv8Ng",
+    "title": "Browser playground (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "done-done": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_23ec",
+  "title": "Ternary with falsy done yields open",
+  "updated": "2026-10-10T19:27:03Z",
+  "key": "done-done",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp -e 'done = 0; done and \"done\" or \"open\"'   # \"open\", no warning (x and 0 or 2 still warns, with got it?)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:27:02Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhQ4",
+   "title": "Ternary with falsy done yields open",
+   "body": "Original title: `done and \"done\" or \"open\"` yields \"open\" whenever \"done\" is falsy  => got it! (Missing option.\n\nFixed in [ca974c018](https://github.com/pannous/warp/commit/ca974c01846122d680dca595b3327a2d946f58aa): feature(minor): lint warnings offer \"got it\" like an Ask's: report() skips the acknowledged ones and those on a // got it line and asks after each shown one with a topic (Diagnostic::about); and-or, arithmetic-conversion and negative-modulo have topics, and x and \"done\" or z no longer warns: a literal middle that is never falsy can't go wrong (card done-done)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "size-text-bytes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_24qY",
+  "title": "size of emoji text: 1 or 8",
+  "updated": "2026-10-10T15:54:33Z",
+  "key": "size-text-bytes",
+  "agent": "warp-lists",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T14:43:27Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhR4",
+   "title": "size of emoji text: 1 or 8",
+   "body": "Original title: size-text-bytes: size \"👍🏽\" gives 1, wiki/Footguns.md:491 says 8 (its byte count; x=\"👍🏽\"; x.bytes gives 8)\n\nwiki/Footguns.md:491 (Warp, current): `size \"👍🏽\"` → `8`. /Users/me/dev/bin/warp eval 'size \"👍🏽\"' gives 1. Either size of a text should count bytes as the page says, or the page is stale (size counting nodes). Checked by hand after the docs checker flagged the line.\n\nFound by scripts/llm/docs_check.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build 69487197a · built 2026-10-10 16:13).\n\nFixed in [836007173](https://github.com/pannous/warp/wiki/_compare/83600717313ba282aa93dae23037e88d4f8af992)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "wiki-reserved-names": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_2448",
+  "title": "Wiki examples use reserved function names",
+  "updated": "2026-10-10T15:54:35Z",
+  "key": "wiki-reserved-names",
+  "agent": "warp-docs",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T14:43:07Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhSE",
+   "title": "Wiki examples use reserved function names",
+   "body": "Original title: wiki-reserved-names: wiki examples name functions after reserved words: `fun={x*y}` gives 'fun is a keyword', `double := it*2` gives 'double is a type'\n\nThe doc examples must use other names. Both refusals are sensible.\n- wiki/binding.md:5: code `fun={x*y}\\nfun(x:2 y:3) == 6`, output Error(\"fun is a keyword: give it another name at 1:1\")\n- wiki/it.md:4: code `double := it*2 ...` (redefined several times), output Error(\"double is a type; rename your function at 1:1 ...\")\n\nFound by scripts/llm/docs_check.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build 69487197a · built 2026-10-10 16:13).\n\nFixed in [a28461aef](https://github.com/pannous/warp/wiki/_compare/a28461aeff27596e4df77052192d9793c60c4693)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "wiki-full-evaluation": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_249w",
+  "title": "Dates in blocks refused, doc expects evaluation",
+  "updated": "2026-10-10T15:54:35Z",
+  "key": "wiki-full-evaluation",
+  "agent": "warp-docs",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T14:43:35Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhSI",
+   "title": "Dates in blocks refused, doc expects evaluation",
+   "body": "Original title: wiki-full-evaluation: `friends = {peter james created: now}` is refused ('dates and times are evaluated at compile time only'); the doc expects now kept as a block and evaluated by ! and !!\n\n- wiki/full-evaluation.md:6: code `friends = {peter james created: now}; friends.created; friends.created!; friends!!`, output Error(\"dates and times are evaluated at compile time only; `{peter  james  created:now}` is not supported with them yet\"). This is an unimplemented documented feature.\n\nFound by scripts/llm/docs_check.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build 69487197a · built 2026-10-10 16:13).\n\nFixed in [a28461aef](https://github.com/pannous/warp/wiki/_compare/a28461aeff27596e4df77052192d9793c60c4693)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "loop-symbols": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_25DE",
+  "title": "for-loop over symbol list fails WASM",
+  "updated": "2026-10-10T16:42:09Z",
+  "key": "loop-symbols",
+  "agent": "warp-lists",
+  "try": "WARP_NO_WINDOW=1 /Users/me/dev/bin/warp 'for 1 to 2 {print it}; for \"ab\" {print it}; for friend in [foe1, friend1] {print it}' prints 1 2 a b foe1 friend1",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T16:42:08Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhSM",
+   "title": "for-loop over symbol list fails WASM",
+   "body": "Original title: loop-symbols: `for friend in [foe1, friend1, foe2, friend2]: print it` fails WASM validation (expected i64, found ref) instead of printing the symbols\n\n- wiki/iteration.md:46: code `for 1..10 : print it \\nfor chars in text: print it\\nfor friend in [foe1, friend1, foe2, friend2]: print it`, output Error(\"internal error: WASM validation failed: type mismatch: expected i64, found (ref $type) ...\") with 'names nothing' warnings for friend1 and friend2.\n\nFound by scripts/llm/docs_check.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build 69487197a · built 2026-10-10 16:13).\n\nFixed in [33d158a5c](https://github.com/pannous/warp/commit/33d158a5cc800ad6748a7dcfa131b29a5067e154): test: baseline 4501 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "list-dot-star": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_25IU",
+  "title": "list * list type error, wiki expects dot product",
+  "updated": "2026-10-10T17:38:06Z",
+  "key": "list-dot-star",
+  "agent": "warp-lists",
+  "try": "WARP_NO_WINDOW=1 /Users/me/dev/bin/warp 'x=(1 2) y={3 4}; x*y' gives 11",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T17:38:05Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhSQ",
+   "title": "list * list type error, wiki expects dot product",
+   "body": "Original title: list-dot-star: `x=(1 2) y={3 4}; x*y` is a type error 'list * list', but wiki/list.md expects 11, the dot product (regression of Done card dot-product)\n\nThis regresses the Done card dot-product (xs * ys equals dot(xs, ys)). Alternatively, the wiki is outdated, since the error text says element-wise arithmetic needs an explicit map.\n- wiki/list.md:63: code `x=(1 2) y={3 4}\\nx*y = 11 // 1*3+2*4`, output Error(\"type error: list * list: lists only concatenate with lists (+), element-wise arithmetic needs an explicit map at 2:1\")\n\nFound by scripts/llm/docs_check.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build 69487197a · built 2026-10-10 16:13).\n\nFixed in [85b494ac2](https://github.com/pannous/warp/commit/85b494ac2f43531eb9334a7d6d3f9c43dc687960): test: baseline 4509 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "let-reassign": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_25Ng",
+  "title": "let x reassignment accepted, doc says error",
+  "updated": "2026-10-10T16:06:18Z",
+  "key": "let-reassign",
+  "agent": "warp-types",
+  "try": "/Users/me/dev/bin/warp 'let x = 1; x = 2; x'  → error with fix 'use var x';  /Users/me/dev/bin/warp 'let mut x = 1; x = 2; x' → 2 with the note 'write var x'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T16:06:17Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhSc",
+   "title": "let x reassignment accepted, doc says error",
+   "body": "Original title: let-reassign: `let x=\"hello\"; ...; x=\"bye\"` is accepted (gives \"bye\"), but wiki/mutable.md:18 says it errors because the variable was immutable\n\nThe doc describes semantics warp does not enforce; warp only hints 'prefer var x over let x'. Related to the Done card wiki-mutable, which was a meaning question and not a fix.\n- wiki/mutable.md:18: code `final x=\"hello\"\\nval x=\"hello\"\\nlet x=\"hello\"\\nx+=\" world\"\\nx=\"bye\"`, output \"bye\" plus the hint.\n\nFound by scripts/llm/docs_check.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build 69487197a · built 2026-10-10 16:13).\n\nFixed in [d7e49d785](https://github.com/pannous/warp/wiki/_compare/d7e49d7852f0c9904db510e2c13fd622dadab14f)\n\nRedone for the user's decision fc1e97ab2 (let fully immutable, var mutable): https://github.com/pannous/warp/wiki/_compare/76c0782e938b9ba80e72120d6646d5df9846b145\n\nFixed in [9be77a406](https://github.com/pannous/warp/commit/9be77a406cb199aa95e1e3fd5e927fe2b8aa89e3): fix: let f x = body stays an OCaml-style definition; only let mut / let mutable become var",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "pipe-compose": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_25TQ",
+  "title": "Piped function words in definition misapplied",
+  "updated": "2026-10-10T15:54:37Z",
+  "key": "pipe-compose",
+  "agent": "warp-functions",
+  "try": "echo 'printSum := sum|print; printSum 1 2 3' | /Users/me/dev/bin/warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T15:51:44Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhSk",
+   "title": "Piped function words in definition misapplied",
+   "body": "Original title: pipe-compose: `printSum := sum|print; printSum 1 2 3` prints 'sum' and ' ø [1 2 3]', expected 6\n\nPipe composition of function words in a definition is not applied.\n- wiki/pipe.md:18: code `printSum := sum|print\\nprintSum 1 2 3`, output `sum\\n ø [1 2 3]`\n\nFound by scripts/llm/docs_check.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build 69487197a · built 2026-10-10 16:13).",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "plural-each": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_25Zg",
+  "title": "each friend does not walk plural list",
+  "updated": "2026-10-10T15:54:38Z",
+  "key": "plural-each",
+  "agent": "warp-docs",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T14:43:48Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhSo",
+   "title": "each friend does not walk plural list",
+   "body": "Original title: plural-each: `friends=[james, peter]; print each friend` prints [each friend] with a 'names nothing' warning; the doc expects plural awareness\n\nThe singular-to-plural lookup is not implemented.\n- wiki/plural.md:2: code `friends=[james, peter]\\nprint each friend`, output `[each friend]` plus a warning that `friend` names nothing.\n\nFound by scripts/llm/docs_check.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build 69487197a · built 2026-10-10 16:13).\n\nFixed in [a28461aef](https://github.com/pannous/warp/wiki/_compare/a28461aeff27596e4df77052192d9793c60c4693)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "result-variable": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_25fw",
+  "title": "result keyword unsupported, prints ø",
+  "updated": "2026-10-10T15:54:38Z",
+  "key": "result-variable",
+  "agent": "warp-docs",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T14:44:01Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhSs",
+   "title": "result keyword unsupported, prints ø",
+   "body": "Original title: result-variable: `if 1>0 : print \"hi\" else : print \"ho\"; print result` prints hi then ø, expected \"hi\" (result holds the last value)\n\nThe documented `result` keyword is not supported.\n- wiki/result.md:3: code `if 1>0 : print \"hi\" else : print \"ho\"\\nprint result`, output `hi\\nø`\n\nFound by scripts/llm/docs_check.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build 69487197a · built 2026-10-10 16:13).\n\nFixed in [a28461aef](https://github.com/pannous/warp/wiki/_compare/a28461aeff27596e4df77052192d9793c60c4693)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "while-decrement": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_25nM",
+  "title": "while x-- loop prints no numbers",
+  "updated": "2026-10-10T17:38:32Z",
+  "key": "while-decrement",
+  "agent": "warp-lists",
+  "try": "WARP_NO_WINDOW=1 /Users/me/dev/bin/warp $'x=3\\nwhile x-->0 : print x' prints 2 then 1",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T17:38:31Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhS4",
+   "title": "while x-- loop prints no numbers",
+   "body": "Original title: while-decrement: `x=10; once x==5 {...}; while x-->0 : print x` prints no numbers (only the once line and -1)\n\nThe loop body `print x` never prints 9 down to 1, though the loop ran.\n- wiki/signal.md:34: code `x=10\\nonce x==5 {print \"countdown halfway done\"}\\nwhile x-->0 : print x`, output `countdown halfway done\\n-1`\n\nFound by scripts/llm/docs_check.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build ee763751c · built 2026-10-10 16:22).\n\nFixed in [85b494ac2](https://github.com/pannous/warp/commit/85b494ac2f43531eb9334a7d6d3f9c43dc687960): test: baseline 4509 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "count-in-text": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_25tI",
+  "title": "count codepoint in text returns 0",
+  "updated": "2026-10-10T15:54:40Z",
+  "key": "count-in-text",
+  "agent": "warp-docs",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T14:43:21Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhTE",
+   "title": "count codepoint in text returns 0",
+   "body": "Original title: count-in-text: `text=\"你好👋\"; print count codepoint1 in text` prints 0, expected 3 (size 10 and length 3 are right)\n\n- wiki/string.md:7: code `text=\"你好👋\"\\nprint size of text in bytes\\nprint length of text in chars\\nprint count codepoint1 in text`, output `10\\n3\\n0`\n\nFound by scripts/llm/docs_check.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build ee763751c · built 2026-10-10 16:22).\n\nFixed in [a28461aef](https://github.com/pannous/warp/wiki/_compare/a28461aeff27596e4df77052192d9793c60c4693)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "symbolism-object": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_25zA",
+  "title": "Object fields lost, kill block runs early",
+  "updated": "2026-10-10T19:26:51Z",
+  "key": "symbolism-object",
+  "agent": "warp-class",
+  "try": "/Users/me/dev/bin/warp probes/symbolism_object/cat.warp → prints 🕱 once (only at cat.kill!), then {length:0.07 hair-color{r:1 g:0 b:0} …}; echo 'cat{x=1 y=2}' | /Users/me/dev/bin/warp → cat{x:1 y:2}",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:26:51Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhTI",
+   "title": "Object fields lost, kill block runs early",
+   "body": "Original title: symbolism-object: `hair-color:{r=1 g=0 b=0}` inside cat{…} prints hair-color:b=0 (r and g lost); kill{print '🕱'} runs at construction and leaves kill:ø\n\n- wiki/symbolism.md:8: code `cat{ length:7cm hair-color:{r=1 g=0 b=0} form{ dimensions=(3, length*2) } kill{print '🕱'} }`, output `🕱\\ncat{length:0.07 hair-color:b=0 form:dimensions=(3 0.14) kill:ø}`\n\nFound by scripts/llm/docs_check.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build ee763751c · built 2026-10-10 16:22).\n\nFixed in [25eff8678](https://github.com/pannous/warp/commit/25eff8678316d843b0fa3c80dc531a8b091360f8): feature(minor): every = in a tag body is a value entry, p{shown = \"seen\"} is p{shown:\"seen\"} and html{test=1} is html{test:1}; the two tests pinning a single = as a statement change meaning by user decision tag-assign (card symbolism-object)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "sort-comparator": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_27iA",
+  "title": "Two-argument sort comparator ignored",
+  "updated": "2026-10-10T15:54:41Z",
+  "key": "sort-comparator",
+  "agent": "warp-functions",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/data/llm/corpus/2026-10-10/warp_bug/sort_by_length_then_alpha.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T15:51:07Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhWg",
+   "title": "Two-argument sort comparator ignored",
+   "body": "Original title: sort-comparator: sort(words, {$0.length < $1.length or …}) returns the input order unchanged, expected sorted\n\nsort_by_length_then_alpha: words = [\"banana\" \"fig\" \"apple\" \"kiwi\" \"plum\"]; sorted = sort(words, {if $0.length == $1.length : $0 < $1 else $0.length < $1.length}); for w in sorted { print w } printed banana fig apple kiwi plum, expected fig kiwi plum apple banana.\nstring_compare_natural: files = [\"file10\" \"file2\" \"file1\" \"file20\"]; sorted = sort(files, {$0.length < $1.length or ($0.length == $1.length and $0 < $1)}); printed file10 file2 file1 file20, expected file1 file2 file10 file20. No error, the two-argument closure is silently ignored.\n\nFound by scripts/llm/corpus.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build ee763751c · built 2026-10-10 16:22).",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "guide-scoping": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_27qk",
+  "title": "Guide omits reserved type and global rules",
+  "updated": "2026-10-10T16:54:42Z",
+  "key": "guide-scoping",
+  "agent": "warp-docs",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T16:54:42Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhXE",
+   "title": "Guide omits reserved type and global rules",
+   "body": "Original title: guide-scoping: guide never says double is a reserved type name nor that a function needs `global` to change a main-level variable\n\ncompose_functions: def double(x) = x * 2 gives Error(\"double is a type; rename your function at 1:12\"). The message is sensible, the guide does not list reserved type names.\nmemoize_function: memo = [0 1]; def fib(n) = … memo += [r] … gives Error(\"memo is a main-level variable: declare it `global memo` … fix: global memo\"). The guide does not mention the rule or the global keyword.\n\nFound by scripts/llm/corpus.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build ee763751c · built 2026-10-10 16:22).\n\nFixed in [905cff5c5](https://github.com/pannous/warp/commit/905cff5c5cc00ea8cd3af6910c57ebceddf37d73): docs: guide says type names like double and keywords like fun are taken, and a function changes a main-level variable with global (card guide-scoping)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "y-combinator": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_27xA",
+  "title": "Curried lambda call fails with function * data",
+  "updated": "2026-10-10T16:05:51Z",
+  "key": "y-combinator",
+  "agent": "warp-functions",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/samples/y_combinator.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T16:05:51Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhXs",
+   "title": "Curried lambda call fails with function * data",
+   "body": "Original title: y-combinator: Z = f => half(f)(half(f)) with fact = Z(self => n => …); fact(10) gives 'function * data' instead of 3628800\n\ny_combinator_factorial: def half(f) = x => f(v => x(x)(v)); def Z(f) = half(f)(half(f)); fact = Z(self => n => if n < 2 then 1 else n * self(n - 1)); print fact(10) → Error(\"type error: function * data … at 3:37\"), expected 3628800. Curried lambdas / chained calls x(x)(v) are mishandled (related to done cards curried-lambda, prints-closure).\n\nFound by scripts/llm/corpus.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build ee763751c · built 2026-10-10 16:22).\n\nFixed in [c951f8344](https://github.com/pannous/warp/commit/c951f8344e8b181668388c38da6da938e11e1a50): feature(minor): samples/y_combinator.warp: fact(10) and fib(20) through the Z combinator, with a wink at Paul Graham (user request via warp-interviewer, card y-combinator)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "prefix-count-field": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_28Jw",
+  "title": "#st.items fails with no field items",
+  "updated": "2026-10-10T15:54:42Z",
+  "key": "prefix-count-field",
+  "agent": "warp-class",
+  "try": "/Users/me/dev/bin/warp probes/prefix_count_field/stack_class.warp → 2 2 (a Stack class with its own push; a comprehension inside pop)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T15:45:13Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhY0",
+   "title": "#st.items fails with no field items",
+   "body": "Original title: prefix-count-field: n = #st.items gives Error(\"no field items\") although items is declared, expected the length\n\nstack_class: class Stack { items: [int] }; s = Stack{items: []}; def push(st, x) { st.items += [x] }; def pop(st) { n = #st.items; … }; push(s,1); push(s,2); push(s,3); pop(s); size = #s.items; print \"$(peek(s)) $(size)\" → Error(\"no field items\"), expected 2 2. Probably #st.items parses as (#st).items.\n\nFound by scripts/llm/corpus.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build ee763751c · built 2026-10-10 16:22).",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "object-empty-field": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_28g8",
+  "title": "Field lookup on empty-flag object fails",
+  "updated": "2026-10-10T15:54:43Z",
+  "key": "object-empty-field",
+  "agent": "warp-class",
+  "try": "echo 'class Cell{empty: bool}; c = Cell(empty: yes); c.empty' | /Users/me/dev/bin/warp → yes",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T15:45:00Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhZk",
+   "title": "Field lookup on empty-flag object fails",
+   "body": "Original title: object-empty-field: linked list of {empty: yes} objects, `while not cur.empty` fails 'no field empty', expected 1 2 3 4\n\nlinked_list_class: def append(l, v) = if l.empty : {empty: no value: v next: {empty: yes}} else {empty: no value: l.value next: append(l.next, v)}; lst = {empty: yes}; for i in 1 to 4 { lst = append(lst, i) }; … while not cur.empty { … } → Error(\"no field empty\"), expected 1 2 3 4.\n\nFound by scripts/llm/corpus.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build ee763751c · built 2026-10-10 16:22).",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "recursive-sum": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_28y0",
+  "title": "Recursive sum of nested list fails int + list",
+  "updated": "2026-10-10T15:54:43Z",
+  "key": "recursive-sum",
+  "agent": "warp-functions",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/data/llm/corpus/2026-10-10/warp_bug/recursive_list_sum.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T15:51:32Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhaM",
+   "title": "Recursive sum of nested list fails int + list",
+   "body": "Original title: recursive-sum: def total(x) = if x is list then sum(x.map(y => total(y))) else x; total([1 [2 3] [4 [5]]]) gives 'int + list', expected 15\n\nrecursive_list_sum: print total([1 [2 3] [4 [5]]]) → Error(\"type error: int + list: lists only concatenate with lists (+) … at 1:78\"), expected 15.\n\nFound by scripts/llm/corpus.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build ee763751c · built 2026-10-10 16:22).",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "text-join-loop": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_284c",
+  "title": "Text += in loop gives not joinable item",
+  "updated": "2026-10-10T15:54:44Z",
+  "key": "text-join-loop",
+  "agent": "warp-lists",
+  "try": "echo 'chars=[\"W\" \"W\" \"B\"]; out=\"\"; for c in chars { out += c }; out + \"$(#chars)\"' | /Users/me/dev/bin/warp   # WWB3",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T15:44:57Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhaQ",
+   "title": "Text += in loop gives not joinable item",
+   "body": "Original title: text-join-loop: run-length encoding with out += cur + \"$(count)\" in a for loop gives Error(\"not a joinable item\"), expected W4B3W2C1D1\n\nrun_length_encode: chars = [\"W\" \"W\" \"W\" \"W\" \"B\" \"B\" \"B\" \"W\" \"W\" \"C\" \"D\"]; out = \"\"; cur = chars#1; count = 0; for c in chars { if c == cur { count += 1 } else { out += cur + \"$(count)\"; cur = c; count = 1 } }; out += cur + \"$(count)\"; print out → Error(\"not a joinable item\"). Line not pinned down.\n\nFound by scripts/llm/corpus.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build ee763751c · built 2026-10-10 16:22).",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "def-div-error": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_29CA",
+  "title": "Top-level a, b clash with div parameters",
+  "updated": "2026-10-10T19:43:51Z",
+  "key": "def-div-error",
+  "agent": "warp-numbers",
+  "try": "/Users/me/dev/bin/warp 'def div(a,b) = (a - a mod b) / b; div(7,2)' → 3",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:28:05Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhas",
+   "title": "Top-level a, b clash with div parameters",
+   "body": "Original title: def-div-error: def div(a, b) = (a - a mod b) / b used in Easter computation gives 'error / text', expected 2024-03-31\n\neaster_date_2024: def div(a, b) = (a - a mod b) / b; y = 2024; a = y mod 19; b = div(y, 100); … print \"$(y)-$(ms)-$(ds)\" → Error(\"type error: error / text: no implicit conversion …\"). All operands are ints; top-level variables a, b likely clash with parameters a, b of div.\n\nFound by scripts/llm/corpus.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build ee763751c · built 2026-10-10 16:22).\n\nFixed in [53f90c500](https://github.com/pannous/warp/commit/53f90c500038d776376a58886a6e011b36370aad): fix: def div(a,b) = … defines div: the word after a function keyword is the name, never an infix operator (card def-div-error)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "topo-sort-wasm": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_29Rc",
+  "title": "Nested comprehension topo sort fails WASM",
+  "updated": "2026-10-10T17:38:19Z",
+  "key": "topo-sort-wasm",
+  "agent": "warp-lists",
+  "try": "WARP_NO_WINDOW=1 /Users/me/dev/bin/warp data/llm/corpus/2026-10-10/warp_bug/topological_sort_small.warp prints [4 5 0 2 3 1]",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T17:38:18Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhbI",
+   "title": "Nested comprehension topo sort fails WASM",
+   "body": "Original title: topo-sort-wasm: topological sort with nested comprehension counts #[i for i in idx where to#i == n and #[d for d in done where d == from#i] == 0] fails WASM validation, expected [4 5 0 2 3 1]\n\ntopological_sort_small: from = [5 5 4 4 2 3]; to = [2 0 0 1 3 1]; idx = [1 2 3 4 5 6]; done = []; while #done < 6 { pick = -1; for n in 0 to 5 { isdone = #[d for d in done where d == n] > 0; blockers = #[i for i in idx where to#i == n and #[d for d in done where d == from#i] == 0]; if pick < 0 and not isdone and blockers == 0 : pick = n }; done += [pick] }; print done → Error(\"internal error: WASM validation failed: type mismatch: expected i64, found (ref $type)\").\n\nFound by scripts/llm/corpus.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build ee763751c · built 2026-10-10 16:22).\n\nFixed in [85b494ac2](https://github.com/pannous/warp/commit/85b494ac2f43531eb9334a7d6d3f9c43dc687960): test: baseline 4509 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "if-then-chain": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_29h4",
+  "title": "Chained if-then in function fails numeric extract",
+  "updated": "2026-10-10T15:54:46Z",
+  "key": "if-then-chain",
+  "agent": "warp-functions",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/data/llm/corpus/2026-10-10/warp_bug/ordinal_suffix.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T15:51:19Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhbk",
+   "title": "Chained if-then in function fails numeric extract",
+   "body": "Original title: if-then-chain: def suffix(n) = if n mod 100 >= 11 and n mod 100 <= 13 then \"th\" else if n mod 10 == 1 then \"st\" else … fails 'cannot extract a numeric value from if n%100>=11', expected 1st 2nd 3rd 4th …\n\nordinal_suffix: def suffix(n) = if n mod 100 >= 11 and n mod 100 <= 13 then \"th\" else if n mod 10 == 1 then \"st\" else if n mod 10 == 2 then \"nd\" else if n mod 10 == 3 then \"rd\" else \"th\"; loop printing \"$(n)$(suffix(n))\" → Error(\"cannot extract a numeric value from if n%100>=11 at 1:20\").\n\nFound by scripts/llm/corpus.py on 2026-10-10 (🌀 Warp 1.2.6-integrate · debug build ee763751c · built 2026-10-10 16:22).",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "exact-keeps": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_29-0",
+  "title": "exact alias of rational conflicts with real",
+  "updated": "2026-10-10T21:06:37Z",
+  "key": "exact-keeps",
+  "agent": "warp-numbers",
+  "try": "/Users/me/dev/bin/warp 'exact x = √2; x * x' → 2; '√2 is exact' → yes",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T21:06:37Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhdM",
+   "title": "exact alias of rational conflicts with real",
+   "body": "Original title: π as exact keeps π but π as rational errors (\"as exact of a float is not supported yet\"), although BUILTIN_TYPES makes exact an alias of rational: real.rs convert keeps a real for \"real\" | \"exact\" only. Decide whether exact means rational (then π as exact should fail too) or real (then drop the alias from rational)\n\nFixed in [600852732](https://github.com/pannous/warp/commit/600852732c909d84118a49625f00fd6480e97792): fix: exact names real, not rational (wiki Footguns: exact, alias real): exact x = √2 keeps the root instead of the error \"an exact exact\", the prefix declaration real x = √2 keeps it as x: real does, √2 is exact and type(√2) is real (card exact-keeps)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "runtime-dates": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3BwA",
+  "title": "Dates need runtime representation in WASM",
+  "updated": "2026-10-10T16:05:58Z",
+  "key": "runtime-dates",
+  "agent": "warp-dates",
+  "try": "/Users/me/dev/bin/warp samples/dates.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T16:05:57Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhiw",
+   "title": "Dates need runtime representation in WASM",
+   "body": "Original title: runtime-dates: dates need a WASM GC run-time representation so date programs run at run time (functions, loops, lists of dates work; now reads a host clock import at run time, not the compiler's clock). Until then drop or reword wiki Footguns.md:630 'a date program is folded at compile time' (user 2026-10-10: that shouldn't stand there)\n\nAlso wiki/full-evaluation.md: {peter james created: now} keeps now as a block until ! (example marked planned by warp-docs)\n\nFixed in [c0ecb424c](https://github.com/pannous/warp/commit/c0ecb424cd5a6443f269c38e7c0ca0855afd13c6): chore: dates sample is executable",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "finger-paint": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3B28",
+  "title": "Finger paint too pixelated, strokes not connected",
+  "updated": "2026-10-10T16:14:58Z",
+  "key": "finger-paint",
+  "agent": "warp-sound",
+  "try": "/Users/me/dev/bin/warp samples/finger_paint.warp  (1280×800 pixel for pixel, connected strokes)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T16:14:57Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhi0",
+   "title": "Finger paint too pixelated, strokes not connected",
+   "body": "Original title: finger-paint-polish: finger_paint.warp is very pixelated, and the dots should connect into strokes (draw a line from the previous mouse position while the button is down) (user 2026-10-10)\n\nFixed in [3aa7cd10b](https://github.com/pannous/warp/commit/3aa7cd10b989b82e5b487a7fdddb44f8557de86b): fix: window_open ends drawing loops without a window: finger_paint loops while its window shows, so headless runs, tests and the CI tour no longer wait forever (card runtime-speed, batch 137)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "plural-names": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3Crs",
+  "title": "Singular names walk plural lists",
+  "updated": "2026-10-10T19:33:42Z",
+  "key": "plural-names",
+  "agent": "warp-lists",
+  "try": "WARP_NO_WINDOW=1 /Users/me/dev/bin/warp 'friends=[james, peter]; print each friend' prints james and peter; 'use text; print words of \"hi you\"'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:33:41Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhrg",
+   "title": "Singular names walk plural lists",
+   "body": "Original title: plural-names: a singular name walks its plural list: friends=[james peter]; print each friend; and 'words of text' (wiki/plural.md, planned)\n\nFixed in [aaddf32a3](https://github.com/pannous/warp/commit/aaddf32a35ddf086fda6f88aa6d39bf4dc3b2aa6): test: baseline 4556 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "result-keyword": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3CzE",
+  "title": "result keyword holds last value",
+  "updated": "2026-10-10T19:28:35Z",
+  "key": "result-keyword",
+  "agent": "warp-functions",
+  "try": "/Users/me/dev/bin/warp $'if 1>0: print \"hi\" else: print \"ho\"\\nprint result'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:28:34Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhro",
+   "title": "result keyword holds last value",
+   "body": "Original title: result-keyword: result holds the last value: if 1>0: print 'hi' else: print 'ho'; print result gives hi (wiki/result.md, planned)\n\nFixed in [f070e9d96](https://github.com/pannous/warp/commit/f070e9d96eb3a84d53ca498071e1f92a1a8b1361): feature(minor): result after a print is the printed value: if 1>0: print 'hi' else: print 'ho'; print result prints hi twice (card result-keyword)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "program-global": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3DhU",
+  "title": "Library hsv leaks program global hue",
+  "updated": "2026-10-10T16:06:03Z",
+  "key": "program-global",
+  "agent": "warp-functions",
+  "try": "echo 'use draw; global hue = 10; c = hsv(120, 1, 1); hue' | /Users/me/dev/bin/warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T16:06:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhsA",
+   "title": "Library hsv leaks program global hue",
+   "body": "Original title: a program's global leaks into library functions: 'use draw; global hue = 0.0; def f() { c = hsv(hue, 0.8, 0.9); hue += 0.5 }; f(); f(); hue' gives 61/120, not 1: lib/draw.warp hsv's local hue = (h % 360) / 60.0 assigns the program's global. Found by warp-sound in samples/finger_paint.warp (renamed there).\n\nFixed in [20c1e24c1](https://github.com/pannous/warp/commit/20c1e24c1f32067c37eb2026606e6bf61fc56d52): fix: a program's global is not a used module function's local of the same name: global hue = 10 stayed 10 after draw's hsv() (its local hue is renamed lib·hue like a shadowed module word) (card program-global)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "var-hint": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3Gtw",
+  "title": "Canonical var hints make variables unassignable",
+  "updated": "2026-10-10T16:06:31Z",
+  "key": "var-hint",
+  "agent": "warp-types",
+  "try": "style hint for 'var x = 5' is now 'x = 5' (never let or :=), see tests/node/test_normalization.rs test_variable_definition",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T16:06:30Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhyM",
+   "title": "Canonical var hints make variables unassignable",
+   "body": "Original title: var-hint-immutable: canonical style hints var x = 5 → x := 5 (or let x = 5), which makes a variable unassignable (x := is charged, let fully immutable since let-reassign); tests/node/test_normalization.rs:209,218 pin these hints, so dropping them needs a user decision\n\nFixed in [0688a6a99](https://github.com/pannous/warp/commit/0688a6a9959bca82108a613a82c766ceceb3b356): Merge remote-tracking branch 'origin/main' into var-hint",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "crash-show": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3G1Y",
+  "title": "show crashes on a closed pipe",
+  "updated": "2026-10-10T19:47:58Z",
+  "key": "crash-show",
+  "agent": "warp-llm",
+  "try": "warp eval 42 | head -0; echo $?  (prints 141, no panic or crash card)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:47:58Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhyU",
+   "title": "show crashes on a closed pipe",
+   "body": "Original title: crash in show at src/main.rs:470:9: failed printing to stdout: Broken pipe (os error 32)\n\nFiled by warp's panic hook (src/crash_card.rs).\n\n`/Users/me/dev/angles/warp.worktrees.noindex/crash-cards/scratch/bin/warp scratch/many_lines.warp`\n\n```\nfailed printing to stdout: Broken pipe (os error 32)\n```\n\n```\n   0: std::backtrace_rs::backtrace::libunwind::trace\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/libunwind.rs:117:9\n   1: std::backtrace_rs::backtrace::trace_unsynchronized::<<std::backtrace::Backtrace>::create::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/mod.rs:66:14\n   2: <std::backtrace::Backtrace>::create\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/backtrace.rs:331:13\n   3: file_card\n             at /Users/me/dev/angles/warp.worktrees.noindex/crash-cards/src/crash_card.rs:40:26\n   4: {closure#0}\n             at /Users/me/dev/angles/warp.worktrees.noindex/crash-cards/src/crash_card.rs:29:3\n   5: <alloc::boxed::Box<dyn for<'a, 'b> core::ops::function::Fn<(&'a std::panic::PanicHookInfo<'b>,), Output = ()> + core::marker::Send + core::marker::Sync> as core::ops::function::Fn<(&std::panic::PanicHookInfo,)>>::call\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/alloc/src/boxed.rs:2254:9\n   6: std::panicking::panic_with_hook\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:833:13\n   7: std::panicking::panic_handler::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:698:13\n   8: std::sys::backtrace::__rust_end_short_backtrace::<std::panicking::panic_handler::{closure#0}, !>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/sys/backtrace.rs:182:18\n   9: __rustc::rust_begin_unwind\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:689:5\n  10: core::panicking::panic_fmt\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/panicking.rs:80:14\n  11: std::io::stdio::print_to::<std::io::stdio::Stdout>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/io/stdio.rs:1165:9\n  12: std::io::stdio::_print\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/io/stdio.rs:1275:5\n  13: show\n             at /Users/me/dev/angles/warp.worktrees.noindex/crash-cards/src/main.rs:470:9\n  14: print_and_exit\n             at /Users/me/dev/angles/warp.worktrees.noindex/crash-cards/src/main.rs:452:5\n  15: run_command\n             at /Users/me/dev/angles/warp.worktrees.noindex/crash-cards/src/main.rs:370:9\n  16: main\n             at /Users/me/dev/angles/warp.worktrees.noindex/crash-cards/src/main.rs:109:17\n  17: call_once<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5\n  18: __rust_begin_short_backtrace<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18\n  19: {closure#0}<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:206:18\n  20: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/ops/function.rs:287:21\n  21: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  22: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  23: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  24: std::rt::lang_start_internal::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:175:24\n  25: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  26: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  27: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  28: std::rt::lang_start_internal\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:171:5\n  29: lang_start<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:205:5\n  30: _main\n\n```\n\nSame cause as crashes-broken (and the dropped duplicate show-crashes): warp panics when stdout/stderr is a closed pipe (warp … | head). Fix once: exit quietly on EPIPE (e.g. reset SIGPIPE to default, or treat BrokenPipe as exit), closes both cards.\n\nFixed in [11508958b](https://github.com/pannous/warp/commit/11508958b0924fb8ccb92a4a002aabc30f23df7b): merge main into broken-pipe",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "price-net": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3H40",
+  "title": "Clarify emit versus ask for price tax",
+  "updated": "2026-10-10T19:27:41Z",
+  "key": "price-net",
+  "agent": "warp-functions",
+  "try": "/Users/me/dev/bin/warp 'price(net) := net * (1 + ask tax_rate); on tax_rate { 0.2 } in { price(100) }'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:27:41Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVhzU",
+   "title": "Clarify emit versus ask for price tax",
+   "body": "Original title: price(net) := net * (1 + emit tax_rate)   I think I've already seen the ask function or keyword. What is it used for? Can we reuse it for price(net) := net * (1 + ask tax_rate) ?\n\nFixed in [1b071d4e5](https://github.com/pannous/warp/commit/1b071d4e5e2657c6dcee7c46667f2265cbd0354c): feature(minor): ask is an emit alias and every emit alias works as an operand: price(net) := net * (1 + ask tax_rate) (card price-net)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "import-square": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3KMg",
+  "title": "Import-from square fails for std module",
+  "updated": "2026-10-10T16:44:46Z",
+  "key": "import-square",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp -e 'import square from math; square(4)'   # 16",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T16:44:45Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVh2g",
+   "title": "Import-from square fails for std module",
+   "body": "Original title: import (square) from math; square 4 fails with 'undefined function: square (square is in the standard module math: write `use math`)': the import-from form (src/analyzer/imports.rs, import only) is FFI-only and does not import from a std module, and its hint names the very module the program imports from\n\nFixed in [cbfbb2750](https://github.com/pannous/warp/commit/cbfbb27501a0505ba6da8442a56908922840ce8b): fix: import square from math and import (zip, unique) from list import a standard module's words (the FFI import stays for words the module lacks: import sqrt from math), and include math splices the embedded standard module (cards import-square include-math)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "include-math": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3KR0",
+  "title": "include does not find std modules",
+  "updated": "2026-10-10T16:44:59Z",
+  "key": "include-math",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp -e 'include math; square 3'   # 9",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T16:44:59Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVh2w",
+   "title": "include does not find std modules",
+   "body": "Original title: include math does not find std modules (\"include not found: math; searched ./math.warp …\"), while use/require/import math do: include searches files only, not the embedded std modules\n\nFixed in [cbfbb2750](https://github.com/pannous/warp/commit/cbfbb27501a0505ba6da8442a56908922840ce8b): fix: import square from math and import (zip, unique) from list import a standard module's words (the FFI import stays for words the module lacks: import sqrt from math), and include math splices the embedded standard module (cards import-square include-math)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "type-empty": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3KpE",
+  "title": "type(ø) == empty returns no",
+  "updated": "2026-10-10T15:54:52Z",
+  "key": "type-empty",
+  "agent": "",
+  "try": "echo 'type(ø) == unit' | /Users/me/dev/bin/warp   # yes",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-10T15:10:54Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVh3g",
+   "title": "type(ø) == empty returns no",
+   "body": "Original title: type-of-empty: type(ø) == empty gives no (also x=ø; type(x) == empty), though type(ø) prints empty; found by warp-numbers on card empty-declared\n\nFixed in [5dc23b7fc](https://github.com/pannous/warp/commit/5dc23b7fc0c1b4216ad0c01a78c44cfd38454f32): test: x: ø = ø holds ø; type values compare with the empty type's words and with aliases",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
  }
 }
