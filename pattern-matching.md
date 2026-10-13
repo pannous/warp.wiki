@@ -30,6 +30,14 @@ Items after the rest count from the end, a bare `..` takes the rest unnamed:
 match [1, 2, 3] { [.., last] => last }  // 3
 ```
 
+An item pattern followed by `...` fits every item of the list; each of its names takes the list of its values:
+
+```warp
+points = [[1, "a"], [2, "b"]]
+match points { [[n, label]...] => label }               // ["a" "b"]
+match [[1, 2], 3] { [[a, b]...] => "pairs"; _ => "no" }  // no
+```
+
 ## Tuples
 
 A tuple pattern fits a tuple of its length:
@@ -113,11 +121,36 @@ In nested matches `value` is the innermost one's; a program variable named `valu
 
 ## Named patterns
 
-*Planned:* the keyword `pattern` names a pattern, for `is`, `where` and arms (card patterns-values):
+The keyword `pattern` names a pattern, for `is`, `where` and arms; a name in it binds in the arm:
 
-```warp planned
-pattern Adult = {age: >= 18}
-{age: 20} is Adult   // yes
+```warp
+pattern Pair = [_, _]
+pattern Tagged = ["tag", label, ..]
+[1, 2] is Pair                                          // yes
+match ["tag", "red", 1] { Tagged => label; _ => "none" } // red
+```
+
+Without the keyword, `Pair = [_, _]` is a plain list, and `x is Pair` then asks for `pattern Pair = …`.
+*Planned:* comparisons as field patterns, `pattern Adult = {age: >= 18}` (card pattern-field-comparison).
+
+## At any depth: find
+
+`find` matches a pattern at every depth of maps, pairs and lists and gives the list of what it bound:
+
+```warp
+page = {top: {logo: {type: "image", src: "logo.png"}}, body: [{type: "text"}, {type: "image", src: "cat.jpg"}]}
+page find {type: "image", src}         // ["logo.png" "cat.jpg"]
+[[1, 2], [3, [1, 5]]] find [1, x]      // [2 5]
+```
+
+## Code
+
+In a `data(…)` pattern, `$name` is a hole that takes the code at its place; a hole used twice must match equal code:
+
+```warp
+simplify(code) := match code { data($a + 0) => a; data($a * 1) => a; _ => code }
+simplify(data(n * 1))                                          // n
+match data(g(y, y)) { data($f($x, $x)) => "twice"; _ => "no" }  // twice
 ```
 
 ## In parameters

@@ -118,7 +118,7 @@ Following the above equivalence of certain symbols with [[keywords]], 'as' is th
 Because of [[optional typing]] and [[type inference]] this is mostly superfluous, but can speed up compile time and stabilize APIs.
 Similar to how the '+' operator is just a synonym for the [overloadable](polymorphism) _add_ function, if one says `9 as string` it calls a `convert` function if available. In this case `convert number to string: return atoi(number)`.
 As is a bit of a special case because it also denotes return types and arguments:
-```warp planned
+```warp
 class pdf{body:text}
 to render text as pdf:
  return pdf("%PDF " + text)
@@ -127,9 +127,8 @@ to render text as pdf:
 Again using [types as parameter names](inventions)
 
 Thanks to **return** [[polymorphism]], the concepts of arguments, functions and their return type become unified in a general [matching](matching) framework.
-*Planned:* the phrase form `to render text as pdf:` (card render-as); today a variant is written
-`render(t):pdf := …` ([[function]]):
-```warp planned
+A second variant returns docx; `as` or the declared type of the variable picks one (`render(t):pdf := …` is the same, see [[function]]):
+```warp
 class docx{body:text}
 to render text as docx:
  return docx("<w:t>" + text + "</w:t>")

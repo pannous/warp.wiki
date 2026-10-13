@@ -28,6 +28,18 @@ shell how it went. Any other result, a float too, exits 0; a failed run exits 1.
 `exec sh "ls -l"` runs a command (without a shell) and gives what it printed; a failing command is an error with its
 exit status.
 
+## Sandbox
+
+`warp --sandbox program.warp` runs a program you do not trust, as hosted programs run: it reaches the network
+(`fetch`), but writes files only inside the state folder (the working directory, `..` and symbolic links refused) and
+starts no process, sound player, MIDI sender or C library. A refused word is the error "capability denied", naming
+the flag:
+
+```text
+exec sh "echo hi"          // os.exec needs the process capability, which warp --sandbox does not grant
+write("../x.txt", "a")     // writing ../x.txt through ..: … only inside the state folder
+```
+
 ## Proofs
 
 `warp verify file.warp` tests and proves the file's [[laws]] with Lean. `warp types file.warp` shows the program in [[W0]],

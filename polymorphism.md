@@ -53,22 +53,12 @@ docx example = render "hello MS"
 variant and warns: "render has variants returning pdf, docx: which does `render "hi"` mean? (taking pdf); fix: render
 "hi" as pdf".
 
-*Planned:* the English definition form (card render-as):
-```text
+The English definition form names the result type after `as`:
+```warp
+class pdf{body}
 to render text as pdf:
- return createPdf(text)
-
-to render text as docx:
- return createDocx(text)
-
+ return pdf("%PDF " + text)
 render "hello" as pdf
-type of result == pdf
-
-docx example = render "hello MS"
-
-render "now what"   # error or interactive compiler question: 
-# 1. render text as docx or 
-# 2. render text as pdf
 ```
 
 Again using [types as parameter names](inventions).
