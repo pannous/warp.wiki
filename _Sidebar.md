@@ -10,6 +10,8 @@
 
 [[evaluation]]
 
+[[reflection]]
+
 [[keyword]]s
 
 [[standard library|standard-library]]
