@@ -83,7 +83,7 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 | new | | make an instance (other languages' spelling) | `new Point(1, 2)` |
 | root | | the page's root element | `root.add(p{'hi'})` |
 | listeners | | the handlers of an event | `on alarm {1}; on alarm {2}; count alarm.listeners` → `2` |
-| stored | | a variable kept across runs | `stored theme = 'dark'; theme` → `"dark"` |
+| stored | | a variable kept across runs | `stored visits default 0; visits += 1` → 1, then 2 on the next run |
 | undo | | the variable's previous value | `x = 1; x = 2; undo x; x` → `1` |
 | redo | | take back an undo | `x = 1; x = 2; undo x; redo x; x` → `2` |
 

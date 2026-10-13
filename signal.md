@@ -105,3 +105,17 @@ whenever total > 10 { print "big order: " total }
 on change total { print "total is now " value }
 count = 5
 ```
+
+### Signals in object fields
+
+A listener on a field of a parameter listens to that field of the object it is given, and a variable kept in a field
+stays a signal there (samples/signal_fields.warp):
+
+```warp
+watch(p) := on change p.age { print "age now " + value }
+birthday = 30
+person = {name: "Alice", age: birthday}
+watch(person)
+birthday = 31        // age now 31
+person.age = 32      // age now 32
+```
