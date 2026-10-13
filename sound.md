@@ -73,7 +73,15 @@ wait_sound()
 
 `write_midi(path, notes)` and `read_midi(path)` write and read MIDI files of `[start, note, length, velocity]`;
 `midi_on C4` / `midi_off C4` play an instrument live (natively through `sendmidi`, in the browser through Web MIDI).
-samples/midi.warp.
+samples/midi.warp. MIDI input, `midi_receive()`, is planned (card midi-receive): today it is an error natively and in
+the playground.
+
+## Spectrum
+
+`spectrum(samples, seconds, bands)` gives how loud each frequency band sounds at a moment, 0 to 1, bands spaced
+evenly in pitch from 60 Hz to 5 kHz. samples/visualizer.warp paints them as Winamp-style bars with falling peaks;
+samples/gpu_visualizer.warp hands them to a WGSL shader (`$levels`, `$bass`, `$treble`, `$kick`) that draws a
+glowing tunnel on the GPU ([[graphics]]).
 
 ## Signals
 

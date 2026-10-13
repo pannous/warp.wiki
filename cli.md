@@ -30,7 +30,7 @@ exit status.
 
 ## Proofs
 
-`warp verify file.warp` tests and proves the file's [[laws]] with Lean. `warp types file.warp` shows the program in W0,
+`warp verify file.warp` tests and proves the file's [[laws]] with Lean. `warp types file.warp` shows the program in [[W0]],
 warp's type model proved in Lean, and compares the model's verdict and value with warp's own:
 
 ```text

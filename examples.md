@@ -75,3 +75,16 @@ https://github.com/pannous/wasp/blob/master/source/test_wasm.cpp
 https://github.com/pannous/wasp/blob/master/source/test_angle.cpp  
 https://github.com/pannous/english-script-samples/tree/master  
 https://github.com/pannous/angle/tree/master/tests (old python tests)
+## Whole programs
+
+The repository's `samples/` folder holds runnable programs; `warp samples/<name>.warp` runs one. A few that show
+what a page of warp does:
+
+- `crontab.warp`: reads the cron table (`exec sh "crontab -l"`) and shows it as a page, schedules in words
+  ("every 10 minutes", "daily at 06:35", "at startup") and the log file in a column of its own. `warp app
+  samples/crontab.warp` opens it in a window.
+- `visualizer.warp`, `gpu_visualizer.warp`: a tune plays while its spectrum is drawn, as bars or by a GPU shader
+  ([[sound]]).
+- `matching.warp`: the forms of [[pattern matching|pattern-matching]] in one program.
+- `form_submit.warp`, `component_totals.warp`: [[html]] pages with forms and components.
+- `y_combinator.warp`: factorial and Fibonacci through the Z combinator.

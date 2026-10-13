@@ -12,6 +12,8 @@
 
 [[reflection]]
 
+[[W0]] types, proved
+
 [[keyword]]s
 
 [[standard library|standard-library]]
