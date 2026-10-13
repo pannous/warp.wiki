@@ -40,7 +40,7 @@ does not parse is an Error that `try` catches:
 try parse("(1 2") else "bad"    // "bad"
 ```
 
-Quoted code remembers where it was written and the comment above it:
+Quoted code remembers where it was written and the comment above it, or the one ending its line:
 
 ```warp
 code = data (n * 1)
@@ -51,6 +51,23 @@ settings = data {
 	count: 3
 }
 settings#1.comment // how many
+```
+
+```warp
+settings = data {
+	count: 3 // how many
+	size: 4
+}
+settings#1.comment // how many
+```
+
+## Words in data
+
+Data stays data: a bare word in it is a symbol, even one that names something. Only `!` and `${…}` evaluate:
+
+```warp
+friends{peter created:now}     // friends{peter created:now}
+friends{peter created:now!}    // the time the run reads it
 ```
 
 ## Significant colon

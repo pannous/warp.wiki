@@ -58,6 +58,9 @@ The standard library module hash (notes/stdlib.md section 7): `use hash`, throug
 
 The standard library module regex (notes/stdlib.md section 7): `use regex`, through the adapter std_pure: Rust's regex natively, JS RegExp in the browser, held to what both do alike (no look-around, no backreferences)
 
+An infix word of a used module is infix: `use regex; "abc" matches "a.c"` (it gives 1/0 today, not yes/no: card
+matches-bool).
+
 - `matches(subject:any, pattern:any)`
 - `first_match(subject:any, pattern:any)`
 - `find_all(subject:any, pattern:any)`

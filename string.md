@@ -20,7 +20,13 @@ One can similarly iterate over a strings bytes chars graphemes and codepoint as 
 
 `for x in text: ...` untyped x defaults to chars otherwise use
 
+```warp
+n = 0
+for each byte in "你好" { n += 1 }
+n    // 6, three UTF-8 bytes per character
 ```
+
+```text
 text="你好👋"
 for bytes in text: print it
 for chars in text: print it
