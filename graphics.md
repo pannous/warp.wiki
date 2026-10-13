@@ -1,19 +1,38 @@
-Until a smart way is found to write directly to the WebView canvas, the _native_ [[Angle]] runtime ships with a low
-overhead graphics adapter (using SDL) for fast **fullscreen** painting:
+# graphics
 
-The only interfacing wasm imports are currently `init_graphics(size,width)` and `paint(address)` to push the raw image
-data to the window surface. These functions might be slightly more comprehensive in the future and allow for two-way
-requests to change the graphics configuration, but for now this seems sufficient and the ultra bare metal approach
-guarantees high speed and small footprint.
+`use draw` gives a canvas to paint on; `show()` puts it on the screen, natively in a window and in the playground on
+its canvas:
 
-naturally, the data should be of length and format height×width×4bytes (RGBA)
-
-The browsers Angle runtime expects the same interface. If not used these two imports can be turned into an empty shim in
-custom environments:
-
-```js
-let nop_ = x=>x
-imports={env:{init_graphics:nop_,paint:nop_}}
+```warp
+use draw
+canvas(320, 200)
+clear(white)
+circle(160, 100, 40, red)
+show()
 ```
 
-https://schellingb.github.io/ClangWasm/WebGL/loader.html
+Shapes: `dot`, `rect`, `circle`, `line`, `label(x, y, words, color, size)`; colors `red`, `rgb(…)`, `hsv(…)`,
+`with_alpha`. Without `canvas(…)`, `show()` takes a default size. Under `WARP_NO_WINDOW=1` the picture is written as a
+PNG instead of a window.
+
+## Pixels and shaders
+
+`paint(pixels, width, height)` shows a list of 0xAARRGGBB numbers. `paint(shader)` renders a WGSL shader to them,
+with the program's `width` and `height` (else the view's size); `$time`, `$mouse`, `$mouse_down` and `$frame` are
+there, and `$previous(at)` is the color the shader left at that pixel the frame before (samples/shader_trails.warp):
+
+```wgsl
+let kept = max($previous(at.xy).rgb - vec3f(0.01), vec3f(0.0));
+```
+
+## Input and frames
+
+`on frame { … }` runs each frame while the window shows. `mouse_x`, `mouse_y`, `mouse_down` are the pointer;
+`key_down` says whether a key is held, `held_key` names it (`held_key == LEFT`); `on key { … }` and `on click { … }` hear presses,
+in the native window as on the page (key names: [[html]]). samples/finger_paint.warp draws with all of them.
+
+## On the GPU
+
+Natively `use draw` draws on the GPU when a window is open (`WARP_DRAW=cpu` keeps the CPU path). Heavy maps of float
+lists move to the GPU on their own, in f32 with a one-time notice; `@cpu` on a map, block, function or program, or
+`WARP_GPU=off` for a run, keeps them exact in f64. samples/gpu_map.warp.
