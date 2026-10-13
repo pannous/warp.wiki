@@ -61,9 +61,10 @@ List of operators and their variants (see aliases.wasp):
 
 ### Caution: ^ in [[Angle]] is power “to the”, xor is ^| ⊻
 
-### Note: bitwise operators & | are also allowed for [[truthyness]] comparisons
+### & and | are logical
 
-However the english variants or mathematical signs are usually prefered.
+`&` is the logical and, `|` the logical or (and alternatives in a match arm). Bits combine with `bit_and`, `bit_or`
+(`use math`); `n & 127`, a mask beside `&`, hints "prefer bit_and(n, 127)".
 
 Keywords that resolve to operators depending on context:
 

@@ -12,6 +12,15 @@ r = try 10/0
 if r failed then r.message else 2   # "divide by zero"
 ```
 
+A raised error names where it happened, line and column, and points at the code:
+```text
+f(x) := 10 / x; f(0)
+» Error("divide by zero at 1:9")
+  1 | f(x) := 10 / x; f(0)
+    |         ^^
+```
+The position is the operation that failed, also when it runs inside a function called elsewhere.
+
 Errors and exceptions in angle are tightly linked with the concept of optionally in variables:
 
 The function `parse string as int?` either returns an int or a typed error "missing int" `!int` with associated (?todo) type format error or number to large etc
