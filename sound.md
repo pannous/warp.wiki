@@ -1,5 +1,79 @@
-`use sound` gives a program notes, melodies, tones and effects; this page shows the part that is computed while it
-plays.
+`play` and `beep` work anywhere; the other sound words (melody, tone, pattern, live_loop, the MIDI words) come with
+`use sound`. Without it, `melody […]` says "melody is in the standard module sound: write `use sound`".
+
+```warp
+use sound
+beep
+play 440Hz for 0.5s
+play C4                         // a note by name: C4, F#4, Bb3, C♯5
+play [C4 E4 G4] for 1s          // a chord: together
+melody [C4 D4 E4] each 200ms    // one after another
+tone(220Hz, 300ms, "square")    // sine, square, triangle, sawtooth
+```
+
+`play "song.mp3"` plays a music file, `stop_sound` stops everything, `wait_sound()` waits until all has played.
+`render_sound "song.wav"` writes what played into a file. samples/music.warp.
+
+## Music words
+
+Notes are frequencies: `A4` is 440, `transpose(C4, 12) == C5`, `midi(A4)` is 69, `note_name(Eb4)` is "D#4",
+`chord(C4, major)` and scales by kind word. `tempo = 90` sets the beat; durations take `beat` and `bar`
+(`each 1/2 beat`, `for 1 bar`).
+
+## Shaping the sound
+
+Settings are plain assignments; they hold for the sounds after them (samples/synth.warp):
+
+```warp
+use sound
+attack = 0.02
+decay = 0.1
+sustain = 0.4
+release = 0.2
+wave_shape = "sawtooth"         // or noise, for drums
+loudness = -9 dB
+melody [A3 C4 E4 A4] each 1/2 beat
+```
+
+Filters (`lowpass`, `highpass`, `bandpass` with `resonance`), `vibrato`, `tremolo` and detuned unison voices are
+settings too. Effects run between the voices and the speaker: `distortion`, `delay_time` / `delay_feedback` /
+`delay_mix`, `reverb_mix`, all off by default (samples/signal_graph.warp).
+
+## Timing and voices
+
+`at 2 beats play C4` places a sound on the program's timeline. `go { … }` is a voice of its own that starts where
+it stands and sounds along (samples/voices.warp):
+
+```warp
+use sound
+bass = go { melody [C3 G2 A2 F2] each 1 beat }
+melody [E4 G4 C5 B4] each 1/2 beat   // together with the bass
+await bass
+```
+
+`fade_sound(handle, gain, seconds)` ramps a playing sound's volume, `0` as handle for all of them.
+
+## Patterns and live loops
+
+A pattern is one bar of steps in mini-notation: `~` a rest, `[ ]` a group in one step, `*2` twice in its step,
+`c4,e4,g4` a chord, `c5(3,8)` a Euclidean rhythm (3 of 8). `live_loop n { … }` repeats a block as its own voice
+(samples/patterns.warp):
+
+```warp
+use sound
+tempo = 110
+live_loop 4 { pattern "c3 ~ [c3 c3] ~" }
+live_loop 2 { pattern "c5(3,8) e5(2,8)" for 2 bars }
+wait_sound()
+```
+
+`swing = 0.6` delays every second step of a group.
+
+## MIDI
+
+`write_midi(path, notes)` and `read_midi(path)` write and read MIDI files of `[start, note, length, velocity]`;
+`midi_on C4` / `midi_off C4` play an instrument live (natively through `sendmidi`, in the browser through Web MIDI).
+samples/midi.warp.
 
 ## Signals
 
@@ -34,7 +108,7 @@ chord(left, right, t) := for i in 1 to #left {
 play chord for 3s
 ```
 
-Both run as samples: `warp samples/siren_sound.warp` and `warp samples/stereo_sound.warp`.
+They run as samples: `warp samples/siren_sound.warp` and `warp samples/stereo_sound.warp`.
 
 `play [left, right] for 2s` plays a pair of functions of the time in stereo. `render_sound "song.wav"` writes what
 played into a WAV file, signals included.
