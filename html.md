@@ -39,6 +39,25 @@ Named keys: ESC, ENTER (RETURN), TAB, SPACE, BACKSPACE, UP, DOWN, LEFT, RIGHT, F
 (`key == "a"`). `held_key` is the key held now ("" for none), for drawing loops: `if held_key == LEFT { x -= 1 }`.
 A comparison with a word that names no key is a severe [[warning]].
 
+## Forms
+
+`on submit` inside a form gets its named fields as `event.fields`, a number field's value as a number; the page does
+not reload (samples/form_submit.warp):
+
+```warp
+guests = []
+div{
+	form{
+		on submit { guests += [event.fields.name] }
+		input{ name: "name" aria-label: "name" }
+		button{ "Add" }
+	}
+	ul{ for guest in guests { li{ guest } } }
+}
+```
+
+A handler on a line of its own belongs to the element it stands in.
+
 ## Components
 
 A component's lower-case plural is the list of its instances in page order, readable and writable from outside:
