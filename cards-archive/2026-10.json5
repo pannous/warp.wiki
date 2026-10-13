@@ -34841,5 +34841,1256 @@
    "type": "DraftIssue"
   },
   "left_board": "2026-10-13"
+ },
+ "crash-uninitialized": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAHj1I",
+  "title": "Crash on uninitialized instance variable",
+  "updated": "2026-10-12T07:40:40Z",
+  "key": "crash-uninitialized",
+  "agent": "warp-crash-uninitialized",
+  "try": "warp app samples/crontab.warp, then click another window: the page stays, no crash",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T07:40:40Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWU40",
+   "title": "Crash on uninitialized instance variable",
+   "body": "Original title: crash in {closure#0} at src/main.rs:140:9: tried to access uninitialized instance variable\n\nFiled by warp's panic hook (src/crash_card.rs).\n\n`warp app samples/crontab.warp`\n\n```\ntried to access uninitialized instance variable\n```\n\n```\n   0: std::backtrace_rs::backtrace::libunwind::trace\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/libunwind.rs:117:9\n   1: std::backtrace_rs::backtrace::trace_unsynchronized::<<std::backtrace::Backtrace>::create::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/mod.rs:66:14\n   2: <std::backtrace::Backtrace>::create\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/backtrace.rs:331:13\n   3: file_card\n             at /Users/me/dev/angles/warp.worktrees.noindex/integrate/src/crash_card.rs:41:26\n   4: {closure#0}\n             at /Users/me/dev/angles/warp.worktrees.noindex/integrate/src/crash_card.rs:29:3\n   5: call<(&std::panic::PanicHookInfo), (dyn core::ops::function::Fn<(&std::panic::PanicHookInfo), Output=()> + core::marker::Send + core::marker::Sync), alloc::alloc::Global>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2254:9\n   6: {closure#0}\n             at /Users/me/dev/angles/warp.worktrees.noindex/integrate/src/main.rs:140:9\n   7: <alloc::boxed::Box<dyn for<'a, 'b> core::ops::function::Fn<(&'a std::panic::PanicHookInfo<'b>,), Output = ()> + core::marker::Send + core::marker::Sync> as core::ops::function::Fn<(&std::panic::PanicHookInfo,)>>::call\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/alloc/src/boxed.rs:2254:9\n   8: std::panicking::panic_with_hook\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:833:13\n   9: std::panicking::panic_handler::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:691:13\n  10: std::sys::backtrace::__rust_end_short_backtrace::<std::panicking::panic_handler::{closure#0}, !>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/sys/backtrace.rs:182:18\n  11: __rustc::rust_begin_unwind\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:689:5\n  12: core::panicking::panic_fmt\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/panicking.rs:80:14\n  13: get_initialized_ivar_ptr<winit::platform_impl::macos::view::WinitView>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/__macro_helpers/declared_ivars.rs:403:17\n  14: ivars<winit::platform_impl::macos::view::WinitView>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/top_level_traits.rs:340:30\n  15: reset_modifiers\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/view.rs:907:18\n  16: window_did_resign_key\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/window_delegate.rs:225:25\n  17: <unknown>\n  18: <unknown>\n  19: <unknown>\n  20: <unknown>\n  21: <unknown>\n  22: <unknown>\n  23: <unknown>\n  24: <unknown>\n  25: <unknown>\n  26: <unknown>\n  27: send_event\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/app.rs:50:5\n  28: <unknown>\n  29: <unknown>\n  30: __invoke<()>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/encode.rs:437:26\n  31: send<(), ()>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/runtime/message_receiver.rs:173:18\n  32: send_message<*mut objc2::runtime::AnyObject, (), ()>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/runtime/message_receiver.rs:433:38\n  33: send_message<&objc2_app_kit::generated::__NSApplication::NSApplication, (), ()>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/__macro_helpers/msg_send.rs:27:31\n  34: run\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/macros/extern_methods.rs:247:14\n  35: {closure#0}<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/event_loop.rs:299:35\n  36: autoreleasepool<(), winit::platform_impl::macos::event_loop::{impl#5}::run_on_demand::{closure#0}::{closure_env#0}<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/objc2-0.5.2/src/rc/autorelease.rs:438:15\n  37: {closure#0}<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/event_loop.rs:285:13\n  38: set<(), winit::platform_impl::macos::event_loop::map_user_event::{closure_env#0}<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>, winit::platform_impl::macos::event_loop::{impl#5}::run_on_demand::{closure_env#0}<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/event_handler.rs:98:9\n  39: set_event_handler<(), winit::platform_impl::macos::event_loop::map_user_event::{closure_env#0}<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>, winit::platform_impl::macos::event_loop::{impl#5}::run_on_demand::{closure_env#0}<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/app_state.rs:193:36\n  40: run_on_demand<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/event_loop.rs:284:23\n  41: run<(), winit::event_loop::{impl#6}::run_app::{closure_env#0}<(), warp::webview::Viewer>>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/platform_impl/macos/event_loop.rs:271:14\n  42: run_app<(), warp::webview::Viewer>\n             at /Users/me/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winit-0.30.13/src/event_loop.rs:265:25\n  43: show\n             at /Users/me/dev/angles/warp.worktrees.noindex/integrate/src/webview.rs:70:13\n  44: show_program\n             at /Users/me/dev/angles/warp.worktrees.noindex/integrate/src/webview.rs:31:2\n  45: show_in_webview\n             at /Users/me/dev/angles/warp.worktrees.noindex/integrate/src/main.rs:703:9\n  46: run_command\n             at /Users/me/dev/angles/warp.worktrees.noindex/integrate/src/main.rs:285:9\n  47: main\n             at /Users/me/dev/angles/warp.worktrees.noindex/integrate/src/main.rs:113:17\n  48: call_once<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5\n  49: __rust_begin_short_backtrace<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18\n  50: {closure#0}<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:206:18\n  51: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/ops/function.rs:287:21\n  52: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  53: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  54: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  55: std::rt::lang_start_internal::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:175:24\n  56: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  57: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  58: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  59: std::rt::lang_start_internal\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:171:5\n  60: lang_start<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:205:5\n  61: _main\n\n```\n\nAgent session: https://claude.ai/code/session_01RpL3VDmQk1LuwFYoetQnTW\n\nduplicate of focus-crash\n\nFixed in [7ffd7434a](https://github.com/pannous/warp/commit/7ffd7434abaa01e9c63601eca8e027aa2104cdfe): fix: warp app no longer crashes when its window loses focus",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "fast-try-binary": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAH_dI",
+  "title": "Optimized build after each push",
+  "updated": "2026-10-12T07:58:11Z",
+  "key": "fast-try-binary",
+  "agent": "warp-fast-try-binary",
+  "try": "/Users/me/dev/bin/warp samples/finger_paint.warp (optimized build now; show() 17-25 ms instead of 106-150)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T07:54:55Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWV2Y",
+   "title": "Optimized build after each push",
+   "body": "Original title: fast-try-binary: ~/dev/bin/warp is main's debug build, finger paint show() 250 ms; make it an optimized build after each push\n\nFixed in [e634c8648](https://github.com/pannous/warp/commit/e634c8648eafecd6ee38665fb7370d629786bcf2): Merge remote-tracking branch 'origin/main' into fast-try-binary\n\nFixed in [93064fad9](https://github.com/pannous/warp/commit/93064fad97e8142144700da00d25e921459a39e0): chore: quick-release profile for the user's try binary: optimized, cheap to rebuild",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "exact-decimals": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIHmc",
+  "title": "Exact decimals blow up in loop",
+  "updated": "2026-10-12T08:31:34Z",
+  "key": "exact-decimals",
+  "agent": "warp-exact-decimals",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T08:31:34Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWWS8",
+   "title": "Exact decimals blow up in loop",
+   "body": "Original title: exact decimals blow up in a loop: global level = 0.0; f() := { level = level + 0.5 * (0.8 - level); level } called 220 times runs out of fuel (1e11 steps); 30 calls print 0.7999999992549419403076171875 (card real-time found it)\n\nFixed in [9610057fe](https://github.com/pannous/warp/commit/9610057feaf70e7d6a2ae5860579417f9fa657bd): fix: a ratio whose gcd is a big integer is reduced; the gcd's negative handle compared below 1, so the digits doubled every step (card exact-decimals)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "gpu-draw": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIRb0",
+  "title": "GPU draw path skips pixel copying",
+  "updated": "2026-10-12T09:10:46Z",
+  "key": "gpu-draw",
+  "agent": "warp-gpu-draw",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T09:10:46Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWWmg",
+   "title": "GPU draw path skips pixel copying",
+   "body": "Original title: GPU draw path: use draw shapes rendered by a shader in the paint window, no pixel copying (user, directly)\n\nFixed in [0f3ebb4b2](https://github.com/pannous/warp/commit/0f3ebb4b2be3c5bc08f7afb9dee2255cdc06b711): test: gpu-draw: GPU and CPU draw the same pixels, shapes cross the pipe whole, an unknown WARP_DRAW warns; stubs move to host-gpu.js to keep the hello-world bundle in budget; notes",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "web-instance-keys": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIdNU",
+  "title": "Keyed component state survives reorder",
+  "updated": "2026-10-12T13:08:59Z",
+  "key": "web-instance-keys",
+  "agent": "warp-markup",
+  "try": "samples/keyed_counters.warp in the playground: click bread twice, Reverse: bread keeps 2",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T13:07:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlP9TQ",
+   "title": "Keyed component state survives reorder",
+   "body": "Original title: Component instances that move or leave from the middle keep their state (a key: per instance)\n\nFrom notes/web_framework.md step 4 (web-components), what is left.\n\nFixed in [ea2550e00](https://github.com/pannous/warp/commit/ea2550e001096fffd070ea622230cf4949f3f0ce): feature(minor): key: on a component call ties its state to the key, so counts survive reordering and removals (card web-instance-keys)\n\nFixed in [daddb2481](https://github.com/pannous/warp/commit/daddb2481f1ecbecadb93f136502b7af4effc5e9): test: baseline 4834 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "web-outside-state": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIdaU",
+  "title": "Handler reads outside-component state",
+  "updated": "2026-10-12T13:08:54Z",
+  "key": "web-outside-state",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp samples/component_totals.warp, playground: + raises the sum, Reset runs counters#1.count = 0",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T12:47:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlQNiQ",
+   "title": "Handler reads outside-component state",
+   "body": "Original title: A handler outside a component reads that component's state\n\nFrom notes/web_framework.md step 4 (web-components), what is left.\n\nFixed in [a8d5400d8](https://github.com/pannous/warp/commit/a8d5400d8cf6bfdeb0a226746703013b6264c684): feature(minor): outside a component, Counter.count is every instance's count, so the page's handlers read and reset component state (card web-outside-state)\n\nFixed in [daddb2481](https://github.com/pannous/warp/commit/daddb2481f1ecbecadb93f136502b7af4effc5e9): test: baseline 4834 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "web-bind-select": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIdsE",
+  "title": "select{ bind: choice } binds the chosen option",
+  "updated": "2026-10-12T12:16:01Z",
+  "key": "web-bind-select",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp samples/select_binding.warp, or the same sample in the playground",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T12:14:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlQegw",
+   "title": "select{ bind: choice } binds the chosen option",
+   "body": "From notes/web_framework.md step 6 (web-bind), what is left: its first render shows the first option.\n\nFixed in [90db983ba](https://github.com/pannous/warp/commit/90db983ba593cdeffa13bc200989da12c0e9af0f): feature(minor): select{ bind: choice } shows the chosen option from its first render: the renderer marks the option whose value, else text, is the select's (card web-bind-select)\n\nFixed in [7f20e3fb1](https://github.com/pannous/warp/commit/7f20e3fb1282624b1114907f73d591e0fccf513b): merge main: docs: site-budget decision is now 100 KB, no ratchet (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "web-bind-component": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAId9A",
+  "title": "bind: inside a component's state",
+  "updated": "2026-10-12T12:16:07Z",
+  "key": "web-bind-component",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp samples/component_binding.warp, or the same sample in the playground",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T12:15:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlQwgw",
+   "title": "bind: inside a component's state",
+   "body": "From notes/web_framework.md step 6 (web-bind), what is left: component_state.rs sees only handlers.\n\nFixed in [1ce3508bd](https://github.com/pannous/warp/commit/1ce3508bda3a96d70dd87e3b7ea57d563a42e8c2): feature(minor): bind: inside a component binds the instance's own state, and a bound field takes its checks from the variable's declared type: int a number of step 1, float any step, bool a checkbox (cards web-bind-component, web-validate)\n\nFixed in [7f20e3fb1](https://github.com/pannous/warp/commit/7f20e3fb1282624b1114907f73d591e0fccf513b): merge main: docs: site-budget decision is now 100 KB, no ratchet (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "web-submit": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIeN8",
+  "title": "Form submit event with fields object",
+  "updated": "2026-10-12T11:22:07Z",
+  "key": "web-submit",
+  "agent": "warp-markup",
+  "try": "warp samples/form_submit.warp (or open it in the playground: add a guest)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T11:16:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlRA0Q",
+   "title": "Form submit event with fields object",
+   "body": "Original title: Form submit as an event with the fields as an object\n\nFrom notes/web_framework.md step 6 (web-bind), what is left. Without a server, page·submitted runs the program's routes (card todo-app); this is the page-side event.\n\nFixed in [181dc2c56](https://github.com/pannous/warp/commit/181dc2c56fdd9d4126da87b8dba68e3d76efdad2): feature(minor): form{ on submit { … event.fields … } }: a form sent hands its named fields to its handler, and a handler on a line of its own is its element's (card web-submit)\n\nFixed in [c3ff60213](https://github.com/pannous/warp/commit/c3ff602132244622c84ede1dfa3240750f5ac7d4): test: baseline 4803 passed, 2 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "web-validate": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIedU",
+  "title": "Form validation from declared types",
+  "updated": "2026-10-12T12:16:13Z",
+  "key": "web-validate",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp samples/typed_form.warp, or the same sample in the playground",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T12:15:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlRQOQ",
+   "title": "Form validation from declared types",
+   "body": "From notes/web_framework.md step 6 (web-bind), what is left.\n\nFixed in [1ce3508bd](https://github.com/pannous/warp/commit/1ce3508bda3a96d70dd87e3b7ea57d563a42e8c2): feature(minor): bind: inside a component binds the instance's own state, and a bound field takes its checks from the variable's declared type: int a number of step 1, float any step, bool a checkbox (cards web-bind-component, web-validate)\n\nFixed in [7f20e3fb1](https://github.com/pannous/warp/commit/7f20e3fb1282624b1114907f73d591e0fccf513b): merge main: docs: site-budget decision is now 100 KB, no ratchet (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "web-styles-limits": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIeuM",
+  "title": "Style parser misreads % and comma selectors",
+  "updated": "2026-10-12T11:16:34Z",
+  "key": "web-styles-limits",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T11:16:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlRgeA",
+   "title": "Style parser misreads % and comma selectors",
+   "body": "Original title: Style sheet parser limits: 50% before a declaration, comma selectors on one line\n\nFrom notes/web_framework.md step 7 (web-styles), limits: 50% followed by another declaration without ';', several rules with a comma selector on one line.\n\nFixed in [42ca6bd89](https://github.com/pannous/warp/commit/42ca6bd893a1b4bc296900f3ede4a694b0b61970): fix: in a style sheet a % glued to a number is a percentage before the next declaration (width: 50% height: 10px); comma-selector rules share a line (card web-styles-limits)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "web-a11y-live": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIhRU",
+  "title": "Live regions announce async content",
+  "updated": "2026-10-12T13:59:13Z",
+  "key": "web-a11y-live",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp dev /Users/me/dev/angles/warp/samples/live_region.warp, open http://localhost:8008: the contributors list sits in an element with aria-live=\"polite\", so VoiceOver announces the names when the fetch arrives",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T13:58:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlT5ew",
+   "title": "Live regions announce async content",
+   "body": "From notes/web_framework.md step 16 (web-a11y), not here: live regions for async content (web-async).\n\nFixed in [2dcf62578](https://github.com/pannous/warp/commit/2dcf62578c264a187245aeb7de14e04d83fd30cd): feature(minor): the outermost element showing a fetched value is a live region, so screen readers announce content that arrives later (card web-a11y-live)\n\nFixed in [4e56b6523](https://github.com/pannous/warp/commit/4e56b6523edf4dd0c4806fd0e9073c07ae835837): test: baseline 4847 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "web-a11y-runtime": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIhiI",
+  "title": "Accessibility checks for markup built at run time",
+  "updated": "2026-10-12T11:22:12Z",
+  "key": "web-a11y-runtime",
+  "agent": "warp-markup",
+  "try": "warp samples/computed_tags.warp, then make Apples level 3: warp warns h3 after h1 skips a level",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T11:17:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlUJPg",
+   "title": "Accessibility checks for markup built at run time",
+   "body": "From notes/web_framework.md step 16 (web-a11y): markup built at run time (strings, computed tags) is not checked.\n\nFixed in [7405a340b](https://github.com/pannous/warp/commit/7405a340b6000dc8d3ddf6c669da4b9093de23ba): feature(minor): markup built at run time is checked for accessibility as the run hands it back: a computed tag's problems are runtime warnings, once a run (card web-a11y-runtime)\n\nFixed in [c3ff60213](https://github.com/pannous/warp/commit/c3ff602132244622c84ede1dfa3240750f5ac7d4): test: baseline 4803 passed, 2 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "dispatch-positional": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIotk",
+  "title": "Dispatch on every positional argument",
+  "updated": "2026-10-12T09:29:33Z",
+  "key": "dispatch-positional",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T09:29:33Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWXek",
+   "title": "Dispatch on every positional argument",
+   "body": "Original title: Dispatch on all positional arguments, not only the first (multiple dispatch: collide(a:Ship, b:Rock)) (card dispatch follow-up)\n\nFixed in [746202d03](https://github.com/pannous/warp/commit/746202d03be24b8b4a6af87605da59e5b172b248): Merge remote-tracking branch 'origin/main' into dispatch-positional",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "warn-field": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIovs",
+  "title": "Warn on field and method name clash",
+  "updated": "2026-10-12T10:32:33Z",
+  "key": "warn-field",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T10:32:33Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWXew",
+   "title": "Warn on field and method name clash",
+   "body": "Original title: Warn when a class has a field and a generic method of the same name (b.size field vs size(b:Bag)) (card dispatch follow-up)\n\nFixed in [274a03f26](https://github.com/pannous/warp/commit/274a03f2629566f63d1738f44da6bbde81444ca3): docs: dispatch notes: a field and a method of one name",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "library-words": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIozE",
+  "title": "Library words as methods",
+  "updated": "2026-10-12T09:44:15Z",
+  "key": "library-words",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T09:44:15Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWXfA",
+   "title": "Library words as methods",
+   "body": "Original title: Express list/map/text library words as methods where that simplifies library_words (dispatch step d)\n\nFixed in [1ba777531](https://github.com/pannous/warp/commit/1ba77753157551189889662aae36a55adb221eb6): fix: a counting word called as a method stays a count (pixels.number() is 3), not a conversion",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "sound-gain-ramps": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIptM",
+  "title": "Ramp a sound handle's gain",
+  "updated": "2026-10-12T11:51:59Z",
+  "key": "sound-gain-ramps",
+  "agent": "warp-sound",
+  "try": "https://warp.pannous.com/ (once deployed): click the page, run  use sound; h = tone 440Hz for 3s; fade_sound(h, 0, 2)  : the tone fades out over 2 s. Add  render_sound(\"fade.wav\")  and the offered WAV fades the same",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T11:51:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlc-Mg",
+   "title": "Ramp a sound handle's gain",
+   "body": "Original title: Ramp a playing sound handle's gain (parameter automation, LFOs)\n\nFrom notes/sound.md layers 1 and 3, still to build: ramping a handle's gain and LFOs/parameter automation; needs the own output engine (native-sound).\n\nFixed in [a1d795c2a](https://github.com/pannous/warp/commit/a1d795c2a3b69da3287faffc04673ceb0028d5cf): feature(minor): fade_sound everywhere: the browser ramps a gain node per sound, and render_sound writes the ramps natively and in the browser, each from where the speaker stood on the caller's voice (card sound-gain-ramps)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "sound-voice-stealing": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIwPo",
+  "title": "Voice stealing: a cap on voices sounding at once",
+  "updated": "2026-10-12T12:47:24Z",
+  "key": "sound-voice-stealing",
+  "agent": "warp-sound",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T12:47:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlj1pA",
+   "title": "Voice stealing: a cap on voices sounding at once",
+   "body": "From notes/sound.md layer 3 (stereo-pan): still open, matters for live playing (real-time, patterns-live).\n\nFixed in [0613ed13f](https://github.com/pannous/warp/commit/0613ed13f44d2b6dacc67e13fb7e958b5ed600ee): feature(minor): voice stealing: at most 32 sounds sound at once, one more fades the oldest out in 5 ms, natively and in the browser (card sound-voice-stealing)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "executable-flag": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIwdU",
+  "title": "Plain run skips standalone executable",
+  "updated": "2026-10-12T09:10:35Z",
+  "key": "executable-flag",
+  "agent": "warp-executable-flag",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T09:10:35Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWX5Q",
+   "title": "Plain run skips standalone executable",
+   "body": "Original title: executable-flag: plain warp run no longer writes the standalone executable; WARP_EXECUTABLE=1 turns it on\n\nFixed in [f3df39cde](https://github.com/pannous/warp/commit/f3df39cde541ca8e6c0367fe078953c3750921d6): docs: WARP_EXECUTABLE in README and notes/aot.md (card executable-flag)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "class-forms-ruby": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI3CM",
+  "title": "Ported class forms need review",
+  "updated": "2026-10-12T13:35:51Z",
+  "key": "class-forms-ruby",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T13:35:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlpYcA",
+   "title": "Ported class forms need review",
+   "body": "Original title: Ported class forms: Ruby (attr_accessor, initialize, @x), __add__ / operator +, a method named norm\n\nFrom notes/classes.md \"Ported forms\", open.\n\nFixed in [54ad86b35](https://github.com/pannous/warp/commit/54ad86b35362cb17ee5742d312389a24e7b4b39a): fix: only def name = body (without it) becomes a zero-parameter function; def name := body keeps its implicit parameters",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlompQ",
+    "title": "Classes with methods (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "class-operators": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI3IU",
+  "title": "Two-instance operators skip class dispatch",
+  "updated": "2026-10-12T11:29:57Z",
+  "key": "class-operators",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T11:29:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlpiZQ",
+   "title": "Two-instance operators skip class dispatch",
+   "body": "Original title: Operators on two instances of unknown type dispatch to the class's operator\n\nFrom notes/classes.md run-time dispatch, open: f(a, b) := a + b of two instances takes the built-in operator.\n\nFixed in [dcd9325fb](https://github.com/pannous/warp/commit/dcd9325fbb199c8b824fa2659f434c29e3f39a5f): Merge remote-tracking branch 'origin/main' into class-operators",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlompQ",
+    "title": "Classes with methods (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "mutation-unknown": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI3PM",
+  "title": "List pop on unknown receiver dispatches by class",
+  "updated": "2026-10-12T12:47:29Z",
+  "key": "mutation-unknown",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T12:47:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlprJA",
+   "title": "List pop on unknown receiver dispatches by class",
+   "body": "Original title: A list mutation on an unknown receiver dispatches by class\n\nFrom notes/classes.md run-time dispatch: xs.pop() on an unknown receiver stays the list's (no if around a mutation).\n\nFixed in [73a58312f](https://github.com/pannous/warp/commit/73a58312fce762a077ff7a7ad8c8661f8bbdcee1): docs: decisions: P241 names its source (the user, directly in warp-dispatch)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlompQ",
+    "title": "Classes with methods (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "rest-patterns": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI3WA",
+  "title": "Rest patterns in match arms",
+  "updated": "2026-10-12T13:58:35Z",
+  "key": "rest-patterns",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T13:58:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlp1bA",
+   "title": "Rest patterns in match arms",
+   "body": "From notes/classes.md \"Sum types and enum cases\": still not built.\n\nFixed in [15705c39a](https://github.com/pannous/warp/commit/15705c39ad9ee48bac2e94f4f24f894705ae9a66): docs: classes: rest patterns",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlompQ",
+    "title": "Classes with methods (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "cleanup-html-escape": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJHXw",
+  "title": "One HTML escaper",
+  "updated": "2026-10-12T12:06:22Z",
+  "key": "cleanup-html-escape",
+  "agent": "warp-implement-cleanup-html-escape",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T12:06:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWl4nKQ",
+   "title": "One HTML escaper",
+   "body": "markup.rs escapes <pre> text without '>', and site.rs escaped escapes with it. Sharing one escaper changes the error page. See notes/cleanup.md.\n\nSpec (planner, 2026-10-12). Label: mechanical. Branch: plan-cleanup-html-escape (failing tests committed). Test filter: tests/queue.sh -- test_html_escape. Approach: move site.rs's escaped (escapes & < >) to src/markup.rs as pub fn escaped(text: &str) -> String, because markup is compiled in every build and site/web_server are native-only. markup::to_html's failed branch uses it instead of its inline replace chain, and site.rs and web_server.rs call crate::markup::escaped. Files: src/markup.rs, src/site.rs, src/web_server.rs. Effect: a failed rendering's <pre> now also escapes > (renders the same). Out of scope: lib/markup.warp's own text escaping (tests pin it), headless.rs's entity decoding, web/playground/guide.js escapeHtml, wisp_parser's emit_escaped.\n\nFixed in [ae797ec04](https://github.com/pannous/warp/commit/ae797ec04b12f6647727ccef4170ec2fa623fceb): refactor: one HTML escaper, markup::escaped, shared by markup's failed renderings, site.rs and web_server.rs (a failed rendering's <pre> now escapes > too)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "map-parameter": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJICQ",
+  "title": "Map parameter accepts non-map values",
+  "updated": "2026-10-12T12:47:36Z",
+  "key": "map-parameter",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T12:47:36Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWY58",
+   "title": "Map parameter accepts non-map values",
+   "body": "Original title: a map parameter accepts any value: f(m:map) := count(m); f(3) is 1, no type error (single-entry)\n\nFixed in [899a0441a](https://github.com/pannous/warp/commit/899a0441ad88f04678e12f7211b7d980242ea968): fix: a declared map parameter refuses a number or text: g(m: map) := m; g(3) is an error",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "parameter-type": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJIKk",
+  "title": "Parameter type 'of' misread as name",
+  "updated": "2026-10-12T12:47:32Z",
+  "key": "parameter-type",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T12:47:32Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWY6k",
+   "title": "Parameter type 'of' misread as name",
+   "body": "Original title: f(m: map of int) := … reads 'of' as a second parameter: 'f needs a value for parameter of' (single-entry)\n\nFixed in [899a0441a](https://github.com/pannous/warp/commit/899a0441ad88f04678e12f7211b7d980242ea968): fix: a declared map parameter refuses a number or text: g(m: map) := m; g(3) is an error",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "plain-runs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJIPE",
+  "title": "Plain warp runs debug build, slow",
+  "updated": "2026-10-12T09:03:23Z",
+  "key": "plain-runs",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-12T09:03:23Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWY64",
+   "title": "Plain warp runs debug build, slow",
+   "body": "Original title: fast-try-binary: /Users/me/dev/bin/warp (what the user's plain warp runs) is main's DEBUG build, so finger paint feels much slower than the release build the user tried earlier (show 250-365 ms debug at load 21 vs 14 ms release; strokes unchanged at 0.3 ms). push_tested.sh should also build/copy a release binary for the user (debug stays for agents), then re-measure show in a real window (user 2026-10-12: 'still a regression')\n\nFixed in [e66805386](https://github.com/pannous/warp/commit/e66805386a677750122939d1a91d8c152adef889): merge main: fix: the Codex cron worker reads the gh token file; under cron its overnight runs had no GitHub login and claimed nothing (+1 more)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "browser-unsupported": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJITc",
+  "title": "Browser fade_sound unsupported",
+  "updated": "2026-10-12T11:51:16Z",
+  "key": "browser-unsupported",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-12T11:51:16Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWY7M",
+   "title": "Browser fade_sound unsupported",
+   "body": "Original title: fade_sound in the browser: the playground plays each sound without a GainNode ramp; fade_sound fails there as no such word (native-sound)\n\nFixed in [a1d795c2a](https://github.com/pannous/warp/commit/a1d795c2a3b69da3287faffc04673ceb0028d5cf): feature(minor): fade_sound everywhere: the browser ramps a gain node per sound, and render_sound writes the ramps natively and in the browser, each from where the speaker stood on the caller's voice (card sound-gain-ramps)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "web-bundle-growth": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJn9I",
+  "title": "Hello-world bundle grew past 23 KB",
+  "updated": "2026-10-12T12:47:47Z",
+  "key": "web-bundle-growth",
+  "agent": "warp-bundle-size",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T12:47:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWmY9sQ",
+   "title": "Hello-world bundle grew past 23 KB",
+   "body": "Original title: Hello-world site bundle grew past 23 KB since 2f99f62e1 (21.9 KB): find the merges that grew app.wasm/host.js for programs not using the feature, ship those parts only on use, ratchet BUDGET_GZIPPED_BYTES down\n\nFixed in [cae48147b](https://github.com/pannous/warp/commit/cae48147bad1f94a1b119cf56c2288856be8d01e): chore: notes/web_framework.md step 17 records card web-bundle-growth (23.0 → 19.8 KB) and the 100 KB budget",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "bind-ignores": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAKqlQ",
+  "title": "bind ignores C-style declared variables",
+  "updated": "2026-10-12T12:48:22Z",
+  "key": "bind-ignores",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp samples/typed_form.warp: float budget = 12.5 (C style) gives a step=any number field like budget: float",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T12:47:14Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWcRg",
+   "title": "bind ignores C-style declared variables",
+   "body": "Original title: bind: on a C-style declared variable (int age = 30; input{ bind: age }) makes the input handler's assignment a new local: typing never changes age (warning at the bind). The name: type = … form works.\n\nFixed in [8703c7d7e](https://github.com/pannous/warp/commit/8703c7d7ea94757457ef493d2c66201b09fa1cd4): fix: int age = 30 declares like age: int = 30, so handlers write the main-level variable and bind: checks its type (card bind-ignores)\n\nFixed in [8350a356b](https://github.com/pannous/warp/commit/8350a356b12476e7a582d46a5c0df2e0014f4038): merge main: docs: roles: agents integrate and commit the user's uncommitted edits instead of leaving them (user) (+3 more)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "null-typed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAKq7c",
+  "title": "Null-typed list concatenation errors",
+  "updated": "2026-10-12T13:58:43Z",
+  "key": "null-typed",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T13:58:43Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWcT0",
+   "title": "Null-typed list concatenation errors",
+   "body": "Original title: list side findings (runtime-speed): ys = []; c = xs + ys errors 'ys may be ø (null)'; xs.concat(xs) is undefined\n\nFixed in [888b7669e](https://github.com/pannous/warp/commit/888b7669e5f44591741db5915784d39cc6f4d4e4): fix: xs + ys with ys = [] concatenates the empty list instead of refusing ys as maybe ø; concat(xs, ys) in lib/list.warp (card null-typed)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "flaky-tests": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAKtXA",
+  "title": "Flaky tests hitting external hosts",
+  "updated": "2026-10-12T12:29:21Z",
+  "key": "flaky-tests",
+  "agent": "warp-flaky-tests",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T12:29:21Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWcyQ",
+   "title": "Flaky tests hitting external hosts",
+   "body": "Original title: network-test-flakes: gate tests that reach external hosts time out at 10 s now and then (2026-10-12: test_web::test_fetch on pannous.com, test_std_net post tests on httpbin.org, the servers answered right after); serve them from a local tiny_http server in the test, or retry once\n\nFixed in [5ec0fde76](https://github.com/pannous/warp/commit/5ec0fde76764e58f396a022e98aaa50ac14c7474): fix: the echo server's thread gives a text, not a Node (not Send): the native test build failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "self-text-index": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAK0aM",
+  "title": "O(1) text indexing while scanning",
+  "updated": "2026-10-12T12:47:43Z",
+  "key": "self-text-index",
+  "agent": "warp-perf",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T12:47:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWnnlSQ",
+   "title": "O(1) text indexing while scanning",
+   "body": "text[i] costs O(n): lexing 8 KB char by char takes 0.69 s, 16 KB takes 2.6 s, and 35 KB runs out of fuel (probes/self_hosting/index_cost.warp, scan_speed.warp). A lexer in warp needs O(1) indexing and slicing, e.g. a byte or char cursor. Step of notes/self_hosting.md.\n\nFixed in [b52d02be5](https://github.com/pannous/warp/commit/b52d02be5b6817671cd7d3d8210e2430b6051cba): feature(minor): text[i] in a scan takes constant time: two text cursors, and a look back by the ASCII bytes before one",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "self-node-api": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAK0hg",
+  "title": "Node API for data values",
+  "updated": "2026-10-12T13:35:55Z",
+  "key": "self-node-api",
+  "agent": "warp-perf",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T13:35:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWnnreA",
+   "title": "Node API for data values",
+   "body": "From warp, read a data node's kind, key name and value, a call's head and children and its bracket, and build symbols, keys and lists. Today p.name, kind(p), c[0] and symbol(\"x\") fail (probes/self_hosting/node_access.warp). Step of notes/self_hosting.md.\n\nFixed in [aea8f35b0](https://github.com/pannous/warp/commit/aea8f35b06ea96e3f8a1e70984f2bdafc16daa15): Merge remote-tracking branch 'origin/main' into self-node-api",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "routes-serve": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhALk58",
+  "title": "Routes-only serve warns about page",
+  "updated": "2026-10-12T13:36:00Z",
+  "key": "routes-serve",
+  "agent": "warp-flaky-tests",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T13:36:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWod9Dg",
+   "title": "Routes-only serve warns about page",
+   "body": "Original title: warp serve of a routes-only file (post \"/echo\" { request.headers }) warns 'serves no page: nothing to compile: undefined function: post (… write use net)': the page compile reads the route as net's post; a server without a page should not warn\n\nFixed in [0d5d96ad6](https://github.com/pannous/warp/commit/0d5d96ad6b39cbb1f14714ff72a7d583880e8a74): fix: warp serve of a lone route (post \"/echo\" {…}) no longer warns 'undefined function: post': the page build drops a single serving statement as it drops several",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "match-construction": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAL4qQ",
+  "title": "Match on a construction fails to parse",
+  "updated": "2026-10-12T13:58:41Z",
+  "key": "match-construction",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T13:58:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWoybIQ",
+   "title": "Match on a construction fails to parse",
+   "body": "Original title: match on a construction: match Point(3, 4) { Point{x, y} => x } gives 'Point takes 2 fields, got 1' (a variable subject works)\n\nFixed in [f005c9c75](https://github.com/pannous/warp/commit/f005c9c758c35721cd80b1e7f780a9b85fc627de): fix: match f(3, 4) {…} and match Point(3, 4) {…}: the block after a call subject holds the cases, no definition body",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
  }
 }
