@@ -140,14 +140,15 @@ x² = square x
 ```
 
 Note that suffix operators correspond to (suffix) language concious functions:
+```text
 x² = x squared
-
 ```
+
 squared is recognized as grammatical form of the 'square' function.
 
 This simple pattern to allow adding `-d` or `-ed` holds for all functions:
-```
 
+```text
 verb x == x verbed
 ```
 

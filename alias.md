@@ -74,7 +74,8 @@ Ugly workaround: `(export "_alias_log₁₀__log10")`
 
 when to warn developers about the standard form and when not:
 
-```"⚠️ log₁₀ is alias of log10 :
+```text
+"⚠️ log₁₀ is alias of log10 :
 1. convert this log₁₀ to log10
 2. convert all  log₁₀ to log10
 3. convert this log10 to log₁₀
@@ -83,4 +84,5 @@ when to warn developers about the standard form and when not:
 6. ignore all alias warnings for log₁₀
 Your choice will be stored in alias-preferences.wasp and can be edited any time. 
 Your preferences it will still be normed to the Angle default standard alias when using git.
-"```
+"
+```

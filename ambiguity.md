@@ -144,6 +144,7 @@ Broadcasting applies to functions but not to basic operators:
 [1,2,3]+4 == [1,2,3,4]
 [1,2,3]>>1 == [2, 3]
 [1,2,3]++ == [2, 3]
+```
 
 ### operators √ ^
 

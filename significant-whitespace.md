@@ -27,8 +27,8 @@ x, (y == a) , b
 
 The last reading is sometimes the desired one, e.g. in argument lists
 
+```text
 x, y as point == x, (y as point) or x, y as point == (x, y) as point == point(x,y)
-
 ```
 
 Since these are border cases there is a compiler pragma/directive/flag to switch to each desired behavior on demand  
