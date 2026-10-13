@@ -120,6 +120,22 @@ pattern Adult = {age: >= 18}
 {age: 20} is Adult   // yes
 ```
 
+## In parameters
+
+A parameter can be a pattern; its names take the parts of the argument:
+
+```warp
+add_pair([a, b]) := a + b
+add_pair([3, 4])          // 7
+first_of([a, ...rest]) := a
+class Point{x:int; y:int}
+total(Point{x, y}) := x + y
+total(Point(2, 5))        // 7
+```
+
+An argument of another shape is the error "no case for …". *Planned:* map patterns, `greet({name}) := …`
+(card param-map-pattern).
+
 ## Not by definitions
 
 A function is defined once. A second definition of the same shape is the error "fib is defined twice", whose fix

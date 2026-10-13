@@ -25,6 +25,18 @@ default, an object whose `:` entries are uncharged, or a [[block]] of statements
 A program is code; data is marked: `data [cube 3]` keeps the list unevaluated, and a word on its own is a [[symbol]]
 (`colors = [red green blue]`). `!` on data runs it as code, with a warning.
 
+`parse` turns a text into such data, the same Node that `data (…)` gives, and the [[node]] words read it:
+
+```warp
+x = parse("n * 1")
+x == data(n * 1)   // yes
+x.op               // *
+```
+
+A text known at compile time is parsed then; any other text at run time (the host word `parse_code`), and a text that
+does not parse is an Error that `try` catches: `try parse(t) else "bad"`. For a constant text that does not parse,
+the whole program fails instead (card parse-error-try).
+
 ## Significant colon
 
 There is a subtle difference between  

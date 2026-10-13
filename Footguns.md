@@ -229,11 +229,11 @@ Warp: `not 1==2` → `true`, also `!1==1` → `false`: `not` binds weaker than c
 
 ### `&` and `|` vs comparison
 **C**: `3 & 4 == 4` → *1* (`3 & (4==4)`); **Python**: *False* (`(3&4)==4`)  
-Warp: `&` and `|` stay the logical `and`/`or` ([wiki/&.md](wiki/&.md)), and a symbol form next to an ungrouped comparison is
+Warp: `&` and `|` are the logical `and`/`or` of truth values and combine the bits of whole numbers ([wiki/&.md](wiki/&.md)), and a symbol form next to an ungrouped comparison is
 an error, neither C's nor Python's reading is picked silently: `3 & 4 == 4` → ``ambiguous: `&` mixed with a comparison …; fix: 3 & (4 == 4)
 or (3 & 4) == 4``, also `1==1 | 2==3`. Grouped `(1==1) | (2==3)` and the word forms `1==1 and 2==2`, `1==2 or 2==2` → `true`.
 (`test_logic_binds_weaker_than_comparison`, `test_symbolic_logic_next_to_comparison_needs_grouping`)  
-Decision: diagnostic for the ungrouped mix, `&` stays logical and (alternatives: `&` logical and weaker than `==`, answer `true` silently
+Decision: diagnostic for the ungrouped mix (since operator-shall, 2026-10-13, `&` of whole numbers is bitwise; alternatives then: `&` logical and weaker than `==`, answer `true` silently
 as in C; `&` bitwise and tighter than `==`, answer `false` as in Python, breaks wiki/&.md and `square & print` composition).
 
 ### Chained comparison

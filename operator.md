@@ -61,10 +61,20 @@ List of operators and their variants (see aliases.wasp):
 
 ### Caution: ^ in [[Angle]] is power “to the”, xor is ^| ⊻
 
-### & and | are logical
+### & and |
 
-`&` is the logical and, `|` the logical or (and alternatives in a match arm). Bits combine with `bit_and`, `bit_or`
-(`use math`); `n & 127`, a mask beside `&`, hints "prefer bit_and(n, 127)".
+Of two whole numbers, `&` and `|` combine the bits; of truth values they are the logical and and or:
+
+```warp
+12 & 10       // 8
+12 | 10       // 14
+yes & no      // no, with the hint "prefer and over &"
+12 and 10     // 10
+```
+
+`and`, `or`, `&&` and `||` stay logical on numbers. As an `if` or `while` condition the bits warn, since `if 8 & 4`
+is false: write `8 and 4` for the logical and, or `(8 & 4) != 0` for the bits. In a match arm `|` separates
+alternatives, and between a value and a function it is the [[pipe]].
 
 Keywords that resolve to operators depending on context:
 
