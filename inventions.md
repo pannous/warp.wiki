@@ -7,7 +7,7 @@ Those [adoptions](features) include **it** keyword in closures, multiple dispatc
 Merge the concept of type and variable (name) in simple functions:
 
 ```text
-# not yet: English definitions (To …:)
+# not yet: English definitions (To …:) (card capital-to-phrase)
 To assign a photo to a contact:
 contact.image = photo
 ```
@@ -59,14 +59,14 @@ Number {
 In contemporary dynamic programming languages there is often uncertainty what exactly a for loop iterates over:  
 `for(x in y)` or `for(x of y)` can mean:  
 ```text
-# not yet: for over a map
+# not yet: for over a map (card map-pair-iteration)
 for key in map: print it
 for key, value in map: print key 
 for pair in map: print pair.key 
 ```
 Thus in angle loop iteration takes type hints:
 ```text
-# not yet: for each byte/char and polymorphic each
+# not yet: for each byte/char and polymorphic each (card each-byte-in-text)
 for each byte in "Hello" : print byte
 for each char in "你好" : print char
 for codepoint1 in "你好" : print it
@@ -104,14 +104,14 @@ Instead of throwing a compile error when faced with ambiguities, the compiler si
 ### To keyword
 '**to**' keyword to define verb functions
 ```text
-# not yet: English definitions (To …:)
+# not yet: English definitions (To …:) (card capital-to-phrase)
 To square a number: return it times it
 ```
 
 
 ### Code completion on dispatch methods
 ```text
-# not yet: English definitions and tab completion
+# not yet: English definitions and tab completion (card capital-to-phrase)
 To square a number: return it times it
 
 3.squ<tab>
@@ -162,7 +162,7 @@ Color#1 is red
 [[Gap filling]] :
 Use local variables as missing arguments to functions
 ```text
-# not yet: parameters fed from same-named locals
+# not yet: parameters fed from same-named locals (card gap-feeding)
 f(x):=x*x
 x=7;f() # 7
 ```
@@ -170,7 +170,7 @@ x=7;f() # 7
 ### Gap Feeding
 Gap Feeding of missing arguments with locals in [[function]] [[call]]s
 ```text
-# not yet: parameters fed from same-named locals
+# not yet: parameters fed from same-named locals (card gap-feeding)
 to integrate a function from a to b ...
 from = 1
 to = 2
@@ -193,7 +193,7 @@ peter's friend == friend of peter == peter[friend]
 ### universal broadcasting
 All functions are automatically broadcasting on lists and pair values:
 ```text
-# not yet: run `…` shell commands
+# not yet: run `…` shell commands (card shell-backtick-run)
 square number=number*number
 square [1 2 3] == [1 4 9]
 
@@ -204,7 +204,7 @@ delete files in ls /   # 🧐
 ```
 Use [[all]]all keyword and polymorphism if fine-grained behavior is required:
 ```text
-# not yet: printf
+# not yet: printf (card print-list-dispatch)
 print numbers = print "one at a time please"
 print number  = printf("%d",d)
 

@@ -215,7 +215,7 @@ Warp: `if "0" {1} else {2}` → `1`; only the number `0` is falsy: `if 0 {1} els
 
 ### Undefined variables
 **JavaScript**: `a + 1` → *NaN*; `a = 1` in sloppy mode silently creates a global; **Perl/PHP**: *0*/warning  
-Warp: `a+1` → compile error `Undefined variable: a`. (`test_undefined_variable_is_an_error`; the error is a panic, not yet a structured diagnostic)
+Warp: `a+1` → compile error `Undefined variable: a`. (`test_undefined_variable_is_an_error`; an Error value with its line and column)
 
 ### Unary minus and power
 **Excel, bash**: `=-2^2` → *4*  
@@ -407,7 +407,7 @@ Warp before: `"5"+3` → `56`, `"5"*3` → `159`, `"a"+1` → `98`, `3 + "4"` �
 Warp: all of them → `Error('type error: codepoint + int: no implicit conversion, convert explicitly, e.g. int("5") + 3')`
 ([DESIGN.md → Dangerous implicitness](DESIGN.md#dangerous-implicitness)); `int("5") + 3` → `8`. Arithmetic on a text,
 character or list operand is a compile-time type error (`arithmetic_kind` → `Kind::Error`), reported before the module runs.
-Not yet: no source span; text concatenation (`"a" + "b"`) is not implemented, so it is a type error too.
+Not yet: no source span. Two texts concatenate: `"a" + "b"` is `"ab"`.
 (`test_text_plus_number_is_a_type_error`)
 
 ### Lists and arithmetic
@@ -433,7 +433,7 @@ Warp: `2`; `x#i op= v` is `x#i = x#i op v` with the same value semantics as `x#i
 Warp before: `const x=5;x=6;x` → `6`.
 Warp: `Error('x is const, cannot assign it again: x=6 at 1:11; fix: use a new name instead of x, or declare it without const')`,
 also for `x+=1`, `x++` and element assignment `a#1=3`; the check runs before emission (`check_constants`), then `const x=v`
-lowers to `x=v`. Not yet: `::=` does not parse (`Unexpected character '='`), and a const is not scoped (a function
+lowers to `x=v`. Not yet: `::=` does not parse (card constant-define-operator), and a const is not scoped (a function
 parameter of the same name is not reassigned, so no false positives, but no shadowing rules either).
 (`test_const_is_single_assignment`)
 
@@ -441,8 +441,7 @@ parameter of the same name is not reassigned, so no false positives, but no shad
 Warp before: `pixel=(1 2);pixel.add(5);pixel` → `(1 2)` (the call was evaluated and dropped), `a=();a.add(1);a` → compiler panic
 `Cannot extract numeric value from ø`, `[4]#1` → trap (a one-element `[…]` was emitted as its element).
 Warp: `x.add(v)` (also `append`, `push`) on a variable is sugar for `x = x + [v]`, so `pixel` → `(1 2 5)` and an alias keeps
-its value; `[4]` stays a list. Not yet: `()` parses as ø, so `a=();a.add(1)` is now the null-use diagnostic
-`a may be ø (null) in a.(add 1)` instead of a panic; making `()` the empty list is the null/truthiness owners' call.
+its value; `[4]` stays a list, and `a=();a.add(1)` gives `[1]`.
 (`test_append_method_rebinds_the_list`)
 
 ### Data races
@@ -558,7 +557,7 @@ by tests/test_parser.rs; (b) would make `()` and `ø` two empty values with diff
 ("one keyword always captures all destitute cases", wiki/null.md). Other member access on ø (`x.size`) still needs a check.
 Decision: `T?` is written as a suffix on the type name (`x:int?`), as in wiki/null.md and Swift/Kotlin (alternatives: `?x:int`
 prefix, `maybe int` keyword; wiki/optional.md lists both as sketches); a plain `T` refuses ø.
-Not yet: `x!` unwrap, typed null (`Person.null`), optional floats read back through the Int path (`x:float?=0.5; x+1`).
+`x!` unwraps and optional floats compute (`x:float?=0.5; x+1` is 1.5). Not yet: typed null `Person.null` (card typed-null).
 
 ### Swallowed errors
 **Go**: `v, _ := f()`; **Java**: `catch (Exception e) {}`; **JS**: unhandled promise rejection → *silent*  
@@ -568,7 +567,7 @@ Warp: law, effect, declared-type and null violations, invalid number text and in
 `1+(a:2)` → `Error('cannot extract a numeric value from a:2 at 1:4')`, with the source position; a failed link or
 instantiation → `Error('could not run the program: …')`, never the parsed program. `x=0.5;x=0` → `0` (was a WASM validation
 error). (`test_compiler_failures_are_error_values`)  
-Not yet: `Undefined variable` is still a panic (pinned by `test_undefined_variable_is_an_error`), runtime traps carry no
+Not yet: runtime traps carry no
 source span (wasm code offsets are not mapped back to source yet), `Result<T, E>` as data
 ([DESIGN.md → The compiler is a query interface](DESIGN.md#the-compiler-is-a-query-interface)).
 ### SQL and shell injection

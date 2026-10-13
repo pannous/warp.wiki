@@ -17,7 +17,7 @@ Semantically optional types (should) always belong to variables or parameters: I
 
 Fields can be made required in function declarations via `with` [[keyword]] or nested [[schemas]]:
 ```text
-# not yet: of … with definitions
+# not yet: of … with definitions (card of-with-definitions)
 age of car with year = car.year
 age of car{year} = car.year
 ```

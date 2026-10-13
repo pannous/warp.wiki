@@ -12,7 +12,7 @@ Where it stands comes from `index_of`, a position counted from 1: `[5 2].index_o
 
 keyword for [[indexing]], deep [[property]] access and as [[function]] [[argument]]
 ```text
-# not yet: print … in cyrillic
+# not yet: print … in cyrillic (card print-in-script)
 print chars in "hello"
 print name in peter{name="James"}
 to print string in cyrillic: map string's chars to cyrillic

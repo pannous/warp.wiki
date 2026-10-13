@@ -66,7 +66,7 @@ let x=2 # error
 Immutable lists are equivalent to **tuples** in other languages and can be defined as such:
 
 ```text
-# not yet: immutable / tuple declarations
+# not yet: immutable / tuple declarations (card immutable-tuple)
 immutable a=(1,2,3)
 const b=(1,2,3)
 tuple c(1,2,3)

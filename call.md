@@ -4,7 +4,7 @@ Function calls in Angle are [[Julia]] style: they belong to all arguments. => sh
 ### Gap Feeding of missing arguments with locals
 
 ```text
-# not yet: parameters fed from same-named locals
+# not yet: parameters fed from same-named locals (card gap-feeding)
 to integrate a function from a to b ...
 from = 1
 to = 2

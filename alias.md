@@ -31,7 +31,7 @@ internal keywords can have aliases too, similar to c's `#define`, but they need 
 same syntax as other aliases:
 
 ```text
-# not yet: alias declarations
+# not yet: alias declarations (card alias-declaration)
 alias u32  => unsigned int
 alias i32u => u32
 ```

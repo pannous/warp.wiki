@@ -37,7 +37,7 @@ Just like in swift [[optional]]s can be unwrapped with tailing `!` which throws 
 ### Errors vs exceptions / signals
 Errors are non throwing value types, exceptions are ... special: they will propagate through the call stack unless they are explicitly caught, unlike in Java and similar languages, the try keyword is not necessary to catch errors, and a catch statement outside a block will catch all exceptions for its declared method:
 ```text
-# not yet: catch blocks
+# not yet: catch blocks (card catch-blocks)
 fun do_dirty_stuff(){
  eat ()
  drink ()

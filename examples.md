@@ -46,7 +46,7 @@ square x:=x*x
 square [1 2 3] == [1 4 9]
 ```
 
-Bare `square 1 2 3` is **not yet** broadcasting (arity error); pass a list. `x²` may need `x*x` depending on input method.
+Bare `square 1 2 3` broadcasts too: `[1 4 9]`. `x²` may need `x*x` depending on input method.
 Behavior can be refined via [[overloading]]
 
 ## folding (left associative)
@@ -54,7 +54,7 @@ Behavior can be refined via [[overloading]]
 sum := fold +; sum [1 2 3]
 ```
 
-`fold +` takes one list argument (result `6`). Bare `sum 1 2 3` is **not yet** an auto-collected fold; keep the definition and call on one evaluation unit (`:`=`…; …`).
+`fold +` takes one list argument (result `6`). Bare `sum 1 2 3` is *planned* as an auto-collected fold (card fold-bare-arguments); keep the definition and call on one evaluation unit (`:`=`…; …`).
 ## similarity operator
 `⅓ ≈ .33333`
 

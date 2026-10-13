@@ -43,7 +43,7 @@ higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
 # custom enclosures
 Utf has a variety of enclosures, angle supports them out of the box. 
 ```text
-# not yet / partial: many Unicode enclosures still fail under warp eval (e.g. ﴾ ﴿)
+# not yet / partial: many Unicode enclosures still fail under warp eval (e.g. ﴾ ﴿) (card unicode-enclosures)
 () ﴾ ﴿ ﹙﹚（ ） ⁽ ⁾  ⸨ ⸩
 {} ﹛﹜｛｝    ﹝﹞〔〕〘〙  
 [] 〚〛〖〗【】『』「」｢｣ ⁅⁆
@@ -218,7 +218,7 @@ person{
 ```
 
 ```text
-# not yet in this field position under warp eval: fixed-length typed field
+# not yet: bare field names next to a fixed-length typed field (card bare-field-names)
 person{
     numbers
     addresses
@@ -228,7 +228,7 @@ person{
 
 Speakable syntax for list initialization:
 ```text
-# not yet: speakable fixed-length list init
+# not yet: speakable fixed-length list init (card list-type-forms)
     id of 8 numbers
     id is 8 numbers
     id as 8 numbers

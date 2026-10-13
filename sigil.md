@@ -32,8 +32,7 @@ or just as
 via universal [[broadcasting]]  
 
 The equivalent keywords for sigil operators have the exact same [[precedence]] associativity etc:
-```text
-# not yet: number words
+```warp
 2+3×4==14
 two plus three times four is fourteen
 ```

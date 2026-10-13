@@ -7,10 +7,10 @@ square [1 2 3] == [1 4 9]
 square [a:1 b:2 c:3] == [a:1 b:4 c:9]
 ```
 
-Bare multi-arg application (`square 1 2 3`) is **not yet** broadcasting — pass a list: `square [1 2 3]`.
+Bare multi-argument application broadcasts: `square 1 2 3` is `square [1 2 3]`.
 
 ```text
-# not yet: shell / path broadcasting
+# not yet: shell / path broadcasting (card shell-backtick-run)
 delete file = run `rm $file.name`
 delete files in ls /
 ```
@@ -30,14 +30,13 @@ The [[all]] keyword takes a [[block]] on the left or right making it a [[functor
 
 Todo: what if the block retuns an iteratable? [[Ambiguity]]?
 
-Again [[broadcasting]] should make the `all` keyword superfluous in many situations. `print characters in "hello"` runs today; prefix `all` does **not yet**:
+Again [[broadcasting]] should make the `all` keyword superfluous in many situations. `print characters in "hello"` and `print all characters in "hello"` both run:
 
 ```wasp
 print characters in "hello"
 ```
 
-```text
-# not yet: all as a functor keyword in this position
+```warp
 print all characters in "hello"
 ```
 
@@ -66,7 +65,7 @@ all [1,2,3]: print it
 ```
 
 ```text
-# not yet: `all numbers > 2` as a filtered iteration
+# not yet: `all numbers > 2` as a filtered iteration (card all-filter-iteration)
 all numbers > 2: print it
 ```
 

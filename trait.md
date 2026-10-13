@@ -44,8 +44,8 @@ compare(a,b) → a == b ? 0 : a > b ? 1 : -1  # => We just need either of these 
 
 ```wasp
 sort ["b" "a"]          // ["a" "b"]
-3 is Comparable          // true
-[1 2] is Comparable      // false
+3 is Comparable          // yes
+[1 2] is Comparable      // no
 ```
 
 ## Conforming
@@ -58,7 +58,7 @@ class person{name age:int}
 compare(a:person, b:person) := a.age - b.age    // negative, 0 or positive ≈ < == >
 people = [person("Ann" 40) person("Bob" 30)]
 youngest = (sort people)#1                      // Bob
-person("Ann" 40) > person("Bob" 30)             // true
+person("Ann" 40) > person("Bob" 30)             // yes
 ```
 
 Equality is field by field unless the type defines `equals`:
@@ -66,7 +66,7 @@ Equality is field by field unless the type defines `equals`:
 ```wasp
 class word{spelling}
 equals(a:word, b:word) := a.spelling.lower == b.spelling.lower
-word("Hi") == word("hi")                         // true
+word("Hi") == word("hi")                         // yes
 ```
 
 Using a value that does not conform is a compile error naming the trait and the definition to write:
@@ -93,7 +93,7 @@ class square{side:int}
 area(s:square) := s.side*s.side
 perimeter(s:square) := 4*s.side
 area(square(3))       // 9
-square(1) is shape    // true
+square(1) is shape    // yes
 ```
 
 Each type defines its own `area`; a call picks the one of its argument's type.

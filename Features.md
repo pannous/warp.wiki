@@ -30,7 +30,7 @@ Julia made the beginning with allowing \alpha in the console (repl), now this ap
 strings:
 
 ```text
-# not yet: \alpha entity names (written \:alpha now)
+# not yet: \alpha entity names (written \:alpha now) (card entity-names)
 \alpha = `4\beta+1`
 α=="4β+1"  #true
 \beta = \{aleph}a
@@ -56,7 +56,7 @@ lets you define **prefix**, **infix** and **suffix** operators with precedence o
 language, without bloating the parts o and compile:
 
 ```text
-# not yet: a declared precedence for the built-in ++
+# not yet: a declared precedence for the built-in ++ (card operator-precedence-declaration)
 prefix operator ++ of a number reference n := increase n by one 
 operator ++ has precedence above operator *
 
@@ -69,7 +69,7 @@ One experimental feature (which may rose eyebrows and needs further investigatio
 arguments:
 
 ```text
-# not yet: add as a function word
+# not yet: add as a function word (card add-word-positions)
 add 1 2
 1 add 2
 1 2 add

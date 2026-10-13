@@ -18,7 +18,7 @@ they can naturally be accessed by it.a (==4) and it.b.a (==5)
 
 sub scopes have access to parent variables:
 ```text
-# not yet: it.b.a of the block above
+# not yet: it.b.a of the block above (card it-last-result)
 {
  c:4
  b:{a:c}
@@ -49,8 +49,7 @@ sometimes it is desirable to access variables which are not directly in the pare
 }
 ```
 color:red is unambivalent if there are no other occurrences of red, however it might be necessary to specify the exact reference via path or making it global via ID. [[todo]] Each subpath acts as a pattern for the current scope: 
-```text
-# not yet: colors.red inside the same block (works at top level)
+```warp
 {
  colors:{red:(1 0 0) green:(0 1 0)}
  circle:{radius:5 color: colors.red}

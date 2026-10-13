@@ -98,7 +98,7 @@ The `go` keyword implicitly creates [[signal]] handlers which can be listened to
 English handlers that name the callee (`once the download finishes`) are **not yet** wired without a prior `go download(...)` bound to a job; use `once job finishes:` / `on job.stop:` on a task value (see examples above):
 
 ```text
-# not yet: bare verb / English task name without an in-scope job
+# not yet: bare verb / English task name without an in-scope job (card once-english-task)
 once the download finishes:  print "done!"
 once the download pauses:  print "holup!"
 on download.stop : print "cancelled"

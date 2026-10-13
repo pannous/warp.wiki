@@ -8,7 +8,7 @@ ctx.line_to(offset_x, offset_y);
 ```
 can be beautified in angle as  
 ```text
-# not yet: with … do blocks
+# not yet: with … do blocks (card with-do-block)
 with context do 
   stroke
   begin path
