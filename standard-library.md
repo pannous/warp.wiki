@@ -65,9 +65,11 @@ The standard library module regex (notes/stdlib.md section 7): `use regex`, thro
 
 ## file
 
-The standard library module file (notes/stdlib.md section 7): `use file`, or a file URL in the program (P183). read, write and exists are prelude words (P171), the rest needs the module; append is written file.append(path, text). They call the adapter std_io: the file system natively, the page's in-memory files in the browser
+The standard library module file (notes/stdlib.md section 7): `use file`, or a file URL in the program (P183). read, write, exists, write_bytes and read_bytes are prelude words (P171), the rest needs the module; append is written file.append(path, text). They call the adapter std_io: the file system natively, the page's in-memory files in the browser
 
 - `write(path:any, text:any)`
+- `write_bytes(path:any, bytes:any)`: a file's bytes as a list of ints 0 to 255 (a .wasm a warp-written emitter writes)
+- `read_bytes(path:any)`
 - `append_file(path:any, text:any)`
 - `exists(path:any)`
 - `list_files(folder:any)`
@@ -131,6 +133,7 @@ The standard library module list (notes/stdlib.md): standard functions of every 
 - `fill(n, value)`: n copies of value: fill(3, 0) is [0 0 0]
 - `minmax(xs)`: [smallest, greatest]
 - `extend(xs, ys)`: Python's list methods (card python-stdlib): extend appends each of ys in place, index is the position from 0
+- `concat(xs, ys)`: JavaScript's concat: a new list of xs then ys
 - `index(xs, x)`
 
 ## math
@@ -159,7 +162,7 @@ The standard library module math (notes/stdlib.md): `use math`, together with th
 - `prime_factors(n)`
 - `to_base(n, base)`: the digits of n in a base up to 36: to_base(255, 16) is "ff"
 - `bit_count(n)`: the one bits of whole numbers ≥ 0 (`&` and `|` are logical, `xor` is bitwise already): bit_count(6) is 2
-- `bit_and(a, b)`
+- `bit_and(a, b)`: two's-complement bits of any whole numbers, by a + b = (a xor b) + 2 * bit_and(a, b): bit_and(-129, 127) is 127
 - `bit_or(a, b)`
 - `from_base(t, base)`
 - `square(x)`: P169/P191: descriptive names; they forward to the C library (use cmath) until warp has its own implementations.
@@ -305,6 +308,10 @@ The standard library module draw (notes/stdlib.md, card drawing-words): `use dra
 - `rgb(r, g, b)`: r, g, b from 0 to 255
 - `with_alpha(color, alpha)`: alpha from 0 (invisible) to 1 (opaque)
 - `alpha_of(color)`
+- `clear_shape`: what draw_shape's kind says (src/gpu_canvas.rs)
+- `rect_shape`
+- `circle_shape`
+- `pixels_for(width, height)`: the pixels the canvas keeps here: none when they are on the GPU
 - `channel_mix(color, under, a, place)`: one channel (its place 65536, 256 or 1) of color over under, by alpha a from 0 to 255
 
 ## markup
@@ -316,11 +323,15 @@ The standard library module markup (card web-ssr, notes/web_framework.md "Built 
 - `html_void_elements`: elements without content or closing tag
 - `html_attributes`
 - `html_boolean_attributes`: attributes that are present or absent: `checked: done`
-- `html_unitless_properties`: CSS properties whose number has no unit; any other number is pixels
+- `html_meta_attributes`: CSS properties whose number has no unit; any other number is pixels
+- `html_unitless_properties`
 - `to_html(value:any)`
-- `html_render(value:any, scope:any)`: `scope`: the component whose elements a style sheet styles (data-warp-scope, card web-scoped)
+- `html_render(value:any, scope:any, chosen:any)`: `scope`: the component whose elements a style sheet styles (data-warp-scope, card web-scoped); `chosen`: the value
 - `html_is_element(value:any)`
-- `html_element(tag:any, content:any, scope:any)`
+- `html_element(tag:any, content:any, scope:any, chosen:any)`
+- `html_is_page_fact(item:any)`: `html{ title: "Shop" description: "…" meta: { author: "Ann" } }`: facts about the page, for its head (card html-meta)
+- `html_page_fact(name:any, value:any)`
+- `html_names_any(value:any, names:any)`: does a block of pairs name any of `names`
 - `html_items(content:any)`: the items of an element's block, or its one item; a line of pairs (`form{ method:"post" action:"/t"` before more
 - `html_is_group(value:any)`: a block `{…}` or a list `[…]`: at run time a block is a map, no list (card inside-function)
 - `html_is_attribute(item:any, tag:any)`: `class:"box"` inside an element: an attribute when its name is one and its value plain (or inline CSS for style)
@@ -333,12 +344,17 @@ The standard library module markup (card web-ssr, notes/web_framework.md "Built 
 - `html_css_value(property:any, value:any)`: a number in pixels unless the property has no unit
 - `html_style_rule(rule:any, scope:any)`: `style{ ".card": { padding: 8 } }`: a rule `selector { declarations }`; a text is CSS as written
 - `html_scoped(selectors:any, scope:any)`: `h2, p` in the component Card: `[data-warp-scope="Card"] h2, [data-warp-scope="Card"] p`
-- `html_kebab(name:any)`
+- `html_kebab(name:any)`: CSS names are ASCII: lowered by hand, so a page carries no Unicode case table (card web-bundle-growth)
 - `html_attribute_value(value:any)`: `class:['btn' 'btn-info']` is the attribute `btn btn-info`
 - `html_plain(value:any)`: a value as the text it shows: a text without quotes, anything else as warp writes it
 - `html_is_true(value:any)`
 - `html_escaped(text:any)`
 - `html_tag(name:any)`: `js{…}` is the element script
+- `html_element_at(value:any, path:any)`: The playground reads a component's holes from the page's rendering (card web-fine-components,
+- `html_text_at(value:any, path:any, after:any)`
+- `html_child_elements(element:any)`
+- `html_child_items(element:any)`: an element's items that are no attributes
+- `html_elements_in(item:any)`: the elements an item shows: itself, or those of a group
 
 ## router
 
@@ -356,8 +372,9 @@ The standard library module router (card web-router, notes/web_framework.md "Rou
 
 ## wagi
 
-The standard library module wagi (card fermyon-hosting, notes/hosting.md "Fermyon"): `warp build --wagi` makes a program's routes answer one request the WAGI way (Spin's wagi executor, Akamai Functions): the request comes in the environment (REQUEST_METHOD, PATH_INFO, QUERY_STRING), the answer goes CGI-style to stdout: headers, a blank line, the body. A text answers as text, anything else as JSON, as `warp serve` answers (src/web_server.rs Answer::of). Not yet: request bodies (stdin), percent-decoded query values.
+The standard library module wagi (card fermyon-hosting, notes/hosting.md "Fermyon"): `warp build --wagi` makes a program's routes answer one request the WAGI way (Spin's wagi executor, Akamai Functions): the request comes in the environment (REQUEST_METHOD, PATH_INFO, QUERY_STRING), the answer goes CGI-style to stdout: headers, a blank line, the body. A text answers as text, anything else as JSON, as `warp serve` answers (src/web_server.rs Answer::of). A route's `status 418` and `header "name" "value"` (card wagi-build, lowering/serve.rs with_answer_headers) are wagi_header calls: the answer carries them. Not yet: request bodies (stdin), percent-decoded query values.
 
+- `wagi_header(name:any, value:any)`
 - `wagi_variable(name:any)`
 - `wagi_query(query:any)`
 - `wagi_request()`
@@ -366,7 +383,7 @@ The standard library module wagi (card fermyon-hosting, notes/hosting.md "Fermyo
 - `wagi_json_fields(value:any)`
 - `wagi_json(value:any)`
 - `wagi_reply(status:any, content_type:any, body:any)`
-- `wagi_answer(value:any)`
+- `wagi_answer(value:any)`: the route's value with the status and headers it set
 - `wagi_failed(message:any)`: lowering/serve.rs page·submitted throws "no route answers …" for a request no route takes
 
 ## i18n
@@ -451,7 +468,9 @@ The standard library module sound (card basic-sound): `play 440Hz for 0.5s`, `pl
 - `pitches_of(x)`: a frequency, or a list of them sounding together (a chord)
 - `play_file(path)`: a music file in the background (wav, mp3, ogg, flac, aiff, m4a): play "song.mp3"; stop_sound stops it
 - `stop_sound(handle = 0)`: play gives the sound's handle: h = play C4 for 2s; stop_sound(h) stops that one alone, stop_sound (handle 0) all
-- `sound_queued()`: play returns at once, its sound queued behind those before it: sound_queued() is how many seconds its voice still sounds,
+- `fade_sound(handle, gain, seconds = 0.05)`: a playing sound's gain ramps to gain (1 as played, 0 silent) over the seconds, sample by sample: h = play C4 for 4s;
+- `play_signal(signal, seconds)`: a signal computed while it plays (card real-time): hum(t) := 0.3 * sin(2 * pi * 220 * t); play hum for 2s (or
+- `sound_queued()`: block-wise: hum(block, t) := for i in 1 to #block { block#i = 0.3 * sin(2 * pi * 220 * (t + (i - 1) / sample_rate)) };
 - `wait_sound()`
 - `render_sound(path)`: the sounds since the last render (or the start) one after another in one WAV file, offline (also without speakers):
 - `sound_at(seconds)`: `at 2 beats play C4`, `at 1 bar { … }` (card sample-accurate): the statement's sounds start that many seconds after
