@@ -28,6 +28,10 @@ A name without a local module (`name.wasp` in `.`, `include`, `lib`, `src`, …)
 package: `use uniscript` fetches its git repository into `packages/uniscript` once and loads its `uniscript.wasp`.
 On the command line it is the same program: `warp use uniscript`.
 
+## Rust crates
+
+`use cargo regex` uses a crate from crates.io: its functions are called as `regex.escape("a.b")` ([[cargo]]).
+
 ## versions
 
 ```text
