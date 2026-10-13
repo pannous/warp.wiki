@@ -16,15 +16,14 @@ end
 ```
 This is clearly unidiomatic and should be written as
 ```warp
-foo of int = it + it
-foo of text = its length
+foo(x:int) := x + x
+foo(x:text) := x.length
 foo(3)       # 6
 foo("abc")   # 3
 ```
-Each line adds a variant of `foo`; a call picks the one its argument's type fits. The written form
-`foo(x:int) := x + x` does the same.
+Each line adds a variant of `foo`; a call picks the one its argument's type fits.
 
-`foo of any = 1` is the variant for every other value, and so is an untyped `foo(x) := 1` next to typed variants:
+An untyped `foo(x) := 1` next to typed variants is the variant for every other value:
 `foo("abc")` takes the text variant, `foo(2.5)` the fallback.
 
 Functions dispatch on the classes of their arguments ([[function#Methods]]): `sort(d:Deck)` and `sort` of lists are one function,
