@@ -31760,5 +31760,1577 @@
    "type": "DraftIssue"
   },
   "left_board": "2026-10-13"
+ },
+ "advise-fix": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3NTU",
+  "title": "Advise lacks a fix button",
+  "updated": "2026-10-10T17:22:52Z",
+  "key": "advise-fix",
+  "agent": "warp-fixer",
+  "try": "https://warp.pannous.com: run x=1; inc:={x=x+1}; do inc; x — the hint 'prefer global x' has the button 'I meant: global x =', which makes main's x=1 global and the result 2",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T17:22:51Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLViFs",
+   "title": "Advise lacks a fix button",
+   "body": "Original title: advise-fix: normalize::advise offers no \"I meant\" fix (rewrites=false), though notes/agents/common.md promised one for aliases; give advise (and diagnostic::advise_once) a fix button when the preferred text can replace something, e.g. a fix with its own position (fixits.rs at)\n\nFixed in [a93ae18d4](https://github.com/pannous/warp/commit/a93ae18d48e73d16f4a35ee628124d3cb9ceeb33): feature(minor): advice offers its \"I meant\" fix when it names one: global x=1 at main's assignment for a block's assignment, (a<b) |> f for a<b then f (was a<b |> f, which pipes b alone), #id for $id, the CSS form of a transition (card advise-fix)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "words-banana": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3O4M",
+  "title": "Explain sort with it.length in docs",
+  "updated": "2026-10-10T20:27:09Z",
+  "key": "words-banana",
+  "agent": "warp-lists",
+  "try": "Playground guide, Lists section: the new sort-by-key snippet; or /Users/me/dev/bin/warp 'sort([\"banana\" \"fig\" \"apple\" \"kiwi\"], {it.length})' gives [\"fig\" \"kiwi\" \"apple\" \"banana\"]; wiki lambda.md explains key vs comparison",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T20:27:08Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLViIY",
+   "title": "Explain sort with it.length in docs",
+   "body": "Original title: words = [\"banana\" \"fig\" \"apple\" \"kiwi\" \"plum\"]; sort(words, {it.length})  how does this black magic work, or is it an   accident? Promote in the documentation of sort.\n\nFixed in [3fbaa7922](https://github.com/pannous/warp/commit/3fbaa7922827da98f13e500b85c3cf25a209ccf0): docs: guide shows sort by a key: sort(words, {it.length}) orders by length (card words-banana)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "pipe-applied": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3Uko",
+  "title": "Pipe composition applied to argument misparses",
+  "updated": "2026-10-10T17:33:03Z",
+  "key": "pipe-applied",
+  "agent": "warp-functions",
+  "try": "/Users/me/dev/bin/warp 'sum|print 1 2 3'   # prints 6",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T17:33:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLViX4",
+   "title": "Pipe composition applied to argument misparses",
+   "body": "Original title: pipe-applied: wiki/pipe.md `f|g x` := g(f(x)): `sum|print 1 2 3` reads as sum | print(1 2 3) and hints 'prefer or over |'; a composition followed by its argument should call it (pipe-compose made `(sum|print)(x)` and `h := sum|print; h x` work)\n\nFixed in [be40bbcf8](https://github.com/pannous/warp/commit/be40bbcf890e8c9379ef2434527f5cbb3bdfd341): fix: a pipe composition takes the argument after it, sum|print 1 2 3 prints 6 (wiki f|g x := g(f(x)), card pipe-applied)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "sqrt-float": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3WqY",
+  "title": "sqrt of float argument should give float",
+  "updated": "2026-10-10T21:29:46Z",
+  "key": "sqrt-float",
+  "agent": "warp-numbers",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T21:07:15Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVia8",
+   "title": "sqrt of float argument should give float",
+   "body": "Original title: sqrt-float-arg: under exact-default (decimals are floats) sqrt(2.0) must give the float 1.4142135623730951; today it prints √2 like sqrt(2). Exactness follows the argument: sqrt(2) stays exact √2 (user 2026-10-10)\n\nFixed in [39ca36fb5](https://github.com/pannous/warp/commit/39ca36fb5e527ff0891d00322c65a519716ac15e): test: a decimal makes float arithmetic: the sum of 1./x^2 is a float, sqrt(2.0) the float root (cards implicit-float, sqrt-float, already working on main under exact-default)\n\nObsolete by exact-decimals (user 2026-10-10): sqrt(2.0) stays the exact √2 like sqrt(2); a value turns float only when it flows into a float path. Don't implement the float result.\n\nObsolete (user 2026-10-10, exact-decimals): sqrt(2.0) stays the exact √2 like sqrt(2). 39ca36fb5 only added tests; test_float_exact_context.rs a_decimal_makes_float_arithmetic pins sqrt(2.0) as a float and changes with card decimals-exact (warp-perf).",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "tests-queue": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3aLs",
+  "title": "Add hard time limit to test binaries",
+  "updated": "2026-10-10T18:10:58Z",
+  "key": "tests-queue",
+  "agent": "warp-llm",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T18:10:58Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVifU",
+   "title": "Add hard time limit to test binaries",
+   "body": "Original title: tests/queue.sh: hard time limit per test binary, killed run fails loudly naming the binary (batch 137 hung 294 s on finger_paint.warp)\n\nFixed in [03c9079bb](https://github.com/pannous/warp/commit/03c9079bbaf99a2090e7cbc53c5c3fc4ae3b841b): feature(minor): tests/queue.sh kills a test binary over a time limit, naming it and what it waited for",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "integrator-watchdog": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3aUk",
+  "title": "Watchdog for stalled Integrator batches",
+  "updated": "2026-10-10T17:27:49Z",
+  "key": "integrator-watchdog",
+  "agent": "warp-llm",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T17:27:49Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVifc",
+   "title": "Watchdog for stalled Integrator batches",
+   "body": "Original title: Integrator watchdog: cron (like urgent-card-watch) messages warp-supervisor when a batch makes no progress for too long; today a stalled Integrator goes unnoticed\n\nDone in ~/dev/bin (no remote): ~/dev/bin/integrator-watch, cron every 10 min (log ~/.companion/logs/integrator-watch.log). Stall = unpushed merges in the integrate worktree, nothing changed for 45 min, no young test run of it; one tmux message to warp-supervisor per stalled tip.\n\nFixed in 08e5702 (repo ~/dev/bin, which has no remote)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "completion-must": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3dUU",
+  "title": "\"Completion must be acceptable with enter",
+  "updated": "2026-10-10T19:29:21Z",
+  "key": "completion-must",
+  "agent": "warp-web",
+  "try": "playground: type pri, the list opens, Enter takes print; after a whole word (print) Enter is a new line",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:29:21Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVilk",
+   "title": "\"Completion must be acceptable with enter",
+   "body": "Fixed in [a309955c5](https://github.com/pannous/warp/commit/a309955c5677564afd8f31f1dec9a85fe78afe98): fix: test_completion_words compiles: the comment no longer swallows the assert's closing bracket; its constant at the top",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "crashes-broken": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3hk8",
+  "title": "print_version crashes on closed stderr",
+  "updated": "2026-10-10T20:26:06Z",
+  "key": "crashes-broken",
+  "agent": "warp-llm",
+  "try": "warp eval 42 | head -0; echo $?  (prints 141, no panic or crash card)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:48:12Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVirE",
+   "title": "print_version crashes on closed stderr",
+   "body": "Original title: crash in print_version at src/main.rs:435:5: failed printing to stderr: Broken pipe (os error 32)\n\nFiled by warp's panic hook (src/crash_card.rs).\n\n`/Users/me/dev/bin/warp --version`\n\n```\nfailed printing to stderr: Broken pipe (os error 32)\n```\n\n```\n   0: std::backtrace_rs::backtrace::libunwind::trace\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/libunwind.rs:117:9\n   1: std::backtrace_rs::backtrace::trace_unsynchronized::<<std::backtrace::Backtrace>::create::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/mod.rs:66:14\n   2: <std::backtrace::Backtrace>::create\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/backtrace.rs:331:13\n   3: file_card\n             at ./src/crash_card.rs:41:26\n   4: {closure#0}\n             at ./src/crash_card.rs:29:3\n   5: <alloc::boxed::Box<dyn for<'a, 'b> core::ops::function::Fn<(&'a std::panic::PanicHookInfo<'b>,), Output = ()> + core::marker::Send + core::marker::Sync> as core::ops::function::Fn<(&std::panic::PanicHookInfo,)>>::call\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/alloc/src/boxed.rs:2254:9\n   6: std::panicking::panic_with_hook\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:833:13\n   7: std::panicking::panic_handler::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:698:13\n   8: std::sys::backtrace::__rust_end_short_backtrace::<std::panicking::panic_handler::{closure#0}, !>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/sys/backtrace.rs:182:18\n   9: __rustc::rust_begin_unwind\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:689:5\n  10: core::panicking::panic_fmt\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/panicking.rs:80:14\n  11: std::io::stdio::print_to::<std::io::stdio::Stderr>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/io/stdio.rs:1165:9\n  12: std::io::stdio::_eprint\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/io/stdio.rs:1286:5\n  13: print_version\n             at ./src/main.rs:435:5\n  14: run_command\n             at ./src/main.rs:418:9\n  15: main\n             at ./src/main.rs:109:17\n  16: call_once<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5\n  17: __rust_begin_short_backtrace<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18\n  18: {closure#0}<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:206:18\n  19: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/ops/function.rs:287:21\n  20: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  21: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  22: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  23: std::rt::lang_start_internal::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:175:24\n  24: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  25: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  26: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  27: std::rt::lang_start_internal\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:171:5\n  28: lang_start<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:205:5\n  29: _main\n\n```\n\nFixed in [11508958b](https://github.com/pannous/warp/commit/11508958b0924fb8ccb92a4a002aabc30f23df7b): merge main into broken-pipe",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "map-locals": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3iZI",
+  "title": "Map locals leak across functions",
+  "updated": "2026-10-10T19:26:49Z",
+  "key": "map-locals",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp -e 'include list; unique([1,2,1])'   # [1 2]",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:26:49Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVitc",
+   "title": "Map locals leak across functions",
+   "body": "Original title: Map variables are tracked by name across functions: f(xs) := { out = []; for x in xs { if not (x in out) { out = out + [x] } }; out } next to g() := { out = {}; out } makes f([1, 2, 1]) give [1 2 1] instead of [1 2] (x in out is asked as a map key test). Breaks include list; unique(...), since group_by and tally also have a map local named out\n\nFixed in [b50349b09](https://github.com/pannous/warp/commit/b50349b09402d9733dc8465696d5c25abeb3de70): fix: a function's out = {} no longer makes another function's out a map: number keys see each function definition as its own scope, so include list; unique([1,2,1]) is [1 2] again (tally's map out made unique's x in out look up the key \"1\") (card map-locals)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "run-time-dates": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3j7A",
+  "title": "Run-time dates, durations, and zones",
+  "updated": "2026-10-11T09:57:04Z",
+  "key": "run-time-dates",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp 'zoned(now, \"Europe/Berlin\") + 3 days'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T09:55:55Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVixg",
+   "title": "Run-time dates, durations, and zones",
+   "body": "Original title: runtime-dates stage 2: date literals, durations, date arithmetic and zones (now in \"Europe/Berlin\") at run time; programs using them still fold at compile time (notes/dates_at_run_time.md)\n\nFixed in [32ae7c670](https://github.com/pannous/warp/commit/32ae7c6702ae7f695f2d0afef2e6e5a4d00bb68e): Merge branch 'samples-cap' into dates-b4",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "bool-loses": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3owQ",
+  "title": "Bool loses its mark in untyped parameter",
+  "updated": "2026-10-10T19:28:21Z",
+  "key": "bool-loses",
+  "agent": "warp-functions",
+  "try": "/Users/me/dev/bin/warp 'show(b) := \"got \" + b; show(1<2)'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:28:20Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVjC8",
+   "title": "Bool loses its mark in untyped parameter",
+   "body": "Original title: A bool passed to an untyped parameter loses its bool mark: show(b) := \"got \" + b; show(1<2) gives \"got 1\", while b = 1<2; \"got \" + b gives \"got yes\"\n\nFixed in [51ff752d8](https://github.com/pannous/warp/commit/51ff752d856adc190366afe56482b016379b6fec): test: say(3 == 4) with a bool parameter prints no, not 0 (standing test-upgrade rule; bools print yes/no)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "float-text-prints": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3svA",
+  "title": "Float-to-text prints differ from W0",
+  "updated": "2026-10-10T20:46:03Z",
+  "key": "float-text-prints",
+  "agent": "warp-fixer",
+  "try": "warp \"f(x) := \\\"a\\\" + x; f(0.5)\" gives a0.5, and the W0 model (tests/types/test_type_model.rs) now prints floats the same way",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T20:46:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVjM4",
+   "title": "Float-to-text prints differ from W0",
+   "body": "Original title: type-model-float-text: W0 prints a float joined to a text as Lean's Float.toString (\"a\" + 0.5 → \"a0.500000\"), warp as the shortest decimal (\"a0.5\"); since decision exact-default decimals reach the model as floats (warp-perf)\n\nFixed in [c515329f9](https://github.com/pannous/warp/commit/c515329f9d93968e8360a8943a4c89d73236184d): fix: W0 joins a float to a text as warp's float_text writes it, 15 significant digits (\"a\" + 0.5 is a0.5, not a0.500000), off KNOWN_VALUE_DIFFERENCES, 4 float joins in the corpus (card float-text-prints)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "float-result": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3s3o",
+  "title": "Float result for int return rejected",
+  "updated": "2026-10-10T18:05:22Z",
+  "key": "float-result",
+  "agent": "warp-functions",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T18:05:22Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVjNI",
+   "title": "Float result for int return rejected",
+   "body": "Original title: float-into-int-return: `int square(x) = x*x; square 3.1` — warp refuses the float result for the declared int, the W0 model truncates to 9; decide which (since decision exact-default 3.1 is a float; warp-perf)\n\nFixed in [f05c58ac3](https://github.com/pannous/warp/commit/f05c58ac3fbde9e682c837a56d05a54c0d41a881): fix: decimals as floats run through ++, += and as int: x=2.5; x++ is 3.5, x:int += 0.5 is refused while compiling, a#1 as int truncates a run-time float, int i=7/2*2 is 7 by its exact value (card float-result, decision exact-default)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "typed-real": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3tCg",
+  "title": "Typed real stores sqrt(2) as float",
+  "updated": "2026-10-10T18:10:51Z",
+  "key": "typed-real",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp 'x: real = sqrt(2); x * x'  → 2 (and 'x: real = sqrt(2); x' → √2)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-10T18:10:51Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVjNg",
+   "title": "Typed real stores sqrt(2) as float",
+   "body": "Original title: real-exact: x: real = sqrt(2) is accepted (real-holds) but stored as a float: x prints 1.4142135623730951, x*x is 2.0000000000000004, type(x) is float, while an untyped x = sqrt(2) holds the exact √2. A real place should keep the exact root. Found by warp-numbers after real-holds c2c23f2db\n\nFixed in [88e37c1f9](https://github.com/pannous/warp/commit/88e37c1f9f93e50cc3e92a154c01aca8384977e1): fix: an exact comparison evaluated at compile time (√2 > 1.4) prints yes/no, not the Int 1",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "hook-blocks": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3tlc",
+  "title": "Hook blocks worktree cleanup",
+  "updated": "2026-10-10T20:25:34Z",
+  "key": "hook-blocks",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T20:25:34Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVjO8",
+   "title": "Hook blocks worktree cleanup",
+   "body": "Original title: Worktree cleanup blocked: destructive-git hook stops worktree remove --force, git restore and push --delete without a terminal, though notes/agents/common.md says it allows them when only the Cargo tweak is uncommitted and a ref holds the commits; agents leave dozens of worktrees for the user\n\nFixed in [1c1de70ed](https://github.com/pannous/.claude_config/commit/1c1de70ed31422c95cdcefefdfe1b30b36ac7769)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "exact-harmonic": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3uAw",
+  "title": "Exact harmonic sum runs out of fuel",
+  "updated": "2026-10-10T19:28:20Z",
+  "key": "exact-harmonic",
+  "agent": "warp-numbers",
+  "try": "/Users/me/dev/bin/warp 's = 0; for k in 1..1000 { s += 1/k }; floor(s * 1000)' → 7484 in under a second",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:28:20Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVjQM",
+   "title": "Exact harmonic sum runs out of fuel",
+   "body": "Original title: harmonic-fuel: sum of 1/k for k to 1000 runs out of fuel (exact ratio denominators grow; pre-existing on main)\n\nFixed in [ef7b16f4c](https://github.com/pannous/warp/commit/ef7b16f4c9f4f4d03eb8b5a6861d5437b64f96a2): fix: Knuth division only where a program divides: / marks int_gcd, others keep bitwise division, so hello world stays within its budget (card exact-harmonic)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "float-global": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_31ME",
+  "title": "Float global fails 'not an int'",
+  "updated": "2026-10-10T20:26:47Z",
+  "key": "float-global",
+  "agent": "warp-llm",
+  "try": "/Users/me/dev/bin/warp eval \"f(l) := 10^(l/20.0); global g = 0.3; h() := g*2; g = f(-9); h()\"  (0.7096…, was Error not an int)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T20:26:46Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVjkM",
+   "title": "Float global fails 'not an int'",
+   "body": "Original title: A float assigned to a global declared with a decimal (global g = 0.3, or global g: float = 0.3) fails 'not an int' when a function reads g: f(l) := 10^(l/20.0); global g = 0.3; h() := g*2; g = f(-9); h(). Without global it works; 'global g = 0.3 as float' works (lib/sound.warp uses that). Found by warp-sound.\n\nFixed in [762367f1d](https://github.com/pannous/warp/commit/762367f1d18f1edbeec61e2dc55a009ae2b4649a): fix: a handler that updates a Node-held global gives valid wasm: `x += y` on a Node is a Node, and a global store used as a number unboxes what the global holds (card float-global; batch 157 bounce)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "playground-go": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_3-JY",
+  "title": "Playground go-task sounds play sequentially",
+  "updated": "2026-10-12T08:23:22Z",
+  "key": "playground-go",
+  "agent": "warp-sound",
+  "try": "/Users/me/dev/bin/warp samples/voices.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:26:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcdVg",
+   "title": "Playground go-task sounds play sequentially",
+   "body": "Original title: voices-browser: in the Playground a go { } task's sounds play after the starter's, not along with them (playground.js playSound queues sequentially; native src/sound.rs Voice places them). Needs the voice place in host.js sound_samples + host-tasks.js workers (card sound-pro, notes/sound.md layer 1)\n\nFixed in [0d99b47c6](https://github.com/pannous/warp/commit/0d99b47c6fc12ca357c7ce213bc484382d1eae0b): merge main into warp-sound",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "implicit-float": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_4DMg",
+  "title": "Implicit float cast for 1./x^2 sum",
+  "updated": "2026-10-10T21:07:02Z",
+  "key": "implicit-float",
+  "agent": "warp-numbers",
+  "try": "/Users/me/dev/bin/warp 's = 0; for x in 1..100 { s += 1./x^2 }; s' → 1.6348839001848923",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T21:07:02Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVkD0",
+   "title": "Implicit float cast for 1./x^2 sum",
+   "body": "Original title: check if f(x) := float(1/x^2) sum f(1 to 10000000) can soon be written as  1./x^2 so implicit float cast\n\nFixed in [39ca36fb5](https://github.com/pannous/warp/commit/39ca36fb5e527ff0891d00322c65a519716ac15e): test: a decimal makes float arithmetic: the sum of 1./x^2 is a float, sqrt(2.0) the float root (cards implicit-float, sqrt-float, already working on main under exact-default)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "braced-body": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_4TXs",
+  "title": "Braced body after -> text serialized",
+  "updated": "2026-10-10T18:11:22Z",
+  "key": "braced-body",
+  "agent": "warp-functions",
+  "try": "/Users/me/dev/bin/warp 'def f(x) -> text { error(\"e\") }; f(1)'   # fails with e, no text",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T18:11:22Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVlG0",
+   "title": "Braced body after -> text serialized",
+   "body": "Original title: def f(x) -> text { error(\"e\") }; f(1) gives the text \"(error 'e')\": a braced body after -> text is serialized instead of run (found by warp-numbers)\n\nFixed in [dd382326b](https://github.com/pannous/warp/commit/dd382326b775987b89f74c3fef1e2fd5a66f10ff): fix: a declared result passes an error(…) on: def f(x) -> text { error(\"e\") } fails with e, not the text \"(error 'e')\"; a ternary's error branch is the bottom kind as an if's (card braced-body)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "loop-float": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_4T7M",
+  "title": "Loop with float last value gives wrong result",
+  "updated": "2026-10-10T18:08:51Z",
+  "key": "loop-float",
+  "agent": "warp-lists",
+  "try": "WARP_NO_WINDOW=1 /Users/me/dev/bin/warp 'for i in 1 to 3 { x = 0.5; x += 1 }' gives 1.5",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T18:08:50Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVlIU",
+   "title": "Loop with float last value gives wrong result",
+   "body": "Original title: float-loop-value: a loop whose last statement is a float gives a wrong value: for i in 1 to 3 { x = 0.5; x += 1 } gives 4, { x = 0.5; x + 1 } a type error (common now that decimals are floats)\n\nFixed in [a744c4c2e](https://github.com/pannous/warp/commit/a744c4c2e00b56547e6eaa93316ee41539bc19c4): test: a loop whose last body value is a float gives that float, x = 0.5; x += 1 gives 1.5 (card loop-float, already working on main)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "similar-vs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_4YZw",
+  "title": "Similar vs comparison precedence check",
+  "updated": "2026-10-10T19:28:08Z",
+  "key": "similar-vs",
+  "agent": "warp-functions",
+  "try": "/Users/me/dev/bin/warp 'combine number with number = number#1 + number#2; combine int with int = $0 * $1; combine 1.1 with 2.2 ≈ 3.3'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:28:08Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVlWY",
+   "title": "Similar vs comparison precedence check",
+   "body": "Original title: similar-call-precedence: check combine 1.1 with 2.2 ≈ 3.3 groups ≈ into the call's arguments, while == ends them (Op::Similar is not is_comparison)\n\nFixed in [f76da9f73](https://github.com/pannous/warp/commit/f76da9f738d13c3849d91c534902a6699cf3118e): fix: ≈ and ~ end a phrase call's arguments as == does: combine 1.1 with 2.2 ≈ 3.3 compares the call's value (card similar-vs); phrase calls read (words) in parentheses (completes card paren-overload)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "parenthesized-overload": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_4YpM",
+  "title": "Parenthesized overload call dispatches wrongly",
+  "updated": "2026-10-10T19:29:09Z",
+  "key": "parenthesized-overload",
+  "agent": "warp-functions",
+  "try": "/Users/me/dev/bin/warp 'combine number with number = number#1 + number#2; combine int with int = $0 * $1; (combine 1.1 with 2.2)'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:29:08Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVlW8",
+   "title": "Parenthesized overload call dispatches wrongly",
+   "body": "Original title: paren-overload-call: (combine 1.1 with 2.2) in parentheses fits no single variant, the bare call dispatches\n\nFixed in [f76da9f73](https://github.com/pannous/warp/commit/f76da9f738d13c3849d91c534902a6699cf3118e): fix: ≈ and ~ end a phrase call's arguments as == does: combine 1.1 with 2.2 ≈ 3.3 compares the call's value (card similar-vs); phrase calls read (words) in parentheses (completes card paren-overload)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "playground-drops": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_4beM",
+  "title": "Playground drops task sounds from render",
+  "updated": "2026-10-12T08:23:27Z",
+  "key": "playground-drops",
+  "agent": "warp-sound",
+  "try": "Playground: job = go { play C4 for 0.2s }; play E4 for 0.1s; await job; render_sound(\"v.wav\") — the download holds both voices",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T20:45:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcfgQ",
+   "title": "Playground drops task sounds from render",
+   "body": "Original title: render-task-sounds: in the Playground render_sound leaves out a go { } task's sounds: they land in the task Worker's holder.unrenderedSounds, natively they are mixed in (notes/sound.md layer 1)\n\nFixed in [141e80e60](https://github.com/pannous/warp/commit/141e80e60a8a10443b5da3b51dc2a3cb61e7d5e7): merge main into warp-sound",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "loop-walks": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_4fU8",
+  "title": "for loop walks characters, not words",
+  "updated": "2026-10-10T19:33:56Z",
+  "key": "loop-walks",
+  "agent": "warp-lists",
+  "try": "WARP_NO_WINDOW=1 /Users/me/dev/bin/warp 'text=\"hi  you\"; for word in text: print word' prints hi, you",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:33:56Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVlwo",
+   "title": "for loop walks characters, not words",
+   "body": "Original title: for-word-in-text: wiki/plural.md and string.md say 'for word in text: print it' walks words, but it walks characters (h i ' ' y o u); needs a text-typed iterable check (for word in [\"a\" \"b\"] must stay a list loop)\n\nFixed in [aaddf32a3](https://github.com/pannous/warp/commit/aaddf32a35ddf086fda6f88aa6d39bf4dc3b2aa6): test: baseline 4556 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "fails-broken": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_4ikA",
+  "title": "print_version fails on a broken pipe",
+  "updated": "2026-10-10T20:26:20Z",
+  "key": "fails-broken",
+  "agent": "",
+  "try": "warp eval 42 | head -0; echo $?  (prints 141, no panic or crash card)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-10T20:26:19Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVl80",
+   "title": "print_version fails on a broken pipe",
+   "body": "Original title: crash in print_version at src/main.rs:436:5: failed printing to stderr: Broken pipe (os error 32)\n\nFiled by warp's panic hook (src/crash_card.rs).\n\n`/Users/me/.cargo/shared-target.noindex/debug/warp --version`\n\n```\nfailed printing to stderr: Broken pipe (os error 32)\n```\n\n```\n   0: std::backtrace_rs::backtrace::libunwind::trace\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/libunwind.rs:117:9\n   1: std::backtrace_rs::backtrace::trace_unsynchronized::<<std::backtrace::Backtrace>::create::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/mod.rs:66:14\n   2: <std::backtrace::Backtrace>::create\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/backtrace.rs:331:13\n   3: file_card\n             at /Users/me/dev/angles/warp.worktrees.noindex/map-locals/src/crash_card.rs:41:26\n   4: {closure#0}\n             at /Users/me/dev/angles/warp.worktrees.noindex/map-locals/src/crash_card.rs:29:3\n   5: <alloc::boxed::Box<dyn for<'a, 'b> core::ops::function::Fn<(&'a std::panic::PanicHookInfo<'b>,), Output = ()> + core::marker::Send + core::marker::Sync> as core::ops::function::Fn<(&std::panic::PanicHookInfo,)>>::call\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/alloc/src/boxed.rs:2254:9\n   6: std::panicking::panic_with_hook\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:833:13\n   7: std::panicking::panic_handler::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:698:13\n   8: std::sys::backtrace::__rust_end_short_backtrace::<std::panicking::panic_handler::{closure#0}, !>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/sys/backtrace.rs:182:18\n   9: __rustc::rust_begin_unwind\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:689:5\n  10: core::panicking::panic_fmt\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/panicking.rs:80:14\n  11: std::io::stdio::print_to::<std::io::stdio::Stderr>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/io/stdio.rs:1165:9\n  12: std::io::stdio::_eprint\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/io/stdio.rs:1286:5\n  13: print_version\n             at /Users/me/dev/angles/warp.worktrees.noindex/map-locals/src/main.rs:436:5\n  14: run_command\n             at /Users/me/dev/angles/warp.worktrees.noindex/map-locals/src/main.rs:419:9\n  15: main\n             at /Users/me/dev/angles/warp.worktrees.noindex/map-locals/src/main.rs:109:17\n  16: call_once<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5\n  17: __rust_begin_short_backtrace<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18\n  18: {closure#0}<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:206:18\n  19: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/ops/function.rs:287:21\n  20: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  21: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  22: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  23: std::rt::lang_start_internal::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:175:24\n  24: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  25: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  26: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  27: std::rt::lang_start_internal\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:171:5\n  28: lang_start<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:205:5\n  29: _main\n\n```\n\nFixed in [11508958b](https://github.com/pannous/warp/commit/11508958b0924fb8ccb92a4a002aabc30f23df7b): merge main into broken-pipe",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "crashes-broken-stdout": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_4230",
+  "title": "print_version crashes on broken stdout pipe",
+  "updated": "2026-10-10T20:26:34Z",
+  "key": "crashes-broken-stdout",
+  "agent": "",
+  "try": "warp eval 42 | head -0; echo $?  (prints 141, no panic or crash card)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-10T20:26:34Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVmiU",
+   "title": "print_version crashes on broken stdout pipe",
+   "body": "Original title: crash in print_version at src/main.rs:430:5: failed printing to stdout: Broken pipe (os error 32)\n\nFiled by warp's panic hook (src/crash_card.rs).\n\n`/Users/me/.cargo/shared-target.noindex/../shared-target.noindex/debug/warp --version`\n\n```\nfailed printing to stdout: Broken pipe (os error 32)\n```\n\n```\n   0: std::backtrace_rs::backtrace::libunwind::trace\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/libunwind.rs:117:9\n   1: std::backtrace_rs::backtrace::trace_unsynchronized::<<std::backtrace::Backtrace>::create::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/mod.rs:66:14\n   2: <std::backtrace::Backtrace>::create\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/backtrace.rs:331:13\n   3: file_card\n             at ./src/crash_card.rs:41:26\n   4: {closure#0}\n             at ./src/crash_card.rs:29:3\n   5: <alloc::boxed::Box<dyn for<'a, 'b> core::ops::function::Fn<(&'a std::panic::PanicHookInfo<'b>,), Output = ()> + core::marker::Send + core::marker::Sync> as core::ops::function::Fn<(&std::panic::PanicHookInfo,)>>::call\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/alloc/src/boxed.rs:2254:9\n   6: std::panicking::panic_with_hook\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:833:13\n   7: std::panicking::panic_handler::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:698:13\n   8: std::sys::backtrace::__rust_end_short_backtrace::<std::panicking::panic_handler::{closure#0}, !>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/sys/backtrace.rs:182:18\n   9: __rustc::rust_begin_unwind\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:689:5\n  10: core::panicking::panic_fmt\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/panicking.rs:80:14\n  11: std::io::stdio::print_to::<std::io::stdio::Stdout>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/io/stdio.rs:1165:9\n  12: std::io::stdio::_print\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/io/stdio.rs:1275:5\n  13: print_version\n             at ./src/main.rs:430:5\n  14: run_command\n             at ./src/main.rs:419:9\n  15: main\n             at ./src/main.rs:109:17\n  16: call_once<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5\n  17: __rust_begin_short_backtrace<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18\n  18: {closure#0}<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:206:18\n  19: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/ops/function.rs:287:21\n  20: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  21: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  22: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  23: std::rt::lang_start_internal::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:175:24\n  24: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  25: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  26: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  27: std::rt::lang_start_internal\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:171:5\n  28: lang_start<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:205:5\n  29: _main\n\n```\n\nFixed in [11508958b](https://github.com/pannous/warp/commit/11508958b0924fb8ccb92a4a002aabc30f23df7b): merge main into broken-pipe",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "flaky-task": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_46Uo",
+  "title": "Flaky task-voice test fails under load",
+  "updated": "2026-10-10T19:31:29Z",
+  "key": "flaky-task",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T19:31:02Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVmlM",
+   "title": "Flaky task-voice test fails under load",
+   "body": "Original title: flaky: web::test_task_voices::a_task_starts_where_its_starter_stands gave 10 instead of 11 under full-suite load (batch 158), passes alone: sound_queued timing depends on CPU load\n\nFixed in [0d99b47c6](https://github.com/pannous/warp/commit/0d99b47c6fc12ca357c7ce213bc484382d1eae0b): merge main into warp-sound\n\nThe failure (10 instead of 11) was the old exact check round(sound_queued()*10) == 11. warp-sound's 1add2a35d (on main via 520697a8f) compares with a second of room instead (sound_queued() > 3, < 1), so CPU load only lowers the value without flipping the result. Batch 162's full suite passed with it (aaddf32a3, 4556/0). The earlier 'Fixed in 0d99b47c6' line names the merge into warp-sound, not the fix.",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "user-defined": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5Cck",
+  "title": "User-defined floor shadowed by builtin",
+  "updated": "2026-10-10T20:28:57Z",
+  "key": "user-defined",
+  "agent": "warp-functions",
+  "try": "/Users/me/dev/bin/warp 'def floor(x) := x+10; floor(2.5)'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T20:28:56Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVnFo",
+   "title": "User-defined floor shadowed by builtin",
+   "body": "Original title: A user-defined floor/ceil/round is shadowed by the builtin: def floor(x) := x+10; floor(2.5) gives 2, not 12.5 (already on main before runtime-speed)\n\nFixed in [c98a7f6f1](https://github.com/pannous/warp/commit/c98a7f6f12088b76e93c127eb9ac23cd2f2e7750): fix: a program's own floor, ceil or round wins over the builtin: def floor(x) := x+10; floor(2.5) gives 12.5 (card user-defined)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "lowering-drops": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5Fkg",
+  "title": "Lowering drops `def foo: hi=2*2` body",
+  "updated": "2026-10-10T20:28:27Z",
+  "key": "lowering-drops",
+  "agent": "warp-functions",
+  "try": "/Users/me/dev/bin/warp 'def foo: hi=2*2; foo'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T20:28:26Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVnMo",
+   "title": "Lowering drops `def foo: hi=2*2` body",
+   "body": "Original title: def-assign-body: def foo: hi=2*2 then foo gives the symbol foo; lowering drops the definition (def foo: 2*2 works). Found by warp-functions on card result-keyword (wiki/result.md example)\n\nFixed in [426d6d9e1](https://github.com/pannous/warp/commit/426d6d9e1a19167fbc2e069b6eb14d09f87b86e4): fix: a type after a definition head's colon is its result type, not its body: def add(x: Int)(y: Int): Int = x + y (card lowering-drops, test_ported_calls)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "sample-accurate": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5RV8",
+  "title": "Sample-accurate scheduling and gain ramps",
+  "updated": "2026-10-12T08:22:52Z",
+  "key": "sample-accurate",
+  "agent": "warp-sound",
+  "try": "/Users/me/dev/bin/warp run samples/arrangement.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T21:24:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcEvw",
+   "title": "Sample-accurate scheduling and gain ramps",
+   "body": "Original title: sound-clock: sample-accurate scheduling (at 2 beats play C4) and gain ramps on a play handle (notes/sound.md layer 1, after sound-pro)\n\nFixed in [f1f2c0e92](https://github.com/pannous/warp/commit/f1f2c0e92aedc8475eeea3ee5b4511bf9a47300a): Merge remote-tracking branch 'origin/main' into warp-sound",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "music-values": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5Rb8",
+  "title": "Music values, transposition and tuning",
+  "updated": "2026-10-12T08:22:54Z",
+  "key": "music-values",
+  "agent": "warp-sound",
+  "try": "/Users/me/dev/bin/warp run samples/harmony.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T21:54:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcHdg",
+   "title": "Music values, transposition and tuning",
+   "body": "Original title: music-values: Note, Interval, Chord(C4, major7), Scale(D, dorian) values, transposition, tuning (notes/sound.md layer 2)\n\nFixed in [02a32e1fe](https://github.com/pannous/warp/commit/02a32e1fee0ecece7f1088fd225d98d36286b930): Merge remote-tracking branch 'origin/main' into warp-sound",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "synth-filters": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5RiQ",
+  "title": "Synth filters, LFO, pan, polyphony",
+  "updated": "2026-10-12T08:22:59Z",
+  "key": "synth-filters",
+  "agent": "warp-sound",
+  "try": "/Users/me/dev/bin/warp run samples/filters.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T22:29:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcK3w",
+   "title": "Synth filters, LFO, pan, polyphony",
+   "body": "Original title: synth-filters: low/high-pass filters, LFO, stereo pan, polyphony (notes/sound.md layer 3)\n\nFixed in [387b43ea4](https://github.com/pannous/warp/commit/387b43ea4dc176fc4c0faa84e8e281f2bc0466c9): Merge remote-tracking branch 'origin/main' into warp-sound",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "signal-graph": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5RqA",
+  "title": "sound signal graph of effects between voices and output",
+  "updated": "2026-10-12T08:23:04Z",
+  "key": "signal-graph",
+  "agent": "warp-sound",
+  "try": "/Users/me/dev/bin/warp samples/signal_graph.warp  → voices through echo and reverb into the output (about 2 s to render natively)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T08:02:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcOlg",
+   "title": "sound signal graph of effects between voices and output",
+   "body": "Original title: sound-graph: a signal graph of effects (reverb, delay, gain nodes) between voices and output (notes/sound.md layer 4)\n\nFixed in [bc1f1ce3c](https://github.com/pannous/warp/commit/bc1f1ce3ca996eb1c127206a620119bb33262b2e): fix: signal graph's constants are floats: exact ratios can't cross into a go task in the browser (batch 194 bounce)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "patterns-live": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5Ryk",
+  "title": "Patterns and live loops on beat clock",
+  "updated": "2026-10-12T08:23:08Z",
+  "key": "patterns-live",
+  "agent": "warp-sound",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/samples/patterns.warp",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T09:55:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcQdg",
+   "title": "Patterns and live loops on beat clock",
+   "body": "Original title: sound-patterns: patterns and live loops on the beat clock (notes/sound.md)\n\nFixed in [488fc6168](https://github.com/pannous/warp/commit/488fc6168d37b2b7400bf4baebd131f33e7225d1): Merge branch 'samples-cap' into patterns-live",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "midi-out": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5R5Q",
+  "title": "MIDI in/out and files",
+  "updated": "2026-10-12T08:23:12Z",
+  "key": "midi-out",
+  "agent": "warp-sound",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T09:23:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcThg",
+   "title": "MIDI in/out and files",
+   "body": "Original title: sound-midi: MIDI in/out and MIDI files (notes/sound.md)\n\nFixed in [ccae578bf](https://github.com/pannous/warp/commit/ccae578bfd79ce331099b209a84bd1d396a62bb1): feature(major): MIDI files and live MIDI output: write_midi, read_midi, midi_on/off/send, Web MIDI in the playground (card midi-out)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "real-time": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5SB4",
+  "title": "Real-time DSP in an audio callback",
+  "updated": "2026-10-12T08:31:30Z",
+  "key": "real-time",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-12T08:31:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcrYA",
+   "title": "Real-time DSP in an audio callback",
+   "body": "Original title: sound-dsp: real-time DSP written in warp in an AudioWorklet / CoreAudio callback (notes/sound.md)\n\nFixed in [9140be752](https://github.com/pannous/warp/commit/9140be752ea56a493ad5efb1bd02581c7c2fce35): feature(major): play_signal(f, seconds) plays a warp function sample by sample, computed a block ahead of the speaker (card real-time)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "equality-operand": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5ZWM",
+  "title": "Equality operand order matters",
+  "updated": "2026-10-10T21:28:05Z",
+  "key": "equality-operand",
+  "agent": "warp-numbers",
+  "try": "/Users/me/dev/bin/warp 'exact == real' → yes; 'string = \"s\"; string == \"s\"' → yes",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T21:28:04Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVoBo",
+   "title": "Equality operand order matters",
+   "body": "Original title: type word on the left of == is not canonical: exact == real is no, real == exact yes (equality_operand marks only the right side)\n\nFixed in [137f2bb87](https://github.com/pannous/warp/commit/137f2bb87abac6d2544f5e59203e835a0ceae222): fix: a type word compares as its type on either side of == and !=: exact == real and int != integer are right, a variable or loop variable of a type word's name (string, char) stays the variable (card equality-operand)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "float-text-differs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5tUg",
+  "title": "Float text differs between paths",
+  "updated": "2026-10-10T21:07:37Z",
+  "key": "float-text-differs",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp \"\\\"a\\\" + 1.5e-7\" gives a1.5e-7, like the run-time f(x) := \"a\" + x; f(1.5e-7)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T21:07:37Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVosk",
+   "title": "Float text differs between paths",
+   "body": "Original title: float text differs by path: a folded \"a\" + 1.5e-7 gives a0.00000015 and a printed result 1/3.0 gives 0.3333333333333333 (Rust Display), the run-time float_text gives 1.5e-7 / 0.333333333333333 (15 digits); one formatter for all\n\nFixed in [59ee9d105](https://github.com/pannous/warp/commit/59ee9d105758fb500f6326a463abfd93035501ad): fix: a float the compiler knows prints as at run time: \"a\" + 1.5e-7, str(1.5e-7) and print 1.5e-7 give 1.5e-7 (float_text, 15 significant digits), not 0.00000015; Number::text and float_text in Rust share the run-time constants (card float-text-differs)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "reason-beep": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5thA",
+  "title": "some reason beep() sounds horrible on the Mac.",
+  "updated": "2026-10-12T08:23:29Z",
+  "key": "reason-beep",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp beep   # cleaner, less buzzy",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T11:39:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcizQ",
+   "title": "some reason beep() sounds horrible on the Mac.",
+   "body": "warp-worker (2026-10-11): measured, not heard. beep (880 Hz square at 22050 samples/s) had 3.9 % of its energy in aliasing: harmonics above 11025 Hz folded back as inharmonic buzz. Branch reason-beep band-limits square and sawtooth (PolyBLEP), now 0.7 %. If it still sounds bad on the Mac afterwards, the cause is elsewhere: the square timbre itself, or afplay starting a 0.15 s file. Try: `warp eval 'beep; play 880Hz for 0.15s'`, comparing the square with the sine.\n\nFixed in [1345af60f](https://github.com/pannous/warp/commit/1345af60f8605a2d32cbf0d3d4ba5227537bde48): fix: square and sawtooth waves are band-limited (PolyBLEP): beep's 880 Hz square folded 3.9 % of its energy back as inharmonic buzz, now 0.7 % (card reason-beep)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "ratio-exponent": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5txI",
+  "title": "Ratio exponent in variable fails",
+  "updated": "2026-10-10T21:28:19Z",
+  "key": "ratio-exponent",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp 'x = 1/2; 4^x' → 2",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-10T21:28:18Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVotk",
+   "title": "Ratio exponent in variable fails",
+   "body": "Original title: Exact power with a ratio exponent held in a variable fails: l = -0.45; 10^l (and f(l) := 10^l; f(0.5)) give 'an exact power needs an integer exponent', while 10^(-0.45) gives 0.3548. Int^Int is typed Int and emitted as exact_pow (i64); a ratio exponent needs a float result (node_pow) without making every 2^n a Node. Found by warp-llm.\n\nFixed in [58181e464](https://github.com/pannous/warp/commit/58181e4640e60dc5756d811d967326918a0c0c6f): test: a decimal exponent is a float power, l = -0.45; 10^l is 0.3548… (card ratio-exponent, working on main since exact-default)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "bizarre-global": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5zog",
+  "title": "No rare global functions without `use`",
+  "updated": "2026-10-11T11:39:04Z",
+  "key": "bizarre-global",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp 'use sound; melody [C4 E4 G4] each 200ms'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T11:39:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVpNo",
+   "title": "No rare global functions without `use`",
+   "body": "Original title: no bizarre global names and variables and functions. e.g. melody samples/synth.warp must need use sound\n\nFixed in [cc7ed188f](https://github.com/pannous/warp/commit/cc7ed188f7e66abfbe0ea1864566fd80bc47e33f): test: the task voice tests write use sound for sound_queued (card bizarre-global)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "repeats-loop": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_51kY",
+  "title": "repeats loop runs only twice",
+  "updated": "2026-10-11T10:07:32Z",
+  "key": "repeats-loop",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp 'def repeats(n: int, block) := { for i in 1...n { block() } }; k = 0; repeats 4 { k += 1 }; k'   # 4",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T10:07:02Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVpVw",
+   "title": "repeats loop runs only twice",
+   "body": "Original title: def repeats(n: int, block) := { \tfor i in 0...n { \t\tblock() \t} }  # loop 4{ repeats 4 {  almost works. It repeats twice.\n\nFixed in [a77bf0201](https://github.com/pannous/warp/commit/a77bf02015a7d61c05460cbf5f1220a41d8da2f4): test: block parameter call tests count with is! instead of the native-only printed (browser suite build)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "derive-hard": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_54ko",
+  "title": "Derive hard-coded list-word sets",
+  "updated": "2026-10-12T09:00:36Z",
+  "key": "derive-hard",
+  "agent": "warp-lists",
+  "try": "/Users/me/dev/bin/warp 'xs=[3 1 2]; 1 == first xs'  → true (also last, mean, ord c, keys m as operands)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-10T21:34:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWl31yg",
+   "title": "Derive hard-coded list-word sets",
+   "body": "Original title: Closed list-word lists derived from lib/list.warp exports\n\nLIST_RESULT_WORDS, OPERAND_WORDS (library_words.rs), DRAINING_WORDS (generator_consumers.rs), COPY_WORDS (mutation.rs) hard-code list functions; derive them from the library's exports (closed-lists rule, notes/cleanup.md).\n\nFixed in [50bf2103a](https://github.com/pannous/warp/commit/50bf2103a9ec2b82b8e44551f16de0676b5d7305): fix: operand words are every library word of one argument (arity, not 7 listed): 1 == first xs, 97 == ord c, [\"a\"] == keys m; copy, draining and result-kind words match any spelling (card derive-hard)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "dispatch": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_57WQ",
+  "title": "List functions become list methods",
+  "updated": "2026-10-12T08:31:31Z",
+  "key": "dispatch",
+  "agent": "warp-dispatch",
+  "try": "/Users/me/dev/bin/warp 'dir([1 2])'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T08:31:31Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVpxw",
+   "title": "List functions become list methods",
+   "body": "Original title: list.warp turn them all into class methods with dual use. e.g. unique(xs) == xs.unique()  the later working without import.\n\nFixed in [45b833e19](https://github.com/pannous/warp/commit/45b833e19245c2579cd49b014188d8148935852a): test: upgrade golf text-word test from the use-text hint to the working method value 2 (standing rule: test upgrades allowed, not working → working)\n\nFixed in [883061044](https://github.com/pannous/warp/commit/883061044ccd9383a7b8df23b080bf62be4cc02e): test: upgrade dir_of_a_plain_value: dir of a list or text lists its type's methods instead of nothing (standing rule: test upgrades allowed, not working → working)\n\nReplaced (user, 2026-10-12) by the Julia-like approach: functions only; a function taking a class as its first argument is a method (sort(list) <=> list.sort()), dispatching on that class: most specific wins, ambiguity is an error, a run-time type switch where needed. List/map/text words are standard functions without use, both as f(x) and x.f() (decision type-library-words), which replaces this card's dot-only rule. Branch dispatch; notes/dispatch.md 'Methods', wiki function.md#Methods.\n\nFixed in [90c05b127](https://github.com/pannous/warp/commit/90c05b127239c2a71d25ea81c37b57ac88955566): docs: notes/dispatch.md: arity-aware fallback, type-module words by default, follow-up cards",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "native-sound": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_58f8",
+  "title": "Native sound output via cpal",
+  "updated": "2026-10-12T08:31:26Z",
+  "key": "native-sound",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T08:31:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlcoiA",
+   "title": "Native sound output via cpal",
+   "body": "Original title: native-engine: our own native sound output (cpal) for sample-accurate live playback and gain ramps on a playing handle; afplay threads are ms-accurate and fixed-gain (notes/sound.md layer 1)\n\nFixed in [3267f23b3](https://github.com/pannous/warp/commit/3267f23b3ef23529c0214d14eddba82b3926abe0): merge origin/main into native-sound",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "repeating-decimals": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_5_nU",
+  "title": "Repeating decimals as exact rationals",
+  "updated": "2026-10-11T12:58:06Z",
+  "key": "repeating-decimals",
+  "agent": "warp-worker",
+  "try": "/Users/me/dev/bin/warp '0.3̅ * 3'   # 1; and '1/3 as decimal' shows 0.3̅",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T12:58:05Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVqAY",
+   "title": "Repeating decimals as exact rationals",
+   "body": "Original title: repeating-decimals: exact rationals in repeating-decimal notation (user 2026-10-10 asked for 0.3̅ / 0.33…): a literal 0.3̅ (combining overline U+0305 on each repeating digit, also 0.(3) typed) parses as the exact 1/3; `1/3 as decimal` shows 0.3̅, 1/7 → 0.1̅4̅2̅8̅5̅7̅. Floats never get the bar (1/3.0 is not 1/3), they print shortest-exact.\n\nFixed in [0306d9b20](https://github.com/pannous/warp/commit/0306d9b2062cb87c5365dc26d6a123a6546b9b06): merge repeating-decimals: refactor: drop the parentheses form 0.(3) of repeating decimals, only the overline 0.3̅ stays (user decision, card repeating-decimals) (+1 more)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "ratio-exponent-variable": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_6ApA",
+  "title": "Ratio exponent in variable fails",
+  "updated": "2026-10-10T21:28:45Z",
+  "key": "ratio-exponent-variable",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-10T21:28:45Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVqCY",
+   "title": "Ratio exponent in variable fails",
+   "body": "Original title: a ratio held in a variable or parameter as exponent fails: x = 1/2; 4^x and f(x) := 4^x; f(1/2) give 'an exact power needs an integer exponent' (only a written division like 2^(n/12) goes to node_pow; analyzer arithmetic_kind_of_operands sees no ratio in a Symbol)\n\nDuplicate of ratio-exponent, fixed by 58181e464",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "decimals-exact": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_6CKM",
+  "title": "Decimals exact unless speed-relevant",
+  "updated": "2026-10-11T07:07:09Z",
+  "key": "decimals-exact",
+  "agent": "warp-perf",
+  "try": "/Users/me/dev/bin/warp eval 'x = 0.1 + 0.2; x'  → 0.3 (exact decimals); 'x = 1.0f / 3; x' → 0.3333333333333333 (a float)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T07:07:08Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVqHo",
+   "title": "Decimals exact unless speed-relevant",
+   "body": "Original title: exact-when-cold: decimals exact unless speed relevant — float only in hot code (loops over float data, float lists, GPU/sound/paint, sin/exp), else exact rational\n\nUser 2026-10-10: 'when a float is not used a lot … if it's not speed relevant, make it exact; don't overburden the compiler'. Supervisor proposal: static heuristic in the analyzer, no profiling; a loud note when a value switches to float.\n\nBranch decimals-exact 0540c59b6 to the Integrator (batch 191). Remaining work, handed over on card exact-decimal: host floats, scaled-decimal i64, exact_cmp on demand.",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
+ },
+ "floats-print": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_6CQI",
+  "title": "Floats print shortest-exact everywhere",
+  "updated": "2026-10-11T00:06:37Z",
+  "key": "floats-print",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp eval 'x = 0.1; y = x + 0.2; y'  → 0.30000000000000004 (shortest exact digits, no host import)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-11T00:06:37Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVqH0",
+   "title": "Floats print shortest-exact everywhere",
+   "body": "Original title: Floats print shortest-exact everywhere (user decision float-text): text, print, str, \"a\"+x and results like JS/Python repr, 0.1+0.2 as 0.30000000000000004; run time via host float_digits, 17-digit fallback without a warp host\n\nFixed in [989984859](https://github.com/pannous/warp/commit/989984859509e95eb87337fd79615fe82ab55b73): chore: notes/float_text.md: how float_text finds the shortest digits and when it is emitted",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-13"
  }
 }
