@@ -15,13 +15,17 @@ function foo(x)
 end
 ```
 This is clearly unidiomatic and should be written as
-```text
-# not yet: foo of any as the fallback variant
+```warp
 foo of int = it + it
-foo of float = it / 2.0
-foo of string = its length
-foo of any = 1 
+foo of text = its length
+foo(3)       # 6
+foo("abc")   # 3
 ```
+Each line adds a variant of `foo`; a call picks the one its argument's type fits. The written form
+`foo(x:int) := x + x` does the same.
+
+*Planned:* `foo of any = 1` as the variant for every other value (card of-any-variant), and an untyped `foo(x) := 1`
+next to typed variants as their fallback (card untyped-variant-fallback); today the untyped one takes every call.
 
 Functions dispatch on the classes of their arguments ([[function#Methods]]): `sort(d:Deck)` and `sort` of lists are one function,
 and `collide(a:Ship, b:Rock)` picks its method by both arguments. This is called [[multiple dispatch]].
@@ -36,8 +40,21 @@ One big disadvantage of the functional approach, besides discoverability, is lac
 
 Thanks to return polymorphism, the concepts of arguments, functions and their return type become unified in a general [[matching]] framework:
 
+A function can have variants that differ only in what they return; the type the caller expects picks one:
+```warp
+class pdf{body}
+class docx{body}
+render(t):pdf  := pdf("%PDF " + t)
+render(t):docx := docx("<w:t>" + t)
+x = render "hello" as pdf
+docx example = render "hello MS"
+```
+`as pdf`, a declared variable type or a parameter's type is the expected type. Without one, warp takes the first
+variant and warns: "render has variants returning pdf, docx: which does `render "hi"` mean? (taking pdf); fix: render
+"hi" as pdf".
+
+*Planned:* the English definition form (card render-as):
 ```text
-# not yet: to … as … definitions
 to render text as pdf:
  return createPdf(text)
 

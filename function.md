@@ -77,6 +77,23 @@ speak(d:Dog) := d.name + " barks"
 for pet in [Animal("Kitty"), Dog("Rex")] { print speak(pet) }   # decided at run time
 ```
 
+Every typed argument takes part, not only the first (multiple dispatch, as in Julia):
+```warp
+class Ship{}; class Rock{}
+collide(a:Ship, b:Rock) := "crash"
+collide(a:Ship, b:Ship) := "bump"
+collide(Ship(), Rock())   # crash
+```
+
+When no method fits, or two fit equally well, the error says which methods there are and what to define:
+```text
+area(circle(1))   # area has no method for circle; methods: area(square), area(rect); fix: define area(s:circle) := …
+meet(Dog(), Dog()) # meet(Dog, Dog) is ambiguous: meet(Dog, Animal) and meet(Animal, Dog) fit equally well
+```
+
+A method named like a field keeps both: `b.size` reads the field, `b.size()` and `size(b)` call the method, and the
+definition warns about the double meaning.
+
 Every argument counts, not only the first (multiple dispatch, as in Julia): the method that fits all arguments best wins.
 ```
 collide(a:Ship, b:Rock) := "ship hits rock"
