@@ -1,53 +1,91 @@
-An error is a value: a function returns it, and the caller asks `failed`, no try or catch needed.
+Warp has two ways for something to go wrong: an error *value* that a function hands back, and a *raised* error that
+stops the program unless a `try` catches it. Both carry the same Error value, so the same `failed` test works on both.
+
+## Errors are values
+
+`error "text"` makes an Error value. A function returns it like any other value, and the caller asks `failed`:
+no try, no catch.
 ```wasp
 f(x) := if x < 0 then error "neg" else x
 r = f(-1)
 if r failed then 1 else 2   # 1
 ```
-`r.message` is its text (`"neg"`), `r is failed` the same test, `f(3)` fails nothing (2). A *raised* error (`raise "neg"`,
-`1/0`, an index out of range) is not handed back as a value: `r = 10/0` stops the program. A bare `try` turns it back
-into a value, `try … else` or `catch` handles it ([[try]], [[Exception]]):
+`f(3) failed` is no. `r is failed` is the same test.
+
+The Error knows its text:
 ```wasp
-r = try 10/0
-if r failed then r.message else 2   # "divide by zero"
+f(x) := if x < 0 then error "neg" else x
+r = f(-1)
+r.message   # "neg"
 ```
 
-A raised error names where it happened, line and column, and points at the code:
+An Error passes through what you do with it. Arithmetic on it gives the same Error back, so a caller further up
+can still test it:
+```wasp
+f(x) := if x < 0 then error "neg" else x
+g(x) := f(x) + 1
+r = g(-1)
+r failed    # yes
+```
+
+`or` gives a fallback, `!` insists on the value and stops the program with the error:
+```wasp
+f(x) := if x < 0 then error "neg" else x
+r = f(-1)
+r or 0      # 0
+```
+An Error that is still the result at the end of the program is printed, and warp exits with status 1.
+
+## Raised errors
+
+Some errors are not handed back, they are *raised*: `raise "text"` (or `throw`), `1/0`, an index out of range,
+`assert x > 0 else "text"`. A raised error stops the program at once, also inside an assignment:
+```wasp
+print "a"
+r = 10/0      # stops here: Error("divide by zero at 2:1")
+print "b"     # never runs
+```
+
+It names where it happened, line and column, and points at the code. The position is the operation that failed, also
+when it runs inside a function called elsewhere:
 ```text
 f(x) := 10 / x; f(0)
 » Error("divide by zero at 1:9")
   1 | f(x) := 10 / x; f(0)
     |         ^^
 ```
-The position is the operation that failed, also when it runs inside a function called elsewhere.
 
-Errors and exceptions in angle are tightly linked with the concept of optionally in variables:
+### `try`: back to a value
 
-The function `parse string as int?` either returns an int or a typed error "missing int" `!int` with associated (?todo) type format error or number to large etc
+A bare `try` catches a raised error and keeps it as its value, so `failed` tests it as above:
+```wasp
+r = try 10/0
+if r failed then r.message else 2   # "divide by zero"
+```
+`try` catches the error however deep inside the call it was raised.
 
-The result can be handled positively:  
-` if result { print "we have a number %d" % result }`  
-` if no result { print "parse did not return a number" }`  
-` if result failed { print "we have an error %e" % result }`  or   
-` if result failed { print "we have an error %s" % result.error }`  
-` on error { print "we have an error %e" % error }`  
-
-Just like in swift [[optional]]s can be unwrapped with tailing `!` which throws if the variables value is missing or erroneous.
-
-### Errors vs exceptions / signals
-Errors are non throwing value types, exceptions are ... special: they will propagate through the call stack unless they are explicitly caught, unlike in Java and similar languages, the try keyword is not necessary to catch errors, and a catch statement outside a block will catch all exceptions for its declared method:
-```text
-# not yet: catch blocks (card catch-blocks)
-fun do_dirty_stuff(){
- eat ()
- drink ()
- catch (no food){}
- catch (drunkenness){}
- on error{}
-}
+`try X else Y` gives Y instead; Y is a value or an action:
+```wasp
+try 1/0 else 0   # 0
 ```
 
-Works now: a handler attached to a function from outside. Every call of the function that fails has the handler's value, as if its body were `try body else handler`:
+`try { … } catch { … }` is the same with blocks, and `catch e` names the Error:
+```wasp
+try { raise "boom" } catch e { e.message }   # "boom"
+```
+Python's `try: … except: …` works too.
+
+`finally` runs whatever happens; the value of `try`, or its Error, stays the result:
+```wasp
+n = 0
+r = try 10/2 finally n = 7
+r + n   # 12
+```
+
+### `on error of f`: a handler from outside
+
+A handler attached to a function from outside: every call of the function that fails gives the handler's value, as if
+its body were `try body else handler`.
 ```wasp
 divide(x) := 10/x
 on error of divide { 0 }
@@ -55,34 +93,42 @@ divide(0) + divide(5)   # 2
 ```
 `on error of f: 0` and `on error of f do 0` are the same.
 
-Exceptions can be converted (back) into errors with the `try` keyword:
-`int? i=try parse (string)`  needs no further catch block
+## Errors are not signals
 
-Exceptions are special [[signal]]s
-Because errors have their own value mechanism, using signals for control flow is encouraged:
+`emit`, `on` and the other [[signal]] words are a separate mechanism: `emit alarm` runs the `on alarm` handlers and
+the program goes on. `raise` and `throw` are always errors: an `on` handler never receives them, only `try` does.
+
+## Rust crates and components
+
+A function of a [[cargo]] crate or a WebAssembly component that returns a Rust `Err` (a WIT `result` error) raises it
+in warp, with the crate's message:
+```text
+use cargo semver
+semver.Version.parse("x")
+» Error("… unexpected character 'x' while parsing major version number")
 ```
-fun check the surroundings {
-  if man nearby: 
-    raise stop the machine!
-}
+Not yet: `try` does not catch such an error, the program stops (card try-crate-errors).
 
-fun main {
- go check the surroundings // asynchronous
- on stop the machine{
-  cancel everything
-  panic
-  exit
-}
+## Not yet (card error-gaps)
+
+- `effects of f` does not show that f can fail: `f(x) := 10/x`, `raise` and `error "neg"` all report `Pure`
+  (probes/fail_effects.warp). Plan: a `Fail` effect, inferred like the others, which `try`, `catch` and
+  `on error of` remove, and which `! Pure` rejects ([[effects]]).
+- A warp function exported through [[wit]] does not yet turn a failure into `result<T, string>` for the Rust side.
+- Where a caller can take it, an error could travel back as the Error value instead of being raised.
+- A field of an Error is not an error yet: `(try 10/0).count` is 1 instead of the Error.
+- `catch` blocks inside a function, catching for the whole function (card catch-blocks):
+```text
+fun do_dirty_stuff(){
+ eat ()
+ drink ()
+ catch (no food){}
+ catch (drunkenness){}
 }
 ```
 
-### When do functions throw, when do they return optionals?
-To avoid function coloring, we may introduce the following convention:
-`int i= parse (string)` is legal but marks the containing function as potentially throwing
-`int? i= fun (string)` catches any potential integer errors, but not exceptions  
-functions explicitly marked as throwing need not return optional values:
-`parse string as int may fail` is identical to
-`parse string as int?`
-Only when there are multiple return values will these notations differ.
-
-Note that `no result` is [[true]] both for missing and erroneous objects, which might be sufficient for most control flow, otherwise one can distinguish  with `result == 0` == `result null` `result missing` `result empty` and  `result failed`
+Plans, not decided (card error-gaps): optional types as the error result. `parse string as int?` would return an int
+or an Error, `int? i = try parse(s)` would need no catch, and `parse string as int may fail` would mean the same as
+`int?`. A function without `?` that calls a failing one would itself be marked as failing (the `Fail` effect above),
+so errors never color functions by hand. `no result` would be true for both missing and failed values
+([[optional]]).

@@ -1,7 +1,7 @@
 Signals can be sent from any branch of any [[thread]] at any time using `emit` (or `send` without `to`); `raise` and
 `throw` are for errors only (P163). `fire`, `trigger` and `signal` work as `emit`, with a note.
-They can be received in multiple locations using the `catch` and `on` keywords.
-Unlike [[error]]s, which are value types, exceptions are special [[signals]] which can only be received higher up in the call stack.
+They can be received in multiple locations using the `on` keyword.
+[[Error]]s are not signals: a raised error reaches only a `try` higher up in the call stack, never an `on` handler.
 
 ```text
 fun check the surroundings {

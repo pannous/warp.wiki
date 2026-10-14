@@ -9,8 +9,8 @@ Angle gives you
 ```
 try item = inventory[name] else invalidSelection
 ```
-Once an error is assigned to a variable (item), it behaves like an unfulfilled optional:
-calling e.g. `item.count` without [[elvis]] operator `.?` activates the throwing of the exception, in this case the invalidSelection Error.
+When `inventory[name]` is missing, `item` is `invalidSelection`.
+Not yet (card error-gaps): a field of an Error, like `item.count` on a failed `item`, does not raise the Error.
 
 
 Instead of 
@@ -19,7 +19,7 @@ Instead of
             throw VendingMachineError.outOfStock
         }
 ```
-In the assert macro, the else block is implicitly throwing:
+In `assert`, the `else` text is raised as the error:
 ```
 assert item.count > 0 else outOfStock
 ```

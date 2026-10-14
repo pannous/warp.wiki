@@ -9,6 +9,9 @@ Only a raised error (`raise`, `1/0`, an index out of range) propagates; a bare [
 (`r = try 10/0; if r failed then 1 else 2` is 1), `try … else` or `catch` handles it.
 
 ### In the ABI
+Today a raised error is a WebAssembly exception: runtime errors throw the tag `warp_error` while a `try` runs, which
+catches it with `try_table`, however deep it happened. The smart-pointer scheme below was the earlier plan.
+
 Exceptions can be represented and handled in the [[ABI]] via [[smart pointer]]s.
 We do not need extensions to the WASM MVP in order for this to work:
 
