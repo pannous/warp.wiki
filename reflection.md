@@ -33,6 +33,15 @@ area.dump        # area(width:int, height:int) := width*height
 `area.body` is the body alone, `f.effects` what it does besides computing (`IO` for printing, [[effects]]); `dir(area)`
 lists these words. The words take the function itself, never call it.
 
+A body is code, as is what `parse` gives: it prints as its source and tests as its form too.
+
+```warp
+type area.body           # code
+area.body                # width*height
+area.body is operation   # yes
+type parse("1+1")        # code
+```
+
 A real field always wins: an object with a field `params` gives its field. Runnable: samples/reflection.warp.
 
 ### Doc strings
