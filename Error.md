@@ -129,8 +129,10 @@ fun do_dirty_stuff(){
 }
 ```
 
-Plans, not decided (card error-gaps): `int?` as a short form of `int or error`. `parse string as int?` would return
-an int or an Error, `int? i = try parse(s)` would need no catch, and `parse string as int may fail` would mean the same as
+Decided, not built yet (card error-gaps): `int?` means an int, nothing (ø) or an Error, `int or error` stays the
+precise form. An Error never lands in data: writing one into a field or a list element raises ("a field holds no error:
+handle it or declare `or error`"). `x is ø` asks for missing only, `x failed` for failed only, `if no x` and `x or 0`
+cover both. `parse string as int?` would return an int or an Error, `int? i = try parse(s)` would need no catch, and `parse string as int may fail` would mean the same as
 `int?`. A function without `?` that calls a failing one would itself be marked as failing (the `Fail` effect above),
 so errors never color functions by hand. `no result` would be true for both missing and failed values
 ([[optional]]).
