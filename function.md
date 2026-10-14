@@ -43,7 +43,8 @@ inc := add(1, _)
 inc 5   // 6
 ```
 
-Without the hole, `add 1` is the error "add needs a value for parameter b". `twice := double_it` names a
+Without the hole, `inc := add 1` is an error that names the fix: "add needs 2 arguments, inc := add 1 leaves some
+out … fix: inc := add(1, _)". `twice := double_it` names a
 function under a second name, as `twice = &double_it` does.
 
 ## Methods
