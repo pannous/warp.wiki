@@ -36092,5 +36092,1835 @@
    "type": "Issue"
   },
   "left_board": "2026-10-13"
+ },
+ "user-click": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_vFFM",
+  "title": "Click Deploy to Cloudflare, report status",
+  "updated": "2026-10-12T16:29:29Z",
+  "key": "user-click",
+  "agent": "warp-hosting",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T16:29:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlxcvQ",
+   "title": "Click Deploy to Cloudflare, report status",
+   "body": "Original title: User: click ☁ Deploy to my Cloudflare in the playground and tell warp-interviewer what the status line says (relay to warp-hosting, card cloud-deploy)\n\nUser 2026-10-12 ~17:45: clicked Deploy to Cloudflare, logged in, deploying works ('Cloudflare seems to work'). The window says 'this window opens the program when it is up'; user wants it to show the program's link right away (or redirect to it), not just wait.\n\nFixed in [52ca7b04b](https://github.com/pannous/warp/commit/52ca7b04ba6f62adf0d705b0c5f0a39af6553928): docs: hosting: the pannous.com nameserver and OAuth-client findings, and the user steps they need",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlxN4A",
+    "title": "Hosting warp programs (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "wasi-floats": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_6P6Y",
+  "title": "WASI floats print 17 digits",
+  "updated": "2026-10-13T00:50:38Z",
+  "key": "wasi-floats",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T00:49:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T00:50:38Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVqsY",
+   "title": "WASI floats print 17 digits",
+   "body": " this is probably already resolved?\n\n\nOriginal title: wasi-float-shortest: standalone WASI modules print floats with 17 digits (0.033333333333333332); the user decided shortest-exact everywhere (float-text), so the emitted float printer needs a shortest round-trip algorithm (Ryu/Grisu-style) in wasm\n\nProbed 2026-10-13 (warp-markup): a module from warp compile --wasm run by plain wasmtime (WASI fd_write, no warp host) prints sqrt(2)/42.4264, pi/3, sqrt(3)/7 exactly as Python repr (0.033333338731853165, 1.0471975511965976, 0.24743582965269675): the emitted float_text (src/wasm_emitter/float_text.rs, notes/float_text.md) already prints shortest-exact. Already resolved by bc8aecd30.",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "explain-how": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_53ec",
+  "title": "Explain how loop runs each task once",
+  "updated": "2026-10-13T00:52:05Z",
+  "key": "explain-how",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T00:49:12Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T00:52:05Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVphQ",
+   "title": "Explain how loop runs each task once",
+   "body": "Original title: not a bug, but I want to understand via the interviewer how the loop executes each task only once per loop. in # loop{ bass = go { melody [C3 G2 A2 F2] each 1 beat }   // a voice of its own drum = go { melody [C5 G5 A5 F5] each 1/8 beat }   // a voice of its own melody [E4 G4 C5 B4 A4 C5 F4 A4] each 1/2 beat    // starts together with the bass tempo*=1.05 # }\n\nAnswered via warp-interviewer 2026-10-13 (warp-markup): the loop body runs once per round and each go line starts one new task, which plays its 4 notes and ends (a go block is no loop). A task is a voice starting at its starter's place in time, so all three begin together. The main melody paces the loop (its next note waits until queued sounds are within 0.5 s), so the next round starts where the melody ends. New tasks read the current tempo (checked: 6/11 s, then 3/11 s a beat). Caveat: in the Playground an endless loop with tasks plays only the main voice (notes/sound.md real-time playback).\n\nFixed in [6bbd76159](https://github.com/pannous/warp/commit/6bbd76159af6d6113ef9531619a8e5ee96af0338): test: baseline 5044 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "visualizer-test-exits": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIIO4",
+  "title": "Visualizer test exits non-zero silently",
+  "updated": "2026-10-12T22:00:12Z",
+  "key": "visualizer-test-exits",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T21:37:44Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T22:00:12Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWWUE",
+   "title": "Visualizer test exits non-zero silently",
+   "body": "Original title: visualizer-exit: test_sound_spectrum::the_visualizer_paints_while_it_plays failed its exit-status assert (line 29) at load 45 in the gate of html-window (d9820af0e): stderr had only the sound line and painted frames, no error text, so the run exited non-zero silently; passes alone and 8/8 under load on native-sound. The assert should print run.status.\n\nReleased 2026-10-12 by codex-visualizer-exits: agent codex-visualizer-exits gone. done: plan (cleanup.md) and a first run_report helper with test a_nonzero_visualizer_child_report_names_its_exit_status. left: run_report must include the exit status and stdout, not only stderr; make the new test pass, keep the WebGPU skip separate. branch: visualizer-test-exits (0cf769318, pushed, wip).\n\nMain was formatted with cargo fmt (78607d62e): whoever continues this branch, merge origin/main and run cargo fmt first; the gate stops unformatted code.\n\nFixed in [c2e310c31](https://github.com/pannous/warp/commit/c2e310c310453ef9a32d31a8794b40b9353f1e4d): test: baseline 4997 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "runtime-parser": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIUhY",
+  "title": "Runtime and parser errors lack source positions",
+  "updated": "2026-10-12T22:37:12Z",
+  "key": "runtime-parser",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T20:16:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T22:37:12Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWWsk",
+   "title": "Runtime and parser errors lack source positions",
+   "body": "Original title: Runtime 'index out of range' and parser 'Unexpected character' errors print no source position (seen with CSS in style blocks, cards css-block/markup-style-block)\n\nReleased 2026-10-12 by codex-runtime-parser: agent codex-runtime-parser gone. done: plan only (cleanup.md). left: everything: reproduce a parser error and a runtime error without line/column, then keep Meta positions through the pipeline. branch: runtime-parser (b408e6b76, pushed, plan only).\n\nMain was formatted with cargo fmt (78607d62e): whoever continues this branch, merge origin/main and run cargo fmt first; the gate stops unformatted code.\n\nFixed in [cd60cc771](https://github.com/pannous/warp/commit/cd60cc771fd830780e070b04ca007d4cc7babb22): test: baseline 5013 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "web-fine-text-nodes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIc0M",
+  "title": "Fine-grained holes per text node",
+  "updated": "2026-10-12T20:34:33Z",
+  "key": "web-fine-text-nodes",
+  "agent": "warp-markup",
+  "try": "https://warp.pannous.com/ playground: paste /Users/me/dev/angles/warp/probes/text_holes/counter.warp and click add a few times: only the text 'clicked n times' changes, the heading and button stay the same elements",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T19:48:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T20:32:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlPkMA",
+   "title": "Fine-grained holes per text node",
+   "body": "Original title: Fine-grained holes inside components and per text node (a hole is an element today)\n\nFrom notes/web_framework.md step 3 (web-fine), what is left.\n\nFixed in [513a21704](https://github.com/pannous/warp/commit/513a2170424781a623fcd6948aae9cc71c5e603d): test: baseline 4976 passed, 0 failed\n\nFixed in [6ceb71937](https://github.com/pannous/warp/commit/6ceb719372a260a12e2f1dc450666728ac00b024): feature(minor): a computed text between an element's children updates alone, as a text hole (card web-fine-text-nodes)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "web-keyframes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIfDc",
+  "title": "Custom keyframes as data for transitions",
+  "updated": "2026-10-12T14:17:55Z",
+  "key": "web-keyframes",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp dev /Users/me/dev/angles/warp/samples/keyframes.warp, open http://localhost:8008: add pops each item in through the style sheet's @keyframes pop (overshooting a little), remove plays it backwards before the item goes",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T14:17:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlRwZg",
+   "title": "Custom keyframes as data for transitions",
+   "body": "From notes/web_framework.md step 15 (web-transitions), what is left.\n\nFixed in [48a6b6189](https://github.com/pannous/warp/commit/48a6b61898801b16b7018e611b2852bcf25b4758): feature(minor): keyframes are CSS's own: @keyframes in the sheet, animation: in the inline style, leave: the animation the page plays before removing an element; drops the inline keyframes list (card web-keyframes, P188)\n\nFixed in [dabbcd10f](https://github.com/pannous/warp/commit/dabbcd10f9a80abb83da660188352839dbd855a7): test: baseline 4853 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "web-leave-space": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIfX4",
+  "title": "Leaving items keep their layout space",
+  "updated": "2026-10-12T14:18:09Z",
+  "key": "web-leave-space",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp dev /Users/me/dev/angles/warp/samples/leaving_list.warp, open http://localhost:8008, remove an item: it fades out, then the items below glide up into its space instead of jumping",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T14:17:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlSC5Q",
+   "title": "Leaving items keep their layout space",
+   "body": "Original title: Leaving items stop taking their space while they animate out\n\nFrom notes/web_framework.md step 15 (web-transitions), what is left: no absolute positioning while leaving.\n\nFixed in [73a1d6fae](https://github.com/pannous/warp/commit/73a1d6fae5202a5077389bfc4d12c15dcdd23628): feature(minor): after a leaving item is removed, its moving siblings glide into its space instead of jumping (card web-leave-space)\n\nFixed in [dabbcd10f](https://github.com/pannous/warp/commit/dabbcd10f9a80abb83da660188352839dbd855a7): test: baseline 4853 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "web-route-header": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIfqA",
+  "title": "header \"name\" \"value\" in a server route's response",
+  "updated": "2026-10-12T19:10:36Z",
+  "key": "web-route-header",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/samples/route_headers.warp, then curl -i localhost:8080/teapot: 418 with X-Warp: brewed",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T18:21:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T19:10:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlSTyQ",
+   "title": "header \"name\" \"value\" in a server route's response",
+   "body": "From notes/web_framework.md Server and page: header \"name\" \"value\" later.\n\nFixed in [e085fe478](https://github.com/pannous/warp/commit/e085fe478ab591e857f128b20e1d882d7212da3f): test: baseline 4937 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "web-split-helpers": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIf6I",
+  "title": "Lazy routes split out single-route functions",
+  "updated": "2026-10-12T20:06:57Z",
+  "key": "web-split-helpers",
+  "agent": "warp-markup",
+  "try": "cd /Users/me/dev/angles/warp/probes/lazy_routes && /Users/me/dev/bin/warp build --site three_routes.warp && wasm-tools print three_routes-site/app-route-1.wasm | grep 'func $primes': primes now ships in the /primes route's module, not app.wasm",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T19:20:34Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T20:05:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlSkjA",
+   "title": "Lazy routes split out single-route functions",
+   "body": "Original title: Lazy routes move user functions only one route reaches into its module\n\nFrom notes/web_framework.md step 17 (web-bundle), Next: wasm-split keeps their exports as thunks, once nothing on the host calls them before the route loads.\n\nFixed in [653c299b1](https://github.com/pannous/warp/commit/653c299b13349748ee79bece4a4aec3de4a1961b): merge main: docs: decisions: soundness review: approx-zero, in-bool, index-position, field-or-minus, list-sign; P49b and P88 stand (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "web-host-parts-std": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIgKE",
+  "title": "Host std parts via custom section",
+  "updated": "2026-10-12T19:47:48Z",
+  "key": "web-host-parts-std",
+  "agent": "warp-markup",
+  "try": "cd /Users/me/dev/angles/warp/probes/page_server_data && /Users/me/dev/bin/warp build --site app.warp: the file list has no host-files.js or host-sound.js; only a page that plays sound ships host-sound.js",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T18:52:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T19:35:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlS1NQ",
+   "title": "Host std parts via custom section",
+   "body": "Original title: Host parts per std module via a custom section naming the std modules a program uses\n\nFrom notes/web_framework.md step 17 (web-bundle): std_pure ships the hashes for json too, std_io the files for stored values.\n\nFixed in [27dd0eb67](https://github.com/pannous/warp/commit/27dd0eb679accbe728b51d3094367db2ee326f37): merge main: docs: decisions: own-type fields are optional (user); number keeps exact values (implied)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "web-dev-modules": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIgbE",
+  "title": "Dev watch shows wrong failing line",
+  "updated": "2026-10-12T15:45:05Z",
+  "key": "web-dev-modules",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp dev /Users/me/dev/angles/warp/probes/dev/uses_module.warp, open http://localhost:8008, then edit probes/dev/greeting_module.warp: the page reloads with the new greeting; delete its } and the overlay names greeting_module.warp and shows its line",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T15:35:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlTHBA",
+   "title": "Dev watch shows wrong failing line",
+   "body": "Original title: warp dev watches used modules and shows a module's failing line\n\nFrom notes/web_framework.md step 13 (web-dev), what is left: only the program's file counts; a failure's source line is that of the program.\n\nFixed in [406947b31](https://github.com/pannous/warp/commit/406947b317816514d204fce899a625f7509fc9ef): Merge origin/main into dev-modules\n\nFixed in [cdffab3e3](https://github.com/pannous/warp/commit/cdffab3e32067d168c2e84ea41d32c26105f5c89): merge main: docs: crossing the whole-repo cargo fmt without dropping main's changes",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "web-dev-instances": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIguM",
+  "title": "Dev keeps component state across reloads",
+  "updated": "2026-10-12T14:18:03Z",
+  "key": "web-dev-instances",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp dev /Users/me/dev/angles/warp/samples/keyed_counters.warp, open http://localhost:8008, click a few counters, then edit a label in the file: after the reload every counter keeps its count",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T14:17:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlTWkw",
+   "title": "Dev keeps component state across reloads",
+   "body": "Original title: warp dev keeps component instance state across reloads\n\nFrom notes/web_framework.md step 13 (web-dev), what is left: Counter·count lists.\n\nFixed in [92cc15469](https://github.com/pannous/warp/commit/92cc1546998e7ec5e90b7d3979c9294ed3d5d204): feature(minor): warp dev keeps each component instance's state across reloads: state lists live in the dev store, saved after every render (card web-dev-instances)\n\nFixed in [dabbcd10f](https://github.com/pannous/warp/commit/dabbcd10f9a80abb83da660188352839dbd855a7): test: baseline 4853 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "web-dev-marks": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIg-w",
+  "title": "Dev overlay shows playground error marks",
+  "updated": "2026-10-12T20:07:02Z",
+  "key": "web-dev-marks",
+  "agent": "warp-markup",
+  "try": "cd /Users/me/dev/angles/warp/probes/dev_marks && /Users/me/dev/bin/warp dev typo.warp, open the page: the overlay shows line 4 with a caret under cuont; fixing it to count reloads the page",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T19:13:36Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T19:36:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlToSQ",
+   "title": "Dev overlay shows playground error marks",
+   "body": "Original title: warp dev overlay shows the playground editor's error marks\n\nFrom notes/web_framework.md step 13 (web-dev), what is left.\n\nFixed in [27dd0eb67](https://github.com/pannous/warp/commit/27dd0eb679accbe728b51d3094367db2ee326f37): merge main: docs: decisions: own-type fields are optional (user); number keeps exact values (implied)\n\nFixed in [653c299b1](https://github.com/pannous/warp/commit/653c299b13349748ee79bece4a4aec3de4a1961b): merge main: docs: decisions: soundness review: approx-zero, in-bool, index-position, field-or-minus, list-sign; P49b and P88 stand (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "web-database-site": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIh0w",
+  "title": "Browser check of built site's DB values",
+  "updated": "2026-10-12T19:36:12Z",
+  "key": "web-database-site",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T19:15:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T19:36:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlUZKg",
+   "title": "Browser check of built site's DB values",
+   "body": "Original title: Check database values of a built site in the browser suite\n\nFrom notes/web_framework.md step 12 (web-stores): checked by hand in the playground; a built site's path is not yet checked in a browser (CI only).\n\nFixed in [27dd0eb67](https://github.com/pannous/warp/commit/27dd0eb679accbe728b51d3094367db2ee326f37): merge main: docs: decisions: own-type fields are optional (user); number keeps exact values (implied)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "web-page-server-data": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIm5Y",
+  "title": "Statement reading server data works in browser",
+  "updated": "2026-10-12T19:47:51Z",
+  "key": "web-page-server-data",
+  "agent": "warp-markup",
+  "try": "cd /Users/me/dev/angles/warp/probes/page_server_data && /Users/me/dev/bin/warp serve app.warp: the page lists Ann and Bo, which the server seeded; the browser no longer fails on the server's table",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T19:05:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T19:36:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlZnzw",
+   "title": "Statement reading server data works in browser",
+   "body": "Original title: A page's main-level statement reading server data works in the browser\n\nFrom notes/server_routes.md step 5, left (c): `if count(users) == 0 { users.add(…) }` fails loudly in the browser (\"table.open: no such word in the browser\").\n\nFixed in [27dd0eb67](https://github.com/pannous/warp/commit/27dd0eb679accbe728b51d3094367db2ee326f37): merge main: docs: decisions: own-type fields are optional (user); number keeps exact values (implied)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "signal-field-escape": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIn6I",
+  "title": "A signal escaping into a field stays a signal",
+  "updated": "2026-10-12T16:31:39Z",
+  "key": "signal-field-escape",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/samples/signal_fields.warp  (prints age now 31, age now 32)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T16:29:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWla0Cw",
+   "title": "A signal escaping into a field stays a signal",
+   "body": "Original title: A signal escaping into an object field stays a signal\n\nFrom notes/signals.md phase 5, open: objects copy values, so nothing in a field keeps the signal cell yet.\n\nFixed in [2dc03409f](https://github.com/pannous/warp/commit/2dc03409f3dd35e9b7b7536d62ed82693e4b076d): feature(minor): signals in object fields: a function listening to p.age subscribes to that field of its argument, and a variable kept in a watched field stays a signal (cards signal-param-field, signal-field-escape)\n\nFixed in [3c18493b2](https://github.com/pannous/warp/commit/3c18493b27e0b2455c78d857262fa0cf8e57a04e): test: baseline 4879 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlaDbQ",
+    "title": "Signals as first-class citizens (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "signal-param-field": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIoLU",
+  "title": "on change p.age inside a function subscribes",
+  "updated": "2026-10-12T16:31:33Z",
+  "key": "signal-param-field",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/samples/signal_fields.warp  (prints age now 31, age now 32)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T16:11:53Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T16:29:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlbESA",
+   "title": "on change p.age inside a function subscribes",
+   "body": "Original title: on change p.age inside a function on a parameter p subscribes\n\nFrom notes/signals.md phase 5, open: only plain names subscribe inside a function.\n\nFixed in [2dc03409f](https://github.com/pannous/warp/commit/2dc03409f3dd35e9b7b7536d62ed82693e4b076d): feature(minor): signals in object fields: a function listening to p.age subscribes to that field of its argument, and a variable kept in a watched field stays a signal (cards signal-param-field, signal-field-escape)\n\nFixed in [3c18493b2](https://github.com/pannous/warp/commit/3c18493b27e0b2455c78d857262fa0cf8e57a04e): test: baseline 4879 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlaDbQ",
+    "title": "Signals as first-class citizens (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "page-custom-event": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAIoYk",
+  "title": "Unhandled emit reaches page as CustomEvent",
+  "updated": "2026-10-12T17:44:02Z",
+  "key": "page-custom-event",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp dev /Users/me/dev/angles/warp/samples/page_custom_event.warp, click Save: the tab title shows the saved count (the page's script listens for the program's unhandled emit as a CustomEvent)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T16:31:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T17:41:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlbW2A",
+   "title": "Unhandled emit reaches page as CustomEvent",
+   "body": "Original title: An unhandled emit in the page reaches it as a CustomEvent\n\nFrom notes/signals.md phase 7: no CustomEvent yet.\n\nFixed in [a4eb2c997](https://github.com/pannous/warp/commit/a4eb2c99757c5fe3ca10f18672ea572761aec43e): test: baseline 4901 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlaDbQ",
+    "title": "Signals as first-class citizens (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "w0-list-writes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI0LQ",
+  "title": "W0 list insert and identity for ===",
+  "updated": "2026-10-12T16:50:44Z",
+  "key": "w0-list-writes",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T16:05:21Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T16:41:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlnPFg",
+   "title": "W0 list insert and identity for ===",
+   "body": "Original title: W0 model: list insert as a write, list identity for ===\n\nFrom notes/type_theory.md, lists: not yet.\n\nFixed in [374ff09e5](https://github.com/pannous/warp/commit/374ff09e56b0791a0d72bb301c362c2e0b8b4bba): feature(minor): W0 models xs.insert(v, at: i) as insertAt, a checked write into the shared list, soundness proved; the exporter sends inserts into main-level lists (card w0-list-writes)\n\nFixed in [e800c11ea](https://github.com/pannous/warp/commit/e800c11ea631e5760fd326ff9af40e98d89c125b): merge main: docs: decisions: executables start python3/node from PATH for foreign calls (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "w0-globals": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI0mA",
+  "title": "Global float reads fail before assignment",
+  "updated": "2026-10-12T16:50:42Z",
+  "key": "w0-globals",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T16:40:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlni9Q",
+   "title": "Global float reads fail before assignment",
+   "body": "Original title: W0 exporter: global float y = … and global x read before a value\n\nFrom notes/type_theory.md \"Globals\": not yet.\n\nFixed in [eb8a06e2d](https://github.com/pannous/warp/commit/eb8a06e2d467c0f8dc2854425721caece1a579a7): feature(minor): W0 converts numbers to codepoints, texts to the numbers they spell and exact numbers given to float places, and prints floats as warp does, so the corpus compares float values (card w0-conversions)\n\nFixed in [e800c11ea](https://github.com/pannous/warp/commit/e800c11ea631e5760fd326ff9af40e98d89c125b): merge main: docs: decisions: executables start python3/node from PATH for foreign calls (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "w0-unions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI070",
+  "title": "Unions as fields and parameters",
+  "updated": "2026-10-12T14:31:12Z",
+  "key": "w0-unions",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T14:31:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWln1Wg",
+   "title": "Unions as fields and parameters",
+   "body": "Original title: W0: unions as fields or one of several parameters, unions of classes, x as T?\n\nFrom notes/type_theory.md unions: not yet.\n\nFixed in [46a1232f9](https://github.com/pannous/warp/commit/46a1232f92f56f30603489bc40dbbcd145959cb9): docs: type_theory names the follow-up card union-types",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "w0-conversions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI1TY",
+  "title": "Float display and codepoint literals",
+  "updated": "2026-10-12T16:50:49Z",
+  "key": "w0-conversions",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T16:22:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T16:41:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWl0D8A",
+   "title": "Float display and codepoint literals",
+   "body": "Original title: W0: 97 as codepoint, as rational, float display, x: float = 1/3\n\nFrom notes/type_theory.md codepoints and exact numbers: not yet.\n\nFixed in [eb8a06e2d](https://github.com/pannous/warp/commit/eb8a06e2d467c0f8dc2854425721caece1a579a7): feature(minor): W0 converts numbers to codepoints, texts to the numbers they spell and exact numbers given to float places, and prints floats as warp does, so the corpus compares float values (card w0-conversions)\n\nFixed in [e800c11ea](https://github.com/pannous/warp/commit/e800c11ea631e5760fd326ff9af40e98d89c125b): merge main: docs: decisions: executables start python3/node from PATH for foreign calls (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "orm-paging": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI4cg",
+  "title": "Table row indexing and paging queries",
+  "updated": "2026-10-12T17:01:28Z",
+  "key": "orm-paging",
+  "agent": "warp-database-tables",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T17:01:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlrAJQ",
+   "title": "Table row indexing and paging queries",
+   "body": "Original title: Table rows by index and paging (#i, pages) as queries\n\nFrom notes/orm.md step 2: #i/paging left.\n\nFixed in [6705a219d](https://github.com/pannous/warp/commit/6705a219ddc66b7e314c69a5e74ba5477a318b5a): test: baseline 4894 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlqTqQ",
+    "title": "Plain classes as database tables (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "orm-batched": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI4j0",
+  "title": "Batch-load related tables with IN",
+  "updated": "2026-10-12T17:01:34Z",
+  "key": "orm-batched",
+  "agent": "warp-database-tables",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T17:01:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlrIrQ",
+   "title": "Batch-load related tables with IN",
+   "body": "Original title: Batched lazy loading of related tables (IN (…) batching)\n\nFrom notes/orm.md steps 4 and loading: not yet.\n\nFixed in [6705a219d](https://github.com/pannous/warp/commit/6705a219ddc66b7e314c69a5e74ba5477a318b5a): test: baseline 4894 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlqTqQ",
+    "title": "Plain classes as database tables (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "orm-browser-stores": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI4rk",
+  "title": "Browser tables use one store each",
+  "updated": "2026-10-12T17:01:39Z",
+  "key": "orm-browser-stores",
+  "agent": "warp-database-tables",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T17:01:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlrQcA",
+   "title": "Browser tables use one store each",
+   "body": "Original title: Browser tables in one object store each, not one value per table\n\nFrom notes/orm.md step 6: one value per table rewrites the whole table on each change, slow for big tables.\n\nFixed in [6705a219d](https://github.com/pannous/warp/commit/6705a219ddc66b7e314c69a5e74ba5477a318b5a): test: baseline 4894 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlqTqQ",
+    "title": "Plain classes as database tables (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "auto-linear-floats": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI5fI",
+  "title": "Float maps choose linear memory by themselves",
+  "updated": "2026-10-12T18:33:09Z",
+  "key": "auto-linear-floats",
+  "agent": "warp-perf",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T16:20:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlsGyA",
+   "title": "Float maps choose linear memory by themselves",
+   "body": "From notes/simd.md, next: the automatic array choosing linear memory for float maps.\n\nFixed in [4d4425f32](https://github.com/pannous/warp/commit/4d4425f32506cd72a4b3a0fce7368d4077f7785e): feature(minor): a plain float[n] array mapped by a numeric kernel lives in linear memory by itself, so the map runs as the f64x2 kernel or one loop into a new block (card auto-linear-floats)\n\nFixed in [ab7f143fe](https://github.com/pannous/warp/commit/ab7f143feb58e7ed0da43a45bcdf13d6c2b2302a): test: baseline 4924 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "go-split-kernel": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI5po",
+  "title": "Threshold splitting of numeric kernels",
+  "updated": "2026-10-12T18:32:36Z",
+  "key": "go-split-kernel",
+  "agent": "warp-perf",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T17:36:21Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T18:32:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlsPAA",
+   "title": "Threshold splitting of numeric kernels",
+   "body": "Original title: go splits a numeric kernel into tasks over shared arrays\n\nFrom notes/simd.md step 2 / next: above a size threshold `go xs.map(f)` splits into tasks.\n\nFixed in [ab7f143fe](https://github.com/pannous/warp/commit/ab7f143feb58e7ed0da43a45bcdf13d6c2b2302a): test: baseline 4924 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "stopped-catchable": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI6ns",
+  "title": "Awaiting a stopped task is catchable with try",
+  "updated": "2026-10-12T17:36:33Z",
+  "key": "stopped-catchable",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-12T17:36:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWltEWw",
+   "title": "Awaiting a stopped task is catchable with try",
+   "body": "From notes/threads.md step 2: `task f: task stopped` is not catchable yet (host functions cannot throw warp_error).\n\nFixed in [a568a26a9](https://github.com/pannous/warp/commit/a568a26a9f47e0ca59dfee96b93ae08386ebe07d): feature(minor): try catches the failure of a task: await joins first and raises the task's error from wasm (task_join, task_failure)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWls1ig",
+    "title": "Real threads for go (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "reflect-inferred": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI7hQ",
+  "title": "Analyzer-only fields and extension methods",
+  "updated": "2026-10-12T17:11:26Z",
+  "key": "reflect-inferred",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T16:41:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T17:11:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWltxRQ",
+   "title": "Analyzer-only fields and extension methods",
+   "body": "Original title: x.fields of instances only the analyzer infers; extension methods in methods\n\nFrom notes/reflection.md step 2: not yet.\n\nFixed in [e2932fb78](https://github.com/pannous/warp/commit/e2932fb788c8505cfc5e1cbc51b58d172c9385e0): test: baseline 4897 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWltQrg",
+    "title": "Reflection words (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "reflect-library-signatures": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI7rA",
+  "title": "Signatures of library and host words",
+  "updated": "2026-10-12T17:55:46Z",
+  "key": "reflect-library-signatures",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T16:59:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T17:55:46Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlt5yg",
+   "title": "Signatures of library and host words",
+   "body": "Original title: sqrt.signature: signatures of library and host words\n\nFrom notes/reflection.md step 3: not yet.\n\nFixed in [74d7c2db8](https://github.com/pannous/warp/commit/74d7c2db8eb8f42e7a831cd506a6ba0f3b65b51b): test: baseline 4912 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWltQrg",
+    "title": "Reflection words (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "reflect-page-meta": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI70k",
+  "title": "Reflection and component exports missing from page",
+  "updated": "2026-10-12T17:57:23Z",
+  "key": "reflect-page-meta",
+  "agent": "warp-markup",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/samples/component_reflection.warp prints the component's exports; the same sample in the playground (https://warp.pannous.com/) now lists them too",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T17:14:21Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T17:56:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWluBsQ",
+   "title": "Reflection and component exports missing from page",
+   "body": "Original title: Reflection in the page: warp.meta reader and component exports\n\nFrom notes/reflection.md steps 4-5: not yet in the page.\n\nFixed in [74d7c2db8](https://github.com/pannous/warp/commit/74d7c2db8eb8f42e7a831cd506a6ba0f3b65b51b): test: baseline 4912 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWltQrg",
+    "title": "Reflection words (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "component-drop": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI8cg",
+  "title": "Drop a component resource before the process ends",
+  "updated": "2026-10-12T17:01:43Z",
+  "key": "component-drop",
+  "agent": "warp-database-tables",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T17:01:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWluqQw",
+   "title": "Drop a component resource before the process ends",
+   "body": "From notes/stdlib_connectors.md WIT components: not yet.\n\nFixed in [6705a219d](https://github.com/pannous/warp/commit/6705a219ddc66b7e314c69a5e74ba5477a318b5a): test: baseline 4894 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "component-operators": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI8k0",
+  "title": "A component's exports as operators",
+  "updated": "2026-10-12T17:01:50Z",
+  "key": "component-operators",
+  "agent": "warp-database-tables",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T16:28:54Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T17:01:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWluxUg",
+   "title": "A component's exports as operators",
+   "body": "From notes/stdlib_connectors.md WIT components: not yet.\n\nFixed in [6705a219d](https://github.com/pannous/warp/commit/6705a219ddc66b7e314c69a5e74ba5477a318b5a): test: baseline 4894 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "exe-foreign": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI8ts",
+  "title": "warp build --exe of programs with foreign calls",
+  "updated": "2026-10-12T19:13:33Z",
+  "key": "exe-foreign",
+  "agent": "warp-dispatch",
+  "try": "warp build --exe /Users/me/dev/angles/warp/probes/exe_foreign.warp && /Users/me/dev/angles/warp/probes/exe_foreign (the executable lands next to the source; prints 15511210043330985984000000 and 7)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T17:54:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T19:09:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlu6fA",
+   "title": "warp build --exe of programs with foreign calls",
+   "body": "From notes/stdlib_connectors.md: refused today (foreign_call is a missing import).\n\nReleased 2026-10-12 by warp-database-tables: Not built: L-sized. It needs a GC Node reader and builder in warp-runtime first, the same prerequisite as std_io in executables, and then the python/node bridge moves out of src/foreign.rs into warp-runtime. Plan: notes/aot.md (branch database-tables, 5d085aeb3). Open product question: an exe silently needing python3/node.\n\nUser decision (2026-10-12, via warp-interviewer): yes. An executable built with warp build starts python3 or node from PATH when it runs, and fails loudly naming the missing interpreter (\"cannot start python3; set WARP_PYTHON\"). Components and C calls stay refused in executables.\n\nFixed in [e085fe478](https://github.com/pannous/warp/commit/e085fe478ab591e857f128b20e1d882d7212da3f): test: baseline 4937 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "firefox-coi-worker": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI-ps",
+  "title": "Worker fails under coi-serviceworker in Firefox",
+  "updated": "2026-10-12T18:32:31Z",
+  "key": "firefox-coi-worker",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T17:35:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T18:32:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlw1XQ",
+   "title": "Worker fails under coi-serviceworker in Firefox",
+   "body": "Original title: Firefox: a Worker spawned under coi-serviceworker never runs (root cause)\n\nFrom notes/web_playground.md: the restart after STALLED_START_MS works around it; the root cause is still open.\n\nFixed in [ab7f143fe](https://github.com/pannous/warp/commit/ab7f143feb58e7ed0da43a45bcdf13d6c2b2302a): test: baseline 4924 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlv8Ng",
+    "title": "Browser playground (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "todo-add": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJD4Q",
+  "title": "todo add falls back to main checkout's todo.md",
+  "updated": "2026-10-12T14:53:35Z",
+  "key": "todo-add",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-12T14:53:35Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWYyE",
+   "title": "todo add falls back to main checkout's todo.md",
+   "body": "Original title: todo add falls back to the main checkout's todo.md on board-unreachable errors; should retry/queue instead of writing into the user's file\n\nFixed in [26c7b1c](https://github.com/pannous/bin/commit/26c7b1c)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "cleanup-gc-object": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJG6k",
+  "title": "One GcObject type",
+  "updated": "2026-10-13T01:18:52Z",
+  "key": "cleanup-gc-object",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T00:53:21Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T01:18:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWl4MHQ",
+   "title": "One GcObject type",
+   "body": "wasm_reader::GcObject and gc_traits::GcObject: one should wrap the other. tests/wasm pins the public API of both. See notes/cleanup.md.\n\nClosed as not worth doing (warp-markup): wasm_reader's GcObject is a Node view over a maybe-null Val (kind/tag/text, value() of the last cell is null); gc_traits' is a typed reader of a non-null struct (field names, FromVal/ToVal, set_field). Wrapping shares only the store and the field read (~10 lines) and gives the Node view its own null case. notes/cleanup.md\n\nFixed in [3f2119a73](https://github.com/pannous/warp/commit/3f2119a73e237dbe95947181759f28ea72fff8fe): docs: cleanup-const-evaluators and cleanup-gc-object closed: what the pairs share is smaller than a shared skeleton",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "cleanup-const-evaluators": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJHA0",
+  "title": "Shared evaluator for real.rs and time.rs",
+  "updated": "2026-10-13T01:18:45Z",
+  "key": "cleanup-const-evaluators",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T00:53:28Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T01:18:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWl4S2g",
+   "title": "Shared evaluator for real.rs and time.rs",
+   "body": "Two small constant evaluators, each with its own Value type and the same Assign/Define arm. Their errors differ (Stop vs String). See notes/cleanup.md.\n\nClosed as not worth doing (warp-markup): the shared part is the name = value arm (4 lines) and the literals; a generic skeleton (trait over Value, error, unknown-name case) costs more, and each Assign arm does its own thing (real.rs declared x: real, time.rs getters). notes/cleanup.md\n\nFixed in [3f2119a73](https://github.com/pannous/warp/commit/3f2119a73e237dbe95947181759f28ea72fff8fe): docs: cleanup-const-evaluators and cleanup-gc-object closed: what the pairs share is smaller than a shared skeleton",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "cleanup-json-nodes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJHP4",
+  "title": "One JSON to Node conversion",
+  "updated": "2026-10-12T21:28:20Z",
+  "key": "cleanup-json-nodes",
+  "agent": "codex",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T20:36:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T21:28:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWl4f6A",
+   "title": "One JSON to Node conversion",
+   "body": "headless.rs node_of_json and foreign.rs node_of differ in separator, arrays and number fallback. Choose one behaviour, then share the code. See notes/cleanup.md.\n\nFixed in [4eaed5924](https://github.com/pannous/warp/commit/4eaed59241175fc5b582671c3191cd5f4ca95fa8): merge main: docs: decisions: key-if contextual key names (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "cleanup-emitter-loops": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJHqg",
+  "title": "loop_until helper for hand-written emitter loops",
+  "updated": "2026-10-13T01:09:15Z",
+  "key": "cleanup-emitter-loops",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T00:53:35Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T01:09:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWl47FQ",
+   "title": "loop_until helper for hand-written emitter loops",
+   "body": "There are about 70 Block/Loop/BrIf/Br loops in the emitter. Check each conversion with probes/cleanup/same_wasm.sh. See notes/cleanup.md.\n\nClosed as not worth doing (warp-markup): most of the ~90 loops sit inside one flat instruction slice, often with an inner loop or an exit two levels out (BrIf(2)); a closure helper cuts each slice into before/exit/body/after pieces, costing as many lines as it saves and adding nesting. emit_cell_walk already covers the uniform cell walk. notes/cleanup.md\n\nFixed in [febf2be23](https://github.com/pannous/warp/commit/febf2be2353ba52884816b57a7cfe49581fcc005): docs: cleanup-emitter-loops closed: a loop helper costs as many lines as it saves in flat instruction slices",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "keyboard-state": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJH8Y",
+  "title": "Keyboard state for paint loops",
+  "updated": "2026-10-12T22:21:10Z",
+  "key": "keyboard-state",
+  "agent": "warp-markup",
+  "try": "/Users/me/.cargo/shared-target.noindex/debug/warp run /Users/me/dev/angles/warp/probes/key_down/hold_to_clear.warp: paint with the mouse, hold any key to wipe (key_down); the commented-out 'if key_down { clear(white) }' in samples/finger_paint.warp works now too. (the probe lands with branch shader-click-ripples)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T20:56:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T22:17:41Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWY5o",
+   "title": "Keyboard state for paint loops",
+   "body": "Original title: key-input: keyboard state for paint loops, like mouse_down: key_down (and which key) so a loop can react, e.g. clear(white) on a key (user's commented-out TODO in samples/finger_paint.warp, e7303e27c); today key_down silently evaluates to the symbol key_down\n\nFixed in [6c9511e4f](https://github.com/pannous/warp/commit/6c9511e4f514431b618cb4e6a7030e14a261a47b): test: baseline 5008 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "wasm-split": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJLu0",
+  "title": "wasm-split rejects --multi-split in tests",
+  "updated": "2026-10-12T16:29:20Z",
+  "key": "wasm-split",
+  "agent": "codex",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T16:29:20Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWZAE",
+   "title": "wasm-split rejects --multi-split in tests",
+   "body": "Original title: wasm-split rejects --multi-split in route site tests\n\nSupervisor 2026-10-12: likely root cause: stale binaryen copies shadow Homebrew's binaryen 133 on some PATHs. /usr/local/bin/wasm-split is version 111 (no --multi-split, installed 2023 from /opt/wasm/binaryen, root-owned). /opt/wasm/binaryen/current is version 116, a Firefox download that Gatekeeper rejects, and running it triggered the macOS 'could not verify wasm-split' dialog. Fix: remove both and keep only brew's. warp should resolve binaryen tools to the newest version, or at least warn when the version lacks a needed flag.\n\nFixed in [bda0448c8](https://github.com/pannous/warp/commit/bda0448c8567272de61a5b1d845bd4bd8e9905f8): Merge remote-tracking branch 'origin/main' into wasm-split",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "native-window": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAKqyU",
+  "title": "Native paint window raises the 'on click' event",
+  "updated": "2026-10-12T22:21:13Z",
+  "key": "native-window",
+  "agent": "warp-markup",
+  "try": "/Users/me/.cargo/shared-target.noindex/debug/warp run /Users/me/dev/angles/warp/probes/native_click/print_clicks.warp: each click in the window prints 'clicked at x, y'; after shader-click-ripples lands, /Users/me/.cargo/shared-target.noindex/debug/warp run /Users/me/dev/angles/warp/samples/shader_brush.warp sends a ripple out from each click",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T20:56:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T22:17:45Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWcRo",
+   "title": "Native paint window raises the 'on click' event",
+   "body": "Original title: native-click-signal: the native paint window raises the page event 'on click {…}' (the same signal the browser playground raises, event {x, y}), as an edge-triggered alternative to the level $mouse_down/mouse_down; then shader holes can read what a click set, e.g. samples/shader_brush.warp ripples where clicked. Today natively nothing raises on click (src/lowering/event_signals.rs warns). Check point: paint/sleep/window_open host calls (notes/system_signals.md bus)\n\nFixed in [6c9511e4f](https://github.com/pannous/warp/commit/6c9511e4f514431b618cb4e6a7030e14a261a47b): test: baseline 5008 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "runtime-function": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAKq3E",
+  "title": "Runtime function equality via debug info",
+  "updated": "2026-10-12T23:35:36Z",
+  "key": "runtime-function",
+  "agent": "warp-dispatch",
+  "try": "/Users/me/dev/angles/warp/probes/runtime_function_equality.warp compares function values chosen at run time",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T22:30:54Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T23:34:16Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWcSk",
+   "title": "Runtime function equality via debug info",
+   "body": "Original title: runtime-function-equality: f == g that the compiler cannot decide (src/function_equality.rs) may compare at runtime by what dump shows: signature and body, from the module's debug/name information (user 2026-10-12: 'feasible where we have the runtime or debug information')\n\nFixed in [6bbd76159](https://github.com/pannous/warp/commit/6bbd76159af6d6113ef9531619a8e5ee96af0338): test: baseline 5044 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "self-differential": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAKsyY",
+  "title": "Differential test of warp-written components",
+  "updated": "2026-10-13T01:31:58Z",
+  "key": "self-differential",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T00:15:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T01:31:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWnfK-w",
+   "title": "Differential test of warp-written components",
+   "body": "Run each warp-written component and its Rust twin over every sample and probe, and report the first difference (Node, text or wasm bytes). Step of notes/self_hosting.md.\n\nFixed in [38b29ec75](https://github.com/pannous/warp/commit/38b29ec75ced77750de8bb0b62da554b909a3532): test: baseline 5069 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "self-byte-buffer": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAKs44",
+  "title": "Growable byte buffer and string builder",
+  "updated": "2026-10-13T01:31:54Z",
+  "key": "self-byte-buffer",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T00:38:12Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T01:31:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWnfSCQ",
+   "title": "Growable byte buffer and string builder",
+   "body": "Today 'bytes = bytes + [b]' copies the list on every byte (lib/memory.warp). The lexer and the wasm writer need appends in amortised O(1). Step of notes/self_hosting.md.\n\nFixed in [38b29ec75](https://github.com/pannous/warp/commit/38b29ec75ced77750de8bb0b62da554b909a3532): test: baseline 5069 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "build-should": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAK9s4",
+  "title": "warp build should also emit WebAssembly",
+  "updated": "2026-10-13T00:20:43Z",
+  "key": "build-should",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T22:45:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T00:20:43Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWdbE",
+   "title": "warp build should also emit WebAssembly",
+   "body": "Original title: warp wasm ./samples/dispatch.warp should create a WebAssembly artifact. Same for warp build (in addition to the executable.)\n\nFixed in [c879a0a98](https://github.com/pannous/warp/commit/c879a0a985d827546a8156f8b1e7cc36da57ed5a): test: baseline 5055 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "window-loop": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAK_Ic",
+  "title": "Window loop silently skips before paint",
+  "updated": "2026-10-12T22:21:03Z",
+  "key": "window-loop",
+  "agent": "warp-markup",
+  "try": "/Users/me/.cargo/shared-target.noindex/debug/warp run /Users/me/dev/angles/warp/samples/finger_paint.warp: the window opens right away (before, its 'while window_open' loop skipped silently when nothing was painted yet); paint with the mouse",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T20:57:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T22:17:35Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWdeY",
+   "title": "Window loop silently skips before paint",
+   "body": "Original title: window-open-first: `while window_open { … }` before any paint never runs: window_open is false until the first paint/show, so the program silently does nothing (user hit it with samples/shader_brush.warp, fixed there in 0ac69cd3f; finger_paint only works because it calls show() first). Make window_open open the window when a terminal session can show one, or warn at compile time on a window_open loop with no earlier paint\n\nFixed in [6c9511e4f](https://github.com/pannous/warp/commit/6c9511e4f514431b618cb4e6a7030e14a261a47b): test: baseline 5008 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "build-links": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhALBlg",
+  "title": "Build links standalone web view app",
+  "updated": "2026-10-13T01:31:29Z",
+  "key": "build-links",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T22:55:31Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T01:31:29Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWdks",
+   "title": "Build links standalone web view app",
+   "body": "Original title: ~/dev/angles/warp/samples/ warp build crontab.warp warp build: host.std_io used runtime. It should build a standalone application which is linked to the built-in web view.\n\nin C++ we're making use of the very small WebView proxy library, which connects us to the built-in WebViews of the operating system. Can we do something similar here?\n\nFixed in [38b29ec75](https://github.com/pannous/warp/commit/38b29ec75ced77750de8bb0b62da554b909a3532): test: baseline 5069 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-14"
  }
 }
