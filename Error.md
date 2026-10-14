@@ -10,7 +10,7 @@ f(x) := if x < 0 then error "neg" else x
 r = f(-1)
 if r failed then 1 else 2   # 1
 ```
-`f(3) failed` is no. `r is failed` is the same test.
+`f(3) failed` is false. `r is failed` is the same test.
 
 The Error knows its text:
 ```wasp

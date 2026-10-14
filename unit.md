@@ -46,7 +46,7 @@ A conversion and a comparison read each amount from its zero:
 40°C as °F
 ```
 
-gives `104°F`, and `0°C == 32°F` is yes. Temperatures add only in one unit: `20°C + 5°C` is `25°C`, while
+gives `104°F`, and `0°C == 32°F` is true. Temperatures add only in one unit: `20°C + 5°C` is `25°C`, while
 `20°C + 50°F` is an error that asks to convert one first (`50°F as °C`). They compute at compile time only for now:
 in a loop or a function a temperature is a loud error.
 

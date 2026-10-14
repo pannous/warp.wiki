@@ -14,8 +14,8 @@ Falsy are no, 0 and 0.0, the empty text `''`, ø (nil, an unset reference), the 
 other empty objects, also of a known type (`cat{}`, an empty set or byte list). Everything else is truthy, including
 `{x:1}`, `[1]`, `{x:0}` and `[0]`.
 
-Falsy is not equal: only the number 0 equals `false` (the [[bool]] no is 0), so `0 == false` is yes while
-`'' == false` and `[] == false` are no.
+Falsy is not equal: only the number 0 equals `false` (the [[bool]] no is 0), so `0 == false` is true while
+`'' == false` and `[] == false` are false.
 
 A "truthy" value will satisfy the check performed by if or while statements. We use "truthy" and "falsy" to
 differentiate from the bool values True and False.

@@ -81,7 +81,7 @@ https://janet-lang.org/docs/data_structures/structs.html
 
 ## Maps in warp
 
-A single entry in braces `{a:1}` is a pair (`{a:1} == (a:1)` is yes) that becomes a one-entry map wherever a map is
+A single entry in braces `{a:1}` is a pair (`{a:1} == (a:1)` is true) that becomes a one-entry map wherever a map is
 needed: `m = {a:1}; m.count` is 1.
 
 A map is written with braces; its text is "{a:1 b:2}" in `str`, `print` and interpolation:

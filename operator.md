@@ -59,7 +59,7 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
 * index nr 1st 2nd 3rd 4th nth _th #
 * xor ⊻ ^|
 * nand ¬& ⊼ : not (a and b)
-* is not : not (a is b), `3 is not 4` is yes
+* is not : not (a is b), `3 is not 4` is true
 * and= &&=
 * or= ||=
 ```

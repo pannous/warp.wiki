@@ -7,9 +7,9 @@ and x=3 ([[int]]) are [[compatible]].
 
 ## Types and functions
 
-`==` between types is exact, `is` is the subtype test: `type(2) == type(3)` and `type(0) is number` are yes,
-`type(0) == number` is no. A value never equals a type: `3 == int` is no, with a hint toward `is`. Nor
-is a type a text: `type(x) == "int"` is no, with a hint toward the type word `type(x) == int`.
+`==` between types is exact, `is` is the subtype test: `type(2) == type(3)` and `type(0) is number` are true,
+`type(0) == number` is false. A value never equals a type: `3 == int` is false, with a hint toward `is`. Nor
+is a type a text: `type(x) == "int"` is false, with a hint toward the type word `type(x) == int`.
 
 Function values are equal when their written definitions (parameter names aside) and captured values are:
 

@@ -12,7 +12,7 @@ Only the number 0 equals `no`. Empty values such as `''`, `[]`, `{}` and ø are 
 an `if` or `while` treats them as no, see [[Truthiness]]. Arithmetic on ø stays an error: `() + 1` is "cannot extract a
 numeric value from ø".
 
-`bool(x)` gives the truthiness of any value: `bool([])` is no and `bool([0])` is yes (*planned* for collections,
+`bool(x)` gives the truthiness of any value: `bool([])` is false and `bool([0])` is true (*planned* for collections,
 card bool-of-collection).
 
 `as bool` and `bool(text)` are conversions: they read the word, as `"80" as int` gives 80. The words no, false
