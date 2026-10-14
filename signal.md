@@ -39,10 +39,10 @@ while x-->0 : print x
 
 Other than conditionals, listeners can react on access: set, get and change
 ```text
-# not yet: a while without a body, 👍 (card while-without); on set works
+# a while without a body 👍 (card while-without)
 x=10
 on set x {print "x changed to " value}
-while x-->0 👍🏻  
+while x-->0
 ```
 
 The signal event can be accessed within listeners with the `signal`/`event` keyword
