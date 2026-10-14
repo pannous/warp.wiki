@@ -25,6 +25,18 @@ Node{
 
 [[null]] values are omitted
 
+## map or markup
+
+A map whose only key is an element name is [[html]] markup: `{body: [{type: "image", src: "cat.jpg"}]}` is
+`<body type="image" src="cat.jpg"></body>`. As data it needs a second key or a quoted key:
+
+```warp
+page = {"body": [{type: "image", src: "cat.jpg"}]}
+page.body                                   // [{type:"image" src:"cat.jpg"}]
+page = {title: "Cats", body: [{type: "image", src: "cat.jpg"}]}
+page.body                                   // [{type:"image" src:"cat.jpg"}]
+```
+
 ## map functor
 
 The map [[functor]] of other programing languages is not necessary because it is a first class citizen:
