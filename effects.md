@@ -18,29 +18,23 @@ Code: `src/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/funct
   - **Allocation** — a list `[a b]`, record `{name: a}` or text join `"hi " + n` written in the function: reported by `effects of f`, but construction is [[pure]], so `! Pure`, folding and memoization ignore it
   - **Async** — starting, awaiting or controlling a task (`go`, `await`, `stop`, …), signals and channels ([[async]]): not pure
 
-## Effect handlers: `on … in`
+## Effect handlers: `emit` and `on`
 A function can ask for a value instead of knowing it, with `emit`:
 ```warp
 price(net) := net * (1 + emit tax_rate)
 ```
-Whoever calls it answers, with `on <event> { answer } in { block }`:
+The program answers with `on <event> { answer }`:
 ```warp
-on tax_rate { 0.2 } in { price(100) }    // 120
+price(net) := net * (1 + emit tax_rate)
+on tax_rate { 0.2 }
+price(100)    // 120
 ```
-While the block after `in` runs, every `emit tax_rate` gets the handler's value, 0.2, here and in every function the
-block calls; the code that asked goes on with it. The whole expression is the block's value.
+Every `emit tax_rate` gets the handler's value, 0.2, in every function, however deep the call; the code that asked
+goes on with it. An emit nobody handles does nothing and warns "no handler for event tax_rate".
 
-The innermost handler wins:
-```warp
-on tax_rate { 0.2 } in { on tax_rate { 0.1 } in { price(10) + price(20) } }    // 33
-```
-`break value` in a handler gives up instead: the block ends at once with that value, however deep the emit was:
-```warp
-on invalid { break -1 } in { parse_age("forty") }    // -1
-```
-A handled event leaves the effects: `checkout(net) := on tax_rate { 0.2 } in { price(net) }` is [[pure]], while
-`effects of price` is `tax_rate`. Without `in`, `on tax_rate {…}` answers program-wide. Example:
-`samples/effects.warp`; design: `notes/effect_handlers.md`.
+The compiler knows what a function asks for: `effects of price` is `tax_rate`, and `f := … ! Pure` rejects a function
+that emits an unhandled event (a declared `! tax_rate` allows it). Example: `samples/effects.warp`; design:
+`notes/effect_handlers.md`.
 
 ## Effect Eval (run-time `!`)
 A block known only at run time is compiled and run through the host import `run_block` ([[charged]] §5, `src/lowering/run_time_blocks.rs`). That call carries effect **Eval**: the function and every caller are not [[pure]].
