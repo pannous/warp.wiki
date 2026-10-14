@@ -57,14 +57,17 @@ seconds or a duration: `fade_sound(0, 0, 500ms)` fades everything out in half a 
 ## Patterns and live loops
 
 A pattern is one bar of steps in mini-notation: `~` a rest, `[ ]` a group in one step, `*2` twice in its step,
-`c4,e4,g4` a chord, `c5(3,8)` a Euclidean rhythm (3 of 8). `live_loop n { … }` repeats a block as its own voice
-(samples/patterns.warp):
+`c4,e4,g4` a chord, `c5(3,8)` a Euclidean rhythm (3 of 8), `<a b>` one per cycle in turn, `_` holds the step
+before (`@3` stretches a step to three), `c5?` drops a step about half the time (`?0.3`: 30 %; `pattern_seed = 7`
+repeats the same choices). `live_loop n { … }` repeats a block as its own voice; a named one (`live_loop bass 4 {…}`)
+can be awaited (samples/sound_patterns.warp):
 
 ```warp
 use sound
 tempo = 110
-live_loop 4 { pattern "c3 ~ [c3 c3] ~" }
+live_loop bass 4 { pattern "c3 ~ [c3 c3] <~ c3?>" }
 live_loop 2 { pattern("c5(3,8) e5(2,8)", 2 bars) }
+await bass
 wait_sound()
 ```
 
@@ -74,6 +77,9 @@ wait_sound()
 
 `write_midi(path, notes)` and `read_midi(path)` write and read MIDI files of `[start, note, length, velocity]`;
 `midi_on C4` / `midi_off C4` play an instrument live (natively through `sendmidi`, in the browser through Web MIDI).
+MIDI messages keep time like sounds: `midi_note(C4, 1/2 beat)` (pitch, duration, velocity, channel) sends its note
+when the sounds before it have played, and `at 3 beats midi_note(G4, 1 beat)` places one in the bar. Firefox asks for
+a site-permission add-on before Web MIDI; the playground explains a refusal and tries again once allowed.
 samples/midi.warp. MIDI input, `midi_receive()`, is planned (card midi-receive): today it is an error natively and in
 the playground.
 
