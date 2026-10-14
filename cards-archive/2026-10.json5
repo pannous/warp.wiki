@@ -18369,23 +18369,24 @@
   "left_board": "2026-10-12"
  },
  "list-literal": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzg_cbfw",
-  "title": "List literal right of .* ambiguous",
-  "updated": "2026-10-12T08:44:24Z",
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhARACE",
+  "title": "in a list literal a glued sign after a space…",
+  "updated": "2026-10-12T22:10:23Z",
   "key": "list-literal",
-  "agent": "warp-web",
-  "try": "",
+  "agent": "warp-semantics",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/semantics/list_sign.warp ([a -1] is the two items [5 -1])",
   "repeat": "",
+  "now_by_todo": "2026-10-12T19:48:24Z",
   "assignees": [
    "pannous"
   ],
   "column": "Done",
-  "column_since": "2026-10-08T16:24:04Z",
+  "column_since": "2026-10-12T21:29:32Z",
   "content": {
    "__typename": "Issue",
-   "id": "I_kwDOLOquxM8AAAABWlr-CQ",
-   "title": "List literal right of .* ambiguous",
-   "body": "Original title: list literal right of .* hits the list*number ambiguity check: [2 2] .* [2 4] → type error 'does each_element*[2 4] repeat the list…'; variables work (xs .* ys)\n\nFixed in [21945f083](https://github.com/pannous/warp/commit/21945f083790179db907eedb606901388d159d95): fix: a list literal right of a dotted operator pairs ([2 2] .* [2 4]) instead of asking list * number",
+   "id": "I_kwDOLOquxM8AAAABWt7yuQ",
+   "title": "in a list literal a glued sign after a space…",
+   "body": "Original title: list-sign: in a list literal a glued sign after a space starts a new item after anything: a=5; [a -1] → [5 -1] (today [4]); [a - 1], [a-1] stay [4]. decisions.md 2026-10-12\n\nFixed in [02a580eae](https://github.com/pannous/warp/commit/02a580eaeb31de3d0af3b727a6fece6e637376dc): feature(minor): in a list literal a space and a glued sign start the next item after anything (decision list-sign)",
    "state": "CLOSED",
    "assignees": {
     "nodes": [
@@ -18394,17 +18395,14 @@
      }
     ]
    },
-   "parent": {
-    "id": "I_kwDOLOquxM8AAAABWlrrdw",
-    "title": "Fast number lists: SIMD and GPU (roadmap)"
-   },
+   "parent": null,
    "subIssuesSummary": {
     "total": 0,
     "completed": 0
    },
    "type": "Issue"
   },
-  "left_board": "2026-10-12"
+  "left_board": "2026-10-14"
  },
  "run-tests": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzg_cl4Y",
@@ -39571,6 +39569,798 @@
    "id": "I_kwDOLOquxM8AAAABWt7jTg",
    "title": "index and position as dimensioned int types",
    "body": "Original title: index-position: index (0-based, xs[i]) and position (1-based, xs#p) as dimensioned int types like size_t; index_of/argmax/argmin/insert at: typed, so xs[xs.index_of(20)] → 20 (today 30). decisions.md 2026-10-12\n\nUser idea 2026-10-12: `in` may return by expected type (D10 return-type dispatch, the f_as companion in src/lowering/overloads.rs): default yes/no (in-bool); `p: position = 20 in xs` → 2, `i: index = 20 in xs` → 1. Do it after index and position exist, as the last step of this card.\n\nUser 2026-10-12: take card binary-int along (an int that shows as 0b101, like hex).\n\nFixed in [4eaed5924](https://github.com/pannous/warp/commit/4eaed59241175fc5b582671c3191cd5f4ca95fa8): merge main: docs: decisions: key-if contextual key names (user)\n\nFixed in [1fc0b8ba2](https://github.com/pannous/warp/commit/1fc0b8ba21d9beb0fa2c0a14beb12df359f669b3): feature(minor): position ± int stays a position, index ± int an index; q - p a count, p + q an error (decision index-position arithmetic, user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "phone-number": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAQ_9A",
+  "title": "p.phone-number without that field → error 'p has…",
+  "updated": "2026-10-12T22:10:27Z",
+  "key": "phone-number",
+  "agent": "warp-semantics",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/semantics/field_or_minus.warp (error offering p.phone - number)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T19:48:30Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T21:29:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWt7tDA",
+   "title": "p.phone-number without that field → error 'p has…",
+   "body": "Original title: field-or-minus: p.phone-number without that field → error 'p has no field phone-number', fix 'I meant: p.phone - number' (today silently 7). decisions.md 2026-10-12\n\nFixed in [013e7f287](https://github.com/pannous/warp/commit/013e7f287388719782a7400894d51188b7befc80): feature(minor): p.phone-number without that field is an error offering p.phone - number (decision field-or-minus)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "binary-int": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhARJcY",
+  "title": "`5 as binary` is an int that shows as 0b101, like…",
+  "updated": "2026-10-12T20:32:25Z",
+  "key": "binary-int",
+  "agent": "warp-semantics",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T20:01:27Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T20:32:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWuFauw",
+   "title": "`5 as binary` is an int that shows as 0b101, like…",
+   "body": "Original title: binary-int: `5 as binary` is an int that shows as 0b101, like `255 as hex` → 0xFF (notes/hex_ints.md); `bin` alias; literal `0b101` reads as 5 (today 'undefined variable: b101'); arithmetic gives a plain int. User 2026-10-12: the index-position agent takes it along.\n\nFixed in [513a21704](https://github.com/pannous/warp/commit/513a2170424781a623fcd6948aae9cc71c5e603d): test: baseline 4976 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "web-fine-components": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhARNkw",
+  "title": "Fine-grained holes inside components",
+  "updated": "2026-10-12T21:30:30Z",
+  "key": "web-fine-components",
+  "agent": "warp-markup",
+  "try": "Playground (https://wasp.pannous.com/): paste the FRUIT program from /Users/me/dev/angles/warp/tests/web/test_component_holes.rs (two Counter components), click Pears' + : only the Pears line changes to 'Pears: 6', Apples and the heading stay the same DOM nodes",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T20:22:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T21:28:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWuJ1Jw",
+   "title": "Fine-grained holes inside components",
+   "body": "Original title: Fine-grained holes inside components (an instance's elements by instance; built sites morph whole page·html)\n\nFixed in [4eaed5924](https://github.com/pannous/warp/commit/4eaed59241175fc5b582671c3191cd5f4ca95fa8): merge main: docs: decisions: key-if contextual key names (user)\n\nFixed in [69997d811](https://github.com/pannous/warp/commit/69997d811c99366ed0388f69a70909627c6a7e33): Merge remote-tracking branch 'origin/main' into fine-components",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "samples-serving": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhARhvM",
+  "title": "samples/ ./route_headers.warp serving…",
+  "updated": "2026-10-12T22:21:06Z",
+  "key": "samples-serving",
+  "agent": "warp-markup",
+  "try": "in a terminal: /Users/me/.cargo/shared-target.noindex/debug/warp /Users/me/dev/angles/warp/samples/route_headers.warp: it serves localhost:8080 and opens the page in your browser ('try /teapot'); warp serve doesn't open one",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T20:57:12Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T22:17:38Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWsXM",
+   "title": "samples/ ./route_headers.warp serving…",
+   "body": "Original title: samples/ ./route_headers.warp  serving http://localhost:8080 should also open the browser via Mac open\n\nFixed in [6c9511e4f](https://github.com/pannous/warp/commit/6c9511e4f514431b618cb4e6a7030e14a261a47b): test: baseline 5008 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "unknown-type": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhARlpw",
+  "title": "unknown type word in a declaration is silently…",
+  "updated": "2026-10-13T00:22:07Z",
+  "key": "unknown-type",
+  "agent": "warp-semantics",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/unknown_type.warp (error: unknown type flaot of x)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T20:58:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T23:33:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWujTWQ",
+   "title": "unknown type word in a declaration is silently…",
+   "body": "Original title: unknown type word in a declaration is silently ignored: 'p: foo = 2.5; p' gives 2.5, should be 'unknown type foo' (found by warp-semantics)\n\nFixed in [6bbd76159](https://github.com/pannous/warp/commit/6bbd76159af6d6113ef9531619a8e5ee96af0338): test: baseline 5044 passed, 0 failed\n\nFixed in [c879a0a98](https://github.com/pannous/warp/commit/c879a0a985d827546a8156f8b1e7cc36da57ed5a): test: baseline 5055 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "yes-stores": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhARl5Y",
+  "title": "any = yes stores 1: bool given to an any place…",
+  "updated": "2026-10-13T00:22:12Z",
+  "key": "yes-stores",
+  "agent": "warp-semantics",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/any_place.warp (yes, then a)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T20:58:59Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T23:33:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWujhtQ",
+   "title": "any = yes stores 1: bool given to an any place…",
+   "body": "Original title: y: any = yes stores 1: a bool given to an any place loses its bool mark (prints 1, is bool is no)\n\nFixed in [6bbd76159](https://github.com/pannous/warp/commit/6bbd76159af6d6113ef9531619a8e5ee96af0338): test: baseline 5044 passed, 0 failed\n\nFixed in [c879a0a98](https://github.com/pannous/warp/commit/c879a0a985d827546a8156f8b1e7cc36da57ed5a): test: baseline 5055 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "int-bool": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhARmAM",
+  "title": "is int / is bool of a foreign call result answers…",
+  "updated": "2026-10-13T00:22:32Z",
+  "key": "int-bool",
+  "agent": "warp-semantics",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/foreign_is_int.warp (yes, then no)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T20:59:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T23:33:46Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWujofQ",
+   "title": "is int / is bool of a foreign call result answers…",
+   "body": "Original title: is int / is bool of a foreign call result answers no (use python math; math.floor(2.5) is int)\n\nFixed in [6bbd76159](https://github.com/pannous/warp/commit/6bbd76159af6d6113ef9531619a8e5ee96af0338): test: baseline 5044 passed, 0 failed\n\nFixed in [c879a0a98](https://github.com/pannous/warp/commit/c879a0a985d827546a8156f8b1e7cc36da57ed5a): test: baseline 5055 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "web-fine-rest": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhARuk0",
+  "title": "Fine holes: the rest",
+  "updated": "2026-10-13T01:31:49Z",
+  "key": "web-fine-rest",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T00:27:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T01:31:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWusp4w",
+   "title": "Fine holes: the rest",
+   "body": "Original title: Fine holes: the rest (root text holes, component calls under loops or choices, built sites)\n\nLeftovers of web-fine-components (notes/web_framework.md step 3 'Left'): 1) the root's own text holes: a computed part in the root element still means no holes at all; 2) a component call under a loop or a choice (if/for) stays inside its enclosing element hole, its instances get no holes of their own; 3) built sites (site.js) morph the whole page·html, holes exist only in the playground.\n\nFixed in [38b29ec75](https://github.com/pannous/warp/commit/38b29ec75ced77750de8bb0b62da554b909a3532): test: baseline 5069 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "maybe-int": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAR9Oo",
+  "title": "maybe int = 1; x prints the symbol x instead of 1",
+  "updated": "2026-10-13T00:21:59Z",
+  "key": "maybe-int",
+  "agent": "warp-semantics",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/maybe_int.warp (1)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T23:08:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T00:20:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWu7lzw",
+   "title": "maybe int = 1; x prints the symbol x instead of 1",
+   "body": "Original title: x: maybe int = 1; x prints the symbol x instead of 1 (found by warp-semantics)\n\nBare `x: maybe int` without a value is still read as a sized array (zero_fill(maybe, 0)); the card's form `x: maybe int = 1` works.\n\nFixed in [c879a0a98](https://github.com/pannous/warp/commit/c879a0a985d827546a8156f8b1e7cc36da57ed5a): test: baseline 5055 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "runtime-errors": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhASIrw",
+  "title": "runtime errors of served routes and task workers…",
+  "updated": "2026-10-12T22:57:26Z",
+  "key": "runtime-errors",
+  "agent": "warp-dispatch",
+  "try": "/Users/me/dev/angles/warp/probes/task_position.warp names the failing line 1 of f; /Users/me/dev/angles/warp/probes/route_position.warp then curl localhost:18661/index answers the error with ' at 2:…'",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T21:36:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T22:54:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWvHemA",
+   "title": "runtime errors of served routes and task workers…",
+   "body": "Original title: trap-position-routes: runtime errors of served routes (host/native.rs route_failure) and task workers (web/playground/host-tasks.js) don't read the trap_position global yet, so they name no source position (notes/error_positions.md)\n\nFixed in [d53de5610](https://github.com/pannous/warp/commit/d53de561019a0d22cb89e2a1cd6935fdceeae674): test: baseline 5016 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "held-key": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhASKI8",
+  "title": "a value naming the key held now, for drawing loops",
+  "updated": "2026-10-12T23:33:40Z",
+  "key": "held-key",
+  "agent": "warp-markup",
+  "try": "WARP_NO_WINDOW= /Users/me/.cargo/shared-target.noindex/debug/warp /Users/me/dev/angles/warp/probes/held_key/steer.warp  then hold the arrow keys: the red dot moves while you hold one, the label shows the held key's name; Escape ends",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T22:55:38Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T23:33:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWvI5cQ",
+   "title": "a value naming the key held now, for drawing loops",
+   "body": "Original title: held-key: a value naming the key held now (key_down says only whether one is), for drawing loops; on key names each press\n\nFixed in [6bbd76159](https://github.com/pannous/warp/commit/6bbd76159af6d6113ef9531619a8e5ee96af0338): test: baseline 5044 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "shader-click-ripples": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhASKNA",
+  "title": "shader hole reads the native/page click so…",
+  "updated": "2026-10-12T22:37:54Z",
+  "key": "shader-click-ripples",
+  "agent": "warp-markup",
+  "try": "WARP_NO_WINDOW= /Users/me/.cargo/shared-target.noindex/debug/warp /Users/me/dev/angles/warp/samples/shader_brush.warp  then click in the window: a ring ripples out from the click",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T21:38:44Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T22:37:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWvI_LA",
+   "title": "shader hole reads the native/page click so…",
+   "body": "Original title: shader-click-ripples: a shader hole reads the native/page click (on click event x,y) so samples/shader_brush.warp ripples where clicked\n\nFixed in [cd60cc771](https://github.com/pannous/warp/commit/cd60cc771fd830780e070b04ca007d4cc7babb22): test: baseline 5013 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "under-use": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhASRhM",
+  "title": "under `use strict`, a warning before the last…",
+  "updated": "2026-10-13T00:22:02Z",
+  "key": "under-use",
+  "agent": "warp-semantics",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/strict_warning.warp (stops at line 2 with careful at 2:1)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T23:08:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T00:20:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWvQo5w",
+   "title": "under `use strict`, a warning before the last…",
+   "body": "Original title: strict-warning-statement: under `use strict`, a warning as a statement before the last (`use strict; warning \"careful\"; 1`) gives 1: the error it becomes is dropped with the statement's value instead of stopping the run\n\nFixed in [c879a0a98](https://github.com/pannous/warp/commit/c879a0a985d827546a8156f8b1e7cc36da57ed5a): test: baseline 5055 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "identity-copies-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhASYVE",
+  "title": "ys = f(xs) of f(a) := a gives a copy of a…",
+  "updated": "2026-10-12T23:34:06Z",
+  "key": "identity-copies-list",
+  "agent": "warp-semantics",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T22:11:21Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-12T23:34:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWvX3ng",
+   "title": "ys = f(xs) of f(a) := a gives a copy of a…",
+   "body": "Original title: returned-list-alias: ys = f(xs) of f(a) := a gives a copy of a typed-array list: f(a) := a; xs = [1, 2]; ys = f(xs); ys#1 = 7; xs prints [1 2], not [7 2] (P200b lists are shared; found with card xs-xs)\n\nFixed in [6bbd76159](https://github.com/pannous/warp/commit/6bbd76159af6d6113ef9531619a8e5ee96af0338): test: baseline 5044 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "function-ref-compare": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhASyKc",
+  "title": "k = &g; h == k fails 'g needs 1 argument'",
+  "updated": "2026-10-13T00:20:30Z",
+  "key": "function-ref-compare",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T22:45:13Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T00:20:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWvzkow",
+   "title": "k = &g; h == k fails 'g needs 1 argument'",
+   "body": "Original title: function-variable-compare: k = &g; h == k fails 'g needs 1 argument' (a variable holding a function reference is read as a call of it in ==)\n\nFixed in [c879a0a98](https://github.com/pannous/warp/commit/c879a0a985d827546a8156f8b1e7cc36da57ed5a): test: baseline 5055 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "print-closure": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhASyVA",
+  "title": "print make(1) of a closure says 'print of a…",
+  "updated": "2026-10-13T00:20:35Z",
+  "key": "print-closure",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T22:45:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T00:20:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWvztQw",
+   "title": "print make(1) of a closure says 'print of a…",
+   "body": "Original title: print-function: print make(1) of a closure says 'print of a Function has no runtime text yet'; show its name or dump\n\nFixed in [c879a0a98](https://github.com/pannous/warp/commit/c879a0a985d827546a8156f8b1e7cc36da57ed5a): test: baseline 5055 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "print-function-ref": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAS2jI",
+  "title": "print &f and g = &f; print g fail 'f needs 1…",
+  "updated": "2026-10-13T00:20:40Z",
+  "key": "print-function-ref",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T22:57:50Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T00:20:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWv4sJw",
+   "title": "print &f and g = &f; print g fail 'f needs 1…",
+   "body": "Original title: print &f and g = &f; print g fail 'f needs 1 argument' (a reference as print's argument isn't made a function value; [&f] in a list prints f)\n\nFixed in [c879a0a98](https://github.com/pannous/warp/commit/c879a0a985d827546a8156f8b1e7cc36da57ed5a): test: baseline 5055 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "markup-content": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAS9V8",
+  "title": "markup content model unchecked compile silently",
+  "updated": "2026-10-13T02:07:29Z",
+  "key": "markup-content",
+  "agent": "warp-semantics",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/markup_nesting.warp (three warnings: div inside p, p inside ul, td inside div; the table renders quietly)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T23:07:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T02:06:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWwAguA",
+   "title": "markup content model unchecked compile silently",
+   "body": "Original title: html-nesting: markup content model unchecked: p{ div{} }, ul{ p{} }, td outside table, html{ html{} } compile silently (card our-html probes)\n\nFixed in [ccedb0ab1](https://github.com/pannous/warp/commit/ccedb0ab1b5cdcf9ff541c793d89e4841ae3ee64): test: baseline 5082 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "attribute-values": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAS9ZM",
+  "title": "attribute values unchecked: href: 3, id: 5…",
+  "updated": "2026-10-13T02:07:25Z",
+  "key": "attribute-values",
+  "agent": "warp-semantics",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/attribute_values.warp (three warnings: checked takes yes or no, rows takes a number, href takes an address)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T23:08:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T02:06:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWwAlpw",
+   "title": "attribute values unchecked: href: 3, id: 5…",
+   "body": "Original title: html-attribute-values: attribute values unchecked: href: 3, id: 5, checked: \"no\" (a text, dropped) compile silently; type the attribute values (card our-html probes)\n\nFixed in [ccedb0ab1](https://github.com/pannous/warp/commit/ccedb0ab1b5cdcf9ff541c793d89e4841ae3ee64): test: baseline 5082 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "words-glue": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAS9ds",
+  "title": "words glue into an attribute value: label{ for:…",
+  "updated": "2026-10-13T02:07:15Z",
+  "key": "words-glue",
+  "agent": "warp-semantics",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/words_glue.warp (<label for=\"email\">Email</label>)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T23:08:12Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T02:06:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWwAqRA",
+   "title": "words glue into an attribute value: label{ for:…",
+   "body": "Original title: html-glued-values: words glue into an attribute value: label{ for: missing \"L\" } gives for=\"missing L\"; split or warn like bind (card our-html probes)\n\nFixed in [ccedb0ab1](https://github.com/pannous/warp/commit/ccedb0ab1b5cdcf9ff541c793d89e4841ae3ee64): test: baseline 5082 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "unknown-tag": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAS9hQ",
+  "title": "an unknown tag divv{ \"hi\" } is silently data",
+  "updated": "2026-10-13T02:07:19Z",
+  "key": "unknown-tag",
+  "agent": "warp-semantics",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/unknown_tag.warp (warning: divv is no element: it shows as text; fix div)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T23:08:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T02:06:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWwAuJw",
+   "title": "an unknown tag divv{ \"hi\" } is silently data",
+   "body": "Original title: html-unknown-tags: an unknown tag divv{ \"hi\" } is silently data (divv:\"hi\"); warn when it sits among markup with the near element (card our-html probes)\n\nFixed in [ccedb0ab1](https://github.com/pannous/warp/commit/ccedb0ab1b5cdcf9ff541c793d89e4841ae3ee64): test: baseline 5082 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-14"
+ },
+ "click-key": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAS9oA",
+  "title": "only click, key, input, submit are page events",
+  "updated": "2026-10-13T02:07:22Z",
+  "key": "click-key",
+  "agent": "warp-semantics",
+  "try": "paste /Users/me/dev/angles/warp/probes/field_events.warp into the Playground, type in the field, then leave it (p shows typing, then saved <text>)",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T23:08:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T02:06:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWwA0PQ",
+   "title": "only click, key, input, submit are page events",
+   "body": "Original title: html-more-events: only click, key, input, submit are page events; on change / on focus warn now (our-html) but could be supported\n\nFixed in [ccedb0ab1](https://github.com/pannous/warp/commit/ccedb0ab1b5cdcf9ff541c793d89e4841ae3ee64): test: baseline 5082 passed, 0 failed",
    "state": "CLOSED",
    "assignees": {
     "nodes": [
