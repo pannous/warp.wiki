@@ -1,6 +1,6 @@
 # Effects guide
 
-Code: `src/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/functions/test_precomputed.rs`, `tests/control/test_run_time_blocks.rs` · Design: DESIGN.md "Effects", "Effects as enforced capabilities" · Timing/folding: [[charged]] §3 / §5 · Related: [[pure]], [[evaluation]]
+Code: `src/analyzer/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/functions/test_precomputed.rs`, `tests/control/test_run_time_blocks.rs` · Design: DESIGN.md "Effects", "Effects as enforced capabilities" · Timing/folding: [[charged]] §3 / §5 · Related: [[pure]], [[evaluation]]
 
 ## Model
 - Closed set `Effect { State, Allocation, IO, FFI, Async, Unsafe, Div, Eval }`, `EffectSet` is a u8 bitset, `Pure` = empty set.
@@ -38,7 +38,7 @@ that emits an unhandled event (a declared `! tax_rate` allows it). Example: `sam
 `notes/effect_handlers.md`.
 
 ## Effect Eval (run-time `!`)
-A block known only at run time is compiled and run through the host import `run_block` ([[charged]] §5, `src/lowering/run_time_blocks.rs`). That call carries effect **Eval**: the function and every caller are not [[pure]].
+A block known only at run time is compiled and run through the host import `run_block` ([[charged]] §5, `src/lowering/control/run_time_blocks.rs`). That call carries effect **Eval**: the function and every caller are not [[pure]].
 
 ```wasp
 f(xs) := interpret(xs#1)

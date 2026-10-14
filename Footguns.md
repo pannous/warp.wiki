@@ -592,7 +592,7 @@ heavier, and concatenation would still need rules); JS tagged templates with a u
 sees the pieces at runtime, so the capability cannot be checked statically); running `sh` through `/bin/sh -c` with quoted
 holes (keeps pipes, but one quoting bug is an injection)).
 Not yet: no host grants `sql` or `process`, so nothing actually runs a query or program; the template's language is tracked by
-the lowering pass (`src/injection.rs`) per variable, not by the type system; pipes and redirection have no typed form.
+the lowering pass (`src/text/injection.rs`) per variable, not by the type system; pipes and redirection have no typed form.
 (`test_sql_holes_are_parameters_not_text`, `test_sql_from_built_text_is_rejected`, `test_shell_holes_are_whole_arguments`,
 `test_running_queries_and_commands_needs_a_capability`)
 

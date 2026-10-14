@@ -30,7 +30,7 @@ https://news.ycombinator.com/item?id=25406211
 
 # The keywords of warp
 
-Three kinds of words (P165, `src/lowering/soft_keywords.rs`):
+Three kinds of words (P165, `src/lowering/welcoming/soft_keywords.rs`):
 
 - **hard** keywords are reserved: no program may name anything with them;
 - **soft** keywords mean something, but a local variable, parameter or field may still use the word (you get a
