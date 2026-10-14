@@ -133,13 +133,13 @@ class docx{body:text}
 to render text as docx:
  return docx("<w:t>" + text + "</w:t>")
 
-result = render "hello" as pdf
+result = (render "hello") as pdf
 type of result   # pdf
 
 docx example = render "hello MS"
 
 render "now what"   # takes the first variant, pdf, with the warning:
-# render has variants returning pdf, docx: which does `render "now what"` mean? (taking pdf); fix: render "now what" as pdf
+# render has variants returning pdf, docx: which does `render "now what"` mean? (taking pdf); fix: (render "now what") as pdf
 ```
 
 ### of keyword

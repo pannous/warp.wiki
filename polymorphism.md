@@ -45,19 +45,19 @@ class pdf{body}
 class docx{body}
 render(t):pdf  := pdf("%PDF " + t)
 render(t):docx := docx("<w:t>" + t)
-x = render "hello" as pdf
+x = (render "hello") as pdf
 docx example = render "hello MS"
 ```
 `as pdf`, a declared variable type or a parameter's type is the expected type. Without one, warp takes the first
-variant and warns: "render has variants returning pdf, docx: which does `render "hi"` mean? (taking pdf); fix: render
-"hi" as pdf".
+variant and warns: "render has variants returning pdf, docx: which does `render "hi"` mean? (taking pdf); fix: (render
+"hi") as pdf".
 
 The English definition form names the result type after `as`:
 ```warp
 class pdf{body}
 to render text as pdf:
  return pdf("%PDF " + text)
-render "hello" as pdf
+(render "hello") as pdf
 ```
 
 Again using [types as parameter names](inventions).
