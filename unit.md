@@ -35,6 +35,8 @@ A unit after an expression belongs to its last amount, so it binds tighter than 
 90 minutes in hours
 ```
 
+A quantity prints in the unit it was written in: `print 2 h; print 120 min` prints 2h and 120min; `in` changes it.
+
 A variable or parameter named like a unit is the variable: `meters = 5; meters + 1` is 6, `s => s + 1` takes s.
 
 Temperatures are units counted from a zero of their own: °C, °F and K (Kelvin).
