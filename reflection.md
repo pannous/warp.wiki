@@ -35,6 +35,30 @@ lists these words. The words take the function itself, never call it.
 
 A real field always wins: an object with a field `params` gives its field. Runnable: samples/reflection.warp.
 
+### Doc strings
+
+A function describes itself with a text as the first statement of its body, as in Python. That text is not run:
+
+```warp
+fun twice(x) {
+	"doubles a number"
+	x*2
+}
+twice.doc       # doubles a number
+```
+
+The comment right above a definition is its doc too:
+
+```warp
+# doubles a number
+twice(x) := x*2
+help(twice)     # twice(x) -> int
+                # doubles a number
+```
+
+`help(f)` shows the doc below the signature. A function without one has the empty doc `""`; a body that is only a
+text keeps it as its value.
+
 ## Modules
 
 `help` of a standard module lists its words, as `warp help sound` does. `help` of one word gives its head and the
