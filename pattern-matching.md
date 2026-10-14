@@ -180,8 +180,8 @@ in the replacement:
 
 ```warp
 [[1, 2], [3, [1, 5]]] replace [1, x] with x                            // [2 [3 5]]
-page = {body: [{type: "image", src: "cat.jpg"}]}
-page replace {type: "image", src} with {type: "link", href: src}       // {body:[{type:"link" href:"cat.jpg"}]}
+page = {title: "Cats", body: [{type: "image", src: "cat.jpg"}]}
+page replace {type: "image", src} with {type: "link", href: src}       // {title:"Cats" body:[{type:"link" href:"cat.jpg"}]}
 ```
 
 ## Code
