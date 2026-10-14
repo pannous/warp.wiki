@@ -22,6 +22,7 @@ two times of one kind subtract to a duration, two dates to their days apart:
 2 hours * 3               # 6 hours
 1 day in h                # 24h
 d = 1 day; d in h         # 24h, a variable too
+1 day as h                # 24h, `as` converts too
 ```
 
 A month is added first, then days, then the rest. A day the month lacks is an error naming the fix:
