@@ -5,6 +5,11 @@ This is different to c, where char is an ascii [[byte]].
 
 See [[string]] for character sequences
 
+# the characters of a text
+
+`"abc".chars` is the list of its characters and prints `['a' 'b' 'c']`; its type is `list of codepoint`.
+A one-character text is a character (`'a' == "a"`), so it prints the same inside a container: `["a" "bc"]` → `['a' "bc"]`.
+
 # counting characters
 
 because there are many different aspects in the size of characters sequences, angle has different
