@@ -30,7 +30,7 @@ call john// ok
 call person {name:"Dick"} //  compile error: missing argument field phone
 ```
 
-default values are allowed on all parameters.
+default values are allowed on all parameters, quantities too: `f(t = 1s) := t * 2; f()` is 2s.
 
 Angle seeks to encourage point-free (“argument-less”) tacit programming, especially by automatic [[broadcasting]] but also by (inverse) function [[composition]] via [[and]] & [[pipe]].
 
