@@ -11,6 +11,7 @@ r = f(-1)
 if r failed then 1 else 2   # 1
 ```
 `f(3) failed` is false. `r is failed` is the same test.
+An error value nothing uses warns: `if x < 0 { error "neg" }` drops it, `fail "neg"` raises it.
 
 The Error knows its text:
 ```wasp
