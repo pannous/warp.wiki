@@ -51,7 +51,8 @@ melody [E4 G4 C5 B4] each 1/2 beat   // together with the bass
 await bass
 ```
 
-`fade_sound(handle, gain, seconds)` ramps a playing sound's volume, `0` as handle for all of them.
+`fade_sound(handle, gain, seconds)` ramps a playing sound's volume, `0` as handle for all of them; the time is a number of
+seconds or a duration: `fade_sound(0, 0, 500ms)` fades everything out in half a second.
 
 ## Patterns and live loops
 
