@@ -18,6 +18,7 @@ The prelude (notes/stdlib.md §8): words every program has without `use`; only t
 - `is_alphanumeric(c)`
 - `is_space(c)`
 - `nearest(x, kind, limit = 0, within = 0)`: x as a fraction, by its continued fraction (src/real.rs computes it exactly for √2, π, … written in the program): `within: 1e-6` the first convergent that close, a limit the closest fraction whose denominator is at most that (Python's limit_denominator), neither the first convergent that is the same float; 0 means not given
+- `x as rational` of a float is the exact fraction of its printed digits: `sqrt(2.0) as rational` is 14142135623730951/10000000000000000; nearest gives a short fraction close to it
 - `dict(pairs)`: Python's dict(pairs) (card python-stdlib): a map of [key value] pairs
 - `fromkeys(ks, value)`: Python's dict.fromkeys(ks, value) (card python-aliases): a map of each key with the one value
 - `popped_position(xs, i)`: Python's xs.pop(i) and m.pop(k) (card python-aliases, declaration_lowering removed_key): the element at the 0-based position i (-1 the last) or the value of the key k, and the list or map without it
