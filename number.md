@@ -31,6 +31,11 @@ float gives a float (`0.1f + 0.2` is 0.30000000000000004); compare floats with `
 A repeating decimal is written with an overline on its period (U+0305 after each repeating digit) and is the exact
 ratio: `0.3̅ * 3` is 1, and `1/3 as decimal` writes `0.3̅`. `0.(3)` is no repeating decimal.
 
+# Number methods
+
+`x.word` is `word(x)`, with or without parentheses: `x.round`, `x.floor()`, `x.ceil`, `x.abs`, `x.sqrt`, `x.cbrt`
+work like `round(x)` and `sqrt x`. A field of that name wins: `{"round":7}.round` is 7.
+
 # Upcasting
 
 Upcasting always works and downcasting may is_declared a warning.
