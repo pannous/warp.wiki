@@ -58,7 +58,10 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
 * that / with / which / filter []
 * index nr 1st 2nd 3rd 4th nth _th #
 * xor ⊻ ^|
-* nand ¬&
+* nand ¬& ⊼ : not (a and b)
+* is not : not (a is b), `3 is not 4` is yes
+* and= &&=
+* or= ||=
 ```
 
 ### Caution: ^ in [[Angle]] is power “to the”, xor is ^| ⊻
