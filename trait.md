@@ -19,9 +19,9 @@ As [[struct]] puts it: interfaces are just classes without concrete fields and w
 | Serializable | `serialize(a:T)`       | values with a defined external representation (as string?) |
 | Hashable     | `hash(a:T)`            | immutable values with stable equality                     |
 | Cloneable    | `clone(a:T)`           | values that can be duplicated                             |
-| Iterable     | `iterate(a:T)`         | collections, ranges, generators                           |
+| Iterable     | `iterate(a:T)`         | collections, ranges, iterator objects                     |
 | Sized        | `size(a:T)`            | collections and other finite containers                   |
-| Iterable      | `iterate(a:T)`              | sequences, collections, ranges, generators        |
+| Iterable      | `iterate(a:T)`              | sequences, collections, ranges, iterator objects  |
 | Indexable    | `get(a:T, i:I)`        | arrays, lists, texts, maps                                |
 | Addable      | `add(a:T, b:T)`        | numbers; texts and collections by concatenation           |
 | Callable     | `call(f:T, args…)`     | functions, closures, callable objects                     |
