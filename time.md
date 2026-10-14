@@ -21,6 +21,7 @@ two times of one kind subtract to a duration, two dates to their days apart:
 2024-03-10 - 2024-03-01   # 9
 2 hours * 3               # 6 hours
 1 day in h                # 24h
+d = 1 day; d in h         # 24h, a variable too
 ```
 
 A month is added first, then days, then the rest. A day the month lacks is an error naming the fix:
