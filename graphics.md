@@ -19,7 +19,7 @@ PNG instead of a window.
 
 `paint(pixels, width, height)` shows a list of 0xAARRGGBB numbers. `paint(shader)` renders a WGSL shader to them,
 with the program's `width` and `height` (else the view's size); `$time`, `$mouse`, `$mouse_down` and `$frame` are
-there, and `$previous(at)` is the color the shader left at that pixel the frame before (samples/shader_trails.warp):
+there, any other `$name` reads warp's value of that name (`$mouse_x` is `$mouse.x`), and `$previous(at)` is the color the shader left at that pixel the frame before (samples/shader_trails.warp):
 
 ```wgsl
 let kept = max($previous(at.xy).rgb - vec3f(0.01), vec3f(0.0));
