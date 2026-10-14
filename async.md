@@ -90,7 +90,7 @@ go {
 print("faster")
 ```
 
-prints faster, then hi a second later. `sleep` takes a duration (`sleep 1s`, `sleep(2 seconds)`) or milliseconds.
+prints faster, then hi a second later. `sleep` takes a duration (`sleep 1s`, `sleep(2 seconds)`, `sleep 300ms`); a bare number counts seconds, with a warning that asks for the unit.
 `job = go { … }` names the task, `jobs.add(go { … })` collects tasks, and `shared n = 0` is a value every task shares
 (P106), as `shared xs = int[n]` shares an array.
 
