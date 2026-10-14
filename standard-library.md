@@ -426,7 +426,7 @@ The standard library module agent (card g_X_F0): `agent "summarize this text"` s
 
 ## sound
 
-The standard library module sound (card basic-sound): `play 440Hz for 0.5s`, `play C4`, `play [C4 E4 G4]` (a chord, as in Sonic Pi), `play note("C#4")`, `melody [C4 E4 G4]` (one note after another), `beep`, `tone(frequency, seconds, "square")`. Frequencies and durations are numbers or quantities (440Hz, 0.5s, 250ms), read by si_amount as plain numbers (src/units/static_units.rs). The samples are made here and played by the host word sound_samples: natively a WAV file and the system's player (src/sound/mod.rs; silent under tests and WARP_NO_WINDOW), in the browser WebAudio. Loaded when a program calls one of its words (src/modules.rs SOUND_WORDS)
+The standard library module sound (card basic-sound): `play(440Hz, 0.5s)`, `play(C4)`, `play([C4 E4 G4])` (a chord, as in Sonic Pi), `play(note("C#4"))`, `melody([C4 E4 G4])` (one note after another), `beep`, `tone(frequency, seconds, "square")`. Frequencies and durations are numbers or quantities (440Hz, 0.5s, 250ms), read by si_amount as plain numbers (src/units/static_units.rs). The samples are made here and played by the host word sound_samples: natively a WAV file in the temporary folder (warp-sound/sound.wav), played only when warp may reach the user, and in the browser WebAudio. Loaded when a program calls one of its words (src/modules.rs SOUND_WORDS)
 
 - `beat_seconds(beats)`
 - `bar_seconds(bars)`
@@ -465,19 +465,19 @@ The standard library module sound (card basic-sound): `play 440Hz for 0.5s`, `pl
 - `dry_at(amplitudes, i)`
 - `panned(samples)`: the samples for the speakers: mono in the middle, else interleaved left, right, the far side quieter by the pan
 - `sound(samples)`
-- `tone(pitch, duration, shape)`: one wave shape: tone 440Hz for 0.5s (a sine), tone(220Hz, 100ms, "square")
+- `tone(pitch, duration, shape)`: one wave shape: tone(440Hz, 0.5s) (a sine), tone(220Hz, 100ms, "square")
 - `beep()`
 - `pitches_of(x)`: a frequency, or a list of them sounding together (a chord)
 - `play_file(path)`: a music file in the background (wav, mp3, ogg, flac, aiff, m4a): play "song.mp3"; stop_sound stops it
-- `stop_sound(handle = 0)`: play gives the sound's handle: h = play C4 for 2s; stop_sound(h) stops that one alone, stop_sound (handle 0) all
-- `fade_sound(handle, gain, seconds = 0.05)`: a playing sound's gain ramps to gain (1 as played, 0 silent) over the seconds, sample by sample: h = play C4 for 4s; fade_sound(h, 0, 2) fades it out over 2 seconds; handle 0 fades all. render_sound writes the fade too
-- `play_signal(signal, seconds)`: a signal computed while it plays (card real-time): hum(t) := 0.3 * sin(2 * pi * 220 * t); play hum for 2s (or play_signal(hum, 2s); play [left, right] for 2s in stereo) calls hum for every sample, t its time in seconds, a block ahead of the speaker; returns the handle when the last is queued
+- `stop_sound(handle = 0)`: play gives the sound's handle: h = play(C4, 2s); stop_sound(h) stops that one alone, stop_sound (handle 0) all
+- `fade_sound(handle, gain, seconds = 0.05)`: a playing sound's gain ramps to gain (1 as played, 0 silent) over the seconds, sample by sample: h = play(C4, 4s); fade_sound(h, 0, 2) fades it out over 2 seconds; handle 0 fades all. render_sound writes the fade too
+- `play_signal(signal, seconds)`: a signal computed while it plays (card real-time): hum(t) := 0.3 * sin(2 * pi * 220 * t); play(hum, 2s) (or play_signal(hum, 2s); play([left, right], 2s) in stereo) calls hum for every sample, t its time in seconds, a block ahead of the speaker; returns the handle when the last is queued
 - `sound_queued()`: play returns at once, its sound queued behind those before it: sound_queued() is how many seconds its voice still sounds, wait_sound waits for them (a program's end does too)
 - `wait_sound()`
 - `render_sound(path)`: the sounds since the last render (or the start) one after another in one WAV file, offline (also without speakers): render_sound("song.wav") gives its seconds
 - `sound_at(seconds)`: `at 2 beats play C4`, `at 1 bar { … }` (card sample-accurate): the statement's sounds start that many seconds after the voice's first sound, exactly so in render_sound; the voice goes on where it stood (src/lowering/music_words.rs)
 - `sound_at_end()`
-- `melody_samples(notes, seconds)`: one note (or chord) after another: melody [C4 E4 G4], melody [C4 E4 G4] each 250ms (or melody([C4 E4 G4], 0.25s)) plain seconds: the unit check reads a quantity parameter in a loop as unsupported (notes/units_runtime.md)
+- `melody_samples(notes, seconds)`: one note (or chord) after another: melody([C4 E4 G4]), melody([C4 E4 G4], 250ms). Plain seconds: the unit check reads a quantity parameter in a loop as unsupported (notes/units_runtime.md)
 - `pattern_note(word)`: a pattern item is [0, items] (a group) or [1, frequencies] (a sound, no frequencies: a rest)
 - `pattern_euclid(item, k, n)`: k notes over n steps as evenly as possible: step i sounds when (i * k) mod n < k
 - `pattern_end(text: text, from: int, stops: text)`

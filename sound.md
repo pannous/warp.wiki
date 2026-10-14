@@ -1,13 +1,13 @@
 `play` and `beep` work anywhere; the other sound words (melody, tone, pattern, live_loop, the MIDI words) come with
-`use sound`. Without it, `melody […]` says "melody is in the standard module sound: write `use sound`".
+`use sound`. Without it, `melody([…])` says "melody is in the standard module sound: write `use sound`".
 
 ```warp
 use sound
 beep
-play 440Hz for 0.5s
-play C4                         // a note by name: C4, F#4, Bb3, C♯5
-play [C4 E4 G4] for 1s          // a chord: together
-melody [C4 D4 E4] each 200ms    // one after another
+play(440Hz, 0.5s)
+play(C4)                        // a note by name: C4, F#4, Bb3, C♯5
+play([C4 E4 G4], 1s)            // a chord: together
+melody([C4 D4 E4], 200ms)        // one after another
 tone(220Hz, 300ms, "square")    // sine, square, triangle, sawtooth
 ```
 
@@ -32,7 +32,7 @@ sustain = 0.4
 release = 0.2
 wave_shape = "sawtooth"         // or noise, for drums
 loudness = -9 dB
-melody [A3 C4 E4 A4] each 1/2 beat
+melody([A3 C4 E4 A4], 1/2 beat)
 ```
 
 Filters (`lowpass`, `highpass`, `bandpass` with `resonance`), `vibrato`, `tremolo` and detuned unison voices are
@@ -46,8 +46,8 @@ it stands and sounds along (samples/voices.warp):
 
 ```warp
 use sound
-bass = go { melody [C3 G2 A2 F2] each 1 beat }
-melody [E4 G4 C5 B4] each 1/2 beat   // together with the bass
+bass = go { melody([C3 G2 A2 F2], 1 beat) }
+melody([E4 G4 C5 B4], 1/2 beat)   // together with the bass
 await bass
 ```
 
@@ -64,7 +64,7 @@ A pattern is one bar of steps in mini-notation: `~` a rest, `[ ]` a group in one
 use sound
 tempo = 110
 live_loop 4 { pattern "c3 ~ [c3 c3] ~" }
-live_loop 2 { pattern "c5(3,8) e5(2,8)" for 2 bars }
+live_loop 2 { pattern("c5(3,8) e5(2,8)", 2 bars) }
 wait_sound()
 ```
 
@@ -97,7 +97,7 @@ siren(t) := {
 	phase = phase + 2 * pi * pitch / sample_rate
 	0.3 * sin(phase)
 }
-play siren for 4s
+play(siren, 4s)
 ```
 
 The phase adds up each sample's step, so the glide stays smooth; state between samples lives in globals.
@@ -114,10 +114,10 @@ chord(left, right, t) := for i in 1 to #left {
 	left#i = 0.4 * low + 0.1 * high
 	right#i = 0.1 * low + 0.4 * high
 }
-play chord for 3s
+play(chord, 3s)
 ```
 
 They run as samples: `warp samples/siren_sound.warp` and `warp samples/stereo_sound.warp`.
 
-`play [left, right] for 2s` plays a pair of functions of the time in stereo. `render_sound "song.wav"` writes what
+`play([left, right], 2s)` plays a pair of functions of the time in stereo. `render_sound "song.wav"` writes what
 played into a WAV file, signals included.
