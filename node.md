@@ -45,4 +45,5 @@ c.bracket                        // "("
 ```
 
 `symbol("x")`, `key(left, op, right)` and `bracketed(items, "(")` build nodes; a list keeps its separator
-(`commas = data [a, b]` gives `commas.separator` ","), and `separated(list, ";")` sets another.
+(`commas = data [a, b]` gives `commas.separator` ","), and `separated(list, ";")` sets another. A built list equals
+the written one: `bracketed([1, 2], "(") == (1, 2)` and `separated([1, 2], ";") == [1; 2]` are yes.
