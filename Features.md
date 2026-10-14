@@ -22,7 +22,7 @@ Exampes:
 * tabs vs spaces
 * snake_case, kebab_case-case, CamelCase, context case
 * use, using, import, include, require
-* print, puts, writeln, println, log
+* print: println and writeln are print, with a note (`puts` writes text without a newline, `log` is the logarithm)
 
 ### Extended unicode
 
