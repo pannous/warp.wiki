@@ -58,6 +58,8 @@ sort(Deck(52))      # shuffled 52 cards
 Deck(3).sort()      # the same call
 ```
 
+As `f x` is `f(x)`, a method call needs no parentheses either: `xs.insert 4` is `xs.insert(4)`.
+
 A definition for a class adds a method to the function, it never replaces it: `sort` still sorts lists.
 ```
 [3, 1, 2].sort()    # [1 2 3]

@@ -114,6 +114,7 @@ infix operator divides(d:int, n:int) := n % d == 0
 3 divides 12    // yes
 5 divides 12    // no
 ```
+`operator divides(d:int, n:int) := …` without a kind is the same infix operator.
 Without parameters the operands are `left` and `right`: `infix operator times := left * right`. A declared operator
 binds like `+` and is known in the whole file. `infix divides(d, n) := …` works too, with a note naming
 `infix operator divides`.
