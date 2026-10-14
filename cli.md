@@ -1,6 +1,8 @@
 # The warp command
 
 `warp app.warp` runs a program; `warp eval '…'` runs a line of code; `warp help` lists every command.
+`warp '2+3'` runs code too, even when it starts with a command's name as a variable: `warp 'lower = "abc"; lower'`
+gives "abc", not the `lower` command.
 
 ```sh
 warp app.warp              # run it
