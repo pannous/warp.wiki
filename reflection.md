@@ -34,3 +34,19 @@ area.dump        # area(width:int, height:int) := width*height
 lists these words. The words take the function itself, never call it.
 
 A real field always wins: an object with a field `params` gives its field. Runnable: samples/reflection.warp.
+
+## Modules
+
+`help` of a standard module lists its words, as `warp help sound` does. `help` of one word gives its head and the
+comment above it, and `function(name).dump` gives its definition as written:
+
+```warp
+use sound
+help(midi)              # midi(pitch)
+                        # the MIDI note nearest a frequency: midi(C4) is 60, midi(440Hz) 69
+for trick in dir(sound): print function(trick).dump
+```
+
+A `help(x)` on its own line prints, as in Python; `t = help(x)` only keeps the text. The name can come at run time, like `trick` here. `function beep` is the function beep itself, while `function trick`
+of a variable holding a name means the word with that name. A name that isn't a word is an error naming it.
+Runnable: samples/sound_features.warp.
