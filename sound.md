@@ -14,6 +14,10 @@ tone(220Hz, 300ms, "square")    // sine, square, triangle, sawtooth
 `play "song.mp3"` plays a music file, `stop_sound` stops everything, `wait_sound()` waits until all has played.
 `render_sound "song.wav"` writes what played into a file. samples/music.warp.
 
+`kick = sample("kick.wav")` reads an audio file as a sample (WAV; natively also mp3, ogg, flac, aiff, m4a): `play(kick)`
+plays it as recorded, `play_sample(kick, 2)` twice as fast and an octave up, `sample_slice(kick, 0.1s, 0.3s)`,
+`sample_slices(kick, 4)` and `sample_looped(kick, 4s, 0.5s, 1s)` cut and loop it. samples/sound_samples.warp.
+
 ## Music words
 
 Notes are frequencies: `A4` is 440, `transpose(C4, 12) == C5`, `midi(A4)` is 69, `note_name(Eb4)` is "D#4",
