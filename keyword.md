@@ -46,10 +46,10 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 
 | word | aliases | meaning | example |
 |---|---|---|---|
-| if | | condition | `if 2 > 1 {'yes'} else {'no'}` → `"yes"` |
+| if | | condition, also after a statement | `if 2 > 1 {'yes'} else {'no'}` → `"yes"`; `n = 0; n += 5 if 1 > 2; n` → `0` |
 | then | | the branch after a condition | `x = 2; if x > 1 then 'big' else 'small'` → `"big"` |
 | else | | the other branch; also the fallback of `try` | `r = try 1/0 else 0; r` → `0` |
-| while | | loop while true | `x = 0; while x < 3 { x += 1 }; x` → `3` |
+| while | | loop while true, also after a statement | `x = 0; while x < 3 { x += 1 }; x` → `3`; `x = 0; x += 1 while x < 3; x` → `3` |
 | for | | loop over items | `s = 0; for i in 1 to 3 { s += i }; s` → `6` |
 | in | | the items of a loop, membership (yes/no) | `2 in [1, 2]` → `yes` |
 | return | | leave a function with a value | `def f(x) { return x + 1 }; f(1)` → `2` |
