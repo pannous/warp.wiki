@@ -15,6 +15,18 @@ Shapes: `dot`, `rect`, `circle`, `line`, `label(x, y, words, color, size)`; colo
 `with_alpha`. Without `canvas(…)`, `show()` takes a default size. Under `WARP_NO_WINDOW=1` the picture is written as a
 PNG instead of a window.
 
+## Sizes
+
+Sizes are properties; writing one resizes it:
+
+```warp
+canvas.width = 320      // the picture's pixels (a new, blank canvas)
+window.width = 800      // the window showing it, in points; in the playground the frame of its paintings
+print display.width     // the screen's, read only
+```
+
+A bare `width` or `height` is `canvas.width` (with a hint naming the three); a variable of that name stays yours.
+
 ## Pixels and shaders
 
 `paint(pixels, width, height)` shows a list of 0xAARRGGBB numbers. `paint(shader)` renders a WGSL shader to them,
