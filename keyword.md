@@ -75,7 +75,7 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 
 | word | aliases | meaning | example |
 |---|---|---|---|
-| emit | send; fire, trigger, signal | send an event to its handlers | `n=0; on alarm {n+=1}; emit alarm; emit alarm; n` → `2` |
+| emit | send; fire, trigger, signal, ask | send an event to its handlers | `n=0; on alarm {n+=1}; emit alarm; emit alarm; n` → `2` |
 | broadcast | | send an event to other programs | `broadcast {text: 'hi'} on 'room'` |
 | every | | repeat on a schedule | `on every 1000 ms { print 'tick' }` |
 | whenever | | run each time a condition becomes true | `x=0; hits=0; whenever x>1 {hits+=1}; x=1; x=2; x=3; x=0; hits` → `1` |
@@ -179,7 +179,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | minus | | `-` | `9 minus 4` → `5` |
 | times | | `*` (hint: prefer `*`) | |
 | divided by | | `/` | `8 divided by 2` → `4` |
-| mod | | remainder, sign of the divisor | `5 mod 3` → `2` |
+| mod | modulo | remainder, sign of the divisor | `5 mod 3` → `2` |
 | rem | | remainder, sign of the dividend | `7 rem 3` → `1` |
 | div | | whole division | `7 div 2` → `3` |
 | contains | has, includes | membership | `[1, 2] contains 2` → `yes` |
@@ -203,6 +203,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | add … to | | append | `xs = [1, 2]; add 3 to xs; xs` → `[1 2 3]` |
 | all | | apply to every item | `add(a, b) := a + b; add(all [1, 2], 10)` → `[11 12]` |
 | each | for each | loop over items, `each` is the item | `s = 0; for each in [1, 2] { s = s + each }; s` → `3` |
+| even, odd | | loop filter of a type word, when no function of that name is defined | `s=0; for (even number) in [1,2,3,4] { s += it }; s` → `6` |
 | for … if | | comprehension | `[x * 2 for x in 1..4 if x > 1]` → `[4 6]` |
 
 ### Events and signals
