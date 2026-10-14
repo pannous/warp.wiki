@@ -191,15 +191,13 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | empty | missing, absent, unknown, undefined | test for no value | `x = []; x is empty` → `yes` |
 | failed | | test for an error value: the no-catch way to handle errors ([[Error]]) | `r = error "neg"; if r failed then 1 else 2` → `1` |
 
-### Phrases on lists
+### Lists
 
 | word | aliases | meaning | example |
 |---|---|---|---|
 | where | | filter | `[1, 2, 3, 4] where it > 2` → `[3 4]` |
-| keep … only | | filter by a property | `[1, -2, 3].keep only even` → `[-2]` |
-| positive, negative, even, odd | | properties for keep and loops | `s=0; for (even number) in [1,2,3,4] { s += it }; s` → `6` |
-| sort … by | | sort by a key | `["bbb", "a", "cc"].sort by size` → `['a' "cc" "bbb"]` |
-| take first | | the first n items | `[1, 2, 3, 4].take first 2` → `[1 2]` |
+| sort_by | | sort by a key function | `["bbb", "a", "cc"].sort_by(it => it.length)` → `['a' "cc" "bbb"]` |
+| slice | | a 0-based, end-exclusive slice | `[1, 2, 3, 4].slice(0, 2)` → `[1 2]` |
 | add … to | | append | `xs = [1, 2]; add 3 to xs; xs` → `[1 2 3]` |
 | all | | apply to every item | `add(a, b) := a + b; add(all [1, 2], 10)` → `[11 12]` |
 | each | for each | loop over items, `each` is the item | `s = 0; for each in [1, 2] { s = s + each }; s` → `3` |

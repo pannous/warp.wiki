@@ -28,5 +28,5 @@ words = ["banana" "fig" "apple" "kiwi"]
 sort(words, {it.length})           // ["fig" "kiwi" "apple" "banana"]
 sort(words, (a, b) => a > b)       // ["kiwi" "fig" "banana" "apple"]
 sort([3 1 2], (a, b) => b - a)     // [3 2 1]
-words.sort by length               // the same as {it.length}
+words.sort_by(it => it.length)
 ```
