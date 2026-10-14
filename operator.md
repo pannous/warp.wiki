@@ -41,7 +41,8 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
   A class's `approximately` or `similar` method, if it defines only one, serves both
 * more bigger >
 * less smaller <
-* exp / to the power ^
+* exp / to the power ^ ↑ : `2↑3` is 8
+* log to a base ↓ ⌟ : `8↓2` is 3, log base 2 of 8; `b⌞x` puts the base first
 * square_root √ sqrt
 * increase ++ 
 * increase … by  +=
