@@ -57,7 +57,37 @@ help(twice)     # twice(x) -> int
 ```
 
 `help(f)` shows the doc below the signature. A function without one has the empty doc `""`; a body that is only a
-text keeps it as its value.
+text keeps it as its value. Only the comment directly above counts: after a blank line it is no doc.
+
+### Function objects
+
+`function f` is the function itself, a value like any other. It knows its `.name`, `.signature`, `.return_type`
+and `.doc`, also when it is only known at run time, as an item of a list. `type(f)` names the signature:
+
+```warp
+use math
+type(gcd)          # function: (a, b) -> int
+f = function gcd
+f.name             # gcd
+f(12, 18)          # 6
+```
+
+`methods` lists functions themselves: of a module (`methods(math)`, `math.methods`, `methods of math`), of a class
+(`methods(Dog)`, `d.methods`) or of a value's type (`methods("hi")`):
+
+```warp
+for f in methods(math): print f.doc
+```
+
+Printed on its own, a function shows its definition, the doc as a comment line above it. In a list it shows its name:
+
+```text
+# the value a fraction t of the way from a to b
+lerp(a, b, t) := a+(b-a)*t
+```
+
+A bare name is a call: `print now` prints the time, and `print hi` of a function `hi()` without parameters calls it.
+That gets a warning, since `print function hi` was probably meant.
 
 ## Modules
 
