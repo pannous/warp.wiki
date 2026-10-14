@@ -27,6 +27,8 @@ for x in [1,2,3,4] : print x // different situation
 
 Same with `of` `from`
 
+Ruby's form works too, with a hint naming the braces: `for x in 0..3; print x; end` is `for x in 0..3 { print x }`.
+
 # for [[TYPE]] in …
 
 Interesting: structurally [[type]]-[[matching]] for [[condition]]
