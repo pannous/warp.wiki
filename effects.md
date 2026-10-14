@@ -20,7 +20,7 @@ Code: `src/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/funct
 
 ## Effect handlers: `emit` and `on`
 A function can ask for a value instead of knowing it, with `emit`:
-```warp
+```text
 price(net) := net * (1 + emit tax_rate)
 ```
 The program answers with `on <event> { answer }`:
@@ -30,7 +30,8 @@ on tax_rate { 0.2 }
 price(100)    // 120
 ```
 Every `emit tax_rate` gets the handler's value, 0.2, in every function, however deep the call; the code that asked
-goes on with it. An emit nobody handles does nothing and warns "no handler for event tax_rate".
+goes on with it. An emit nobody handles does nothing and warns "no handler for event tax_rate" (as an operand, like in `price`, it is
+still a compile error without a handler: card emit-operand-unhandled).
 
 The compiler knows what a function asks for: `effects of price` is `tax_rate`, and `f := … ! Pure` rejects a function
 that emits an unhandled event (a declared `! tax_rate` allows it). Example: `samples/effects.warp`; design:

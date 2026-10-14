@@ -27,7 +27,7 @@ An index and a position are the two kinds of [[indexing]] counts: `xs[Coin.Dime 
 
 The other way round, an int is an index (*Planned:* card enum-from-int):
 
-```warp
+```warp planned
 2 as Coin   // Dime
 Coin(2)     // Dime
 9 as Coin   // error: 9 is no Coin case

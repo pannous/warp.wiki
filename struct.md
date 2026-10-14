@@ -223,7 +223,7 @@ extendible struct are also called `open struct`
 Currently the keyword `record` is aliased to struct but may receive specific semantics in the future.
 
 # wit interfaces types as implemented in v8 (node v20) :
-```
+```text
 
 (module
 (type ${f64_f64} (struct (field f64) (field f64)))

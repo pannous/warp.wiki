@@ -30,7 +30,7 @@ Errors come back as warp errors: `regex.Regex("a(")` fails with "unclosed group"
 the program with a backtrace that names the Rust functions. With `WARP_DEBUG_CRATES=1`, warp uses the crate's debug
 build instead (ten times the size and more), and the backtrace shows every call with its file and line:
 
-```
+```text
 <regex::regex::string::Regex>::shortest_match_at   at regex-1.13.1/src/regex/string.rs:1088:49
 ```
 

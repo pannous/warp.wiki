@@ -4,7 +4,7 @@
 
 API functions for wasp (or any other wasm language) to communicate with the Web:
 
-```
+```text
 [[navigate]] : url			|
 [[alert]] : text   			| forward to js alert
 [[log]]   : text			| forward to js Console.log and maybe other	( log text ≠ log number )

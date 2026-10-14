@@ -108,7 +108,7 @@ notes: notes/traits.md in the warp repository.
 
 A parameter can ask for a list of values that conform to a trait:
 
-```wasp
+```text
 smallest(xs: Comparable list) := (sort xs)#1
 smallest([person("Ann", 3) person("Bo", 1)])   // fine: compare(a:person, b:person) exists
 smallest([dot(3) dot(1)])   // compile error: dot is not Comparable: … needs compare(a:dot, b:dot)

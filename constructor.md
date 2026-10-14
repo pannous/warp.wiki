@@ -54,7 +54,7 @@ In general, this special logic is to be avoided and it is often a sign of bad st
 Instead it should be moved to class functions, traits or even avoided altogether if there are generalized functions for those fields: 
 ``` print capitalized name of person ```
 works perfectly fine if we have
-```
+```text
 name is a string
 capitalized string = it.upper
 ```

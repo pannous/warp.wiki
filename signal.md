@@ -3,7 +3,7 @@ Signals can be sent from any branch of any [[thread]] at any time using `emit` (
 They can be received in multiple locations using the `catch` and `on` keywords.
 Unlike [[error]]s, which are value types, exceptions are special [[signals]] which can only be received higher up in the call stack.
 
-```
+```text
 fun check the surroundings {
   if man nearby: 
     emit stop the machine!
