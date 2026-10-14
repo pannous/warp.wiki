@@ -7,7 +7,7 @@ job.stop
 ```
 
 Tasks created with the `go` keywords are automatically started by default.
-`await job` waits for its value; `dir(job)` lists what a task can do: await, stop, pause, cancel, resume, finishes.
+`await job` waits for its value; a task can also stop, pause, cancel, resume and finish.
 `go xs.map(f)` maps in a task: `xs = go [1, 2, 3].map(x => x * 2); await xs` is [2 4 6].
 
 Two calls that do not depend on each other run at once with the parallel let, `a b = f(x) g(y)`, written without `let` ([[thread]]).
