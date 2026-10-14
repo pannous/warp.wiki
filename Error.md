@@ -114,9 +114,9 @@ Not yet: `try` does not catch such an error, the program stops (card try-crate-e
 - `effects of f` does not show that f can fail: `f(x) := 10/x`, `raise` and `error "neg"` all report `Pure`
   (probes/fail_effects.warp). Plan: a `Fail` effect, inferred like the others, which `try`, `catch` and
   `on error of` remove, and which `! Pure` rejects ([[effects]]).
-- The type of a function that can fail is `T | Error`, and warp never shows a `Result` type: it reads as `T?`
-  ("an int, or an Error"), maybe even as plain `T` (open question). Only the bytes at a [[wit]] export are a WIT
-  `result` for the other side; no warp user writes or reads it. Not done yet for warp functions exported through WIT.
+- The type of a function that can fail is `T or error` (`def parse(s) as int or error`), a sound union like
+  `int or text`; warp never shows a `Result` type. Only the bytes at a [[wit]] export are a WIT `result` for the
+  other side; no warp user writes or reads it. Not done yet: inferring `or error`, and the WIT export.
 - Where a caller can take it, an error could travel back as the Error value instead of being raised.
 - A field of an Error is not an error yet: `(try 10/0).count` is 1 instead of the Error.
 - `catch` blocks inside a function, catching for the whole function (card catch-blocks):
@@ -129,8 +129,8 @@ fun do_dirty_stuff(){
 }
 ```
 
-Plans (card error-gaps): optional types as the error result, `T | Error` shown as `T?`. `parse string as int?` would
-return an int or an Error, `int? i = try parse(s)` would need no catch, and `parse string as int may fail` would mean the same as
+Plans, not decided (card error-gaps): `int?` as a short form of `int or error`. `parse string as int?` would return
+an int or an Error, `int? i = try parse(s)` would need no catch, and `parse string as int may fail` would mean the same as
 `int?`. A function without `?` that calls a failing one would itself be marked as failing (the `Fail` effect above),
 so errors never color functions by hand. `no result` would be true for both missing and failed values
 ([[optional]]).
