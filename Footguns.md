@@ -487,7 +487,7 @@ counts user-perceived characters (see Bytes vs graphemes below). (`test_characte
 Warp before: `size "👍🏽"` → `8` (by accident: one node × 8), `#x` of a text → `1` whatever the text, `'héllo'.length` not
 evaluated, `'👍🏽'#1` → the thumb without its skin tone modifier.  
 Warp: `'👍🏽'#1` → `"👍🏽"`, `x='a👍🏽b';x#3` → `'b'`, `#x`, `count x`, `x.length` of `"👍🏽"` → `1`, `count "🇩🇪🇫🇷"` → `2`,
-`"q\u{301}".length` → `1`, `size "👍🏽"` → `1`. Explicit units: `x.bytes` → `8`, `byte count of x` → `8`, `x.chars` → `2` (code points), `x.graphemes` → `1`.
+`"q\u{301}".length` → `1`, `size "👍🏽"` → `1`. Explicit units: `x.bytes` → `8`, `byte count of x` → `8`, `x.codepoints` → `2`, `x.graphemes` → `1`; `x.chars` is the list of characters, with or without `()` (`x.chars.count` → `2`).
 A grapheme of one code point is a `Codepoint` (`'héllo'#2` → `'é'`), a longer cluster is `Text` sharing the bytes.
 Segmentation is UAX #29 abridged (combining marks of common scripts, variation selectors, skin tone modifiers, tags, ZWJ
 emoji sequences, flag pairs, CR LF): one table, `strings::GRAPHEME_EXTEND`, drives both `grapheme_clusters` in Rust and the
@@ -710,7 +710,7 @@ e.g. `number of graphemes in text`
 `"👍🏽"` is 8 bytes (Go `len`), 4 UTF-16 units (JS `.length`), 2 code points (Python `len`), 1 grapheme (Swift `.count`).
 **Warp (solved):** the unit is named when it matters. `#t`, `count t`, `length t`, `size t`, `number of t` count graphemes,
 the same unit `t#i` indexes by. Explicit units: `number of bytes in t` / `#(byte in t)` / `#(t as bytes)` /
-`t.bytes`; `number of chars in t` = `number of codepoints in t` = `t.chars`; `number of graphemes in t` = `t.graphemes`.
+`t.bytes`; `number of chars in t` = `number of codepoints in t` = `t.codepoints` (`t.chars` is the list); `number of graphemes in t` = `t.graphemes`.
 `number of chars in "héllo"` → 5, `number of bytes in "héllo"` → 6, `number of codepoints in "👍🏽"` → 2,
 `number of graphemes in "👍🏽"` → 1. A `char` is a code point; a user-perceived character is a grapheme.
 Tests: probe_footguns.rs test_number_of_{chars,graphemes,bytes,codepoints}_in_text, test_count_of_text_without_unit.
