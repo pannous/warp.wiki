@@ -135,6 +135,8 @@ or `f(a=3)==2`  because the last expression of the block is returned.
 
 `a is not b // ambiguity: a == !b vs a != b`
 
+Warp reads it as `a != b`: `3 is not 4` is yes.
+
 ### Broadcasting
 
 Broadcasting applies to functions but not to basic operators:

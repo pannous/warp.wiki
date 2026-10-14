@@ -164,11 +164,12 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | word | aliases | meaning | example |
 |---|---|---|---|
 | and | ∧ | both | `true and false` → `no` |
-| or | ∨ | either | |
+| or | ∨ | either; `and=` and `or=` assign | `x = no; x or= yes; x` → `yes` |
 | xor | ⊻ | exactly one | `1 xor 0` → `1` |
 | not | ¬ | negation | `not true` → `no` |
 | nand | ⊼ | not both | `true nand true` → `no` |
 | is | equals | equal, of a type, or fitting a pattern ([[pattern-matching]]) | `1 + 1 is 2` → `yes` |
+| is not | | not equal | `3 is not 4` → `yes` |
 | same | same as, is the same as | identical | `x = 1; x same as 1` → `yes` |
 | greater than | is greater than | `>` | `5 is greater than 3` → `yes` |
 | less than | is less than | `<` | |
