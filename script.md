@@ -18,7 +18,8 @@ cd /tmp
 x = ./songs/a.wav
 ```
 
-`/` starts a path where no operand stands before it, or after a shell word: `ls /tmp` lists, `width /height` divides.
+`/` starts a path where no operand stands before it, after a function or after another path: `ls /tmp` lists,
+`cp /a/x /b` copies, while `width /height` with a variable `width` divides.
 
 ## The shell's words
 
