@@ -25,7 +25,9 @@ repositories are outside every scope. Inline code (`warp "use folder; area(3)"`)
 ## packages
 
 A name without a local module (`name.wasp` in `.`, `include`, `lib`, `src`, …) that the package registry knows is a
-package: `use uniscript` fetches its git repository into `packages/uniscript` once and loads its `uniscript.wasp`.
+package: a package fetches its git repository into `packages/<name>` once and loads its `<name>.wasp`. A package the
+registry gives a prebuilt `library` is called through it instead: `use uniscript` fetches the release asset
+uniscript_c.wasm once and calls it through warp's binding lib/packages/uniscript.warp.
 On the command line it is the same program: `warp use uniscript`.
 
 ## Rust crates
