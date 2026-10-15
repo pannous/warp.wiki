@@ -8,6 +8,9 @@ square [a:1 b:2 c:3] == [a:1 b:4 c:9]
 square.([1 2 3]) // julia style
 ```
 
+The library words of one number broadcast the same way: `cos([0, 1])` is `[1 0.5403…]`, `abs([-1, 2])` is `[1 2]`,
+`round [1.4 2.6]` is `[1 3]`.
+
 ```text
 # a sketch, not run
 delete file = run `rm $file.name`
