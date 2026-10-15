@@ -81,6 +81,16 @@ f.name             # gcd
 f(12, 18)          # 6
 ```
 
+A built-in, a function the language provides, is a function value of type `builtin`, a kind of function:
+
+```warp
+type(function floor)    # builtin: (x:number) -> int
+f = function upper
+type(f)                 # builtin
+f is function           # yes
+print f                 # upper(t:text) -> text
+```
+
 `methods` lists functions themselves: of a module (`methods(math)`, `math.methods`, `methods of math`), of a class
 (`methods(Dog)`, `d.methods`) or of a value's type (`methods("hi")`):
 
