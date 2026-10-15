@@ -45,15 +45,17 @@ print grep("^todo", ./notes.txt)          // the lines a regular expression matc
 | `head file, n` / `tail file, n` | the first / last n lines (default 10) | list |
 | `wc file` | `{lines words bytes}` | map |
 | `grep pattern, file` | the matching lines | list |
-| `sort_lines file` / `unique_lines file` | the lines sorted / without repeats | list |
-| `find_files folder, "*.warp"` | the paths below a folder whose name matches | list |
-| `file_size path` | bytes of a file or a whole folder | int |
+| `sort ./file` / `unique ./file` | the lines sorted / without repeats | list |
+| `find ./folder, "*.warp"` | the paths below a folder whose name matches | list |
+| `size ./path` | bytes of a file or a whole folder | int |
 | `info path` | `{size modified kind}`, modified in ms like `clock()` | map |
 | `which "git"` | the program's path, ø if none | text |
 | `open file` | the file in its app (natively only) | ø |
 | `rm file` | moves it to the Trash | ø |
 
-`sort`, `unique`, `find` and `size` stay the list words, hence `sort_lines`, `find_files` and `file_size`.
+`sort`, `unique`, `find` and `size` take a path written without quotes, or a variable holding one, and a list
+otherwise: `sort ./names.txt` sorts the file's lines, `sort [3 1 2]` the list. A path in quotes is a text, so
+`sort "names.txt"` sorts its letters; `sort_lines`, `unique_lines`, `find_files` and `file_size` take either.
 `curl url` and `wget url` are `fetch url`.
 
 `rm` has guard rails: one file or an empty folder, moved to the Trash; never a pattern (`for f in glob("*.txt")
