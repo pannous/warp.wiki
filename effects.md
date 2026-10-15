@@ -30,8 +30,9 @@ on tax_rate { 0.2 }
 price(100)    // 120
 ```
 Every `emit tax_rate` gets the handler's value, 0.2, in every function, however deep the call; the code that asked
-goes on with it. An emit nobody handles does nothing and warns "no handler for event tax_rate" (as an operand, like in `price`, it is
-still a compile error without a handler: card emit-operand-unhandled).
+goes on with it. An emit nobody handles does nothing and warns "no handler for event tax_rate". Used as a value, like in
+`price`, it has no value to compute with: without a handler that is a compile error, "no handler for event tax_rate:
+`emit tax_rate` gives no value to compute with; add on tax_rate {…}".
 
 The compiler knows what a function asks for: `effects of price` is `tax_rate`, and `f := … ! Pure` rejects a function
 that emits an unhandled event (a declared `! tax_rate` allows it). Example: `samples/effects.warp`; design:
