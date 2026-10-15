@@ -70,6 +70,26 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
 
 ### Caution: ^ in [[Angle]] is power “to the”, xor is ^| ⊻
 
+### Right associative operators
+
+Most operators group from the left: `8 - 4 - 2` is `(8 - 4) - 2`. These group from the right:
+
+```warp
+2^3^2          // 512, 2^(3^2), as in mathematics
+a = b = 3      // a = (b = 3), also :=
+a ?? b ?? c    // a ?? (b ?? c)
+x ? y : z ? w : v
+int -> int -> int   // int -> (int -> int)
+b of a of x    // b of (a of x), the reverse of x.a.b
+```
+
+`of` reads like English: “the length of the names of the people” is length of (names of (people)), while the
+possessive reads the other way round, as `.` does: “the people's names' length”. English lets a describing *of* attach
+further left (“the Prince of Wales of 1900”, “a picture of the president of great value”); in warp such a fixed name is
+one identifier and a description is a field or filter, and `(a of b) of c` groups from the left explicitly.
+Planned: `in` and `from` as selectors that chain the same way, `length of characters in text` (card of-in-chain), and
+plural fields over lists, `names of people` (card plural-of).
+
 ### & and |
 
 Of two whole numbers, `&` and `|` combine the bits; of truth values they are the logical and and or:
