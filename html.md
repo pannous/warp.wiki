@@ -58,6 +58,28 @@ div{
 
 A handler on a line of its own belongs to the element it stands in.
 
+## Elements by id
+
+An id in the program's markup is a name: `who` is the element, `$who` its value (samples/page_elements.warp):
+
+```warp
+greeting = "Type a name"
+div{
+	input{ id: "who" }
+	button{ on click { greeting = "Hello " + $who; who.focus() } "Greet" }
+	p{ greeting }
+}
+```
+
+`$who` is the text typed into an input, textarea or select, the number of a number input, yes/no of a checkbox and
+the text of any other element; `$who = "Ann"` writes it. A kebab id is a name too: `user-name.focus()`, `$user-name`.
+`document` and `window` are the page's own. `element("user-name")` finds an element by a computed id or one the
+program doesn't create. An id that is also a variable, function or word the program uses is a compile-time error
+naming both; for a variable that follows a field, write `input{ bind: name }` instead. `$` means this only in warp
+code: markup text (`p{ "costs $5" }`) and single-quoted strings stay text. The older `$who.value`, `$who.focus()` and
+`$document.title` still work for one release, with a hint naming the new form. jQuery's `$('#who')` works with a hint too:
+`$who` is the value, `who` the element.
+
 ## Components
 
 A component's lower-case plural is the list of its instances in page order, readable and writable from outside:
