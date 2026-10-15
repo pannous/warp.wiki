@@ -55,3 +55,7 @@ name (`version = 2`). A number with two dots or more is a version literal: `1.2.
 (`v2` and `v1.2` stay names and member access).
 Versions compare part by part: `1.9 < 1.10.0`, `1.2.0 == 1.2`.
 A package used twice is loaded once; a second `use` asking for another version is an error naming both.
+
+## script
+
+`use script` turns on script mode: the os, file, net and shell words and paths without quotes (`ls ~/`), see [[script]].
