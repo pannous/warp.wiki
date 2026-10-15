@@ -84,6 +84,11 @@ https://janet-lang.org/docs/data_structures/structs.html
 A single entry in braces `{a:1}` is a pair (`{a:1} == (a:1)` is true) that becomes a one-entry map wherever a map is
 needed: `m = {a:1}; m.count` is 1.
 
+A key named like a list word is the map's field: `f(m) := m.first; f({first: 9})` is 9, and in
+`for p in [{first: 2}] { print p.first }` it prints 2. A map without that key gets the word, and
+`count` of a map passed in counts its entries, as a map's size is its own property: `f(m) := m.count;
+f({count: 5, b: 2})` is 2.
+
 A map is written with braces; its text is "{a:1 b:2}" in `str`, `print` and interpolation:
 
 ```wasp
