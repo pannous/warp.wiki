@@ -49,8 +49,18 @@ Error("paint: expected `{`, found \":\" at 7:22")
 ## Input and frames
 
 `on frame { … }` runs each frame while the window shows. `mouse_x`, `mouse_y`, `mouse_down` are the pointer;
-`key_down` says whether a key is held, `held_key` names it (`held_key == LEFT`); `on key { … }` and `on click { … }` hear presses,
+`key_down` says whether a key is held, `held_key` names it (`held_key == LEFT`); with several held, each compares
+true, so `held_key == LEFT` and `held_key == UP` together steer diagonally (samples/arrow_keys.warp), and `held_key`
+alone names the last pressed. `on key { … }` and `on click { … }` hear presses,
 in the native window as on the page (key names: [[html]]). samples/finger_paint.warp draws with all of them.
+
+## Saving
+
+`save` writes the canvas as drawn so far as a PNG: natively that file, in the playground a download.
+
+```warp
+save "painting.png"                // also: save canvas as: "painting.png", save(canvas, "painting.png")
+```
 
 ## On the GPU
 

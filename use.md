@@ -6,6 +6,19 @@
 
 `require` keyword is an alias for import
 
+## your own function of the same name
+
+A function you define with the arguments of a used module's function replaces it in your program, with a warning:
+
+```warp
+use sound
+play(x) := print "mine"   // warning: play replaces sound's play(tone) …; rename yours to keep both
+```
+
+The module's own code keeps calling its own `play`. A definition with another number of arguments adds to the
+module's word instead (`clamp(x)` beside math's `clamp(x, low, high)`), and modules the program needs without a `use`
+(`beep` brings sound) never warn.
+
 ## folder, package and project scope
 
 Other files are visible only on request (user, 2026-10-03; an automatic folder scope was tried and revised the same day):

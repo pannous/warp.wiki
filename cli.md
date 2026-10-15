@@ -25,6 +25,8 @@ A plain run writes no executable unless `WARP_EXECUTABLE=1` is set.
 warp format samples            # rewrite every .warp file below samples/
 warp format check app.warp     # only list what would change: app.warp:3: layout: <rule>, exit 1 if anything would
 warp format hash-comments a.warp   # also turn // comments into # comments
+warp beautify app.warp         # the layout plus the best-practice rewrites (so far: // comments become #)
+warp format help               # the usage
 ```
 
 The layout: tabs, `name: value` (a parameter's type too: `area(width: int, height: int)`), every binary operator
@@ -33,7 +35,7 @@ program means: whitespace can be meaning in warp (`f it-1`, `1 -1`), so every ch
 and after, and one that would change the program is left out. A file that does not parse is reported and kept.
 
 Soft hints come with every run but never fail it: abbreviations (`cnt` → count) and `//` comments (`//` is also floor
-division, so `#` reads better). Folders named `golf/` are skipped (code golf counts bytes).
+division, so `#` reads better); a hint that `warp beautify` resolves names that command with the file. Folders named `golf/` are skipped (code golf counts bytes).
 
 The options are words, not `--flags`: see the [[style guide|style-guide]].
 

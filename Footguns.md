@@ -262,8 +262,8 @@ Warp: `f := it*10; 1 + f 3` → `31`: a braceless call is a valid operand of `+ 
 
 ### Braceless argument extent
 **Ruby**: `square 3 + square 3` → *square(3 + square(3))*; **Haskell**: `f 3-1` → *(f 3)-1*  
-Warp: a braceless argument takes arithmetic and stops at ranges, comparisons and logic, as operand the same as at statement level:
-`f := it*10; 1 + f 3-1` → `21` (was `30`, `(1 + f 3) - 1`), `2 * f 3-1` → `40`, `f 3-1 > 15` → `true`. A second braceless call inside
+Warp: a braceless argument takes arithmetic and ranges and stops at comparisons and logic, as operand the same as at statement level:
+`f := it*10; 1 + f 3-1` → `21` (was `30`, `(1 + f 3) - 1`), `2 * f 3-1` → `40`, `f 3-1 > 15` → `true`, `y = sum 1..4` → `6`. A second braceless call inside
 the argument is an error with both readings as fix-it ([wiki/precedence.md](wiki/precedence.md) "Ambiguous mixing of function and operator"):
 `square 3 + square 3` → `ambiguous braceless call …; fix: square(3) + square(3) or square(3 + square(3))`. The recursive case of
 [wiki/Bad.md](wiki/Bad.md) `fib := it<2 ? it : fib it-1 + fib it-2` (was `Undefined variable: it`) → `fix: fib(it - 1) + fib(it - 2) or
