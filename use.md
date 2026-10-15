@@ -30,6 +30,10 @@ registry gives a prebuilt `library` is called through it instead: `use uniscript
 uniscript_c.wasm once and calls it through warp's binding lib/packages/uniscript.warp.
 On the command line it is the same program: `warp use uniscript`.
 
+The registry (`packages.warp` in warp's repository) keeps entries short: a bare `uniscript` is
+github.com/pannous/uniscript, `name: owner/repo` or `name: "github:owner/repo"` a GitHub repository, and
+`{repository: owner/repo, version: 1.2.3}` pins a tag; `version: latest` or no version follows the default branch.
+
 ## Rust crates
 
 `use cargo regex` uses a crate from crates.io: its functions are called as `regex.escape("a.b")` ([[cargo]]).

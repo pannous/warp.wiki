@@ -13,5 +13,5 @@ the vocabulary, are specified in [[charged]].
 Related keywords: [[result]] (the last value), [[it]] (the implicit argument).
 
 ### calling a function value
-A [[closure]] is called by giving it a group on the right: `((fun f x -> f (f x)) ((+)3) 7)`. Since a group of one
+A [[closure]] is called by giving it a group on the right: `((x -> x * 2) 7)` is 14. Since a group of one
 element is the element itself, `(x) == x`, there is an [[ambiguity]] if the parentheses are omitted.
