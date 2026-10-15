@@ -19,6 +19,14 @@ fs = [x => x + 1, x => x * 2]
 fs[1](3)
 ```
 
+A library word without its argument is a function value too:
+
+```wasp
+f = floor
+f(2.5)                    // 2
+[1.5 2.5].map(floor)      // [1 2]
+```
+
 A block that uses `it` is a function of one item: `{it.length}` is `x => x.length`.
 `sort` with such a function orders by its value (Python `key=len`); a function of two items is a comparison (Swift
 `by: >`) or a comparator whose negative result means "before" (JavaScript `(a, b) => a - b`):
