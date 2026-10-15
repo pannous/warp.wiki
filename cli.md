@@ -16,6 +16,27 @@ warp app page.warp         # show its page in a window of its own (macOS web vie
 `--wasm` makes only the module, `--exe` only the executable. A page program builds into an app that shows its page.
 A plain run writes no executable unless `WARP_EXECUTABLE=1` is set.
 
+## Formatting
+
+`warp format app.warp` writes the one canonical layout of warp code in place; give it files or folders.
+`warp lint` is the same command.
+
+```sh
+warp format samples            # rewrite every .warp file below samples/
+warp format check app.warp     # only list what would change: app.warp:3: layout: <rule>, exit 1 if anything would
+warp format hash-comments a.warp   # also turn // comments into # comments
+```
+
+The layout: tabs, `name: value` (a parameter's type too: `area(width: int, height: int)`), every binary operator
+spaced (`x = a + b * 2`), one space after a comma, list separators as written. Formatting never changes what a
+program means: whitespace can be meaning in warp (`f it-1`, `1 -1`), so every change is checked by parsing before
+and after, and one that would change the program is left out. A file that does not parse is reported and kept.
+
+Soft hints come with every run but never fail it: abbreviations (`cnt` → count) and `//` comments (`//` is also floor
+division, so `#` reads better). Folders named `golf/` are skipped (code golf counts bytes).
+
+The options are words, not `--flags`: see the [[style guide|style-guide]].
+
 ## Warnings
 
 `--no-hints`, `--warnings=<level>` and `--strict[=<level>]` choose which warnings show and which fail: [[warning]].

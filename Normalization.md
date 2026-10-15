@@ -12,7 +12,7 @@ The normalization hints are shown every time a non-canonical form is used - repe
 
 ## Configurable Style
 
-If a user really prefers a specific syntax, he can adjust it. Agents should be fine reading all variants and experienced users too. The preferred approach, of course, should be to just use the default 'style guide'. 
+If a user really prefers a specific syntax, he can adjust it. Agents should be fine reading all variants and experienced users too. The preferred approach, of course, should be to just use the default [[style guide|style-guide]]. 
 
 The canonical forms are configurable via the `Style` struct in `src/normalize.rs`.
 To change which form is preferred, modify the `Style::default()` implementation.
