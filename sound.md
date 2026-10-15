@@ -19,13 +19,13 @@ writes any value by its type, `save "notes" as: "notes.txt"` a text with `use fi
 
 `kick = sample("kick.wav")` reads an audio file as a sample (WAV; natively also mp3, ogg, flac, aiff, m4a): `play(kick)`
 plays it as recorded, `play_sample(kick, 2)` twice as fast and an octave up, `sample_slice(kick, 0.1s, 0.3s)`,
-`sample_slices(kick, 4)` and `sample_looped(kick, 4s, 0.5s, 1s)` cut and loop it. samples/sound_samples.warp.
+`sample_slices(kick, 4)` and `sample_looped(kick, 4s, 0.5s, 1s)` cut and loop it. samples/sound_kick_samples.warp.
 
 ## Music words
 
 Notes are frequencies: `A4` is 440, `transpose(C4, 12) == C5`, `midi(A4)` is 69, `note_name(Eb4)` is "D#4",
 `chord(C4, major)` and scales by kind word. `tempo = 90` sets the beat; durations take `beat` and `bar`
-(`each 1/2 beat`, `for 1 bar`).
+(`each: 1/2 beat`, `for: 1 bar`).
 
 ## Shaping the sound
 
