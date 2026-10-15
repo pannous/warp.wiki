@@ -5,14 +5,17 @@
 use sound
 beep
 play(440Hz, 0.5s)
+play 440Hz for 0.5s             // the same: `for` names the duration
 play(C4)                        // a note by name: C4, F#4, Bb3, C♯5
 play([C4 E4 G4], 1s)            // a chord: together
 melody([C4 D4 E4], 200ms)        // one after another
+melody [C4 E4] each 100ms
 tone(220Hz, 300ms, "square")    // sine, square, triangle, sawtooth
 ```
 
 `play "song.mp3"` plays a music file, `stop_sound` stops everything, `wait_sound()` waits until all has played.
-`render_sound "song.wav"` writes what played into a file. samples/music.warp.
+`save sound as "song.wav"` (or `save(sound, "song.wav")`) writes what played since the last save into a file; `save`
+writes any value by its type, `save "notes" as "notes.txt"` a text with `use file`. samples/music.warp.
 
 `kick = sample("kick.wav")` reads an audio file as a sample (WAV; natively also mp3, ogg, flac, aiff, m4a): `play(kick)`
 plays it as recorded, `play_sample(kick, 2)` twice as fast and an octave up, `sample_slice(kick, 0.1s, 0.3s)`,
@@ -129,5 +132,5 @@ play(chord, 3s)
 
 They run as samples: `warp samples/siren_sound.warp` and `warp samples/stereo_sound.warp`.
 
-`play([left, right], 2s)` plays a pair of functions of the time in stereo. `render_sound "song.wav"` writes what
+`play([left, right], 2s)` plays a pair of functions of the time in stereo. `save sound as "song.wav"` writes what
 played into a WAV file, signals included.

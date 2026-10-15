@@ -48,4 +48,13 @@ f y := y*y + v
 f(y=2, v=3)
 ```
 
+A parameter written after a preposition is passed by that word, as Swift labels its arguments: `play(tone, for
+duration)` is called `play 440Hz for 0.5s` (also `play(440Hz, for: 0.5s)`), `move(x, from a, to b)` is called
+`move 1 from 10 to 3`, in any order. `as` labels one too: `save(made, as file)` is called `save sound as "song.wav"`.
+
+```wasp
+to move piece from a to b: piece + a - b
+move 1 from 10 to 3   // 8
+```
+
 A missing argument stays an error: a local variable of the same name is not taken implicitly (see [[gap-filling]]).
