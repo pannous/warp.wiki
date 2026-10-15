@@ -42,7 +42,8 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
 * more bigger >
 * less smaller <
 * exp / to the power ^ ↑ : `2↑3` is 8
-* log to a base ↓ ⌟ : `8↓2` is 3, log base 2 of 8; `b⌞x` puts the base first
+* log to a base ↓ ⌟ : `8↓2` is 3, log base 2 of 8; `b⌞x` puts the base first.
+  `log(1000, 10)` is exactly 3 (bases 10 and 2 use log10 and log2); `log([1 100], 10)` is `[0 2]`
   ↑ and ↓ are typed infix operators of numbers (lib/prelude.warp); another type overloads them beside the numbers:
   `infix operator ↑(v: V, n: int) := V(v.x * n)`
 * square_root √ sqrt
