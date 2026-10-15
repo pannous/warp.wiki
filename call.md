@@ -11,6 +11,12 @@ max 3 4        // 4, as max(3, 4) and max 3, 4
 -sin 0         // -(sin 0)
 ```
 
+The same call form works as the one statement of a control-flow block:
+
+```warp
+if yes { sum [1 2] } // 3
+```
+
 ### Gap Feeding of missing arguments with locals
 
 ```text
