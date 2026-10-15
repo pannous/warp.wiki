@@ -26,6 +26,15 @@ d = 1 day; d in h         # 24h, a variable too
 1 day as h                # 24h, `as` converts too
 ```
 
+Durations compare when the answer holds on every date, as a day is 23 to 25 hours across daylight saving and a month
+28 to 31 days:
+
+```warp
+1 day > 2 hours           # yes
+1 month > 27 days         # yes
+1 day < 24 hours          # error: they compare differently on different dates
+```
+
 A month is added first, then days, then the rest. A day the month lacks is an error naming the fix:
 `2024-01-31 + 1 month` says "2024-02-31 does not exist: use add(…, overflow: clamp) for 2024-02-29".
 
