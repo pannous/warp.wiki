@@ -94,7 +94,9 @@ m=(1 2 3, 4 5 6)
 t=(1 2, 3 4; 5 6, 7 8)
 ```
 
-Unbracketed `v=1,2,3` is **not yet** accepted (ambiguous list vs statements); use `v=[1,2,3]`.
+Spaced values are a list: `v=1 2 3` is `[1 2 3]`, and so is a line of its own like `2⁻¹ 2⁰ 2¹` or `1+1 2+2`.
+A sign glued to a later value still asks: `v = 5 -2` could be the list `[5 -2]` or `5 - 2` (write `[5 -2]` or `5 - 2`).
+Unbracketed `v=1,2,3` asks whether it is a list or separate statements; use `v=[1,2,3]`.
 
 Because space, comma, semicolon and Newline have decreasing [[binding]], they can be used to form arrays, matrices,
 tensors of three, four or higher dimension.
