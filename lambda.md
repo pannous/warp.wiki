@@ -27,6 +27,7 @@ A library word is a function value too: passed to `map`, referenced with `functi
 f = function floor
 f(2.5)                    // 2
 g := floor                // g is floor
+[0 0].map(cos)            // [1 1]: sin, cos, tan, exp and ln too
 ```
 
 A block that uses `it` is a function of one item: `{it.length}` is `x => x.length`.
