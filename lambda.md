@@ -19,12 +19,14 @@ fs = [x => x + 1, x => x * 2]
 fs[1](3)
 ```
 
-A library word without its argument is a function value too:
+A library word is a function value too: passed to `map`, referenced with `function`, or named with `:=`
+(a bare `f = floor` is no reference, as for any function: [[function-pointer]]):
 
 ```wasp
-f = floor
-f(2.5)                    // 2
 [1.5 2.5].map(floor)      // [1 2]
+f = function floor
+f(2.5)                    // 2
+g := floor                // g is floor
 ```
 
 A block that uses `it` is a function of one item: `{it.length}` is `x => x.length`.
