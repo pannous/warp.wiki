@@ -89,7 +89,7 @@ further left (“the Prince of Wales of 1900”, “a picture of the president o
 one identifier and a description is a field or filter, and `(a of b) of c` groups from the left explicitly.
 `in` chains the same way after a selector word (chars, characters, letters, words, lines, keys, values):
 `length of characters in "hello"` is 5. Elsewhere `x in xs` stays membership.
-Planned: plural fields over lists, `names of people` (card plural-of).
+A plural field reads the field of every item of a list: `names of people` and `people.names` give each person's name.
 
 ### & and |
 
