@@ -15229,23 +15229,25 @@
   "left_board": "2026-10-12"
  },
  "function-whose": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzg_WTk4",
-  "title": "ø-body function breaks later statements",
-  "updated": "2026-10-10T15:50:30Z",
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAVSww",
+  "title": "function whose parameter is used as a number only…",
+  "updated": "2026-10-13T05:57:39Z",
   "key": "function-whose",
-  "agent": "warp-e4",
+  "agent": "warp-semantics",
   "try": "",
   "repeat": "",
+  "now_by_todo": "2026-10-13T04:13:19Z",
   "assignees": [
    "pannous"
   ],
   "column": "Done",
-  "column_since": "2026-10-08T09:10:17Z",
+  "column_since": "2026-10-13T05:57:39Z",
   "content": {
-   "__typename": "DraftIssue",
-   "id": "DI_lAHOAAfgFs4BlzNRzgLUPzs",
-   "title": "ø-body function breaks later statements",
-   "body": "Original title: a function whose body is ø breaks an unrelated program: f() := ø then 3 gives 'cannot extract a numeric value from ø' (also compute() := emit ask with no handler, the emit lowers to ø) (found on effect-handlers)\n\nFixed in [6746e294e](https://github.com/pannous/warp/commit/6746e294e5e8d06e4080a4768a030f7923522610): test: a function whose body is ø leaves the rest of the program alone; already fixed on main, pinned here (card function-whose)",
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWyPTmg",
+   "title": "function whose parameter is used as a number only…",
+   "body": "Original title: A function whose parameter is used as a number only behind an 'is number' guard maps over a list argument: def neg(x) { if x is number { return 0 - x }; [\"key\", \"-\", ø, x] }; neg([\"symbol\", \"x\"]) gives a list of two keys, not one key holding the list\n\nFixed in [bf659575b](https://github.com/pannous/warp/commit/bf659575b61ba0c3214acfd6829b502ed9dba381): test: baseline 5107 passed, 0 failed",
+   "state": "CLOSED",
    "assignees": {
     "nodes": [
      {
@@ -15253,9 +15255,17 @@
      }
     ]
    },
-   "type": "DraftIssue"
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
   },
-  "left_board": "2026-10-12"
+  "left_board": "2026-10-15"
  },
  "type-list": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzg_We_I",
@@ -40377,5 +40387,1877 @@
    "type": "Issue"
   },
   "left_board": "2026-10-14"
+ },
+ "cleanup-ffi-headers": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJG0o",
+  "title": "One C header parser for FFI",
+  "updated": "2026-10-13T19:30:31Z",
+  "key": "cleanup-ffi-headers",
+  "agent": "warp-operator-shall",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T18:05:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T19:30:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWl4EAQ",
+   "title": "One C header parser for FFI",
+   "body": "ffi_parser.rs (line by line, Kind) and ffi/header.rs (multi-line, pointer classes) map C types differently (a pointer is i64 in one and i32 in the other). Pin both tables with tests first, then keep one parser. See notes/cleanup.md.\n\nReleased 2026-10-13 by warp-markup: warp-markup: measured on macOS (m, c, SDL2): ffi_parser's table 514 functions, header table 725; 309 differ, 11 only in the first (pointers i64 vs i32, char* results number vs text, long double, trailing macro calls misread by header.rs → card ffi-header, char** params dropped). One parser changes hundreds of implicit-call signatures (get_ffi_signature takes the ffi_parser table first): a behaviour change needing a decision per difference, not an overnight cleanup. Details: notes/cleanup.md (a08b5786f).\n\nFixed in [2eae7fde9](https://github.com/pannous/warp/commit/2eae7fde945215af6a36e8ba1fc85b4252d558be): test: baseline 5358 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "cleanup-ffi-f32": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJHJM",
+  "title": "FFI generic wrapper passes f32 arguments",
+  "updated": "2026-10-13T14:44:26Z",
+  "key": "cleanup-ffi-f32",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T14:32:27Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T14:44:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWl4ZlQ",
+   "title": "FFI generic wrapper passes f32 arguments",
+   "body": "If ffi/link.rs passed f32 arguments correctly (today it passes f64), the generic wrapper could replace most typed signatures. Needs an FFI test for each signature first. See notes/cleanup.md.\n\nReleased 2026-10-13 by warp-markup: agent gone (warp-markup); branch: none\n\nFixed in [c92412dcd](https://github.com/pannous/warp/commit/c92412dcd215dca1a90cee209271672977d0762b): refactor: every C function of numbers and texts goes through one FFI wrapper, the 21 typed signatures are gone (card cleanup-ffi-f32)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "cleanup-rewrite-tails": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJHes",
+  "title": "Fold rewrite tails into children_rewritten",
+  "updated": "2026-10-13T15:42:31Z",
+  "key": "cleanup-rewrite-tails",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T14:32:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T15:42:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWl4uCA",
+   "title": "Fold rewrite tails into children_rewritten",
+   "body": "Original title: Fold remaining rewrite tails into children_rewritten\n\nAbout 20 lowering passes still spell out the Key/List/Meta recursion with their own rules (no List arm, ?, extra Meta work). Look at them case by case. See notes/cleanup.md.\n\nReleased 2026-10-13 by warp-markup: agent gone (warp-markup); branch: none\n\nFixed in [9d84077f6](https://github.com/pannous/warp/commit/9d84077f61734ba06d4c2fd6406c44f410074c27): merge main: chore: docs sync notes: last swept d19060ec9",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "cleanup-statements-of": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJHkU",
+  "title": "Unify statements_of and is_statement_list variants",
+  "updated": "2026-10-13T02:32:22Z",
+  "key": "cleanup-statements-of",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T01:23:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T02:32:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWl40LA",
+   "title": "Unify statements_of and is_statement_list variants",
+   "body": "statements_of, statements, is_statement_list and is_return each have several copies in lowering, with different bracket/separator rules. Sharing one version changes which forms match. See notes/cleanup.md.\n\nFixed in [bc2b821ee](https://github.com/pannous/warp/commit/bc2b821eec4e6bb2d200ab50eba153141f24fd87): test: baseline 5085 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "cleanup-saved-state": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAJHwU",
+  "title": "Saved-state struct in compile_user_function_body",
+  "updated": "2026-10-13T02:32:16Z",
+  "key": "cleanup-saved-state",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T01:23:21Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T02:32:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWl5BMw",
+   "title": "Saved-state struct in compile_user_function_body",
+   "body": "user_function_calls.rs saves and restores about 15 emitter fields by hand. The order of the computations matters. See notes/cleanup.md.\n\nFixed in [bc2b821ee](https://github.com/pannous/warp/commit/bc2b821eec4e6bb2d200ab50eba153141f24fd87): test: baseline 5085 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "exact-tempo-growth": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAKQIE",
+  "title": "Exact tempo grows digits each round",
+  "updated": "2026-10-13T02:58:55Z",
+  "key": "exact-tempo-growth",
+  "agent": "warp-semantics",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/sound/exact_tempo_growth.warp (844.7986454549587, not a 70-digit ratio)",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T02:07:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T02:56:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWnCXYQ",
+   "title": "Exact tempo grows digits each round",
+   "body": "Original title: Exact tempo grows a digit chain each round: tempo *= 1.05 in a loop keeps an exact decimal, 40 rounds print 70-digit ratios; beat arithmetic slows; tempo could be a float source\n\nFixed in [cc4262f1a](https://github.com/pannous/warp/commit/cc4262f1ade6c4ec5a96651266ae530d6a555ba4): test: baseline 5086 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "self-lexer": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAKs_w",
+  "title": "Tokenizer written in warp",
+  "updated": "2026-10-13T05:31:24Z",
+  "key": "self-lexer",
+  "agent": "warp-dispatch",
+  "try": "cd /Users/me/dev/angles/warp && probes/self_hosting/parser/compare_forms.sh: the parser written in warp (on the lexer written in warp) next to the Rust parser, form by form; ends with '0 of N forms differ'",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T23:36:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T05:31:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWnfX-A",
+   "title": "Tokenizer written in warp",
+   "body": "lib/compiler/lexer.warp: positions, comments, numbers, texts, groups. Checked with self-differential. Step of notes/self_hosting.md.\n\nFixed in [de84501ec](https://github.com/pannous/warp/commit/de84501ec5bcf9416678ae832dc3f5fb5991e08c): test: baseline 5097 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "matching-create": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAOd5U",
+  "title": "wasp matching. Create a roadmap for the most…",
+  "updated": "2026-10-13T07:49:31Z",
+  "key": "matching-create",
+  "agent": "warp-semantics",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T07:35:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T07:49:31Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWl0M",
+   "title": "wasp matching. Create a roadmap for the most…",
+   "body": "Original title: wasp matching. Create a roadmap for the most general WASP matching of data, WASP, and objects. More elegant than Rust, more general than GraphQL or others.\n\nInclude pattern matching on tree shapes (match n { key(l, \":\", r) => … }, destructuring, exhaustive), which self-hosting showed is the most needed parser feature; coordinate with card tagged-unions (topic parser-features).\n\nFixed in [7b2865d4f](https://github.com/pannous/warp/commit/7b2865d4f832d65b2b6eaeb50d4447b637ecf6e9): chore: matching roadmap: inventory probe of every matching form in the spec and wasp, gaps ranked in notes/matching.md (card matching-create)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "self-serializer": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAKtLo",
+  "title": "Node serialization written in warp",
+  "updated": "2026-10-13T04:59:03Z",
+  "key": "self-serializer",
+  "agent": "warp-semantics",
+  "try": "warp /Users/me/dev/angles/warp/probes/self_hosting/serializer_views.warp prints 13 node views written as warp text by lib/compiler/serializer.warp (Node::serialize in warp), e.g. a:1, [1, 2, 3], tee{a:1}, @unit(cm) a:3",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T02:07:49Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T04:55:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWnfl9w",
+   "title": "Node serialization written in warp",
+   "body": "Node::serialize, the text emitter, in warp. Step of notes/self_hosting.md.\n\nFixed in [9297e15a8](https://github.com/pannous/warp/commit/9297e15a872db91e08ed3424d7a51101014fc86b): test: baseline 5096 passed, 1 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "self-next-phase": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAK0us",
+  "title": "Plan self-hosting after the parser",
+  "updated": "2026-10-13T07:44:57Z",
+  "key": "self-next-phase",
+  "agent": "warp-semantics",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T06:29:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T07:44:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWnn3-g",
+   "title": "Plan self-hosting after the parser",
+   "body": "Once the parser twin matches: plan lowering passes as compiled-warp plugins, the wasm writer, the emitter and the bootstrap (stage 2 = stage 1). Interview the user. Step of notes/self_hosting.md.\n\nFixed in [07aa204b0](https://github.com/pannous/warp/commit/07aa204b01fa5facb86a7d7bed3f7724fd51e76c): test: baseline 5118 passed, 1 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "upgrade-github": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAT1O0",
+  "title": "Upgrade GitHub Actions checkout from v4 before…",
+  "updated": "2026-10-13T03:09:38Z",
+  "key": "upgrade-github",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T01:55:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T03:09:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWw3uMA",
+   "title": "Upgrade GitHub Actions checkout from v4 before…",
+   "body": "Original title: Upgrade GitHub Actions checkout from v4 before Node 20 removal\n\nFixed in [c66167b69](https://github.com/pannous/warp/commit/c66167b69d0afd39dfdbc6ae82824a8f8f58ab60): test: baseline 5088 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "validate-github": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAT17I",
+  "title": "Validate GitHub CI before ubuntu-latest moves to…",
+  "updated": "2026-10-13T03:09:47Z",
+  "key": "validate-github",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T01:55:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T03:09:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWw4Y4w",
+   "title": "Validate GitHub CI before ubuntu-latest moves to…",
+   "body": "Original title: Validate GitHub CI before ubuntu-latest moves to Ubuntu 26\n\nFixed in [c66167b69](https://github.com/pannous/warp/commit/c66167b69d0afd39dfdbc6ae82824a8f8f58ab60): test: baseline 5088 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "upgrade-github-actions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAT2nI",
+  "title": "Upgrade GitHub Actions cache before Node 20…",
+  "updated": "2026-10-13T03:09:42Z",
+  "key": "upgrade-github-actions",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T01:55:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T03:09:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWw5BLA",
+   "title": "Upgrade GitHub Actions cache before Node 20…",
+   "body": "Original title: Upgrade GitHub Actions cache from v4 before Node 20 removal\n\nFixed in [c66167b69](https://github.com/pannous/warp/commit/c66167b69d0afd39dfdbc6ae82824a8f8f58ab60): test: baseline 5088 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "raylib-float": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAT8J0",
+  "title": "raylib float results fail in arithmetic",
+  "updated": "2026-10-13T03:09:33Z",
+  "key": "raylib-float",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T01:23:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T03:09:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWw9YPw",
+   "title": "raylib float results fail in arithmetic",
+   "body": "Original title: raylib float results fail in arithmetic: `import GetTime from 'raylib'; GetTime() >= 0.0` → 'GetTime is a float where an exact Int is expected' (sqrt from 'c' works)\n\nFixed in [c66167b69](https://github.com/pannous/warp/commit/c66167b69d0afd39dfdbc6ae82824a8f8f58ab60): test: baseline 5088 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "ffi-header": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAUHzo",
+  "title": "FFI header parser misreads declarations with…",
+  "updated": "2026-10-13T03:09:28Z",
+  "key": "ffi-header",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T01:22:53Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T03:09:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWxHq8w",
+   "title": "FFI header parser misreads declarations with…",
+   "body": "Original title: FFI header parser misreads declarations with a trailing macro call: macOS `double strtod(const char *, char *_LIBC_CSTR *) __DARWIN_ALIAS(strtod);` becomes (i32) -> i32, so `import strtod from 'c'; strtod('2.5', 0)` gives 1, not 2.5 (src/ffi/header.rs; found in card cleanup-ffi-headers)\n\nRoot cause (not the trailing macro): strtod's char **endptr counted as a handle out-pointer, so the call's result became the endptr handle. Now only an out-pointer to a non-char type (sqlite3 **ppDb) is the result; the endptr is left out of the warp call: strtod('2.5'), strtol('ff', 16).\n\nFixed in [c66167b69](https://github.com/pannous/warp/commit/c66167b69d0afd39dfdbc6ae82824a8f8f58ab60): test: baseline 5088 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "type-text-compare": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAUs5w",
+  "title": "type(x) == \"int\" is no while type(x) prints int",
+  "updated": "2026-10-13T05:57:24Z",
+  "key": "type-text-compare",
+  "agent": "warp-semantics",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T04:59:45Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T05:57:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWxppTQ",
+   "title": "type(x) == \"int\" is no while type(x) prints int",
+   "body": "Original title: type(x) == \"int\" is no while type(x) prints int; type([1]) == list warns that list names nothing (v is list works)\n\nFixed in [bf659575b](https://github.com/pannous/warp/commit/bf659575b61ba0c3214acfd6829b502ed9dba381): test: baseline 5107 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "function-returning": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAU5Aw",
+  "title": "function returning float on one path and int on…",
+  "updated": "2026-10-13T05:57:34Z",
+  "key": "function-returning",
+  "agent": "warp-semantics",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T04:13:25Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T05:57:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWx0NRA",
+   "title": "function returning float on one path and int on…",
+   "body": "Original title: functions: a function returning float on one path and int on another fails at run time: 'def f(w) { if w.contains(\".\") { return float(w) }; int(w) }; f(\"12\")' is 'not an int' (by user_functions.rs infer_function_return_kind it is a float function, so 12.0 expected); 'def f(w) := w.contains(\".\") ? float(w) : int(w)' too (found by self-parser)\n\nFixed in [bf659575b](https://github.com/pannous/warp/commit/bf659575b61ba0c3214acfd6829b502ed9dba381): test: baseline 5107 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "def": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAU5Gs",
+  "title": "'def f(w) -> any { … }",
+  "updated": "2026-10-13T05:57:18Z",
+  "key": "def",
+  "agent": "warp-semantics",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T04:13:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T05:57:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWx0Rvw",
+   "title": "'def f(w) -> any { … }",
+   "body": "Original title: functions: 'def f(w) -> any { … }; f(\"12\")' is 'undefined function: f': the result type any (a Node of any kind) is not read; a parser's atom returning a number, text or list needs it (found by self-parser)\n\nFixed in [bf659575b](https://github.com/pannous/warp/commit/bf659575b61ba0c3214acfd6829b502ed9dba381): test: baseline 5107 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "class-literal": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAU5OY",
+  "title": "class literal field named like an HTML element is…",
+  "updated": "2026-10-13T05:39:31Z",
+  "key": "class-literal",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T04:13:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T05:39:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWx0Xfw",
+   "title": "class literal field named like an HTML element is…",
+   "body": "Original title: classes: a class literal field named like an HTML element is read as markup: 'class Parser { source: text }; p = Parser{source: \"ab\"}' warns 'source takes no content: it is dropped' (found by self-parser)\n\nFixed in [ca43b1fae](https://github.com/pannous/warp/commit/ca43b1fae74a7ffc9997f5fa52d0d035e57f37a5): test: baseline 5100 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "character-text": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAU8KY",
+  "title": "a one-character text is a codepoint as a literal…",
+  "updated": "2026-10-13T06:27:51Z",
+  "key": "character-text",
+  "agent": "warp-markup",
+  "try": "/Users/me/.cargo/shared-target.noindex/debug/warp /Users/me/dev/angles/warp/probes/self_gaps/character_text.warp prints [\"x\" \" \"] and [\"a\" \"bb\" \"ccc\"] (probe on main once list-quotes lands)",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T04:12:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T06:27:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWx3ITw",
+   "title": "a one-character text is a codepoint as a literal…",
+   "body": "Original title: texts: a one-character text is a codepoint as a literal but a text when passed through a parameter: 'def wrap(b) := [\"x\", b]; wrap(\" \")' reads back as ['x' \" \"] (Char next to Text); equality holds, serialize differs; tests/common/twins.rs as_compared compares them as equal meanwhile (found by self-parser)\n\nFixed in [499a3d7e0](https://github.com/pannous/warp/commit/499a3d7e0542bda4fc5aa174afb0b643e49ca5ca): test: baseline 5110 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "int-text": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAVKi8",
+  "title": "int(text) and float(text) disagree on exponents",
+  "updated": "2026-10-13T06:55:24Z",
+  "key": "int-text",
+  "agent": "warp-semantics",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T04:59:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T06:55:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWyGang",
+   "title": "int(text) and float(text) disagree on exponents",
+   "body": "Original title: int(text) and float(text) disagree on exponents: int(\"1e3\") works on a literal but fails on a run-time text; float(\"1.5e3\") fails on a literal but works at run time\n\nFixed in [cd5ee4110](https://github.com/pannous/warp/commit/cd5ee4110037c8c5700d10857c5131aa49350820): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "flaky-await-any": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAVPEA",
+  "title": "await_any_gives_the_first_to_finish flaky under…",
+  "updated": "2026-10-13T06:55:34Z",
+  "key": "flaky-await-any",
+  "agent": "warp-semantics",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T05:00:07Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T06:55:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWyLsrw",
+   "title": "await_any_gives_the_first_to_finish flaky under…",
+   "body": "Original title: await_any_gives_the_first_to_finish flaky under load: got 10, expected 20 (test_async_ports.rs:40), passes alone\n\nFixed in [cd5ee4110](https://github.com/pannous/warp/commit/cd5ee4110037c8c5700d10857c5131aa49350820): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "status-reason": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAVPtE",
+  "title": "route status 418 answers '418 Unknown' should be…",
+  "updated": "2026-10-13T06:55:29Z",
+  "key": "status-reason",
+  "agent": "warp-semantics",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T05:00:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T06:55:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWyMQZQ",
+   "title": "route status 418 answers '418 Unknown' should be…",
+   "body": "Original title: route status 418 answers '418 Unknown': the served reason phrase should be the standard one (I'm a teapot), as samples/route_headers.warp promises\n\nFixed in [cd5ee4110](https://github.com/pannous/warp/commit/cd5ee4110037c8c5700d10857c5131aa49350820): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "parameter-named": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAVQNM",
+  "title": "A parameter named code or block is a block…",
+  "updated": "2026-10-13T05:39:36Z",
+  "key": "parameter-named",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T04:13:04Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T05:39:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWyMzKQ",
+   "title": "A parameter named code or block is a block…",
+   "body": "Original title: A parameter named code or block is a block parameter (blocks.rs block_function): def second(code) := code[1]; second(s.code) quietly gives \"code\"+1. Indexing or otherwise using a block parameter as a value should be a loud error with the fix (type it: code: text)\n\nFixed in [ca43b1fae](https://github.com/pannous/warp/commit/ca43b1fae74a7ffc9997f5fa52d0d035e57f37a5): test: baseline 5100 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "escaped-quote-slashes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAVYFA",
+  "title": "An escaped quote in a text ends it for the check",
+  "updated": "2026-10-13T04:59:10Z",
+  "key": "escaped-quote-slashes",
+  "agent": "warp-semantics",
+  "try": "warp /Users/me/dev/angles/warp/probes/escaped_quote_texts.warp prints the texts a \"{1, // b}\" c and \"\\:infinity unchanged (the probe arrives with branch self-typing)",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T03:46:34Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T04:59:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWyWCYg",
+   "title": "An escaped quote in a text ends it for the check",
+   "body": "Original title: An escaped quote in a text ends it for the // comment check: \"a \\\"{1, // b}\\\" c\" fails as a comment hiding }\n\nFixed in [9297e15a8](https://github.com/pannous/warp/commit/9297e15a872db91e08ed3424d7a51101014fc86b): test: baseline 5096 passed, 1 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "large-text-literals": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAVYJw",
+  "title": "Text literals over 64 KiB trap with out of bounds…",
+  "updated": "2026-10-13T04:59:16Z",
+  "key": "large-text-literals",
+  "agent": "warp-semantics",
+  "try": "warp /Users/me/dev/angles/warp/probes/large_text_literal.warp prints 70000, the length of a 70000-character text literal (the probe arrives with branch self-typing)",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T03:46:41Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T04:59:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWyWIsA",
+   "title": "Text literals over 64 KiB trap with out of bounds…",
+   "body": "Original title: Text literals over 64 KiB trap with out of bounds memory access: the module's memory is one page whatever its texts take\n\nFixed in [9297e15a8](https://github.com/pannous/warp/commit/9297e15a872db91e08ed3424d7a51101014fc86b): test: baseline 5096 passed, 1 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "text-costs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAVfC8",
+  "title": "text[i] costs O(i): walks the UTF-8 from the start",
+  "updated": "2026-10-13T05:39:41Z",
+  "key": "text-costs",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T04:12:50Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T05:39:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWydlPg",
+   "title": "text[i] costs O(i): walks the UTF-8 from the start",
+   "body": "Original title: text[i] costs O(i): it walks the UTF-8 from the start (code[2000] ~10x code[10] in fuel), so a warp lexer or parser reading every position is quadratic (parser.warp ran out of the 1e11 fuel on 64 samples). Index ASCII-only texts by byte, or cache character offsets\n\nFixed in [ca43b1fae](https://github.com/pannous/warp/commit/ca43b1fae74a7ffc9997f5fa52d0d035e57f37a5): test: baseline 5100 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "writes-node": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAVnBU",
+  "title": "+ 2.5e-6 writes 2.5e-6, Node::serialize writes…",
+  "updated": "2026-10-13T05:57:29Z",
+  "key": "writes-node",
+  "agent": "warp-semantics",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T04:59:38Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T05:57:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWymDKg",
+   "title": "+ 2.5e-6 writes 2.5e-6, Node::serialize writes…",
+   "body": "Original title: float-text: \"\" + 2.5e-6 writes 2.5e-6 (exponent), Node::serialize writes 0.0000025; one float text for both (found by self-serializer, whose number_text expands the exponent)\n\nfloat-text: the empty-text-plus-float idiom writes 2.5e-6 with an exponent, Node::serialize writes 0.0000025 in plain decimal; pick one float text for both. Found by self-serializer, whose number_text (lib/compiler/serializer.warp) expands the exponent to match Rust.\n\nFixed in [bf659575b](https://github.com/pannous/warp/commit/bf659575b61ba0c3214acfd6829b502ed9dba381): test: baseline 5107 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "local-variable": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAVnLg",
+  "title": "A local variable in one function hides a method",
+  "updated": "2026-10-13T19:49:15Z",
+  "key": "local-variable",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T17:13:35Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T18:27:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWymOUg",
+   "title": "A local variable in one function hides a method",
+   "body": "Original title: A local variable in one function hides a method of the same name in another: def f() { lower = \"abc\"; lower.length }; def g(w) := w.lower(); g(\"AB\") fails with 'no field lower'\n\nFixed in [29dc03db8](https://github.com/pannous/warp/commit/29dc03db8a771c548d2ec7ba0ab5bb4a3b716754): fix: a local variable hides library and module words only in its own function (cards local-variable, local-variable-named)\n\nFixed in [de70c437b](https://github.com/pannous/warp/commit/de70c437b0cdc57d63f71cad8ebab0ca861b3016): test: baseline 5362 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "list-text-quotes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAV_DE",
+  "title": "printing a list of texts leaves quotes inside an…",
+  "updated": "2026-10-13T07:23:16Z",
+  "key": "list-text-quotes",
+  "agent": "warp-markup",
+  "try": "WARP_NO_WINDOW=1 /Users/me/.cargo/shared-target.noindex/debug/warp /Users/me/dev/angles/warp/probes/self_gaps/list_text_quotes.warp prints [\"\\\"hi\\\"\" \"a\\\\b\"]: a quote or backslash in a listed text is escaped",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T06:16:30Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T06:27:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWy9Z1g",
+   "title": "printing a list of texts leaves quotes inside an…",
+   "body": "Original title: printing a list of texts leaves quotes inside an item unescaped: print([quoted ab]) shows double-double quotes, which does not read back; write the escaped form (found by the interviewer on probes/self_hosting/serializer_views.warp)\n\nFixed in [499a3d7e0](https://github.com/pannous/warp/commit/499a3d7e0542bda4fc5aa174afb0b643e49ca5ca): test: baseline 5110 passed, 0 failed\n\nFixed in [219e4a6d0](https://github.com/pannous/warp/commit/219e4a6d05856c9706bd6673962fe85aa5b3b153): test: baseline 5116 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "local-variable-named": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAWtCU",
+  "title": "local variable named words in one function fails…",
+  "updated": "2026-10-13T19:49:19Z",
+  "key": "local-variable-named",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T17:13:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T18:28:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWzrMZw",
+   "title": "local variable named words in one function fails…",
+   "body": "Original title: local variable named words (a library word) in one function of parser.warp fails the whole program with Error(\"not a text at 1:65\"): the position names no line the user wrote; same root as card local-variable (lower). Repro: in lib/compiler/parser.warp statement_words, rename local said back to words\n\nFixed in [a0de92e90](https://github.com/pannous/warp/commit/a0de92e90eb0007d03576c8f3134bbfed9ed3bf6): fix: a local or parameter named like a function is indexed in its function, words#1 beside the text module's words (card local-variable-named)\n\nFixed in [de70c437b](https://github.com/pannous/warp/commit/de70c437b0cdc57d63f71cad8ebab0ca861b3016): test: baseline 5362 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "await-warns": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAWtdk",
+  "title": "await any warns when a racer never blocks",
+  "updated": "2026-10-13T07:35:36Z",
+  "key": "await-warns",
+  "agent": "warp-semantics",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T06:29:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T07:35:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWzrqmg",
+   "title": "await any warns when a racer never blocks",
+   "body": "Original title: await any warns go·job·N is used as its value when a racer never blocks: quick() := { 20 }; await any [go slow(), go quick()] (lowering/declarations/tasks.rs race, unsaid_wait)\n\nFixed in [07aa204b0](https://github.com/pannous/warp/commit/07aa204b01fa5facb86a7d7bed3f7724fd51e76c): test: baseline 5118 passed, 1 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "path-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXJnU",
+  "title": "write_bytes(path, list) and read_bytes(path) for…",
+  "updated": "2026-10-13T08:38:46Z",
+  "key": "path-list",
+  "agent": "warp-markup",
+  "try": "WARP_NO_WINDOW=1 warp /Users/me/dev/angles/warp/probes/self_gaps/file_bytes.warp",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T07:05:04Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T08:35:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0GESg",
+   "title": "write_bytes(path, list) and read_bytes(path) for…",
+   "body": "Original title: write-bytes: write_bytes(path, list) and read_bytes(path) for binary files, a warp-written emitter writes its module\n\nFixed in [6f0eb7562](https://github.com/pannous/warp/commit/6f0eb7562951019964767c5ca38690a541b515c5): test: baseline 5134 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "f64-const": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXJ4w",
+  "title": "float_bits(x) and bits_float(n) for f64.const",
+  "updated": "2026-10-13T08:38:43Z",
+  "key": "f64-const",
+  "agent": "warp-markup",
+  "try": "WARP_NO_WINDOW=1 warp /Users/me/dev/angles/warp/probes/self_gaps/float_bits.warp",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T07:05:12Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T08:35:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0GOfQ",
+   "title": "float_bits(x) and bits_float(n) for f64.const",
+   "body": "Original title: float-bits: float_bits(x) and bits_float(n), a float's IEEE bits as an int and back, for f64.const\n\nFixed in [6f0eb7562](https://github.com/pannous/warp/commit/6f0eb7562951019964767c5ca38690a541b515c5): test: baseline 5134 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "two-ints": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXKCU",
+  "title": "n & 127 on two ints is the logical and silently",
+  "updated": "2026-10-13T08:35:31Z",
+  "key": "two-ints",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T07:05:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T08:35:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0GV7A",
+   "title": "n & 127 on two ints is the logical and silently",
+   "body": "Original title: int-ampersand: n & 127 on two ints is the logical and silently, the hint says and; hint bit_and(n, 127) instead\n\nFixed in [6f0eb7562](https://github.com/pannous/warp/commit/6f0eb7562951019964767c5ca38690a541b515c5): test: baseline 5134 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "parse-word": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXn7M",
+  "title": "parse word: warp code gets real Nodes of a source…",
+  "updated": "2026-10-13T19:28:18Z",
+  "key": "parse-word",
+  "agent": "warp-roadmaps",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T13:39:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T19:28:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0hZ5w",
+   "title": "parse word: warp code gets real Nodes of a source…",
+   "body": "Original title: parse word: warp code gets real Nodes of a source text (code as data, with positions); data keeps Meta\n\nFixed in [17b6b455b](https://github.com/pannous/warp/commit/17b6b455b58959aca22419f20735922ba3503a76): Merge remote-tracking branch 'origin/main' into HEAD\n\nFixed in [2eae7fde9](https://github.com/pannous/warp/commit/2eae7fde945215af6a36e8ba1fc85b4252d558be): test: baseline 5358 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "tagged-unions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXttI",
+  "title": "Tagged unions: types with named variants carrying…",
+  "updated": "2026-10-13T08:35:46Z",
+  "key": "tagged-unions",
+  "agent": "warp-dispatch",
+  "try": "cd /Users/me/dev/angles/warp && warp 'enum Shape { Circle(r: float), Dot }; area(s) := match s { Circle(r): 3*r*r; Dot: 0.0 }; area(Circle(2.0))'  → 12",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T07:50:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T08:21:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0mQcQ",
+   "title": "Tagged unions: types with named variants carrying…",
+   "body": "Original title: Tagged unions: types with named variants carrying data, exhaustive match over them\n\nFixed in [c1220e475](https://github.com/pannous/warp/commit/c1220e475fcaa63d184cf5b3709f84339f59dcc9): fix: a colon arm Circle(r): … in a match binds the variant's data like Circle(r) => … (card tagged-unions)\n\nFixed in [6f0eb7562](https://github.com/pannous/warp/commit/6f0eb7562951019964767c5ca38690a541b515c5): test: baseline 5134 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "text-cursor": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXt2A",
+  "title": "Text cursor: peek, advance, take_while, character…",
+  "updated": "2026-10-13T15:42:23Z",
+  "key": "text-cursor",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T13:56:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T15:04:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0mZog",
+   "title": "Text cursor: peek, advance, take_while, character…",
+   "body": "Original title: Text cursor: peek, advance, take_while, character classes, slices without copies\n\nFixed in [33b97940d](https://github.com/pannous/warp/commit/33b97940daa7e6d15b8a7d3395181e708d85a4cc): feature(minor): the warp command gives wasm its 512 MB main stack: recursion millions of frames deep (card deep-recursion)\n\nFixed in [9d84077f6](https://github.com/pannous/warp/commit/9d84077f61734ba06d4c2fd6406c44f410074c27): merge main: chore: docs sync notes: last swept d19060ec9",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "deep-recursion": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXt-U",
+  "title": "Deep recursion: call stack runs out between 10000…",
+  "updated": "2026-10-13T15:42:26Z",
+  "key": "deep-recursion",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T15:04:27Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T15:04:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0miYw",
+   "title": "Deep recursion: call stack runs out between 10000…",
+   "body": "Original title: Deep recursion: call stack runs out between 10000 and 20000 frames\n\nFixed in [33b97940d](https://github.com/pannous/warp/commit/33b97940daa7e6d15b8a7d3395181e708d85a4cc): feature(minor): the warp command gives wasm its 512 MB main stack: recursion millions of frames deep (card deep-recursion)\n\nFixed in [9d84077f6](https://github.com/pannous/warp/commit/9d84077f61734ba06d4c2fd6406c44f410074c27): merge main: chore: docs sync notes: last swept d19060ec9",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "big-literals": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXuLw",
+  "title": "Big data literals compile slowly",
+  "updated": "2026-10-13T15:42:54Z",
+  "key": "big-literals",
+  "agent": "warp-roadmaps",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T14:11:54Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T15:42:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0mvIQ",
+   "title": "Big data literals compile slowly",
+   "body": "Original title: Big data literals compile slowly: 100 KB literal takes 2.4 GB and 56 s (debug)\n\nFixed in [9d84077f6](https://github.com/pannous/warp/commit/9d84077f61734ba06d4c2fd6406c44f410074c27): merge main: chore: docs sync notes: last swept d19060ec9",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "cleanup-plan": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXuVc",
+  "title": "Plan the Rust cleanup: survey src/ for duplication",
+  "updated": "2026-10-13T07:52:55Z",
+  "key": "cleanup-plan",
+  "agent": "warp-roadmaps",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T07:44:08Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T07:52:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0m2hw",
+   "title": "Plan the Rust cleanup: survey src/ for duplication",
+   "body": "Original title: Plan the Rust cleanup: survey src/ for duplication, dead code, pass consolidation, semantic rewrites hiding in the parser; file sub-cards\n\nFixed in [b542bcf23](https://github.com/pannous/warp/commit/b542bcf2333f45f1b6ca62c3dc9c78bf3a11edce): docs: cleanup plan before self-hosting: nine ranked cleanup cards and the not-worth-it verdicts",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "operator-shall": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXwW0",
+  "title": "The & and operator shall have polymorphic return…",
+  "updated": "2026-10-13T13:40:36Z",
+  "key": "operator-shall",
+  "agent": "warp-operator-shall",
+  "try": "WARP_NO_WINDOW=1 warp /Users/me/dev/angles/warp/probes/bit_operators.warp: 101, 229, 10, no shared bits + the 8 & 4 warning",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T08:23:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T13:38:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0o0xQ",
+   "title": "The & and operator shall have polymorphic return…",
+   "body": "Original title: The & and operator shall have polymorphic return either bool or number types for bitwise and same for or\n\nFixed in [17b6b455b](https://github.com/pannous/warp/commit/17b6b455b58959aca22419f20735922ba3503a76): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "match-alternatives": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXwyo",
+  "title": "Match arms with alternatives: 1 | 2, 1 or 2, 1, 2",
+  "updated": "2026-10-13T10:31:51Z",
+  "key": "match-alternatives",
+  "agent": "warp-semantics",
+  "try": "warp /Users/me/dev/angles/warp/probes/matching/arms.warp → [\"small\" \"medium\" \"large\" \"huge\" \"int 3\" \"text a\" \"plain\" \"teen\" \"senior\" yes] (after merge of branch matching)",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T07:49:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T09:14:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0pRxQ",
+   "title": "Match arms with alternatives: 1 | 2, 1 or 2, 1, 2",
+   "body": "Now | and or silently miss (the subject is compared with the logical value) and 1, 2 fails to parse. Default: all three mean alternatives in a case key. Plan: notes/matching.md Roadmap; probe probes/matching/inventory.sh case match-alternatives.\n\nFixed in [b73a6c64a](https://github.com/pannous/warp/commit/b73a6c64a9ef33b6334e95107dbb06de3847f745): test: probe of the new match arms for try lines\n\nFixed in [377234473](https://github.com/pannous/warp/commit/377234473444729a341b6ddd4ee5b04c78ef1c8c): merge main: docs: decisions: match-whole-value, enum-case, enum-int, match-type-union (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "match-ranges": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXw70",
+  "title": "Match arms with ranges: 13..19 and 13 to 19",
+  "updated": "2026-10-13T10:32:09Z",
+  "key": "match-ranges",
+  "agent": "warp-semantics",
+  "try": "warp /Users/me/dev/angles/warp/probes/matching/arms.warp → [\"small\" \"medium\" \"large\" \"huge\" \"int 3\" \"text a\" \"plain\" \"teen\" \"senior\" yes] (after merge of branch matching)",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T07:49:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T09:14:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0pZyw",
+   "title": "Match arms with ranges: 13..19 and 13 to 19",
+   "body": "Now the arm silently misses. Plan: notes/matching.md Roadmap; probe probes/matching/inventory.sh case match-ranges.\n\nFixed in [b73a6c64a](https://github.com/pannous/warp/commit/b73a6c64a9ef33b6334e95107dbb06de3847f745): test: probe of the new match arms for try lines\n\nFixed in [377234473](https://github.com/pannous/warp/commit/377234473444729a341b6ddd4ee5b04c78ef1c8c): merge main: docs: decisions: match-whole-value, enum-case, enum-int, match-type-union (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "match-tuples": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXxFo",
+  "title": "Match arms with tuples: (1, t) and (a, b)",
+  "updated": "2026-10-13T10:32:12Z",
+  "key": "match-tuples",
+  "agent": "warp-semantics",
+  "try": "warp /Users/me/dev/angles/warp/probes/matching/arms.warp → […\"on x 4\" yes 2] at the end: tuple arm, xs is [_, 2], if xs is [a, b] then b (after merge of branch matching)",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T09:15:07Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T09:53:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0pigQ",
+   "title": "Match arms with tuples: (1, t) and (a, b)",
+   "body": "Now (1, t) silently misses and (a, b) is undefined variable a. Plan: notes/matching.md Roadmap; probe probes/matching/inventory.sh case match-tuples.\n\nFixed in [44a734f7b](https://github.com/pannous/warp/commit/44a734f7b46e9383ec009d4d339596a250132621): merge main into matching\n\nFixed in [e07da5218](https://github.com/pannous/warp/commit/e07da5218c6cc3b5d9c7e9e5e47b7eae4f6d230b): test: arms probe covers tuple arms and is-patterns\n\nFixed in [377234473](https://github.com/pannous/warp/commit/377234473444729a341b6ddd4ee5b04c78ef1c8c): merge main: docs: decisions: match-whole-value, enum-case, enum-int, match-type-union (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "is-pattern": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXxW8",
+  "title": "Pattern tests: xs is [_, 2] and if xs is [a, b]…",
+  "updated": "2026-10-13T10:32:15Z",
+  "key": "is-pattern",
+  "agent": "warp-semantics",
+  "try": "warp /Users/me/dev/angles/warp/probes/matching/arms.warp → […\"on x 4\" yes 2] at the end: tuple arm, xs is [_, 2], if xs is [a, b] then b (after merge of branch matching)",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T07:50:02Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T09:54:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0pxSg",
+   "title": "Pattern tests: xs is [_, 2] and if xs is [a, b]…",
+   "body": "Original title: Pattern tests: xs is [_, 2] and if xs is [a, b] then b\n\nNow _ is undefined and the binding form silently takes the else branch. Plan: notes/matching.md Roadmap; probe probes/matching/inventory.sh case is-pattern.\n\nFixed in [e07da5218](https://github.com/pannous/warp/commit/e07da5218c6cc3b5d9c7e9e5e47b7eae4f6d230b): test: arms probe covers tuple arms and is-patterns\n\nFixed in [377234473](https://github.com/pannous/warp/commit/377234473444729a341b6ddd4ee5b04c78ef1c8c): merge main: docs: decisions: match-whole-value, enum-case, enum-int, match-type-union (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "definition-cases": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXxgw",
+  "title": "Definitions by cases: fib(0) := 0",
+  "updated": "2026-10-13T09:26:23Z",
+  "key": "definition-cases",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T07:50:25Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T09:26:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0p6TA",
+   "title": "Definitions by cases: fib(0) := 0",
+   "body": "Original title: Definitions by cases: fib(0) := 0; fib(1) := 1; fib(n) := …\n\nNow the last definition replaces the others (stack exhausted). Default: literal and pattern definitions join one function, most specific first. Plan: notes/matching.md Roadmap; probe probes/matching/inventory.sh case definition-cases.\n\nFixed in [3700ef806](https://github.com/pannous/warp/commit/3700ef806738c23e648a188ee3cf7f33226ca37f): test: baseline 5147 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "match-binding-arm": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXxrw",
+  "title": "Match arm that binds: name => …, all @ [a, b] => …",
+  "updated": "2026-10-13T11:46:20Z",
+  "key": "match-binding-arm",
+  "agent": "warp-semantics",
+  "try": "warp /Users/me/dev/angles/warp/probes/matching/whole_value.warp → [2 6 [3 4] 3 \"hi bob\"]: value, match alle = pair(3), the subject name, a bare-name arm (after merge of branch matching)",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T07:50:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T11:04:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0qBnA",
+   "title": "Match arm that binds: name => …, all @ [a, b] => …",
+   "body": "Now a bare name is compared with an undefined variable and @ is an unexpected character. Plan: notes/matching.md Roadmap; probe probes/matching/inventory.sh case match-binding-arm.\n\nFixed in [00fda3051](https://github.com/pannous/warp/commit/00fda3051cdd2cc2b2198823e600cba27c8c7516): merge main into matching\n\nFixed in [b242564d5](https://github.com/pannous/warp/commit/b242564d58cd49c870975089c5421e9210ba544f): merge main: docs: parse-word: operator shapes agreed with warp-operator-shall (card parse-word) (+4 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
+ },
+ "match-type-arms": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAXx8w",
+  "title": "Match arms by type: int => …, Circle => …",
+  "updated": "2026-10-13T10:32:05Z",
+  "key": "match-type-arms",
+  "agent": "warp-semantics",
+  "try": "warp /Users/me/dev/angles/warp/probes/matching/arms.warp → [\"small\" \"medium\" \"large\" \"huge\" \"int 3\" \"text a\" \"plain\" \"teen\" \"senior\" yes] (after merge of branch matching)",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T07:50:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T09:14:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW0qMcA",
+   "title": "Match arms by type: int => …, Circle => …",
+   "body": "Original title: Match arms by type: int => …, i: int => …, Circle => …\n\nNow no case or undefined variable. Plan: notes/matching.md Roadmap; probe probes/matching/inventory.sh case match-type-arms.\n\nFixed in [b73a6c64a](https://github.com/pannous/warp/commit/b73a6c64a9ef33b6334e95107dbb06de3847f745): test: probe of the new match arms for try lines\n\nFixed in [377234473](https://github.com/pannous/warp/commit/377234473444729a341b6ddd4ee5b04c78ef1c8c): merge main: docs: decisions: match-whole-value, enum-case, enum-int, match-type-union (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-15"
  }
 }
