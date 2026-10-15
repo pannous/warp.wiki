@@ -87,8 +87,9 @@ b of a of x    // b of (a of x), the reverse of x.a.b
 possessive reads the other way round, as `.` does: “the people's names' length”. English lets a describing *of* attach
 further left (“the Prince of Wales of 1900”, “a picture of the president of great value”); in warp such a fixed name is
 one identifier and a description is a field or filter, and `(a of b) of c` groups from the left explicitly.
-Planned: `in` and `from` as selectors that chain the same way, `length of characters in text` (card of-in-chain), and
-plural fields over lists, `names of people` (card plural-of).
+`in` chains the same way after a selector word (chars, characters, letters, words, lines, keys, values):
+`length of characters in "hello"` is 5. Elsewhere `x in xs` stays membership.
+Planned: plural fields over lists, `names of people` (card plural-of).
 
 ### & and |
 
@@ -135,7 +136,7 @@ infix operator divides(d:int, n:int) := n % d == 0
 3 divides 12    // yes
 5 divides 12    // no
 ```
-`operator divides(d:int, n:int) := …` without a kind is the same infix operator.
+`divides(3, 12)` is the call form. `operator divides(d:int, n:int) := …` without a kind is the same infix operator.
 Without parameters the operands are `left` and `right`: `infix operator times := left * right`. A declared operator
 binds like `+` and is known in the whole file. `infix divides(d, n) := …` works too, with a note naming
 `infix operator divides`.
