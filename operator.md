@@ -141,6 +141,13 @@ Without parameters the operands are `left` and `right`: `infix operator times :=
 binds like `+` and is known in the whole file. `infix divides(d, n) := …` works too, with a note naming
 `infix operator divides`.
 
+A free Unicode symbol nothing defines is a name too, so a program can give it a meaning, here "if and only if":
+```warp
+infix operator ⇔(a: bool, b: bool) := a == b
+(1 > 0) ⇔ (2 > 0)    // yes
+```
+Used undefined, it says how: `operator ⇔ is not defined (define it with infix operator ⇔(a, b) := …)`.
+
 ## Operator overloading
 
 The behavior of operators can be documented or changed by declaring either the symbol or the name

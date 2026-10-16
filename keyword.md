@@ -183,7 +183,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | divided by | | `/` | `8 divided by 2` → `4` |
 | mod | modulo | remainder, sign of the divisor | `5 mod 3` → `2` |
 | rem | | remainder, sign of the dividend | `7 rem 3` → `1` |
-| div | | whole division | `7 div 2` → `3` |
+| div | | whole division (note: prefer `/!`) | `7 div 2` → `3` |
 | contains | has, includes | membership | `[1, 2] contains 2` → `yes` |
 | to | through | inclusive range | `1 to 3` → `[1 2 3]` |
 | upto | | exclusive range (warns) | |

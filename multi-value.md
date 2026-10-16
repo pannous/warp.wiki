@@ -30,7 +30,7 @@ Functions can just leave n elements on the stack for n-tuples returns.
 Implemented (decision "Tuple returns"): `return a, b` gives a function one wasm result per value, and
 `x, y = f()` stores them straight into x and y, without allocating a list:
 ```
-divmod(a, b) := return a//b, a%b
+divmod(a, b) := return a /! b, a % b
 q, r = divmod(17, 5)    // q = 3, r = 2
 divmod(17, 5)           // used whole: the list [3 2]
 x, y = y, x             // several values on the right: all evaluated first, so this swaps

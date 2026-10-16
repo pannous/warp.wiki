@@ -10,7 +10,7 @@ Warp accepts many ways to write the same thing, but each has one preferred form 
 - every binary operator spaced: `x = a + b * 2`
 - one space after a comma, none before, none just inside `(…)` and `[…]`
 - whole words, not abbreviations: `count`, not `cnt`
-- `#` comments: `//` is also floor division
+- `#` comments: `//` reads like Python's floor division (warp's is `/!`)
 
 ## Commands
 

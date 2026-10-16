@@ -151,7 +151,7 @@ await job; sleep(50 ms); count` → `5`. `on change` compares values and still s
 ### Integer division
 **C, Java, Go, Python 2**: `7/2` → *3*  
 Warp: `7/2` → `3.5`. `/` is always division; truncation must be asked for. (`test_division_is_not_truncating`)
-Todo 7⨸2 = 3 "round division" python  7∕∕2  7//2 vs comment? // comment only with space ! see #
+Floor division is `/!`: `7 /! 2` → `3`, `x /!= 2` divides in place. `//` is always a comment: a `7//2` meant as Python's floor division warns naming `/!`, and `warp fix` rewrites it. (`test_int_division`)
 
 ### Sum of quotients truncated
 Warp's own bug, fixed: `1/4+1/4` → `0` while `1/4+1/4 == 0.5` → `1`; the sum's result type was inferred as Int and truncated on return.  
