@@ -15,6 +15,7 @@ warp app page.warp         # show its page in a window of its own (macOS web vie
 `warp build` makes a standalone executable (no warp needed to run it) and writes the WebAssembly module beside it;
 `--wasm` makes only the module, `--exe` only the executable. A page program builds into an app that shows its page.
 A plain run writes no executable unless `WARP_EXECUTABLE=1` is set.
+`warp compile --page app.warp` writes app.wasm for a web page, with the modules it imports as .wasm files beside it.
 
 ## Formatting
 
