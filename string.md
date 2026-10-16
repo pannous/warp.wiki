@@ -14,11 +14,18 @@ print count codepoints in text
 `size`, `length`, `count` and `#` are identical and default to graphemes (`size "👍🏽"` → 1);
 bytes are named: `text.bytes`, `byte count of text`, `byte_size(text)` (decision P40).
 
+A char is short for character, and a character is a grapheme: a letter with its marks, not a code point.
+```warp
+s = "שָלוֹם"
+count s            // 4 characters
+count s.codepoints // 6 code points: each letter's vowel point is one more
+```
+
 ### iteration
 
 One can similarly iterate over a strings bytes chars graphemes and codepoint as such:
 
-`for x in text: ...` untyped x defaults to chars otherwise use
+`for x in text: ...` an untyped x is each character (grapheme), otherwise name the unit:
 
 ```warp
 n = 0
