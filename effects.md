@@ -3,7 +3,11 @@
 Code: `src/analyzer/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/functions/test_precomputed.rs`, `tests/control/test_run_time_blocks.rs` · Design: DESIGN.md "Effects", "Effects as enforced capabilities" · Timing/folding: [[charged]] §3 / §5 · Related: [[pure]], [[evaluation]]
 
 ## Model
-- Closed set `Effect { State, Allocation, IO, FFI, Async, Unsafe, Div, Eval }`, `EffectSet` is a u8 bitset, `Pure` = empty set.
+- Closed set `Effect { State, Allocation, IO, FFI, Async, Unsafe, Div, Eval, Fail }`, `EffectSet` is a u16 bitset, `Pure` = empty set.
+- **Fail**: the function can stop with an Error: `raise`/`throw`/`fail`/`panic`, `error "…"`, `/`, `%`, `rem`, `/=`, `%=`, `//` and `div`
+  by a divisor that is not a nonzero literal, and library or crate calls that answer with an Error (std adapters,
+  `foreign_call`). `try` removes it; `! Pure` refuses it; folding ignores it. Not tracked yet: indexing, fields and casts
+  (card fail-effect-indexing).
 - Trusted signatures: `TRUSTED_EXTERNALS` (fetch/read/warning → Host/IO, print/puts/puti/putl/putf → Wasi/IO, fd_write → Wasi/IO+Unsafe, execute → Sql/IO, exec → Process/IO).
   FFI functions declared by `import f from lib` / `use lib` get `FFI` (via `analyzer::extract_ffi_imports`), except libm which is Pure (capability Libm).
   The host word `run_block` (run-time `!` / `interpret`) gets `Eval` (capability Host).

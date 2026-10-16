@@ -108,18 +108,42 @@ use cargo semver
 semver.Version.parse("x")
 » Error("… unexpected character 'x' while parsing major version number")
 ```
-Not yet: `try` does not catch such an error, the program stops (card try-crate-errors).
+`try` catches it like any other error: `try semver.Version.parse("x") else 0` is 0.
+
+## Failing functions
+
+`effects of f` shows when f can fail: the effect `Fail` ([[effects]]). `try` removes it:
+```warp
+f(x) := 10/x
+g(x) := try f(x) else 0
+effects of f   # Fail
+effects of g   # Allocation
+```
+The type of a function that can fail is `T or error`, a union like `int or text`; warp never shows a `Result` type.
+`T?` is a T, ø or an Error:
+```warp
+def check(x) as int or error := if x < 0 then error("negative") else x
+r = check(-1)
+r failed       # yes
+int? n = ø
+```
+
+## Data holds no error
+
+Results, variables and arguments carry an Error; a list does not. An Error written into a list stops the program
+with its own message:
+```warp
+e = try 10/0
+[e 2]   # divide by zero: a list item holds no error; handle it with try … else, or declare `or error`
+[(try e else 0) 2]   # [0 2]
+```
 
 ## Not yet (card error-gaps)
 
-- `effects of f` does not show that f can fail: `f(x) := 10/x`, `raise` and `error "neg"` all report `Pure`
-  (probes/fail_effects.warp). Plan: a `Fail` effect, inferred like the others, which `try`, `catch` and
-  `on error of` remove, and which `! Pure` rejects ([[effects]]).
-- The type of a function that can fail is `T or error` (`def parse(s) as int or error`), a sound union like
-  `int or text`; warp never shows a `Result` type. Only the bytes at a [[wit]] export are a WIT `result` for the
-  other side; no warp user writes or reads it. Not done yet: inferring `or error`, and the WIT export.
+- Only the bytes at a [[wit]] export would be a WIT `result` for the other side; not done yet: inferring
+  `or error`, and the WIT export.
+- An Error written by `xs#1 = e`, into a field, a map or a tuple is still kept (cards writing-error, tuple-literal).
 - Where a caller can take it, an error could travel back as the Error value instead of being raised.
-- A field of an Error is not an error yet: `(try 10/0).count` is 1 instead of the Error.
 - `catch` blocks inside a function, catching for the whole function (card catch-blocks):
 ```text
 fun do_dirty_stuff(){
