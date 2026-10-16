@@ -26584,24 +26584,25 @@
   "left_board": "2026-10-13"
  },
  "tour-firefox": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzg_vbWo",
-  "title": "Firefox worker start stalls the tour",
-  "updated": "2026-10-10T15:53:35Z",
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAldk0",
+  "title": "tour-firefox flake failed on de4b71071 deploy…",
+  "updated": "2026-10-14T03:43:46Z",
   "key": "tour-firefox",
-  "agent": "warp-web",
+  "agent": "warp-firefox-tour",
   "try": "",
   "repeat": "",
-  "now_by_todo": "",
+  "now_by_todo": "2026-10-14T02:40:27Z",
   "assignees": [
    "pannous"
   ],
   "column": "Done",
-  "column_since": "2026-10-09T21:02:39Z",
+  "column_since": "2026-10-14T03:43:46Z",
   "content": {
-   "__typename": "DraftIssue",
-   "id": "DI_lAHOAAfgFs4BlzNRzgLVP6Y",
-   "title": "Firefox worker start stalls the tour",
-   "body": "Original title: tour-firefox flake (~1 in 8 CI runs: batch61, 67, 76): the first example 'hello' fails because the compiler worker sends no message for 60 s at stage 'not started' in cold headless Firefox. The restart works, but its console warning fails the example. Find out why the worker never starts (coi-serviceworker reload? the worker script fetch?) instead of raising the timeout or ignoring the warning\n\nFixed in [9787d6243](https://github.com/pannous/warp/commit/9787d6243e5f6e8960904344429bf1cb53ea76f3): fix: the task pool's Workers start one after the other: a worker's new Worker in Firefox sometimes never returned while its siblings started, so the tour's first example stalled 60 s (card tour-firefox; 48 of 48 CI runs clean, before 2 of 24 stalled)",
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXCAMIA",
+   "title": "tour-firefox flake failed on de4b71071 deploy…",
+   "body": "Original title: tour-firefox flake: '(the view's size stays as paintings of that size are shown)' failed on de4b71071 deploy run 38496409998, green on rerun\n\nfix on branch tour-firefox-view tip 154deae70: view-sized painting overflowed the window (room below paintings uncounted) → Firefox scrollbar narrowed next view; 3 green Playground runs; sent to warp-integrator\n\nFixed in [ea1abd55c](https://github.com/pannous/warp/commit/ea1abd55c0259608da4db0428091d83b10746f13): merge main: chore: decision edge-cases-general: border cases go into the general machinery (+1 more)",
+   "state": "CLOSED",
    "assignees": {
     "nodes": [
      {
@@ -26609,9 +26610,14 @@
      }
     ]
    },
-   "type": "DraftIssue"
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
   },
-  "left_board": "2026-10-13"
+  "left_board": "2026-10-16"
  },
  "generators-function": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzg_vcIg",
@@ -47557,6 +47563,1854 @@
    "id": "I_kwDOLOquxM8AAAABW9Fctw",
    "title": "notes/cleanup.md table of thread-locals by group…",
    "body": "Original title: cleanup-globals-inventory: notes/cleanup.md table of the 66 thread-locals by group (compile context, sinks, caches, run-time host, acknowledgements) with setter and readers\n\nFixed in [2eae7fde9](https://github.com/pannous/warp/commit/2eae7fde945215af6a36e8ba1fc85b4252d558be): test: baseline 5358 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-compile-context": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAgiyM",
+  "title": "the compile-context thread-locals as one…",
+  "updated": "2026-10-14T04:19:43Z",
+  "key": "cleanup-compile-context",
+  "agent": "warp-operator-shall",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T03:46:38Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T04:19:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW9Fndw",
+   "title": "the compile-context thread-locals as one…",
+   "body": "Original title: cleanup-compile-context: the ~20 compile-context thread-locals as one CompileContext beside CompileMode, set once per compile with scoped()\n\nFixed in [ea1abd55c](https://github.com/pannous/warp/commit/ea1abd55c0259608da4db0428091d83b10746f13): merge main: chore: decision edge-cases-general: border cases go into the general machinery (+1 more)\n\nMoved back from Done: closed by mistake before the merge; branch cleanup-compile-context c2f70c7fe is with the Integrator.\n\nFixed in [1098ee155](https://github.com/pannous/warp/commit/1098ee155e912c704a9bd338f146f52c8533cfd6): test: baseline 5343 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-diagnostic-sink": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAgjDA",
+  "title": "diagnostics struct in one thread-local, taken…",
+  "updated": "2026-10-13T21:16:23Z",
+  "key": "cleanup-diagnostic-sink",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T20:08:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T21:16:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW9F1sQ",
+   "title": "diagnostics struct in one thread-local, taken…",
+   "body": "Original title: cleanup-diagnostic-sink: diagnostic.rs's output statics as one Diagnostics struct in one thread-local, taken once per compile\n\nFixed in [5899b83d1](https://github.com/pannous/warp/commit/5899b83d17de83f4438001112a17e54c2959299a): test: baseline 5365 passed, 1 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-fresh-names": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAgjMI",
+  "title": "one per-compile fresh-name counter for RACES…",
+  "updated": "2026-10-13T20:47:09Z",
+  "key": "cleanup-fresh-names",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T20:08:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T20:47:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW9F_nQ",
+   "title": "one per-compile fresh-name counter for RACES…",
+   "body": "Original title: cleanup-fresh-names: one per-compile fresh-name counter for RACES, ITEM_LOOPS and similar Counters\n\nFixed in [eaa40f98b](https://github.com/pannous/warp/commit/eaa40f98b437a4a69a79adde599a019334ed4589): test: baseline 5364 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-mentions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAgofw",
+  "title": "hand-written symbol-occurs walks",
+  "updated": "2026-10-13T19:30:37Z",
+  "key": "cleanup-mentions",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T18:23:50Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T19:30:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW9LVxw",
+   "title": "hand-written symbol-occurs walks",
+   "body": "Original title: One mentions walker: ~25 hand-written symbol-occurs walks\n\nSize S-M. lambdas.rs mentions, warp_parser mentions (+ template holes), law/type_model/forms.rs mentions, pipeline.rs mentions (+ text), type_name_matching uses_name, units.rs mentions_word (+ class bodies), for_loop/headers unit_iteration's inline closure and ~20 inline visit closures all ask whether a symbol occurs. Node::mentions_any exists: add Node::mentions(name) beside it and make the variants explicit (in texts / in class bodies).\n\nFixed in [2eae7fde9](https://github.com/pannous/warp/commit/2eae7fde945215af6a36e8ba1fc85b4252d558be): test: baseline 5358 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-assigned-names": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAgons",
+  "title": "One assigned-names helper for 13…",
+  "updated": "2026-10-13T20:47:03Z",
+  "key": "cleanup-assigned-names",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T18:24:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T20:47:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW9Lfbw",
+   "title": "One assigned-names helper for 13…",
+   "body": "Original title: One assigned-names helper for 13 assigned_names/bound_names copies\n\nSize M. modules.rs, key_names.rs, signal_values.rs, named_arguments.rs, generator_objects.rs, analyzer/checks/lints.rs assigned_names; system_values.rs, index_positions.rs, event_signals.rs, switch.rs, comprehensions.rs, lazy_ranges.rs, modules.rs bound_names. They differ in which ops count (Assign/Define/compound/Inc/Arrow/Colon), whether nested functions are entered and the collection type: one helper in lowering/nodes.rs taking the op predicate and the depth.\n\nFixed in [eaa40f98b](https://github.com/pannous/warp/commit/eaa40f98b437a4a69a79adde599a019334ed4589): test: baseline 5364 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-parameter-name": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAgou0",
+  "title": "6 copies beside lowering/nodes.rs parameter_name",
+  "updated": "2026-10-13T19:49:35Z",
+  "key": "cleanup-parameter-name",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T18:24:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T19:49:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW9LnNw",
+   "title": "6 copies beside lowering/nodes.rs parameter_name",
+   "body": "Original title: parameter_name: 6 copies beside lowering/nodes.rs parameter_name\n\nSize S. law/type_model/forms.rs, soft_keywords.rs, named_arguments.rs, parameter_shapes.rs, go_blocks.rs each read a parameter's name (x of x:int, x=3, …); nodes.rs has the shared one.\n\nFixed in [de70c437b](https://github.com/pannous/warp/commit/de70c437b0cdc57d63f71cad8ebab0ca861b3016): test: baseline 5362 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-call-shape": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAgo5U",
+  "title": "is_call/call_parts: 6 call predicates and 3 call…",
+  "updated": "2026-10-13T20:11:49Z",
+  "key": "cleanup-call-shape",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T18:24:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T20:11:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW9LyjA",
+   "title": "is_call/call_parts: 6 call predicates and 3 call…",
+   "body": "Original title: is_call/call_parts: 6 call predicates and 3 call splitters\n\nSize S. variadic.rs, lazy_ranges.rs, law/type_model.rs, overloads.rs, index_positions.rs, parallel.rs is_call; law.rs, ruby_blocks.rs, tuples.rs call_parts. One call view in lowering/nodes.rs next to is_call_head.\n\nFrom cleanup-definition-view (warp-operator-shall): three is_call_head functions mean different things — lowering/nodes.rs: round + a word first; lowering/traits.rs: round + a word and no parameters (f()); variable_signals.rs: round only. Distinct meanings → distinct names (supervisor).\n\nFixed in [7c9b63656](https://github.com/pannous/warp/commit/7c9b63656764ddfbb0be05e7fe04b77137280d22): merge main: docs: decisions: text-bool, conversions read words, if stays truthiness (user) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-definition-view": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAgpCs",
+  "title": "One definition view for 14…",
+  "updated": "2026-10-13T21:17:23Z",
+  "key": "cleanup-definition-view",
+  "agent": "warp-operator-shall",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T18:56:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T21:16:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW9L9RA",
+   "title": "One definition view for 14…",
+   "body": "Original title: One definition view for 14 function_definition/definition destructurers\n\nSize M-L. law.rs, law/type_model/forms.rs, declarations.rs, component_state.rs, type_tests.rs, units/static_units.rs function_definition; signal_values.rs, overloads.rs, nonlocal_cells.rs, printable.rs definition: each takes apart f(x) := body / def f(x) {…} its own way. One FunctionHead view (name, parameters, op, body) in lowering/nodes.rs.\n\nFixed in [5899b83d1](https://github.com/pannous/warp/commit/5899b83d17de83f4438001112a17e54c2959299a): test: baseline 5365 passed, 1 failed\n\nFixed in [7fa4eee93](https://github.com/pannous/warp/commit/7fa4eee934f918f5bd20cf1a6bf8923586200e7d): merge cleanup-definition-view: chore: cargo fmt (card cleanup-definition-view) (+5 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "count-xs-int": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAhS7I",
+  "title": "for i in 1 to count xs { … }: 'not an int'",
+  "updated": "2026-10-14T15:17:49Z",
+  "key": "count-xs-int",
+  "agent": "warp-list-pattern",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T11:14:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T15:17:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW9117g",
+   "title": "for i in 1 to count xs { … }: 'not an int'",
+   "body": "Original title: for i in 1 to count xs { … }: 'not an int' — a braceless call as a loop range bound (also on main)\n\nFixed in [0812bfea7](https://github.com/pannous/warp/commit/0812bfea7bbbb6e99649995326c83e8319df3aae): merge main: docs: standalone-math-units is the next item of the self-hosted roadmap only, not tied to cleanup-only (+2 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "matches-bool": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAhkr4",
+  "title": "matches gives 1/0, not yes/no: use regex",
+  "updated": "2026-10-13T21:54:16Z",
+  "key": "matches-bool",
+  "agent": "warp-operator-shall",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T20:28:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T21:54:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW-IFLg",
+   "title": "matches gives 1/0, not yes/no: use regex",
+   "body": "Original title: matches gives 1/0, not yes/no: use regex; \"abc\" matches \"a.c\" is 1, type int (in-bool rule: tests are yes/no)\n\nFixed in [c65c6a241](https://github.com/pannous/warp/commit/c65c6a241a6ffc2011dde0c55ea32c4ce261d0cd): test: baseline 5377 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "map-now-bang": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAhkyc",
+  "title": "now! in a plain map stays a block",
+  "updated": "2026-10-13T21:54:22Z",
+  "key": "map-now-bang",
+  "agent": "warp-operator-shall",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T20:50:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T21:54:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW-ILiw",
+   "title": "now! in a plain map stays a block",
+   "body": "Original title: now! in a plain map stays a block: x = {created: now!}; x.created.year errors \"created keeps the block\"; friends{peter created:now!} works\n\nFixed in [c65c6a241](https://github.com/pannous/warp/commit/c65c6a241a6ffc2011dde0c55ea32c4ce261d0cd): test: baseline 5377 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "shader-errors": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAh9ik",
+  "title": "shader errors should show position. e.g.…",
+  "updated": "2026-10-15T01:22:56Z",
+  "key": "shader-errors",
+  "agent": "warp-shaders",
+  "try": "warp /Users/me/dev/angles/warp/probes/shader_errors/colon.warp: the error says why and where (at 3:72, underlined); pasted into https://warp.pannous.com/ in Firefox the error is one line with its place",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T23:33:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T00:07:30Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLXXfQ",
+   "title": "shader errors should show position. e.g.…",
+   "body": "Original title: shader errors should show position. e.g. Error(\"paint: expected `{`, found \\\":\\\"\")\n\nUser 2026-10-14: the shader demos all fail in Firefox but work more or less in Safari; test both.\n\nFixed in [0de204712](https://github.com/pannous/warp/commit/0de204712296b01170b0670ca4591f1afeb9f7bd): test: baseline 5467 passed, 0 failed\n\nFixed in [94c82f28d](https://github.com/pannous/warp/commit/94c82f28df01b9bc18e1672296104a448703b476): Merge remote-tracking branch 'origin/make-shader' into HEAD",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "if-host": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAiKzc",
+  "title": "if c is {host: $h} then print $h prints 'x'…",
+  "updated": "2026-10-14T13:28:13Z",
+  "key": "if-host",
+  "agent": "warp-list-pattern",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T11:50:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T13:28:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW-ulwg",
+   "title": "if c is {host: $h} then print $h prints 'x'…",
+   "body": "Original title: print-bound-text: if c is {host: $h} then print $h prints 'x' quoted, a plain text prints bare x (probes/matching/unit_name_pattern.warp)\n\nFixed in [a4ac51a33](https://github.com/pannous/warp/commit/a4ac51a33ad3fc57d2383ce6348c7fd8dcd9a9d4): merge main: chore: hosting note: lambda.pannous.com lost its A records when the OAuth TXT was added (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "wgsl-error": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAiZ54",
+  "title": "WGSL error in shader block reported with line and…",
+  "updated": "2026-10-13T22:55:43Z",
+  "key": "wgsl-error",
+  "agent": "warp-sandbox-hosted",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T20:47:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T22:55:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW-9UUg",
+   "title": "WGSL error in shader block reported with line and…",
+   "body": "Original title: shader-error-lines: a WGSL error in a shader block (e.g. fn f() : f32) is reported as a warp error with the .warp file's line and column, offending line underlined (user 2026-10-13)\n\nFixed in [63ad6eb73](https://github.com/pannous/warp/commit/63ad6eb73e57ce633a92d0833ecc4e166c5bce59): merge main: docs: open decisions: unit edge cases parked until units-in-warp (user) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "use-regex": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAibO0",
+  "title": "use regex; print matches(\"abd\", \"a.c$\")",
+  "updated": "2026-10-14T23:34:45Z",
+  "key": "use-regex",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T22:01:35Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T23:34:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW--h8A",
+   "title": "use regex; print matches(\"abd\", \"a.c$\")",
+   "body": "Original title: print-infix-call: use regex; print matches(\"abd\", \"a.c$\") reads print as the left operand of infix matches (error: regex.matches needs a text, got print); a call form after a prefix word should stay a call\n\nFixed in [8ed0bd4d6](https://github.com/pannous/warp/commit/8ed0bd4d65064decaff41177cde5b57125fcc287): test: baseline 5464 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-emitter-globals": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAigBU",
+  "title": "cleanup-emitter-globals: 16 hand-written…",
+  "updated": "2026-10-13T21:54:36Z",
+  "key": "cleanup-emitter-globals",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T20:47:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T21:54:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_CynQ",
+   "title": "cleanup-emitter-globals: 16 hand-written…",
+   "body": "Original title: cleanup-emitter-globals (S): 16 hand-written self.globals.global(GlobalType{…}) + next_global_idx bumps in wasm_emitter (try_guard, big_int, list_ops, uncertain, text_rooms, map_index, witness, text_builtins, mod.rs) → declare_global_of (plus an immutable variant for the one mutable:false)\n\nFixed in [c65c6a241](https://github.com/pannous/warp/commit/c65c6a241a6ffc2011dde0c55ea32c4ce261d0cd): test: baseline 5377 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-kind-test": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAigLM",
+  "title": "cleanup-kind-test: one helper for the…",
+  "updated": "2026-10-14T00:40:07Z",
+  "key": "cleanup-kind-test",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T00:05:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T00:20:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_C7yg",
+   "title": "cleanup-kind-test: one helper for the…",
+   "body": "Original title: cleanup-kind-test (M): 37 of 73 I64Const(KIND_MASK) uses are the kind-equality run KIND_MASK,I64And,I64Const(Kind::X),I64Eq → one helper giving that instruction run, usable inside emit_list sequences\n\nFixed in [5c7e4c238](https://github.com/pannous/warp/commit/5c7e4c238948a23f34a96293d9d6a2d3e4c9b868): refactor: one emit_kind_test for the kind & KIND_MASK == k runs of the wasm emitter (card cleanup-kind-test)\n\nFixed in [bcb3f966b](https://github.com/pannous/warp/commit/bcb3f966bb621e0baad8012069216f0cf773ff01): merge main: chore: docs sync notes: last swept eb64602c1 (batch eb64602c1)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-map-runtime-split": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAigUY",
+  "title": "map_backend emit_node_map_runtime is 680 lines…",
+  "updated": "2026-10-14T13:38:48Z",
+  "key": "cleanup-map-runtime-split",
+  "agent": "warp-split-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T13:11:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T13:38:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_DEqQ",
+   "title": "map_backend emit_node_map_runtime is 680 lines…",
+   "body": "Original title: cleanup-map-runtime-split (L): map_backend emit_node_map_runtime is 680 lines emitting 10 runtime functions → one method per runtime function, wasm bytes unchanged (probes/cleanup/same_wasm.sh)\n\nUser 2026-10-13: splitting is not the goal; only do this if it removes lines (generalize the shared parts), else drop.\n\nDropped by warp-split-emitter (2026-10-14) under the user's rule (split only if it removes lines): probes/cleanup/duplicate_windows.py finds only 5-line windows repeated 2-3x in map_backend.rs/fields_and_keys.rs; the runtime functions already share closures (field, entry lookup). One method per runtime function would add signatures and re-derived type locals, so more lines.\n\nFixed in [1e5ededbd](https://github.com/pannous/warp/commit/1e5ededbd3f2a15948fe346c9026059877a210c8): docs: decisions: sleep-seconds (user)\n\nCorrection: no fixing commit; 1e5ededbd was only main's HEAD when the card was closed as dropped.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-indexed-split": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAigkM",
+  "title": "fields_and_keys emit_generic_indexed_node and…",
+  "updated": "2026-10-14T13:38:50Z",
+  "key": "cleanup-indexed-split",
+  "agent": "warp-split-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T13:11:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T13:38:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_DTOA",
+   "title": "fields_and_keys emit_generic_indexed_node and…",
+   "body": "Original title: cleanup-indexed-split (L): fields_and_keys emit_generic_indexed_node (668 lines, 13 runtime functions) and emit_map_words (451, 11) → one method per runtime function, same wasm\n\nUser 2026-10-13: splitting is not the goal; only do this if it removes lines (generalize the shared parts), else drop.\n\nDropped by warp-split-emitter (2026-10-14) under the user's rule (split only if it removes lines): probes/cleanup/duplicate_windows.py finds only 5-line windows repeated 2-3x in map_backend.rs/fields_and_keys.rs; the runtime functions already share closures (field, entry lookup). One method per runtime function would add signatures and re-derived type locals, so more lines.\n\nFixed in [1e5ededbd](https://github.com/pannous/warp/commit/1e5ededbd3f2a15948fe346c9026059877a210c8): docs: decisions: sleep-seconds (user)\n\nCorrection: no fixing commit; 1e5ededbd was only main's HEAD when the card was closed as dropped.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-long-emitters": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAigu4",
+  "title": "cleanup-long-emitters: node_arithmetic…",
+  "updated": "2026-10-14T19:14:22Z",
+  "key": "cleanup-long-emitters",
+  "agent": "warp-split-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T18:43:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T19:14:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_Dc_Q",
+   "title": "cleanup-long-emitters: node_arithmetic…",
+   "body": "Original title: cleanup-long-emitters (M): node_arithmetic emit_node_float_arithmetic 571, text_units emit_text_units 561, exact emit_exact_text 531 → split along their runtime-function seams, same wasm\n\nUser 2026-10-13: splitting is not the goal; only do this if it removes lines (generalize the shared parts), else drop.\n\n2026-10-14 warp-split-emitter: exact.rs done (divide_out, -15 lines, same wasm, merged 95cc296f2); text_units: no repeat worth sharing (only 5-line windows); node_arithmetic waits for errors-paths, which edits it.\n\n2026-10-14: divide_out (exact) and emit_skip_sign (node_arithmetic) landed (daf6b6bbc). Next: re-measure the long emitters after the fmt Max commit and take only line-removing generalizations (loop helpers alone save ~3 lines/site, dropped).\n\n2026-10-14 re-measured after fmt Max (duplicate_windows 6 over src/wasm_emitter): emit_node_float_arithmetic left the top 20; the rest repeat at most 6-line windows, mostly loop prologues (already dropped at ~3 lines/site) and two heap-grow runs in text_units (a helper saves ~2 lines net). No line-removing generalization left: closed. The only big line lever is layout: 5225 of 34811 emitter lines are single instructions in emit_list arrays; rustfmt packs only literal-like elements, so packing needs #[rustfmt::skip] or a brace-delimited macro, a style decision (asked via warp-supervisor).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-std-call": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAig7M",
+  "title": "std_adapters::call is one 255-line match over 16…",
+  "updated": "2026-10-14T05:42:29Z",
+  "key": "cleanup-std-call",
+  "agent": "warp-list-pattern",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T04:21:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T05:42:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_DnBw",
+   "title": "std_adapters::call is one 255-line match over 16…",
+   "body": "Original title: cleanup-std-call (M): std_adapters::call is one 255-line match over 16 modules (sound 9, file 6, store 6, midi 5 …) → a function per module, shared text_of/number_of helpers\n\nbranch cleanup-std-call 041f407f0: a function per module, errors prefixed once in call(); net +18 (structure, not lines).\n\nFixed in [97fe6cbc1](https://github.com/pannous/warp/commit/97fe6cbc15e44192d194849a10263a240600d7f9): test: baseline 5312 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-new-text-runs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAihFo",
+  "title": "new_text instruction runs → helpers",
+  "updated": "2026-10-13T23:45:53Z",
+  "key": "cleanup-new-text-runs",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T21:20:07Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-13T23:45:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_Dx3A",
+   "title": "new_text instruction runs → helpers",
+   "body": "Original title: cleanup-new-text-runs (S): repeated LocalGet(address),LocalGet(position)…new_text instruction runs and closure StructGet ENTRY_FIELD runs in the emitter (data/cleanup/emitter_windows.txt) → helpers\n\nReleased 2026-10-14 by codex: agent gone (codex); branch: cleanup-new-text-runs (pushed, not merged)\n\nFixed in [43384c15e](https://github.com/pannous/warp/commit/43384c15e718684d8b9a128013b144cda6a28b8c): test: baseline 5377 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "use-cargo-downloads": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAileU",
+  "title": "use cargo downloads a pre-built wasm32-wasip2…",
+  "updated": "2026-10-13T22:56:00Z",
+  "key": "use-cargo-downloads",
+  "agent": "warp-use-cargo",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T22:07:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T22:56:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_IQfw",
+   "title": "use cargo downloads a pre-built wasm32-wasip2…",
+   "body": "Original title: cargo-prebuilt: use cargo <crate> downloads a pre-built wasm32-wasip2 component (crate@version, built once by CI, re-hosted e.g. GitHub release or pannous.com) instead of building locally with cargo; local build stays the fallback. Components are portable, so one build serves every system (user 2026-10-13)\n\nParked 2026-10-13 (big cuts first). WIP on branch use-cargo-downloads (3d1e3b0c0, pushed; worktree removed). Done: cargo_crates::download fetches the newest asset <crate>.<version>.wasm of the prerelease crates-v3 from the GitHub release API and checks its SHA-256 against the API's digest. component() goes cache → download → local build, saying why when it falls back. WARP_BUILD_CRATES=1 forces local builds. .github/workflows/crates.yml builds warp, runs 'use cargo X' for its CRATES list and uploads with gh release upload --clobber (prerelease, --latest=false; triggers: push to main touching it or src/cargo_crates.rs, weekly, dispatch). Release assets were chosen over ghcr: a new ghcr package starts private and can only be made public by hand in the UI. To resume: merge main, dispatch or run the workflow once so the release exists, then tests/queue.sh -- test_cargo_crate_prebuilt_download; update wiki cargo.md (no cargo needed for hosted crates) and notes/cargo_crates.md.\n\nReleased 2026-10-14 by warp-use-cargo: parked: big cuts first\n\nFixed in [63ad6eb73](https://github.com/pannous/warp/commit/63ad6eb73e57ce633a92d0833ecc4e166c5bce59): merge main: docs: open decisions: unit edge cases parked until units-in-warp (user) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-units-answer": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAiuqI",
+  "title": "drop units::answer so static_units takes every…",
+  "updated": "2026-10-14T03:33:20Z",
+  "key": "cleanup-units-answer",
+  "agent": "warp-operator-shall",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T21:05:34Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T23:12:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_RyvQ",
+   "title": "drop units::answer so static_units takes every…",
+   "body": "Original title: cleanup-units-answer: drop units::answer (compile-time quantity interpreter: units.rs evaluate_in + quantity_arithmetic.rs) so static_units takes every quantity program, est. -900..-1000; at-risk edges become cleanup-edge ignores\n\nFixed in [66dd216a9](https://github.com/pannous/warp/commit/66dd216a943bab5dc41ec6203a845edb855a87c1): merge main: fix: crates workflow builds online like release.yml (the repo config defaults to offline) (+1 more)\n\nFixed in [525f1bd69](https://github.com/pannous/warp/commit/525f1bd69e5787bf5207f0236e5ba39277b0a2d3): test: baseline 5384 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-unrun-emitter": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjJpc",
+  "title": "cleanup-unrun-emitter: emitter branches no test…",
+  "updated": "2026-10-13T22:38:08Z",
+  "key": "cleanup-unrun-emitter",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T21:45:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-13T22:38:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_uqTw",
+   "title": "cleanup-unrun-emitter: emitter branches no test…",
+   "body": "Original title: cleanup-unrun-emitter (-150): emitter branches no test or sample runs (notes/cleanup.md, Coverage survey): key_emitter emit_power_op/emit_prefix_op, values emit_float_value, list_emitter emit_floor_quotient/emit_list_node, wasi emit_result_print, text_builtins emit_runtime_error_value → delete or fold into the general path; edge tests get cleanup-edge ignores\n\nFixed in [f689a6665](https://github.com/pannous/warp/commit/f689a6665404fda5aafa0cab08ad0988464742cd): merge main: chore: docs sync notes: last swept 9e6fbf8db, pending cleanup cuts and their wiki pages",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-unrun-math": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjJyw",
+  "title": "numbers.rs functions the suite never runs",
+  "updated": "2026-10-14T05:10:59Z",
+  "key": "cleanup-unrun-math",
+  "agent": "warp-list-pattern",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T03:49:09Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T05:10:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_u0rg",
+   "title": "numbers.rs functions the suite never runs",
+   "body": "Original title: cleanup-unrun-math (-200): real.rs, extensions/reals.rs, numbers.rs functions and branches the suite never runs (tangent_table, euler, inverse, power, real_arithmetic arms) → delete what has no caller path from warp code\n\nbranch cleanup-unrun-math 8524ffd84, net src −23: of_bigint merged into the rational path, tangent_table → sin/cos. Kept: errors, ℯ/Interval comparisons, serde.\n\nFixed in [197ce39fc](https://github.com/pannous/warp/commit/197ce39fcfa48e9780bd4b46f67d18df8b9b91b4): test: baseline 5311 passed, 1 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-unrun-node": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjJ98",
+  "title": "to_bool/last_item, index_mut, branches never run",
+  "updated": "2026-10-14T00:23:42Z",
+  "key": "cleanup-unrun-node",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T23:17:07Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T00:23:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_u94A",
+   "title": "to_bool/last_item, index_mut, branches never run",
+   "body": "Original title: cleanup-unrun-node (-150): node/ comparison eq, mod to_bool/last_item, indexing index/index_mut, json_xml to_json_value branches never run → one general path\n\nFixed in [eb64602c1](https://github.com/pannous/warp/commit/eb64602c1c2903ebc8837ea329f1102da8c4ca7a): merge main: chore: docs sync notes: last swept 3be3d7d25 (batch 3be3d7d25)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-unrun-components": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjKH0",
+  "title": "cleanup-unrun-components: components.rs…",
+  "updated": "2026-10-14T13:15:49Z",
+  "key": "cleanup-unrun-components",
+  "agent": "warp-operator-shall",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T13:11:54Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T13:15:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_vGuA",
+   "title": "cleanup-unrun-components: components.rs…",
+   "body": "Original title: cleanup-unrun-components (-100): components.rs value_of/json_of and web/mod.rs tree_of/cell_node branches never run\n\nReleased 2026-10-14 by warp-list-pattern: Not dead (warp-list-pattern, 2026-10-14): web/mod.rs eval_block_report/tree_of are the browser playground's compile-time block path (host-compiler.js, host.js), only CI browser tests run them; components.rs value_of/json_of are the type-complete WIT<->JSON mapping arbitrary components need, the suite's components use few types. Nothing to cut; a test component with records/variants/flags would cover it.\n\n2026-10-14 (cleanup-bold pass): re-checked, still kept: web/mod.rs tree_of/eval_block_report = browser playground path; components.rs value_of/json_of = WIT types of arbitrary components.\n\nReleased 2026-10-14 by codex: done: revalidated the two prior investigations: components.rs value_of/json_of are the arbitrary-WIT conversion boundary and web/mod.rs tree_of/cell_node are the browser playground compile-time block path; no safe src deletion exists. left: add a rich component fixture only if coverage is desired, or close this false-positive cleanup card; branch: cleanup-unrun-components (pushed at origin/main, no repository changes)\n\nClosed 2026-10-14 (warp-operator-shall), fourth look, no cut: src/modules/components.rs value_of/json_of are one arm per WIT type (records, variants, enums, flags, options, tuples, resources), the type-complete JSON<->WIT boundary of arbitrary components; the suite's components only use few types, so arms show unrun, but cutting them would make any richer component fail with 'not supported yet'. web/mod.rs tree_of/cell_node run in the browser playground (CI browser tests only). Coverage would come from a rich test component (records/variants/flags), not from deleting.\n\nFixed in [9acf90d0d](https://github.com/pannous/warp/commit/9acf90d0dd5492231c4e6d4f20f55e5f8a156ecf): chore: real_runtime note: the symbolic run-time reals are parked (user), card in Later",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-unrun-lowering": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjKP8",
+  "title": "lowering branches never run: gpu_maps…",
+  "updated": "2026-10-14T04:19:48Z",
+  "key": "cleanup-unrun-lowering",
+  "agent": "warp-list-pattern",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T03:12:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T04:19:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_vPRQ",
+   "title": "lowering branches never run: gpu_maps…",
+   "body": "Original title: cleanup-unrun-lowering (-250): lowering branches never run: gpu_maps (102 lines), declarations/tasks, declaration_forms, class_methods/inheritance, variadic call, signal_values closure, folding decided → delete the special cases\n\nbranch cleanup-unrun-lowering c832ea5de, net src −92: branches() helper, dead static-method code, C-param grouping, followed(). Not cut: error guards/fallbacks; list*/list+ answered readings (Ask feature); signal_values (held signal work).\n\nFixed in [1098ee155](https://github.com/pannous/warp/commit/1098ee155e912c704a9bd338f146f52c8533cfd6): test: baseline 5343 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-meta-arms": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjKYY",
+  "title": "48 Node::Meta recursion arms in lowering passes",
+  "updated": "2026-10-14T00:57:26Z",
+  "key": "cleanup-meta-arms",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T00:20:54Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T00:26:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_vYmQ",
+   "title": "48 Node::Meta recursion arms in lowering passes",
+   "body": "Original title: cleanup-meta-arms (-150): 48 hand-written Node::Meta { node, data } recursion arms in lowering passes → with_parts_rewritten / children_rewritten\n\nFixed in [ae0d54f8f](https://github.com/pannous/warp/commit/ae0d54f8fc248a36bc0dac49ccf4b3c59d1c066c): refactor: Node::under_meta replaces 40 hand-written Meta recursion arms in the lowering passes and the parser (card cleanup-meta-arms)\n\nFixed in [2518ccd57](https://github.com/pannous/warp/commit/2518ccd5787e6243e3761e60ea5876f1ea75a5a3): merge main: chore: docs sync notes: big-cut sweep plan (supervisor 2026-10-14) (+2 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-unrun-time": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjKh0",
+  "title": "cleanup-unrun-time:…",
+  "updated": "2026-10-14T00:23:25Z",
+  "key": "cleanup-unrun-time",
+  "agent": "warp-list-pattern",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T23:27:55Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T00:23:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_vhhw",
+   "title": "cleanup-unrun-time:…",
+   "body": "Original title: cleanup-unrun-time (-120): time.rs apply/binary/time_node/getter_name/kind and time/calendar parse_literal branches never run\n\nFixed in [eb64602c1](https://github.com/pannous/warp/commit/eb64602c1c2903ebc8837ea329f1102da8c4ca7a): merge main: chore: docs sync notes: last swept 3be3d7d25 (batch 3be3d7d25)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-drop-lambdas": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjZco",
+  "title": "drop compile-time lambdas + function values",
+  "updated": "2026-10-14T05:11:15Z",
+  "key": "cleanup-drop-lambdas",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T00:39:08Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T05:11:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW__N1Q",
+   "title": "drop compile-time lambdas + function values",
+   "body": "Original title: cleanup-drop-lambdas (-1900): drop compile-time lambdas + function values (lowering/lambdas.rs, function_values.rs); run-time closures cover them (user, cleanup-cuts)\n\nStopped at step 1 (supervisor 2026-10-14). Function values are closures now: no per-function specialisation, and capture-free closures are made once. Branch cleanup-drop-lambdas, b35bd497b, held for 10:00. The iteration templates stay as the inlining rule for literal lambdas: library functions over closures were ~3x slower on 1M map/filter/sum and gave untyped results, for about -140 lines. Details: notes/cleanup.md.\n\nFixed in [197ce39fc](https://github.com/pannous/warp/commit/197ce39fcfa48e9780bd4b46f67d18df8b9b91b4): test: baseline 5311 passed, 1 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-drop-generators": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjZiY",
+  "title": "cleanup-drop-generators: drop generators and yield",
+  "updated": "2026-10-14T03:43:33Z",
+  "key": "cleanup-drop-generators",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T22:09:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T03:43:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW__UoA",
+   "title": "cleanup-drop-generators: drop generators and yield",
+   "body": "Original title: cleanup-drop-generators (-1100): drop generators and yield (generators.rs, generator_objects.rs, generator_consumers.rs) (user, cleanup-cuts)\n\nFixed in [ea1abd55c](https://github.com/pannous/warp/commit/ea1abd55c0259608da4db0428091d83b10746f13): merge main: chore: decision edge-cases-general: border cases go into the general machinery (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-drop-type-name-params": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjZqE",
+  "title": "cleanup-drop-type-name-params: drop type-name…",
+  "updated": "2026-10-14T13:10:53Z",
+  "key": "cleanup-drop-type-name-params",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-14T13:10:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW__e7Q",
+   "title": "cleanup-drop-type-name-params: drop type-name…",
+   "body": "Original title: cleanup-drop-type-name-params (-400): drop type-name parameters 'fib int i = …' (type_name_matching.rs); rewrite the ~9 samples to fib(i:int) (user, cleanup-cuts)\n\nFixed in [5c25101e0](https://github.com/pannous/warp/commit/5c25101e0f85e44f17c741be5b93d6e580a6d957): merge cleanup-drop-type-name-params into cleanup-park-phrases",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-drop-scoped-handlers": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjZwk",
+  "title": "drop scoped handlers",
+  "updated": "2026-10-14T04:19:39Z",
+  "key": "cleanup-drop-scoped-handlers",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T00:27:04Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T04:19:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW__l-A",
+   "title": "drop scoped handlers",
+   "body": "Original title: cleanup-drop-scoped-handlers (-430): drop scoped handlers 'on ask {42} in {…}' (scoped_handlers.rs) (user, cleanup-cuts)\n\nFixed in [1098ee155](https://github.com/pannous/warp/commit/1098ee155e912c704a9bd338f146f52c8533cfd6): test: baseline 5343 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-drop-definition-cases": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjZ3U",
+  "title": "cleanup-drop-definition-cases: drop definitions…",
+  "updated": "2026-10-13T23:16:59Z",
+  "key": "cleanup-drop-definition-cases",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-13T23:16:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW__t9Q",
+   "title": "cleanup-drop-definition-cases: drop definitions…",
+   "body": "Original title: cleanup-drop-definition-cases (-160): drop definitions by cases 'fib(0) := 0; fib(n) := …'; a second definition is an error (user, cleanup-cuts)\n\nFixed in [f9deb5d15](https://github.com/pannous/warp/commit/f9deb5d15d9e37407bacba7a3236ad512aef8272): chore: probes: markdown builds and runs through use cargo, comrak builds but its Options-based API is dropped (card use-cargo-config-structs)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-traits-alias": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjZ9s",
+  "title": "rebuild traits as a thin alias: trait = interface…",
+  "updated": "2026-10-14T03:43:25Z",
+  "key": "cleanup-traits-alias",
+  "agent": "warp-operator-shall",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T00:00:49Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T03:43:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW__24Q",
+   "title": "rebuild traits as a thin alias: trait = interface…",
+   "body": "Original title: cleanup-traits-alias (-1500): rebuild traits as a thin alias: trait = interface = a class with default methods (user: 'I don't see how that ever took 1900 lines'), cleanup-cuts\n\nFixed in [ea1abd55c](https://github.com/pannous/warp/commit/ea1abd55c0259608da4db0428091d83b10746f13): merge main: chore: decision edge-cases-general: border cases go into the general machinery (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-orm-stored-only": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjaGc",
+  "title": "keep 'stored people: [Person]' as ORM syntax",
+  "updated": "2026-10-14T13:28:20Z",
+  "key": "cleanup-orm-stored-only",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T03:48:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T13:28:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW__-Yg",
+   "title": "keep 'stored people: [Person]' as ORM syntax",
+   "body": "Original title: cleanup-orm-stored-only (-600): keep 'stored people: [Person]' as the ORM syntax, drop the '= database.people' form and its code (user, cleanup-cuts)\n\nFixed in [a4ac51a33](https://github.com/pannous/warp/commit/a4ac51a33ad3fc57d2383ce6348c7fd8dcd9a9d4): merge main: chore: hosting note: lambda.pannous.com lost its A records when the OAuth TXT was added (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-of-is-dot": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjaPQ",
+  "title": "universal rule 'a of b' ≡ 'b.a', replacing dot",
+  "updated": "2026-10-14T05:42:08Z",
+  "key": "cleanup-of-is-dot",
+  "agent": "warp-operator-shall",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T00:41:30Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T05:42:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXAAHNQ",
+   "title": "universal rule 'a of b' ≡ 'b.a', replacing dot",
+   "body": "Original title: cleanup-of-is-dot (-700): one universal rule 'a of b' ≡ 'b.a', replacing reflection.rs's dot words; f.effects keeps working through it (user, cleanup-cuts)\n\nFixed in [97fe6cbc1](https://github.com/pannous/warp/commit/97fe6cbc15e44192d194849a10263a240600d7f9): test: baseline 5312 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-ruby-blocks-general": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjaaE",
+  "title": "Ruby blocks fall out of the block type/keyword…",
+  "updated": "2026-10-14T05:11:19Z",
+  "key": "cleanup-ruby-blocks-general",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T03:49:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T05:11:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXAASfw",
+   "title": "Ruby blocks fall out of the block type/keyword…",
+   "body": "Original title: cleanup-ruby-blocks-general (-180): Ruby blocks fall out of the block type/keyword and Swift trailing lambdas; keep behavior, drop ruby_blocks.rs (user, cleanup-cuts)\n\nFixed in [197ce39fc](https://github.com/pannous/warp/commit/197ce39fcfa48e9780bd4b46f67d18df8b9b91b4): test: baseline 5311 passed, 1 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-park-phrases": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjaiA",
+  "title": "cleanup-park-phrases: park natural phrases",
+  "updated": "2026-10-14T12:07:37Z",
+  "key": "cleanup-park-phrases",
+  "agent": "warp-cleanup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T08:36:07Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T12:07:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXAAZlA",
+   "title": "cleanup-park-phrases: park natural phrases",
+   "body": "Original title: cleanup-park-phrases (-780): park natural phrases (phrase_calls, list_phrases, word_slices): drop the code, ignore their tests with 'may be re-implemented purely via preposition parameters (move piece from a to b)' (user, cleanup-cuts)\n\nReleased 2026-10-14 by codex: done by the timed Codex run: b08850cdd park natural phrase lowering + 9c92d3735 WIP rewrite of phrase forms in 65 samples/tests/lib files (untested, pushed by warp-supervisor); left: tests, merge request; branch: cleanup-park-phrases\n\nFixed in [59f43a289](https://github.com/pannous/warp/commit/59f43a289ce6a58b30696a4f54fb73d9325eceb4): Merge remote-tracking branch 'origin/main' into cleanup-park-phrases",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-shared-note": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjapU",
+  "title": "cleanup-shared-note: keep shared int arrays",
+  "updated": "2026-10-14T18:03:10Z",
+  "key": "cleanup-shared-note",
+  "agent": "warp-integrator",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T17:30:45Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T18:03:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXAAgHw",
+   "title": "cleanup-shared-note: keep shared int arrays",
+   "body": "Original title: cleanup-shared-note (S): keep shared int arrays; note in shared_arrays.rs and notes/cleanup.md that 'shared' for any atomic variable is the general form for later (user, cleanup-cuts)\n\nFixed in [daf6b6bbc](https://github.com/pannous/warp/commit/daf6b6bbcbdcb82542fe0e3832e38eebb56967e3): merge main: docs: decisions: float-as-rational (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "targeted-tests": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjau0",
+  "title": "targeted tests exhaust the process…",
+  "updated": "2026-10-14T14:11:27Z",
+  "key": "targeted-tests",
+  "agent": "warp-split-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T13:11:25Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T14:11:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXAAlRQ",
+   "title": "targeted tests exhaust the process…",
+   "body": "Original title: targeted tests exhaust the process file-descriptor limit (EMFILE), poisoning later module and print tests\n\nFixed in [95cc296f2](https://github.com/pannous/warp/commit/95cc296f29d645c9b4649e81897f47acf8413935): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "easy-add": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAj51w",
+  "title": "easy add arrow down for logarithm",
+  "updated": "2026-10-14T23:13:57Z",
+  "key": "easy-add",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T20:34:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T23:13:57Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLXcmY",
+   "title": "easy add arrow down for logarithm",
+   "body": "Fixed in [e59697a24](https://github.com/pannous/warp/commit/e59697a24312b174537c4e0946d418227d6e7d7c): merge main: docs: result casts written (agent \"…\") as bool, (render \"hi\") as pdf in the agent probe and fixits table (decision B: the ungrouped form casts the argument; review of fix-as-argument) (+1 more)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "use-cargo-debug-names": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAkFNM",
+  "title": "use cargo: crate components keep their name…",
+  "updated": "2026-10-14T00:23:19Z",
+  "key": "use-cargo-debug-names",
+  "agent": "warp-use-cargo",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T23:17:27Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T00:23:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXArY-A",
+   "title": "use cargo: crate components keep their name…",
+   "body": "Original title: use cargo: crate components keep their name section; debug builds with DWARF on request\n\nFixed in [eb64602c1](https://github.com/pannous/warp/commit/eb64602c1c2903ebc8837ea329f1102da8c4ca7a): merge main: chore: docs sync notes: last swept 3be3d7d25 (batch 3be3d7d25)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "fun-x-loud": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAkF9g",
+  "title": "dropped OCaml 'fun x -> …' lambda runs silently",
+  "updated": "2026-10-15T01:27:55Z",
+  "key": "fun-x-loud",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T00:19:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T01:27:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXAsVRw",
+   "title": "dropped OCaml 'fun x -> …' lambda runs silently",
+   "body": "Original title: fun-x-loud: a dropped OCaml 'fun x -> …' lambda runs silently ('map (fun x -> x*2) [1,2,3]' gives map closure_lambda_1=>[1 2 3]); make dropped foreign forms an error naming warp's form (branch foreign-spellings)\n\nFixed in [7ffa3552a](https://github.com/pannous/warp/commit/7ffa3552a6463e6b14d790e2bbb400824b2ecc6f): merge main: test: probe of a shader with a syntax error, whose error names its place (card shader-errors)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "quantity-default": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAlQuE",
+  "title": "a quantity default left out: f(t = 1s) := t * 2",
+  "updated": "2026-10-14T06:55:23Z",
+  "key": "quantity-default",
+  "agent": "warp-list-pattern",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T06:17:44Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T06:55:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXB0sxA",
+   "title": "a quantity default left out: f(t = 1s) := t * 2",
+   "body": "Original title: a quantity default left out: f(t = 1s) := t * 2; f() fails 'undefined variable: s' (static_units specialises only calls giving every argument; f(3s) works)\n\nFixed in [e8374c9e1](https://github.com/pannous/warp/commit/e8374c9e19f1f2e371ab61cad26a702d4b3e36b9): merge main: chore: try probe for operator spellings (card operator-spelling) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "cleanup-sweep-readers": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAmXeo",
+  "title": "drop legacy wasm_reader GcObject, unused…",
+  "updated": "2026-10-14T04:38:12Z",
+  "key": "cleanup-sweep-readers",
+  "agent": "warp-cleanup-sweep",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T03:34:09Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T04:38:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXC2k-g",
+   "title": "drop legacy wasm_reader GcObject, unused…",
+   "body": "Original title: cleanup-sweep-readers: drop legacy wasm_reader GcObject, the unused wasm_optimizer, function.rs C++ mirror and the analyzer's second function collector (-858 src)\n\nFixed in [6a7794ee1](https://github.com/pannous/warp/commit/6a7794ee13cbddf50805ac25760720c113bc993b): merge main: chore: docs sync notes: last swept 1098ee155, scoped handlers cut done",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWUrwig",
+    "title": "major code cleanup and simplification."
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-16"
+ },
+ "operator-spelling": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAmZm0",
+  "title": "one operator spelling table drives the parser's…",
+  "updated": "2026-10-14T06:19:21Z",
+  "key": "operator-spelling",
+  "agent": "warp-aliases-precedence",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T03:38:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-14T06:19:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXC4zaw",
+   "title": "one operator spelling table drives the parser's…",
+   "body": "Original title: cleanup: one operator spelling table (symbols, glyphs, words) in operators.rs drives the parser's peek_operator, the hints and the keyword lists\n\nFixed in [cf13113be](https://github.com/pannous/warp/commit/cf13113bede13def6c1540255104cc6bd0fd238c): merge main: chore: probe timers_listen.warp: timers started by signal_listen",
    "state": "CLOSED",
    "assignees": {
     "nodes": [
