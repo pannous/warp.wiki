@@ -35,7 +35,8 @@ program means: whitespace can be meaning in warp (`f it-1`, `1 -1`), so every ch
 and after, and one that would change the program is left out. A file that does not parse is reported and kept.
 
 Soft hints come with every run but never fail it: abbreviations (`cnt` → count) and `//` comments (`//` is also floor
-division, so `#` reads better); a hint that `warp beautify` resolves names that command with the file. Folders named `golf/` are skipped (code golf counts bytes).
+division, so `#` reads better); a hint that `warp beautify` resolves names that command with the file. Only warp files are changed: `.warp` and `.wasp` files and scripts whose
+first line is a `#!` line running warp. Folders named `golf/` are skipped (code golf counts bytes).
 
 The options are words, not `--flags`: see the [[style guide|style-guide]].
 
