@@ -7,7 +7,7 @@ div{ h1{"Fruit"} p{ "Fresh " b{"pears"} " today" } }
 ```
 
 Run as a file, a program ending in an element opens it in a window; `warp dev page.warp` serves it with reloads and
-`warp build page.warp` makes an app that shows it. Runnable examples: the playground tour and `samples/html*.warp`.
+`warp build page.warp` makes an app that shows it. Runnable examples: the playground tour and `samples/web/html*.warp`.
 
 ## Page facts
 
@@ -42,7 +42,7 @@ A comparison with a word that names no key is a severe [[warning]].
 ## Forms
 
 `on submit` inside a form gets its named fields as `event.fields`, a number field's value as a number; the page does
-not reload (samples/form_submit.warp):
+not reload (samples/web/form_submit.warp):
 
 ```warp
 guests = []
@@ -60,7 +60,7 @@ A handler on a line of its own belongs to the element it stands in.
 
 ## Elements by id
 
-An id in the program's markup is a name: `who` is the element, `$who` its value (samples/page_elements.warp):
+An id in the program's markup is a name: `who` is the element, `$who` its value (samples/web/page_elements.warp):
 
 ```warp
 greeting = "Type a name"
@@ -100,7 +100,7 @@ div{
 ## Animation
 
 Keyframes are CSS's own, in the style sheet; `leave:` plays an animation before an item is removed
-(samples/keyframes.warp):
+(samples/web/keyframes.warp):
 
 ```warp
 style{ "@keyframes pop": { from: { opacity: 0 } to: { opacity: 1 } } }
@@ -116,7 +116,7 @@ should be too (card dash-element).
 
 ## Routes
 
-`get "/path" { … }` answers a request; its body sets the status and headers (samples/route_headers.warp):
+`get "/path" { … }` answers a request; its body sets the status and headers (samples/servers/route_headers.warp):
 
 ```warp
 get "/teapot" {

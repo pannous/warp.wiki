@@ -28,7 +28,7 @@ The prelude (notes/stdlib.md §8): words every program has without `use`; only t
 
 ## memory
 
-Linear memory by its bytes (samples/wasm_interop.warp): `memory.slice(ptr, end)` reads the bytes ptr…end-1, `memory.copy(bytes, ptr)` writes them from ptr on; addresses are 0-based byte offsets
+Linear memory by its bytes (samples/wasm/wasm_interop.warp): `memory.slice(ptr, end)` reads the bytes ptr…end-1, `memory.copy(bytes, ptr)` writes them from ptr on; addresses are 0-based byte offsets
 
 
 ## net
@@ -319,7 +319,7 @@ The standard library module draw (notes/stdlib.md, card drawing-words): `use dra
 
 ## markup
 
-The standard library module markup (card web-ssr, notes/web_framework.md "Built sites"): `use markup` (not `html`, which samples/html.warp would shadow). to_html(value) is the HTML of a markup value, `div{ class:"box" h1{"Hi"} }` → <div class="box"><h1>Hi</h1></div>, any other value as escaped text. Written in warp, so a page renders itself: the same function makes a built site's index.html at build time and its updates in the browser (page·html). A key named after an HTML element is an element; inside it a key named after an attribute with a plain value is an attribute (`style: { fontSize: 12 }` inline CSS), anything else a child in order.
+The standard library module markup (card web-ssr, notes/web_framework.md "Built sites"): `use markup` (not `html`, which samples/web/html.warp would shadow). to_html(value) is the HTML of a markup value, `div{ class:"box" h1{"Hi"} }` → <div class="box"><h1>Hi</h1></div>, any other value as escaped text. Written in warp, so a page renders itself: the same function makes a built site's index.html at build time and its updates in the browser (page·html). A key named after an HTML element is an element; inside it a key named after an attribute with a plain value is an attribute (`style: { fontSize: 12 }` inline CSS), anything else a child in order.
 
 - `html_elements`
 - `html_raw_text_elements`: elements whose content is their own language as written (JavaScript, CSS), not escaped text

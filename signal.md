@@ -109,7 +109,7 @@ count = 5
 ### Signals in object fields
 
 A listener on a field of a parameter listens to that field of the object it is given, and a variable kept in a field
-stays a signal there (samples/signal_fields.warp):
+stays a signal there (samples/signals/signal_fields.warp):
 
 ```warp
 watch(p) := on change p.age { print "age now " + value }

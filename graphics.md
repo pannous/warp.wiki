@@ -31,7 +31,7 @@ A bare `width` or `height` is `canvas.width` (with a hint naming the three); a v
 
 `paint(pixels, width, height)` shows a list of 0xAARRGGBB numbers. `paint(shader)` renders a WGSL shader to them,
 with the program's `width` and `height` (else the view's size); `$time`, `$mouse`, `$mouse_down` and `$frame` are
-there, any other `$name` reads warp's value of that name, and `$mouse.x` is the pointer's x (`$mouse_x` works too, with a hint), and `$previous(at)` is the color the shader left at that pixel the frame before (samples/shader_trails.warp):
+there, any other `$name` reads warp's value of that name, and `$mouse.x` is the pointer's x (`$mouse_x` works too, with a hint), and `$previous(at)` is the color the shader left at that pixel the frame before (samples/graphics/shader_trails.warp):
 
 ```wgsl
 let kept = max($previous(at.xy).rgb - vec3f(0.01), vec3f(0.0));
@@ -50,9 +50,9 @@ Error("paint: expected `{`, found \":\" at 7:22")
 
 `on frame { … }` runs each frame while the window shows. `mouse_x`, `mouse_y`, `mouse_down` are the pointer;
 `key_down` says whether a key is held, `held_key` names it (`held_key == LEFT`); with several held, each compares
-true, so `held_key == LEFT` and `held_key == UP` together steer diagonally (samples/arrow_keys.warp), and `held_key`
+true, so `held_key == LEFT` and `held_key == UP` together steer diagonally (samples/events/arrow_keys.warp), and `held_key`
 alone names the last pressed. `on key { … }` and `on click { … }` hear presses,
-in the native window as on the page (key names: [[html]]). samples/finger_paint.warp draws with all of them.
+in the native window as on the page (key names: [[html]]). samples/graphics/finger_paint.warp draws with all of them.
 
 ## Saving
 
@@ -66,4 +66,4 @@ save "painting.png"                // also: save canvas as: "painting.png", save
 
 Natively `use draw` draws on the GPU when a window is open (`WARP_DRAW=cpu` keeps the CPU path). Heavy maps of float
 lists move to the GPU on their own, in f32 with a one-time notice; `@cpu` on a map, block, function or program, or
-`WARP_GPU=off` for a run, keeps them exact in f64. samples/gpu_map.warp.
+`WARP_GPU=off` for a run, keeps them exact in f64. samples/gpu/gpu_map.warp.

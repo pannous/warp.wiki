@@ -7,7 +7,7 @@ Blocks are written
 * as the argument of a parameter declared `block`: `unless(c, body:block) := if !c: body!`
 
 A block written after a call's arguments is its last argument, so your own functions read like control flow
-(samples/block_arguments.warp):
+(samples/functions/block_arguments.warp):
 
 ```warp
 repeats(n: int, body: block) := { for i in 1...n { body! } }

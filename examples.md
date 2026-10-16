@@ -82,7 +82,7 @@ what a page of warp does:
 
 - `crontab.warp`: reads the cron table (`exec sh "crontab -l"`) and shows it as a page, schedules in words
   ("every 10 minutes", "daily at 06:35", "at startup") and the log file in a column of its own. `warp app
-  samples/crontab.warp` opens it in a window.
+  samples/system/crontab.warp` opens it in a window.
 - `visualizer.warp`, `gpu_visualizer.warp`: a tune plays while its spectrum is drawn, as bars or by a GPU shader
   ([[sound]]).
 - `matching.warp`: the forms of [[pattern matching|pattern-matching]] in one program.

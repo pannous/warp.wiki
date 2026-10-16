@@ -39,7 +39,7 @@ goes on with it. An emit nobody handles does nothing and warns "no handler for e
 `emit tax_rate` gives no value to compute with; add on tax_rate {…}".
 
 The compiler knows what a function asks for: `effects of price` is `tax_rate`, and `f := … ! Pure` rejects a function
-that emits an unhandled event (a declared `! tax_rate` allows it). Example: `samples/effects.warp`; design:
+that emits an unhandled event (a declared `! tax_rate` allows it). Example: `samples/events/effects.warp`; design:
 `notes/effect_handlers.md`.
 
 ## Effect Eval (run-time `!`)

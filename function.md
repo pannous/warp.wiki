@@ -98,4 +98,4 @@ A method named like a field keeps both: `b.size` reads the field, `b.size()` and
 definition warns about the double meaning.
 
 The standard functions of lists, maps and texts (`unique`, `take`, `merge`, `words`…) need no `use`, called either way.
-See [[polymorphism]] and samples/dispatch.warp.
+See [[polymorphism]] and samples/types/dispatch.warp.

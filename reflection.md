@@ -42,7 +42,7 @@ area.body is operation   # yes
 type parse("1+1")        # code
 ```
 
-A real field always wins: an object with a field `params` gives its field. Runnable: samples/reflection.warp.
+A real field always wins: an object with a field `params` gives its field. Runnable: samples/types/reflection.warp.
 
 ### Doc strings
 
@@ -122,4 +122,4 @@ for trick in dir(sound): print function(trick).dump
 
 A `help(x)` on its own line prints, as in Python; `t = help(x)` only keeps the text. The name can come at run time, like `trick` here. `function beep` is the function beep itself, while `function trick`
 of a variable holding a name means the word with that name. A name that isn't a word is an error naming it.
-Runnable: samples/sound_features.warp.
+Runnable: samples/sound/sound_features.warp.

@@ -15,11 +15,11 @@ tone(220Hz, 300ms, "square")    // sine, square, triangle, sawtooth
 
 `play "song.mp3"` plays a music file, `stop_sound` stops everything, `wait_sound()` waits until all has played.
 `save sound as: "song.wav"` (or `save(sound, "song.wav")`) writes what played since the last save into a file; `save`
-writes any value by its type, `save "notes" as: "notes.txt"` a text with `use file`. samples/music.warp.
+writes any value by its type, `save "notes" as: "notes.txt"` a text with `use file`. samples/sound/music.warp.
 
 `kick = sample("kick.wav")` reads an audio file as a sample (WAV; natively also mp3, ogg, flac, aiff, m4a): `play(kick)`
 plays it as recorded, `play_sample(kick, 2)` twice as fast and an octave up, `sample_slice(kick, 0.1s, 0.3s)`,
-`sample_slices(kick, 4)` and `sample_looped(kick, 4s, 0.5s, 1s)` cut and loop it. samples/sound_kick_samples.warp.
+`sample_slices(kick, 4)` and `sample_looped(kick, 4s, 0.5s, 1s)` cut and loop it. samples/sound/sound_kick_samples.warp.
 
 ## Music words
 
@@ -29,7 +29,7 @@ Notes are frequencies: `A4` is 440, `transpose(C4, 12) == C5`, `midi(A4)` is 69,
 
 ## Shaping the sound
 
-Settings are plain assignments; they hold for the sounds after them (samples/synth.warp):
+Settings are plain assignments; they hold for the sounds after them (samples/sound/synth.warp):
 
 ```warp
 use sound
@@ -44,12 +44,12 @@ melody([A3 C4 E4 A4], 1/2 beat)
 
 Filters (`lowpass`, `highpass`, `bandpass` with `resonance`), `vibrato`, `tremolo` and detuned unison voices are
 settings too. Effects run between the voices and the speaker: `distortion`, `delay_time` / `delay_feedback` /
-`delay_mix`, `reverb_mix`, all off by default (samples/signal_graph.warp).
+`delay_mix`, `reverb_mix`, all off by default (samples/sound/signal_graph.warp).
 
 ## Timing and voices
 
 `at 2 beats play C4` places a sound on the program's timeline. `go { … }` is a voice of its own that starts where
-it stands and sounds along (samples/voices.warp):
+it stands and sounds along (samples/sound/voices.warp):
 
 ```warp
 use sound
@@ -67,7 +67,7 @@ A pattern is one bar of steps in mini-notation: `~` a rest, `[ ]` a group in one
 `c4,e4,g4` a chord, `c5(3,8)` a Euclidean rhythm (3 of 8), `<a b>` one per cycle in turn, `_` holds the step
 before (`@3` stretches a step to three), `c5?` drops a step about half the time (`?0.3`: 30 %; `pattern_seed = 7`
 repeats the same choices). `live_loop n { … }` repeats a block as its own voice; a named one (`live_loop bass 4 {…}`)
-can be awaited (samples/sound_patterns.warp):
+can be awaited (samples/sound/sound_patterns.warp):
 
 ```warp
 use sound
@@ -87,14 +87,14 @@ wait_sound()
 MIDI messages keep time like sounds: `midi_note(C4, 1/2 beat)` (pitch, duration, velocity, channel) sends its note
 when the sounds before it have played, and `at 3 beats midi_note(G4, 1 beat)` places one in the bar. Firefox asks for
 a site-permission add-on before Web MIDI; the playground explains a refusal and tries again once allowed.
-samples/midi.warp. MIDI input, `midi_receive()`, is planned (card midi-receive): today it is an error natively and in
+samples/sound/midi.warp. MIDI input, `midi_receive()`, is planned (card midi-receive): today it is an error natively and in
 the playground.
 
 ## Spectrum
 
 `spectrum(samples, seconds, bands)` gives how loud each frequency band sounds at a moment, 0 to 1, bands spaced
-evenly in pitch from 60 Hz to 5 kHz. samples/visualizer.warp paints them as Winamp-style bars with falling peaks;
-samples/gpu_visualizer.warp hands them to a WGSL shader (`$levels`, `$bass`, `$treble`, `$kick`) that draws a
+evenly in pitch from 60 Hz to 5 kHz. samples/sound/visualizer.warp paints them as Winamp-style bars with falling peaks;
+samples/gpu/gpu_visualizer.warp hands them to a WGSL shader (`$levels`, `$bass`, `$treble`, `$kick`) that draws a
 glowing tunnel on the GPU ([[graphics]]).
 
 ## Signals
@@ -130,7 +130,7 @@ chord(left, right, t) := for i in 1 to #left {
 play(chord, 3s)
 ```
 
-They run as samples: `warp samples/siren_sound.warp` and `warp samples/stereo_sound.warp`.
+They run as samples: `warp samples/sound/siren_sound.warp` and `warp samples/sound/stereo_sound.warp`.
 
 `play([left, right], 2s)` plays a pair of functions of the time in stereo. `save sound as: "song.wav"` writes what
 played into a WAV file, signals included.
