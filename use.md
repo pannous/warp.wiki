@@ -37,15 +37,29 @@ repositories are outside every scope. Inline code (`warp "use folder; area(3)"`)
 
 ## packages
 
-A name without a local module (`name.wasp` in `.`, `include`, `lib`, `src`, …) that the package registry knows is a
-package: a package fetches its git repository into `packages/<name>` once and loads its `<name>.wasp`. A package the
-registry gives a prebuilt `library` is called through it instead: `use uniscript` fetches the release asset
-uniscript_c.wasm once and calls it through warp's binding lib/packages/uniscript.warp.
-On the command line it is the same program: `warp use uniscript`.
+A name without a local module (`name.wasp` in `.`, `include`, `lib`, `src`, …) is a package of the default registry
+[warp-packages](https://github.com/pannous/warp-packages): fetched once into `packages/<name>`, its `<name>.warp` loaded.
 
-The registry (`packages.warp` in warp's repository) keeps entries short: a bare `uniscript` is
-github.com/pannous/uniscript, `name: owner/repo` or `name: "github:owner/repo"` a GitHub repository, and
-`{repository: owner/repo, version: 1.2.3}` pins a tag; `version: latest` or no version follows the default branch.
+```warp
+use colors
+to_hex(mix(from_hex("#ff0000"), from_hex("#0000ff"), 0.5))   # "#800080"
+```
+
+The registry holds one folder per package, its versions tagged `colors@1.0.0`. A folder whose manifest `package.warp`
+names a `repository` is a proxy for that repository: `use uniscript` fetches github.com/pannous/uniscript at the
+proxy's version and calls its prebuilt C library through the binding beside the manifest.
+
+```warp
+// uniscript/package.warp in warp-packages
+repository: pannous/uniscript
+version: 1.0.10
+library: "c/ffi/uniscript_c"
+```
+
+`packages.warp` in warp's repository only pins or redirects: `colors: 1.0.0` (the registry's tag),
+`uniscript: "pannous/uniscript@1.0.11"`, `name: owner/repo` or a git url (its default branch), and the long form
+`{repository: owner/repo, version: 1.2.3}`. On the command line it is the same program: `warp use uniscript`;
+`warp fetch [name…]` fetches packages without running anything.
 
 ## Rust crates
 
