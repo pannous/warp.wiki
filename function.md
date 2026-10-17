@@ -71,6 +71,14 @@ class Deck { cards:int; take(k) := cards - k }
 Deck(5).take(2) == take(Deck(5), 2)
 ```
 
+In a method a bare field name reads and writes the field, in the class body as outside; `let` makes a local of that
+name instead, which hides the field from there on:
+```
+class Deck { cards:int }
+deal(d:Deck) := { cards = cards - 1; let cards = 99; cards }
+d = Deck(5); deal(d) + d.cards   # 99 + 4
+```
+
 The most specific method wins: a class's own method beats its parent's, a typed one beats an untyped definition.
 ```
 class Animal { name }
