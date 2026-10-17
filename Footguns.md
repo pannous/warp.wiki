@@ -787,8 +787,10 @@ Footguns no language can remove in general, because the limit is mathematical or
 Warp: effects are over-approximated (the union of everything reachable, `tests/test_effects.rs`), costs are declared in
 signatures and checked by benchmarks, never derived in general ([DESIGN.md → Cautions](DESIGN.md#cautions)).
 Truly impossible to decide in general; Warp handles both sides without a proof assistant.
-Runtime: every run has a fuel budget (default 10^11 steps, `WARP_FUEL=<steps>` or `warp --fuel <steps>`); `while 1 {}` ends
-with `Error('out of fuel after N steps: the program may not terminate …')` instead of hanging.
+Runtime: every run stops after 60 s of computing (CPU time; sleeping and waiting don't count; `WARP_TIME_LIMIT=<seconds>`):
+`while 1 {}` ends with `Error('out of time after 60 s of computing: the program may not terminate …')` instead of hanging.
+Exact step counts on request: `use fuel` in the program, `warp fuel <steps> app.warp` or `WARP_FUEL=<steps>` count fuel
+(default 10^11 steps, `out of fuel after N steps`), which makes calls about four times slower.
 Compile time: the effect system has Koka's `Div`. Recursion that moves one parameter by a positive literal toward a guarded
 literal bound (`fib(n) := n<2 ? n : fib(n-1)+fib(n-2)`) is total; `while`, unguarded or unbounded recursion
 (`f(n) := n==0 ? 1 : n*f(n-1)` diverges for n<0) and mutual recursion are Div. `f ! Pure` rejects a function that may
