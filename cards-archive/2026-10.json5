@@ -41018,24 +41018,27 @@
   "left_board": "2026-10-15"
  },
  "function-returning": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzhAU5Aw",
-  "title": "function returning float on one path and int on…",
-  "updated": "2026-10-13T05:57:34Z",
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA4gP4",
+  "title": "function returning a bool shows -> int in…",
+  "updated": "2026-10-15T06:06:16Z",
   "key": "function-returning",
-  "agent": "warp-semantics",
+  "agent": "warp-use-reflection",
   "try": "",
   "repeat": "",
-  "now_by_todo": "2026-10-13T04:13:25Z",
+  "now_by_todo": "2026-10-15T05:30:37Z",
   "assignees": [
    "pannous"
   ],
   "column": "Done",
-  "column_since": "2026-10-13T05:57:33Z",
+  "column_since": "2026-10-15T06:06:16Z",
   "content": {
    "__typename": "Issue",
-   "id": "I_kwDOLOquxM8AAAABWx0NRA",
-   "title": "function returning float on one path and int on…",
-   "body": "Original title: functions: a function returning float on one path and int on another fails at run time: 'def f(w) { if w.contains(\".\") { return float(w) }; int(w) }; f(\"12\")' is 'not an int' (by user_functions.rs infer_function_return_kind it is a float function, so 12.0 expected); 'def f(w) := w.contains(\".\") ? float(w) : int(w)' too (found by self-parser)\n\nFixed in [bf659575b](https://github.com/pannous/warp/commit/bf659575b61ba0c3214acfd6829b502ed9dba381): test: baseline 5107 passed, 0 failed",
+   "id": "I_kwDOLOquxM8AAAABXUuJtg",
+   "title": "function returning a bool shows -> int in…",
+   "body": "Original title: bool-signature: a function returning a bool shows -> int in its signature and type: f(b) := b == 0; (function f).signature is '(b) -> int', use math; is_prime.signature too (should be -> bool)\n\nFixed in [d707c41b0](https://github.com/pannous/warp/commit/d707c41b0d33c82496c2f5c63d739120903e4e01): test: baseline 5581 passed, 0 failed",
    "state": "CLOSED",
    "assignees": {
     "nodes": [
@@ -41044,17 +41047,14 @@
      }
     ]
    },
-   "parent": {
-    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
-    "title": "self-hosted language (roadmap)"
-   },
+   "parent": null,
    "subIssuesSummary": {
     "total": 0,
     "completed": 0
    },
    "type": "Issue"
   },
-  "left_board": "2026-10-15"
+  "left_board": "2026-10-17"
  },
  "def": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzhAU5Gs",
@@ -55805,6 +55805,1920 @@
     ]
    },
    "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "errors-needs": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA3GJ8",
+  "title": "errors 'needs a function for parameter f' a…",
+  "updated": "2026-10-15T03:57:45Z",
+  "key": "errors-needs",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp '((f, x) -> f(x))(y -> y + 3, 7)' → 10",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T02:39:13Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T03:16:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXTTa3A",
+   "title": "errors 'needs a function for parameter f' a…",
+   "body": "Original title: lambda-argument: ((f, x) -> f(f(x)))(y -> y + 3, 7) errors 'needs a function for parameter f, got (lambda_0 y):=y+3 (an Int)': a lambda passed to an immediately called lambda\n\nFixed in [cc94a4d22](https://github.com/pannous/warp/commit/cc94a4d226fd56b32686c1421b3c3a35e6a653fa): test: baseline 5519 passed, 0 failed\n\nFixed in [4fd8641f3](https://github.com/pannous/warp/commit/4fd8641f37d754f5fe09cb6e21405ad1c1aea0a6): merge fix-tuple-not-applied: chore: fixer log line for errors-needs; drop stray merge base markers from the log (+2 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "methods-last-n": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA3SLI",
+  "title": "methods([1 2]) holds symbols, not functions",
+  "updated": "2026-10-15T04:38:42Z",
+  "key": "methods-last-n",
+  "agent": "warp-member-completion",
+  "try": "echo 'fs = methods([1 2]); f = fs#4; f([2 3])' | /Users/me/dev/bin/warp → 6",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T03:11:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T04:34:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXTgdig",
+   "title": "methods([1 2]) holds symbols, not functions",
+   "body": "Original title: methods([1 2]) warns \"`last_n` names nothing: a symbol, or did you mean last?\": function_list of the list module words takes last_n as a symbol\n\nReal bug: methods([1 2]) holds symbols, not functions: type(methods([1 2])#1) is symbol while methods(list)#1 is function; fs#4([2 3]) fails \"undefined function\". The list module words are not loaded for a value receiver; the last_n warning is just the one symbol with a near name (last).\n\nFixed in [8500621be](https://github.com/pannous/warp/commit/8500621beba6c7031f692ba553191c487f14ee4f): merge methods-last-n: fix: methods([1 2]) and xs.methods hold the list module's functions, not their names as symbols: the program uses the list module (card methods-last-n)\n\nFixed in [74c9f6fc0](https://github.com/pannous/warp/commit/74c9f6fc01d0b7996c03948adc7b43deab404046): test: baseline 5548 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "flaky-browser-suite": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA3qlQ",
+  "title": "test_clock_reads_compare flaky in browser suite",
+  "updated": "2026-10-15T06:22:15Z",
+  "key": "flaky-browser-suite",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T06:08:27Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T06:22:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXT4FuA",
+   "title": "test_clock_reads_compare flaky in browser suite",
+   "body": "Original title: test_clock_reads_compare flaky in the browser suite: is!(\"now != now\", false) gave yes (the clock ticked between two reads), CI run 38673218194 browser-suite 4/4, tests/types/test_time_now.rs:37\n\nReleased 2026-10-15 by warp-browser: Waiting for the user's answer (warp-interviewer, 10:00 batch) on test_clock_reads_compare's now != now: A test says now <= now (recommended), B now fixed per run. The test is pinned: change it only with the user's yes.\n\nFixed in [d1bda5fa6](https://github.com/pannous/warp/commit/d1bda5fa6652f33954fd22f7aec22ac85772b58d): test: clock reads compare with <= under the live clock: now <= now, x = now; x <= now; now != now dropped (card flaky-browser-suite, user decision now-live)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "month-days": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA314g",
+  "title": "1 month <= 31 days and 1 month >= 28 days hold",
+  "updated": "2026-10-15T03:54:59Z",
+  "key": "month-days",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T03:23:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T03:54:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXUDKHg",
+   "title": "1 month <= 31 days and 1 month >= 28 days hold",
+   "body": "Original title: duration-le-ge: 1 month <= 31 days and 1 month >= 28 days hold on every date but are refused (Duration::compare yields one strict Ordering; <= / >= need the range: longest <= 0 / shortest >= 0); also no DST hour slop when both sides are calendar-only (review of fix-duration-compare)\n\nFixed in [5d3bb9989](https://github.com/pannous/warp/commit/5d3bb99895db2a87c33b544fe40267284f87b186): merge fix-duration-bounds: fix: 1 month <= 31 days and >= 28 days hold: a duration comparison answers per operator from the possible signs of the difference, and a calendar-only difference keeps the hour (card month-days) (+6 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "bus-peak": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA4FgQ",
+  "title": "bus() |> peak(200Hz, 3) keeps only the second band",
+  "updated": "2026-10-15T04:34:09Z",
+  "key": "bus-peak",
+  "agent": "warp-sound",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T03:53:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T04:34:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXUTdRg",
+   "title": "bus() |> peak(200Hz, 3) keeps only the second band",
+   "body": "Original title: eq-bands: bus() |> peak(200Hz, 3) |> peak(3kHz, -2) keeps only the second band: with_effect (lib/sound.warp) replaces an effect of the same name, so a bus can't have two peak bands (or two delays); key the replacement by name and frequency, or let a second same-named effect append (review of bus-dynamics)\n\nFixed in [8500621be](https://github.com/pannous/warp/commit/8500621beba6c7031f692ba553191c487f14ee4f): merge methods-last-n: fix: methods([1 2]) and xs.methods hold the list module's functions, not their names as symbols: the program uses the list module (card methods-last-n)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "chars-chars": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA4JyM",
+  "title": "chars = [\"a\"]; \"a\" in chars says 'undefined: in'",
+  "updated": "2026-10-15T05:30:19Z",
+  "key": "chars-chars",
+  "agent": "warp-member-completion",
+  "try": "echo 'chars = [\"a\"]; \"a\" in chars' | /Users/me/dev/bin/warp → yes",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T04:10:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T05:28:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXUXkyQ",
+   "title": "chars = [\"a\"]; \"a\" in chars says 'undefined: in'",
+   "body": "Original title: unit-variable-in: chars = [\"a\"]; \"a\" in chars says 'undefined: in': a variable named like a counting unit (chars, bytes) is taken as the unit of number-of-in; a bound name should be its value (pre-existing, seen reviewing in-text-word)\n\nFixed in [565555e96](https://github.com/pannous/warp/commit/565555e96c440e1600493ced2e2e28d040f73c14): merge log-base-polish: chore: the doc line of is_broadcast_over back on is_broadcast_over (review of fix-log-base)\n\nFixed in [072cd57c1](https://github.com/pannous/warp/commit/072cd57c153b965bad918ff3266ccaeb9cc5a7a8): test: baseline 5573 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "flaky-browser-suite-2": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA4L4I",
+  "title": "flaky two_tasks_overlap in browser suite",
+  "updated": "2026-10-15T04:51:46Z",
+  "key": "flaky-browser-suite-2",
+  "agent": "warp-browser",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T04:04:49Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T04:51:46Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXUZ02A",
+   "title": "flaky two_tasks_overlap in browser suite",
+   "body": "Original title: flaky two_tasks_overlap in browser suite: control::test_task_values::two_tasks_overlap gave -1 (tasks started >= 1 s apart) in Playground run 38678724539 shard 2/4 on branch play-beside-program, which touches no task code; likely a task Worker not yet loaded/free on the CI runner so the 2nd task queued\n\nFixed in [3b8a10c12](https://github.com/pannous/warp/commit/3b8a10c122c86ae7520dc20dd46e6590ffc70e85): merge flaky-browser-suite-2: test: a_failed_run_gives_its_task_workers_back's task takes a parameter, so no hint about a constant function (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "broadcast-library": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA4RB8",
+  "title": "round(floor [1.5 2.5]): a broadcast over a broadcast's result fails",
+  "updated": "2026-10-15T05:33:49Z",
+  "key": "broadcast-library",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp 'round(floor 2.5)' → 2 and /Users/me/dev/bin/warp 'abs([-1, 2])' → [1 2]",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T04:28:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T05:28:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXUfMGg",
+   "title": "round(floor [1.5 2.5]): a broadcast over a broadcast's result fails",
+   "body": "Original title: a broadcast library word over another broadcast's result fails: round(floor [1.5 2.5]) and round(cos [0 0]) error 'type error: int / error', x = cos [0 0]; round(x) says 'not an int' (x not known as a list)\n\nFixed in [565555e96](https://github.com/pannous/warp/commit/565555e96c440e1600493ced2e2e28d040f73c14): merge log-base-polish: chore: the doc line of is_broadcast_over back on is_broadcast_over (review of fix-log-base)\n\nFixed in [072cd57c1](https://github.com/pannous/warp/commit/072cd57c153b965bad918ff3266ccaeb9cc5a7a8): test: baseline 5573 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "note-dispatch-element-wise": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA4Y-Y",
+  "title": "use sound: Note's dispatch breaks .+ .- of lists",
+  "updated": "2026-10-15T07:25:31Z",
+  "key": "note-dispatch-element-wise",
+  "agent": "warp-shaders",
+  "try": "/Users/me/dev/angles/warp/scratch/warp /Users/me/dev/angles/warp/probes/note_dispatch_element_wise.warp → [4 6] [2 2] [2 2] [1.5 2.5], then the notes transposed",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T04:45:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T06:59:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXUnC7Q",
+   "title": "use sound: Note's dispatch breaks .+ .- of lists",
+   "body": "Original title: use sound: Note's plus/minus dispatch breaks .+ .- of lists\n\nAny program that loads the Note class (e.g. melody_samples) makes class_methods dispatch the item of an element-wise map: `xs.map(each -> if each is Note then each.minus(o) else each - o)`; broadcasting no longer recognizes element_wise_parts, so the map lowers to a plain loop: item op WHOLE operand.\nRepro (use sound; song = melody_samples([C4], 0.25)):\n- f(p) := p .+ [1, 2]; f([3, 4]) prints [3 4] (want [4 6]): silently wrong\n- f(p) := p .- [1, 2] fails type check \"empty - list\" (Note.minus = plus(-semitones) specialized for a list)\n- c() := [1,2]; f(p) := p .- c() fails \"minus needs an Int for parameter semitones\"\n- [note(C4), note(E4)] .+ 2 works and must keep working.\nA tried fix (element_wise_parts sees through the dispatch, element_wise_any closure keeps it) made `0.5 .+ [1, 2]` fail \"int + list\": the dead Note branch is type-checked with list arguments. Patch: data/compile_shaders_dispatch_attempt.patch in the main checkout. Blocks probes/gpu_visualizer_warp.warp (branch compile-shaders) from becoming a sample. The GPU side already strips the dispatch (kernels.rs without_instance_dispatch).\n\nFixed in [6f9abcc17](https://github.com/pannous/warp/commit/6f9abcc170e7ec77bc1a67408398780914693b4a): merge note-dispatch: docs: compile_shaders step 3 done; swizzles decided (S1) (+14 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "log-log": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA4ZVg",
+  "title": "log([1 100], 10) is 2, the log of the last item…",
+  "updated": "2026-10-15T05:33:32Z",
+  "key": "log-log",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp 'log([1 100], 10)' → [0 2]",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T04:37:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T05:28:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXUnZgA",
+   "title": "log([1 100], 10) is 2, the log of the last item…",
+   "body": "Original title: log-list-base: log([1 100], 10) is 2, the log of the last item, silently: a list with a second argument doesn't broadcast (one-argument log([1 100]) does since fix-math-broadcast); broadcast it or refuse loudly\n\nFixed in [565555e96](https://github.com/pannous/warp/commit/565555e96c440e1600493ced2e2e28d040f73c14): merge log-base-polish: chore: the doc line of is_broadcast_over back on is_broadcast_over (review of fix-log-base)\n\nFixed in [072cd57c1](https://github.com/pannous/warp/commit/072cd57c153b965bad918ff3266ccaeb9cc5a7a8): test: baseline 5573 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "test-page": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA4arc",
+  "title": "test that page's classic scripts declare no…",
+  "updated": "2026-10-15T05:28:45Z",
+  "key": "test-page",
+  "agent": "warp-browser",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T04:53:38Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T05:28:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXUoyGQ",
+   "title": "test that page's classic scripts declare no…",
+   "body": "Original title: playground: a test that the page's classic scripts (index.html order) declare no top-level name twice; playground-live's isLive clashed with markup.js and only CI's tours caught it\n\nFixed in [565555e96](https://github.com/pannous/warp/commit/565555e96c440e1600493ced2e2e28d040f73c14): merge log-base-polish: chore: the doc line of is_broadcast_over back on is_broadcast_over (review of fix-log-base)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "count-split": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA4d-w",
+  "title": "count(split \"a b c\") fails 'not a text'",
+  "updated": "2026-10-15T05:49:56Z",
+  "key": "count-split",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp 'count(split \"a b c\")' → 3",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T05:07:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T05:48:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXUrx-A",
+   "title": "count(split \"a b c\") fails 'not a text'",
+   "body": "Original title: count-split: count(split \"a b c\") fails 'not a text' (main and fix-math-broadcast alike); split \"a b\" alone works\n\nFixed in [cd7405baa](https://github.com/pannous/warp/commit/cd7405baa70cb70ab8a527264a35718af9181785): merge fix-log-base: fix: a library word assigned to a variable or passed to map is a function value: f = floor; f(2.5) is 2, [1.5 2.5].map(floor) is [1 2] (card floor-says) (+2 more)\n\nFixed in [add97e493](https://github.com/pannous/warp/commit/add97e49330c228ad20665954a97ec2957cdd95f): test: baseline 5578 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "floor-says": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA4eCg",
+  "title": "floor; f(2.5) says 'undefined function: f'",
+  "updated": "2026-10-15T05:50:01Z",
+  "key": "floor-says",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp 'f = floor; f(2.5)' → 2 and /Users/me/dev/bin/warp '[1.5 2.5].map(floor)' → [1 2]",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T05:16:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T05:48:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXUr2lQ",
+   "title": "floor; f(2.5) says 'undefined function: f'",
+   "body": "Original title: library-word-value: f = floor; f(2.5) says 'undefined function: f': a library word assigned to a variable is no function value\n\nFixed in [cd7405baa](https://github.com/pannous/warp/commit/cd7405baa70cb70ab8a527264a35718af9181785): merge fix-log-base: fix: a library word assigned to a variable or passed to map is a function value: f = floor; f(2.5) is 2, [1.5 2.5].map(floor) is [1 2] (card floor-says) (+2 more)\n\nFixed in [add97e493](https://github.com/pannous/warp/commit/add97e49330c228ad20665954a97ec2957cdd95f): test: baseline 5578 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "log-xs": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA4hE4",
+  "title": "log(xs, 10) fails with 'not an int' (broadcasting…",
+  "updated": "2026-10-15T05:33:37Z",
+  "key": "log-xs",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp 'xs = [1 100]; log(xs, 10)' → [0 2]",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T04:50:02Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T05:28:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXUu4WA",
+   "title": "log(xs, 10) fails with 'not an int' (broadcasting…",
+   "body": "Original title: log-list-base: xs = [1 100]; log(xs, 10) fails with 'not an int' (broadcasting runs before library_words' log(x, base) rewrite, so a list variable with a base isn't broadcast); a list literal works on fix-log-base\n\nFixed in [565555e96](https://github.com/pannous/warp/commit/565555e96c440e1600493ced2e2e28d040f73c14): merge log-base-polish: chore: the doc line of is_broadcast_over back on is_broadcast_over (review of fix-log-base)\n\nFixed in [072cd57c1](https://github.com/pannous/warp/commit/072cd57c153b965bad918ff3266ccaeb9cc5a7a8): test: baseline 5573 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "round-floor-xs": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA4naU",
+  "title": "round(floor(xs)) fails 'not an int' with list…",
+  "updated": "2026-10-15T05:33:42Z",
+  "key": "round-floor-xs",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp 'xs = [1.5 2.5]; round(floor(xs))' → [1 2]",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T04:55:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T05:28:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXU1mag",
+   "title": "round(floor(xs)) fails 'not an int' with list…",
+   "body": "Original title: nested-broadcast-variable: xs = [1.5 2.5]; round(floor(xs)) fails 'not an int' (literal round(floor [1.5 2.5]) works); also ys = log(xs, 3); round(ys): a broadcast of a list variable isn't a list for the outer word / list-variable collection\n\nFixed in [565555e96](https://github.com/pannous/warp/commit/565555e96c440e1600493ced2e2e28d040f73c14): merge log-base-polish: chore: the doc line of is_broadcast_over back on is_broadcast_over (review of fix-log-base)\n\nFixed in [072cd57c1](https://github.com/pannous/warp/commit/072cd57c153b965bad918ff3266ccaeb9cc5a7a8): test: baseline 5573 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "count-sorted": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA402w",
+  "title": "x = \"a b\"; count(sorted(split x)) fails 'not a…",
+  "updated": "2026-10-15T14:49:44Z",
+  "key": "count-sorted",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T07:34:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T14:49:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXVC28w",
+   "title": "x = \"a b\"; count(sorted(split x)) fails 'not a…",
+   "body": "Original title: count-sorted-split: x = \"a b\"; count(sorted(split x)) fails 'not a function' (count(split x) and count(sorted [3 1]) work; three nested words)\n\nFixed in [f3cddebce](https://github.com/pannous/warp/commit/f3cddebce31bcd1d94555626b947d59c7d8c9ae2): test: baseline 5682 passed, 1 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "floor-error": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA47v4",
+  "title": "f := floor; f(2.5) is Error 'undefined function:…",
+  "updated": "2026-10-15T07:34:20Z",
+  "key": "floor-error",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp 'f := floor; f(2.5)'   → 2",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T05:52:28Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T06:58:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXVJFAg",
+   "title": "f := floor; f(2.5) is Error 'undefined function:…",
+   "body": "Original title: define-library-word: f := floor; f(2.5) is Error 'undefined function: f' (f = floor works since floor-says; := of a library word, upper too)\n\nFixed in [6f9abcc17](https://github.com/pannous/warp/commit/6f9abcc170e7ec77bc1a67408398780914693b4a): merge note-dispatch: docs: compile_shaders step 3 done; swizzles decided (S1) (+14 more)\n\nFixed in [d3918a861](https://github.com/pannous/warp/commit/d3918a8619368d7b72ba95508f006fe6dceb7f27): merge fix-floor-assign: fix: f := floor names the library word as f := g names a function (card floor-error) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "signature-int": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5HEQ",
+  "title": "g(x) := x > 2; h(x) := g(x); signature is -> int…",
+  "updated": "2026-10-15T06:58:41Z",
+  "key": "signature-int",
+  "agent": "warp-use-reflection",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T05:44:53Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T06:58:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXVUzeQ",
+   "title": "g(x) := x > 2; h(x) := g(x); signature is -> int…",
+   "body": "Original title: bool-signature-calls: g(x) := x > 2; h(x) := g(x); (function h).signature is (x) -> int though h(3) is yes; same for f(n) := if n == 0 then true else f(n - 1). reflection signature() runs gives_bool in lowering, before note_bool_functions fills context.bool_functions (fixed point over calls)\n\nFixed in [6f9abcc17](https://github.com/pannous/warp/commit/6f9abcc170e7ec77bc1a67408398780914693b4a): merge note-dispatch: docs: compile_shaders step 3 done; swizzles decided (S1) (+14 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "number-number": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5Uck",
+  "title": "x = \"12\"; x as number == 12 (and number(x) == 12…",
+  "updated": "2026-10-15T09:43:09Z",
+  "key": "number-number",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp 'x = \"1.5\"; number(x) == 1.5'   → yes",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T08:10:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T09:42:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXViDdw",
+   "title": "x = \"12\"; x as number == 12 (and number(x) == 12…",
+   "body": "Original title: number-compare-warning: x = \"12\"; x as number == 12 (and number(x) == 12 since number-text) warns 'compares floats exactly' though the number a text spells may be an Int or ratio; warn only for a float, and quote the user's number(x) not the lowered x as number\n\nFixed in [5e6204428](https://github.com/pannous/warp/commit/5e6204428fa763e108cb0d9be8b22cec22769e38): merge tour-firefox-fails: refactor: the Firefox terminate bug's console line is named once, FIREFOX_TERMINATED_PROMISING, for every check that meets it (card tour-firefox-fails) (+1 more)\n\nFixed in [1c2b77455](https://github.com/pannous/warp/commit/1c2b77455b68e469deb79d9d551149ee4fd63199): test: baseline 5640 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "uniscript-commit-wasm": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5UrQ",
+  "title": "commit uniscript_c.wasm/.h at each release",
+  "updated": "2026-10-15T07:54:25Z",
+  "key": "uniscript-commit-wasm",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T06:05:38Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T07:54:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXViOjg",
+   "title": "commit uniscript_c.wasm/.h at each release",
+   "body": "Original title: uniscript: commit uniscript_c.wasm/.h at each release, browsers read them like package files\n\nUser 2026-10-15 chose B (decision uniscript-browser-wasm): the uniscript repo (~/dev/uniscript) commits uniscript_c.wasm and uniscript_c.h at each release (v1.0.8 now, and its release process/notes for later ones), so raw.githubusercontent serves them at the tag; warp's browser path reads them like other package files, and option A's plumbing (playground build.sh libraries download, served packages/<name>.library/) is removed. Then deploy the pannous.com/uniscript page: web/uniscript/build.sh deploy, once it reads that.\n\nFixed in [47cb1eaf1](https://github.com/pannous/warp/commit/47cb1eaf1df67202bd7bacaba0294bf383f2c0ae): merge uniscript-commit-wasm: chore: web/uniscript/uniscript.wasm rebuilt with uniscript 1.0.9 (deployed) (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "labelled-a-argument": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5Ylk",
+  "title": "f(a) := a; f(a: melody([C4], 10ms)) warns 'a…",
+  "updated": "2026-10-15T21:21:06Z",
+  "key": "labelled-a-argument",
+  "agent": "warp-sound",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T19:11:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T21:21:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXVlo8A",
+   "title": "f(a) := a; f(a: melody([C4], 10ms)) warns 'a…",
+   "body": "Original title: named-a-tag: f(a) := a; f(a: melody([C4], 10ms)) warns 'a without href: not reachable by keyboard' — a named argument a: with a call value is read as an HTML <a> tag (f(a: 3) is fine)\n\nFixed in [f5a965d43](https://github.com/pannous/warp/commit/f5a965d43e757512ee6dd5d8da61f93c4cf183b9): test: baseline 5872 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "type-says-symbol": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5ZZ0",
+  "title": "type(f) says symbol, not function",
+  "updated": "2026-10-15T09:25:36Z",
+  "key": "type-says-symbol",
+  "agent": "warp-member-completion",
+  "try": "/Users/me/dev/angles/warp/scratch/warp /Users/me/dev/angles/warp/probes/function_values_tour.warp",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T07:27:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T09:19:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXVmfbg",
+   "title": "type(f) says symbol, not function",
+   "body": "Original title: f = x => x*2; type(f) says symbol, not function: a lambda assigned becomes a definition, so type/is function see no function value (f is function errors 'f needs 1 argument')\n\nFixed in [bf66c70ab](https://github.com/pannous/warp/commit/bf66c70abb97fcf9503c8e163cd5c93de57e0e19): merge type-says-symbol: fix: type(f) of a lambda variable says function, with name and params (card type-says-symbol)\n\nFixed in [c6c5d512d](https://github.com/pannous/warp/commit/c6c5d512d645cd443239b2cd00bbbc63fac43518): test: baseline 5633 passed, 2 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "sin-cos": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5Zqo",
+  "title": "sin and cos are no function values",
+  "updated": "2026-10-15T14:49:55Z",
+  "key": "sin-cos",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T07:12:09Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T14:49:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXVmw3w",
+   "title": "sin and cos are no function values",
+   "body": "Original title: trig-values: sin and cos are no function values: map([0 0], sin) → not a function, f := sin; f(0) and f = function sin → undefined function f (floor, sqrt, abs, upper work; typed_first_arity misses the trig words?)\n\nFixed in [f3cddebce](https://github.com/pannous/warp/commit/f3cddebce31bcd1d94555626b947d59c7d8c9ae2): test: baseline 5682 passed, 1 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "register-fingers": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5eac",
+  "title": "#finger_paint doesn't register fingers on the iPad",
+  "updated": "2026-10-15T07:21:50Z",
+  "key": "register-fingers",
+  "agent": "warp-register-fingers",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T06:19:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T07:21:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXVrFhw",
+   "title": "#finger_paint doesn't register fingers on the iPad",
+   "body": "Original title: finger-touch: #finger_paint doesn't register fingers on the iPad (Safari): touch events not mapped to the pointer; user 2026-10-15\n\nFixed in [4c49ca878](https://github.com/pannous/warp/commit/4c49ca8780a2d5f477e678275a5f66718f07df10): merge register-fingers: docs: fingers on the playground's paintings (card register-fingers) (+6 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "text-list": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5lYY",
+  "title": "f(c: text, x) and f(b: list, x) don't overload",
+  "updated": "2026-10-15T17:18:47Z",
+  "key": "text-list",
+  "agent": "warp-member-completion",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T14:25:31Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T17:18:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXVxoGg",
+   "title": "f(c: text, x) and f(b: list, x) don't overload",
+   "body": "Original title: overload-text-list: f(c: text, x) and f(b: list, x) don't overload — the last wins (f(\"hi\",1) → 'needs a List'); [int] instead says fits no single variant. Blocks save buffer as \"x.raw\" next to save text (lib/file.warp, card save-sound)\n\nFixed in [e77058998](https://github.com/pannous/warp/commit/e77058998eef2f19483b48291e89a60247b3eb85): merge main: fix: the playground drops a Cloudflare login on 403 too, so a token from before Workers Admin was added is replaced by one click (card cf-deploy-access) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "warp-format-strict": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5uAo",
+  "title": "warp format strict: opinionated rewrite mode…",
+  "updated": "2026-10-15T21:21:46Z",
+  "key": "warp-format-strict",
+  "agent": "warp-format",
+  "try": "after the merge: printf 'auto x=1 // one\\nx\\n' > /tmp/b.warp; warp beautify /tmp/b.warp (diff + apply? y/n)",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T20:08:02Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T20:29:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXV6gFQ",
+   "title": "warp format strict: opinionated rewrite mode…",
+   "body": "Original title: warp format strict: opinionated best-practice rewrite mode, preview first\n\nUser 2026-10-15: after the default warp format (= warp lint, card warp-format #1106: unopinionated, layout only), add a second, opinionated ('hardcore') mode that rewrites warp code to best practices. It must have a preview mode first: show the proposed changes (diff), apply nothing, so the user can check every rewrite is tuned to their taste before anything is applied. Every opinionated rule goes to the user through warp-interviewer before it ships. Mode/flag names: ask the user (canonical word + aliases). Starts after warp-format is done; link this card from warp-format's card at that point.\n\nUser 2026-10-15 (to warp-format directly): the opinionated mode is a verb of its own, not only an option of format: `warp beautify <file>`, with canonical and idiomatic as synonyms (names still open, e.g. polish). The hash-comments rewrite (// → #, today `warp format hash-comments`) is its first rule. Options are words, never --flags.\n\nFixed in [dc62f5c30](https://github.com/pannous/warp/commit/dc62f5c3036420c9c5bc5d7a7e21a2058f5d5375): test: beautify_formats_and_rewrites_slash_comments runs beautify yes: scripted beautify only previews now (decision beautify-preview); new preview test\n\nworktree /Users/me/dev/angles/warp.worktrees.noindex/beautify-cli (branches beautify-cli, lint-use, warp-format-strict; tip dc62f5c30 carries all): the Integrator removes it and the branches after the merge; gate failures go to warp-parsing\n\nFixed in [f5a965d43](https://github.com/pannous/warp/commit/f5a965d43e757512ee6dd5d8da61f93c4cf183b9): test: baseline 5872 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYNmVQ",
+    "title": "warp format and lint"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "of-in-chain": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5wCk",
+  "title": "of/in selector chains: length of characters in…",
+  "updated": "2026-10-15T22:11:35Z",
+  "key": "of-in-chain",
+  "agent": "warp-parser",
+  "try": "cd ~ && /Users/me/dev/bin/warp 'length of characters in \"hello\"'",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T15:43:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T18:42:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXV8eHQ",
+   "title": "of/in selector chains: length of characters in…",
+   "body": "Original title: of/in selector chains: length of characters in text, words in text\n\nFound 2026-10-15: 'b of a of x' is right associative already (→ 3). But 'characters in text' alone is undefined, 'length of words in text' traps (wasm cast failure), and 'length of characters in text' → 5 only by accident (check how it parses). User idea: of/in/from as selector prepositions, same precedence, right associative: length of (characters in (text)). 'x in list' as membership test must still work; the selector reading applies when the left side is a plural selector word (characters, words, lines). Design decisions via warp-interviewer.\n\nEnglish check (supervisor + user, 2026-10-15): a selecting 'of' (length/names/part of) nests right in English: length of (names of (people)). The left-attaching counterexamples are fixed names ('Prince of Wales of 1900') and describing 'of' ('picture of the president of great value'); in warp those are identifiers/strings and fields/filters. So right-associative of/in for selectors fits English; (a of b) of c is the explicit left form.\n\nSwap probe 2026-10-15: today 'in' is only the membership test: 'b in a of x' → yes, 'length in words of text' → no, 2 in [1 2 3] → yes. 'b in a in x' → undefined b; 'b of a in x' → no field b. 'chars of text' works, 'characters'/'letters' are undefined (aliases of chars?). 'length of chars of text' → 5, 'length of words of text' → 2. 'length of characters in text' → 5 although both groupings, (length of characters) in text and length of (characters in text), fail: it parses some third way. Also '[1 2 3] of 2' prints 2.[1 2 3].\n\nFixed in [953569c30](https://github.com/pannous/warp/commit/953569c30cae32918ee29a422cb5ba58be738ebb): merge main: docs: decisions: JSON exactness, big ints exact, fractions warn (Interviewer, to present)\n\nFixed in [23d123a26](https://github.com/pannous/warp/commit/23d123a2604e1f896d21f6fd45cef2e74978ff73): merge parser: fix: JSON writing refuses NaN, ∞ and complex numbers wherever they sit (card parse-json); an imported module's function wins over a standard type-module word of the same name (letters of a C module) (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "braceless-calls": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA54Ys",
+  "title": "braceless calls: sin cos 0, max 3 4, -sin 0 fail",
+  "updated": "2026-10-15T17:37:14Z",
+  "key": "braceless-calls",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T07:18:08Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T17:37:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXWDDUg",
+   "title": "braceless calls: sin cos 0, max 3 4, -sin 0 fail",
+   "body": "Supervisor probe 2026-10-15 (installed warp). Fine: sqrt sqrt 16 → 2, f g 3, f f f 1, add 2 add 3 4 → 9, first reverse [1 2 3], print sin 0, not not yes, user-defined square square 3 → 81. Broken:\n- sin cos 0 → Error undefined: sin in `sin 1` (cos is folded to 1 first, then sin is not found)\n- max 3 4 → undefined: max; max 3, 4 → 'max takes at least 2 arguments, got 1' (max(3,4) presumably works)\n- -sin 0 → undefined variable: sin (unary minus before a braceless call)\nBy design (P68, warns): sin 0 + 1 → sin(1), square 3 + 1 → 16.\n\nFixed in [bc4fa01a1](https://github.com/pannous/warp/commit/bc4fa01a135e76a566fa5301404f94dcb0af54cd): test: baseline 5759 passed, 3 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "deploy-tour": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA6Dew",
+  "title": "main deploy 7a009d687 tour-firefox failed only 'a…",
+  "updated": "2026-10-15T09:42:43Z",
+  "key": "deploy-tour",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-15T09:42:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXWM-FQ",
+   "title": "main deploy 7a009d687 tour-firefox failed only 'a…",
+   "body": "Original title: firefox-clipboard-uncaught: main deploy 7a009d687 tour-firefox failed only 'a program reads the clipboard' with 'uncaught exception: undefined' after a dedicated-worker ends — the Firefox terminate bug (as STOP_BUTTON, GPU_JOBS); tolerate it in that check or fix at the source\n\nFixed in [5e6204428](https://github.com/pannous/warp/commit/5e6204428fa763e108cb0d9be8b22cec22769e38): merge tour-firefox-fails: refactor: the Firefox terminate bug's console line is named once, FIREFOX_TERMINATED_PROMISING, for every check that meets it (card tour-firefox-fails) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "browser-server": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA6FbM",
+  "title": "Browser checks dry run on pannous.com over SSH…",
+  "updated": "2026-10-15T08:31:27Z",
+  "key": "browser-server",
+  "agent": "warp-browser-server",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T07:10:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T08:31:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXWOyUA",
+   "title": "Browser checks dry run on pannous.com over SSH…",
+   "body": "Original title: Browser checks dry run on pannous.com over SSH before dispatching the Playground workflow\n\nFixed in [1e60e9388](https://github.com/pannous/warp/commit/1e60e9388ec10a3f0d4506b620e5663bf5fe3be5): merge browser-server: refactor: build.sh pinned fetches the pinned packages for pages.yml's suite and the dry run, which builds tests.wasm without a queue turn (card browser-server) (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "compiling-samples": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA6tbQ",
+  "title": "compiling samples/gpu_visualizer_warp.warp takes…",
+  "updated": "2026-10-16T01:13:06Z",
+  "key": "compiling-samples",
+  "agent": "warp-shaders",
+  "try": "time warp compile --wasm /Users/me/dev/angles/warp/samples/gpu_visualizer_warp.warp",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T22:43:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T00:25:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXWyqcQ",
+   "title": "compiling samples/gpu_visualizer_warp.warp takes…",
+   "body": "Original title: shader-start: compiling samples/gpu_visualizer_warp.warp takes 1.2 s CPU in release (5 s in debug) against 0.6 s for gpu_visualizer.warp; 43% in analyse_user_functions (refine_return_kinds/settled_return_kind, function_body_scope→collect_variables) — notes/performance.md, probes/perf/shader_start\n\nFixed in [a5f59dfc1](https://github.com/pannous/warp/commit/a5f59dfc13d12523a47975c9d725d48ac8b4542e): test: baseline 5924 passed, 0 failed\n\nFixed in [ffbdc8c7d](https://github.com/pannous/warp/commit/ffbdc8c7d2a75da4ab035bd43d08f1d7644c1bd6): merge compiling-samples: refactor: scopes share the user functions' kinds and closure targets (Rc) instead of copying them per function body and per collect_variables round; uses_sound reads `use sound` before walking the calls: compiling samples/gpu_visualizer_warp.warp takes ~0.77 s CPU instead of ~0.87 (card compiling-samples)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "cache-compiled": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA6u-I",
+  "title": "cache the compiled shader so…",
+  "updated": "2026-10-15T08:22:50Z",
+  "key": "cache-compiled",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-15T08:22:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXWz9SQ",
+   "title": "cache the compiled shader so…",
+   "body": "Original title: shader-cache: cache the compiled shader so samples/gpu_visualizer_warp.warp starts fast: key the warp→WGSL result (and the GPU pipeline) by the source hash, reuse it across runs, native and playground (user 2026-10-15)\n\nduplicate of cache-compiled-shader (filed by warp-shaders); work there\n\nFixed in [43f250f78](https://github.com/pannous/warp/commit/43f250f78c9f3318a1910e47c261f5af71babd51): docs: hosting: the Cloudflare OAuth client 'warp hosting' is public and verified; demo program deployed at warp-oauth-demo.pannous.workers.dev\n\nclosed as duplicate, not fixed: the commit named on Done is unrelated",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "cache-compiled-shader": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA6vbo",
+  "title": "cache the compiled shader of paint(f, …) so…",
+  "updated": "2026-10-15T23:36:06Z",
+  "key": "cache-compiled-shader",
+  "agent": "warp-shaders",
+  "try": "warp /Users/me/dev/angles/warp/samples/gpu_visualizer_warp.warp twice: the second run starts without compiling",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T10:25:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T18:42:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXW0Wxw",
+   "title": "cache the compiled shader of paint(f, …) so…",
+   "body": "Original title: shader-cache: cache the compiled shader (or the compiled program) of paint(f, …) so samples/gpu_visualizer_warp.warp starts fast; see card compiling-samples and notes/performance.md\n\nFixed in [953569c30](https://github.com/pannous/warp/commit/953569c30cae32918ee29a422cb5ba58be738ebb): merge main: docs: decisions: JSON exactness, big ints exact, fractions warn (Interviewer, to present)\n\nFixed in [d8f0344e4](https://github.com/pannous/warp/commit/d8f0344e4b84fc231f594103e34c8f1bd09b03da): merge program-cache: fix: program cache: every folder a module lookup consults goes through looks_in, also below a used module's folder (lib/x.warp using lib/include/y.warp was keyed without lib/include, so a file added there left a stale program); folders that do not exist yet compare by their absolute path (reviewer on 83d700133) (+4 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "open-mozart": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA60hM",
+  "title": "cannot open mozart.mp3 in browser playground",
+  "updated": "2026-10-15T08:31:22Z",
+  "key": "open-mozart",
+  "agent": "warp-sound",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T08:06:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T08:31:22Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLYWg0",
+   "title": "cannot open mozart.mp3 in browser playground",
+   "body": "Original title: cannot open mozart.mp3  in the browser playground, can't we provide that song? Otherwise upload to pannous.com.\n\nFixed in [1e60e9388](https://github.com/pannous/warp/commit/1e60e9388ec10a3f0d4506b620e5663bf5fe3be5): merge browser-server: refactor: build.sh pinned fetches the pinned packages for pages.yml's suite and the dry run, which builds tests.wasm without a queue turn (card browser-server) (+3 more)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "spectrum-song": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA7AUw",
+  "title": "spectrum(\"song.wav\", seconds, bands) and…",
+  "updated": "2026-10-15T19:14:28Z",
+  "key": "spectrum-song",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-15T19:14:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXXD2cQ",
+   "title": "spectrum(\"song.wav\", seconds, bands) and…",
+   "body": "Original title: playground-file-spectrum: spectrum(\"song.wav\", seconds, bands) and sound_seconds in the browser host (host-sound.js has play_file only), so samples/gpu_visualizer_warp.warp runs in the playground with a WAV; the native one is src/sound/spectrum.rs (decision sound-dsp: DSP in Rust, compiled into warp.wasm)\n\nAlready built by 762a2d5b2 (one spectrum DSP in Rust, warp.wasm web_spectrum; host-sound.js file_spectrum and file_seconds; gpu_visualizer_warp plays mozart.mp3 in the playground) (warp-sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "tour-firefox-fails": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA7JEA",
+  "title": "tour-firefox fails 'uncaught exception: undefined'",
+  "updated": "2026-10-15T09:42:36Z",
+  "key": "tour-firefox-fails",
+  "agent": "warp-browser-server",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T08:29:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T09:42:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXXLZDw",
+   "title": "tour-firefox fails 'uncaught exception: undefined'",
+   "body": "Original title: tour-firefox on CI: '(a program reads the clipboard)' fails with 'uncaught exception: undefined' after a worker restart (runs 38704647893 browser-server, 38704633896 open-mozart, both 08:17 on 2026-10-15); the pannous.com dry run passes it (its Firefox refuses the clipboard, so the read is skipped)\n\nFixed in [5e6204428](https://github.com/pannous/warp/commit/5e6204428fa763e108cb0d9be8b22cec22769e38): merge tour-firefox-fails: refactor: the Firefox terminate bug's console line is named once, FIREFOX_TERMINATED_PROMISING, for every check that meets it (card tour-firefox-fails) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "type-function": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA7OqU",
+  "title": "type() of a function depends on how it is written",
+  "updated": "2026-10-15T17:18:58Z",
+  "key": "type-function",
+  "agent": "warp-member-completion",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T14:04:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T17:18:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXXPjzA",
+   "title": "type() of a function depends on how it is written",
+   "body": "Original title: type() of a function depends on how it is written: type(f) of f = x => x*2 or def f(x) says 'function: (x) -> int', but type(x => x*2), type(fs#1), type(m.f), a returned lambda and a parameter all say plain 'function' (and .name/.params are missing there). Function values should carry their signature at run time, so one answer for one value (reviewer, type-says-symbol)\n\nFixed in [e77058998](https://github.com/pannous/warp/commit/e77058998eef2f19483b48291e89a60247b3eb85): merge main: fix: the playground drops a Cloudflare login on 403 too, so a token from before Workers Admin was added is replaced by one click (card cf-deploy-access) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "save-painting": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA7fuM",
+  "title": "save \"painting.png\" Snapshot the current frame or…",
+  "updated": "2026-10-15T21:21:03Z",
+  "key": "save-painting",
+  "agent": "warp-draw",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/samples/finger_paint.warp — paint, press S: painting.png lands in the current folder (in the playground, finger_paint downloads it)",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T15:43:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T21:20:58Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLYaxA",
+   "title": "save \"painting.png\" Snapshot the current frame or…",
+   "body": "Original title: save \"painting.png\" Snapshot the current frame or canvas with automatic download in browsers.\n\nFixed in [f5a965d43](https://github.com/pannous/warp/commit/f5a965d43e757512ee6dd5d8da61f93c4cf183b9): test: baseline 5872 passed, 0 failed\n\nFixed in [173b16dd8](https://github.com/pannous/warp/commit/173b16dd839b8b534ff5316645d00910b7fecea5): merge draw: fix(test): the diagonals test is native-only, as warp-runtime's system_values (+5 more)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "template-positions": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA7f0I",
+  "title": "Errors inside expanded library templates report…",
+  "updated": "2026-10-15T19:35:00Z",
+  "key": "template-positions",
+  "agent": "warp-fixer",
+  "try": "scratch/warp 'sum 1' (after the merge) → not a list at 1:5",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T14:49:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T15:30:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXXdAJA",
+   "title": "Errors inside expanded library templates report…",
+   "body": "Original title: Errors inside expanded library templates report the template's column, not the call's: sum 1 → 'not a list at 1:78', an iteration word's error at 1:779 (library_words.rs expanded() parses the template with its own positions; lambdas.rs ITERATIONS likewise). Fix: give the parsed template the call's position (fixer, from review of braceless-calls)\n\nFixed in [fb6c50476](https://github.com/pannous/warp/commit/fb6c50476abf940b893e2c636d448b26e866cac5): docs: reviewer gives improvements to the worker in parallel with the gate, approves and forwards nothing; only a veto reaches the Integrator (user 2026-10-15)\n\nFixed in [96244513f](https://github.com/pannous/warp/commit/96244513f9bf64ff93369a8856cf024dc76882e0): merge main: chore: notes/sound.md shows tone(330Hz, 0.1s) (tone takes no for: label) and the renamed samples/sound_kick_samples.warp (card melody-g4)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "use-sound-def": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA7n_4",
+  "title": "use sound; def play(Sample) overwrite existing…",
+  "updated": "2026-10-15T21:20:43Z",
+  "key": "use-sound-def",
+  "agent": "warp-sound",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T17:36:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T21:20:43Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLYbmE",
+   "title": "use sound; def play(Sample) overwrite existing…",
+   "body": "Original title: use sound;  def play(Sample):=print \"Don't overwrite existing module functions without warning\"\n\nFixed in [f5a965d43](https://github.com/pannous/warp/commit/f5a965d43e757512ee6dd5d8da61f93c4cf183b9): test: baseline 5872 passed, 0 failed",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "map-library-first": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA7qwU",
+  "title": "map count xs fails 'not a function'",
+  "updated": "2026-10-15T17:37:22Z",
+  "key": "map-library-first",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp 'map floor [1.5 2.5]' → [1 2] (after the merge)",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T14:10:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T14:24:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXXl8Lg",
+   "title": "map count xs fails 'not a function'",
+   "body": "Original title: map square xs, map reverse xs, map count xs: an iteration word with a library word (no user function) first fails 'not a function' (lambdas.rs iteration_call swaps only is_function_value, which excludes library words); map(xs, reverse) works (fixer, found in count-sorted)\n\nFixed in [1bcfcd986](https://github.com/pannous/warp/commit/1bcfcd9860028c1e581087607f2fad6fa164f7a8): fix: a library word of one value before an iteration's list is its function, as a defined one is: map floor xs, map reverse xs, map count xs, map sorted xs (library_words::is_one_value_function; cards map-library-first, map-library-word)\n\nFixed in [bc4fa01a1](https://github.com/pannous/warp/commit/bc4fa01a135e76a566fa5301404f94dcb0af54cd): test: baseline 5759 passed, 3 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv-Ng",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "labels-calls": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA7sUc",
+  "title": "Labels in calls always take a colon",
+  "updated": "2026-10-15T17:31:10Z",
+  "key": "labels-calls",
+  "agent": "warp-sound",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T09:03:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T17:19:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXXnVgQ",
+   "title": "Labels in calls always take a colon",
+   "body": "Original title: Labels in calls always take a colon (user 2026-10-15): play C4 for: 1s, save file in: folder, move x from: 1 to: 5, save sound as: \"x.wav\"; universal for every preposition and as (with/from/into/by gain meanings soon). Bare preposition labels go; preposition_calls.rs drops the callee-declares-it guess and the variables set; tests, lib, samples and docs move to the colon form\n\nFixed in [e77058998](https://github.com/pannous/warp/commit/e77058998eef2f19483b48291e89a60247b3eb85): merge main: fix: the playground drops a Cloudflare login on 403 too, so a token from before Workers Admin was added is replaced by one click (card cf-deploy-access) (+1 more)\n\nFixed in [fe8151f7a](https://github.com/pannous/warp/commit/fe8151f7a8070d93c7a93263c8f7c0f046ba8c22): fix: a bare label's error offers its colon like the warning does (move 1 from 10 → from: 10), one message for both (reviewer nit, labels-calls)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "print-function": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA710g",
+  "title": "print as a function value: [1 2].each(print)…",
+  "updated": "2026-10-15T18:42:32Z",
+  "key": "print-function",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T10:20:27Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-15T18:42:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXXwI0w",
+   "title": "print as a function value: [1 2].each(print)…",
+   "body": "Original title: print as a function value: [1 2].each(print), each([1 2], print), each print on: xs all fail 'not a function'; function print gives the data 'print 3' (host words are no function values yet, unlike library words)\n\nReleased 2026-10-15 by warp-member-completion: done: bounce fixed (type words stay types outside an iteration: type Name = string), origin/main merged; left: land it (sent to warp-integrator), then todo done; branch: print-function 88a1831ff50d1deff8a3435881721545d3d6cb38\n\nFixed in [953569c30](https://github.com/pannous/warp/commit/953569c30cae32918ee29a422cb5ba58be738ebb): merge main: docs: decisions: JSON exactness, big ints exact, fractions warn (Interviewer, to present)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "suffix-after-call": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA72xM",
+  "title": "min sorted xs / max sorted xs read the suffix…",
+  "updated": "2026-10-15T11:40:46Z",
+  "key": "suffix-after-call",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp 'xs=[3 1 2]; max sorted xs' → 3 (after the merge)",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-15T11:40:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXXxHVg",
+   "title": "min sorted xs / max sorted xs read the suffix…",
+   "body": "Original title: min sorted xs / max sorted xs read the suffix form 'min sorted' as sort(min) ('(sort min) xs' → 'not a list'), on main too; min(sorted xs) works. The past-form suffix reading should not apply when the word before it is a call taking the value (fixer, found in count-sorted)\n\nFixed in [a6bda3b8f](https://github.com/pannous/warp/commit/a6bda3b8fee01039e7bd0dcc76c725f1ef97ef35): fix: a library word where the program's function calls its parameter stays the function (twice(upper, \"hi\")), one is_value_call with map's first position (review of count-sorted)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "create-little": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA8JUY",
+  "title": "Create a little extension to our shader…",
+  "updated": "2026-10-15T23:36:02Z",
+  "key": "create-little",
+  "agent": "warp-shaders",
+  "try": "warp /Users/me/dev/angles/warp/samples/twigl.warp",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T15:44:16Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T19:35:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXYC3sA",
+   "title": "Create a little extension to our shader…",
+   "body": "Original title: Create a little extension to our shader mechanisms to run this demo.  float i,e,R,s,k,z;vec3 q,p,d=.5-FC.rgb/r.y;for(q--;i++<1e2;i>85.?d/=-d,o+=(cos(vec4(1,3,5,0)+k)-k)*e*.1:o){s=3.;q+=d*e*R*.2-4e-5;p=vec3(log(R=length(q))-t,acos(q.z/R)-.5,atan(q.x,q.y)+t*.5);for(e=--p.y;s<4e3;s*=3.)e+=(z=sin(dot(p/p,exp(cos(p*s)+1.))))/s,k+=z/70.;}  Ideally, written in the Warp library, but maybe with some help of the Harness.\n\nFixed in [96244513f](https://github.com/pannous/warp/commit/96244513f9bf64ff93369a8856cf024dc76882e0): merge main: chore: notes/sound.md shows tone(330Hz, 0.1s) (tone takes no for: label) and the renamed samples/sound_kick_samples.warp (card melody-g4)\n\nFixed in [3e2eac6c0](https://github.com/pannous/warp/commit/3e2eac6c07a44e58ad184051916f14b669c6e906): merge twigl: refactor: twigl review: glsl_shader(glsl, color) is the general GLSL wrapper, twigl and the new shadertoy(code) thin calls of it, twigl's helper texts local; naga moves to crates/warp-glsl, in the browser glsl.wasm loaded at the first translation (naga in warp.wasm was +705 KB, +254 KB gzipped; probes/twigl/wasm_size.sh) (+2 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwKTg",
+    "title": "samples and demo programs"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "lint-use": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA8RbY",
+  "title": "warp lint \"use script; ls\" should lint the script",
+  "updated": "2026-10-15T20:07:56Z",
+  "key": "lint-use",
+  "agent": "warp-format",
+  "try": "after the merge: warp lint 'cnt=1+2 // three'",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T19:52:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T20:07:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXYLCqQ",
+   "title": "warp lint \"use script; ls\" should lint the script",
+   "body": "Original title: warp lint \"use script; ls\"   should lend the script.\n\nFixed in [2893c92e9](https://github.com/pannous/warp/commit/2893c92e9d8d580456956fad9e2afec4e3c66dc7): feature(minor): warp lint/format/beautify of code given instead of files: hints as code:<line>, then the formatted text (card lint-use)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYNmVQ",
+    "title": "warp format and lint"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "map-library-word": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA8ZRU",
+  "title": "reverse is no function value",
+  "updated": "2026-10-15T17:37:18Z",
+  "key": "map-library-word",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp 'map floor [1.5 2.5]' → [1 2] (after the merge)",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T14:10:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T14:24:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXYTBWQ",
+   "title": "reverse is no function value",
+   "body": "Original title: reverse-function: reverse (and other untyped library words of one value) is no function value: map(reverse, [[1 2] [3 4]]) / map reverse [[1 2] [3 4]] say 'map needs a function', while floor and sin are (typed signature, fix-sin-cos-only one_value_words). One rule: every library word of one value is a function value.\n\nCorrection (reviewer): map([[1 2]], reverse) and f := reverse work on main. What fails is the braceless function-first form with ANY library word: map floor [1.5 2.5], map reverse [[1 2] [3 4]] -> 'map needs a function', while map square xs works for a defined square. One rule: a library word of one value after map/filter is the function, as a defined one is.\n\nFixed in [1bcfcd986](https://github.com/pannous/warp/commit/1bcfcd9860028c1e581087607f2fad6fa164f7a8): fix: a library word of one value before an iteration's list is its function, as a defined one is: map floor xs, map reverse xs, map count xs, map sorted xs (library_words::is_one_value_function; cards map-library-first, map-library-word)\n\nFixed in [bc4fa01a1](https://github.com/pannous/warp/commit/bc4fa01a135e76a566fa5301404f94dcb0af54cd): test: baseline 5759 passed, 3 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXVbL2w",
+    "title": "builtin words as function values"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "cross-module-overload": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA8ZmQ",
+  "title": "cross-module overload: sort ./names.txt beside sort [3 1 2]",
+  "updated": "2026-10-15T17:31:23Z",
+  "key": "cross-module-overload",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T11:27:45Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-15T17:31:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXYTS8Q",
+   "title": "cross-module overload: sort ./names.txt beside sort [3 1 2]",
+   "body": "Original title: cross-module-overload: a module's definition no longer shadows a same-named word of another module; calls dispatch on the argument type, so under use script 'sort ./names.txt' sorts the file's lines while 'sort [3 1 2]' sorts the list (also unique, find, size). Path literals likely need their own type (a path/file kind) to dispatch on. Interim names sort_lines, unique_lines, find_files, file_size stay as aliases (user 2026-10-15, card unix-words; related: overload-text-list)\n\nFixed in [e77058998](https://github.com/pannous/warp/commit/e77058998eef2f19483b48291e89a60247b3eb85): merge main: fix: the playground drops a Cloudflare login on 403 too, so a token from before Workers Admin was added is replaced by one click (card cf-deploy-access) (+1 more)\n\nReleased 2026-10-15 by its agent: done: sort/unique/find/size on ./paths and lists, ls ./, fallback dispatcher takes any, reviewer approved; left: merge of 27717b1ac, then todo done; wiki script.md already pushed; branch: cross-module-overload",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv-Ng",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-17"
+ },
+ "melody-inside": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA8aIc",
+  "title": "melody inside go { } without use sound is…",
+  "updated": "2026-10-15T19:04:57Z",
+  "key": "melody-inside",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-15T19:04:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXYTwzg",
+   "title": "melody inside go { } without use sound is…",
+   "body": "Original title: melody inside go { } without use sound is undefined: probes/play_tone/{music,synth,voices}.warp fail with 'melody is in the standard module sound' although play/melody need no use sound elsewhere\n\nObsolete: melody, tone etc. need use sound by decision bizarre-global (P171, 2026-10-11); probes/play_tone/*.warp say use sound since 491d3c939 and run (music.warp only lacks ./mozart.mp3) (warp-sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
    "subIssuesSummary": {
     "total": 0,
     "completed": 0
