@@ -211,6 +211,8 @@ As an operand the call stays inside it: `1 + count xs` is `1 + (count xs)`.
 Warp: `x=1;f(x):=x*2;f(5)+x` → `11`, the parameter shadows, the outer `x` is untouched. (`test_parameter_shadows_outer_variable`)
 A local variable or parameter named like a library word hides it only in its own function:
 `f() := { words = ["a" "b"]; words#1 }` gives "a", while `words("a b")` elsewhere still splits the text.
+A local named like a type word hides the type too: after `symbol = "+"`, `x is symbol` compares with the text "+" instead of
+testing the type. Binding a local to a type word will warn, with the hint "name it e.g. op" (card binding-local).
 
 ### "0" is falsy
 **PHP, Perl**: `if ("0")` → *false*  
