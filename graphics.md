@@ -30,8 +30,8 @@ A bare `width` or `height` is `canvas.width` (with a hint naming the three); a v
 ## Pixels and shaders
 
 `paint(pixels, width, height)` shows a list of 0xAARRGGBB numbers. `paint(shader)` renders a WGSL shader to them,
-with the program's `width` and `height` (else the view's size); `$time`, `$mouse`, `$mouse_down` and `$frame` are
-there, any other `$name` reads warp's value of that name, and `$mouse.x` is the pointer's x (`$mouse_x` works too, with a hint), and `$previous(at)` is the color the shader left at that pixel the frame before (samples/graphics/shader_trails.warp):
+with the program's `width` and `height` (else the view's size); `$time`, `$mouse`, `$mouse_down`, `$mouse_wheel` (the
+wheel steps turned, up adding; `$wheel` works too) and `$frame` are there, any other `$name` reads warp's value of that name, and `$mouse.x` is the pointer's x (`$mouse_x` works too, with a hint), and `$previous(at)` is the color the shader left at that pixel the frame before (samples/graphics/shader_trails.warp):
 
 ```wgsl
 let kept = max($previous(at.xy).rgb - vec3f(0.01), vec3f(0.0));
@@ -48,7 +48,8 @@ Error("paint: expected `{`, found \":\" at 7:22")
 
 ## Input and frames
 
-`on frame { … }` runs each frame while the window shows. `mouse_x`, `mouse_y`, `mouse_down` are the pointer;
+`on frame { … }` runs each frame while the window shows. `mouse_x`, `mouse_y`, `mouse_down` are the pointer,
+`mouse_wheel` the wheel steps turned over the window since the start (samples/gpu/ringed_planet.warp zooms with it);
 `key_down` says whether a key is held, `held_key` names it (`held_key == LEFT`); with several held, each compares
 true, so `held_key == LEFT` and `held_key == UP` together steer diagonally (samples/events/arrow_keys.warp), and `held_key`
 alone names the last pressed. `on key { … }` and `on click { … }` hear presses,
