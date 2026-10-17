@@ -196,6 +196,18 @@ match data(g(y, y)) { data($f($x, $x)) => "twice"; _ => "no" }  // twice
 
 With `replace`, holes rewrite code: `code replace data($a * 1) with a` turns `n * 1 + k * 1` into `n + k`.
 
+Outside a pattern, `data(…)` with holes is a template: `$a` splices the code bound to `a`, `$(expr)` splices a computed
+value, and `$xs...` takes, then splices, the remaining items. Holes match in arm keys and right of `is` or `==`:
+
+```warp
+swap(c) := match c { data($a - $b) => data($b - $a); _ => c }
+swap(data(x - 1))                                               // data(1 - x)
+drop_first(c) := match c { data($f($first, $rest...)) => data($f($rest...)); _ => c }
+drop_first(data(g(1, 2, 3)))                                    // data(g(2, 3))
+field = data(width)
+data(m.pop($(text(field))))                                     // data(m.pop("width"))
+```
+
 ## In parameters
 
 A parameter can be a pattern; its names take the parts of the argument:
