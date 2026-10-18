@@ -70,6 +70,15 @@ friends{peter created:now}     // friends{peter created:now}
 friends{peter created:now!}    // the time the run reads it
 ```
 
+Inside the block of a tag, `name = value` is the entry `name: value`, as HTML writes its attributes:
+
+```warp
+cat{ x = 1 "t" }; cat.x        // 1
+a{ href = "/about" "About" }   // <a href="/about">About</a>
+```
+
+A block that also holds a statement stays code: `kill{ hp = 0; print hp }` runs.
+
 ## Significant colon
 
 There is a subtle difference between  
