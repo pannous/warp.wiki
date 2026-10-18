@@ -67457,5 +67457,212 @@
    "type": "Issue"
   },
   "left_board": "2026-10-18"
+ },
+ "gate-skip": {
+  "branch": "gate-skip",
+  "tip": "60638eb9c7e9f653ff641d4e4e93551d3847cc0b",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBXC2Y",
+  "title": "gate: skip cargo fix + clippy when every card's…",
+  "updated": "2026-10-16T23:22:59Z",
+  "key": "gate-skip",
+  "agent": "warp-performance-tester",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T21:43:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T23:22:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXypz6g",
+   "title": "gate: skip cargo fix + clippy when every card's…",
+   "body": "Original title: gate-step-zero: gate: skip cargo fix + clippy when every card's note says clippy+wasm32 ok, or run them parallel to the test build; when a test binary crashes, the test.sh log names the test that crashed it (one-dispatch: 22 failures without panic text)\n\nAdded by warp-supervisor with `todo add`.\n\nReady 2026-10-16: branch: gate-skip, tip: 60638eb9c\nCommit [60638eb9c](https://github.com/pannous/warp/commit/60638eb9c7e9f653ff641d4e4e93551d3847cc0b): chore: full suite: a test binary that crashed or was killed reruns its unfinished and failed tests in JSON, naming their panics and the tests running at a second crash; the full run's time limit per test binary is 1800 s (the queue's 600 s killed the one-dispatch gate under load) (card gate-skip)\n\nFixed in [d50f4aad6](https://github.com/pannous/warp/commit/d50f4aad6094780f838d8dd5e85f2c138567effe): merge gate-skip: chore: full suite: a test binary that crashed or was killed reruns its unfinished and failed tests in JSON, naming their panics and the tests running at a second crash; the full run's time limit per test binary is 1800 s (the queue's 600 s killed the one-dispatch gate under load) (card gate-skip)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwS6w",
+    "title": "agent tooling, gate and CLI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "crash-2": {
+  "branch": "crash-2-version",
+  "tip": "5695062a45f47975ec1900b19ab7cd683559da87",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBXG-U",
+  "title": "crash in…",
+  "updated": "2026-10-16T23:42:45Z",
+  "key": "crash-2",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T21:48:28Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T23:42:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXyt4Lw",
+   "title": "crash in…",
+   "body": "Original title: crash in unwrap<warp::lowering::data::versions::Version>: called `Option::unwrap()` on a `None` value\n\nFiled by warp's panic hook (src/diagnostics/crash_card.rs).\n\nFingerprint: `unwrap<warp::lowering::data::versions::Version> called `Option::unwrap()` on a `None` value`\nBuild: `/Users/me/dev/angles/warp.worktrees.noindex/one-dispatch-typed` on branch `one-dispatch-uniform`\n\n`scratch/warpg lower \tif disc < 0 { return - 1.0 }\n\treturn (-b - sqrt(disc)) / (2.0 * a)\n}\n\n# Scene setup\nglobal spheres = [\n\tSphere { center: vec(0, 0, 5), radius: 1.0, color: vec(1, 0, 0) }\n\tSphere { center: vec(2, 0, 6), radius: 1.0, color: vec(0, 1, 0) }\n\tSphere { center: vec(-2, 0, 6), radius: 1.0, color: vec(0, 0, 1) }\n\tSphere { center: vec(0, -101, 5), radius: 100, color: vec(0.5, 0.5, 0.5) }\n]\nglobal light = normalize(vec(1, 1, -1))\n\ndef trace(ray) {\n\tclosest = 1e10 as float # 1e10 alone is an exact number, which cannot later hold a float\n\thit_sphere = None\n\tfor sphere in spheres {\n\t\tt = intersect(ray, sphere)\n\t\tif t > 0 and t < closest {\n\t\t\tclosest = t\n\t\t\thit_sphere = sphere\n\t\t}\n\t}\n\tif hit_sphere == None { return vec(0.2, 0.3, 0.5) }  # sky\n\n\thit_point = add(ray.origin, mul(ray.direction, closest))\n\tnormal = normalize(sub(hit_point, hit_sphere.center))\n\tintensity = max(0, dot(normal, light))\n\treturn mul(hit_sphere.color, 0.2 + 0.8 * intensity)\n}\n\n# Render\nwidth = 80\nheight = 40\nshades = 0 # the sum of all shade levels: a checksum of the picture\nfor y in 0..height {\n\tline = \"\"\n\tfor x in 0..width {\n\t\tu = (x - width / 2) / width * 2\n\t\tv = (height / 2 - y) / height\n\t\tray = Ray { origin: vec(0, 0, 0), direction: normalize(vec(u, v, 1)) }\n\t\tcolor = trace(ray)\n\t\tbrightness = (color.x + color.y + color.z) / 3\n\t\tchars = \" .:-=+*#%@\"\n\t\tshade = int(brightness * 9)\n\t\tshades = shades + shade\n\t\tline = line + chars[shade]\n\t}\n\tprint line\n}\nshades\n`\n\n```\ncalled `Option::unwrap()` on a `None` value\n```\n\n```\n   0: std::backtrace_rs::backtrace::libunwind::trace\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/libunwind.rs:117:9\n   1: std::backtrace_rs::backtrace::trace_unsynchronized::<<std::backtrace::Backtrace>::create::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/../../backtrace/src/backtrace/mod.rs:66:14\n   2: <std::backtrace::Backtrace>::create\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/backtrace.rs:331:13\n   3: file_card\n             at ./src/errors/crash_card.rs:47:3\n   4: {closure#0}\n             at ./src/errors/crash_card.rs:34:3\n   5: call<(&std::panic::PanicHookInfo), (dyn core::ops::function::Fn<(&std::panic::PanicHookInfo), Output=()> + core::marker::Send + core::marker::Sync), alloc::alloc::Global>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2254:9\n   6: {closure#0}\n             at ./src/main.rs:122:3\n   7: <alloc::boxed::Box<dyn for<'a, 'b> core::ops::function::Fn<(&'a std::panic::PanicHookInfo<'b>,), Output = ()> + core::marker::Send + core::marker::Sync> as core::ops::function::Fn<(&std::panic::PanicHookInfo,)>>::call\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/alloc/src/boxed.rs:2254:9\n   8: std::panicking::panic_with_hook\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:833:13\n   9: std::panicking::panic_handler::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:691:13\n  10: std::sys::backtrace::__rust_end_short_backtrace::<std::panicking::panic_handler::{closure#0}, !>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/sys/backtrace.rs:182:18\n  11: __rustc::rust_begin_unwind\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:689:5\n  12: core::panicking::panic_fmt\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/panicking.rs:80:14\n  13: core::panicking::panic\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/panicking.rs:150:5\n  14: core::option::unwrap_failed\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/option.rs:2251:5\n  15: unwrap<warp::lowering::data::versions::Version>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs:1016:21\n  16: lower_versions\n             at ./src/lowering/data/versions.rs:160:64\n  17: call_mut<fn(warp::node::Node) -> warp::node::Node, (warp::node::Node)>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:166:5\n  18: children_rewritten<fn(warp::node::Node) -> warp::node::Node>\n             at ./src/node/mod.rs:1060:15\n  19: lower_versions\n             at ./src/lowering/data/versions.rs:161:12\n  20: call_mut<fn(warp::node::Node) -> warp::node::Node, (warp::node::Node)>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:166:5\n  21: {closure#0}<warp::node::Node, warp::node::Node, alloc::vec::in_place_drop::InPlaceDrop<warp::node::Node>, core::result::Result<alloc::vec::in_place_drop::InPlaceDrop<warp::node::Node>, !>, fn(warp::node::Node) -> warp::node::Node, alloc::vec::in_place_collect::write_in_place_with_drop::{closure_env#0}<warp::node::Node>>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/iter/adapters/map.rs:95:28\n  22: try_fold<warp::node::Node, alloc::alloc::Global, alloc::vec::in_place_drop::InPlaceDrop<warp::node::Node>, core::iter::adapters::map::map_try_fold::{closure_env#0}<warp::node::Node, warp::node::Node, alloc::vec::in_place_drop::InPlaceDrop<warp::node::Node>, core::result::Result<alloc::vec::in_place_drop::InPlaceDrop<warp::node::Node>, !>, fn(warp::node::Node) -> warp::node::Node, alloc::vec::in_place_collect::write_in_place_with_drop::{closure_env#0}<warp::node::Node>>, core::result::Result<alloc::vec::in_place_drop::InPlaceDrop<warp::node::Node>, !>>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/vec/into_iter.rs:356:25\n  23: try_fold<warp::node::Node, alloc::vec::into_iter::IntoIter<warp::node::Node, alloc::alloc::Global>, fn(warp::node::Node) -> warp::node::Node, alloc::vec::in_place_drop::InPlaceDrop<warp::node::Node>, alloc::vec::in_place_collect::write_in_place_with_drop::{closure_env#0}<warp::node::Node>, core::result::Result<alloc::vec::in_place_drop::InPlaceDrop<warp::node::Node>, !>>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/iter/adapters/map.rs:121:19\n  24: collect_in_place<warp::node::Node, core::iter::adapters::map::Map<alloc::vec::into_iter::IntoIter<warp::node::Node, alloc::alloc::Global>, fn(warp::node::Node) -> warp::node::Node>>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/vec/in_place_collect.rs:378:18\n  25: from_iter_in_place<core::iter::adapters::map::Map<alloc::vec::into_iter::IntoIter<warp::node::Node, alloc::alloc::Global>, fn(warp::node::Node) -> warp::node::Node>, warp::node::Node>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/vec/in_place_collect.rs:269:9\n  26: from_iter<warp::node::Node, core::iter::adapters::map::Map<alloc::vec::into_iter::IntoIter<warp::node::Node, alloc::alloc::Global>, fn(warp::node::Node) -> warp::node::Node>>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/vec/in_place_collect.rs:245:9\n  27: from_iter<warp::node::Node, core::iter::adapters::map::Map<alloc::vec::into_iter::IntoIter<warp::node::Node, alloc::alloc::Global>, fn(warp::node::Node) -> warp::node::Node>>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3884:9\n  28: collect<core::iter::adapters::map::Map<alloc::vec::into_iter::IntoIter<warp::node::Node, alloc::alloc::Global>, fn(warp::node::Node) -> warp::node::Node>, alloc::vec::Vec<warp::node::Node, alloc::alloc::Global>>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:2080:9\n  29: children_rewritten<fn(warp::node::Node) -> warp::node::Node>\n             at ./src/node/mod.rs:1064:46\n  30: lower_versions\n             at ./src/lowering/data/versions.rs:161:12\n  31: {closure#0}\n             at ./src/pipeline.rs:416:40\n  32: fold<fn(warp::node::Node) -> warp::node::Node, warp::node::Node, warp::pipeline::run_passes::{closure_env#0}>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:279:27\n  33: run_passes\n             at ./src/pipeline.rs:416:16\n  34: {closure#0}\n             at ./src/pipeline.rs:448:59\n  35: fold<&[fn(warp::node::Node) -> warp::node::Node], warp::node::Node, warp::pipeline::lower_with_sealed_quotes::{closure_env#0}>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:279:27\n  36: lower_with_sealed_quotes\n             at ./src/pipeline.rs:448:34\n  37: {closure#0}\n             at ./src/pipeline.rs:423:51\n  38: scoped<usize, core::result::Result<warp::node::Node, warp::node::Node>, warp::pipeline::lower_for_emission::{closure_env#0}>\n             at ./src/compiler/compile_context.rs:153:2\n  39: numbering_fresh_names<core::result::Result<warp::node::Node, warp::node::Node>, warp::pipeline::lower_for_emission::{closure_env#0}>\n             at ./src/lowering/nodes.rs:313:2\n  40: lower_for_emission\n             at ./src/pipeline.rs:423:2\n  41: call_once<fn(warp::node::Node) -> core::result::Result<warp::node::Node, warp::node::Node>, (warp::node::Node)>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5\n  42: {closure#0}<core::result::Result<warp::node::Node, warp::node::Node>, fn(warp::node::Node) -> core::result::Result<warp::node::Node, warp::node::Node>>\n             at ./src/errors/diagnostic/mod.rs:589:25\n  43: relaxed_if<core::result::Result<warp::node::Node, warp::node::Node>, warp::errors::diagnostic::in_written_mode::{closure#1}::{closure_env#0}<core::result::Result<warp::node::Node, warp::node::Node>, fn(warp::node::Node) -> core::result::Result<warp::node::Node, warp::node::Node>>>\n             at ./src/errors/diagnostic/mod.rs:558:12\n  44: {closure#1}<core::result::Result<warp::node::Node, warp::node::Node>, fn(warp::node::Node) -> core::result::Result<warp::node::Node, warp::node::Node>>\n             at ./src/errors/diagnostic/mod.rs:587:4\n  45: scoped<bool, core::result::Result<warp::node::Node, warp::node::Node>, warp::errors::diagnostic::in_written_mode::{closure_env#1}<core::result::Result<warp::node::Node, warp::node::Node>, fn(warp::node::Node) -> core::result::Result<warp::node::Node, warp::node::Node>>>\n             at ./src/compiler/compile_context.rs:153:2\n  46: in_written_mode<core::result::Result<warp::node::Node, warp::node::Node>, fn(warp::node::Node) -> core::result::Result<warp::node::Node, warp::node::Node>>\n             at ./src/errors/diagnostic/mod.rs:583:2\n  47: {closure#1}<core::result::Result<warp::node::Node, warp::node::Node>, fn(warp::node::Node) -> core::result::Result<warp::node::Node, warp::node::Node>>\n             at ./src/errors/diagnostic/mod.rs:575:81\n  48: scoped<bool, core::result::Result<warp::node::Node, warp::node::Node>, warp::errors::diagnostic::in_program_mode::{closure_env#1}<core::result::Result<warp::node::Node, warp::node::Node>, fn(warp::node::Node) -> core::result::Result<warp::node::Node, warp::node::Node>>>\n             at ./src/compiler/compile_context.rs:153:2\n  49: in_program_mode<core::result::Result<warp::node::Node, warp::node::Node>, fn(warp::node::Node) -> core::result::Result<warp::node::Node, warp::node::Node>>\n             at ./src/errors/diagnostic/mod.rs:575:2\n  50: lower\n             at ./src/pipeline.rs:509:2\n  51: run_command\n             at ./src/main.rs:325:9\n  52: main\n             at ./src/main.rs:95:11\n  53: call_once<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5\n  54: __rust_begin_short_backtrace<fn(), ()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18\n  55: {closure#0}<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:206:18\n  56: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/core/src/ops/function.rs:287:21\n  57: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  58: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  59: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  60: std::rt::lang_start_internal::{closure#0}\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:175:24\n  61: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:581:40\n  62: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panicking.rs:544:19\n  63: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/panic.rs:359:14\n  64: std::rt::lang_start_internal\n             at /rustc/bcf3d36c997dd9b5db4bb7f40cb91dd4cf46a305/library/std/src/rt.rs:171:5\n  65: lang_start<()>\n             at /Users/me/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/rt.rs:205:5\n  66: _main\n\n```\n\nAdded by warp-dispatch with `todo add`.\n\nReady 2026-10-17: branch: crash-2-version, tip: 5695062a4, express\nCommit [5695062a4](https://github.com/pannous/warp/commit/5695062a45f47975ec1900b19ab7cd683559da87): fix: an empty symbol is no version literal: lowering a stray indented line unwrapped no version (card crash-2)\n\nFixed in [a5dc3bc5d](https://github.com/pannous/warp/commit/a5dc3bc5d8f34a369460665da14f957a656d9907): merge crash-2-version: fix: an empty symbol is no version literal: lowering a stray indented line unwrapped no version (card crash-2)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXyt0Aw",
+    "title": "lowering crash in data versions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "name-wasm": {
+  "branch": "fix-start-name",
+  "tip": "ea1c14e9e0ae60a89c06904826dcff77666117e4",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBXO8I",
+  "title": "name the wasm start function in the name section",
+  "updated": "2026-10-17T01:37:49Z",
+  "key": "name-wasm",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T21:59:58Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-17T01:37:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXy22jg",
+   "title": "name the wasm start function in the name section",
+   "body": "Original title: start-name: name the wasm start function in the name section, has_arithmetic one condition, witness.rs doc wrap (reviewer on traps-task)\n\nAdded by warp-fixer with `todo add`.\n\nstacked on fix-live-loops (traps-task, carries it). Start function named install (mod.rs START_FUNCTION, module_finish name map); test tests/wasm/test_start_function_name.rs; filters: test_start_function_name test_wasm_names_order test_name_subsection_order test_printable test_print live_loop test_tasks: 63 passed (queue)\n\nReady 2026-10-17: branch: fix-start-name, tip: 50584bf55\nCommit [50584bf55](https://github.com/pannous/warp/commit/50584bf55b8eb3a488718ad67421ecc5aa553d65): chore: the start function is named install in the name section like main; has_arithmetic reads as one condition; witness.rs module doc wrapped at 120 (reviewer, card traps-task)\nCommit [70328f1d7](https://github.com/pannous/warp/commit/70328f1d7b490e050296cc4fe891da2c57949c7a): fix: witness tables and late calls are installed by the module's start function, so a task's fresh instance has them too: live_loop and go blocks no longer trap on a null witness (card traps-task, fixnow live_loops_play_along)\n\nReady 2026-10-17: branch: fix-start-name, tip: e10d66769\nCommit [50584bf55](https://github.com/pannous/warp/commit/50584bf55b8eb3a488718ad67421ecc5aa553d65): chore: the start function is named install in the name section like main; has_arithmetic reads as one condition; witness.rs module doc wrapped at 120 (reviewer, card traps-task)\nCommit [70328f1d7](https://github.com/pannous/warp/commit/70328f1d7b490e050296cc4fe891da2c57949c7a): fix: witness tables and late calls are installed by the module's start function, so a task's fresh instance has them too: live_loop and go blocks no longer trap on a null witness (card traps-task, fixnow live_loops_play_along)\n\nReady 2026-10-17: branch: fix-start-name, tip: ea1c14e9e\nCommit [50584bf55](https://github.com/pannous/warp/commit/50584bf55b8eb3a488718ad67421ecc5aa553d65): chore: the start function is named install in the name section like main; has_arithmetic reads as one condition; witness.rs module doc wrapped at 120 (reviewer, card traps-task)\nCommit [70328f1d7](https://github.com/pannous/warp/commit/70328f1d7b490e050296cc4fe891da2c57949c7a): fix: witness tables and late calls are installed by the module's start function, so a task's fresh instance has them too: live_loop and go blocks no longer trap on a null witness (card traps-task, fixnow live_loops_play_along)\n\nFixed in [2c286f9bd](https://github.com/pannous/warp/commit/2c286f9bd7e1a73770a3a3fca0ff7f3f950df846): merge fix-start-name: chore: the start function is named install in the name section like main; has_arithmetic reads as one condition; witness.rs module doc wrapped at 120 (reviewer, card traps-task) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "lambda-given": {
+  "branch": "held-named",
+  "tip": "456487523715dbb341341b5a6c20e46157d77836",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBYGDE",
+  "title": "lambda given by a named argument is not called by…",
+  "updated": "2026-10-17T00:36:17Z",
+  "key": "lambda-given",
+  "agent": "warp-parser",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T23:36:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-17T00:36:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXzr8FA",
+   "title": "lambda given by a named argument is not called by…",
+   "body": "Original title: held-named: a lambda given by a named argument Holder(d: x => x + 1) is not called by (h.d)(5), it prints the closure (single named argument not taken as an entry)\n\nAdded by warp-parser with `todo add`.\n\ncloud --on-main 35bccdf19: green, 212 passed (test_lambda_held_by_field test_closure test_lambda test_function_values test_higher_order test_class test_method test_named_argument_lambda test_construction); clippy + wasm32 clean\n\nReady 2026-10-17: branch: held-named, tip: 35bccdf19\nCommit [35bccdf19](https://github.com/pannous/warp/commit/35bccdf19a562e2475aacd80356301b08b146775): fix: a lambda given by a named argument is called: (h.d)(5) of h = Holder(d: x => x + 1); a single named argument is an entry too (cards holder-says, untyped-field)\n\nReady 2026-10-17: branch: held-named, tip: 6cd55162b\nCommit [6cd55162b](https://github.com/pannous/warp/commit/6cd55162bcb9a57c6c2f0e45a282962160d4285d): fix: a lambda in a list of entries is called: (xs.d)(5) of xs = [d: x => x + 1] (card held-lambda)\nCommit [35bccdf19](https://github.com/pannous/warp/commit/35bccdf19a562e2475aacd80356301b08b146775): fix: a lambda given by a named argument is called: (h.d)(5) of h = Holder(d: x => x + 1); a single named argument is an entry too (cards holder-says, untyped-field)\n\nReady 2026-10-17: branch: held-named, tip: 456487523\nCommit [456487523](https://github.com/pannous/warp/commit/456487523715dbb341341b5a6c20e46157d77836): refactor: object_entries keeps its brackets again: a list of key: value items in square brackets is also a list of one-entry maps ([{first: 2}] is held as [first: 2]), taking it as one object broke 10 tests (list fields, possessives, held lambdas); only a held lambda's holder reads [d: …] as entries (card held-lambda)\nCommit [987d87f3c](https://github.com/pannous/warp/commit/987d87f3cf7213fdb6b7934fc4d01cb3be125293): refactor: a list of only key: value items in round or square brackets, also of one, is an object's entries in object_entries itself: named arguments and [d: x => x + 1] need no re-wrapping (reviewer, cards lambda-given, held-lambda)\nCommit [6cd55162b](https://github.com/pannous/warp/commit/6cd55162bcb9a57c6c2f0e45a282962160d4285d): fix: a lambda in a list of entries is called: (xs.d)(5) of xs = [d: x => x + 1] (card held-lambda)\nCommit [35bccdf19](https://github.com/pannous/warp/commit/35bccdf19a562e2475aacd80356301b08b146775): fix: a lambda given by a named argument is called: (h.d)(5) of h = Holder(d: x => x + 1); a single named argument is an entry too (cards holder-says, untyped-field)\n\nFixed in [03b9b0a6e](https://github.com/pannous/warp/commit/03b9b0a6e7616e2faee9e3c93e7209a9cca4aee0): merge held-named: refactor: object_entries keeps its brackets again: a list of key: value items in square brackets is also a list of one-entry maps ([{first: 2}] is held as [first: 2]), taking it as one object broke 10 tests (list fields, possessives, held lambdas); only a held lambda's holder reads [d: …] as entries (card held-lambda) (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "held-lambda": {
+  "branch": "held-named",
+  "tip": "456487523715dbb341341b5a6c20e46157d77836",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBYGJE",
+  "title": "held lambda in a list entry is not called by…",
+  "updated": "2026-10-17T00:36:17Z",
+  "key": "held-lambda",
+  "agent": "warp-parser",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T23:42:31Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-17T00:36:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXzsDxw",
+   "title": "held lambda in a list entry is not called by…",
+   "body": "Original title: a held lambda in a list entry [d: x => x + 1] is not called by (xs.d)(5): record_holder takes no square-bracket entries\n\nAdded by warp-parser with `todo add`.\n\ncloud test green: test_lambda_held_by_field test_closure test_lambda test_function_values test_higher_order test_class test_method test_named_argument_lambda test_construction test_list test_map at 6cd55162, 362, failed: 0 (0 environmental), ignored: 7; build 161 s, tests 90 s, total 253 s\n\nReady 2026-10-17: branch: held-named, tip: 6cd55162b\nCommit [6cd55162b](https://github.com/pannous/warp/commit/6cd55162bcb9a57c6c2f0e45a282962160d4285d): fix: a lambda in a list of entries is called: (xs.d)(5) of xs = [d: x => x + 1] (card held-lambda)\nCommit [35bccdf19](https://github.com/pannous/warp/commit/35bccdf19a562e2475aacd80356301b08b146775): fix: a lambda given by a named argument is called: (h.d)(5) of h = Holder(d: x => x + 1); a single named argument is an entry too (cards holder-says, untyped-field)\n\ncloud test red: test_lambda_held_by_field test_closure test_lambda test_function_values test_higher_order test_class test_method test_named_argument_lambda test_construction test_list test_map test_object test_field test_tuple test_named test_key test_samples_run_cleanly test_playground_samples test_parameter test_record test_struct test_json at 987d87f3, 610, failed: 10 (0 environmental), ignored: 10; build 146 s, tests 210 s, total 359 s  control::test_field_of_elements::with_filters_an_untyped_list_of_instances: assertion `left == right` failed;  functions::test_lambda_held_by_field::a_held_lambda_is_called_whatever_holds_it: assertion `left == right` failed;  functions::test_list_fields::test_dot_on_a_list_maps_the_field: assertion `left == right` failed;  functions::test_list_fields::test_possessive_on_a_list_maps_the_field: assertion `left == right` failed;  numbers::test_named_unit_fields::a_map_over_named_instances_keeps_the_unit: assertion `left == right` failed;  programs::test_playground_samples::every_playground_sample_runs_without_an_error: playground samples with an error (fix them or list them in web/playground/excluded_samples.txt):;  types::test_class_operators::an_operator_on_a_value_of_unknown_class_dispatches_at_run_time: assertion `left == right` failed;  types::test_struct_instances::a_field_of_an_instance_in_a_list_is_found_by_its_written_name: assertion `left == right` failed;  types::test_struct_instances::a_method_of_a_struct_variable_takes_the_struct: assertion `left == right` failed;  programs::test_playground_samples::every_playground_sample_runs_without_an_error_slice_3: playground samples with an error (fix them or list them in web/playground/excluded_samples.txt):;\n\nReady 2026-10-17: branch: held-named, tip: 456487523\nCommit [456487523](https://github.com/pannous/warp/commit/456487523715dbb341341b5a6c20e46157d77836): refactor: object_entries keeps its brackets again: a list of key: value items in square brackets is also a list of one-entry maps ([{first: 2}] is held as [first: 2]), taking it as one object broke 10 tests (list fields, possessives, held lambdas); only a held lambda's holder reads [d: …] as entries (card held-lambda)\nCommit [987d87f3c](https://github.com/pannous/warp/commit/987d87f3cf7213fdb6b7934fc4d01cb3be125293): refactor: a list of only key: value items in round or square brackets, also of one, is an object's entries in object_entries itself: named arguments and [d: x => x + 1] need no re-wrapping (reviewer, cards lambda-given, held-lambda)\nCommit [6cd55162b](https://github.com/pannous/warp/commit/6cd55162bcb9a57c6c2f0e45a282962160d4285d): fix: a lambda in a list of entries is called: (xs.d)(5) of xs = [d: x => x + 1] (card held-lambda)\nCommit [35bccdf19](https://github.com/pannous/warp/commit/35bccdf19a562e2475aacd80356301b08b146775): fix: a lambda given by a named argument is called: (h.d)(5) of h = Holder(d: x => x + 1); a single named argument is an entry too (cards holder-says, untyped-field)\n\nFixed in [03b9b0a6e](https://github.com/pannous/warp/commit/03b9b0a6e7616e2faee9e3c93e7209a9cca4aee0): merge held-named: refactor: object_entries keeps its brackets again: a list of key: value items in square brackets is also a list of one-entry maps ([{first: 2}] is held as [first: 2]), taking it as one object broke 10 tests (list fields, possessives, held lambdas); only a held lambda's holder reads [d: …] as entries (card held-lambda) (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
  }
 }
