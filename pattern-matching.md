@@ -232,16 +232,21 @@ total(Point{x, y}) := x + y
 total(Point(2, 5))        // 7
 ```
 
-An argument of another shape is the error "no case for …". *Planned:* map patterns, `greet({name}) := …`
-(card param-map-pattern).
+A map pattern takes the fields it names: `greet({name}) := "hi " + name`. An argument of another shape is the error
+"no case for …".
 
-## Not by definitions
+## Clauses
 
-A function is defined once. A second definition of the same shape is the error "fib is defined twice", whose fix
-joins the cases in a match:
+A function written as several definitions whose parameters are patterns tries them in order; the first that matches
+answers:
 
 ```warp
-fib(n) := match n { 0 => 0; 1 => 1; _ => fib(n - 1) + fib(n - 2) }
+fib(0) := 0
+fib(1) := 1
+fib(n) := fib(n - 1) + fib(n - 2)
+fib(10)                   // 55
+mul(0, y) := 0
+mul(x, y) := x * y
 ```
 
-Overloads by parameter type are different shapes and stay allowed, see [[overloading]].
+A plain name takes any value. Overloads by parameter type are different shapes and stay allowed, see [[overloading]].
