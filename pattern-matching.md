@@ -59,6 +59,17 @@ match response { {status: 200, data: {user: {name}}} => name; _ => "?" }   // An
 `{name}` binds the field to its own name, `{name: n}` to `n`, `{name: "Ann"}` requires that value.
 A unit word stays the unit: `{host: h}` compares host with the hour and warns; bind with `{host: $h}` or another name.
 
+## Texts
+
+Pieces and holes joined by `+` cut a text; a hole's type converts its part, and a part that isn't one doesn't match:
+
+```warp
+match "/users/7" { "/users/" + id: int => id + 1000; _ => 0 }   // 1007
+"v12" is "v" + n                                                // yes, n is "12"
+```
+
+The class words digit(s), letter(s), hex, space and word are hole types here only: `"0x" + h: hex`.
+
 ## Instances and enum cases
 
 Of an instance, `..` leaves the other fields out:
