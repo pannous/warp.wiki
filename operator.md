@@ -33,7 +33,8 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
 * plus +
 * minus subtract sub -
 * times mul * × ⋅ multiply
-* div / ÷
+* divide / divided by
+* floor divide /! ÷ div; assignment /!= ÷=
 * mod modulo %
 * equal equals ≟ == ≡ ﹦ 
 * approximately circa ≈ ⋍ : numbers within 1e-9 relative (`tolerance`) or 1e-12 absolute near zero (`sin(π) ≈ 0`), texts ignoring case and accents
