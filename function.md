@@ -26,6 +26,9 @@ the function square.
 Functions are unary prefix [[operators]], that is in an expression
 ` a f b c ` they get parsed as ` a (f (b c)) `
 
+An argument reaches right while it still fits the parameter: `sqrt 4 + 5` is `sqrt(9)`, but `count xs > 3` is
+`(count xs) > 3`, since a comparison is no list; `neg 1 > 3` of `neg(b: bool)` takes the whole comparison.
+
 Every function generates a suffix operator:
 square 2 == 2 squared
 
