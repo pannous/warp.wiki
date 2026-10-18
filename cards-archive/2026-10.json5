@@ -22259,23 +22259,28 @@
   "left_board": "2026-10-12"
  },
  "print-km": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzg_lNc0",
-  "title": "Text join takes conversion",
-  "updated": "2026-10-10T15:52:23Z",
+  "branch": "print-km",
+  "tip": "b01f3719300c499ce81e2405e762f10ebd124ab3",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBBiu4",
+  "title": "print 1 km / 1 h as m/s followed by print…",
+  "updated": "2026-10-17T01:20:23Z",
   "key": "print-km",
-  "agent": "warp-fixer",
+  "agent": "warp-use-reflection",
   "try": "",
   "repeat": "",
+  "now_by_todo": "2026-10-16T19:30:43Z",
   "assignees": [
    "pannous"
   ],
   "column": "Done",
-  "column_since": "2026-10-09T11:37:18Z",
+  "column_since": "2026-10-17T01:20:23Z",
   "content": {
-   "__typename": "DraftIssue",
-   "id": "DI_lAHOAAfgFs4BlzNRzgLU3Ak",
-   "title": "Text join takes conversion",
-   "body": "Original title: `print \"a: \" + x as km` parses as (\"a: \" + x) as km and fails 'DimensionError: a plain number cannot be converted to m': the message should name the text, or lint the ungrouped mix (card units-stress)\n\nFixed in [7209906aa](https://github.com/pannous/warp/commit/7209906aab18a4bc48053e2e06b3d4a520e51eb5): fix: \"a: \" + x as km converts x, not the text join: a conversion after a text join takes the last operand (card print-km)",
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXdTD3A",
+   "title": "print 1 km / 1 h as m/s followed by print…",
+   "body": "Original title: print 1 km / 1 h as m/s followed by print quantity(2, \"km\").in(\"m\") fails: DimensionError: m == a plain number (main 2026-10-15); each line alone works\n\nAdded by warp-use-reflection with `todo add`.\n\nReady 2026-10-16: branch: print-km, tip: b01f37193\nCommit [be790fd79](https://github.com/pannous/warp/commit/be790fd791d1006820bcd12acecba5a677fe76d8): fix: the unit after as (m/s) is no division the run-time Quantity's operator dispatch rewrites, so print 1 km / 1 h as m/s and quantity(2, \"km\").in(\"m\") run together (card print-km)\n\noperators.rs quantity_conversion recursed into the unit of a static conversion; now only into the converted value. Filters numbers:: class_methods test_quantity test_operator 584 passed (+ the new test after its fix); clippy/fmt clean.\n\nFixed in [0862630c1](https://github.com/pannous/warp/commit/0862630c19260fd9a39595013af87595d9de7982): merge print-km: fix: the unit after as (m/s) is no division the run-time Quantity's operator dispatch rewrites, so print 1 km / 1 h as m/s and quantity(2, \"km\").in(\"m\") run together (card print-km)",
+   "state": "CLOSED",
    "assignees": {
     "nodes": [
      {
@@ -22283,9 +22288,17 @@
      }
     ]
    },
-   "type": "DraftIssue"
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
   },
-  "left_board": "2026-10-12"
+  "left_board": "2026-10-18"
  },
  "dir-function": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzg_lQfc",
@@ -61531,6 +61544,2028 @@
    "parent": {
     "id": "I_kwDOLOquxM8AAAABXYwKTg",
     "title": "samples and demo programs"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "name-name": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA853U",
+  "title": "m=[{name:\"a\"},{name:\"b\"}]",
+  "updated": "2026-10-16T13:38:17Z",
+  "key": "name-name",
+  "agent": "warp-parser",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/name_name_try.warp → ['a' 'b'] twice (fixed by card field-list)",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T13:37:30Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T13:38:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXYyF_Q",
+   "title": "m=[{name:\"a\"},{name:\"b\"}]",
+   "body": "Original title: m=[{name:\"a\"},{name:\"b\"}]; m.name gives 'a' (m#(\"name\"+1)), not the field of each map; names of m: no field names\n\nDuplicate of field-list (same bug, reviewer 2026-10-15); work it there.\n\nFixed in [58352d452](https://github.com/pannous/warp/commit/58352d452aa3f5f475f75e61702178108fdb0202): merge field-list: fix: quoted keys name the fields of a list of maps too: [{\"name\":\"a\"}].names (card field-list, reviewer point 1) (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "samples-async": {
+  "branch": "quickfix",
+  "tip": "f14b8111d24a3368ce134833ab87a9e9e4ce122c",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA9N2o",
+  "title": "samples/async.warp prints 'from a go block' and…",
+  "updated": "2026-10-16T16:40:45Z",
+  "key": "samples-async",
+  "agent": "warp-quickfix",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T12:41:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T16:40:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXZFP2A",
+   "title": "samples/async.warp prints 'from a go block' and…",
+   "body": "Original title: samples/async.warp prints 'from a go block' and '[1 4 9 16 25]' in either order (both wait 100 ms): ~1 in 5 runs swap; make the go block sleep 50 ms or await it (found by probes/program_cache/samples_twice.sh)\n\nquickfix: go block sleeps 50 ms; 6/6 runs in order; filter test_all_samples (passed). No Rust changed (no fmt/clippy needed). docs: none\n\nReady 2026-10-16: branch: quickfix, tip: f14b8111d, express\nCommit [ba6c4f7d6](https://github.com/pannous/warp/commit/ba6c4f7d68097ef6871c10a33fe14b36df627698): docs: notes: the git push credential -61 error was Homebrew's osxkeychain helper; ~/.config/git/config now uses gh alone for GitHub (cards git-push, git-credential-store)\nCommit [cb11c5286](https://github.com/pannous/warp/commit/cb11c5286be7eb35eff4fc09711e515dc91ea52c): fix: probes: login_ticket.sh runs wrangler with a fresh local KV per run, so kept probe-free-* names no longer hit the per-user limit (card probes-hosting)\nCommit [40953728b](https://github.com/pannous/warp/commit/40953728b1841b2aaa6f219152f7d7994d5b4075): fix: browser-dry-run: chown the run folder on the server instead of rsync --chown, which macOS system rsync lacks (card browser-dry)\nCommit [ecf575346](https://github.com/pannous/warp/commit/ecf5753468758f5ae8e35f3f5299449601eae4a8): fix: samples: async's go block sleeps 50 ms, so it prints before the 100 ms squares every run (card samples-async)\n\nFixed in [15fb1be99](https://github.com/pannous/warp/commit/15fb1be993836601cc5665cea8433cb5bb508925): merge f14b8111d: docs: notes: the git push credential -61 error was Homebrew's osxkeychain helper; ~/.config/git/config now uses gh alone for GitHub (cards git-push, git-credential-store) (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlvQ_g",
+    "title": "Effect handlers (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "pipes-after": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA9fMU",
+  "title": "pipes after a braceless call traps",
+  "updated": "2026-10-16T04:41:16Z",
+  "key": "pipes-after",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T02:32:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:21:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXZXczQ",
+   "title": "pipes after a braceless call traps",
+   "body": "Original title: pipes after a braceless call: 'use script; print cat \"/etc/hosts\" | count' traps (wasm cast failure), 'ls \"/tmp\" | count' runs ls(\"/tmp\" | count) = ls(4); 'x = cat \"/etc/hosts\" | count' works (found by warp-reviewer on unix-words)\n\nFixed in [c147f749a](https://github.com/pannous/warp/commit/c147f749a938be0a2565547349da1f2fe801c810): test: baseline 5988 passed, 9 failed\n\nFixed in [a3fda67a1](https://github.com/pannous/warp/commit/a3fda67a1699c612aaf23d79294e0ab4982b0bfe): merge pipes-after: fix: a | after a braceless call pipes the call, also of a used module's word and inside print: ls \"/tmp\" | count, print cat f | count (card pipes-after)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "calling-closure": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA-t-o",
+  "title": "calling a closure variable without parens",
+  "updated": "2026-10-16T08:13:53Z",
+  "key": "calling-closure",
+  "agent": "warp-parsing",
+  "try": "warp /Users/me/dev/angles/warp/probes/calling_closure.warp  → 4 then A",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T04:17:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:38:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXalZpw",
+   "title": "calling a closure variable without parens",
+   "body": "Original title: calling a closure variable without parens: f = function upper; f \"a\" gives data `upper \"a\"` instead of \"A\"\n\nFixed in [014a4b317](https://github.com/pannous/warp/commit/014a4b31716657f531803e348fc3281328f8429b): test: baseline 6012 passed, 0 failed\n\nFixed in [879bbd47f](https://github.com/pannous/warp/commit/879bbd47f77fb2297be02736dd9e8cc6461720f9): merge calling-closure: fix: a variable holding a function reference refuses a number: f = function upper; f = 5 names the change instead of trapping (card calling-closure, review)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "map-sin": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA_KGs",
+  "title": "map([4.0], sin) and [4.0].map(sin): not a function",
+  "updated": "2026-10-16T04:56:07Z",
+  "key": "map-sin",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T03:47:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:21:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXbA5Bg",
+   "title": "map([4.0], sin) and [4.0].map(sin): not a function",
+   "body": "Original title: map([4.0], sin) and [4.0].map(sin): not a function (sin [4.0] works; seen in card hint-map)\n\nFixed in [c147f749a](https://github.com/pannous/warp/commit/c147f749a938be0a2565547349da1f2fe801c810): test: baseline 5988 passed, 9 failed\n\nFixed in [8a2d92543](https://github.com/pannous/warp/commit/8a2d925431334a0a240a52fb4752d744b49916d8): merge map-sin: test: map-sin compares sin 4 within a tolerance: the browser's Math.sin differs from libm in the last bit (Playground run 38850200955)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "samples-webgpu": {
+  "branch": "samples-webgpu",
+  "tip": "1192ea582b248c5eabd0f615bd49dbb3410fdd64",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA_ZKU",
+  "title": "samples/webgpu.warp draws 120 fixed frames",
+  "updated": "2026-10-16T13:41:37Z",
+  "key": "samples-webgpu",
+  "agent": "warp-shaders",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T10:00:36Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T13:41:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXbPeRQ",
+   "title": "samples/webgpu.warp draws 120 fixed frames",
+   "body": "Original title: webgpu-timeout: samples/webgpu.warp draws 120 fixed frames headless and exceeds test_playground_samples' 60 s limit under load (failed 4 gates 2026-10-15); end by the clock like warp_compiled_wgsl_shader\n\nReady 2026-10-16: branch: samples-webgpu, tip: 1192ea582\n\nFixed in [5db41236a](https://github.com/pannous/warp/commit/5db41236a4988de382c070f35e16b1bfeb6872fc): merge samples-webgpu: fix: samples/webgpu.warp draws for two seconds by the clock instead of 120 fixed frames, so a loaded machine stays within test_playground_samples' limit (card samples-webgpu)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "print-sq": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA_iLM",
+  "title": "print sq 2 == 4 and sq 3 == 8 prints yes",
+  "updated": "2026-10-16T04:53:45Z",
+  "key": "print-sq",
+  "agent": "warp-parsing",
+  "try": "warp /Users/me/dev/angles/warp/probes/and_between_comparisons.warp",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T02:59:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:37:46Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXbX_Lg",
+   "title": "print sq 2 == 4 and sq 3 == 8 prints yes",
+   "body": "Original title: and-splits-statement: 'sq(x:int) := x*x; print sq 2 == 4 and sq 3 == 8' prints yes: lowers to 'print sq 2 ==4 ; sq 3 ==8' (the and becomes a statement split; already on main, found in review of fix-braceless-call)\n\nFixed in [014a4b317](https://github.com/pannous/warp/commit/014a4b31716657f531803e348fc3281328f8429b): test: baseline 6012 passed, 0 failed\n\nFixed in [4a635de81](https://github.com/pannous/warp/commit/4a635de81ae7fb6a0692825e6f93c39402d929f9): merge print-sq: fix: and joins conditions only between two comparisons: print 2 == 2 and print \"x\" runs both again (card print-sq, review) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "sq-int": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA_i8M",
+  "title": "'sq(x:int) := x*x; print and (sq 3 == 8)' prints 0",
+  "updated": "2026-10-16T11:01:48Z",
+  "key": "sq-int",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-16T11:01:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXbYybA",
+   "title": "'sq(x:int) := x*x; print and (sq 3 == 8)' prints 0",
+   "body": "Original title: and-prints-zero: 'sq(x:int) := x*x; print (sq 2 == 4) and (sq 3 == 8)' prints 0, not no (bool lost through and of grouped comparisons; on main)\n\nFixed in [e04ca61ed](https://github.com/pannous/warp/commit/e04ca61ed926d4838f75373106e6d508937044e2): merge main: chore: probe fast_scope.warp for card fast-scope (+1 more)\n\nwarp-fixer: prints no on main e04ca61ed; already fixed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "constant-quantity": {
+  "branch": "fix-spaced-quantity",
+  "tip": "e710c1b4ff03ae7057d3872439da2de4307d9224",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBBX3M",
+  "title": "a constant quantity defined with := fails",
+  "updated": "2026-10-17T01:38:03Z",
+  "key": "constant-quantity",
+  "agent": "warp-fixer-peppy-wall",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-17T00:17:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-17T01:38:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXdJtpw",
+   "title": "a constant quantity defined with := fails",
+   "body": "Original title: a constant quantity defined with := over several units fails: g0 := 9.81 m/s²; 2 g0 → undefined variable: m (main too; q := 2 m; 3 q likewise). := constants of quantities should compute like = ones\n\nAdded by warp-use-reflection with `todo add`.\n\nHint for the error (branch unit-lines): a constant like `furlong := 201.168m; 1000m as furlong` fails with 'undefined variable m'; when the right side of `as` is a quantity constant, the error should say: write `unit furlong := 201.168m` to convert to it.\n\nNot a := problem: '2 g0' is spaced, which by decision (decisions.md ~326, '3 x' stays a list) is a list, not a product; '2 g0 = …' failed the same way. Now a clear error: 'write 2g0 or 2 * g0'. Branch fix-spaced-quantity stacks on fix-live-loops (traps-task). Filters: test_spaced_number_quantity test_spaced test_static_units test_unit test_units test_quantit test_juxtaposition test_dimension test_small_samples; 188 green, clippy clean.\n\nReady 2026-10-16: branch: fix-spaced-quantity, tip: 574d3db6d\nCommit [5098aa792](https://github.com/pannous/warp/commit/5098aa79278effb0e2b768fdb4ec8819d6a0f9f3): fix: a spaced number before a quantity, 2 g0, says it is a list and how to multiply (2g0 or 2 * g0) instead of 'undefined variable: m'; := constants too (card constant-quantity)\nCommit [70328f1d7](https://github.com/pannous/warp/commit/70328f1d7b490e050296cc4fe891da2c57949c7a): fix: witness tables and late calls are installed by the module's start function, so a task's fresh instance has them too: live_loop and go blocks no longer trap on a null witness (card traps-task, fixnow live_loops_play_along)\n\nbatch merge: REAL CONFLICT: src/wasm_emitter/mod.rs; merge origin/main into fix-spaced-quantity and resolve\n\nReady 2026-10-17: branch: fix-spaced-quantity, tip: e710c1b4f\nCommit [5098aa792](https://github.com/pannous/warp/commit/5098aa79278effb0e2b768fdb4ec8819d6a0f9f3): fix: a spaced number before a quantity, 2 g0, says it is a list and how to multiply (2g0 or 2 * g0) instead of 'undefined variable: m'; := constants too (card constant-quantity)\nCommit [70328f1d7](https://github.com/pannous/warp/commit/70328f1d7b490e050296cc4fe891da2c57949c7a): fix: witness tables and late calls are installed by the module's start function, so a task's fresh instance has them too: live_loop and go blocks no longer trap on a null witness (card traps-task, fixnow live_loops_play_along)\n\nFixed in [1d22d8776](https://github.com/pannous/warp/commit/1d22d87760ca47c090cb57c026a31acea78a0408): merge fix-spaced-quantity",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "undefined-function": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBBvko",
+  "title": "undefined function: x",
+  "updated": "2026-10-16T04:37:57Z",
+  "key": "undefined-function",
+  "agent": "warp-parser",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T03:55:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:37:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXdfcJA",
+   "title": "undefined function: x",
+   "body": "Original title: arrow-result-def: `class P{n:int}; def x(p:P) -> int := p.n; x(P(2))` → undefined function: x; lowering reads `-> int := …` as a closure_lambda (on main 2026-10-15; found by member-completion)\n\nAdded by warp-member-completion with `todo add`.\n\nFixed in [014a4b317](https://github.com/pannous/warp/commit/014a4b31716657f531803e348fc3281328f8429b): test: baseline 6012 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "twigl-glsl": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBB9Rw",
+  "title": "twigl/GLSL follow-ups: b as $previous…",
+  "updated": "2026-10-16T08:16:50Z",
+  "key": "twigl-glsl",
+  "agent": "warp-shaders",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T03:01:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T08:16:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXduHOA",
+   "title": "twigl/GLSL follow-ups: b as $previous…",
+   "body": "Original title: twigl/GLSL follow-ups: twigl's backbuffer b as $previous, snoise2D/3D noise helpers, Shadertoy mainImage(fragColor, fragCoord) with iResolution/iTime/iMouse, a raw glsl { … } block like shader { … } (notes/gpu.md 'GLSL from twigl.app')\n\nAdded by warp-shaders with `todo add`.\n\nMoot for now (user 2026-10-16): twigl/GLSL removed from the compiler entirely (branch twigl-out c8453985c); last full state b04da3e2c, for a later use twigl module.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "probes-hosting": {
+  "branch": "quickfix",
+  "tip": "f14b8111d24a3368ce134833ab87a9e9e4ce122c",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBCgHE",
+  "title": "probes/hosting/login_ticket.sh: local KV keeps…",
+  "updated": "2026-10-16T16:40:52Z",
+  "key": "probes-hosting",
+  "agent": "warp-quickfix",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T12:42:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T16:40:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXeS_QA",
+   "title": "probes/hosting/login_ticket.sh: local KV keeps…",
+   "body": "Original title: probes/hosting/login_ticket.sh: local KV keeps probe-free-* names between runs, so after 5 runs 'a free name passes the guard' fails on the per-user limit (use a fresh --persist-to per run or delete them)\n\nAdded by warp-cf-deploy with `todo add`.\n\nquickfix: wrangler --persist-to a fresh scratch/hosting/kv-$$ per run, removed on exit; probe run all ok. docs: none (internal)\n\nReady 2026-10-16: branch: quickfix, tip: f14b8111d, express\nCommit [ba6c4f7d6](https://github.com/pannous/warp/commit/ba6c4f7d68097ef6871c10a33fe14b36df627698): docs: notes: the git push credential -61 error was Homebrew's osxkeychain helper; ~/.config/git/config now uses gh alone for GitHub (cards git-push, git-credential-store)\nCommit [cb11c5286](https://github.com/pannous/warp/commit/cb11c5286be7eb35eff4fc09711e515dc91ea52c): fix: probes: login_ticket.sh runs wrangler with a fresh local KV per run, so kept probe-free-* names no longer hit the per-user limit (card probes-hosting)\nCommit [40953728b](https://github.com/pannous/warp/commit/40953728b1841b2aaa6f219152f7d7994d5b4075): fix: browser-dry-run: chown the run folder on the server instead of rsync --chown, which macOS system rsync lacks (card browser-dry)\nCommit [ecf575346](https://github.com/pannous/warp/commit/ecf5753468758f5ae8e35f3f5299449601eae4a8): fix: samples: async's go block sleeps 50 ms, so it prints before the 100 ms squares every run (card samples-async)\n\nFixed in [15fb1be99](https://github.com/pannous/warp/commit/15fb1be993836601cc5665cea8433cb5bb508925): merge f14b8111d: docs: notes: the git push credential -61 error was Homebrew's osxkeychain helper; ~/.config/git/config now uses gh alone for GitHub (cards git-push, git-credential-store) (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlxN4A",
+    "title": "Hosting warp programs (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "used-module": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBC4KI",
+  "title": "a used module's word operator has no call form yet",
+  "updated": "2026-10-16T12:01:06Z",
+  "key": "used-module",
+  "agent": "warp-parsing",
+  "try": "warp /Users/me/dev/angles/warp/probes/used_operator_call.warp  → yes, then no",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T05:46:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T10:01:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXeuIcQ",
+   "title": "a used module's word operator has no call form yet",
+   "body": "Original title: a used module's word operator has no call form yet: lib/regex.warp with only `infix operator matches(…) := std_pure(…)` breaks matches(s, p) and the infix use (module functions joined by name?); regex keeps its two definitions meanwhile (card declared-word)\n\nAdded by warp-parser with `todo add`.\n\nFixed in [ed89943b0](https://github.com/pannous/warp/commit/ed89943b09002f8c9a3ee11d334173e060b15cfb): fix: a used module's word operator is its call form too: matches(s, p) joins operator_matches, regex.warp declares matches once (card used-module)\n\nFixed in [407af490c](https://github.com/pannous/warp/commit/407af490c9fadca461da98a5e63390cd6ec7b887): merge used-module: fix: a used module's word operator is its call form too: matches(s, p) joins operator_matches, regex.warp declares matches once (card used-module)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "empty-text-default": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBDmtA",
+  "title": "class P{name=\"\"} gets an empty type name",
+  "updated": "2026-10-16T04:41:12Z",
+  "key": "empty-text-default",
+  "agent": "warp-types",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T02:08:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:20:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXfdsXA",
+   "title": "class P{name=\"\"} gets an empty type name",
+   "body": "Original title: class P{name=\"\"}; P(\"a\").name says unknown type:  of field name: a field whose default is the empty text gets an empty type name (name:\"x\" and name:text work)\n\nAdded by warp-types with `todo add`.\n\nFixed in [c147f749a](https://github.com/pannous/warp/commit/c147f749a938be0a2565547349da1f2fe801c810): test: baseline 5988 passed, 9 failed\n\nFixed in [9cd57e0e7](https://github.com/pannous/warp/commit/9cd57e0e7fa45034f198f165781ef4eeb4ac1db5): merge empty-text-default: fix: a field's text default (name = \"\", name: \"x\") is a default, not the name of its type (card empty-text-default)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "key-aliases": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBExZc",
+  "title": "on key aliases with usual hint",
+  "updated": "2026-10-16T10:55:25Z",
+  "key": "key-aliases",
+  "agent": "warp-parser",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/key_aliases_try.warp → hint: prefer key over keyup (warp's key fires on the press)",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T08:09:21Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T10:01:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXgo_GA",
+   "title": "on key aliases with usual hint",
+   "body": "Original title: on key aliases: on key_down, on keydown, on keypress mean on key, with the usual alias hint\n\nUser 2026-10-15: keep on key (the event and the bare key it binds). Add the aliases through the common synonym machinery: ideally ONE line in the synonym/alias config file, with the standard 'prefer on key' hint, nothing more. If it takes more than a config line, the task becomes: streamline the alias machinery so event-word aliases are one config line too. No shadowing warning, no other changes.\n\nAdded by warp-supervisor with `todo add`.\n\nFixed in [e3ac335aa](https://github.com/pannous/warp/commit/e3ac335aa5edee9c0b275e03856c89657ef6e060): merge main: docs: decisions: char = character = grapheme, codepoint separate (user) (+1 more)\n\nFixed in [ef2f09a44](https://github.com/pannous/warp/commit/ef2f09a44f785ec635de7295ae5975713938bef9): merge key-aliases: fix: a release alias (keyup, mouseup) says warp's event fires on the press; a program's own onclick stays its function: event aliases are their own pass reading the program's names (reviewer, card key-aliases) (+2 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "browser-dry": {
+  "branch": "quickfix",
+  "tip": "f14b8111d24a3368ce134833ab87a9e9e4ce122c",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBGRK4",
+  "title": "browser-dry-run uses --chown unsupported by macOS…",
+  "updated": "2026-10-16T16:40:53Z",
+  "key": "browser-dry",
+  "agent": "warp-quickfix",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T12:41:53Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T16:40:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXiLHpg",
+   "title": "browser-dry-run uses --chown unsupported by macOS…",
+   "body": "Original title: browser-dry-run uses --chown unsupported by macOS system rsync\n\nquickfix: chown -R on the server after copying instead of rsync --chown; bash -n only (no browser run). docs: none (internal)\n\nReady 2026-10-16: branch: quickfix, tip: f14b8111d, express\nCommit [ba6c4f7d6](https://github.com/pannous/warp/commit/ba6c4f7d68097ef6871c10a33fe14b36df627698): docs: notes: the git push credential -61 error was Homebrew's osxkeychain helper; ~/.config/git/config now uses gh alone for GitHub (cards git-push, git-credential-store)\nCommit [cb11c5286](https://github.com/pannous/warp/commit/cb11c5286be7eb35eff4fc09711e515dc91ea52c): fix: probes: login_ticket.sh runs wrangler with a fresh local KV per run, so kept probe-free-* names no longer hit the per-user limit (card probes-hosting)\nCommit [40953728b](https://github.com/pannous/warp/commit/40953728b1841b2aaa6f219152f7d7994d5b4075): fix: browser-dry-run: chown the run folder on the server instead of rsync --chown, which macOS system rsync lacks (card browser-dry)\nCommit [ecf575346](https://github.com/pannous/warp/commit/ecf5753468758f5ae8e35f3f5299449601eae4a8): fix: samples: async's go block sleeps 50 ms, so it prints before the 100 ms squares every run (card samples-async)\n\nFixed in [15fb1be99](https://github.com/pannous/warp/commit/15fb1be993836601cc5665cea8433cb5bb508925): merge f14b8111d: docs: notes: the git push credential -61 error was Homebrew's osxkeychain helper; ~/.config/git/config now uses gh alone for GitHub (cards git-push, git-credential-store) (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwS6w",
+    "title": "agent tooling, gate and CLI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "linter-should": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBGVJc",
+  "title": ";b linter should put space behind semicolon. ",
+  "updated": "2026-10-16T08:14:03Z",
+  "key": "linter-should",
+  "agent": "warp-parsing",
+  "try": "warp format /Users/me/dev/angles/warp/probes/format_semicolon.warp  → file becomes 'a = 1; b = 2'",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T04:21:59Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T05:08:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXiOnqQ",
+   "title": ";b linter should put space behind semicolon. ",
+   "body": "Fixed in [2b167a68a](https://github.com/pannous/warp/commit/2b167a68a7c9b6368ad1e495382feb793655b5a2): test: baseline 6016 passed, 0 failed\n\nFixed in [d661b9e9c](https://github.com/pannous/warp/commit/d661b9e9c5c7903ad3b6e6cc1b83e5c0f8c72b34): merge linter-should: feature(minor): warp format puts one space after a semicolon and none before, as after a comma (card linter-should)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYNmVQ",
+    "title": "warp format and lint"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "chars-map": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBGWH4",
+  "title": "it.chars.map(c=>{o=ord(c);b=o<97?65:…",
+  "updated": "2026-10-16T10:55:21Z",
+  "key": "chars-map",
+  "agent": "warp-parser",
+  "try": "cp /Users/me/dev/angles/warp/probes/chars_map_try.warp ~/rot.warp; /Users/me/dev/bin/warp format ~/rot.warp; cat ~/rot.warp → o-b stays glued, the rest is spaced",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T07:19:28Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T10:00:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXiPfWA",
+   "title": "it.chars.map(c=>{o=ord(c);b=o<97?65:…",
+   "body": "Original title:  it.chars.map(c=>{o=ord(c);b=o<97?65: 97;x=(o-b+13)%26+b;o-b<26&&o>=b?chr(x): c}).join(\"\") Linter somehow stops in this line.\n\nFixed in [e3ac335aa](https://github.com/pannous/warp/commit/e3ac335aa5edee9c0b275e03856c89657ef6e060): merge main: docs: decisions: char = character = grapheme, codepoint separate (user) (+1 more)\n\nFixed in [ffde4d949](https://github.com/pannous/warp/commit/ffde4d9493f767164683c414f0e9be4368f9b66d): merge chars-map: fix: warp format keeps a hyphen inside a name glued (o-b, my-var) and spaces the rest of the line; spacing it changed the tree, which left the whole line unformatted (card chars-map)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYNmVQ",
+    "title": "warp format and lint"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "yes-fix": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBGZf8",
+  "title": "yes y|warp fix *   should work?",
+  "updated": "2026-10-16T04:41:20Z",
+  "key": "yes-fix",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T01:37:16Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:20:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXiSb5g",
+   "title": "yes y|warp fix *   should work?",
+   "body": "Fixed in [c147f749a](https://github.com/pannous/warp/commit/c147f749a938be0a2565547349da1f2fe801c810): test: baseline 5988 passed, 9 failed\n\nFixed in [446276589](https://github.com/pannous/warp/commit/446276589cd796fd7bdf3fd8efaf6840ad87cc7b): merge yes-fix: feature(minor): piped lines answer warp fix/beautify's \"apply? y/n\", one per file: yes y | warp fix * applies (card yes-fix)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "thrice-block": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBGq0w",
+  "title": "~/dev/angles/warp/samples/ warp 'thrice{print…",
+  "updated": "2026-10-16T04:42:11Z",
+  "key": "thrice-block",
+  "agent": "warp-parsing",
+  "try": "warp /Users/me/dev/angles/warp/probes/thrice_block.warp",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T01:25:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:20:36Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLYzC4",
+   "title": "~/dev/angles/warp/samples/ warp 'thrice{print…",
+   "body": "Original title: ~/dev/angles/warp/samples/ warp 'thrice{print \"hi\"}'   hi » thrice:ø\n\nFixed in [c147f749a](https://github.com/pannous/warp/commit/c147f749a938be0a2565547349da1f2fe801c810): test: baseline 5988 passed, 9 failed\n\nFixed in [38396e68d](https://github.com/pannous/warp/commit/38396e68d9b6e5d5d9aea86b9268d62c9a764908): merge thrice-block: fix: once/twice/thrice count wherever an operand starts (x = twice \"ab\", xs = thrice [0], then twice {…}), read in parse_atom; constants first in loops.rs (warp-reviewer on thrice-block) (+2 more)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "twigl-make": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBG3RE",
+  "title": "twigl Make it a DSL web extension just like shader",
+  "updated": "2026-10-16T08:17:23Z",
+  "key": "twigl-make",
+  "agent": "warp-shaders",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T23:34:55Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:20:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXixx-g",
+   "title": "twigl Make it a DSL web extension just like shader",
+   "body": "Original title: twigl(\"float ... Make it a DSL web extension just like shader, so its accessible to formatting holes and so on.\n\nUser 2026-10-16 (intent, don't over-engineer): twigl code becomes data like the existing shader block instead of a string, so warp format/lint can format it, the playground highlights it, and maybe holes insert warp values. Nothing more.\n\nFixed in [c147f749a](https://github.com/pannous/warp/commit/c147f749a938be0a2565547349da1f2fe801c810): test: baseline 5988 passed, 9 failed\n\nFixed in [b3ed4cd6c](https://github.com/pannous/warp/commit/b3ed4cd6cf19ca0d83e01ea3ffa7f663160da9df): fix: the warp lexer twin skips a twigl { … } block as the Rust parser does (gate: test_self_lexer numbers_match_their_rust_twin)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwENQ",
+    "title": "web apps, markup and routes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "twigl-float": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBG3e0",
+  "title": "twigl(\"float ... Make it a DSL in warp similar…",
+  "updated": "2026-10-16T08:17:25Z",
+  "key": "twigl-float",
+  "agent": "warp-shaders",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T23:35:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:20:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXix_sg",
+   "title": "twigl(\"float ... Make it a DSL in warp similar…",
+   "body": "Original title: twigl(\"float ... Make it a DSL in warp similar shader, so its accessible to formatting holes and so on.\n\nUser 2026-10-16 (intent, don't over-engineer): twigl code becomes data like the existing shader block instead of a string, so warp format/lint can format it, the playground highlights it, and maybe holes insert warp values. Nothing more.\n\nFixed in [c147f749a](https://github.com/pannous/warp/commit/c147f749a938be0a2565547349da1f2fe801c810): test: baseline 5988 passed, 9 failed\n\nFixed in [b3ed4cd6c](https://github.com/pannous/warp/commit/b3ed4cd6cf19ca0d83e01ea3ffa7f663160da9df): fix: the warp lexer twin skips a twigl { … } block as the Rust parser does (gate: test_self_lexer numbers_match_their_rust_twin)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "or-error-type": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBHDOA",
+  "title": "infer a failing function's type as T or error…",
+  "updated": "2026-10-16T09:29:07Z",
+  "key": "or-error-type",
+  "agent": "warp-errors",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T23:56:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T06:56:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXi-v_g",
+   "title": "infer a failing function's type as T or error…",
+   "body": "Original title: or-error-type: infer a failing function's type as T or error, int? as int, ø or Error, an Error written into a field or list element raises, x failed; WIT export as result (split from error-gaps, wiki/Error.md 'Decided, not built yet')\n\nAdded by warp-sound with `todo add`.\n\nSplit from error-gaps (wiki/Error.md 'Decided, not built yet'): infer a failing function's type as T or error; int? = int, ø or Error; an Error written into a field or list element raises; x failed; the WIT export as a result.\n\nFixed in [52a7cdc2b](https://github.com/pannous/warp/commit/52a7cdc2b3d48efd8c1de6e10e130b04c9d8311e): merge main: fix: ci: the Firefox tour's second attempt runs: a first attempt without a stall line ended the step at the grep under bash -e and pipefail (Playground run 38856999410, card tour-firefox-stall)\n\nFixed in [859445ab5](https://github.com/pannous/warp/commit/859445ab5c6a4166e87824bf1639fdc2b29ae203): merge or-error-type: refactor: drop the second reader of `-> T :=`: welcome_forms::lower_arrow_result_types already rewrites it to `: T :=`, the test keeps `-> int?` pinned (reviewer)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI9KFQ",
+    "title": "error gaps: effects of f shows no failure"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "print-effects-walked": {
+  "branch": "fail-indexing",
+  "tip": "11e2e0dcfc609eb2320e8c37ab7443353cb9da6e",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBHGAg",
+  "title": "print effects of f prints IO one character per…",
+  "updated": "2026-10-16T20:19:18Z",
+  "key": "print-effects-walked",
+  "agent": "warp-errors",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T13:20:34Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T20:19:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXjCH8g",
+   "title": "print effects of f prints IO one character per…",
+   "body": "Original title: print effects of f prints IO one character per line: the walk lowering (walked_part_0) iterates the answer data IO as a text; x = effects of f; print x prints IO (probes/fail_effects.warp)\n\nAdded by warp-sound with `todo add`.\n\nReleased 2026-10-16 by codex: agent gone (codex); branch: print-effects-walked (pushed, not merged)\n\nReady 2026-10-16: branch: fail-indexing, tip: 11e2e0dcf\nCommit [2644f2d5c](https://github.com/pannous/warp/commit/2644f2d5c6eb18076f031ffceeb5fbd3e3b207d8): test: xs#1 of a run-time block's list adds Fail (supervisor), print effects of f prints one value (cards print-effects, print-effects-walked)\nCommit [402fcafd5](https://github.com/pannous/warp/commit/402fcafd5708fff6a8eec74f22f65a324132283c): feature(minor): the Fail effect covers an index out of range, a missing key and a cast to a number (card fail-effect-indexing)\n\nalready fixed on main (print-fails, da7fddd3e); fail-indexing adds the regression test print_effects_of_prints_the_effects. The stale worktree warp.worktrees.noindex/print-effects-walked / origin/print-effects-walked (f7fca41d2, not mine) looks obsolete\n\nFixed in [81ca33383](https://github.com/pannous/warp/commit/81ca3338399d024b366dcb63a1e5d6e9b36cfb5f): merge main: docs: decisions: ambiguous glued units like 2L need use units (user) (+10 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI9KFQ",
+    "title": "error gaps: effects of f shows no failure"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "floor-division": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBHQDs",
+  "title": "floor division spelled /!",
+  "updated": "2026-10-16T10:55:06Z",
+  "key": "floor-division",
+  "agent": "warp-parser",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/floor_division_try.warp → 7 (7 /! 2 is 3, y /!= 2 makes 4)",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T02:53:50Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T08:31:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXjMtvg",
+   "title": "floor division spelled /!",
+   "body": "Original title: floor division spelled /! (user's idea): '7 /! 2' is 3, 'x /!= 2'; '//' always a comment and 'div' stays the html tag; warp fix rewrites '7//2' and '7 div 2' to '/!' with a note. Check: a/!b today is a / (not b), a rare form that would get a hint\n\nAdded by warp-parser with `todo add`.\n\nFixed in [c147f749a](https://github.com/pannous/warp/commit/c147f749a938be0a2565547349da1f2fe801c810): test: baseline 5988 passed, 9 failed\n\nUser 2026-10-16: // always a comment (strong warning where floor division was meant), div → /! too, all code/tests to /! except 1-2 hint tests\n\nFixed in [e04ca61ed](https://github.com/pannous/warp/commit/e04ca61ed926d4838f75373106e6d508937044e2): merge main: chore: probe fast_scope.warp for card fast-scope (+1 more)\n\nFixed in [e205eaec8](https://github.com/pannous/warp/commit/e205eaec8b8e921a1c878b842e70d790dc942630): merge floor-division: refactor: the floor division spelling warning gets its reading from the caller, no per-word branch (reviewer) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "abs-square": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBHS6g",
+  "title": "abs -3 < 5 and square 3 < 10 group the comparison",
+  "updated": "2026-10-16T04:53:41Z",
+  "key": "abs-square",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T02:56:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:21:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXjP9BA",
+   "title": "abs -3 < 5 and square 3 < 10 group the comparison",
+   "body": "Original title: abs -3 < 5 and square 3 < 10 group the comparison into the argument (‖-3<5, square yes); words whose first parameter is a number should take the first comparand, as f(n: int) does in nest_prefix_calls\n\nAdded by warp-types with `todo add`.\n\nFixed in [c147f749a](https://github.com/pannous/warp/commit/c147f749a938be0a2565547349da1f2fe801c810): test: baseline 5988 passed, 9 failed\n\nFixed in [f87ea741e](https://github.com/pannous/warp/commit/f87ea741e7c21236daea6c698404b73dcc345034): merge abs-square: test: braceless abs and square compare on both sides of and (card abs-square)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "fail-effect-indexing": {
+  "branch": "fail-indexing",
+  "tip": "11e2e0dcfc609eb2320e8c37ab7443353cb9da6e",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBHdkA",
+  "title": "Fail effect does not track an index out of range…",
+  "updated": "2026-10-16T20:19:25Z",
+  "key": "fail-effect-indexing",
+  "agent": "warp-errors",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T11:04:55Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T20:19:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXjbTqA",
+   "title": "Fail effect does not track an index out of range…",
+   "body": "Original title: fail-effect-indexing: the Fail effect does not track an index out of range (xs#9), a missing field (p.b) or a failed cast (s as int), though try catches them; track them or document the gap (reviewer, fail-effect)\n\nAdded by warp-sound with `todo add`.\n\nReady 2026-10-16: branch: fail-indexing, tip: 11e2e0dcf\nCommit [2644f2d5c](https://github.com/pannous/warp/commit/2644f2d5c6eb18076f031ffceeb5fbd3e3b207d8): test: xs#1 of a run-time block's list adds Fail (supervisor), print effects of f prints one value (cards print-effects, print-effects-walked)\nCommit [402fcafd5](https://github.com/pannous/warp/commit/402fcafd5708fff6a8eec74f22f65a324132283c): feature(minor): the Fail effect covers an index out of range, a missing key and a cast to a number (card fail-effect-indexing)\n\ntest control::test_run_time_blocks::running_a_run_time_block_is_the_eval_effect now expects (Eval Fail) (supervisor's decision), new test keeps Eval alone with interpret(xs)\n\nFixed in [81ca33383](https://github.com/pannous/warp/commit/81ca3338399d024b366dcb63a1e5d6e9b36cfb5f): merge main: docs: decisions: ambiguous glued units like 2L need use units (user) (+10 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI9KFQ",
+    "title": "error gaps: effects of f shows no failure"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "format-hints": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBHlxo",
+  "title": "warp format hints inside a shader block",
+  "updated": "2026-10-16T08:17:11Z",
+  "key": "format-hints",
+  "agent": "warp-shaders",
+  "try": "warp lint /Users/me/dev/angles/warp/samples/shader.warp (no fn hint)",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T01:13:58Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:20:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXjj2pw",
+   "title": "warp format hints inside a shader block",
+   "body": "Original title: warp format hints inside a shader block: samples/shader.warp line 6 'warp avoids abbreviations: fn → function' is WGSL's fn; hints should skip shader/twigl block text\n\nAdded by warp-shaders with `todo add`.\n\nFixed in [c147f749a](https://github.com/pannous/warp/commit/c147f749a938be0a2565547349da1f2fe801c810): test: baseline 5988 passed, 9 failed\n\nFixed in [f0f9dd2f0](https://github.com/pannous/warp/commit/f0f9dd2f07f50e2cd1da2e7802b91537388f7f7b): fix: a comment or text naming wgsl { or shader { starts no shader block for the hints: only warp code does (reviewer)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYNmVQ",
+    "title": "warp format and lint"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "def-int": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIAyM",
+  "title": "`def f(x) -> int? := x` is lowered as a lambda",
+  "updated": "2026-10-16T09:29:10Z",
+  "key": "def-int",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-16T06:56:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXj_-Rg",
+   "title": "`def f(x) -> int? := x` is lowered as a lambda",
+   "body": "Original title: arrow-optional-result: `def f(x) -> int? := x` is lowered as a lambda (undefined function f); `as int?` works since or-error-type. The Arrow head with an optional type word needs the same result-type path as `-> int` (lowering/definitions)\n\nAdded by warp-errors with `todo add`.\n\nfixed on branch or-error-type (return_typed_definition takes Op::Arrow); closes with that merge\n\nFixed in [52a7cdc2b](https://github.com/pannous/warp/commit/52a7cdc2b3d48efd8c1de6e10e130b04c9d8311e): merge main: fix: ci: the Firefox tour's second attempt runs: a first attempt without a stall line ended the step at the grep under bash -e and pipefail (Playground run 38856999410, card tour-firefox-stall)\n\nFixed in [859445ab5](https://github.com/pannous/warp/commit/859445ab5c6a4166e87824bf1639fdc2b29ae203): merge or-error-type: refactor: drop the second reader of `-> T :=`: welcome_forms::lower_arrow_result_types already rewrites it to `: T :=`, the test keeps `-> int?` pinned (reviewer)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI9KFQ",
+    "title": "error gaps: effects of f shows no failure"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "writing-error": {
+  "branch": "error-writes",
+  "tip": "42172bb7b9398e2df40d9fc55eda9fbc37f8d4ff",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIHMw",
+  "title": "writing an Error into a list item, map value or…",
+  "updated": "2026-10-16T19:46:04Z",
+  "key": "writing-error",
+  "agent": "warp-errors",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T01:23:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T19:46:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXkGNrQ",
+   "title": "writing an Error into a list item, map value or…",
+   "body": "Original title: error-not-in-data: writing an Error into a list item, map value or field raises (decision error-optional: 'a field holds no error: handle it or declare `or error`'); today [e 2], xs#1 = e, {k: e}, q.k = e, pt(e), xs.add(e) store it silently. Only user-written data: lowered internal lists (guarded_call args, new_list from host builders) must not raise\n\nAdded by warp-errors with `todo add`.\n\nslice 1 (branch error-not-in-data): list literal items that are names or calls raise 'divide by zero: a list item holds no error; handle it with try … else, or declare `or error`'. Left: xs#1 = e, map values {k: e}, fields q.k = e and pt(e), xs.add(e); a list declared [int or error] must not raise (needs or-error-type merged)\n\nReady 2026-10-16: branch: error-writes, tip: e29199eb3\n\nReady 2026-10-16: branch: error-writes, tip: 42172bb7b\n\nFixed in [5a93cad67](https://github.com/pannous/warp/commit/5a93cad675bb00841f21502977e16ebbc2195b25): merge main: docs: notes: churn volumes set up (no_log, Time Machine excluded); move plan without copying the 223 GB target (+5 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI9KFQ",
+    "title": "error gaps: effects of f shows no failure"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "twigl-browsers": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBMDHE",
+  "title": "twigl in all browsers: Error(\"draw.glsl_wgsl:…",
+  "updated": "2026-10-16T07:49:47Z",
+  "key": "twigl-browsers",
+  "agent": "warp-shaders",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T07:44:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T07:49:46Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLY_vI",
+   "title": "twigl in all browsers: Error(\"draw.glsl_wgsl:…",
+   "body": "Original title: twigl in all browsers : Error(\"draw.glsl_wgsl: attempting to access detached ArrayBuffer\")\n\nFixed in [c7674ea00](https://github.com/pannous/warp/commit/c7674ea0057433979fb0bf360f446b714d8ba1de): fix: twigl in the browser: glslWgsl reads glsl.wasm's memory after each call, whose growth detached the buffer read before it (card twigl-browsers; probes/twigl/glsl_wasm_memory.mjs reproduces it in node)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "graphics-cpu-paint": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIW-4",
+  "title": "paint of a warp function on the CPU becomes a…",
+  "updated": "2026-10-16T08:17:16Z",
+  "key": "graphics-cpu-paint",
+  "agent": "warp-shaders",
+  "try": "WARP_GPU=off warp /Users/me/dev/angles/warp/samples/paint_function.warp (same image on the CPU, ~0.9 s)",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T01:33:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:20:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXkVhTw",
+   "title": "paint of a warp function on the CPU becomes a…",
+   "body": "Original title: graphics-module: paint of a warp function on the CPU (kernels.rs on_cpu_painted, a generated string) becomes a prelude word paint_each(f, width, height); the lowering only picks GPU or that word\n\nAdded by warp-shaders with `todo add`.\n\nFixed in [c147f749a](https://github.com/pannous/warp/commit/c147f749a938be0a2565547349da1f2fe801c810): test: baseline 5988 passed, 9 failed\n\nFixed in [abde6b54d](https://github.com/pannous/warp/commit/abde6b54d28f0bba808f920cb9c943ae069f7113): fix: inlined paint_each renames its own variables an argument names: paint(ink, i, 2) under WARP_GPU=off painted nothing, the body's for i captured the caller's i (reviewer); card specialise-named-functions for the general rule",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "graphics-properties": {
+  "branch": "arity-overloaded",
+  "tip": "fead6548c925f9b17c4986d1c1fe6dbca84ffcab",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIXFw",
+  "title": "getters and setters of window./canvas./display.…",
+  "updated": "2026-10-16T13:05:05Z",
+  "key": "graphics-properties",
+  "agent": "warp-shaders",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T08:19:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T13:05:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXkVnYA",
+   "title": "getters and setters of window./canvas./display.…",
+   "body": "Original title: graphics-module: the getters and setters of window./canvas./display. width and height (module_properties.rs, warp code in Rust strings) move into lib/draw.warp and a window module as warp definitions\n\nAdded by warp-shaders with `todo add`.\n\nWhen the display.* properties move to lib lines: also fold module_properties.rs PROPERTY_ALIASES (display.dpi/ppi → density, dimensions/resolution → size, with their notes) into the common alias mechanism / lib lines, so the temporary Rust table goes (reviewer, card display-names).\n\nReady 2026-10-16: branch: arity-overloaded, tip: fead6548c\n\nFixed in [20c136be2](https://github.com/pannous/warp/commit/20c136be29dabc73b3f7234058ed5bba0d9a1533): merge main: docs and probes landed meanwhile",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "graphics-shade": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIXLQ",
+  "title": "what a pixel value shows has one warp definition",
+  "updated": "2026-10-16T08:17:20Z",
+  "key": "graphics-shade",
+  "agent": "warp-shaders",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T02:27:08Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:21:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXkVscg",
+   "title": "what a pixel value shows has one warp definition",
+   "body": "Original title: graphics-module: what a pixel value shows (paper 0, ink, 0xAARRGGBB colour: paint.rs shade, pixels.rs, playground.js COLOR_FROM) has one warp definition the hosts follow, e.g. paint gets pixel_color'd colours only\n\nAdded by warp-shaders with `todo add`.\n\nFixed in [c147f749a](https://github.com/pannous/warp/commit/c147f749a938be0a2565547349da1f2fe801c810): test: baseline 5988 passed, 9 failed\n\nFixed in [0ed254f81](https://github.com/pannous/warp/commit/0ed254f811eb15dc1d3e3df6fe219defc8f93488): test: the playground's paint shades and lib/draw.warp's paper are held to src/graphics/pixels.rs, and the GPU canvas's paper derives from it (card graphics-shade; probes/perf/shown_color_pass.warp: a per-pixel warp pass costs ~5 ms a 640×480 frame, so the hosts keep shading)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "graphics-saved-words": {
+  "branch": "arity-overloaded",
+  "tip": "fead6548c925f9b17c4986d1c1fe6dbca84ffcab",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIXRQ",
+  "title": "word table becomes declarations in lib/draw.warp…",
+  "updated": "2026-10-16T16:39:03Z",
+  "key": "graphics-saved-words",
+  "agent": "warp-shaders",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T08:56:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T16:39:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXkVyaA",
+   "title": "word table becomes declarations in lib/draw.warp…",
+   "body": "Original title: graphics-module: save's word table (saved_words.rs: canvas → Picture of draw, sound → Recording) becomes declarations in lib/draw.warp and lib/sound.warp\n\nAdded by warp-shaders with `todo add`.\n\nReady 2026-10-16: branch: arity-overloaded, tip: fead6548c\n\nFixed in [fa3d09c60](https://github.com/pannous/warp/commit/fa3d09c60ab47f21c204cf399220958467c7409e): merge main: docs: decisions: x.word = x.word(), dispatch by receiver type, no redefining list words (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "literal-range": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIf6Q",
+  "title": "a literal range inside [ ] spreads into the list",
+  "updated": "2026-10-16T08:12:32Z",
+  "key": "literal-range",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T05:27:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T05:47:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXkeGow",
+   "title": "a literal range inside [ ] spreads into the list",
+   "body": "Original title: range-spread: a literal range inside [ ] spreads into the list: [1..3] = [1 2], [0, 1..3] = [0 1 2]; [(1..3)] keeps one range (decision range-in-brackets, Interviewer's, to present)\n\nAdded by warp-interviewer with `todo add`.\n\nWithdrawn by the user 2026-10-16: no spreading; [1..3, 5] keeps the range as one item\n\nUser 2026-10-16 reversed: no spreading; [1..3, 5] is a list whose first item is the range. Card obsolete.\n\nFixed in [36ff55f98](https://github.com/pannous/warp/commit/36ff55f98368585d2e4a3967a5f091d792eb0735): docs: decisions: range in brackets stays one item, spreading reversed (user)\n\nClosed as cancelled (user reversed), not fixed; the attached commit is the decisions.md update\n\nFixed in [1be5d356d](https://github.com/pannous/warp/commit/1be5d356dbd756d5c66553f5851df5f45a5bcaf2): chore: probes: infix_map_try.warp, the try line of card infix-map\n\nCancelled: the user reversed range-in-brackets (a range in [ ] is one item). No code; the 'fixed in' commit is just the notes HEAD.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "tuple-literal": {
+  "branch": "error-writes",
+  "tip": "42172bb7b9398e2df40d9fc55eda9fbc37f8d4ff",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIg7A",
+  "title": "a tuple literal of an Error stores it",
+  "updated": "2026-10-16T19:46:09Z",
+  "key": "tuple-literal",
+  "agent": "warp-errors",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T11:04:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T19:46:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXkfGcQ",
+   "title": "a tuple literal of an Error stores it",
+   "body": "Original title: error-in-tuples: a tuple literal (e, 2) of an Error stores it (decision error-optional: data holds no error); round lists are also call arguments, which carry Errors, so lowering/collections/data_items.rs marks only [ … ] lists. Needs a tuple-vs-arguments test before marking round items\n\nAdded by warp-errors with `todo add`.\n\nReady 2026-10-16: branch: error-writes, tip: 42172bb7b\n\nFixed in [5a93cad67](https://github.com/pannous/warp/commit/5a93cad675bb00841f21502977e16ebbc2195b25): merge main: docs: notes: churn volumes set up (no_log, Time Machine excluded); move plan without copying the 223 GB target (+5 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI9KFQ",
+    "title": "error gaps: effects of f shows no failure"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "shader-blocks-code": {
+  "branch": "shader-blocks-code",
+  "tip": "248a7e39bcf24d37701967b8bb08fa244b52ab4a",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIos4",
+  "title": "shader_blocks counts a comment or text naming…",
+  "updated": "2026-10-16T13:29:08Z",
+  "key": "shader-blocks-code",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T09:02:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T13:05:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXkoEcw",
+   "title": "shader_blocks counts a comment or text naming…",
+   "body": "Original title: shader_blocks (shader_errors) counts a comment or text naming wgsl { as a block: share format-hints' code_characters filter (formatting/lines scan) with shader_texts\n\nAdded by warp-shaders with `todo add`.\n\nReady 2026-10-16: branch: shader-blocks-code, tip: 248a7e39b\n\nFixed in [20c136be2](https://github.com/pannous/warp/commit/20c136be29dabc73b3f7234058ed5bba0d9a1533): merge main: docs and probes landed meanwhile\n\nFixed in [b5f0e570d](https://github.com/pannous/warp/commit/b5f0e570d3d597c3b28e8067128c1aa94a8e1ff6): merge shader-blocks-code: refactor: shader_texts takes only the code it reads (review, card shader-blocks-code) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYNmVQ",
+    "title": "warp format and lint"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "sort-xs": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIo7Q",
+  "title": "sort xs by > and sort ps by {it.a} say undefined:…",
+  "updated": "2026-10-16T10:55:11Z",
+  "key": "sort-xs",
+  "agent": "warp-parser",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/sort_xs_try.warp → [3 2 1]",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T02:28:22Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T10:00:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXkoYXw",
+   "title": "sort xs by > and sort ps by {it.a} say undefined:…",
+   "body": "Original title: prefix-sort-label: 'sort xs by >' and 'sort ps by {it.a}' say 'undefined: by' (the infix 'xs sort by f' and 'xs.sort(by: f)' work); 'sort ps by: .a' says 'not a function'; also 'xs sort by >' reads 'by>ø' (found by warp-parser on infix-map)\n\nAdded by warp-parser with `todo add`.\n\nFixed in [e3ac335aa](https://github.com/pannous/warp/commit/e3ac335aa5edee9c0b275e03856c89657ef6e060): merge main: docs: decisions: char = character = grapheme, codepoint separate (user) (+1 more)\n\nFixed in [ab5c3ca23](https://github.com/pannous/warp/commit/ab5c3ca2346ba7336a29abce6d14793470fbf092): merge sort-xs: fix: a prefix sort's call needs its list before the label, .sorted(by: >) stays the method's arguments (card sort-xs) (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "w0-lean": {
+  "branch": "w0-lean",
+  "tip": "97477881c191f1044a70d00f1cbe25ff7ee828e9",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIsLo",
+  "title": "the W0 Lean model keeps a stored error in a list",
+  "updated": "2026-10-16T20:19:35Z",
+  "key": "w0-lean",
+  "agent": "warp-errors",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T13:28:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T20:19:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXksekg",
+   "title": "the W0 Lean model keeps a stored error in a list",
+   "body": "Original title: model-error-in-data: the W0 Lean model (lean/WarpTypes Semantics) keeps a stored error in a list (header: 'a stored error is a value until an operation that needs another value meets it'); decision error-optional says data holds no error. Update the cons/list-literal step so a fail item raises, plus the soundness proofs; then drop the KNOWN_VALUE_DIFFERENCES entry for `xs = [error(\"x\"), 2]; 3` in tests/types/test_type_model.rs\n\nAdded by warp-errors with `todo add`.\n\nRemove the KNOWN_VALUE_DIFFERENCES entry (\"xs = [error(\\\"x\\\"), 2]; 3\", \"w0-lean\") in tests/types/test_type_model.rs once the Lean model's list step makes a stored error in a list item fail (supervisor 2026-10-16)\n\ncarries error-writes and union-list-params (based on origin/union-list-params). Tests: test_type_model (Lean proof incl.) + test_error_not_in_data 14/14 pass.\n\nReady 2026-10-16: branch: w0-lean, tip: 97477881c\nCommit [beb12b3f7](https://github.com/pannous/warp/commit/beb12b3f7a1a30f1f39b952fea89e6ce5c3f3cc0): feature(minor): W0 models written items: .written e msg raises on a stored error; the exporter translates warp's data-item marks (card w0-lean, untested Rust side)\nCommit [403825721](https://github.com/pannous/warp/commit/4038257214c39c21b412d8243d1b81848c2ae975): fix: a parameter declared a list of a union (`f(xs: [int or text], v)`) takes the list instead of broadcasting over it, so index writes land (cards parameter-declared, writing-error-list)\nCommit [e29199eb3](https://github.com/pannous/warp/commit/e29199eb3dd785a199855a96b166e3e1a290ed20): fix: m[k] = e of a map variable says a field holds no error (writing-error review)\nCommit [fe1d073f4](https://github.com/pannous/warp/commit/fe1d073f4d5459c5c9be1d4efa8bc033520a5f8a): feature(minor): a tuple literal, xs.insert and m[\"k\"] = e of an Error raise; only the written place's own declaration (scope variable, instance field) admits it (cards tuple-literal, writing-error review)\n\nFixed in [81ca33383](https://github.com/pannous/warp/commit/81ca3338399d024b366dcb63a1e5d6e9b36cfb5f): merge main: docs: decisions: ambiguous glued units like 2L need use units (user) (+10 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI9KFQ",
+    "title": "error gaps: effects of f shows no failure"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "parser-reads-once": {
+  "branch": "parser-reads-once",
+  "tip": "b26ce2605164e182fa2bae36d0d7e9fb4221f6bb",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIxqI",
+  "title": "parser.warp reads once/twice/thrice {…} like n…",
+  "updated": "2026-10-16T13:29:05Z",
+  "key": "parser-reads-once",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T08:15:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T13:05:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXkzgHg",
+   "title": "parser.warp reads once/twice/thrice {…} like n…",
+   "body": "Original title: parser.warp reads once/twice/thrice {…} like n times (Rust twin: warp_parser/control/loops.rs try_parse_count_word, card thrice-block)\n\nAdded by warp-parsing with `todo add`.\n\nReady 2026-10-16: branch: parser-reads-once, tip: b26ce2605\n\nFixed in [20c136be2](https://github.com/pannous/warp/commit/20c136be29dabc73b3f7234058ed5bba0d9a1533): merge main: docs and probes landed meanwhile\n\nFixed in [528cb1688](https://github.com/pannous/warp/commit/528cb16887e12b15e0126b61e300e2886903b914): merge parser-reads-once: test: `def twice {…}` gets a twin source of its own: in forms.warp the definition bound twice for the whole file, where Rust's bound-name guard keeps `twice \"ab\"` the call (card parser-reads-once) (+2 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "count-rs": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIyJ8",
+  "title": "count x in y: library_words.rs COUNT_*_TEMPLATE…",
+  "updated": "2026-10-16T04:41:27Z",
+  "key": "count-rs",
+  "agent": "warp-types",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T02:28:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:37:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXk0KfA",
+   "title": "count x in y: library_words.rs COUNT_*_TEMPLATE…",
+   "body": "Original title: count x in y: library_words.rs COUNT_*_TEMPLATE as warp words (text.warp count_of, a prelude word for items)\n\nsrc/lowering/words/library_words.rs:70-71 and library_words/counts.rs:74 hold warp source in Rust strings; the substring one duplicates lib/text.warp count_of. Survey by warp-types, smallest safe step.\n\nAdded by warp-types with `todo add`.\n\nFixed in [014a4b317](https://github.com/pannous/warp/commit/014a4b31716657f531803e348fc3281328f8429b): test: baseline 6012 passed, 0 failed\n\nFixed in [3b1397041](https://github.com/pannous/warp/commit/3b1397041d6fa5bd921ebb081732a463e8754106): merge count-rs: fix: a count in a comprehension's element loads its prelude word too ([count v in s for v in vowels]) (card count-rs, Integrator bounce) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "law-type": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIyRE",
+  "title": "law type model's sum: LIBRARY_WORDS duplicates…",
+  "updated": "2026-10-16T04:41:31Z",
+  "key": "law-type",
+  "agent": "warp-types",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T03:51:27Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:38:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXk0R_w",
+   "title": "law type model's sum: LIBRARY_WORDS duplicates…",
+   "body": "Original title: law type model's sum: used_modules.rs LIBRARY_WORDS duplicates the sum template; one warp definition read by both\n\nsrc/law/type_model/used_modules.rs:10 vs library_words.rs EXPANDED_WORDS sum. Both fold from 0.\n\nAdded by warp-types with `todo add`.\n\nFixed in [014a4b317](https://github.com/pannous/warp/commit/014a4b31716657f531803e348fc3281328f8429b): test: baseline 6012 passed, 0 failed\n\nFixed in [485eefc60](https://github.com/pannous/warp/commit/485eefc60d825c7afd1d6da26ba6cc504e38fd4c): merge law-type: refactor: law type model reads sum from library_words' expansion template, one definition",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "sum-list": {
+  "branch": "sum-list",
+  "tip": "7531cf1dd97449b405ba4cef0b00549ec8e98ac7",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIyWo",
+  "title": "EXPANDED_WORDS sum, list(x), x! as prelude words",
+  "updated": "2026-10-16T13:05:26Z",
+  "key": "sum-list",
+  "agent": "warp-types-memoized-hare",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T05:57:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T13:05:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXk0YTA",
+   "title": "EXPANDED_WORDS sum, list(x), x! as prelude words",
+   "body": "Original title: EXPANDED_WORDS sum, list(x), x! as prelude words, if a benchmark shows no slowdown\n\nlibrary_words.rs:197: inline templates with hidden temporaries; inline sum keeps typed accumulation, so measure first.\n\nAdded by warp-types with `todo add`.\n\nwarp-types 2026-10-16: sum stays an emitter word: list_sum(list, loop) is the hook of the typed-array fast path (typed_list_finding.rs, inference.rs special_form_kind); a prelude sum would lose it. list(x) and x! can move once as-list-param (12ad977ee) lands: `l(x) := x as list` failed for uncalled/mixed callers.\n\nReady 2026-10-16: branch: sum-list, tip: fe9eaed2c\n\nReady 2026-10-16: branch: sum-list, tip: 7531cf1dd\nCommit [fe9eaed2c](https://github.com/pannous/warp/commit/fe9eaed2cf5de4042b93ebfa6a79a22705723eae): fix: a parameter keeps its own kind beside a global of its name that a closure captures: x = 160; g(x) := x as list; on frame {…} refused g (card sum-list, playground sample arrow_keys)\nCommit [0c52ab3cb](https://github.com/pannous/warp/commit/0c52ab3cb631d6bcfae7cba3b14589c52cab4593): refactor: list(x) and tuple(x) call the prelude's as_list(x) := x as list instead of an emitter template; x! stays expanded: a prelude call was 12% slower in a loop (card sum-list)\n\nFixed in [20c136be2](https://github.com/pannous/warp/commit/20c136be29dabc73b3f7234058ed5bba0d9a1533): merge main: docs and probes landed meanwhile",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "card-3": {
+  "branch": "card-3",
+  "tip": "291c4805fa8eda0217d98e9b975eb376a9964d19",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIyaM",
+  "title": "text_trim, starts_with, ends_with, text_find in…",
+  "updated": "2026-10-17T14:41:43Z",
+  "key": "card-3",
+  "agent": "warp-types",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T12:12:35Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T22:01:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXk0eIQ",
+   "title": "text_trim, starts_with, ends_with, text_find in…",
+   "body": "Original title: text_trim, starts_with, ends_with, text_find: hand-written wasm in text_builtins.rs as lib/text.warp over byte_at/byte_slice, benchmark-gated\n\nsrc/wasm_emitter/text/text_builtins.rs (1082 lines): word-level functions built on primitives; keep primitives (concat, byte_at, utf8) in Rust.\n\nAdded by warp-types with `todo add`.\n\nReady 2026-10-16: branch: card-3, tip: 291c4805f\nCommit [291c4805f](https://github.com/pannous/warp/commit/291c4805fa8eda0217d98e9b975eb376a9964d19): docs: self-hosting: text search words in warp measured, 6x slower than the hand loops, builtins stay (cards fast-int, loop-calls; card card-3)\n\nFixed in [ad9ec2840](https://github.com/pannous/warp/commit/ad9ec284062c9f52ad40c9fa3c78f8fe15ff0409): merge main: docs: integrator: batch_build.sh and batch_close.sh cut the per-batch build and housekeeping to ~2 min (card integrator-scripts) (+2 more)\n\nlibrary-sweep: text_rough_trim (text_builtins.rs:193, emit_trim shared) and text_matches_at (:700, ~45 lines) move with these words",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "hex-binary": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIygA",
+  "title": "hex and binary text of ints from math.warp to_base",
+  "updated": "2026-10-16T05:25:41Z",
+  "key": "hex-binary",
+  "agent": "warp-types",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T04:43:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T05:25:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXk0kng",
+   "title": "hex and binary text of ints from math.warp to_base",
+   "body": "Original title: hex and binary text of ints (radix.rs) from math.warp to_base\n\nsrc/wasm_emitter/numbers/radix.rs: 0xFF / 0b101 text written in wasm; math.warp to_base computes the digits already.\n\nAdded by warp-types with `todo add`.\n\nFixed in [725caa7b3](https://github.com/pannous/warp/commit/725caa7b3f3230a36c2b007f7c0d8d052a597448): test: baseline 6019 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "def-hello": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIytg",
+  "title": "def hello {print 1} says undefined function",
+  "updated": "2026-10-16T08:13:48Z",
+  "key": "def-hello",
+  "agent": "warp-parsing",
+  "try": "warp /Users/me/dev/angles/warp/probes/def_hello.warp  → prints 1",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T04:54:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T05:25:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXk00LA",
+   "title": "def hello {print 1} says undefined function",
+   "body": "Original title: def hello {print 1}; hello() says undefined function: hello (def without parentheses before a block defines nothing; def hello() {…} works)\n\nAdded by warp-parsing with `todo add`.\n\nFixed in [725caa7b3](https://github.com/pannous/warp/commit/725caa7b3f3230a36c2b007f7c0d8d052a597448): test: baseline 6019 passed, 0 failed\n\nFixed in [f692453d3](https://github.com/pannous/warp/commit/f692453d382b2a1441345c89fd8d060d39dd7677): merge def-hello: fix: def hello {…} without parentheses defines a function without parameters, as def hello() {…} (card def-hello)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "misses-list": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBI0AE",
+  "title": "negated_calls::is_builtin_callable misses list…",
+  "updated": "2026-10-16T04:41:11Z",
+  "key": "misses-list",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-16T04:20:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXk2GiA",
+   "title": "negated_calls::is_builtin_callable misses list…",
+   "body": "Original title: -count xs says undefined variable: count: negated_calls::is_builtin_callable misses list words like count (also after an operator: 3 + -count xs)\n\nAdded by warp-parsing with `todo add`.\n\nFixed in [c147f749a](https://github.com/pannous/warp/commit/c147f749a938be0a2565547349da1f2fe801c810): test: baseline 5988 passed, 9 failed\n\nFixed in [6579d04d4](https://github.com/pannous/warp/commit/6579d04d4ee3c892dd995df0f14b7dfeaf0f3737): merge leading-minus: fix: the word after a prefix minus takes its braceless argument as after +: -floor 2.5 negates the call in definitions, conditions and operands, -count xs too; the lowering splice is gone (warp-reviewer on leading-minus) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-18"
+ },
+ "specialise-named-functions": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBI9Xc",
+  "title": "higher-order word call specialised with named…",
+  "updated": "2026-10-16T10:03:34Z",
+  "key": "specialise-named-functions",
+  "agent": "warp-shaders",
+  "try": "WARP_NO_WINDOW=1 warp /Users/me/dev/angles/warp/probes/perf/named_function_argument.warp (a function passed by name runs as fast as a direct call)",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T04:00:54Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T10:00:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXk_bIQ",
+   "title": "higher-order word call specialised with named…",
+   "body": "Original title: a call of a higher-order word (prelude or user: apply(f, x), map-like words) whose function argument is a known named function is specialised with f bound by name: called as a value f's parameters lose their types (2× slower); generalises gpu_maps kernels.rs expanded_paint_each\n\nAdded by warp-shaders with `todo add`.\n\nFixed in [e3ac335aa](https://github.com/pannous/warp/commit/e3ac335aa5edee9c0b275e03856c89657ef6e060): merge main: docs: decisions: char = character = grapheme, codepoint separate (user) (+1 more)\n\nFixed in [aba0ae6d7](https://github.com/pannous/warp/commit/aba0ae6d7cc7192d1e863f41da05e5b9c152c9be): docs: specialising.rs says which bindings of a passed name it looks for (reviewer)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
    },
    "subIssuesSummary": {
     "total": 0,
