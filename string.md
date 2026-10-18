@@ -12,7 +12,7 @@ print count codepoints in text
 ```
 
 `size`, `length`, `count` and `#` are identical and default to graphemes (`size "👍🏽"` → 1);
-bytes are named: `text.bytes`, `byte count of text`, `byte_size(text)` (decision P40).
+bytes are named: `text.bytes`, `byte_size(text)` (decision P40; `byte count of text` was dropped, rust-cleanup-drops).
 
 A char is short for character, and a character is a grapheme: a letter with its marks, not a code point.
 ```warp

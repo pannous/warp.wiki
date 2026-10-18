@@ -489,13 +489,13 @@ counts user-perceived characters (see Bytes vs graphemes below). (`test_characte
 Warp before: `size "👍🏽"` → `8` (by accident: one node × 8), `#x` of a text → `1` whatever the text, `'héllo'.length` not
 evaluated, `'👍🏽'#1` → the thumb without its skin tone modifier.  
 Warp: `'👍🏽'#1` → `"👍🏽"`, `x='a👍🏽b';x#3` → `'b'`, `#x`, `count x`, `x.length` of `"👍🏽"` → `1`, `count "🇩🇪🇫🇷"` → `2`,
-`"q\u{301}".length` → `1`, `size "👍🏽"` → `1`. Explicit units: `x.bytes` → `8`, `byte count of x` → `8`, `x.codepoints` → `2`, `x.graphemes` → `1`; `x.chars` is the list of characters, with or without `()` (`x.chars.count` → `2`).
+`"q\u{301}".length` → `1`, `size "👍🏽"` → `1`. Explicit units: `x.bytes` → `8`, `x.codepoints` → `2`, `x.graphemes` → `1`; `x.chars` is the list of characters, with or without `()` (`x.chars.count` → `2`).
 A grapheme of one code point is a `Codepoint` (`'héllo'#2` → `'é'`), a longer cluster is `Text` sharing the bytes.
 Segmentation is UAX #29 abridged (combining marks of common scripts, variation selectors, skin tone modifiers, tags, ZWJ
 emoji sequences, flag pairs, CR LF): one table, `strings::GRAPHEME_EXTEND`, drives both `grapheme_clusters` in Rust and the
 emitted `grapheme_end` runtime, no new crate. (`test_text_is_indexed_by_grapheme`, `test_text_units_are_explicit`)  
-Decision: `#`, `count`, `length` and `size` count graphemes; bytes only under their name, `x.bytes` / `byte count of x` /
-`byte_size(x)` (user, P40: "size = count"; alternatives: (a) everything by code point, like
+Decision: `#`, `count`, `length` and `size` count graphemes; bytes only under their name, `x.bytes` /
+`byte_size(x)` (`byte count of x` was dropped, decision rust-cleanup-drops) (user, P40: "size = count"; alternatives: (a) everything by code point, like
 Python 3 and Warp before, wrong for `👍🏽` and flags; (b) `size` counts bytes, as wiki/string.md first said; (c) no default unit, `#` on text a type error until the unit is named, like Swift's views). Reasons:
 [wiki/string.md](https://github.com/pannous/wasp/wiki/string) specifies "size defaults to byte length, length defaults to
 codepoint (todo: graphemes)", wiki/char.md asks for `count graphemes` and wiki/ABI.md calls "UTF-8 + iterator of grapheme

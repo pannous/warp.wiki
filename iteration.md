@@ -30,14 +30,10 @@ The [[all]] keyword takes a [[block]] on the left or right making it a [[functor
 
 Todo: what if the block retuns an iteratable? [[Ambiguity]]?
 
-Again [[broadcasting]] should make the `all` keyword superfluous in many situations. `print characters in "hello"` and `print all characters in "hello"` both run:
-
-```wasp
-print characters in "hello"
-```
+Again [[broadcasting]] should make the `all` keyword superfluous in many situations. The print walks `print characters in "hello"` and `print all characters in "hello"` were dropped (decision rust-cleanup-drops); the loop says it:
 
 ```warp
-print all characters in "hello"
+for c in "hello": print c
 ```
 
 Other Iteration see [[for]] keyword:

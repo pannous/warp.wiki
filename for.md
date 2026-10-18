@@ -59,12 +59,12 @@ The end of a range is read once, before the first round, as in Python: `n = 3; f
 rounds.
 
 In `for x in xs` the variable is also `it`; a block or lambda inside the body keeps its own `it`.
-`print name in text` prints each item, as `for name in text: print it`:
+Each item prints with `for name in text: print it` (the shorter `print name in text` was dropped, decision rust-cleanup-drops):
 
 ```wasp
 for word in ["a", "b"]: print it
 ```
 
 ```wasp
-print chars in "hey"
+for c in "hey": print c
 ```
