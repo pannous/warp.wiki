@@ -421,8 +421,10 @@ Warp before: `[1 2]+[3]` → `5`, `[1 2 3]*2` → `6` (the list was evaluated as
 Warp: `[1 2]+[3]` → `[1 2 3]` (`list_concat` copies the left cells and shares the right list, `a+b` leaves `a` unchanged);
 `[1 2 3]*2` → `Error('type error: list * int: lists only concatenate with lists (+), element-wise arithmetic needs an explicit map')`,
 element-wise lifting only through a law-governed rule ([wiki/broadcasting.md](wiki/broadcasting.md)).
-`[1 2 3]+4` asks (user, 2026-10-03): append or add to each element? Unanswered it is an error naming both explicit forms,
-`[1 2 3] + [4]` (concatenates) and `[1 2 3] .+ 4` (element-wise; also `.-` `.*` `./`).
+`[1 2 3]+4` appends: `[1 2 3 4]`, and `xs += 4` appends in place (user 2026-10-19, decision list-append-plus). The
+reason it was refused, NumPy's broadcasting (add 4 to each element), has its own spelling: `[1 2 3] .+ 4` (also `.-`
+`.*` `./`). A list on the right concatenates, `[1 2 3] + [4 5]`; a one-item list, `xs += [4]`, hints that the brackets
+are not needed. Not yet implemented (card xs-item): today `[1 2 3]+4` is still the type error naming both forms.
 `./` glued to what follows, not to an operand before it, is a file path (card play-mozart): `play ./mozart.mp3`,
 `xs ./2` is the list `[xs "./2"]`; divide each with a space, `xs ./ 2`, or glued to the operand, `xs./2`. A list variable plus a number
 (`pixel + 4`, the ignored `test_array_operations`) stays a type error.
