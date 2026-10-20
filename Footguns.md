@@ -323,6 +323,9 @@ change is a compile error where a later call would see it:
 `x=1;f(y):=x+y;x=5;f(1)` → error "f reads x … declare `global x` in f"; with `global x=1;f(y):=x+y;x=5;f(1)` → `6`.
 A free variable that never changes needs no declaration: `x=1;f(y):=x+y;f(1)` → `2`. Lists and texts work the same
 (`xs=(1 2 3);f(i):=xs#i;f(2)` → `2`); mutating them after the def also needs `global`.
+A variable the compiler makes global for such a late read stays read-only to the other functions: their fresh `x = …`
+(and any `let x = …`, even beside a declared `global x`) is their own local, so a function of one used file never
+changes a same-named variable of another: `g() := op.call; op = {call: 16}; f(n) := { op = n; op }; f(5) + g()` → `21`.
 Loop variables need no declaration: a function created inside a loop captures that iteration's value, so the classic
 footgun does not apply:
 `fs = []; for i in 0..3 { fs.add(x => x + i) }; fs#1(0), fs#2(0), fs#3(0)` → `0, 1, 2` (Python: 2, 2, 2);
