@@ -85,6 +85,17 @@ x \+ x = (2 4)  // inner addition
 x /+ x = (2 3; 3 4) // outer addition
 ```
 
+### Appending
+`+` and `+=` append an item that is no list; a list is concatenated. `t = []` starts a list:
+```warp
+xs = [1 2 3]
+xs + 4      // [1 2 3 4]
+xs += [5 6] // xs grows in place: [1 2 3 5 6]
+t = []
+t += "a"    // ["a"]
+```
+`t = ø; t += "a"` fails: start a text with `t = ""`, a list with `t = []`.
+
 
 
 The following is typical data with implicit lists in [[wasp]]:
