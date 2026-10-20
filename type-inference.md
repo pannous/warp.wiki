@@ -7,4 +7,6 @@ print type of x
 "number"
 ```
 
+This inferred type is internally referred to as `held` type.
+
 Because type inference comes at a burden for compile times it should be used consciously or mostly for scripting. One hard goal is to serialize type inference graphs so that small changes in code do not result in complete expensive calculations such as in the [[crystal]] language
