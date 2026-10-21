@@ -171,6 +171,16 @@ suffix operator ⁰ := 1
 suffix operator ³ := it*it*it
 ```
 
+A circumfix operator is a glyph pair bracketing a whole expression like parentheses; it applies its function to what it
+encloses. lib/math.warp declares the math ones, a program declares its own the same way:
+
+```
+circumfix operator ‖ ‖ := abs     // ‖-5‖+1 is 6
+circumfix operator ⌊ ⌋ := floor   // ⌊3.7⌋ is 3
+circumfix operator ⌈ ⌉ := ceil    // ⌈3.2⌉ is 4
+circumfix operator ⟦ ⟧ := round   // ⟦2.6⟧ is 3
+```
+
 Note that suffix operators correspond to (prefix) functions:
 
 ```text
