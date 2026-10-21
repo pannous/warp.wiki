@@ -207,6 +207,13 @@ match data(g(y, y)) { data($f($x, $x)) => "twice"; _ => "no" }  // twice
 
 With `replace`, holes rewrite code: `code replace data($a * 1) with a` turns `n * 1 + k * 1` into `n + k`.
 
+A rule set is a value: `rules { … }` rewrites at any depth, children first, each node by its first fitting rule until none fits; one that never settles stops with an error naming the rule that keeps firing:
+
+```warp
+simplify = rules { data($a * 1) => a; data($a + 0) => a }
+simplify(data(y * 1 * 1 + k * 1))                              // data(y + k)
+```
+
 Outside a pattern, `data(…)` with holes is a template: `$a` splices the code bound to `a`, `$(expr)` splices a computed
 value, and `$xs...` takes, then splices, the remaining items. Holes match in arm keys and right of `is` or `==`:
 
