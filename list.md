@@ -256,3 +256,5 @@ Speakable syntax for list initialization:
     id is 8 numbers
     id as 8 numbers
 ```
+
+`[]` stays a list: `print []` shows `[]`, `type([])` is list, and it still equals ø.
