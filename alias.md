@@ -38,6 +38,14 @@ x is Age        // yes
 30 is Age       // yes
 ```
 
+A list type too, a plural type word or a type phrase:
+
+```warp
+type Code = list of int
+f(c: Code) := #c
+f([1, 2])       // 2
+```
+
 The `alias` syntax of other aliases is planned too:
 
 ```text
