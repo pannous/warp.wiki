@@ -20874,23 +20874,28 @@
   "left_board": "2026-10-12"
  },
  "runtime-text": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzg_ivqw",
-  "title": "Text as number held in a variable",
-  "updated": "2026-10-10T15:51:59Z",
+  "branch": "text-cache-lru",
+  "tip": "ddaeed5b9de7627ff60f8f0ca7f298af3603b211",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCL8gY",
+  "title": "runtime text counts/cursors evicted the current…",
+  "updated": "2026-10-20T18:46:18Z",
   "key": "runtime-text",
-  "agent": "warp-worker",
+  "agent": "warp-parsing",
   "try": "",
   "repeat": "",
+  "now_by_todo": "2026-10-20T17:35:22Z",
   "assignees": [
    "pannous"
   ],
   "column": "Done",
-  "column_since": "2026-10-09T02:33:01Z",
+  "column_since": "2026-10-20T18:46:18Z",
   "content": {
-   "__typename": "DraftIssue",
-   "id": "DI_lAHOAAfgFs4BlzNRzgLUx3k",
-   "title": "Text as number held in a variable",
-   "body": "Original title: runtime-text-as-number: `t = \"7\"; t as number` of a text held in a variable passes the text through unchanged (casts.rs emit_cast_to_number's fallback), so (t as number) * 3 fails with invalid number; it needs a runtime text_as_number (Int, float or exact ratio \"1/3\") like text_as_int/text_as_float\n\nFixed in [38aeff5ee](https://github.com/pannous/warp/commit/38aeff5ee7cb309bade6957df5f08b3bbd164dd7): fix: \"4\" as number held in a variable, and t as number of a text known at run time, are the number: the literal cast is typed by the number it spells, a run-time text becomes an Int when whole, else a Float (card number-variable)\n\nFixed in [0ae9603fb](https://github.com/pannous/warp/commit/0ae9603fb9c725dadec74cc295be8472f7f13db9): Merge remote-tracking branch 'origin/annotation-html' into HEAD",
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYm-nDQ",
+   "title": "runtime text counts/cursors evicted the current…",
+   "body": "Original title: text-cache-lru: runtime text counts/cursors evicted the current long text when a longer stale text held a slot (least-count policy): parser.warp starts_at recounted the source at every position; fix: LRU + short texts bypass (branch text-cache-lru)\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277606918\n\ncloud test red: text:: test_self_pure test_self_hosted test_lexer at 9c67d9cc, 326, failed: 1 (0 environmental, 0 known), ignored: 6; build 68 s, tests 750 s, total 829 s  text::test_ascii_index_costs::ascii_text_indexes_by_the_byte: assertion `left == right` failed;\n\ncloud test green: text:: test_self_pure test_self_hosted test_lexer at ddaeed5b, 327, failed: 0 (0 environmental, 0 known), ignored: 6; build 83 s, tests 930 s, total 1027 s\n\nReady 2026-10-20: branch: text-cache-lru, tip: ddaeed5b9, express\nCommit [ddaeed5b9d](https://github.com/pannous/warp/commit/ddaeed5b9de7627ff60f8f0ca7f298af3603b211): perf: text_grapheme_offset tests each cursor's text once and keeps the slot it found, so a hit skips the least-recently-used search: the stamps had pushed the ASCII scan of test_ascii_index_costs past its budget (main takes ~10.6 M of 11 M steps there already) (card runtime-text)\nCommit [9c67d9cc80](https://github.com/pannous/warp/commit/9c67d9cc805ba454eadd67c42df93b1d68afa76d): fix: the pure runtime's text count and walks leave short texts out, as Rust's do: a lexer's words took the one count kept by turns with its source, a pure-only starts_at scan took 494 s, now 1 s (card text-cache-lru)\nCommit [929e058f9e](https://github.com/pannous/warp/commit/929e058f9e4eaf717c6cb23fd76e31c93d82f7ae): fix: the text counts and cursors keep the texts used last, short texts stay out: a longer text counted long ago held a slot, so a lexer's source and its words took the other by turns and every source.length recounted the file (parser.warp's starts_at, 84% of passes.warp's pure-only run) (card text-cache-lru)\n\nFixed in [08561ad628](https://github.com/pannous/warp/commit/08561ad628d03508958b97d75bd142a3a82ad39d): merge text-cache-lru: perf: text_grapheme_offset tests each cursor's text once and keeps the slot it found, so a hit skips the least-recently-used search: the stamps had pushed the ASCII scan of test_ascii_index_costs past its budget (main takes ~10.6 M of 11 M steps there already) (card runtime-text) (+2 more)",
+   "state": "CLOSED",
    "assignees": {
     "nodes": [
      {
@@ -20898,9 +20903,17 @@
      }
     ]
    },
-   "type": "DraftIssue"
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
   },
-  "left_board": "2026-10-12"
+  "left_board": "2026-10-22"
  },
  "try-catch": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzg_izFA",
@@ -43286,40 +43299,40 @@
   "left_board": "2026-10-15"
  },
  "plain-enum": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzhAZRkk",
-  "title": "a plain enum case is its own value of its type",
-  "updated": "2026-10-13T10:31:47Z",
+  "branch": "enum-case-words",
+  "tip": "eda16945772f50bd266e295f73c1827a878da86f",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCNylU",
+  "title": "plain enum case near a library word warns 'names…",
+  "updated": "2026-10-20T20:59:42Z",
   "key": "plain-enum",
-  "agent": "warp-dispatch",
+  "agent": "",
   "try": "",
   "repeat": "",
-  "now_by_todo": "2026-10-13T09:41:08Z",
-  "assignees": [
-   "pannous"
-  ],
+  "now_by_todo": "",
+  "assignees": [],
   "column": "Done",
-  "column_since": "2026-10-13T10:31:47Z",
+  "column_since": "2026-10-20T20:59:42Z",
   "content": {
    "__typename": "Issue",
-   "id": "I_kwDOLOquxM8AAAABW2AsYA",
-   "title": "a plain enum case is its own value of its type",
-   "body": "Original title: enum-case: a plain enum case is its own value of its type (user decision B): print Coin.Dime → Dime, Dime is Coin, Coin.Dime as int → 2, 5 as Coin / Coin(2) → Dime, f(5) for f(c: Coin) is the type error '5 is no Coin' with fix f(5 as Coin); update the pinned int tests to as int\n\nFixed in [377234473](https://github.com/pannous/warp/commit/377234473444729a341b6ddd4ee5b04c78ef1c8c): merge main: docs: decisions: match-whole-value, enum-case, enum-int, match-type-union (user)",
+   "id": "I_kwDOLOquxM8AAAABYo0oAQ",
+   "title": "plain enum case near a library word warns 'names…",
+   "body": "Original title: enum-case-words: a plain enum case near a library word (Op.Add, Bracket.Round, Op.Define) warns 'names nothing … did you mean add?': 117 warnings compiling lib/compiler/passes.warp in the Rust lane\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277727829\n\ncloud test green: welcoming:: test_plain_enum test_enum test_sum_variant test_self_pure at eda16945, 519, failed: 1 (1 environmental, 0 known), ignored: 9; build 122 s, tests 480 s, total 612 s\n\nReady 2026-10-20: branch: enum-case-words, tip: eda169457\nCommit [eda1694577](https://github.com/pannous/warp/commit/eda16945772f50bd266e295f73c1827a878da86f): fix: a plain enum's case is a known word: Op.Add, Bracket.Round and Op.Define no longer warn 'names nothing … did you mean add?' (117 warnings compiling lib/compiler/passes.warp; card plain-enum)\n\nFixed in [d4c9e26949](https://github.com/pannous/warp/commit/d4c9e2694942defa03ad8029b1ca6c5f68b16d57): merge enum-case-words: fix: a plain enum's case is a known word: Op.Add, Bracket.Round and Op.Define no longer warn 'names nothing … did you mean add?' (117 warnings compiling lib/compiler/passes.warp; card plain-enum)",
    "state": "CLOSED",
    "assignees": {
-    "nodes": [
-     {
-      "login": "pannous"
-     }
-    ]
+    "nodes": []
    },
-   "parent": null,
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX7PwLw",
+    "title": "lint hint correctness and style rules"
+   },
    "subIssuesSummary": {
     "total": 0,
     "completed": 0
    },
    "type": "Issue"
   },
-  "left_board": "2026-10-15"
+  "left_board": "2026-10-22"
  },
  "compiler-crashed": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzhAZURY",
@@ -84178,6 +84191,1986 @@
    "parent": {
     "id": "I_kwDOLOquxM8AAAABYa6z7Q",
     "title": "duration units lost in the lowered view"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "pure-parser-rest": {
+  "branch": "pure-parser-rest",
+  "tip": "2ec01600e6dfb422d8c0ff39d8ef3a0987e62435",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCH72w",
+  "title": "pure lane: parser.warp's last 8 refusals: 0…",
+  "updated": "2026-10-20T16:08:54Z",
+  "key": "pure-parser-rest",
+  "agent": "warp-pure-lambdas",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T13:27:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T16:08:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYjODYw",
+   "title": "pure lane: parser.warp's last 8 refusals: 0…",
+   "body": "Original title: pure lane: parser.warp's last 8 refusals (key/text names, else line, index_of arity, min, codepoints, /!): 0 refusals\n\nAdded by warp-pure-lambdas with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277344108\n\ncloud test green: test_self_ test_times_phrase test_element_wise_phrase test_field_named_like_builtin test_bound_names_shadow_functions parser:: at affe5834, 339, failed: 0 (0 environmental, 0 known), ignored: 8; build 176 s, tests 901 s, total 1098 s\n\ncloud test red: test_self_ test_times_phrase test_element_wise_phrase test_field_named_like_builtin test_bound_names_shadow_functions parser:: at 24d5703c, 340, failed: 1 (0 environmental, 0 known), ignored: 7; build 32 s, tests 1261 s, total 1315 s  parser::test_self_emitter::every_source_inside_the_core_runs_as_rust_runs_it: wasm_module differs from its Rust twin on 2 sources, first on probes/self_hosting/parser/parse_forms.warp:;\n\ncloud test red: test_self_ test_times_phrase test_element_wise_phrase test_field_named_like_builtin test_bound_names_shadow_functions parser:: at 490f9a98, 342, failed: 1 (0 environmental, 0 known), ignored: 7; build 261 s, tests 1261 s, total 1539 s  parser::test_self_emitter::every_source_inside_the_core_runs_as_rust_runs_it: wasm_module differs from its Rust twin on 1 sources, first on probes/parser_rest/empty_keys.warp:;\n\ncloud test green: test_self_ test_times_phrase test_element_wise_phrase test_field_named_like_builtin test_bound_names_shadow_functions parser:: at 4375b6f0, 343, failed: 0 (0 environmental, 0 known), ignored: 7; build 284 s, tests 1621 s, total 1958 s\n\nReady 2026-10-20: branch: pure-parser-rest, tip: 2ec01600e, express\nCommit [4375b6f0f5](https://github.com/pannous/warp/commit/4375b6f0f5564ab6bed5d0c47110a01fd3e5929c): fix: the keys and values of {} are the empty value itself, as Rust's: new_list(0) printed [] where Rust prints ø (emitter twin on probes/parser_rest/empty_keys.warp)\nCommit [490f9a9896](https://github.com/pannous/warp/commit/490f9a9896354eaf220394284416c902f3ab9807): fix: the pure runtime's node_add of ø and ø is ø, as Rust's: a function gathering `found += f(x)` of empty lists trapped (parser.warp's scope_of failed on every program with 'node add')\nCommit [affe583439](https://github.com/pannous/warp/commit/affe58343974a7ed24054e48efcc86e0118a722e): test: parser.warp's last pure refusals run pure: type tests per function, else/then/.method on the next line, aliases per arity, min/max, member words, /! of nodes, keys of {} (card pure-parser-rest)\nCommit [915c44747a](https://github.com/pannous/warp/commit/915c44747a5e78a129bae8b8a34429b52451fcf8): fix: pure lane: the keys and values of `{}`, the empty value, are an empty list, as in Rust (scope.warp scope_with of {})\nCommit [40a8f582bf](https://github.com/pannous/warp/commit/40a8f582bf2013e2418ec7627c7f81c3e5e4a15c): feature(minor): pure lane: `a /! b` of a ratio, a float or a value known only at run time floors the quotient, as Rust does (parser.warp's duration_text refusal)\nCommit [0e40309ff7](https://github.com/pannous/warp/commit/0e40309ff7b3cf17616ede85baf60de4d2f17f45): feature(minor): pure lane: a member naming a library word of one value, itself or a prelude alias (`t.chars`, `t.codepoints`, `m.keys`), is that word's call, a node's entry of that name first (parser.warp's code_points refusal)\nCommit [2430ec3f8a](https://github.com/pannous/warp/commit/2430ec3f8a66e3020b2a910dc495ea864d4f4857): feature(minor): pure lane: min and max, the twin of Rust's min_max.rs: comparisons over the arguments or a list literal, a list value folded at run time (parser.warp's named and dedented refusals)\nCommit [65dafa769f](https://github.com/pannous/warp/commit/65dafa769f352aff40dbbac5b8eb97b75bc601b2): fix: pure lane: a prelude alias is shadowed per arity, as Rust's word_for_unless: a program's index_of(source, part, from, n) leaves `\"abc\".index_of(c)` to the library (parser.warp's hex_value refusal)\nCommit [477fe9b4c3](https://github.com/pannous/warp/commit/477fe9b4c38fe1f7790434d17cc84d832e1b8b43): fix: parser.warp continues a line as Rust's scanning.rs line_continuation_length: `else`, `.method` or `|>` starting the next line, a line ending in then/else, a trailing `\\\\` (parser.warp's word_meanings refusal 'the unknown name else')\nCommit [3a962f49b8](https://github.com/pannous/warp/commit/3a962f49b8030c07df5bca8b328b17b08229aecf): fix: pure lane: `x is key` in one function stays a type test beside a local `key` of another; type tests see the outer names and the function's own, as Rust's Names::within (parser.warp's parameter_names and counts refusals)\n\nFixed in [9f707c2f44](https://github.com/pannous/warp/commit/9f707c2f44a6ccafd0ba444a271a6c28f5d7993d): merge pure-parser-rest: fix: the keys and values of {} are the empty value itself, as Rust's: new_list(0) printed [] where Rust prints ø (emitter twin on probes/parser_rest/empty_keys.warp) (+9 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYRQ3Zg",
+    "title": "self-hosted language (roadmap) (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "analyzer-settle": {
+  "branch": "analyzer-settle",
+  "tip": "7e4c03bd507fbb4880860549d3d1b245b5132948",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCIGn0",
+  "title": "analyzer settle is quadratic: flow.rs settle runs…",
+  "updated": "2026-10-20T15:05:32Z",
+  "key": "analyzer-settle",
+  "agent": "warp-standalone",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T13:56:22Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T15:05:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYjXAZA",
+   "title": "analyzer settle is quadratic: flow.rs settle runs…",
+   "body": "Original title: analyzer settle is quadratic: src/analyzer/user_functions/flow.rs settle runs up to slots (= every function's params + 1) rounds, each a whole-program flows()/collect_variables walk; lib/compiler/compiler.warp (passes + emitter in one program, ~2000 functions) does not finish compiling in 30 min, while each stage alone compiles in ~30 s. sample of warp-debug: settle → flows → collect_variables_inner. Wants a worklist (re-flow only the functions whose callers' kinds changed). Blocks card standalone.\n\nAdded by warp-standalone with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277355133\n\ncloud test green: test_run_time_blocks test_law test_recursive_law test_bend_laws test_gpu_functions test_gpu_auto test_mutating_bang test_print_bang test_footguns at 3c1682dd, 180, failed: 1 (1 environmental, 0 known), ignored: 1; build 192 s, tests 60 s, total 289 s\n\ncloud test green: test_run_time_blocks test_law test_recursive_law test_bend_laws test_gpu_functions test_mutating_bang test_print_bang test_footguns test_compound_accumulator test_float_accumulator test_global_float_widening test_global_node_widening test_global_typed_lists test_if_empty_branch test_mixed_results test_node_widening_in_loops test_parameter_overloads test_typed_lists test_variable_kind_clash test_widened_list_views test_bound_names_shadow_functions test_kind_changes test_constants at 7e4c03bd, 232, failed: 1 (1 environmental, 0 known), ignored: 4; build 70 s, tests 30 s, total 111 s\n\nbranch analyzer-settle, tip 7e4c03bd507fbb4880860549d3d1b245b5132948, filters: test_run_time_blocks test_law test_recursive_law test_bend_laws test_gpu_functions test_mutating_bang test_print_bang test_footguns test_compound_accumulator test_float_accumulator test_global_float_widening test_global_node_widening test_global_typed_lists test_if_empty_branch test_mixed_results test_node_widening_in_loops test_parameter_overloads test_typed_lists test_variable_kind_clash test_widened_list_views test_bound_names_shadow_functions test_kind_changes test_constants (cloud green). Watch in the full suite: a variable widened to a Node now stays one.\n\nReady 2026-10-20: branch: analyzer-settle, tip: 7e4c03bd5, express\nCommit [7e4c03bd50](https://github.com/pannous/warp/commit/7e4c03bd507fbb4880860549d3d1b245b5132948): fix: a function with a result type in its head (f(x): list := …) keeps its locals to itself, and a variable widened to a Node stays one: the main walk took every such body into one scope, where kept, found and names of many stage functions turned each other between a list and a Node forever (card analyzer-settle)\nCommit [3c1682dd40](https://github.com/pannous/warp/commit/3c1682dd40d1ed91367529d6e3002482f11f69e3): fix: run-time bangs and laws read the program's functions without the kind inference: data_holders' whole analysis of a program took 98% of compiling the passes and emitter stages together (card analyzer-settle)\n\nFixed in [3bbc7178cf](https://github.com/pannous/warp/commit/3bbc7178cf8a6d84f14a97737937f48262cce171): merge analyzer-settle: fix: a function with a result type in its head (f(x): list := …) keeps its locals to itself, and a variable widened to a Node stays one: the main walk took every such body into one scope, where kept, found and names of many stage functions turned each other between a list and a Node forever (card analyzer-settle) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "pure-lane-xs": {
+  "branch": "beautify-shared",
+  "tip": "44c43b809d8125fd87fcf6e2bb06a28fa9f9e2d5",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCIPj4",
+  "title": "pure lane: x not in xs fails with 'undefined: in'",
+  "updated": "2026-10-20T19:21:49Z",
+  "key": "pure-lane-xs",
+  "agent": "warp-reviewer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T18:44:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T19:21:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYjeW3g",
+   "title": "pure lane: x not in xs fails with 'undefined: in'",
+   "body": "Original title: pure lane: x not in xs fails with 'undefined: in' (Rust lane gives the bool); lib/compiler writes not (x in xs) 20 times meanwhile (notes/beautify_round.md)\n\nAdded by warp-reviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277364286\n\nfixed on beautify-shared c6a125ad29: cloud 490/1, the one failure (twin every_source_inside_the_core_runs_as_rust_runs_it on sort_bang_tree.warp) is card rust-lane-if (Rust if int/bool join); supervisor: integrator ignores that test onto rust-lane-if. Filters: self_ pipe_stages twin lambda comprehension enum negated parser; new test negated_operators_run_pure\n\nReady 2026-10-20: branch: beautify-shared, tip: c6a125ad2\nCommit [2719e10744](https://github.com/pannous/warp/commit/2719e107449ea8ff30751d437901b18056c9f267): refactor: lib/compiler writes x not in xs, which every lane now reads, for its 57 not (x in xs) (card beautify-round)\nCommit [2627200468](https://github.com/pannous/warp/commit/2627200468205512abe6b8164886ba322ae95d35): feature(minor): parser.warp reads every negated spelling of Rust's NEGATED_SPELLINGS: x not in xs, x ∉ xs, a nand b, a ⊼ b, a ¬& b besides x is not y (card pure-lane-xs)\nCommit [245383cf09](https://github.com/pannous/warp/commit/245383cf092655da69c47bf62a760a1c7e7d8943): refactor: emitter.warp's intrinsic is a match over the intrinsic's name, not an if-chain (card beautify-round)\nCommit [046bb39ba8](https://github.com/pannous/warp/commit/046bb39ba8fa68e589e60a7f0489d68352839e10): refactor: emitter.warp takes a group's items with items_of and a list's last item with .last, no identity maps n.map(x => x) or xs#(#xs) (card beautify-round)\nCommit [edbc86c9bf](https://github.com/pannous/warp/commit/edbc86c9bff9942747028a67f1a60d9744750372): refactor: one parts_of in walk.warp (as children walks a node) and parts_within (into opaque views), for lambdas.warp's walked_parts, plain_enums.warp's children_of and scope.warp's parts_of (card beautify-round)\nCommit [30ef0183b7](https://github.com/pannous/warp/commit/30ef0183b7d02655d3beb8d924b8227ba187c0ae): refactor: one fresh-name counter and one statements_in for every pass, in walk.warp (lambdas, comprehensions and tries counted apart; uses.warp and lambdas.warp each read a program's statements) (card beautify-round)\n\nbatch merge: REAL CONFLICT: lib/compiler/emitter.warp lib/compiler/walk.warp; merge origin/main into beautify-shared and resolve, re-Ready\n\nre-merged origin/main (conflicts emitter.warp intrinsic match, lambdas.warp): tip ee0557a6aa93514799bdbfe58c044b3fb563dcf7; twin failure on sort_bang_tree still card rust-lane-if\n\nReady 2026-10-20: branch: beautify-shared, tip: ee0557a6a\nCommit [2719e10744](https://github.com/pannous/warp/commit/2719e107449ea8ff30751d437901b18056c9f267): refactor: lib/compiler writes x not in xs, which every lane now reads, for its 57 not (x in xs) (card beautify-round)\nCommit [2627200468](https://github.com/pannous/warp/commit/2627200468205512abe6b8164886ba322ae95d35): feature(minor): parser.warp reads every negated spelling of Rust's NEGATED_SPELLINGS: x not in xs, x ∉ xs, a nand b, a ⊼ b, a ¬& b besides x is not y (card pure-lane-xs)\nCommit [245383cf09](https://github.com/pannous/warp/commit/245383cf092655da69c47bf62a760a1c7e7d8943): refactor: emitter.warp's intrinsic is a match over the intrinsic's name, not an if-chain (card beautify-round)\nCommit [046bb39ba8](https://github.com/pannous/warp/commit/046bb39ba8fa68e589e60a7f0489d68352839e10): refactor: emitter.warp takes a group's items with items_of and a list's last item with .last, no identity maps n.map(x => x) or xs#(#xs) (card beautify-round)\nCommit [edbc86c9bf](https://github.com/pannous/warp/commit/edbc86c9bff9942747028a67f1a60d9744750372): refactor: one parts_of in walk.warp (as children walks a node) and parts_within (into opaque views), for lambdas.warp's walked_parts, plain_enums.warp's children_of and scope.warp's parts_of (card beautify-round)\nCommit [30ef0183b7](https://github.com/pannous/warp/commit/30ef0183b7d02655d3beb8d924b8227ba187c0ae): refactor: one fresh-name counter and one statements_in for every pass, in walk.warp (lambdas, comprehensions and tries counted apart; uses.warp and lambdas.warp each read a program's statements) (card beautify-round)\n\nbatch merge (batch-12): beautify-shared ee0557a6aa still conflicts with main cd3f54f387: emitter.warp's builtin-word dispatch (copy_items … copy_text) is moved away on the branch, while main added entries in it (with_kind etc., batch-11b); plus items_of rewrites beside is_quote lines, walk.warp beside items_walked/quote_word, test_self_pure.rs. Merge origin/main into beautify-shared, carry main's new entries into the moved dispatch, re-Ready.\n\nReady 2026-10-20: branch: beautify-shared, tip: 44c43b809\nCommit [2719e10744](https://github.com/pannous/warp/commit/2719e107449ea8ff30751d437901b18056c9f267): refactor: lib/compiler writes x not in xs, which every lane now reads, for its 57 not (x in xs) (card beautify-round)\nCommit [2627200468](https://github.com/pannous/warp/commit/2627200468205512abe6b8164886ba322ae95d35): feature(minor): parser.warp reads every negated spelling of Rust's NEGATED_SPELLINGS: x not in xs, x ∉ xs, a nand b, a ⊼ b, a ¬& b besides x is not y (card pure-lane-xs)\nCommit [245383cf09](https://github.com/pannous/warp/commit/245383cf092655da69c47bf62a760a1c7e7d8943): refactor: emitter.warp's intrinsic is a match over the intrinsic's name, not an if-chain (card beautify-round)\nCommit [046bb39ba8](https://github.com/pannous/warp/commit/046bb39ba8fa68e589e60a7f0489d68352839e10): refactor: emitter.warp takes a group's items with items_of and a list's last item with .last, no identity maps n.map(x => x) or xs#(#xs) (card beautify-round)\nCommit [edbc86c9bf](https://github.com/pannous/warp/commit/edbc86c9bff9942747028a67f1a60d9744750372): refactor: one parts_of in walk.warp (as children walks a node) and parts_within (into opaque views), for lambdas.warp's walked_parts, plain_enums.warp's children_of and scope.warp's parts_of (card beautify-round)\nCommit [30ef0183b7](https://github.com/pannous/warp/commit/30ef0183b7d02655d3beb8d924b8227ba187c0ae): refactor: one fresh-name counter and one statements_in for every pass, in walk.warp (lambdas, comprehensions and tries counted apart; uses.warp and lambdas.warp each read a program's statements) (card beautify-round)\n\nFixed in [48b0f64c71](https://github.com/pannous/warp/commit/48b0f64c71cf75001d022a5563c265a9cf649835): merge batch-13: rust-lane-if 585883cc3 + beautify-shared 44c43b809d (tested as batch-13-e83ed74d)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "rust-lambdas": {
+  "branch": "rust-lambdas",
+  "tip": "3affaccde9c3f154177f2b7e59497be55ba0d4c1",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCI5yw",
+  "title": "Rust's lambdas.rs iterate() freshens out/item/acc…",
+  "updated": "2026-10-20T14:41:49Z",
+  "key": "rust-lambdas",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-20T14:41:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYkDCEA",
+   "title": "Rust's lambdas.rs iterate() freshens out/item/acc…",
+   "body": "Original title: nested-iteration-names: Rust's lambdas.rs iterate() freshens out/item/acc… but not hit/held/found/searching: [6, 5].any(s => [1].any(w => s == 6)) gives no (the inner any resets the outer's hit); broke parse_words.warp's shadowing check\n\nAdded by warp-self-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277407532\n\ncloud test green: functions::test_nested_iterations functions::test_lambdas functions::test_infix_iteration functions::test_nonlocal_lambdas functions::test_dot_lambda types::test_bool_type at 3affaccd, 35, failed: 0 (0 environmental, 0 known), ignored: 1; build 158 s, tests 30 s, total 203 s\n\nReady 2026-10-20: branch: rust-lambdas, tip: 3affaccde, express\nCommit [3affaccde9](https://github.com/pannous/warp/commit/3affaccde9c3f154177f2b7e59497be55ba0d4c1): fix: an iteration word inside another's function keeps its own result: iterate() freshens hit, held, found and searching too ([6, 5].any(s => [1].any(w => s == 6)) gave no; card rust-lambdas)\n\nFixed in [73fef961f4](https://github.com/pannous/warp/commit/73fef961f4172445162c0b3e23b274e9afca8337): merge rust-lambdas: fix: an iteration word inside another's function keeps its own result: iterate() freshens hit, held, found and searching too ([6, 5].any(s => [1].any(w => s == 6)) gave no; card rust-lambdas)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "pure-arity-overloads": {
+  "branch": "pure-arity-overloads",
+  "tip": "9e8e94f815aae7ed44a9c3560bdb59e36563ccbd",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCI_rY",
+  "title": "pure lane merges definitions of one name with…",
+  "updated": "2026-10-20T17:30:35Z",
+  "key": "pure-arity-overloads",
+  "agent": "warp-pure-lambdas",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T14:29:02Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T17:30:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYkJAZA",
+   "title": "pure lane merges definitions of one name with…",
+   "body": "Original title: pure-arity-overloads: the pure lane merges definitions of one name with different arities as clauses (`twice(n)`, `twice(a, b)` → unknown name pattern·clause·twice); Rust's lower_arity_overloads renames them f·<count> and resolves calls by argument count. Blocks pure-compiling passes.warp (parser.warp phrase/2 + times_phrases.warp phrase/1: main refuses, so every global goes unknown, 134 of 160 refusals)\n\nAdded by warp-pure-lambdas with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277413558\n\ncloud test green: test_self_ test_times_phrase test_element_wise_phrase parser:: at 9e8e94f8, 337, failed: 0 (0 environmental, 0 known), ignored: 7; build 117 s, tests 1231 s, total 1361 s\n\nReady 2026-10-20: branch: pure-arity-overloads, tip: 9e8e94f81, express\nCommit [9e8e94f815](https://github.com/pannous/warp/commit/9e8e94f815aae7ed44a9c3560bdb59e36563ccbd): feature(minor): probes/pure_chain/run.sh, the parser milestone as one run: parser.warp and the passes compiled pure-only lower hello.warp, emitter.warp (Rust-compiled, as the emit stage runs) emits it, the module prints hello world; host_words.warp quotes its key \"block·value\" so the Rust lane reads it\nCommit [276aac1d13](https://github.com/pannous/warp/commit/276aac1d137142a1f0cf12dc54e495a64f778cea): fix: pure lane: a for loop's variable is a local inside its loop only, so `xs[1 ..]` (slice) before `for slice in …` calls the library word, as Rust's (prelude_words.warp with_reached refused 'the unknown name slice'); with_type_module_uses keeps type_modules' order instead of sorting\nCommit [afe269321d](https://github.com/pannous/warp/commit/afe269321d501caa18b35494a29a34354b3c83cd): feature(minor): pure lane: read(path) reads the file through the host's read, its failure an Error, as Rust's read_text (uses.warp file_text and rows_of refused 'group ( read')\nCommit [66e13ca900](https://github.com/pannous/warp/commit/66e13ca9006afea07023296f901306fd17568067): feature(minor): pure lane: module_directory is the folder of the file it is written in, as Rust's loader with_module_directory (uses.warp std_module_path refused 'the unknown name module_directory')\nCommit [63bfdcd118](https://github.com/pannous/warp/commit/63bfdcd118cd94b3f08f1f72ab14fca7291ccd5f): feature(minor): pure lane: an iteration over a library word, xs.map(len), .map(value_of), loops calling it as one over a function of the program (kind_changes.warp definition_bodies refused 'group ( map')\nCommit [caa6e428ba](https://github.com/pannous/warp/commit/caa6e428ba4efee4876294b92af27cb712712d68): feature(minor): pure lane: error(\"…\") is the Error of the message, and `x is error` tests it, as Rust's text builtin error (times_phrases.warp meaning refused)\nCommit [c315de1102](https://github.com/pannous/warp/commit/c315de1102d7038d0f5e46e522709da4c94707a3): feature(minor): pure lane: a case pattern nested in another, Key(Key(word, Op.Dot, label), Op.Colon, value), tests and binds its part in turn (welcome_forms.warp colon_case refused)\nCommit [49773e46b0](https://github.com/pannous/warp/commit/49773e46b0c8f13305cb6a575ef07de57ecd134b): feature(minor): pure lane: a program calling a word of one type module (xs.flatten(), unique(xs)) uses lib/list.warp, map.warp, text.warp or time.warp, as Rust's with_type_module_uses (passes stage rows refused '.flatten()')\nCommit [0140ad5411](https://github.com/pannous/warp/commit/0140ad5411e647d119b58e3c0c8a43dbf770b369): refactor: prelude_words.warp's defined_name(line) is name_defined_in(line): kind_changes.warp defines defined_name(n) too, an overload by type the pure lane cannot dispatch yet (card pure-lane-overloads)\nCommit [752c44c558](https://github.com/pannous/warp/commit/752c44c558090d27882c4e8db83222e078d865f1): fix: emitter.warp: an operand pending in a first reading (a recursive call's result) is of the other operand's kind, so `[n] + f(n - 1)` joins lists instead of refusing 'the operator + on list and ?'\nCommit … and 5 more: git log origin/main..9e8e94f81\n\nFixed in [c993d7a070](https://github.com/pannous/warp/commit/c993d7a070723f2b2d3c6dc05ddc39ba2ef10924): merge pure-arity-overloads: feature(minor): probes/pure_chain/run.sh, the parser milestone as one run: parser.warp and the passes compiled pure-only lower hello.warp, emitter.warp (Rust-compiled, as the emit stage runs) emits it, the module prints hello world; host_words.warp quotes its key \"block·value\" so the Rust lane reads it (+14 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXyt0Aw",
+    "title": "lowering crash in data versions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "rust-library": {
+  "branch": "predicate-bool",
+  "tip": "3944e660bd9be1db721efc2bd75a28afd1a647a8",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCJFCQ",
+  "title": "Rust's library is_blank/is_even/is_odd return…",
+  "updated": "2026-10-20T19:20:11Z",
+  "key": "rust-library",
+  "agent": "warp-rust-library",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T18:29:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T19:20:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYkOJAA",
+   "title": "Rust's library is_blank/is_even/is_odd return…",
+   "body": "Original title: predicate-bool: Rust's library is_blank/is_even/is_odd (every is_… predicate) return yes/no as the pure lane does; upgrade tests/modules/test_std_math_text (.rs:60,65, .pairs.warp:36,39) to [yes, no] / [yes, no, yes] in its own commit naming decision predicate-bool (interviewer approved)\n\nAdded by warp-self-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277419044\n\ncloud test green: modules::test_std_math_text at 3944e660, 15, failed: 0 (0 environmental, 0 known), ignored: 0; build 59 s, tests 30 s, total 100 s\n\nReady 2026-10-20: branch: predicate-bool, tip: 3944e660b\nCommit [3944e660bd](https://github.com/pannous/warp/commit/3944e660bd9be1db721efc2bd75a28afd1a647a8): test: the std is_… predicates (is_prime, is_blank, is_even, is_odd) are pinned as yes/no, not 1/0 (decision predicate-bool, test upgrade approved by the Interviewer)\n\nFixed in [1c8f116857](https://github.com/pannous/warp/commit/1c8f11685754d8a822c2c84c5d43f0e5f5dbf6eb): merge predicate-bool: test: the std is_… predicates (is_prime, is_blank, is_even, is_odd) are pinned as yes/no, not 1/0 (decision predicate-bool, test upgrade approved by the Interviewer)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYNmVQ",
+    "title": "warp format and lint"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "pure-lane-x02": {
+  "branch": "pure-lane-x02",
+  "tip": "661cf05efbf34403ad92d0d3c3091434a9d33ea8",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCJFqc",
+  "title": "the pure lane gives '\\x02' for `2 as char`",
+  "updated": "2026-10-20T20:20:15Z",
+  "key": "pure-lane-x02",
+  "agent": "warp-self-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T18:32:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T20:20:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYkOwHg",
+   "title": "the pure lane gives '\\x02' for `2 as char`",
+   "body": "Original title: pure-digit-char: the pure lane gives '\\x02' for `2 as char`; Rust's digit '2' is right (decision digit-as-char)\n\nAdded by warp-self-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277419687\n\ncloud test green: parser::test_self_pure parser::test_self_emitter types::test_codepoint_digit types::test_cast_bugs at 2f4ddbdf, 46, failed: 0 (0 environmental, 0 known), ignored: 1; build 61 s, tests 540 s, total 611 s\n\nReady 2026-10-20: branch: pure-lane-x02, tip: 661cf05ef\nCommit [2f4ddbdf4d](https://github.com/pannous/warp/commit/2f4ddbdf4d659333b94983c5321f5bdb62fb299f): fix: pure lane: `n as char` of an int known at run time is the digit character for 0…9 and else the code point's character, invalid_code_point beyond (runtime cast_code_point, as casts.rs; decision digit-as-char, card pure-lane-x02)\n\nFixed in [f2a89e20a3](https://github.com/pannous/warp/commit/f2a89e20a33996335bd51237df4e126f3b6f511f): merge pure-lane-x02: fix: pure lane: `n as char` of an int known at run time is the digit character for 0…9 and else the code point's character, invalid_code_point beyond (runtime cast_code_point, as casts.rs; decision digit-as-char, card pure-lane-x02)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYBfGdw",
+    "title": "element-wise numeric operators"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "pure-lane-prints": {
+  "branch": "float-digits",
+  "tip": "b733222204778e609427d5e8dfc89dcc2297ed85",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCJGcc",
+  "title": "pure lane prints 8.33333333332248946124e+03 as…",
+  "updated": "2026-10-20T20:20:26Z",
+  "key": "pure-lane-prints",
+  "agent": "warp-self-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T18:37:31Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T20:20:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYkPemw",
+   "title": "pure lane prints 8.33333333332248946124e+03 as…",
+   "body": "Original title: pure-float-digits: the pure lane prints 8.33333333332248946124e+03 as 8333.333333322491, Rust's shortest round-trip 8333.33333332249 is right (decision float-text): its float parse lands on the neighbouring double or its printer isn't shortest\n\nAdded by warp-self-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277420487\n\ncloud test red: numbers::test_text_float_exact parser::test_self_pure numbers:: types::test_cast_bugs types::test_types at c045e39c, 592, failed: 2 (1 environmental, 0 known), ignored: 12; build 157 s, tests 931 s, total 1122 s  parser::test_self_pure::long_float_literals_read_pure: x = 8.33333333332248946124e+03; x - 8333: » 0.33333332249;\n\ncloud test green: numbers::test_text_float_exact parser::test_self_pure parser::test_self_emitter parser::test_parser types::test_cast_bugs at b7332222, 75, failed: 0 (0 environmental, 0 known), ignored: 1; build 113 s, tests 480 s, total 602 s\n\nReady 2026-10-20: branch: float-digits, tip: b73322220\nCommit [d1f84677ac](https://github.com/pannous/warp/commit/d1f84677ac1432a6fbdf56e71c0ecea3ed0cea7d): fix: parser.warp marks a float literal written with an exponent `as float` (decision exact-decimals, as numbers.rs scientific_float): the pure lane read 8.33333333332248946124e+03 as the exact decimal of its shortest digits (card pure-lane-prints)\nCommit [c045e39caf](https://github.com/pannous/warp/commit/c045e39caf42a924555fd0bfca31e1479b2476fc): fix: float(text) at run time reads more digits than a double holds to the nearest float: the first 18 digits as an exact i64, scaled as a double-double by exact powers of ten (Dekker), as lib/compiler/runtime/text_numbers.warp does; it rounded digit by digit, one ulp off, and parser.warp read its float literals so (card pure-lane-prints)\n\nFixed in [ebffbdc153](https://github.com/pannous/warp/commit/ebffbdc1537d3b43a391c13169cacf139fc464ba): merge float-digits: parser.warp reads a long float literal through float(text) (card pure-lane-prints)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "units-opt-in": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCJiSE",
+  "title": "units module is active only under use units",
+  "updated": "2026-10-20T15:04:57Z",
+  "key": "units-opt-in",
+  "agent": "warp-units-opt-in",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T15:00:36Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T15:04:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYkp3Rg",
+   "title": "units module is active only under use units",
+   "body": "Original title: units-opt-in: the units module is active only under `use units` (user 2026-10-20, decision units-opt-in): no unit words read as units without it (x#m is the variable, 3km no quantity, in both lanes); lib/compiler/parser.warp and the stage programs neither import nor build the units module\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277448993\n\nuser: warp pipeline only (lib/compiler, self-hosted stages); no Rust changes, no new features\n\nwarp lane: no change needed. lib/compiler and the stage programs neither import nor build lib/units.warp (no use units, no quantity call; parser.wasm/passes.wasm built with main's warp hold none of its words). parser.warp's calendar durations and sleep_durations are the time module's. Rust lane left as is (user: don't retroactively change the Rust code). Note: 1042526e8f",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "expression-continues": {
+  "branch": "unicode-glyphs",
+  "tip": "7b53a0db781f0e17da4cc88897bd5e010f5904fb",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCJ7HM",
+  "title": "expression continues on a next line starting with…",
+  "updated": "2026-10-20T20:20:21Z",
+  "key": "expression-continues",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T18:06:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T20:20:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYlA9OQ",
+   "title": "expression continues on a next line starting with…",
+   "body": "Original title: parser.warp: an expression continues on a next line starting with else or .method, and a prefix if owns its then/else in a match arm (lib bench 'unknown name else' 6/7 and 'match' 4/6 files get past them); branch unicode-glyphs 53a6579cda..e3550dde37\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277474419\n\nReady 2026-10-20: branch: unicode-glyphs, tip: e3550dde3\nCommit [e3550dde37](https://github.com/pannous/warp/commit/e3550dde373b21ededaa33db4f79b8d6ae2b0cdf): fix: parser.warp lets a prefix if take its own then and else wherever it stands (a match arm 1: if c then a else b, Rust's owns_branches): 4 of the lib bench's 6 'unknown name match' files get past it\nCommit [53a6579cda](https://github.com/pannous/warp/commit/53a6579cda4b87f8f24434087581feda8a7eaaf6): fix: parser.warp continues an expression on a next line starting with else or a method call (if … then a ⏎ else b, xs ⏎ .map(f)): 6 of the lib bench's 7 'unknown name else' files compile pure\n\ntip e3550dde37 (2 commits over main's eb1786e6fe: 53a6579cda line continuation, e3550dde37 owns_branches); cloud green 324/0; tests line_continuations_read_self_hosted; docs: none (Rust lane already reads these)\n\ncloud test green: test_self_pure test_parser at c9436507, 63, failed: 0 (0 environmental, 0 known), ignored: 0; build 317 s, tests 480 s, total 867 s\n\nafter review: tip c94365075c (origin/main merged, continues_on_next_line dropped for main's line_continuation_length), cloud green; filters test_self_pure test_parser\n\nbatch merge: parser.warp conflicts with main: owns_branches exists twice. Main has warp-pure-lambdas' f4ef4590aa (twins Rust's owns_branches, via pure-parser-rest), the branch has e3550dde37 + refactor c94365075c (owns/owned, is_bare_if). Merge origin/main into unicode-glyphs, keep one owns_branches, re-Ready.\n\ncloud test green: test_self_pure test_self_parser test_parser at 7b53a0db, 66, failed: 0 (0 environmental, 0 known), ignored: 0; build 37 s, tests 571 s, total 619 s\n\nremerged main: one owns_branches (main's), tip 7b53a0db78 on unicode-glyphs, cloud green 66/0; Ready after runtime-text and out-part (supervisor's order)\n\ncloud test red: every_source_inside_the_core_runs_as_rust_runs_it at 7b53a0db, 0, failed: 1 (0 environmental, 0 known), ignored: 0; build 32 s, tests 750 s, total 793 s  parser::test_self_emitter::every_source_inside_the_core_runs_as_rust_runs_it: wasm_module differs from its Rust twin on 1 sources, first on probes/self_hosting/sort_bang_tree.warp:;\n\ntwin test every_source_inside_the_core_runs_as_rust_runs_it on 7b53a0db78: no hang (750 s), red on 1 source probes/self_hosting/sort_bang_tree.warp; the branch is main + one test + one probe, so main has the same difference\n\nReady 2026-10-20: branch: unicode-glyphs, tip: 7b53a0db7\nCommit [c94365075c](https://github.com/pannous/warp/commit/c94365075c067ba8544853d39f16adf81e570aaa): refactor: continued() leaves line continuation to skip_spaces' line_continuation_length (one rule, main's), dropping continues_on_next_line; the test keeps only the arm's inline if (else and method lines are parser_words_run_pure's)\nCommit [e3550dde37](https://github.com/pannous/warp/commit/e3550dde373b21ededaa33db4f79b8d6ae2b0cdf): fix: parser.warp lets a prefix if take its own then and else wherever it stands (a match arm 1: if c then a else b, Rust's owns_branches): 4 of the lib bench's 6 'unknown name match' files get past it\nCommit [53a6579cda](https://github.com/pannous/warp/commit/53a6579cda4b87f8f24434087581feda8a7eaaf6): fix: parser.warp continues an expression on a next line starting with else or a method call (if … then a ⏎ else b, xs ⏎ .map(f)): 6 of the lib bench's 7 'unknown name else' files compile pure\n\nFixed in [6fb96847ef](https://github.com/pannous/warp/commit/6fb96847ef6d7ba4e818c78dd446c6a782268391): merge unicode-glyphs: refactor: continued() leaves line continuation to skip_spaces' line_continuation_length (one rule, main's), dropping continues_on_next_line; the test keeps only the arm's inline if (else and method lines are parser_words_run_pure's) (+2 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "two-files-defining-2": {
+  "branch": "static-dispatch",
+  "tip": "b36bc0ca1dfd51b9a6a4dac2dffd301332b2d119",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCJ7u8",
+  "title": "two files defining one name with other parameter…",
+  "updated": "2026-10-20T18:42:44Z",
+  "key": "two-files-defining-2",
+  "agent": "warp-compiler-enums",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T16:06:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T18:42:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYlBgQw",
+   "title": "two files defining one name with other parameter…",
+   "body": "Original title: two lib/compiler files defining one name with other parameter types (diagnostics.warp filled(message: text, …) and a Node-typed filled) silently become overloads: a text argument picks the text one ('key not found' deep in a pass); card two-used-files only catches equal signatures — a used-file clash of differing types should be loud too\n\nAdded by warp-compiler-enums with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277475055\n\nuser decision (cross-module-overload, 9f11d0c972): NOT an error. Same-named definitions with different parameter types across the program's own files are legal multiple dispatch, chosen by the argument's actual type (a Node to filled(n: Node, …), a text to filled(message: text, …)). Build that dispatch; rename clashing helpers meanwhile. Equal signatures in two files stay the compile error.\n\ncloud test green: test_parameter_overloads test_cross_module_overload test_typed_builtins test_arrow_operators test_class_index_operator test_node_cases test_self_pure at b36bc0ca, 71, failed: 0 (0 environmental, 0 known), ignored: 2; build 62 s, tests 450 s, total 523 s\n\nbranch static-dispatch b36bc0ca1d, cloud green 71/0 (test_parameter_overloads test_cross_module_overload test_typed_builtins test_arrow_operators test_class_index_operator test_node_cases test_self_pure). Rule (Interviewer: decision static-dispatch): a declared type picks the variant written with it (n: Node / leaf: Node = \"abc\" → the Node variant, m: text → text); an untyped value is still tested at run time. docs: none (internal; overload rule as decided). The dodge-renames (d0653c507c, 687e19a224) are mostly untyped helpers = equal signatures, which stay the compile error: they stay.\n\nReady 2026-10-20: branch: static-dispatch, tip: b36bc0ca1\nCommit [b36bc0ca1d](https://github.com/pannous/warp/commit/b36bc0ca1dfd51b9a6a4dac2dffd301332b2d119): feature(minor): a declared type picks its overload variant: a text held as a Node takes filled(n: Node), an untyped value is still tested at run time (card two-files-defining-2, decision cross-module-overload)\n\nFixed in [cd3f54f387](https://github.com/pannous/warp/commit/cd3f54f387f0c693c9ee373fb6e5df59ce133319): test: baseline 6352 passed, 2 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "standalone-compiler": {
+  "branch": "standalone-compiler",
+  "tip": "91a31c99c30dc56e8ca957f530c37fcf3e6be97d",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCJ8Cs",
+  "title": "standalone-compiler fixes for stage_pair.warp:…",
+  "updated": "2026-10-20T16:21:46Z",
+  "key": "standalone-compiler",
+  "agent": "warp-analyzer-settle",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T15:23:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T16:21:46Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYlByZA",
+   "title": "standalone-compiler fixes for stage_pair.warp:…",
+   "body": "Original title: standalone-compiler fixes for probes/stage_pair.warp: with_article in words.warp, lambda reads enclosing local named like a function, compiler.warp passes the prelude to lowered_program\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277475371\n\nReady 2026-10-20: branch: standalone-compiler, tip: 91a31c99c\nCommit [91a31c99c3](https://github.com/pannous/warp/commit/91a31c99c30dc56e8ca957f530c37fcf3e6be97d): fix: a function nested by a lambda reads its enclosing body's local named like a function elsewhere: held = …; part = i => held beside held(name, suffix) said 'held needs 2 arguments' (emitter.warp's meta_node beside multiple_assignments.warp; card standalone)\nCommit [f3e7f6d2d1](https://github.com/pannous/warp/commit/f3e7f6d2d1441d8a2792f87b6c055bbe7462f220): fix: with_article lives once, in words.warp: emitter.warp and diagnostics.warp both declared it, so a program using both stages was refused (card standalone)\nCommit [86cf6af2e5](https://github.com/pannous/warp/commit/86cf6af2e5295e9fabc9e8c2610da53197577b31): fix: compiler.warp passes the prelude's text to lowered_program (it takes the prelude since prelude-for-pure) (card standalone)\n\nFixed in [5466bdbd5e](https://github.com/pannous/warp/commit/5466bdbd5e61e4f520753236827a9b671cd8c812): merge main: notes: compiler_enums: T2 done on type-holders, the pure twin open (card rust-lane-int) (+13 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI2tTg",
+    "title": "major code cleanup and simplification. (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "warp-profile": {
+  "branch": "warp-profile",
+  "tip": "f534e6ff3943a8d5fc9bba11d2cd7d3cd7ee6d97",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCKXP4",
+  "title": "WARP_PROFILE=<file> runs the module under…",
+  "updated": "2026-10-20T16:08:09Z",
+  "key": "warp-profile",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T15:51:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T16:08:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYldtGQ",
+   "title": "WARP_PROFILE=<file> runs the module under…",
+   "body": "Original title: warp-profile: WARP_PROFILE=<file> runs the module under wasmtime's GuestProfiler (sampled each epoch tick, wasm name section → warp function names) and writes Firefox Profiler JSON (profiler.firefox.com); covers the self-hosted stage programs too, so the speed round sees where parser.warp/passes.warp time goes. Optional later: Config::profiler(PerfMap) for samply\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277503230\n\ncloud test green: test_profile test_time_limit test_wasm_emitter at 6cf99e93, 6, failed: 0 (0 environmental, 0 known), ignored: 0; build 361 s, tests 30 s, total 433 s\n\ncloud green 6/0 on 6cf99e93f1 (test_profile test_time_limit test_wasm_emitter); tip f534e6ff3943a8d5fc9bba11d2cd7d3cd7ee6d97 adds notes/profiling.md; merge request: branch warp-profile, filters test_profile test_time_limit test_wasm_emitter\n\nReady 2026-10-20: branch: warp-profile, tip: f534e6ff3, express\nCommit [f534e6ff39](https://github.com/pannous/warp/commit/f534e6ff3943a8d5fc9bba11d2cd7d3cd7ee6d97): notes: profiling.md, how WARP_PROFILE samples a run and where the profiles go\nCommit [6cf99e93f1](https://github.com/pannous/warp/commit/6cf99e93f1b07f5470534bb979ed60da93c778fe): feature(minor): WARP_PROFILE=<file> samples a run with wasmtime's GuestProfiler at each epoch tick and writes Firefox Profiler JSON (stage programs too: later runs get -2, -3 … files); card warp-profile\n\nFixed in [98b41b4c3b](https://github.com/pannous/warp/commit/98b41b4c3bd13c018fa2f55984ab23aded1f9a40): merge warp-profile: notes: profiling.md, how WARP_PROFILE samples a run and where the profiles go (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "compile-specialised": {
+  "branch": "specialise-assigned-parameter",
+  "tip": "b3889084ace1e26320e61782e8e776849a6e0584",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCKjqQ",
+  "title": "warp compile specialised a constant argument into…",
+  "updated": "2026-10-20T16:08:33Z",
+  "key": "compile-specialised",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T16:04:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T16:08:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYlqA8Q",
+   "title": "warp compile specialised a constant argument into…",
+   "body": "Original title: specialise-assigned-parameter: warp compile specialised a constant argument into a parameter the body reassigns (at = at + 1 → 0 = 0 + 1); fix on branch specialise-assigned-parameter\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277515940\n\nbranch specialise-assigned-parameter tip b3889084ac; test a_parameter_the_body_changes_keeps_its_argument (tests/functions/test_specialised_variants.rs); found by lexer.warp blanks_end(line, 0, …) in the stage programs\n\ncloud green 13/0 on b3889084ac; merge request: branch specialise-assigned-parameter, filters test_specialised_variants test_precomputed test_constant_free_variables\n\nReady 2026-10-20: branch: specialise-assigned-parameter, tip: b3889084a, express\nCommit [b3889084ac](https://github.com/pannous/warp/commit/b3889084ace1e26320e61782e8e776849a6e0584): fix: a constant argument is no longer specialised into a parameter the body changes (`at = at + 1` became `0 = 0 + 1`, failing `warp compile` and the self-hosted stages using lexer.warp's scans)\n\nFixed in [861c6e9ce3](https://github.com/pannous/warp/commit/861c6e9ce39e3ef3120d408e7b8c8fd4ae88f366): merge specialise-assigned-parameter: fix: a constant argument is no longer specialised into a parameter the body changes (`at = at + 1` became `0 = 0 + 1`, failing `warp compile` and the self-hosted stages using lexer.warp's scans)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "local-spellings": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCK0IQ",
+  "title": "local spellings overwrote global spellings…",
+  "updated": "2026-10-20T21:39:25Z",
+  "key": "local-spellings",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-20T21:39:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYl6USQ",
+   "title": "local spellings overwrote global spellings…",
+   "body": "Original title: rust-lane: a function's local `spellings = …` in a used file (lib/compiler/source_checks.warp) overwrote the global `spellings` of another used file (node_matches.warp) instead of making a new local (notes/fixits.md local-or-global: new local), silently, no warning: the passes stage then left a used file's Op.Assign unlowered. Repro: branch pure-diagnostics-rest before 816edea376, /Volumes/Worktrees/pure-diagnostics-rest/scratch/bis (k2.warp; rename aliases back to spellings in lib/compiler/source_checks.warp)\n\nAdded by warp-self-analyzer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277532804\n\nRepro by commit (scratch/bis gets cleared): on branch pure-diagnostics-rest at bb74a6b3a6 (before the rename), a program that `use`s <worktree>/lib/compiler/passes.warp and prints checked(read(probes/compiler_enums/f_used_op.warp), its folder, read(lib/prelude.warp)) shows Op.Assign as [\"key\" '.' [\"symbol\" \"Op\"] …] instead of [\"char\" '=']. A minimal two-file version (global map in one used file, function local of the same name in another) does NOT reproduce: something about the larger program (nested map read spellings[a][b], many globals) matters.\n\nFixed by 2939cba68f (decision global-plain-write: a fresh x = … in a function is local when x became global only through late binding): main's build 2e02ba2bd gives [\"char\" '='] for the old repro with source_checks' local named spellings again.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "out-part": {
+  "branch": "list-grows-in-place",
+  "tip": "4def3eceed5916e42df10b1c9615c9751bbd0733",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCLX2o",
+  "title": "out += part of a part of unknown kind copied the…",
+  "updated": "2026-10-20T23:25:43Z",
+  "key": "out-part",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T16:54:46Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-20T23:25:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYmbqSQ",
+   "title": "out += part of a part of unknown kind copied the…",
+   "body": "Original title: list-grows-in-place: out += part of a part of unknown kind copied the whole list (quadratic: emitter.warp concatenated, list.warp flatten; a third of parser.warp's pure-only compile)\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277569386\n\ncloud test red: test_join_unknown_parts test_aliased_changes test_append_words test_concat test_node_lists test_object_list_walk test_self_pure test_self_emitter test_self_hosted_cache at 517ae2bf, 64, failed: 1 (0 environmental, 0 known), ignored: 1; build 324 s, tests 960 s, total 1333 s  lists::test_join_unknown_parts::joining_parts_of_unknown_kind_takes_linear_steps: assertion `left == right` failed;\n\ncloud test red: test_join_unknown_parts test_aliased_changes test_append_words test_concat test_node_lists test_object_list_walk test_self_pure test_self_emitter test_self_hosted_cache at 8754e83f, 65, failed: 1 (0 environmental, 0 known), ignored: 1; build 420 s, tests 1411 s, total 1911 s  lists::test_join_unknown_parts::joining_parts_of_unknown_kind_takes_linear_steps: assertion `left == right` failed;\n\ncloud test red: test_join_unknown_parts test_aliased_changes test_append_words test_concat test_node_lists test_object_list_walk test_self_pure test_self_emitter test_self_hosted_cache test_std_list test_std_coverage test_algo_dijkstra test_dynamic_range test_case_table_module at 932a9118, 83, failed: 1 (0 environmental, 0 known), ignored: 2; build 125 s, tests 990 s, total 1127 s  lists::test_join_unknown_parts::joining_parts_of_unknown_kind_takes_linear_steps: assertion `left == right` failed;\n\ncloud test red: lists:: test_aliased_changes test_append_words test_concat test_self_pure test_self_emitter test_self_hosted_cache test_std_list test_std_coverage test_algo_dijkstra test_dynamic_range test_case_table_module test_typed_list test_variables test_widen at 31e479e6, 487, failed: 1 (0 environmental, 0 known), ignored: 13; build 120 s, tests 931 s, total 1063 s  lists::test_join_unknown_parts::joining_parts_of_unknown_kind_takes_linear_steps: assertion `left == right` failed;\n\ncloud test red: test_out_part_diagnosis test_join_unknown_parts at bc1cd876, 1, failed: 2 (0 environmental, 0 known), ignored: 0; build 119 s, tests 30 s, total 161 s  lists::test_join_unknown_parts::joining_parts_of_unknown_kind_takes_linear_steps: assertion `left == right` failed;  lists::test_out_part_diagnosis::out_part_diagnosis_report: ;\n\ncloud test green: test_join_unknown_parts test_aliased_changes test_concat test_any_ test_node_json test_kind_marks test_object_list_walk test_find_any_all test_self_pure test_std_list at f589cdca, 82, failed: 0 (0 environmental, 0 known), ignored: 0; build 118 s, tests 450 s, total 581 s\n\ngreen at f589cdca (82/0, joined linear); tip c14f2d858f only drops the version tweak 31e479e6fb committed to the manifests\n\nReady 2026-10-20: branch: list-grows-in-place, tip: 4def3ecee\nCommit [c14f2d858f](https://github.com/pannous/warp/commit/c14f2d858fcaeb5c87dea2966870c65fea018413): chore: the manifests lose the version tweak 31e479e6fb committed by mistake (scripts/version-tweak.sh's -list-grows-in-place)\nCommit [f589cdca0d](https://github.com/pannous/warp/commit/f589cdca0ddc81a41f2472fe5407c35486a57809): fix: `out += part` of run-time kinds (`out = []`, ø until it grows, by the parts of an `any` list) grows a list in place: node_add_assign decides at run time, list_extend for a list or ø grown by a list, node_add's sum otherwise (the cloud diagnosis showed out = [] held as ø always took the copying node_add); the diagnosis test goes (card out-part)\nCommit [bc1cd87666](https://github.com/pannous/warp/commit/bc1cd876661baa4e20b6028f1ea1c2c3a0311bcc): test: out-part diagnosis, one cloud round: prints per variant (ps any/list, out = [] / [0] / out: list = [], += vs out = out + p) whether an alias sees the growth, the run-time types and the smallest fuel budget for 3000 parts; fails on purpose so the report reaches the log (to be deleted)\nCommit [31e479e6fb](https://github.com/pannous/warp/commit/31e479e6fbe8907e6d7af9ba17a70ad4eaa31285): fix: out += part of a part of run-time kind keeps out a list instead of widening it to a Node: emission took the copying node_add, so the in-place list_extend of 02130d3aa4 never ran (joined stayed quadratic in the cloud run) (card out-part)\nCommit [932a9118dd](https://github.com/pannous/warp/commit/932a9118ddaea1be384b53a8afc6dff6b8ac4652): fix: lib/list.warp's flatten and flat_map grow their list with += (out = out + x copied it at each item: quadratic); join_unknown_parts checks joined and flatten apart (the tip's run ran out of fuel on the two together)\nCommit [2af2545b24](https://github.com/pannous/warp/commit/2af2545b249d0d32f4af9502c55b7f3673b7b2fa): probe: profile_top.py --callers NAME sums the time in NAME by the frames that called it (found the text-count thrash under starts_at)\nCommit [8754e83f04](https://github.com/pannous/warp/commit/8754e83f040bf5017c78a8879ca60efb94586831): fix: warp compile takes the pure lane under WARP_SELF_HOSTED=pure/pure-only as warp <file> does (it compiled the usual way, so a pure-only compile measured the Rust lane)\nCommit [517ae2bf6d](https://github.com/pannous/warp/commit/517ae2bf6df33cffcc3235898b4acc9fc8896f78): test: join_unknown_parts pins the list with warp::ints\nCommit [a61a721237](https://github.com/pannous/warp/commit/a61a721237dab44d5d5a129582b866023c72da16): fix: WARP_PROFILE no longer keys the kept stage modules: a profiled self-hosted run recompiled every stage program (card warp-profile)\nCommit [02130d3aa4](https://github.com/pannous/warp/commit/02130d3aa4be8fbad594190a7dd5b341a901e89c): fix: `out += part` of a part of unknown kind grows the list in place (list_extend, a non-list item concatenated as node_add does): emitter.warp's concatenated and lib/list.warp's flatten were quadratic, a third of parser.warp's pure-only compile (card warp-profile); probes/parser_speed/profile_top.py sums WARP_PROFILE profiles\n\ncloud test green: test_join_unknown_parts test_worklist_count at 4def3ece, 4, failed: 0 (0 environmental, 0 known), ignored: 0; build 59 s, tests 30 s, total 99 s\n\nFixed in [3c2f6d568f](https://github.com/pannous/warp/commit/3c2f6d568f897332ed470cd8af857eae5cf1c942): merge list-grows-in-place: chore: the manifests lose the version tweak 31e479e6fb committed by mistake (scripts/version-tweak.sh's -list-grows-in-place) (+9 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYRQ3Zg",
+    "title": "self-hosted language (roadmap) (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "second-run": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCLgyQ",
+  "title": "second run of same branch collides with earlier…",
+  "updated": "2026-10-20T21:08:52Z",
+  "key": "second-run",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-20T21:08:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYmlUaA",
+   "title": "second run of same branch collides with earlier…",
+   "body": "Original title: cloud-test.sh: a second run of the same branch and tip with other --env or filters collides: run_name is branch+tip only, so two launches in a row share the job's folder (both ran the pure lane's filters), and a later launch's collect returns the earlier run's cloud-results/<name> ref at once (stale result). Name runs by branch+tip+a hash of env and filters, or delete the old result ref on launch.\n\nAdded by warp-self-analyzer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277578532\n\nFixed in [67b50b4f39](https://github.com/pannous/warp/commit/67b50b4f39dfb18bece0ac25604cc3169dfe2cda): fix: isolate cloud test run variants",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwS6w",
+    "title": "agent tooling, gate and CLI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "rust-lane-if": {
+  "branch": "rust-lane-if",
+  "tip": "585883cc3003b55716c549fbdbdacf15de2aa142",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCLiWE",
+  "title": "Rust lane: if c then 2 else true gives 1, not yes",
+  "updated": "2026-10-20T19:33:16Z",
+  "key": "rust-lane-if",
+  "agent": "warp-compiler-enums-moonlit-lollipop",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T17:33:53Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T19:21:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYmmglQ",
+   "title": "Rust lane: if c then 2 else true gives 1, not yes",
+   "body": "Original title: Rust lane: if c then 2 else true gives 1, not yes: an if joining an int and a bool drops the bool mark (pure lane prints yes; parser.warp:807 attributed(\"mutated\", if fully then 2 else true, …) twin-differs on probes/self_hosting/sort_bang_tree.warp once it enters the core, beautify-shared c6a125ad29)\n\nAdded by warp-reviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277580129\n\nsupervisor: for warp-compiler-enums after two-files-defining-2 (multiple dispatch); blocks the twin test once sort_bang_tree.warp enters the pure core (beautify-shared)\n\ninterviewer: decision branch-keeps-bool (8378f8acfc): yes is right, fix the Rust lane (control_flow.rs emit_if_then_else new_int path, inference.rs branches_kind/literal_kind, booleans.rs:144); then un-ignore the twin test the integrator ignored onto this card\n\ncloud test red: test_bool test_if test_control test_conditional test_self_emitter test_inference at 585883cc, 0, failed: 1 (0 environmental, 0 known), ignored: 0; build 65 s, tests 1050 s, total 1125 s\n\ncloud test green: test_bool test_if test_control test_conditional test_inference test_c_style test_footguns at 585883cc, 189, failed: 0 (0 environmental, 0 known), ignored: 2; build 61 s, tests 30 s, total 100 s\n\nbranch rust-lane-if 585883cc30, cloud green 189/0 (test_bool test_if test_control test_conditional test_inference test_c_style test_footguns). The earlier run with test_self_emitter was killed (no test finished in 900 s on every_source_inside_the_core_runs_as_rust_runs_it, the same as batch-11); the pure lane already prints yes on probes/if_mixed_bool.warp, so the twin agrees. Decision branch-keeps-bool. docs: none (internal).\n\nReady 2026-10-20: branch: rust-lane-if, tip: 585883cc3\nCommit [585883cc30](https://github.com/pannous/warp/commit/585883cc3003b55716c549fbdbdacf15de2aa142): fix: an if choosing between a number and a bool keeps the bool: if fully then 2 else true is yes, not 1 (card rust-lane-if)\n\nFixed in [48b0f64c71](https://github.com/pannous/warp/commit/48b0f64c71cf75001d022a5563c265a9cf649835): merge batch-13: rust-lane-if 585883cc3 + beautify-shared 44c43b809d (tested as batch-13-e83ed74d)\n\ncloud test green: every_source_inside_the_core_runs_as_rust_runs_it at 16d80286, 1, failed: 0 (0 environmental, 0 known), ignored: 0; build 118 s, tests 870 s, total 998 s",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "beautify-round-matches": {
+  "branch": "beautify-data-items",
+  "tip": "27cf82ce70fb5760faa92d6d60d9c78bc6264c31",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCMEHA",
+  "title": "beautify round 1-2: data_items.warp as matches…",
+  "updated": "2026-10-20T19:41:01Z",
+  "key": "beautify-round-matches",
+  "agent": "warp-self-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T17:40:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T18:42:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYnFsew",
+   "title": "beautify round 1-2: data_items.warp as matches…",
+   "body": "Original title: beautify round 1-2: data_items.warp as matches, flat_map (branch beautify-data-items)\n\nAdded by warp-self-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277614704\n\ncloud test green: parser::test_self_pure control::test_error_not_in_data control::test_or_error_type at 27cf82ce, 49, failed: 0 (0 environmental, 0 known), ignored: 0; build 63 s, tests 510 s, total 584 s\n\nReady 2026-10-20: branch: beautify-data-items, tip: 27cf82ce7\nCommit [27cf82ce70](https://github.com/pannous/warp/commit/27cf82ce70fb5760faa92d6d60d9c78bc6264c31): refactor: data_items.warp reads as matches over Key/List, flat_map replaces joined_results, attribute layer destructured once, `n is key` (beautify round items 1-2)\n\nFixed in [cd3f54f387](https://github.com/pannous/warp/commit/cd3f54f387f0c693c9ee373fb6e5df59ce133319): test: baseline 6352 passed, 2 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI2tTg",
+    "title": "major code cleanup and simplification. (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "twin-steps": {
+  "branch": "twin-deadline",
+  "tip": "179aeff30ecae401e0928514bdad5ab042088662",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCMTVg",
+  "title": "twin steps get a 300 s limit naming the source",
+  "updated": "2026-10-20T19:20:06Z",
+  "key": "twin-steps",
+  "agent": "warp-twin-steps",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T17:57:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T19:20:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYnTsBg",
+   "title": "twin steps get a 300 s limit naming the source",
+   "body": "Original title: twin steps get a 300 s limit naming the hung source (branch twin-deadline)\n\nAdded by warp-self-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277630296\n\ncloud test green: parser::test_self_emitter parser::test_self_pure at 179aeff3, 36, failed: 0 (0 environmental, 0 known), ignored: 1; build 69 s, tests 661 s, total 743 s\n\nReady 2026-10-20: branch: twin-deadline, tip: 179aeff30\nCommit [179aeff30e](https://github.com/pannous/warp/commit/179aeff30ecae401e0928514bdad5ab042088662): test: a twin step (lowering or running one source, compiling or running a twin program) that runs longer than 300 s ends the test naming its source, instead of eating the cloud run (batch-11 hang)\n\nFixed in [a0253b0fb5](https://github.com/pannous/warp/commit/a0253b0fb526a2cc73c11f57a315e99fb4350ed6): merge twin-deadline: test: a twin step (lowering or running one source, compiling or running a twin program) that runs longer than 300 s ends the test naming its source, instead of eating the cloud run (batch-11 hang)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXul1KQ",
+    "title": "timers and signal handlers re-entrancy"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "out-list": {
+  "branch": "out-list",
+  "tip": "a18b4840ddbd913fdf965a2a07f464c24aff372f",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCMlkI",
+  "title": "out + x of a list local take in-place path",
+  "updated": "2026-10-21T01:04:41Z",
+  "key": "out-list",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T00:04:13Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T01:04:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYnlrmg",
+   "title": "out + x of a list local take in-place path",
+   "body": "Original title: list-append-assign: out = out + x of a list local should take the in-place path when out has no other holder (it copies: quadratic); += grows in place for every holder (P200b), so = + needs an escape check, not a plain rewrite\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277648962\n\ncloud test red: test_self_sum test_list_ test_join_unknown_parts test_empty_start test_aliased test_std_list test_math test_prelude test_markup test_wagi test_comprehension test_self_pure test_sort test_closure lambda at 82b2b620, 0, failed: 0 (0 environmental, 0 known), ignored: 0; build 13 s, tests 0 s, total 22 s\n\ncloud test green: test_self_sum test_list_ test_join_unknown_parts test_empty_start test_aliased test_std_list test_math test_prelude test_markup test_wagi test_comprehension test_self_pure test_sort test_closure lambda at ce933c80, 337, failed: 0 (0 environmental, 0 known), ignored: 10; build 69 s, tests 391 s, total 469 s\n\nout-list | out-list | a18b4840ddbd913fdf965a2a07f464c24aff372f | test_self_sum test_list_ test_join_unknown_parts test_empty_start test_aliased test_std_list test_math test_prelude test_markup test_wagi test_comprehension test_self_pure test_sort test_closure lambda | 337/0 (cloud at ce933c80d5) | clippy+wasm32: gate's (one-build rule). New test tests/lists/test_self_sum_in_place.rs (linear fuel budget + holders keep their copy). Design note notes/self_sums.md. docs: none (an optimization, same values)\n\nReady 2026-10-21: branch: out-list, tip: a18b4840d\nCommit [9d311b8553](https://github.com/pannous/warp/commit/9d311b85536568e87500b1702c5f824a24d69451): notes: self_sums.md, when out = out + x grows in place (card out-list)\nCommit [ce933c80d5](https://github.com/pannous/warp/commit/ce933c80d5122e420851fc00dff5c98cbdd71336): fix: self_sums borrows the body before folding it (card out-list)\nCommit [82b2b620d6](https://github.com/pannous/warp/commit/82b2b620d6d164ac359ff76a06b7cb4a95c99f6a): feature(minor): `out = out + x` of a list local nothing else holds grows it in place as `out += x` does (self_sums.rs, the last lowering pass): copying the list at each step was quadratic; a list another name, list, caller, loop or lambda holds stays a copy (card out-list)\n\nReady 2026-10-21: branch: out-list, tip: a18b4840d\nCommit [9d311b8553](https://github.com/pannous/warp/commit/9d311b85536568e87500b1702c5f824a24d69451): notes: self_sums.md, when out = out + x grows in place (card out-list)\nCommit [ce933c80d5](https://github.com/pannous/warp/commit/ce933c80d5122e420851fc00dff5c98cbdd71336): fix: self_sums borrows the body before folding it (card out-list)\nCommit [82b2b620d6](https://github.com/pannous/warp/commit/82b2b620d6d164ac359ff76a06b7cb4a95c99f6a): feature(minor): `out = out + x` of a list local nothing else holds grows it in place as `out += x` does (self_sums.rs, the last lowering pass): copying the list at each step was quadratic; a list another name, list, caller, loop or lambda holds stays a copy (card out-list)\n\nFixed in [38c2c61b45](https://github.com/pannous/warp/commit/38c2c61b45e773ea31c42211618b75b621de21e3): merge out-list: notes: self_sums.md, when out = out + x grows in place (card out-list) (+2 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9t_Gg",
+    "title": "lists and empty-value concatenation"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "beautify-round-emitter": {
+  "branch": "beautify-emitter",
+  "tip": "3187880fe98146b054ceda4f28c54a84cba9c06b",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCMuYI",
+  "title": "beautify round 3-4: emitter.warp…",
+  "updated": "2026-10-20T20:20:10Z",
+  "key": "beautify-round-emitter",
+  "agent": "warp-self-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T18:26:55Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T20:20:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYnuvGw",
+   "title": "beautify round 3-4: emitter.warp…",
+   "body": "Original title: beautify round 3-4: emitter.warp mentions/added_function (branch beautify-emitter)\n\nAdded by warp-self-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277657986\n\ncloud test green: parser::test_self_emitter parser::test_self_pure node::test_parse_word control::test_error_not_in_data at 3187880f, 59, failed: 0 (0 environmental, 0 known), ignored: 1; build 31 s, tests 510 s, total 550 s\n\nReady 2026-10-20: branch: beautify-emitter, tip: 3187880fe\nCommit [3187880fe9](https://github.com/pannous/warp/commit/3187880fe98146b054ceda4f28c54a84cba9c06b): refactor: emitter.warp: placed and added_function make the functions the emitter adds (error, late dispatcher, exported builder) in one place; module.errors holds the error Function again, read back fine now (beautify round item 3, card error-index)\nCommit [f7b9272409](https://github.com/pannous/warp/commit/f7b927240931887ab0fb7dfbbe9bfc0d41b4ab2b): refactor: walk.warp mentions walks the node itself (the view only inside an opaque layer), so emitter.warp drops its copy mentions_name (beautify round item 4)\n\nbuilt on emitter-imports (5b67c151): merge emitter-imports first\n\nFixed in [d0968be851](https://github.com/pannous/warp/commit/d0968be851437a8a907b70925ad8b6db8f81dbcf): merge beautify-emitter: refactor: emitter.warp: placed and added_function make the functions the emitter adds (error, late dispatcher, exported builder) in one place; module.errors holds the error Function again, read back fine now (beautify round item 3, card error-index) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI2tTg",
+    "title": "major code cleanup and simplification. (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "cloud-fxprof": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCM8dU",
+  "title": "test_run_wasm_library fails: no matching…",
+  "updated": "2026-10-20T19:40:49Z",
+  "key": "cloud-fxprof",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T18:43:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T18:46:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYn7wwA",
+   "title": "test_run_wasm_library fails: no matching…",
+   "body": "Original title: cloud: ffi::test_run_wasm_library builds libwarp_runtime and fails 'no matching package named fxprof-processed-profile' since warp-profile (express 861c6e9ce3); the vendor branch has the crate, so the test's separate build resolves differently (batch-11b run)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277672405\n\nFixed in [82374a37fb](https://github.com/pannous/warp/commit/82374a37fbb8c21e9825f8c01c0d53f972715748): fix: the cloud lane's vendored sources go into a .cargo/config.toml above the checkout instead of --config flags, so a cargo the tests run (ffi::test_run_wasm_library's libwarp_runtime build) finds fxprof-processed-profile too (card cloud-fxprof)\n\ncloud test green: test_run_wasm_library at 82374a37, 2, failed: 0 (0 environmental, 0 known), ignored: 0; build 115 s, tests 30 s, total 159 s",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI2tTg",
+    "title": "major code cleanup and simplification. (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "def-ps": {
+  "branch": "list-plus-local",
+  "tip": "fb51a4bce282a9c4ddd0e874c18ce4ceaf648cdf",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCM-MA",
+  "title": "def j(ps: any): list { out = [1]",
+  "updated": "2026-10-20T23:55:33Z",
+  "key": "def-ps",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T21:15:55Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T23:55:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYn9GAA",
+   "title": "def j(ps: any): list { out = [1]",
+   "body": "Original title: list-plus-item: def j(ps: any): list { out = [1]; for p in ps { out = out + p }; out }; j([2, [3, 4], \"x\"]) gives [1 2] on main (items after a number part lost; += gives them)\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277674176\n\ndef-ps | list-plus-local | fb51a4bce282a9c4ddd0e874c18ce4ceaf648cdf | see local-fails' note (same branch); test upgrades to list-append-plus in 7de1caa304 (ignores dropped in the merge fb51a4bce2)\n\nReady 2026-10-21: branch: list-plus-local, tip: fb51a4bce, express\nCommit [f59c3a1cfe](https://github.com/pannous/warp/commit/f59c3a1cfedf12a458c7e2cf5fa96dbb58957111): notes: list_append_plus.md, + of a [] local, the bracket hint, the open run-time empty list (cards local-fails, def-ps)\nCommit [7de1caa304](https://github.com/pannous/warp/commit/7de1caa3041d96c7afbbf707d86a5f00cd163417): test: upgrade two tests pinning the type error of list + item to decision list-append-plus: `for x in [[1]] { x + 2 }` appends, and the prepend/add-to-each fixes are `4+[1 2 3]`'s now (card test-pins)\nCommit [a714ad4a68](https://github.com/pannous/warp/commit/a714ad4a682b30d51a1248cb77ea96fc22dd5cfb): fix: a `[]` local plus a text is no run-time sum: it appends (card local-fails)\nCommit [bf59d1b6f6](https://github.com/pannous/warp/commit/bf59d1b6f63cbd4817796c2034eddb2ad256aaef): fix: a variable given `[]` is a list to the null check too: `t = []; t + \"a\"` needs no `if t` (card local-fails)\nCommit [98b8f2005c](https://github.com/pannous/warp/commit/98b8f2005c2f1e526cb3a06dc4acc901bae4f71b): refactor: emit_run_time_text_form builds its one-item list with emit_one_item_list too (reviewer)\nCommit [0b718762a3](https://github.com/pannous/warp/commit/0b718762a39fe93a3e28720342e2ffe1331645c8): refactor: one emit_one_item_list for list_extend's item, node_add's list + item and a structure joined as its literal (reviewer)\nCommit [38b8f08b3a](https://github.com/pannous/warp/commit/38b8f08b3a506ad64ff4973b35b226f0141517d7): fix: a `[]` local is a list to `+` too (`t = []; t + \"a\"` gave ø + text), `xs += [3]` of an evident item gets the hint that the brackets are not needed, and `out = out + p` of parts of unknown kind goes to node_add, which appends or concatenates each (it list_concat'ed a number part and lost the rest) (cards local-fails, def-ps)\n\nFixed in [4dda187be7](https://github.com/pannous/warp/commit/4dda187be7326e31cca122f4dbb96f09d264c305): merge list-plus-local: notes: list_append_plus.md, + of a [] local, the bracket hint, the open run-time empty list (cards local-fails, def-ps) (+6 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9t_Gg",
+    "title": "lists and empty-value concatenation"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "pure-chain": {
+  "branch": "pure-chain-hello",
+  "tip": "496bb0172e4cabe885637ad8a7304efb9fff86d4",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCNsqA",
+  "title": "pure chain: hello.warp \"Hello \" + \"🌍\" + fails in…",
+  "updated": "2026-10-20T20:43:43Z",
+  "key": "pure-chain",
+  "agent": "warp-self-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T19:34:41Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T20:43:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYoumYg",
+   "title": "pure chain: hello.warp \"Hello \" + \"🌍\" + fails in…",
+   "body": "Original title: pure chain: hello.warp \"Hello \" + \"🌍\" + (2000 + 26) fails in emitter.warp (key not found; another run names emitter.warp's own source)\n\nAdded by warp-self-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277721760\n\ncloud test green: test_late_binding test_global test_closures test_self_pure test_self_emitter test_script_scopes test_function_maps test_quantity_global test_nonlocal test_wasm at 496bb017, 236, failed: 0 (0 environmental, 0 known), ignored: 15; build 58 s, tests 510 s, total 580 s\n\nReady 2026-10-20: branch: pure-chain-hello, tip: 496bb0172, express\nCommit [496bb0172e](https://github.com/pannous/warp/commit/496bb0172e4cabe885637ad8a7304efb9fff86d4): fix: a function's fresh `x = …` or `let x = …` stays its own local when x is global only because the compiler made it one (late binding): analyzer.warp's kind_of_key `op = op_of(n)` wrote emitter.warp's op table, so the pure chain failed with 'key not found' (card pure-chain)\n\nFixed in [2939cba68f](https://github.com/pannous/warp/commit/2939cba68f698d9aa6a132f44edf138a13505e3c): merge pure-chain-hello: fix: a function's fresh `x = …` or `let x = …` stays its own local when x is global only because the compiler made it one (late binding): analyzer.warp's kind_of_key `op = op_of(n)` wrote emitter.warp's op table, so the pure chain failed with 'key not found' (card pure-chain)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYa6z7Q",
+    "title": "duration units lost in the lowered view"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "forgets-cached": {
+  "branch": "list-count-grows",
+  "tip": "5f50d9f0e94fcd45af5eb7d293b05383753f4aee",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCNt14",
+  "title": "list_extend forgets cached count, worklist loop…",
+  "updated": "2026-10-20T20:21:01Z",
+  "key": "forgets-cached",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-20T20:21:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYovu4w",
+   "title": "list_extend forgets cached count, worklist loop…",
+   "body": "Original title: list-count-grows: list_extend forgets the cached count of the list it extends, so a worklist loop (while at <= #waiting { waiting += [...] }) recounts it each step: symbol_words/called_words in prelude_words.warp, 52% of passes.warp's pure-only run (98 s)\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277722974\n\ncloud test green: lists:: test_std_list test_comprehension test_self_pure test_self_hosted_cache test_table test_concat at 5f50d9f0, 502, failed: 0 (0 environmental, 0 known), ignored: 11; build 61 s, tests 840 s, total 909 s\n\nReady 2026-10-20: branch: list-count-grows, tip: 5f50d9f0e, express\nCommit [5f50d9f0e9](https://github.com/pannous/warp/commit/5f50d9f0e94fcd45af5eb7d293b05383753f4aee): perf: list_extend grows the kept count of the list it extends instead of forgetting it: a worklist (while at <= #waiting { … waiting += [x] }, prelude_words.warp's symbol_words and called_words) counted the whole list at every step, half of passes.warp's pure-only run (card forgets-cached)\n\nFixed in [8f5df4e202](https://github.com/pannous/warp/commit/8f5df4e202c4b205169563e13aeaf533bef83e03): merge list-count-grows: perf: list_extend grows the kept count of the list it extends instead of forgetting it: a worklist (while at <= #waiting { … waiting += [x] }, prelude_words.warp's symbol_words and called_words) counted the whole list at every step, half of passes.warp's pure-only run (card forgets-cached)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "program-cache-paths": {
+  "branch": "speed",
+  "tip": "a527e094b0da1cfc74d474a7b3ab87ba4b6531ed",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCOALc",
+  "title": "program cache keeps programs using modules by…",
+  "updated": "2026-10-20T21:12:24Z",
+  "key": "program-cache-paths",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T19:56:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T21:12:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYpDuxA",
+   "title": "program cache keeps programs using modules by…",
+   "body": "Original title: program cache keeps programs using modules by path and programs that warn: warp-pure's emit.warp skipped its 11 s compile never\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277741751\n\ncloud test red: test_program_cache test_use_modules test_self_hosted at 38b9b470, 30, failed: 1 (0 environmental, 0 known), ignored: 0; build 121 s, tests 780 s, total 912 s  programs::test_program_cache::a_module_used_by_its_path_and_a_warning_are_kept: assertion `left == right` failed;\n\ncloud test green: test_program_cache test_use_modules test_self_hosted_cache at 6a54fcb7, 28, failed: 0 (0 environmental, 0 known), ignored: 0; build 106 s, tests 390 s, total 507 s\n\nprogram-cache-paths | speed | a527e094b0da1cfc74d474a7b3ab87ba4b6531ed | test_program_cache test_use_modules test_self_hosted_cache | passed 28/28 (cloud speed-6a54fcb7) | fmt ok; clippy+wasm32 not run locally (workers build no checks; gate). New test: a_module_used_by_its_path_and_a_warning_are_kept; upgraded (own commit 357d57e7c3): a_module_looking_beyond_the_keyed_folders_is_kept_until_it_changes. docs: none (internal)\n\nReady 2026-10-20: branch: speed, tip: a527e094b, express\nCommit [6a54fcb71f](https://github.com/pannous/warp/commit/6a54fcb71f534e1786e585c4cb4aeb93b1c7d5e7): fix: the program cache keeps a compile that took a default (ask) too: its assumption is said and taken again by each cached run, so emit.warp's 'names nothing' warnings no longer keep it from the cache (card program-cache-paths)\nCommit [0afeb6a6a0](https://github.com/pannous/warp/commit/0afeb6a6a0491cf838bbb1207d14cae8552e7106): perf: the program cache and the stage cache leave out the settings only a run reads (WARP_TIME_LIMIT, WARP_PROFILE, WARP_PHASE_TIMES, WARP_CRASH_CARDS): a measured run of passes.warp recompiled its four stage programs, 41 s (card run-settings-keep)\nCommit [38b9b470f0](https://github.com/pannous/warp/commit/38b9b470f0be24c1ffadb81228f5aabfdeb852be): feature(minor): the program cache keeps programs using modules by path or from subfolders (each looked-for file's stamp checked) and programs that warn (the warnings said again by each cached run): emit.warp of the pure chain runs without its 11 s compile (card program-cache-paths)\nCommit [357d57e7c3](https://github.com/pannous/warp/commit/357d57e7c31af0f7351376f3d6c5a30ab2cd9d03): test: upgrade the program cache test: a module beyond the keyed folders is now kept until it changes (card program-cache-paths; was: not kept)\n\nFixed in [0a6183fa7c](https://github.com/pannous/warp/commit/0a6183fa7c5e2ba876b9238c083a2b7885ab58e5): merge speed: fix: the program cache keeps a compile that took a default (ask) too: its assumption is said and taken again by each cached run, so emit.warp's 'names nothing' warnings no longer keep it from the cache (card program-cache-paths) (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "run-settings-keep": {
+  "branch": "speed",
+  "tip": "a527e094b0da1cfc74d474a7b3ab87ba4b6531ed",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCOK9o",
+  "title": "cache keys leave out run-only settings",
+  "updated": "2026-10-20T21:12:31Z",
+  "key": "run-settings-keep",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T20:09:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T21:12:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYpO6AQ",
+   "title": "cache keys leave out run-only settings",
+   "body": "Original title: cache keys leave out run-only settings (WARP_TIME_LIMIT/PROFILE/PHASE_TIMES/CRASH_CARDS): a profiled or timed run recompiled every stage program (41 s for passes.warp)\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277752794\n\nrun-settings-keep | speed | a527e094b0da1cfc74d474a7b3ab87ba4b6531ed | test_program_cache | passed (cloud speed-6a54fcb7, a_run_only_setting_runs_the_kept_module) | fmt ok; clippy+wasm32 via gate. docs: none (internal)\n\nReady 2026-10-20: branch: speed, tip: a527e094b, express\nCommit [6a54fcb71f](https://github.com/pannous/warp/commit/6a54fcb71f534e1786e585c4cb4aeb93b1c7d5e7): fix: the program cache keeps a compile that took a default (ask) too: its assumption is said and taken again by each cached run, so emit.warp's 'names nothing' warnings no longer keep it from the cache (card program-cache-paths)\nCommit [0afeb6a6a0](https://github.com/pannous/warp/commit/0afeb6a6a0491cf838bbb1207d14cae8552e7106): perf: the program cache and the stage cache leave out the settings only a run reads (WARP_TIME_LIMIT, WARP_PROFILE, WARP_PHASE_TIMES, WARP_CRASH_CARDS): a measured run of passes.warp recompiled its four stage programs, 41 s (card run-settings-keep)\nCommit [38b9b470f0](https://github.com/pannous/warp/commit/38b9b470f0be24c1ffadb81228f5aabfdeb852be): feature(minor): the program cache keeps programs using modules by path or from subfolders (each looked-for file's stamp checked) and programs that warn (the warnings said again by each cached run): emit.warp of the pure chain runs without its 11 s compile (card program-cache-paths)\nCommit [357d57e7c3](https://github.com/pannous/warp/commit/357d57e7c31af0f7351376f3d6c5a30ab2cd9d03): test: upgrade the program cache test: a module beyond the keyed folders is now kept until it changes (card program-cache-paths; was: not kept)\n\nFixed in [0a6183fa7c](https://github.com/pannous/warp/commit/0a6183fa7c5e2ba876b9238c083a2b7885ab58e5): merge speed: fix: the program cache keeps a compile that took a default (ask) too: its assumption is said and taken again by each cached run, so emit.warp's 'names nothing' warnings no longer keep it from the cache (card program-cache-paths) (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "start": {
+  "branch": "empty-start",
+  "tip": "a28bb55002e7f3f6899fef7fb5bfafb0b2a2c5bf",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCOPeE",
+  "title": "ø/[] as the start of +=",
+  "updated": "2026-10-20T23:25:56Z",
+  "key": "start",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T20:14:07Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T23:25:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYpTh5A",
+   "title": "ø/[] as the start of +=",
+   "body": "Original title: ø/[] as the start of +=: `def f(ps: any) { t = []; for p in ps { t += p }; t }; f([\"a\", \"b\"])` gives \"øab\", expected [\"a\" \"b\"] (list-append-plus), and f([1, 2]) errs \"not a number\", expected [1 2]; with `t = ø` it must be the error \"ø + text: start with t = \\\"\\\"\" (decision empty-plus-text, like ø + 1), not \"øab\"\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277757409\n\ncloud test red: test_empty_start test_list_plus_number test_list_compound_add test_text_plus test_join_unknown_parts test_aliased_changes test_concat test_append_words test_bare_list test_comprehension test_empty_ test_std_list test_sort_long test_times_phrase test_worklist_count test_parser test_self_pure test_runtime_error at fbcc5891, 163, failed: 3 (0 environmental, 0 known), ignored: 1; build 308 s, tests 450 s, total 829 s  lists::test_empty_start::an_empty_list_start_appends_each_item: assertion `left == right` failed;  lists::test_join_unknown_parts::joining_parts_of_unknown_kind_takes_linear_steps: assertion `left == right` failed;  lists::test_list_compound_add::a_function_is_no_number: assertion `left == right` failed;\n\ncloud test red: test_empty_start test_list_compound_add test_join_unknown_parts at 4ed3482a, 5, failed: 4 (0 environmental, 0 known), ignored: 0; build 114 s, tests 30 s, total 154 s  lists::test_empty_start::an_empty_list_start_appends_each_item: assertion `left == right` failed;  lists::test_list_compound_add::a_function_is_no_number: assertion `left == right` failed;  lists::test_join_unknown_parts::joining_parts_of_unknown_kind_takes_linear_steps: assertion `left == right` failed;  lists::test_empty_start_diagnosis::empty_start_diagnosis_report: ;\n\ncloud test red: test_empty_start test_list_compound_add test_join_unknown_parts test_list_plus_number test_text_plus test_concat test_aliased_changes at 874bf697, 24, failed: 4 (0 environmental, 0 known), ignored: 1; build 106 s, tests 30 s, total 146 s  lists::test_empty_start::an_empty_list_start_appends_each_item: assertion `left == right` failed;  lists::test_empty_start_diagnosis::empty_start_diagnosis_report: ;  lists::test_list_compound_add::a_function_is_no_number: assertion `left == right` failed;  lists::test_join_unknown_parts::joining_parts_of_unknown_kind_takes_linear_steps: assertion `left == right` failed;\n\ncloud test green: test_empty_start test_list_compound_add test_join_unknown_parts test_list_plus_number test_text_plus test_concat test_aliased_changes test_append_words test_bare_list test_comprehension test_empty_ test_std_list test_sort_long test_parser test_self_pure lambda closure function_value at 1852a015, 332, failed: 0 (0 environmental, 0 known), ignored: 5; build 131 s, tests 570 s, total 713 s\n\nstart | empty-start | a28bb55002e7f3f6899fef7fb5bfafb0b2a2c5bf | test_empty_start test_list_compound_add test_join_unknown_parts test_list_plus_number test_text_plus test_concat test_aliased_changes test_append_words test_bare_list test_comprehension test_empty_ test_std_list test_sort_long test_parser test_self_pure lambda closure function_value | 332/0 (cloud, at 1852a0151a; then fmt + clean merge of main) | clippy+wasm32: not run locally (one-build rule), gate's. New test tests/lists/test_empty_start.rs; approved test edits in c3dd196a01 (list-append-plus, warp-interviewer); design note notes/list_append_plus.md; docs: wiki Lists (with the merge); carries out-part's commits (merge out-part first)\n\nReady 2026-10-20: branch: empty-start, tip: a28bb5500\nCommit [5f3f016e04](https://github.com/pannous/warp/commit/5f3f016e04c2d6c0360bdc55fead86e919872115): chore: cargo fmt (card start)\nCommit [1852a0151a](https://github.com/pannous/warp/commit/1852a0151a023f4429edf1100e3f177474d450d7): test: the diagnosis module line goes too (card start)\nCommit [2001be29fb](https://github.com/pannous/warp/commit/2001be29fb45bdde99c062bfffe0ff9792a372ac): fix: `t = []; for p in ps { t += p }` appends through list_extend even when the analysis foresaw none (it fell back to node_add: ø + text failed, `out += part` copied quadratically), and `fs += (x => …)` makes fs a list of functions as `fs += [x => …]` does; the diagnosis test goes (card start)\nCommit [874bf697e8](https://github.com/pannous/warp/commit/874bf697e8f62ae9ab1d4a6939b2eabc92159df8): fix: a `[]` local widened to a run-time kind still appends (`t = []; for p in ps { t += p }` failed as ø + text) (card start)\nCommit [4ed3482a24](https://github.com/pannous/warp/commit/4ed3482a245254ef06e39f8d759df4b9ff07f0ac): fix: `fs += (x => …)` appends the function, not its group; test: a temporary diagnosis of `[]` in function bodies (card start)\nCommit [03067dc73c](https://github.com/pannous/warp/commit/03067dc73cb384b68e2a9e4634ef822f99fd606e): notes: list_append_plus.md, list + item and the empty start (cards xs-item, start)\nCommit [c3dd196a01](https://github.com/pannous/warp/commit/c3dd196a01384b91627fd031b28790f8b0a2247a): test: list + item appends (user decision list-append-plus, approved by warp-interviewer): `[1 2 3]+4`, `xs+3`, `xs += 3`, `[] += 3`, `fs += (x => …)` and `[1 2] + \"z\"` give the appended list instead of the ask or type error\nCommit [b58729db32](https://github.com/pannous/warp/commit/b58729db32ea8c0b980256803c389e85871095de): feature(minor): `xs + item` and `xs += item` append an item that is no list (decision list-append-plus, card xs-item), and `t = []` starts a list that `+=` appends to while ø + text fails with the fix `t = \"\"` (decision empty-plus-text, card start): the parser keeps `[]` marked (Node::empty_list, Local::empty_list), list_extend appends a non-list item, node_add appends to a list and refuses ø + text (ø_plus_a_text); `4 + [1 2 3]` still asks\nCommit [c14f2d858f](https://github.com/pannous/warp/commit/c14f2d858fcaeb5c87dea2966870c65fea018413): chore: the manifests lose the version tweak 31e479e6fb committed by mistake (scripts/version-tweak.sh's -list-grows-in-place)\nCommit [f589cdca0d](https://github.com/pannous/warp/commit/f589cdca0ddc81a41f2472fe5407c35486a57809): fix: `out += part` of run-time kinds (`out = []`, ø until it grows, by the parts of an `any` list) grows a list in place: node_add_assign decides at run time, list_extend for a list or ø grown by a list, node_add's sum otherwise (the cloud diagnosis showed out = [] held as ø always took the copying node_add); the diagnosis test goes (card out-part)\nCommit … and 8 more: git log origin/main..a28bb5500\n\nFixed in [d078b6b8ce](https://github.com/pannous/warp/commit/d078b6b8ceb717538ad8169bc9448ca8ee9b1707): merge empty-start: chore: cargo fmt (card start) (+7 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9t_Gg",
+    "title": "lists and empty-value concatenation"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "class-named-like-type": {
+  "branch": "class-named-like-type",
+  "tip": "9228648f308c07f04a11b01a36cca3f1f529ec41",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCOQHI",
+  "title": "class named like a built-in type dispatched as…",
+  "updated": "2026-10-20T23:25:48Z",
+  "key": "class-named-like-type",
+  "agent": "warp-compiler-enums-moonlit-lollipop",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T20:14:35Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T23:25:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYpUEug",
+   "title": "class named like a built-in type dispatched as…",
+   "body": "Original title: class-named-like-type: a class named like a built-in type (emitter.warp's Function) overloaded beside a text variant is dispatched as the builtin function type, and the run-time dispatch chain spliced into `x in m` loses its grouping (int needs 2 arguments at emitter.warp:1972, probes/stage_pair.warp; from warp-standalone)\n\nAdded by warp-compiler-enums with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277758066\n\ncloud test red: test_parameter_overloads test_cross_module_overload test_typed_builtins test_arrow_operators test_class_index_operator test_self_pure test_traits test_dispatch at a31b6de4, 102, failed: 1 (0 environmental, 0 known), ignored: 2; build 123 s, tests 480 s, total 616 s  functions::test_parameter_overloads::a_class_named_like_a_type_takes_its_variant: assertion `left == right` failed;\n\ncloud test green: test_parameter_overloads test_cross_module_overload test_typed_builtins test_arrow_operators test_class_index_operator test_self_pure test_traits test_dispatch every_source_inside_the_core_runs_as_rust_runs_it at 9228648f, 104, failed: 0 (0 environmental, 0 known), ignored: 2; build 60 s, tests 510 s, total 581 s\n\nbranch class-named-like-type 9228648f30, cloud green 104/0 (test_parameter_overloads test_cross_module_overload test_typed_builtins test_arrow_operators test_class_index_operator test_self_pure test_traits test_dispatch every_source_inside_the_core_runs_as_rust_runs_it). Three fixes in overloads.rs: a declared class named like a built-in type dispatches as the class; the run-time dispatch chain is one parenthesized value (f(x) == 2 compared only the raise branch); f(x) in xs read as words is no call of f. docs: none (internal).\n\nReady 2026-10-20: branch: class-named-like-type, tip: 9228648f3\nCommit [9228648f30](https://github.com/pannous/warp/commit/9228648f308c07f04a11b01a36cca3f1f529ec41): fix: `f(x) in xs` read as words is no call of an overloaded f with the arguments in, xs: only a symbol head names a variant (card class-named-like-type)\nCommit [a31b6de4dc](https://github.com/pannous/warp/commit/a31b6de4dced55462fecd40c7ceab304f40c6291): fix: a class named like a built-in type (emitter.warp's Function) overloads as the class, and a call dispatched at run time stays one value in `f(x) in m` (int needs 2 arguments at emitter.warp:1972; card class-named-like-type)\n\nFixed in [72528dcc9a](https://github.com/pannous/warp/commit/72528dcc9a814eeb7e3238884f7c16f314bcb780): merge class-named-like-type: fix: `f(x) in xs` read as words is no call of an overloaded f with the arguments in, xs: only a symbol head names a variant (card class-named-like-type) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "local-fails": {
+  "branch": "list-plus-local",
+  "tip": "fb51a4bce282a9c4ddd0e874c18ce4ceaf648cdf",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCOgVw",
+  "title": "`t = []; u = t + \"a\"` of a [] local fails at run…",
+  "updated": "2026-10-20T23:55:38Z",
+  "key": "local-fails",
+  "agent": "warp-parsing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T21:15:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T23:55:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYpjZww",
+   "title": "`t = []; u = t + \"a\"` of a [] local fails at run…",
+   "body": "Original title: `t = []; u = t + \"a\"` (plus, not +=) of a [] local fails at run time as ø + text; and the hint that `xs += [3]` needs no brackets (list-append-plus) is missing (notes/list_append_plus.md)\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277774684\n\ncloud test red: test_empty_start test_list_plus_parts test_list_compound_add test_join_unknown_parts test_list_plus_number test_text_plus test_concat test_aliased_changes test_append_words test_list_ test_comprehension test_normalization test_hint test_std_list test_self_pure test_parser test_sort_long test_bare_list at 38b8f08b, 220, failed: 1 (0 environmental, 0 known), ignored: 6; build 106 s, tests 420 s, total 535 s  lists::test_empty_start_plus::an_empty_list_start_plus_an_item_is_a_list: assertion `left == right` failed;\n\ncloud test red: test_empty_start test_list_plus_parts test_list_compound_add test_join_unknown_parts test_concat test_text_plus test_null nulls test_optional test_normalization test_hint test_list_ test_self_pure test_append_words at bf59d1b6, 186, failed: 1 (0 environmental, 0 known), ignored: 6; build 79 s, tests 540 s, total 629 s  lists::test_empty_start_plus::an_empty_list_start_plus_an_item_is_a_list: assertion `left == right` failed;\n\ncloud test green: test_empty_start test_list_plus_parts test_list_compound_add test_join_unknown_parts test_concat test_text_plus test_null nulls test_list_ test_hint at a714ad4a, 101, failed: 0 (0 environmental, 0 known), ignored: 6; build 79 s, tests 31 s, total 121 s\n\nlocal-fails | list-plus-local | fb51a4bce282a9c4ddd0e874c18ce4ceaf648cdf | test_empty_start test_list_plus_parts test_list_compound_add test_join_unknown_parts test_concat test_text_plus test_null nulls test_list_ test_hint (101/0 at a714ad4a68; 220/1 earlier broader run, the 1 fixed since) + test_loop_text_arithmetic test_fixits test_list_plus_number 33/0 | clippy+wasm32: gate's (one-build rule). New tests tests/lists/test_empty_start_plus.rs, tests/lists/test_list_plus_parts.rs; hint 'an item is appended without brackets' for xs += [3]; refactor emit_one_item_list (reviewer). docs: wiki list.md Appending (landed) covers it; design note notes/list_append_plus.md\n\nReady 2026-10-21: branch: list-plus-local, tip: fb51a4bce, express\nCommit [f59c3a1cfe](https://github.com/pannous/warp/commit/f59c3a1cfedf12a458c7e2cf5fa96dbb58957111): notes: list_append_plus.md, + of a [] local, the bracket hint, the open run-time empty list (cards local-fails, def-ps)\nCommit [7de1caa304](https://github.com/pannous/warp/commit/7de1caa3041d96c7afbbf707d86a5f00cd163417): test: upgrade two tests pinning the type error of list + item to decision list-append-plus: `for x in [[1]] { x + 2 }` appends, and the prepend/add-to-each fixes are `4+[1 2 3]`'s now (card test-pins)\nCommit [a714ad4a68](https://github.com/pannous/warp/commit/a714ad4a682b30d51a1248cb77ea96fc22dd5cfb): fix: a `[]` local plus a text is no run-time sum: it appends (card local-fails)\nCommit [bf59d1b6f6](https://github.com/pannous/warp/commit/bf59d1b6f63cbd4817796c2034eddb2ad256aaef): fix: a variable given `[]` is a list to the null check too: `t = []; t + \"a\"` needs no `if t` (card local-fails)\nCommit [98b8f2005c](https://github.com/pannous/warp/commit/98b8f2005c2f1e526cb3a06dc4acc901bae4f71b): refactor: emit_run_time_text_form builds its one-item list with emit_one_item_list too (reviewer)\nCommit [0b718762a3](https://github.com/pannous/warp/commit/0b718762a39fe93a3e28720342e2ffe1331645c8): refactor: one emit_one_item_list for list_extend's item, node_add's list + item and a structure joined as its literal (reviewer)\nCommit [38b8f08b3a](https://github.com/pannous/warp/commit/38b8f08b3a506ad64ff4973b35b226f0141517d7): fix: a `[]` local is a list to `+` too (`t = []; t + \"a\"` gave ø + text), `xs += [3]` of an evident item gets the hint that the brackets are not needed, and `out = out + p` of parts of unknown kind goes to node_add, which appends or concatenates each (it list_concat'ed a number part and lost the rest) (cards local-fails, def-ps)\n\nFixed in [4dda187be7](https://github.com/pannous/warp/commit/4dda187be7326e31cca122f4dbb96f09d264c305): merge list-plus-local: notes: list_append_plus.md, + of a [] local, the bracket hint, the open run-time empty list (cards local-fails, def-ps) (+6 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9t_Gg",
+    "title": "lists and empty-value concatenation"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "function-value-names": {
+  "branch": "function-value-names",
+  "tip": "0da6456a9dc540acfff6a8c3f1c747e4e21e3c30",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCOids",
+  "title": "function values tracked by name program-wide",
+  "updated": "2026-10-20T21:36:32Z",
+  "key": "function-value-names",
+  "agent": "warp-standalone",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T20:33:21Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T21:36:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYplxbA",
+   "title": "function values tracked by name program-wide",
+   "body": "Original title: function values tracked by name program-wide (src/lowering/definitions/closures.rs FunctionValues): a local `found = <closure>` in one function makes every `count(x)` anywhere a closure_call (chain found → called[key] = found → count = called[key]); repro: maker(n) := x => x + n; r(n) := { found = maker(n); found }; remember(called, key) := { found = 2; called[key] = found; called }; g(called, key) := { count = called[key]; count }; print(\"abc\".remove_prefix(\"a\")) prints Error(\"not a function\") instead of bc. Blocks warp-pure (compiler.warp module fails at start-up)\n\nAdded by warp-standalone with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277776859\n\nfix on branch warp-pure cf2c94367e (holders keyed by the function binding them, r¦found); cloud lane running\n\ncloud test red: test_function_value_scope closure function_value lambda test_late_binding test_warp_pure test_self_pure test_self_emitter test_self_analyzer test_self_hosted_cache at cf2c9436, 0, failed: 0 (0 environmental, 0 known), ignored: 0; build 10 s, tests 0 s, total 19 s\n\ncloud test red: test_function_value_scope closure function_value lambda test_late_binding test_warp_pure test_self_pure test_self_emitter test_self_analyzer test_self_hosted_cache at 77ff3eff, 0, failed: 1 (0 environmental, 0 known), ignored: 0; build 67 s, tests 1951 s, total 2025 s\n\ncloud test green: test_function_value_scope closure function_value lambda test_late_binding test_self_pure at 0da6456a, 225, failed: 0 (0 environmental, 0 known), ignored: 6; build 62 s, tests 450 s, total 521 s\n\nReady 2026-10-20: branch: function-value-names, tip: 0da6456a9, express\nCommit [0da6456a9d](https://github.com/pannous/warp/commit/0da6456a9dc540acfff6a8c3f1c747e4e21e3c30): fix: a variable holding a function value belongs to the function binding it (closures.rs FunctionValues/Lifting key holders by scope, r¦found): a local found = <closure> in one function no longer makes every count(x) of the program a closure call (card function-value-names; blocked warp pure)\n\nFixed in [2ead9d50bf](https://github.com/pannous/warp/commit/2ead9d50bf8c4a5afd2b9c92a4aa7b434d21fbb8): merge function-value-names: fix: a variable holding a function value belongs to the function binding it (closures.rs FunctionValues/Lifting key holders by scope, r¦found): a local found = <closure> in one function no longer makes every count(x) of the program a closure call (card function-value-names; blocked warp pure)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "shrink-in-place": {
+  "branch": "shrink-in-place",
+  "tip": "66f96df0cb1236f5ff7c90bb33c88a8cfa2bbf61",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCO5HE",
+  "title": "`xs = xs[0 ..< #xs - 1]` of a list variable held…",
+  "updated": "2026-10-21T02:17:02Z",
+  "key": "shrink-in-place",
+  "agent": "warp-parsing",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/pop_in_place_try.warp",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T00:56:22Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T02:01:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYp801A",
+   "title": "`xs = xs[0 ..< #xs - 1]` of a list variable held…",
+   "body": "Original title: shrink-in-place: `xs = xs[0 ..< #xs - 1]` (or pop) of a list variable held as an array shrinks it in place, O(1); scope.warp's nodes_kept stack `unvisited = unvisited[0 ..< #unvisited - 1]` costs node_slice 15% + node_count 14% of the pure-only passes.warp parse stage (warp-speed profile, data/speed/parse_stage_callers*.txt); files list_changes.rs / variables.rs (lists, warp-parsing)\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277800049\n\ncloud test red: lists:: types::test_declared_list_marks:: types::test_list_test_of_a_map:: types::test_one_dispatch:: types::test_class_methods:: types::test_shared_lists:: types::test_mutating_methods:: welcoming::test_const_list_methods:: modules::test_std_collections:: modules::test_std_coverage:: modules::test_std_file_copy:: control::test_quasi_quote:: common::twins:: at d59364ea, 509, failed: 1 (0 environmental, 0 known), ignored: 12; build 102 s, tests 60 s, total 171 s  modules::test_std_coverage::every_library_word_is_called_by_a_test: lib/*.warp words no test calls: list_drop_last;\n\ncloud test green: modules::test_std_coverage:: lists::test_pop types::test_typed_builtins:: common::twins:: warp:: at bfe42b1b, 29, failed: 0 (0 environmental, 0 known), ignored: 0; build 26 s, tests 30 s, total 66 s\n\nshrink-in-place | shrink-in-place | 66f96df0cb1236f5ff7c90bb33c88a8cfa2bbf61 | lists:: + pop-using test files + common::twins:: warp:: | 509/1 at d59364ea (the 1: std coverage of list_drop_last, fixed) then 29/0 at bfe42b1b (coverage, pop, typed builtins, twins); then notes + clean merge of main | fmt+style_lint ok; clippy+wasm32 left to the gate. New test tests/lists/test_pop_in_place.rs (20000 pops within a linear fuel budget). Design: notes/shrink_in_place.md. scope.warp/walk.warp stacks use pop(). docs: none (same behaviour, faster). Sample: none.\n\nReady 2026-10-21: branch: shrink-in-place, tip: 66f96df0c\nCommit [31ff146b5b](https://github.com/pannous/warp/commit/31ff146b5b636e2ad84272c272d09a0016bcf495): notes: shrink_in_place, pop in place (card shrink-in-place)\nCommit [bfe42b1b5a](https://github.com/pannous/warp/commit/bfe42b1b5a58add1268557ea23ca8a7c9a29ccfe): test: list_drop_last, the call xs.pop() lowers to, called directly (card shrink-in-place)\nCommit [faa8dfd9f9](https://github.com/pannous/warp/commit/faa8dfd9f9cbfe6d1647d177b824c1d9b62b00d0): refactor: the compiler's node stacks take their top with pop() (scope.warp nodes_kept, walk.warp lists_in), in place now (card shrink-in-place)\nCommit [d59364ea39](https://github.com/pannous/warp/commit/d59364ea399a18cd5add680d2c2f0d5aaadd72e0): feature(minor): xs.pop() drops the last item in place: list_drop_last cuts a Node list's last cell or lowers a typed array's count, no copy of the list (card shrink-in-place)\n\nFixed in [4ec11d374f](https://github.com/pannous/warp/commit/4ec11d374ff55076cffb5b739cf44a69815c720d): merge shrink-in-place: notes: shrink_in_place, pop in place (card shrink-in-place) (+3 more)\n\nwarp-speed measured: pure-only passes.warp compile 35.5 → 26.1 s CPU (−27%, identical output), main e32148093 with vs without pop() in scope/walk, 3 alternating warm rounds.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "list-walk-once": {
+  "branch": "speed-foresee",
+  "tip": "24e046b343530564facbcf4a8de1c84091fd8c5e",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCO8Ng",
+  "title": "list_items walks a list's cells once and…",
+  "updated": "2026-10-20T21:20:39Z",
+  "key": "list-walk-once",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T21:03:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T21:20:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYp_4Bg",
+   "title": "list_items walks a list's cells once and…",
+   "body": "Original title: list_items walks a list's cells once (array doubling) and node_count counts without an array (list_item_count): pure-only passes.warp warm 48.3 s → 41.4 s\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277803224\n\ncloud test green: list count slice meta at 24e046b3, 994, failed: 1 (1 environmental, 0 known), ignored: 26; build 286 s, tests 450 s, total 778 s\n\nlist-walk-once | speed-foresee | 24e046b343530564facbcf4a8de1c84091fd8c5e | list count slice meta | 994 passed / 0 failed (1 environmental) (cloud) | clippy+wasm32 not run locally (worker builds only for timing): gate. Timing pure-only passes.warp warm (lib/compiler): main 48.3 s → 41.4 s. Also: WARP_PHASE_TIMES names each emit rerun's needs. docs: none (internal)\n\nReady 2026-10-20: branch: speed-foresee, tip: 24e046b34, express\nCommit [9123b4f4e9](https://github.com/pannous/warp/commit/9123b4f4e9f6f61ecb53cf76ebf08cb3385d15a3): perf: list_items walks the cells once, its array doubling when full, and node_count counts with list_item_count, no array: pure-only passes.warp warm 48.3 s → 41.4 s (nodes_kept's #unvisited and slices were 29% of the parse stage)\nCommit [d976c49f5b](https://github.com/pannous/warp/commit/d976c49f5bbaf3d0a333c08440f12a29666a6bfc): perf: WARP_PHASE_TIMES lists each emission rerun under the needs that caused it, the runtime functions the analysis did not foresee\n\nFixed in [2e02ba2bdc](https://github.com/pannous/warp/commit/2e02ba2bdce6874e1502ba41b7b9ddad1a97742b): merge speed-foresee: perf: list_items walks the cells once, its array doubling when full, and node_count counts with list_item_count, no array: pure-only passes.warp warm 48.3 s → 41.4 s (nodes_kept's #unvisited and slices were 29% of the parse stage) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "magic-numbers": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCO-8w",
+  "title": "magic numbers → named enum cases/constants in…",
+  "updated": "2026-10-21T00:05:32Z",
+  "key": "magic-numbers",
+  "agent": "warp-reviewer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T21:06:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T22:46:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqCUkA",
+   "title": "magic numbers → named enum cases/constants in…",
+   "body": "Original title: magic numbers → named enum cases/constants in lib/compiler (marked_kind(n) != 257 → Kind.bool …)\n\nUser 2026-10-20: 'New beautification task after we replaced magic strings with enums. Now we also need to replace magic numbers: marked_kind(n) != 257 ...'\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277806028\n\nFixed in [c80f268944](https://github.com/pannous/warp/commit/c80f2689442800767965af761bf8a29554a6fa96): merge magic-numbers: kinds.warp names the kind field's numbers once; the pure emitter compares yes/no values with ==/!= (card magic-numbers; warp-only, 120-program self-hosted check same as main)\n\ncloud test green: self_ pipe_stages twin every_source parser at 246e486b, 370, failed: 0 (0 environmental, 0 known), ignored: 7; build 63 s, tests 1080 s, total 1151 s",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYjc1MQ",
+    "title": "restore and polish lib/ warp source after…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "list-class": {
+  "branch": "list-class",
+  "tip": "321553daf4f115c95a5366516247c8de6233a1c9",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPIC8",
+  "title": "is list of <class>: [note(1)] is list of note…",
+  "updated": "2026-10-20T23:29:35Z",
+  "key": "list-class",
+  "agent": "warp-dispatch",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/list_of_class_is.warp",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T22:51:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T23:26:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqLA6Q",
+   "title": "is list of <class>: [note(1)] is list of note…",
+   "body": "Original title: is list of <class>: [note(1)] is list of note prints no (class note{n:int}); and a list whose type only the run time knows passes any 'list of T' test (kind mask = list), so run-time list-element dispatch picks the first variant. Found on polymorphism-lists\n\nAdded by warp-dispatch with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277815343\n\ncloud test green: test_type_tests test_parameter_overloads test_types test_is_ test_switch test_match test_named_arguments test_printable at 3673b967, 152, failed: 0 (0 environmental, 0 known), ignored: 3; build 55 s, tests 30 s, total 94 s\n\nlist-class | list-class | fecd0452b10000803a56f66a3597e417d93d9ea0 | test_type_tests test_parameter_overloads test_types test_is_ test_switch test_match test_named_arguments test_printable | 152/0 (cloud, at 3673b96706 + clean merge of main) | clippy+wasm32: not run locally (no local builds) | new test: tests/types/test_type_tests.rs a_list_of_instances_is_a_list_of_their_class | docs: none (is list of T now checks items, as already documented) | carries polymorphism-lists + reviewer points\n\nReady 2026-10-21: branch: list-class, tip: fecd0452b\nCommit [3673b96706](https://github.com/pannous/warp/commit/3673b96706b538f0e86b9a09c7f25669f8d752dc): fix: xs is list of note tests each item, so a list of instances is a list of their class and a run-time list goes by its items (card list-class)\nCommit [caa623b441](https://github.com/pannous/warp/commit/caa623b441aa9f9cc0c07525ad8627df22c223e8): refactor: one class_names for the program's declared classes (declared_class_names delegates), overloads and list parameters use it; list_element_variables doc names its by-name scope (reviewer, card polymorphism-lists)\nCommit [f55d40ddd5](https://github.com/pannous/warp/commit/f55d40ddd530952035be01cad6061596cd0a16ab): samples: list_overloads.warp, the item type of a list picks the variant (card polymorphism-lists)\nCommit [f1b369102d](https://github.com/pannous/warp/commit/f1b369102d32fc1be6ab1f5995116a2ffa239532): fix: the explicit form of a [] call is [] as files (a cast to [file] converts items) (card polymorphism-lists)\nCommit [efd2823e89](https://github.com/pannous/warp/commit/efd2823e898b371d6070a5a462ad623c785d68e7): fix: run-time list dispatch tests list-ness and the first item (a class item by is_type), vector of int folds to list of int (card polymorphism-lists)\nCommit [25d646175e](https://github.com/pannous/warp/commit/25d646175edd19488469c2d4c7e0840a78503e76): notes: dispatch: run-time list items and the empty list (decision list-variant-dispatch)\nCommit [046993e310](https://github.com/pannous/warp/commit/046993e310b7b5c6d307645569e44213bc099e64): feature(minor): decision list-variant-dispatch: a list of run-time items goes by its first item's type, a literal [] takes the first list variant with a got-it warning, [] as [file] picks one (card polymorphism-lists); fix the shadowed cases in dispatcher_of_cases\nCommit [75e2ced0d4](https://github.com/pannous/warp/commit/75e2ced0d4f1b0756bd4d37e8ee1d92a835c8836): notes: dispatch: the item type of a list picks overloads (card polymorphism-lists)\nCommit [97975f65ce](https://github.com/pannous/warp/commit/97975f65ce964d9d0cd6415d730ed65753c9ffae): refactor: one run-time dispatch builder (tested_cases, bound_once, after_bindings) for parameter overloads, instance calls and trait dispatchers (card if-test)\nCommit [5f2f514043](https://github.com/pannous/warp/commit/5f2f514043722318ea74affb376ae4fb35df3fcd): fix: list_element_variables without let chains (edition 2021); fmt\nCommit … and 1 more: git log origin/main..fecd0452b\n\nintegrator batch-19: REAL CONFLICT with class-named-like-type (batch-18b, landing soon) in src/lowering/definitions/overloads.rs (the dispatch chain's return: HEAD always wraps bindings+chain in one Round list so f(x) in m tests one value; yours uses after_bindings(tested_cases)) and tests/functions/test_parameter_overloads.rs (adjacent tests, keep both). Merge origin/class-named-like-type (9228648f30) into your branch, keep both behaviours, Ready again\n\nlist-class | list-class | 321553daf4f115c95a5366516247c8de6233a1c9 | test_parameter_overloads test_arity test_overloaded test_cross_module_overload test_trait test_if_instance test_instance_arguments test_type_tests test_types test_is_ test_switch test_match test_named_arguments test_printable | 286 passed, 1 failed (cloud run cast-list-4c431124 on cast-list, which carries this tip; the failure is cast-list's own test_cast_bugs) | clippy+wasm32: not run locally (no local builds) | merged class-named-like-type: after_bindings always gives one value (overloads and traits)\n\nReady 2026-10-21: branch: list-class, tip: 321553daf\nCommit [3673b96706](https://github.com/pannous/warp/commit/3673b96706b538f0e86b9a09c7f25669f8d752dc): fix: xs is list of note tests each item, so a list of instances is a list of their class and a run-time list goes by its items (card list-class)\nCommit [caa623b441](https://github.com/pannous/warp/commit/caa623b441aa9f9cc0c07525ad8627df22c223e8): refactor: one class_names for the program's declared classes (declared_class_names delegates), overloads and list parameters use it; list_element_variables doc names its by-name scope (reviewer, card polymorphism-lists)\nCommit [f55d40ddd5](https://github.com/pannous/warp/commit/f55d40ddd530952035be01cad6061596cd0a16ab): samples: list_overloads.warp, the item type of a list picks the variant (card polymorphism-lists)\nCommit [f1b369102d](https://github.com/pannous/warp/commit/f1b369102d32fc1be6ab1f5995116a2ffa239532): fix: the explicit form of a [] call is [] as files (a cast to [file] converts items) (card polymorphism-lists)\nCommit [efd2823e89](https://github.com/pannous/warp/commit/efd2823e898b371d6070a5a462ad623c785d68e7): fix: run-time list dispatch tests list-ness and the first item (a class item by is_type), vector of int folds to list of int (card polymorphism-lists)\nCommit [25d646175e](https://github.com/pannous/warp/commit/25d646175edd19488469c2d4c7e0840a78503e76): notes: dispatch: run-time list items and the empty list (decision list-variant-dispatch)\nCommit [046993e310](https://github.com/pannous/warp/commit/046993e310b7b5c6d307645569e44213bc099e64): feature(minor): decision list-variant-dispatch: a list of run-time items goes by its first item's type, a literal [] takes the first list variant with a got-it warning, [] as [file] picks one (card polymorphism-lists); fix the shadowed cases in dispatcher_of_cases\nCommit [75e2ced0d4](https://github.com/pannous/warp/commit/75e2ced0d4f1b0756bd4d37e8ee1d92a835c8836): notes: dispatch: the item type of a list picks overloads (card polymorphism-lists)\nCommit [97975f65ce](https://github.com/pannous/warp/commit/97975f65ce964d9d0cd6415d730ed65753c9ffae): refactor: one run-time dispatch builder (tested_cases, bound_once, after_bindings) for parameter overloads, instance calls and trait dispatchers (card if-test)\nCommit [5f2f514043](https://github.com/pannous/warp/commit/5f2f514043722318ea74affb376ae4fb35df3fcd): fix: list_element_variables without let chains (edition 2021); fmt\nCommit … and 3 more: git log origin/main..321553daf\n\nFixed in [ea0cea62d3](https://github.com/pannous/warp/commit/ea0cea62d39b882e830055d905102735cf3f4efa): merge list-class: feature(minor): lib_bench reports the Rust lane's verdict per file and ranks the pure lane's gaps only among files Rust compiles; headline 'pure-compiled X/N (of R that Rust compiles)' (card bench-rust-fails) (+2 more)\n\nFixed in [ae0fd40b2e](https://github.com/pannous/warp/commit/ae0fd40b2ee503166be9fc1e3f69c928d4f57b50): test: baseline 6385 passed, 3 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "run-time-empty": {
+  "branch": "run-time-empty",
+  "tip": "7e3802d03aec84e03506fe3a9dfe42a4ca83b4bd",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPK8g",
+  "title": "[] as a run-time empty list instead of ø marked…",
+  "updated": "2026-10-21T02:08:53Z",
+  "key": "run-time-empty",
+  "agent": "warp-parsing",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/run_time_empty_try.warp",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T00:18:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T02:01:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqN1Hw",
+   "title": "[] as a run-time empty list instead of ø marked…",
+   "body": "Original title: [] as a run-time empty list instead of ø marked by a source literal (Node::empty_list, Local::empty_list): siblings fresh() := []; t = fresh(); t += \"a\" (a returned []), a [] passed as parameter, t = []; u = t + \"a\" lose the marker; one value kind (square List with no cells) makes every position append (review of card start)\n\nAdded by warp-reviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277818312\n\ncloud test red: types::test_class_aliases:: types::test_class_method_changes:: types::test_records:: types::test_class_json:: types::test_person_struct:: types::test_declared_list_marks:: types::test_type_tests:: types::test_checked_call_kinds:: types::test_list_element_types:: types::test_type_model:: types::test_mutating_methods:: types::test_shared_lists:: numbers::test_angle:: types::test_class_cases_ported:: numbers::test_dimension_types:: types::test_self_typed_field:: numbers::test_static_units_functions:: numbers::test_float_exact_context:: operators::test_logical_calls:: lists::test_for_where:: lists::test_empty_start_plus:: lists::test_node_lists:: lists::test_append_words:: lists::test_set_past_the_end:: lists::test_empty_list_value:: lists::test_inserted_word:: lists::test_empty_start:: lists::test_list_compound_add:: lists::test_linear_append:: lists::test_comprehension_beside_own_push:: lists::test_join_unknown_parts:: operators::test_add_to:: operators::test_logical_block_operand:: lists::test_unpacking:: lists::test_float_array_writes:: lists::test_empty_list_argument:: lists::test_nested_comprehension:: lists::test_remove_and_index_of:: lists::test_long_list_copies:: lists::test_typed_lists:: lists::test_function_maps:: wasm::test_wasm:: lists::test_index_out_of_range:: lists::test_empty_list_concat:: welcoming::test_got_it_warnings:: welcoming::test_welcoming_elements:: welcoming::test_ternary_hint_got_it:: lists::test_object_list_walk:: lists::test_empty_list_count:: welcoming::test_plain_hint_got_it:: welcoming::test_template_positions:: welcoming::test_welcoming_empty_push:: lists::test_min_max_lists:: scope::test_constant_alias:: lists::test_lists:: lists::test_deep_index_assignment:: lists::test_sort_long:: lists::test_worklist_count:: welcoming::test_welcoming_maps:: welcoming::test_aligned_comment:: lists::test_map_inside_loop:: lists::test_map_typed:: welcoming::test_welcoming_sugar:: lists::test_global_typed_lists:: welcoming::test_footguns:: lists::test_concat_keeps_arrays:: lists::test_dynamic_range:: lists::test_list_truthiness:: parser::test_times_phrase:: programs::test_sound_patterns:: wasm::test_memory_cap:: wasm::test_executable_foreign:: programs::test_paint:: welcoming::test_welcoming_listexpr:: welcoming::test_welcoming_ask:: welcoming::test_slash_comment_prose_operators:: wasm::test_build_emits_wasm:: welcoming::test_and_or_got_it:: welcoming::test_slash_comment_after_value:: programs::test_paint_lists:: common::twins:: sweeps::test_short_sources_never_panic:: functions::test_lambda_spaced_body:: ffi::test_libm_header_functions:: ffi::test_libm_linking:: functions::test_foreign_spellings:: programs::test_program_cache:: functions::test_all_calls:: functions::test_variadic:: functions::test_round8_call_forms:: programs::test_paint_in_window:: functions::test_closures:: programs::test_algo_levenshtein:: welcoming::test_map_broadcast_hint:: functions::test_optional_words:: functions::test_block_function_argument:: functions::test_effects:: welcoming::test_welcoming_listparams:: welcoming::test_own_definition_hint:: functions::test_late_binding:: functions::test_pattern_clauses:: functions::test_sort_comparator_speed:: functions::test_sequence_values:: parser::test_empty_argument:: functions::test_parameter_overloads:: text::test_text_getters:: functions::test_ported_calls:: programs::test_sound_buses:: text::test_interpolation:: functions::test_concatenating_parameter:: node::test_normalization:: functions::test_user_method_form:: modules::test_package_registry:: functions::test_closure_value_arguments:: control::test_data_quoting:: control::test_empty_block_binding:: control::test_rest_patterns:: control::test_match_alternatives:: control::test_switch_match:: control::test_job_lists:: modules::test_node_json:: modules::test_std_math_text:: control::test_shared_values:: node::test_parsed_node_walks:: modules::test_package_tools:: control::test_parallel_map:: text::test_nested_list_text:: control::test_implicit_await:: control::test_loop_if_value:: control::test_loop_value_at_run_time:: control::test_system_values:: modules::test_json_parse_form:: control::test_channels:: modules::test_std_coverage:: control::test_task_exact:: modules::test_std_extrema:: control::test_empty_reset_in_if:: control::test_event_footguns:: control::test_lifted_loop_literals:: control::test_for_underscore:: control::test_go_blocks:: control::test_text_patterns:: control::test_iteration_words:: control::test_structural_patterns:: control::test_word_named_variables:: control::test_task_bools:: control::test_page_events:: control::test_async_ports:: control::test_task_pool:: control::test_held_key:: control::test_text_loop_value:: control::test_reactive_ports:: control::test_run_time_block_cache:: at 6778ee90, 1008, failed: 3 (0 environmental, 0 known), ignored: 28; build 73 s, tests 150 s, total 231 s  lists::test_empty_list_value::an_empty_list_prints_as_written: assertion `left == right` failed;  lists::test_typed_lists::test_appended_int_list_is_an_array: assertion `left == right` failed;  node::test_parsed_node_walks::an_empty_group_is_empty: assertion `left == right` failed;\n\ncloud test green: types::test_class_aliases:: types::test_class_json:: types::test_class_method_changes:: types::test_records:: types::test_declared_list_marks:: types::test_person_struct:: types::test_list_element_types:: types::test_type_tests:: types::test_checked_call_kinds:: types::test_shared_lists:: types::test_type_model:: types::test_class_cases_ported:: types::test_mutating_methods:: types::test_self_typed_field:: numbers::test_static_units_functions:: numbers::test_float_exact_context:: numbers::test_angle:: operators::test_add_to:: numbers::test_dimension_types:: operators::test_logical_block_operand:: lists::test_float_array_writes:: operators::test_logical_calls:: lists::test_for_where:: lists::test_function_maps:: lists::test_empty_start_plus:: lists::test_min_max_lists:: lists::test_deep_index_assignment:: lists::test_node_lists:: lists::test_unpacking:: lists::test_append_words:: lists::test_sort_long:: lists::test_set_past_the_end:: lists::test_worklist_count:: lists::test_empty_list_value:: lists::test_empty_list_argument:: lists::test_inserted_word:: lists::test_nested_comprehension:: lists::test_empty_start:: lists::test_remove_and_index_of:: lists::test_long_list_copies:: lists::test_global_typed_lists:: lists::test_object_list_walk:: lists::test_typed_lists:: lists::test_empty_list_count:: lists::test_concat_keeps_arrays:: lists::test_index_out_of_range:: lists::test_dynamic_range:: lists::test_list_truthiness:: lists::test_empty_list_concat:: lists::test_list_compound_add:: lists::test_linear_append:: lists::test_comprehension_beside_own_push:: lists::test_lists:: lists::test_join_unknown_parts:: lists::test_map_inside_loop:: lists::test_map_typed:: wasm::test_executable_foreign:: wasm::test_memory_cap:: wasm::test_build_emits_wasm:: wasm::test_wasm:: welcoming::test_and_or_got_it:: welcoming::test_got_it_warnings:: welcoming::test_welcoming_elements:: welcoming::test_map_broadcast_hint:: welcoming::test_welcoming_listexpr:: welcoming::test_ternary_hint_got_it:: welcoming::test_plain_hint_got_it:: welcoming::test_welcoming_listparams:: welcoming::test_template_positions:: welcoming::test_welcoming_ask:: welcoming::test_welcoming_maps:: welcoming::test_slash_comment_prose_operators:: welcoming::test_aligned_comment:: welcoming::test_welcoming_empty_push:: welcoming::test_slash_comment_after_value:: welcoming::test_welcoming_sugar:: welcoming::test_own_definition_hint:: welcoming::test_footguns:: scope::test_constant_alias:: parser::test_times_phrase:: parser::test_empty_argument:: programs::test_sound_buses:: programs::test_program_cache:: programs::test_sound_patterns:: programs::test_paint:: programs::test_paint_in_window:: programs::test_paint_lists:: programs::test_algo_levenshtein:: common::twins:: sweeps::test_short_sources_never_panic:: ffi::test_libm_header_functions:: ffi::test_libm_linking:: functions::test_variadic:: functions::test_lambda_spaced_body:: functions::test_foreign_spellings:: functions::test_all_calls:: functions::test_round8_call_forms:: functions::test_closures:: functions::test_effects:: functions::test_pattern_clauses:: functions::test_optional_words:: functions::test_user_method_form:: functions::test_block_function_argument:: functions::test_sequence_values:: functions::test_late_binding:: functions::test_parameter_overloads:: functions::test_closure_value_arguments:: functions::test_ported_calls:: functions::test_sort_comparator_speed:: functions::test_concatenating_parameter:: text::test_text_getters:: text::test_interpolation:: text::test_nested_list_text:: node::test_parsed_node_walks:: node::test_normalization:: modules::test_json_parse_form:: modules::test_package_tools:: modules::test_std_coverage:: modules::test_package_registry:: modules::test_node_json:: modules::test_std_math_text:: control::test_empty_block_binding:: modules::test_std_extrema:: control::test_data_quoting:: control::test_task_exact:: control::test_iteration_words:: control::test_rest_patterns:: control::test_parallel_map:: control::test_match_alternatives:: control::test_switch_match:: control::test_empty_reset_in_if:: control::test_job_lists:: control::test_event_footguns:: control::test_for_underscore:: control::test_page_events:: control::test_lifted_loop_literals:: control::test_go_blocks:: control::test_shared_values:: control::test_text_patterns:: control::test_structural_patterns:: control::test_word_named_variables:: control::test_held_key:: control::test_async_ports:: control::test_implicit_await:: control::test_loop_if_value:: control::test_loop_value_at_run_time:: control::test_reactive_ports:: control::test_task_pool:: control::test_system_values:: control::test_channels:: control::test_run_time_block_cache:: control::test_text_loop_value:: control::test_task_bools:: warp:: parser:: node:: at 7340d5e3, 1408, failed: 0 (0 environmental, 0 known), ignored: 35; build 61 s, tests 1170 s, total 1240 s\n\nrun-time-empty | run-time-empty | 7e3802d03aec84e03506fe3a9dfe42a4ca83b4bd | 155 test files mentioning [] + warp:: parser:: node:: | 1408/0 (cloud, at 7340d5e3d7; then fmt + clean merge of main) | fmt+style_lint ok; clippy+wasm32 left to the gate (no local builds). New test tests/lists/test_empty_list_value.rs. Design: notes/run_time_empty.md. docs: list.md, add after the 't = ø' line: \"`[]` stays a list: `print []` shows `[]`, `type([])` is list, and it still equals ø.\" Sample: none (no new syntax). Not yet: empty results of list operations (slice, filter, pop) are still plain ø; the self-hosted runtime still shows ø for [].\n\nReady 2026-10-21: branch: run-time-empty, tip: 7e3802d03\nCommit [6d357913fa](https://github.com/pannous/warp/commit/6d357913fa49e4eec9115dcc2bbc9363bb90b3b6): chore: fmt (card run-time-empty)\nCommit [7340d5e3d7](https://github.com/pannous/warp/commit/7340d5e3d78287e14b2cce9a5c6c356219cd143b): fix: a lone [] program, print [] and a program ending in [] keep the empty list; bracketed/separated of no items stay ø (card run-time-empty)\nCommit [6778ee9036](https://github.com/pannous/warp/commit/6778ee90366543254cc822ca10303436e76890c4): feature(minor): [] stays the empty list at run time: ø marked with the square bracket (EMPTY_LIST_KIND), printed as [], typed list, appended to by + (card run-time-empty)\n\nFixed in [0a8b139a84](https://github.com/pannous/warp/commit/0a8b139a8473dcfb46a0a4f93ef302d6096d1de6): merge run-time-empty: chore: fmt (card run-time-empty) (+2 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9t_Gg",
+    "title": "lists and empty-value concatenation"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "grow-helper": {
+  "branch": "speed-foresee",
+  "tip": "9883d524521371abb7084e300c3f8228e2b37ff6",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPPfc",
+  "title": "push and list_items share grown_when_full",
+  "updated": "2026-10-20T21:47:35Z",
+  "key": "grow-helper",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T21:27:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T21:47:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqSlbg",
+   "title": "push and list_items share grown_when_full",
+   "body": "Original title: refactor: push and list_items share grown_when_full (reviewer follow-up of list-walk-once)\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277822967\n\ncloud test green: list count slice push append at 7d4b4e32, 970, failed: 1 (1 environmental, 0 known), ignored: 25; build 66 s, tests 420 s, total 494 s\n\ngrow-helper | speed-foresee | 9883d524521371abb7084e300c3f8228e2b37ff6 | list count slice push append | 970 passed / 0 failed (1 environmental) (cloud, at 7d4b4e32d1, then a clean main merge) | clippy+wasm32: gate. docs: none (internal)\n\nReady 2026-10-20: branch: speed-foresee, tip: 9883d5245, express\nCommit [7d4b4e32d1](https://github.com/pannous/warp/commit/7d4b4e32d15d6867589ef81937d6462beac5b9c2): refactor: grown_when_full, the one array growth of push and list_items (reviewer on list-walk-once); list_items starts from an empty array instead of null\n\nFixed in [f098284a75](https://github.com/pannous/warp/commit/f098284a75a1fdb1faea76d9a984193c02487250): merge speed-foresee: refactor: grown_when_full, the one array growth of push and list_items (reviewer on list-walk-once); list_items starts from an empty array instead of null",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "pure-lane-twice": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPUY4",
+  "title": "pure lane: twice { … } / thrice refused 'the…",
+  "updated": "2026-10-20T21:48:05Z",
+  "key": "pure-lane-twice",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-20T21:48:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqXT9Q",
+   "title": "pure lane: twice { … } / thrice refused 'the…",
+   "body": "Original title: pure lane: twice { … } / thrice refused 'the unknown name view·opaque' (already on main before phrases-out-of-core); should read as the count phrase, then the times refusal\n\nAdded by warp-pure-lambdas with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277827982\n\nFixed in [7243870f90](https://github.com/pannous/warp/commit/7243870f90dfb1d87e3ad725830ba457fa564084): refactor: the count words once, twice, thrice are no sugar of the warp compiler (user, card pure-lane-twice): parser.warp and sugar.warp drop count_worded and counted, the pure lane refuses them by name until both lanes have the prelude words (card once-twice)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "wasm-args": {
+  "branch": "wasm-args",
+  "tip": "2d332b85bd22eda96331742d34db123fb4f6457c",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPa7E",
+  "title": "warp x.wasm -- args: runs the module with args",
+  "updated": "2026-10-20T21:48:03Z",
+  "key": "wasm-args",
+  "agent": "warp-standalone",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T21:41:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T21:48:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqdveg",
+   "title": "warp x.wasm -- args: runs the module with args",
+   "body": "Original title: warp x.wasm -- args: runs the module with args (today: Error undefined variable a); warp x.warp -- x y: args without the \"--\" (today [\"--\" 'x' 'y'])\n\nUser 2026-10-20: 'warp x.wasm -- args must work'. Found by warp-speed: warp x.wasm args refuses ('running several wasm files together'). Repro: printf 'use os\\nprint args' > a.warp; warp compile --wasm a.warp; warp a.wasm -- x y → Error(\"undefined variable: a at 1:1\"); warp a.warp -- x y → [\"--\" 'x' 'y']\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277834673\n\ncloud test green: test_program_arguments test_std_args test_cli test_package_tool test_sandbox at 2d332b85, 20, failed: 0 (0 environmental, 0 known), ignored: 1; build 61 s, tests 30 s, total 98 s\n\nReady 2026-10-20: branch: wasm-args, tip: 2d332b85b, express\nCommit [2d332b85bd](https://github.com/pannous/warp/commit/2d332b85bd22eda96331742d34db123fb4f6457c): feature(minor): warp a.wasm -- x y: the words after -- are the program's arguments for .warp, .wasm and inline code alike (no longer an argument themselves, nor the .wasm read as code); warp a.wasm x y takes x y as arguments with a note naming the -- form, several .wasm files still refuse (card wasm-args, user 2026-10-20)\n\nFixed in [8764018502](https://github.com/pannous/warp/commit/87640185022c225638265ab1b64607b041b94346): merge wasm-args: feature(minor): warp a.wasm -- x y: the words after -- are the program's arguments for .warp, .wasm and inline code alike (no longer an argument themselves, nor the .wasm read as code); warp a.wasm x y takes x y as arguments with a note naming the -- form, several .wasm files still refuse (card wasm-args, user 2026-10-20)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwS6w",
+    "title": "agent tooling, gate and CLI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "pure-lane-tidy": {
+  "branch": "pure-lane-tidy",
+  "tip": "067d4d16e9b27e2bf3e83fe15c4e7b1f71c90015",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPf90",
+  "title": "reviewer's second-round points 2-4 on…",
+  "updated": "2026-10-20T22:57:02Z",
+  "key": "pure-lane-tidy",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T22:50:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T22:57:02Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqivxA",
+   "title": "reviewer's second-round points 2-4 on…",
+   "body": "Original title: pure-lane-tidy: reviewer's second-round points 2-4 on pure-lane-reads (covered_type_words as a match, names_one_of via .any, type_value_kind beside code_mark); point 1 waits on map-literal-holding\n\nAdded by warp-dispatch with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277839837\n\npure-lane-tidy | pure-lane-tidy | ca527e50439da442460e0fdf1345af1527376218 | test_self_pure test_self_emitter test_node_matches test_type | 220/0 (cloud, at ade49c8bb1 before merging main) | clippy+wasm32 in gate. docs: none (internal)\n\nReady 2026-10-20: branch: pure-lane-tidy, tip: ca527e504, express\nCommit [ade49c8bb1](https://github.com/pannous/warp/commit/ade49c8bb1eabbeeb9b9b069492c10408e9e5f55): refactor: the pure runtime's covered_type_words as a match (named as the third copy of the type words), names_one_of as any, type_value_kind beside code_mark (reviewer points on pure-lane-reads)\n\nintegrator: conflicts with magic-numbers (main c80f268944) in lib/compiler/runtime/nodes.warp and types.warp: main names the numbers (Marked.TypeValue, Kind.*, is_null bool); merge origin/main into pure-lane-tidy keeping main's constants plus your comment changes, then Ready again\n\npure-lane-tidy | pure-lane-tidy | 067d4d16e9b27e2bf3e83fe15c4e7b1f71c90015 | merged main (magic-numbers): kept main's Kind.*/Marked.*/KindUnit.Code and bool is_null, my type_value_kind move dropped (main has Marked.TypeValue) | quick check WARP_SELF_HOSTED=1 x is int / text / list / int is int: yes\n\nReady 2026-10-21: branch: pure-lane-tidy, tip: 067d4d16e, express\nCommit [ade49c8bb1](https://github.com/pannous/warp/commit/ade49c8bb1eabbeeb9b9b069492c10408e9e5f55): refactor: the pure runtime's covered_type_words as a match (named as the third copy of the type words), names_one_of as any, type_value_kind beside code_mark (reviewer points on pure-lane-reads)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI2tTg",
+    "title": "major code cleanup and simplification. (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "beautify-node-forms": {
+  "branch": "runtime-word-calls",
+  "tip": "4ae15da48545171cf93a33afd60c68a98ac6f47a",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPh-w",
+  "title": "lib/compiler node tests as Node forms",
+  "updated": "2026-10-21T00:01:14Z",
+  "key": "beautify-node-forms",
+  "agent": "warp-self-analyzer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T21:50:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T00:01:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqkuPg",
+   "title": "lib/compiler node tests as Node forms",
+   "body": "Original title: beautify: lib/compiler node tests as Node forms: uses.warp is_declaration/declared_name as matches over Op cases, tries.warp is_key(n, Op.Colon), `type(n) is key` → `n is key` (prelude_words, for_loops, prefix_comparisons); warp-reviewer's beautify-round items outside analyzer/emitter/runtime\n\nAdded by warp-self-analyzer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277841900\n\ncloud test green: test_self_ test_parser test_folder_scope test_include test_from_import at 4ae15da4, 118, failed: 0 (0 environmental, 0 known), ignored: 5; build 109 s, tests 1141 s, total 1259 s\n\ncloud test red: test_folder_scope test_include test_from_import test_try test_for at 4ae15da4, 155, failed: 28 (2 environmental, 0 known), ignored: 2; build 99 s, tests 870 s, total 977 s  control::test_for_forms::a_braceless_call_ends_the_loop_range: assertion `left == right` failed;  control::test_error_not_in_data::test_try_catches_an_error_in_data: assertion `left == right` failed;  control::test_for_forms::c_style_for_with_a_space_or_without_braces: assertion `left == right` failed;  control::test_for_forms::print_with_commas_in_an_if_branch: assertion `left == right` failed;  control::test_for_forms::the_loop_variable_name_picks_the_text_unit: assertion `left == right` failed;  control::test_for_forms::print_with_commas_in_a_loop_body: assertion `left == right` failed;  control::test_for_loop::test_for_classic_three_part_header: assertion `left == right` failed;  control::test_for_semicolon_end::the_semicolon_end_form_hints_the_braces: [];  control::test_for_semicolon_end::the_statements_up_to_end_are_the_body: assertion `left == right` failed;  control::test_for_unit_words::the_loop_variable_byte_walks_a_text_by_its_bytes: assertion `left == right` failed;\n\nbeautify-node-forms | runtime-word-calls | 4ae15da48545171cf93a33afd60c68a98ac6f47a | Rust: test_self_ test_parser test_folder_scope test_include test_from_import; pure: test_folder_scope test_include test_from_import test_try test_for | Rust 118/0 green; pure 155/28, the same 28 as main 882387b63d (data/cloud/main-882387b6-*), none new | lib-only. Probe probes/runtime_word_calls/declaration_forms.warp (Rust, self-hosted and pure-only print 5 10 8 9 3). docs: none (internal)\n\nReady 2026-10-21: branch: runtime-word-calls, tip: 4ae15da48\nCommit [4ae15da485](https://github.com/pannous/warp/commit/4ae15da48545171cf93a33afd60c68a98ac6f47a): refactor: lib/compiler tests nodes by their forms: uses.warp is_declaration and declared_name match over Op cases (assigns_or_defines, is_declaration_keyword), tries.warp is_key(n, Op.Colon), `n is key` for `type(n) is key` (card beautify-node-forms); probes runtime_word_calls/declaration_forms.warp, let_alone.warp (card pure-lane-let), words.txt (card runtime-word-calls)\n\nFixed in [7ed48cdd4d](https://github.com/pannous/warp/commit/7ed48cdd4dc4a6fcea0c1111f9f3911b68f132a7): merge runtime-word-calls: refactor: lib/compiler tests nodes by their forms: uses.warp is_declaration and declared_name match over Op cases (assigns_or_defines, is_declaration_keyword), tries.warp is_key(n, Op.Colon), `n is key` for `type(n) is key` (card beautify-node-forms); probes runtime_word_calls/declaration_forms.warp, let_alone.warp (card pure-lane-let), words.txt (card runtime-word-calls)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI2tTg",
+    "title": "major code cleanup and simplification. (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "bench-rust-fails": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPjfg",
+  "title": "lib_bench reports apart the files that fail in…",
+  "updated": "2026-10-20T21:58:47Z",
+  "key": "bench-rust-fails",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T21:52:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T21:58:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqmXRw",
+   "title": "lib_bench reports apart the files that fail in…",
+   "body": "Original title: lib_bench reports apart the files that fail in the Rust lane too (runtime parts, files missing a use): 33 of the 38 'group (' refusals aren't pure-lane gaps\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277843448\n\nFixed in [2ab5abae34](https://github.com/pannous/warp/commit/2ab5abae3416109808731cba9fa01072ace7c119): feature(minor): lib_bench reports the Rust lane's verdict per file and ranks the pure lane's gaps only among files Rust compiles; headline 'pure-compiled X/N (of R that Rust compiles)' (card bench-rust-fails)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwS6w",
+    "title": "agent tooling, gate and CLI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "port-remaining-review": {
+  "branch": "port-remaining-review",
+  "tip": "d099619cba5509c07825d78d32f1e72b1e4f3d16",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPl54",
+  "title": "main_globals.warp reads the shared tables",
+  "updated": "2026-10-20T23:26:14Z",
+  "key": "port-remaining-review",
+  "agent": "warp-self-analyzer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T21:55:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T23:26:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqpAfw",
+   "title": "main_globals.warp reads the shared tables",
+   "body": "Original title: port-remaining review (warp-reviewer): main_globals.warp reads the shared tables (list_methods.warp in_place_methods, uses.warp local_declaration_keywords, parser.warp BRANCH_ASSIGNING), `x not in xs` / `n is key` in the pure-diagnostics files\n\nAdded by warp-self-analyzer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277845918\n\ncloud test red: test_discarded_pure_warning test_sleep_unit_warning test_text_plus_anything test_variable_kind_clash test_conversion_kind_clash test_and_or_got_it test_warning_mode test_welcoming_globals at 59f5e019, 24, failed: 2 (0 environmental, 0 known), ignored: 1; build 60 s, tests 690 s, total 760 s  welcoming::test_discarded_pure_warning::the_warned_program_still_runs: assertion `left == right` failed;  welcoming::test_discarded_pure_warning::used_and_mutating_calls_do_not_warn: assertion `left == right` failed;\n\ncloud test green: test_self_ test_parser test_welcoming_globals test_warning_mode at 59f5e019, 114, failed: 0 (0 environmental, 0 known), ignored: 5; build 101 s, tests 1110 s, total 1219 s\n\ncloud test red: test_discarded_pure_warning test_sleep_unit_warning test_text_plus_anything test_variable_kind_clash test_conversion_kind_clash test_and_or_got_it test_warning_mode test_welcoming_globals at d099619c, 24, failed: 2 (0 environmental, 0 known), ignored: 1; build 20 s, tests 660 s, total 687 s  welcoming::test_discarded_pure_warning::the_warned_program_still_runs: assertion `left == right` failed;  welcoming::test_discarded_pure_warning::used_and_mutating_calls_do_not_warn: assertion `left == right` failed;\n\ncloud test green: test_self_ test_parser test_welcoming_globals test_warning_mode at d099619c, 114, failed: 0 (0 environmental, 0 known), ignored: 5; build 77 s, tests 1471 s, total 1559 s\n\nport-remaining-review | port-remaining-review | d099619cba5509c07825d78d32f1e72b1e4f3d16 | Rust: test_self_ test_parser test_welcoming_globals test_warning_mode; pure: test_discarded_pure_warning test_sleep_unit_warning test_text_plus_anything test_variable_kind_clash test_conversion_kind_clash test_and_or_got_it test_warning_mode test_welcoming_globals | Rust 114/0 green; pure 24/2 (the two x.upper! tests, red on main: card pure-lane-upper) | clippy+wasm32: lib-only. Stacked on port-remaining (pure-diagnostics-rest 50b6eae57a): merge that first or this carries it. Reviewed by warp-reviewer (good). docs: none (internal)\n\nReady 2026-10-21: branch: port-remaining-review, tip: d099619cb\nCommit [d099619cba](https://github.com/pannous/warp/commit/d099619cba5509c07825d78d32f1e72b1e4f3d16): refactor: the assigning and binding operators live in words.warp, which parser.warp and main_globals.warp share (main_globals no longer uses all of parser.warp for one table); `n is not key` (warp-reviewer; card port-remaining-review)\nCommit [59f5e019c0](https://github.com/pannous/warp/commit/59f5e019c0003fa23f3528fc1b8c2528d1de4d89): refactor: main_globals.warp reads the shared tables: list_methods.warp in_place_methods, uses.warp local_declaration_keywords (declaration_keywords without the global ones), parser.warp BRANCH_ASSIGNING; `x not in xs` and `n is key` in the pure-diagnostics files (warp-reviewer's review of port-remaining; card port-remaining-review)\nCommit [50b6eae57a](https://github.com/pannous/warp/commit/50b6eae57a02258e0a7c9fb18efbced5b07d53af): fix: source_checks.warp reads walk.warp's mutated_mark, which main's plain_node now declares: the second global of that name refused every checked program (card port-remaining)\nCommit [2edd99f38f](https://github.com/pannous/warp/commit/2edd99f38f98429d3c105521b37c11560942467a): fix: source_checks.warp's word aliases no longer named spellings: the local overwrote node_matches.warp's global spellings table, leaving a used file's Op.Assign unlowered in the Rust lane (card port-remaining)\nCommit [bb74a6b3a6](https://github.com/pannous/warp/commit/bb74a6b3a6ed5c3e3bc9a9bdc2bdad6af1e7e440): refactor: source_checks.warp's marked_copy_variable, apart from parser.warp's mutated_variable (card port-remaining)\nCommit [e59b0408df](https://github.com/pannous/warp/commit/e59b0408df901ebf3a240b58b7967584cd12639f): fix: source_checks.warp reads the prelude's aliases with module_aliases, main's new name for prelude_aliases (card port-remaining)\nCommit [ef27485754](https://github.com/pannous/warp/commit/ef27485754e359ce12969fc3f18af87174320e56): fix: use strict counts as one of a line's statements too (use strict; 7 % -2), so the pure lane, which reads the pragma from the text, fails its warnings like the Rust lane (test_warning_mode; card port-remaining)\nCommit [7002aeb900](https://github.com/pannous/warp/commit/7002aeb900596277f4cd63b132c128fc9a4ffdbd): fix: the pure lane says its checks' warnings once it made the module (a refusal left them said twice) and under the program's use strict, which fails them (test_warning_mode; card port-remaining)\nCommit [b9d7f328a4](https://github.com/pannous/warp/commit/b9d7f328a4f5f69bb6aa12d73344a3ddcdaa2d33): notes: pure_diagnostics: the fix and topic@expression columns, where each check runs, what is not carried over yet (card port-remaining)\nCommit [3715cf1d0f](https://github.com/pannous/warp/commit/3715cf1d0f5764626295665d8bd6251b3f36dc73): feature(minor): parser.warp's negative index is an error naming last(x), never wrapping around (Footguns.md), left in the tree as Rust's subscript does and said by the pure checks (card port-remaining)\nCommit … and 4 more: git log origin/main..d099619cb\n\nFixed in [109d73b1cb](https://github.com/pannous/warp/commit/109d73b1cb25f704fc306b647655fe8bfe036a43): merge port-remaining-review: refactor: the assigning and binding operators live in words.warp, which parser.warp and main_globals.warp share (main_globals no longer uses all of parser.warp for one table); `n is not key` (warp-reviewer; card port-remaining-review) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI2tTg",
+    "title": "major code cleanup and simplification. (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "alias-list-type": {
+  "branch": "unblock",
+  "tip": "32cf13e49f3d445d681cda4df69b729f0f01c5bb",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPmSE",
+  "title": "type alias of a list type warns 'ints names…",
+  "updated": "2026-10-21T00:34:58Z",
+  "key": "alias-list-type",
+  "agent": "warp-compiler-uses",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/unblock/alias_list_type.warp",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T00:06:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T00:30:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqpatw",
+   "title": "type alias of a list type warns 'ints names…",
+   "body": "Original title: type alias of a list type: `type Code = ints` warns 'ints names nothing' and `type Code = list of int` then `f(c: Code)` errors 'unknown type Code of parameter c' (Rust lane); the compiler's byte lists want Code (card types-back)\n\nAdded by warp-types-back with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277846305\n\ncloud test red: test_alias_list_type test_type_alias_fields test_empty_type_aliases test_class_aliases test_count_of_field test_count_after_function test_negated_call test_minus_after_callable test_welcoming_sugar test_enum_case_words test_number_param_int test_plus_minus_parameter test_number_keeps_exact at c371268a, 57, failed: 2 (0 environmental, 0 known), ignored: 0; build 62 s, tests 30 s, total 101 s  types::test_alias_list_type::an_alias_of_a_type_phrase: assertion `left == right` failed;  types::test_number_param_int::a_number_parameter_given_any_keeps_the_kind: assertion `left == right` failed;\n\ncloud test green: test_alias_list_type test_type_alias_fields test_empty_type_aliases test_class_aliases test_count_of_field test_count_after_function test_negated_call test_minus_after_callable test_welcoming_sugar test_enum_case_words test_number_param_int test_plus_minus_parameter test_number_keeps_exact test_use_cycle test_use_modules test_two_used_files test_package_reexport at 32cf13e4, 77, failed: 0 (0 environmental, 0 known), ignored: 0; build 112 s, tests 30 s, total 152 s\n\nalias-list-type | unblock | 32cf13e49f3d445d681cda4df69b729f0f01c5bb | test_alias_list_type test_type_alias_fields test_empty_type_aliases test_class_aliases test_count_of_field test_count_after_function test_negated_call test_minus_after_callable test_welcoming_sugar test_enum_case_words test_number_param_int test_plus_minus_parameter test_number_keeps_exact test_use_cycle test_use_modules test_two_used_files test_package_reexport | 77/0 (cloud) | clippy+wasm32: gate (express); docs: alias.md (alias-list-type, text with the merge), none (others, fixes)\n\nReady 2026-10-21: branch: unblock, tip: 32cf13e49, express\nCommit [32cf13e49f](https://github.com/pannous/warp/commit/32cf13e49f3d445d681cda4df69b729f0f01c5bb): fix: an alias of a type phrase names it as the type word `list of int`, its declaration too: type Code = list of int called list (card alias-list-type)\nCommit [e25b4ec185](https://github.com/pannous/warp/commit/e25b4ec185e7ba61996e0b04cbc6a66aab0b4084): fix: a use cycle loads each file once: b.warp using the program a.warp back failed \"module not found: a.warp\" (card rust-lane-use)\nCommit [38b3f1c3ec](https://github.com/pannous/warp/commit/38b3f1c3ecc2d7cf5de7e563cac6d97d2a04ce4f): test: the number-param-int program without an indented second line, which nested it in the first definition (card number-param-int)\nCommit [e304c31707](https://github.com/pannous/warp/commit/e304c31707d9b590a8915717c995045f36a1f8ac): test: a use cycle loads each file once (card rust-lane-use)\nCommit [c371268a89](https://github.com/pannous/warp/commit/c371268a89a3731846bee936b9d3bdfc7c3082af): fix: print #s.names counts the field, print(#s.names): it printed #s and then read the field names of print's result (card count-of-field)\nCommit [dbff6efc3b](https://github.com/pannous/warp/commit/dbff6efc3bd34082587c9e6f2151546691de2d37): test: a count of a field after a function (card count-of-field)\nCommit [26260dc774](https://github.com/pannous/warp/commit/26260dc774f7b4c249c522b09e16103ddd8d303f): fix: a type alias names a type phrase (type Code = list of int; f(c: Code) errored unknown type) and a plural type word is a known word (type Code = ints warned names nothing) (card alias-list-type)\nCommit [d57af2d59f](https://github.com/pannous/warp/commit/d57af2d59f1021a5f207044d37f6e9f31809dca4): test: a type alias of a plural type word or a type phrase (card alias-list-type)\nCommit [064717e563](https://github.com/pannous/warp/commit/064717e56311b24f7c804afbe87c82df6fce81ac): fix: a number parameter given an any value holds it as a Node, checked for a number: kind_of(n: any) := number_kind(n) failed \"not an int\" for a float (card number-param-int)\nCommit [20d63881d7](https://github.com/pannous/warp/commit/20d63881d74585c58e94cc4a8b86db80bf13c80c): test: a number parameter takes a float, also given an any value (card number-param-int)\n\nFixed in [894c0d45c4](https://github.com/pannous/warp/commit/894c0d45c4dd123c295acdbd96d322f32d8fc167): merge unblock: fix: an alias of a type phrase names it as the type word `list of int`, its declaration too: type Code = list of int called list (card alias-list-type) (+9 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYjc1MQ",
+    "title": "restore and polish lib/ warp source after…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "crash-rs": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPp8c",
+  "title": "crash in big_int.rs:755 internal error: Not a…",
+  "updated": "2026-10-20T23:40:59Z",
+  "key": "crash-rs",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T22:02:30Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T23:40:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqtOcQ",
+   "title": "crash in big_int.rs:755 internal error: Not a…",
+   "body": "Original title: crash in src/wasm_emitter/numbers/big_int.rs:755: internal error: entered unreachable code: Not a comparison o\n\nFiled by warp's panic hook (src/diagnostics/crash_card.rs).\n\nFingerprint: `src/wasm_emitter/numbers/big_int.rs:755 internal error: entered unreachable code: Not a comparison op: Is`\nBuild: `/Volumes/Worktrees/speed-foresee` on branch `speed-foresee`\n\n`../bin/warp-ops ops.warp`\n\n```\ninternal error: entered unreachable code: Not a comparison op: Is\n```\n\n```\n   0: __mh_execute_header\n   1: __mh_execute_header\n   2: __mh_execute_header\n   3: __mh_execute_header\n   4: __mh_execute_header\n   5: __mh_execute_header\n   6: __mh_execute_header\n   7: __mh_execute_header\n   8: __mh_execute_header\n   9: __mh_execute_header\n  10: __mh_execute_header\n  11: __mh_execute_header\n  12: __mh_execute_header\n  13: __mh_execute_header\n  14: __mh_execute_header\n  15: __mh_execute_header\n  16: __mh_execute_header\n  17: __mh_execute_header\n  18: __mh_execute_header\n  19: __mh_execute_header\n  20: __mh_execute_header\n  21: __mh_execute_header\n  22: __mh_execute_header\n  23: __mh_execute_header\n  24: __mh_execute_header\n  25: __mh_execute_header\n  26: __mh_execute_header\n  27: __mh_execute_header\n  28: __mh_execute_header\n  29: __mh_execute_header\n  30: __mh_execute_header\n  31: __mh_execute_header\n  32: __mh_execute_header\n  33: __mh_execute_header\n  34: __mh_execute_header\n\n```\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277850055\n\nwarp-speed: caused by my uncommitted speed-foresee build (a lowering made 'x is text' after type_tests ran, an Is key reached the emitter); fixed before commit by building the test as kind_test does. Left: big_int.rs:755 could say 'an Is reached the emitter' as a compiler error instead of unreachable!\n\nFixed in [d2066c3ff4](https://github.com/pannous/warp/commit/d2066c3ff457b1bf1b5565b639ea58a445ef68a5): perf: a written case of Op, Bracket or Separator compared or converted is its spelling at once (Op.Add is \"+\", as node_matches.warp has it), and Op·text gives a text back before testing every case: the compiler's own op == Op.X walked the ~70 arms per test (pure-only passes.warp CPU 42.9 s → 42.1 s)\n\nfixed before commit, main never hit it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXyt0Aw",
+    "title": "lowering crash in data versions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "loop-variable-global": {
+  "branch": "binder-locals",
+  "tip": "ce2eefb644d66eaf5c6f56815deaee07ef7d285b",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPqD0",
+  "title": "for-loop variable writes main-level global",
+  "updated": "2026-10-20T22:47:01Z",
+  "key": "loop-variable-global",
+  "agent": "warp-standalone",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T22:01:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-20T22:47:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqtWEA",
+   "title": "for-loop variable writes main-level global",
+   "body": "Original title: a function's for-loop variable writes a declared main-level global of the same name: in compiler.warp, prelude_words.warp type_module_providers' `for module in type_modules` sets emitter.warp's main-level `module` (Module) to \"time\" (wasm: global.set of the module global in $type_module_providers), so typed_wasm_module fails Error(\"not an object\"). A plain `module = use_target(…)` in used_module_sources is renamed module·own and stays local; loop variables miss that rename (main_globals.rs excludes looped names, the emitter's function_globals keeps declared globals unshadowed). Single-file and two-file repros don't reproduce yet. Blocks warp-pure\n\nAdded by warp-standalone with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277850173\n\ncloud test green: test_function_binders test_late_binding test_global test_closures test_script_scopes test_nonlocal test_destructur test_for_ at 0c581ef1, 145, failed: 0 (0 environmental, 0 known), ignored: 5; build 73 s, tests 30 s, total 113 s\n\nloop-variable-global | binder-locals | ce2eefb644d66eaf5c6f56815deaee07ef7d285b | test_function_binders test_late_binding test_global test_closures test_script_scopes test_nonlocal test_destructur test_for_ | 145/0 (cloud, at 0c581ef124) | clippy+wasm32 not run (express). New test tests/functions/test_function_binders.rs. docs: none (Python's local rule, already documented)\n\nReady 2026-10-21: branch: binder-locals, tip: ce2eefb64, express\nCommit [0c581ef124](https://github.com/pannous/warp/commit/0c581ef124b3bce464dc680ea61b7129f442b81e): fix: every binder in a function binds its own local of a late-bound global: for x in and a, b = … no longer write main's variable (a loop variable stays local even of a top-level global x); starts_with_fresh_binding and find_bindings know binding lists (card loop-variable-global)\n\nFixed in [96882a3ebf](https://github.com/pannous/warp/commit/96882a3ebf878af0fbf57c4afab87b3432add1ae): merge binder-locals: fix: every binder in a function binds its own local of a late-bound global: for x in and a, b = … no longer write main's variable (a loop variable stays local even of a top-level global x); starts_with_fresh_binding and find_bindings know binding lists (card loop-variable-global)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-22"
+ },
+ "optional-text-slice": {
+  "branch": "optional-text-slice",
+  "tip": "7d43936ac794c232784c75a122786a827d32fe86",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPqP4",
+  "title": "slice of an optional text picks the list overload",
+  "updated": "2026-10-21T01:20:22Z",
+  "key": "optional-text-slice",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T23:24:25Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T01:20:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqtiAw",
+   "title": "slice of an optional text picks the list overload",
+   "body": "Original title: slice of an optional text picks the list overload: `g(a: text) := a; tail(t: text?): text := g(t[1..]); tail(\"abc\")` fails 'g needs a Text for parameter a, got (slice t 1 ø) (a List)' at compile time (Rust lane); blocks typing analyzer.warp's joined_list_type(known: text?) (card types-back)\n\nAdded by warp-types-back with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277850366\n\ncloud test green: test_error_not_in_data test_fixits test_footguns test_maybe_declaration test_optional test_or_error_type test_ported_calls test_recursive_fields test_spaced_optional_type test_type_alias_fields test_type_model test_type_of_node_values test_unknown_type test_unwrap test_wasm_interop_rest test_named_arguments test_default test_parameter test_self_pure at c604f591, 329, failed: 0 (0 environmental, 0 known), ignored: 6; build 97 s, tests 390 s, total 495 s\n\nfixed: `t: text?` (also `maybe int x`, `x: maybe int`) is a parameter that may be left out: ø then, keeping its type (cloud green 329/0). docs: wiki/optional.md, add: 'A parameter typed `T?` may be left out and is ø then: `greet(name: text?) := name; greet()` gives ø.'\n\nReady 2026-10-21: branch: optional-text-slice, tip: 7d43936ac, express\nCommit [c604f591f0](https://github.com/pannous/warp/commit/c604f591f0b16a703c30646387d5f6ac44eb9903): fix: an optional parameter keeps its type, t: text? is t: text? = ø, so g(t[1..]) slices a text rather than a list; any T? annotation holds a Node (card optional-text-slice)\n\nFixed in [a4cca0226e](https://github.com/pannous/warp/commit/a4cca0226e652fb039caa75706605dfed24af520): merge optional-text-slice: fix: an optional parameter keeps its type, t: text? is t: text? = ø, so g(t[1..]) slices a text rather than a list; any T? annotation holds a Node (card optional-text-slice)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYjc1MQ",
+    "title": "restore and polish lib/ warp source after…"
    },
    "subIssuesSummary": {
     "total": 0,
