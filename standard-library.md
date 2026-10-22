@@ -163,7 +163,7 @@ The standard library module math (notes/stdlib.md): `use math`, together with th
 - `divisors(n)`
 - `prime_factors(n)`
 - `to_base(n, base)`: the digits of n in a base up to 36: to_base(255, 16) is "ff"
-- `bit_count(n)`: the one bits of whole numbers ≥ 0 (`&` and `|` are logical, `xor` is bitwise already): bit_count(6) is 2
+- `bit_count(n)`: the one bits of whole numbers ≥ 0 (`&`, `|` and `xor` of whole numbers combine bits, decision operator-shall): bit_count(6) is 2
 - `bit_and(a, b)`: two's-complement bits of any whole numbers, by a + b = (a xor b) + 2 * bit_and(a, b): bit_and(-129, 127) is 127
 - `bit_or(a, b)`
 - `from_base(t, base)`
