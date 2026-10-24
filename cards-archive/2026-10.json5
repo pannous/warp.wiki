@@ -14191,23 +14191,28 @@
   "left_board": "2026-10-12"
  },
  "map-function": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzg_URvM",
-  "title": "Library word as map function fails",
-  "updated": "2026-10-10T15:50:12Z",
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5ZU0",
+  "title": "map function floor on fails: map needs a…",
+  "updated": "2026-10-15T14:49:50Z",
   "key": "map-function",
-  "agent": "warp-7c",
+  "agent": "warp-member-completion",
   "try": "",
   "repeat": "",
+  "now_by_todo": "2026-10-15T08:33:46Z",
   "assignees": [
    "pannous"
   ],
   "column": "Done",
-  "column_since": "2026-10-08T06:02:35Z",
+  "column_since": "2026-10-15T14:49:49Z",
   "content": {
-   "__typename": "DraftIssue",
-   "id": "DI_lAHOAAfgFs4BlzNRzgLUCZc",
-   "title": "Library word as map function fails",
-   "body": "Original title: map-function-name: [\"hi\"].map(upper) and map([\"hi\"], upper) give Error not a function; also for n in [\"hi\"] { print upper n } gives Error not an int (print(upper n) works)\n\nFixed in [9fc4ca063](https://github.com/pannous/warp/commit/9fc4ca0637a6b81e171797c6b177289edf75b7f9): fix: a library word passed to map or filter is its function: [\"hi\"].map(upper), map(xs, upper), filter(is_digit); { print upper n } prints the one expression (card map-function-name)",
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXVmbMw",
+   "title": "map function floor on fails: map needs a…",
+   "body": "Original title: map function floor on [1.5 2.5] fails: 'map needs a function, got [1.5 2.5]' (user functions work: map function sq on [1 2]); the on-phrase loses the function reference of a library word\n\nFixed in [f3cddebce](https://github.com/pannous/warp/commit/f3cddebce31bcd1d94555626b947d59c7d8c9ae2): test: baseline 5682 passed, 1 failed",
+   "state": "CLOSED",
    "assignees": {
     "nodes": [
      {
@@ -14215,9 +14220,17 @@
      }
     ]
    },
-   "type": "DraftIssue"
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 1,
+    "completed": 1
+   },
+   "type": "Issue"
   },
-  "left_board": "2026-10-12"
+  "left_board": "2026-10-24"
  },
  "list-element-runtime": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzg_UhdY",
@@ -51570,24 +51583,27 @@
   "left_board": "2026-10-16"
  },
  "parser-reads": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzhAs8Oo",
-  "title": "parser.warp reads superscript exponents like Rust",
-  "updated": "2026-10-14T13:01:26Z",
+  "branch": "parser-reads",
+  "tip": "f1810d8ea22f22a4f1f472b49c948ca4adb203d4",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBtkcY",
+  "title": "parser.warp reads `&` and `|` as and/or",
+  "updated": "2026-10-22T01:26:03Z",
   "key": "parser-reads",
-  "agent": "warp-self-parser-superscripts",
-  "try": "",
+  "agent": "warp-parser-match",
+  "try": "WARP_SELF_HOSTED=1 /Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/bitwise_and_or.warp → 1 7 2 7 no yes two-or-three (last line 2^70 still errors in the self-hosted lane: card pure-big-power)",
   "repeat": "",
-  "now_by_todo": "2026-10-14T12:33:31Z",
+  "now_by_todo": "2026-10-21T23:27:20Z",
   "assignees": [
    "pannous"
   ],
   "column": "Done",
-  "column_since": "2026-10-14T13:01:26Z",
+  "column_since": "2026-10-22T01:22:55Z",
   "content": {
    "__typename": "Issue",
-   "id": "I_kwDOLOquxM8AAAABXI784A",
-   "title": "parser.warp reads superscript exponents like Rust",
-   "body": "Original title: self-parser-superscripts: lib/compiler/parser.warp reads superscript exponents like Rust (2⁻¹ is 1/2^1, 2⁰ is 2^0); samples/numbers/power.warp's new list (user 0b93f15cd) makes parser::test_self_parser::the_listed_sources_parse_as_in_rust red on main\n\nFixed in [be240d903](https://github.com/pannous/warp/commit/be240d9039eb63bcd90070cd66d70bb74b80a23d): fix: self-hosted parser reads superscript exponents as the Rust parser does: 2⁻¹ is 1/2^1, x² and x³ square and cube, 2ⁿ⁺¹ raises to n+1, xⁿ stays a name (card parser-reads)",
+   "id": "I_kwDOLOquxM8AAAABYKf_cQ",
+   "title": "parser.warp reads `&` and `|` as and/or",
+   "body": "Original title: self-bitwise: parser.warp reads `&` and `|` as and/or; Rust makes them BitAnd/BitOr when both operands may be whole numbers (expressions.rs bitwise, deferred_hint): under WARP_SELF_HOSTED=front `3 & 5` gives 5 (Rust 1), `2^70 | 1` gives 2^70 (tests numbers::test_big_int_bits)\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=275616198\n\nparser-reads | parser-reads | f1810d8ea22f22a4f1f472b49c948ca4adb203d4 | self-check ok + probes/bitwise_and_or.warp (1 7 2 7 no yes two-or-three, 2^70|1) right on Rust and front lanes, warp pure right but 2^70 (card pure-big-power) | warp-only. docs: none (Rust lane already reads & | this way). Pipe mark gap: card parser-marks\n\nReady 2026-10-22: branch: parser-reads, tip: f1810d8ea, express\nCommit [ca50eecc69](https://github.com/pannous/warp/commit/ca50eecc69408d4a1acceae06e4d9d340d92de29): fix: parser.warp reads a single & or | between operands that may be whole numbers as the bits' and/or, as Rust's expressions.rs bitwise does (`3 & 5` is 1, front gave 5); emitter.warp emits them as i64 and/or on two ints, else the logical and/or; node_matches.warp takes `1 | 2 =>` as alternatives (card parser-reads)\n\nFixed in [e56aebf4d7](https://github.com/pannous/warp/commit/e56aebf4d7bc9f3cfb17e4262f863101cbc3b333): merge parser-reads: fix: parser.warp reads a single & or | between operands that may be whole numbers as the bits' and/or, as Rust's expressions.rs bitwise does (`3 & 5` is 1, front gave 5); emitter.warp emits them as i64 and/or on two ints, else the logical and/or; node_matches.warp takes `1 | 2 =>` as alternatives (card parser-reads)",
    "state": "CLOSED",
    "assignees": {
     "nodes": [
@@ -51596,14 +51612,17 @@
      }
     ]
    },
-   "parent": null,
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
    "subIssuesSummary": {
     "total": 0,
     "completed": 0
    },
    "type": "Issue"
   },
-  "left_board": "2026-10-16"
+  "left_board": "2026-10-24"
  },
  "use-script": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzhAtkeU",
@@ -86740,5 +86759,1913 @@
    "type": "Issue"
   },
   "left_board": "2026-10-22"
+ },
+ "switch-rebinds": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAch34",
+  "title": "one switch rebinds sin cos exp sqrt atan2 pow to…",
+  "updated": "2026-10-16T04:41:17Z",
+  "key": "switch-rebinds",
+  "agent": "warp-types",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T01:23:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T04:20:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5I2Sg",
+   "title": "one switch rebinds sin cos exp sqrt atan2 pow to…",
+   "body": "Original title: fast-math: one switch (use fast / --fast) that rebinds sin cos exp sqrt atan2 pow to cheap inline wasm polynomials instead of libm host calls (crates/warp-runtime/src/libm.rs); per-scope, errors stated in the docs. From gpu_visualizer tuning (warp-perf)\n\nFixed in [c147f749a](https://github.com/pannous/warp/commit/c147f749a938be0a2565547349da1f2fe801c810): test: baseline 5988 passed, 9 failed\n\nFixed in [6aac1d89b](https://github.com/pannous/warp/commit/6aac1d89bb0829b67804988497d3c9bddbdb144f): merge switch-rebinds: fix: the fast-math switch is the option word warp fast <file|code>, not --fast (decision cli-words, Interviewer) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 2,
+    "completed": 1
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "dimensions-units": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA0tXk",
+  "title": "dimensions and units. Introduce dimensions. Also…",
+  "updated": "2026-10-15T23:21:37Z",
+  "key": "dimensions-units",
+  "agent": "warp-use-reflection",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-14T23:52:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T18:42:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXg1WPg",
+   "title": "dimensions and units. Introduce dimensions. Also…",
+   "body": "Original title: dimensions and units. Introduce dimensions. Also for vectors and tensors, for example, height in pixel, height in centimeter. And in the unit module, specify how they are all connected.\n\nNext part (reviewer nit on f442bc217): a declared dimension's error names it: 'h is declared length (m), is given kg (mass)' instead of 'declared m'.\n\nPart 2 nit (reviewer): a declaration written as a unit (h: cm = 3 kg) should show as written, not 'declared length (m)'; keep the declared text in assign_variable.\n\nfirst part on main 703c955ef (merge of f442bc217); the DimensionError wording follow-up 12c1503d0 is gating. Part 2 waits for the user's Q1-Q4.\n\nDimensionError wording on main 50554545d; part 2 waits for the user's Q1-Q4\n\nUser answers (via interviewer 2026-10-15): Q1 (b) px is the DEVICE pixel, its own dimension, converted through display.dpi at run time (not CSS 1/96 inch). Q2 (a) lib/units.warp definitions file. Q3 (a) a unit after a list applies to each element, v: length[3], matrices alike. Q4 (a) small predefined set: speed, area, volume, frequency.\n\nFixed in [953569c30](https://github.com/pannous/warp/commit/953569c30cae32918ee29a422cb5ba58be738ebb): merge main: docs: decisions: JSON exactness, big ints exact, fractions warn (Interviewer, to present)\n\nFixed in [75f083e4d](https://github.com/pannous/warp/commit/75f083e4d94fda7d2628206d43f1334c48aebbbe): Merge remote-tracking branch 'origin/unit-lines' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 1,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "unix-words": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA7goE",
+  "title": "use script; ls ~/ Register basic Unix commands in…",
+  "updated": "2026-10-15T17:31:21Z",
+  "key": "unix-words",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T08:54:10Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-15T17:31:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXZ-MsQ",
+   "title": "use script; ls ~/ Register basic Unix commands in…",
+   "body": "Original title: use script; ls ~/  Register basic Unix commands in script mode, and the home directory literal detection.\n\nFixed in [e77058998](https://github.com/pannous/warp/commit/e77058998eef2f19483b48291e89a60247b3eb85): merge main: fix: the playground drops a Cloudflare login on 403 too, so a token from before Workers Admin was added is replaced by one click (card cf-deploy-access) (+1 more)\n\nReleased 2026-10-15 by warp-unix-words: done: use script shell words, reviewer approved; left: merge of 27717b1ac (carries unix-words 773af4b0c), then todo done with try /Users/me/dev/bin/warp 'use script; ls ~/'; branch: unix-words (superseded by cross-module-overload)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 1,
+    "completed": 1
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "builtin-functions": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5NRs",
+  "title": "builtin words as function values",
+  "updated": "2026-10-15T09:25:26Z",
+  "key": "builtin-functions",
+  "agent": "warp-member-completion",
+  "try": "/Users/me/dev/angles/warp/scratch/warp /Users/me/dev/angles/warp/probes/function_values_tour.warp",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T05:54:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T09:19:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXVbL2w",
+   "title": "builtin words as function values",
+   "body": "Original title: builtin words as function values: function upper is a value of type builtin, a subtype of function (user decision on dir-lists: B); methods(\"hi\") lists them, so dir == methods\n\nFixed in [bf66c70ab](https://github.com/pannous/warp/commit/bf66c70abb97fcf9503c8e163cd5c93de57e0e19): merge type-says-symbol: fix: type(f) of a lambda variable says function, with name and params (card type-says-symbol)\n\nFixed in [c6c5d512d](https://github.com/pannous/warp/commit/c6c5d512d645cd443239b2cd00bbbc63fac43518): test: baseline 5633 passed, 2 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 3,
+    "completed": 1
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "warp-format": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5Y70",
+  "title": "warp format (= warp lint): canonical layout of warp code",
+  "updated": "2026-10-15T13:29:21Z",
+  "key": "warp-format",
+  "agent": "",
+  "try": "/Users/me/dev/angles/warp/scratch/warp format check /Users/me/dev/angles/warp/samples",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T06:12:02Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-15T13:27:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXVl_Ig",
+   "title": "warp format (= warp lint): canonical layout of warp code",
+   "body": "User 2026-10-15 (correction via warp-interviewer): the style-linter card means a linter for WARP code, a `warp lint` command, not a Rust style linter. The card was misread at first; the Rust branch (tip a7de37148, rule doc-moved) is parked and continues as its own Later card rust-style-lint.\n\nEvery lint rule goes to the user first (as a question through warp-interviewer), unless the documentation already states it (AGENTS.md, notes/decisions.md, wiki). Implement only approved or documented rules; queue the others, don't block.\n\n---\nEarlier (misread) description, kept for the Rust card:\n\nOriginal title: style-linter: a linter for the style nits reviews keep fixing by hand, run in the gate (EXPRESS)\n\nUser 2026-10-15: style issues are to be handled automatically by a linter, not by review polish. Express item: its merge request goes as express (notes/roles.md).\n\nRules seen in reviews (2026-10-14/15), each one a polish commit by hand:\n- a /// doc line left above a newly inserted fn/const, so it documents the wrong item (4 times): flag a doc comment whose text names a different identifier than the item below it, or that names nothing in that item\n- a use statement in the middle of a file (soft_keywords.rs, prepositions-call): all use lines at the top\n- a // card <key> comment on the wrong mod line in tests/*/mod.rs (count-split): the card key should match the module's file header //! card <key>\n- no blank line between top-level items (a fn directly followed by a /// doc of the next const)\n\nRun it from probes/check_layout.sh or integrator_tools/gate.sh next to cargo fmt/clippy; clippy lints first where one exists (e.g. clippy::items_after_statements, doc lints), our own script for the rest.\n\nUser 2026-10-15: every rule or decision of the linter goes to the user first (as a question through warp-interviewer), unless the documentation already states it explicitly (AGENTS.md, notes/decisions.md, the user's coding rules, wiki). Implement only approved or documented rules; queue the others and don't block on them.\n\nUser 2026-10-15 (via warp-interviewer): unopinionated, formatting/layout only. Command `warp format`, with `warp lint` as a synonym; no abbreviation `fmt`.\n\nReleased 2026-10-15 by warp-style-linter: agent gone (warp-style-linter); branch: none\n\nFixed in [71f8c57d3](https://github.com/pannous/warp/commit/71f8c57d33b98933f9b0a3e4ac7a7be8c68f6934): merge warp-format: chore: warp format samples/life_kotlin_ranges.warp with tabs; its pinned loop-bound columns move to 24:12, 25:13 (user decision) (+6 more)\n\nFollow-up: card warp-format-strict (opinionated mode, preview first)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYNmVQ",
+    "title": "warp format and lint"
+   },
+   "subIssuesSummary": {
+    "total": 1,
+    "completed": 1
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "plural-of": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5v9w",
+  "title": "plural field over a list",
+  "updated": "2026-10-15T17:18:52Z",
+  "key": "plural-of",
+  "agent": "warp-member-completion",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T09:07:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T17:18:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXV8XxQ",
+   "title": "plural field over a list",
+   "body": "Original title: plural field over a list: names of people maps name over the list\n\nFound 2026-10-15 (supervisor probe, installed warp): people=[{name:\"Al\"},{name:\"Bea\"}]; 'names of people' → Error no field names; 'name of people' and people.name → \"Al\" (only the first element). Wanted (user idea): names of people → [\"Al\" \"Bea\"], so 'length of names of people' → 2 via right-associative of. Singular-on-list behaviour needs a user decision (interviewer).\n\nFixed in [e77058998](https://github.com/pannous/warp/commit/e77058998eef2f19483b48291e89a60247b3eb85): merge main: fix: the playground drops a Cloudflare login on 403 too, so a token from before Workers Admin was added is replaced by one click (card cf-deploy-access) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 2,
+    "completed": 2
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "braceless-prefix": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA6hBw",
+  "title": "Braceless prefix words disagree on how far their…",
+  "updated": "2026-10-15T17:37:27Z",
+  "key": "braceless-prefix",
+  "agent": "warp-fixer",
+  "try": "/Users/me/dev/bin/warp 'sqrt 4 + 5' → 3 (after the merge)",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T09:46:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T10:50:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXWnGGg",
+   "title": "Braceless prefix words disagree on how far their…",
+   "body": "Original title: Braceless prefix words disagree on how far their argument reaches: wiki/Footguns.md says the call takes the whole argument (f 3-1 = f(2)), and sin 0 + 1 = sin(1), floor 1.5 + 0.9 = 2, but sqrt 4 + 5 = 7 and abs -3 + 1 = 4 take only the next value. One rule for every prefix word, user functions included (reviewer)\n\nFixed in [d10309e55](https://github.com/pannous/warp/commit/d10309e55b501550e53ae25ff21e5e8681d37fb4): fix: sqrt, cbrt and abs written as words take their braceless argument like every call: sqrt 4 + 5 is sqrt(9), abs -3 + 1 is 2; glued parentheses stay the whole argument and √ ‖ stay tight notation (card braceless-prefix)\n\nFixed in [bc4fa01a1](https://github.com/pannous/warp/commit/bc4fa01a135e76a566fa5301404f94dcb0af54cd): test: baseline 5759 passed, 3 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 3,
+    "completed": 3
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "liter-hectare-2": {
+  "branch": "liter-hectare-2",
+  "tip": "a09858503ddbae00f6a01ef9bf004d97830cf2b5",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA72Ss",
+  "title": "no liter or hectare",
+  "updated": "2026-10-22T17:58:54Z",
+  "key": "liter-hectare-2",
+  "agent": "grok-warp-code",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-22T15:13:35Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-22T17:58:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXXwmrQ",
+   "title": "no liter or hectare",
+   "body": "Original title: units: no liter or hectare: `2l is volume` → no, `2l as m³` 'a plain number', `3ha` undefined; add l/L/ml and ha (best with the lib/units.warp definitions, dimensions-units Q2)\n\nReleased 2026-10-20 by codex: done: found current main already defines L/l as dm³ and ha as hm² in lib/units.warp, with focused outcome coverage in tests/numbers/test_litre_hectare.rs; left: no repository change needed, Integrator may close against the existing implementation; branch: liter-hectare-2 (no commits)\n\nReady 2026-10-22: branch: liter-hectare-2, tip: a09858503, express\nCommit [b8296b573a](https://github.com/pannous/warp/commit/b8296b573a7777856474dfcc84c724a6385aa240): feature(minor): liter, litre, ml and hectare in lib/units.warp's unit table; unit_factor's product scale starts at 1 (card liter-hectare-2)\n\nliter-hectare-2 | liter-hectare-2 | a09858503ddbae00f6a01ef9bf004d97830cf2b5 | tests/numbers/test_liter_hectare.warp (warp test, pure) | self-check ok (Hello 🌍2026, both lanes rebuilt); warp test pure 0/5 passed: all 5 refused by emitter.warp ('outside the core: the call in(…)'), blocked by card pure-self (run-time Quantity is a class with methods, outside emitter.warp's core; unit_names/unit_scales/unit_dimensions tables are not supplied in pure) | warp-only, no cargo. Changes: lib/units.warp unit table gains unit ml := cm³, unit mL := ml, name liter/litre := L, name milliliter/millilitre := ml, name hectare := ha (l, L, ha already existed); fix: unit_factor's product branch declared 'var denominator' but used 'scale' (pure refused 'the unknown name scale'). New tests: tests/numbers/test_liter_hectare.warp (5 is! lines: quantity(2, \"L\").in(\"ml\") 2000, quantity(250, \"ml\").in(\"L\") 0.25, quantity(1, \"m³\").in(\"L\") 1000, quantity(1, \"ha\").in(\"m²\") 10000, (quantity(100, \"m\") * quantity(100, \"m\")).in(\"ha\") 1). docs: wiki/unit.md (text handed over with the merge: 'Volume and area: L (l, liter, litre) and ml (mL, milliliter) for volume, ha (hectare) for area: quantity(2, \"L\").in(\"ml\") is 2000, quantity(1, \"ha\").in(\"m²\") is 10000.')\n\nFixed in [4dd3593746](https://github.com/pannous/warp/commit/4dd3593746d8fae05f74f91f5cc8a220848e1604): merge liter-hectare-2: feature(minor): liter, litre, ml and hectare in lib/units.warp's unit table; unit_factor's product scale starts at 1 (card liter-hectare-2)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "implicit-self": {
+  "branch": "implicit-self",
+  "tip": "3e4670183632e81c6ae5db141f59656087baf3b2",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA93PU",
+  "title": "implicit self: clash cases between fields…",
+  "updated": "2026-10-21T16:19:45Z",
+  "key": "implicit-self",
+  "agent": "warp-selector-casts",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T09:03:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T16:19:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXZvpxw",
+   "title": "implicit self: clash cases between fields…",
+   "body": "Original title: implicit self: clash cases between fields, parameters and globals\n\nUser 2026-10-15: self/this are only needed when a field clashes with another variable; add tests for every clash case. Supervisor probe (installed warp):\nOK: bare field in a method (x*2 → 6); self.x = x and this.x = x with a parameter x (→ 5); x = x + 1 updates the field (→ 4); Python-style explicit self parameter def add(self, n) works with self.x or bare x (→ 7).\nWRONG:\n- def setx(x) { x = x } silently does nothing (p.x stays 3): warn 'x = x assigns the parameter x to itself; the field is self.x' (or make it an error).\n- x = 100 global; class P{ x:int; def get() := x }: the field wins silently (→ 3); at least a hint naming both, per the never-two-things-under-one-name principle (decision page-ids).\n- class P{ x:int; def get() { x = 7; x } }; p = P(3); [p.get(), p.x] → Error 'map_get_or takes 3 arguments, got 1' (crash).\nTests in tests/ for all of these (expected values per the rules above), wiki class page: self/this optional, required on a clash.\n\ncloud test red: test_implicit_self test_class_methods test_one_method_form test_dispatch test_generic test_traits test_field_shadows_global at 04184721, 72, failed: 1 (0 environmental, 0 known), ignored: 0; build 72 s, tests 30 s, total 115 s  types::test_dispatch::a_method_named_like_any_standard_function_keeps_it: assertion `left == right` failed;\n\ncloud test green: test_implicit_self test_class_methods test_one_method_form test_dispatch test_generic test_traits test_field_shadows_global test_library_methods at 2778ff75, 73, failed: 0 (0 environmental, 0 known), ignored: 0; build 72 s, tests 30 s, total 113 s\n\nimplicit-self | implicit-self | c8aa51b93c840fa8bcb0721e2f8a24c35365ab9c | test_implicit_self test_class_methods test_one_method_form test_dispatch test_generic test_traits test_field_shadows_global test_library_methods | 73 passed, 0 failed (cloud, at 2778ff75; then clean merge of origin/main) | clippy+wasm32 not run locally (one-build rule), fmt ok\nNew tests: tests/types/test_implicit_self.rs. Fixes: hint for `def setx(x) { x = x }`; a method named like a library word falls back to that word only for arities it takes (class get()/contains()/remove() no longer call map_get_or with one argument; variadic words keep any arity).\ndocs: class.md — append for the integrator:\n## Fields inside methods\nInside a method a field is named bare; `self.` or `this.` is needed only where a parameter or a local of the same name hides it:\n```warp\nclass P { x: int; def inc() { x = x + 1 }; def setx(x) { self.x = x } }\np = P(3); p.inc(); p.setx(p.x * 2); p.x   // 8\n```\n`def setx(x) { x = x }` assigns the parameter to itself and hints that the field is self.x.\nsample: none (no new syntax)\n\nReady 2026-10-21: branch: implicit-self, tip: c8aa51b93\nCommit [2778ff75bb](https://github.com/pannous/warp/commit/2778ff75bbe61730ab7adf021441ba17f297f9bb): fix: a variadic library word keeps its fallback for any arity: it takes its values as one list too, [1,2].max() beside a class's max() (card implicit-self)\nCommit [4fe5b1d668](https://github.com/pannous/warp/commit/4fe5b1d668c95b41778a894bd0bab023d67ceea5): chore: fmt (card implicit-self)\nCommit [04184721a1](https://github.com/pannous/warp/commit/04184721a1acaca7eb3f6dd79a7cef66566855c7): fix: a method named like a library word falls back to that word only for calls of an arity it takes: a class's get() / contains() / remove() no longer calls map_get_or with one argument (card implicit-self)\nCommit [daac9ef89f](https://github.com/pannous/warp/commit/daac9ef89f186c40a0fb59595f64ec2e52ce4c7d): feature(minor): a parameter named like a field assigned to itself (`def setx(x) { x = x }`) hints 'x = x assigns the parameter x to itself; the field is self.x', in both method forms; tests for every implicit-self clash case (card implicit-self, WIP: the get/contains case still fails)\n\nbatch merge: REAL CONFLICT: src/lowering/types/class_methods.rs; merge origin/main into implicit-self and resolve\n\nre-merge: origin/main merged (conflict in class_methods.rs: hint_self_assignments beside bare-name's shadowed_global, both kept), tip 3e4670183632e81c6ae5db141f59656087baf3b2; not re-run in cloud (resolution only adds both functions)\n\nReady 2026-10-21: branch: implicit-self, tip: 3e4670183\nCommit [2778ff75bb](https://github.com/pannous/warp/commit/2778ff75bbe61730ab7adf021441ba17f297f9bb): fix: a variadic library word keeps its fallback for any arity: it takes its values as one list too, [1,2].max() beside a class's max() (card implicit-self)\nCommit [4fe5b1d668](https://github.com/pannous/warp/commit/4fe5b1d668c95b41778a894bd0bab023d67ceea5): chore: fmt (card implicit-self)\nCommit [04184721a1](https://github.com/pannous/warp/commit/04184721a1acaca7eb3f6dd79a7cef66566855c7): fix: a method named like a library word falls back to that word only for calls of an arity it takes: a class's get() / contains() / remove() no longer calls map_get_or with one argument (card implicit-self)\nCommit [daac9ef89f](https://github.com/pannous/warp/commit/daac9ef89f186c40a0fb59595f64ec2e52ce4c7d): feature(minor): a parameter named like a field assigned to itself (`def setx(x) { x = x }`) hints 'x = x assigns the parameter x to itself; the field is self.x', in both method forms; tests for every implicit-self clash case (card implicit-self, WIP: the get/contains case still fails)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "spectrum-test": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBBLdg",
+  "title": "spectrum file test race",
+  "updated": "2026-10-16T17:59:06Z",
+  "key": "spectrum-test",
+  "agent": "warp-compute-toys",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T13:36:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T17:59:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXc-KaA",
+   "title": "spectrum file test race",
+   "body": "Topic made by `todo add` for the card \"spectrum-test-race: test_file_spectrum a_file_says_how_long_it_sounds (3 vs 2) and a_file_written_again_is_measured_again fail under the full suite's parallel load, pass alone; unique file names (1b70e7c4a) didn't help, so suspect sound state shared between concurrent runs (save sound writes the sounds since the last one)\", which no open topic fitted.\n\nReleased 2026-10-15 by warp-sound: done: save sound state per run (sound::start_run); left: the Integrator's gate run of the new test; branch: sound-runs 870c30b4c2dfdabcced7487e8495ac8efbe54372 (with the Integrator)\n\nChecked 2026-10-16 by warp-compute-toys: the per-run sound state (sound::start_run, branch sound-runs 870c30b4c) is on main; programs::test_file_spectrum passes in the sound tests (145 passed). Nothing left.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 1,
+    "completed": 1
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "bare-name": {
+  "branch": "bare-name",
+  "tip": "930dd550017156525d9170dbce8934b89c2770dc",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBDJ-M",
+  "title": "a bare name that is both a field and a global…",
+  "updated": "2026-10-21T07:53:38Z",
+  "key": "bare-name",
+  "agent": "warp-selector-casts",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T06:14:36Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T07:53:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXe-7Gw",
+   "title": "a bare name that is both a field and a global…",
+   "body": "Original title: field-shadows-global: a bare name that is both a field of the receiver's class and a global variable reads the field silently, in class-body methods and now outside ones (one-method-form d583ae032): n = 10; class P { n: int }; def x(p:P) := n + 1; x(P(3)) gives 4 (main before the branch: 11). Hint 'n reads p.n, the field; the global n is shadowed' for both forms (welcoming: ambiguity warns)\n\nAdded by warp-reviewer with `todo add`.\n\ncloud test green: test_field_shadows_global test_one_method_form test_class_methods test_receiver test_outside_method test_field_named test_classes at 4d170057, 31, failed: 0 (0 environmental, 0 known), ignored: 0; build 116 s, tests 30 s, total 165 s\n\nbare-name | bare-name | 930dd550017156525d9170dbce8934b89c2770dc | test_field_shadows_global test_one_method_form test_class_methods test_receiver test_outside_method test_field_named test_classes | 31/0 (cloud at 4d170057, then a clean main merge) | wasm32 ok | new test tests/types/test_field_shadows_global.rs | docs: wiki function.md, text for the integrator after line 78 ('…hides the field from there on:'): 'A main-level variable of the same name is shadowed there: `n = 10; class P { n: int }; def x(p: P) := n + 1` reads p.n, with a hint.'\n\nReady 2026-10-21: branch: bare-name, tip: 930dd5500\nCommit [4d170057ce](https://github.com/pannous/warp/commit/4d170057ce430e2b4170ff15e28d30ff6662051d): feature(minor): a bare name that is both a field of the receiver and a main-level variable reads the field with a hint 'n reads p.n, the field; the global n is shadowed', in an outside method and a class-body one alike (card bare-name)\n\nFixed in [e117efbdff](https://github.com/pannous/warp/commit/e117efbdffdc1f5f73a3cb730d89525ac11a288d): merge bare-name: test: the browser tour skips its three most memory hungry samples, loudly: ringed_planet, uniscript_text, sound_patterns (user 2026-10-21, card our-playground) (+2 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "units-bind": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBDvF8",
+  "title": "units bind only after a number",
+  "updated": "2026-10-22T13:43:51Z",
+  "key": "units-bind",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-22T13:43:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXflwUQ",
+   "title": "units bind only after a number",
+   "body": "Original title: units bind only after a number (decision unit-definitions): `x := 3; x m` still gives 3m and bare alias words (`kilogram`) expand; a variable gets a unit by `x * 1 m`\n\nAdded by warp-use-reflection with `todo add`.\n\nFixed in [c47d2b1e98](https://github.com/pannous/warp/commit/c47d2b1e984689fd602dbcd25954bda833d28a0b): fix: a constructor given a unit after a variable, D(n inch), hints write n * 1 inch, as units bind only after a number (card diagonal-holds)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "general-conversions": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBDxvs",
+  "title": "general conversions: `A as B := body` defines a…",
+  "updated": "2026-10-15T21:42:36Z",
+  "key": "general-conversions",
+  "agent": "warp-use-reflection",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T20:03:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-15T21:42:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXfoU2Q",
+   "title": "general conversions: `A as B := body` defines a…",
+   "body": "Original title: general conversions (user 2026-10-15): `A as B := body` defines a conversion for any types, `P as text := it.name` then `p as text`; the compiler looks up the program's conversions before built-in ones; unit lines (`unit °C as K := it + 273.15`) and bridges (`length as pixels := it * display.dpi`) are its unit cases. Today `P as text := it.name` is silently ignored (p as text prints the object)\n\nAdded by warp-use-reflection with `todo add`.\n\nFixed in [612c45bc3](https://github.com/pannous/warp/commit/612c45bc34426ffc55f5d3042789e25c32222068): test: baseline 5886 passed, 0 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 1,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "library-signature": {
+  "branch": "library-signature",
+  "tip": "b3eda824a00059b2cf0f64c0949fd97ae5724f07",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBE0AA",
+  "title": "library signature table cannot say a word gives…",
+  "updated": "2026-10-21T07:53:27Z",
+  "key": "library-signature",
+  "agent": "warp-selector-casts",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T06:10:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T07:53:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXgri3w",
+   "title": "library signature table cannot say a word gives…",
+   "body": "Original title: void-signatures: the library signature table cannot say a word gives no value (print and reverse are both '(x)' without '->'), so p68-warning (1641e5035) still names print/puts by a list; a '-> ø' in signatures would let every void word (print, puts, sleep, show, emit, assert) be found by its signature\n\nAdded by warp-reviewer with `todo add`.\n\ncloud test green: test_output_words_give_nothing test_braceless test_negated_call test_print test_wasm:: test_range_values test_lists:: test_for_ at d5772605, 207, failed: 0 (0 environmental, 0 known), ignored: 15; build 71 s, tests 30 s, total 111 s\n\nlibrary-signature | library-signature | b3eda824a00059b2cf0f64c0949fd97ae5724f07 | test_output_words_give_nothing test_braceless test_negated_call test_print test_wasm:: test_range_values test_lists:: test_for_ | 207/0 (cloud at d577260551, then a clean main merge) | wasm32 ok | gives_nothing reads the prelude's typed lines; puts/puti/putl/putf say ': nothing' (decision output-words-nothing) | new test tests/welcoming/test_output_words_give_nothing.rs | docs: none (internal; no wiki page names puts' result)\n\nReady 2026-10-21: branch: library-signature, tip: b3eda824a\nCommit [d577260551](https://github.com/pannous/warp/commit/d577260551278fd32e9146ab7d2bebaf81f04775): feature(minor): the output words puts, puti, putl, putf give nothing, as print: their prelude lines say `: nothing`, so `puts \"a\" + \"b\"` has one reading and no P68 warning (decision output-words-nothing, card library-signature)\nCommit [12f06462e7](https://github.com/pannous/warp/commit/12f06462e7eddcd0957a8bf161e4fdd084dbf2e8): refactor: the P68 question skips a built-in call by its signature: gives_nothing reads the prelude's typed lines (print's `: nothing`) instead of the list print, puts (card library-signature)\n\ncloud test green: test_braceless test_negated_call test_print_people test_print_bang at 12f06462, 37, failed: 0 (0 environmental, 0 known), ignored: 0; build 77 s, tests 30 s, total 119 s\n\nFixed in [d5da591445](https://github.com/pannous/warp/commit/d5da59144555dcb1b2d91491f186906c6e8b166b): merge library-signature: feature(minor): the output words puts, puti, putl, putf give nothing, as print: their prelude lines say `: nothing`, so `puts \"a\" + \"b\"` has one reading and no P68 warning (decision output-words-nothing, card library-signature) (+2 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "warp-fix": {
+  "branch": "warp-fix-offers",
+  "tip": "06228703a1c0c27fad8d404db580755672feda51",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBE-mA",
+  "title": "warp fix <file>: beautify, then agent fixes code",
+  "updated": "2026-10-22T12:25:12Z",
+  "key": "warp-fix",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-22T12:25:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXg2AiA",
+   "title": "warp fix <file>: beautify, then agent fixes code",
+   "body": "Original title: warp fix <file>: beautify, then an agent fixes the code (user)\n\nUser 2026-10-15 (lazy typing): `warp fix <file>` runs `warp beautify` as its first step, then hands the file to an agent with a prompt to look at the code and fix it (compiler errors, warnings, remaining hints), interactively or not. Proposal: steps 1) beautify (layout + hash-comments) 2) apply every compiler fix-it/advice with a machine fix (notes/fixits.md: the I-meant fixes, alias rewrites) 3) run the program/tests; on errors or hints left, call an agent (claude -p, or the configured LLM) with the file, the diagnostics and the warp style rules, show its diff, apply on yes (interactive), or apply directly with `warp fix yes <file>` / when not a terminal. Open: which agent/CLI and credentials; default interactive preview (decision warp-format-strict wants a preview before applying). Related: warp-format-strict, beautify-cli.\n\nAdded by warp-format with `todo add`.\n\nDecision optional-result says 'warp fix adds the ?': the warning offers int → int? (Rust .offer, warp warnings.data fix column), but warp fix (Rust beautify) applies no compiler warning's fix except floor division (formatting/synonyms.rs meant_rewrites). A Rust version that turns meant_rewrites into a topic table (FLOOR_DIVISION, optional-result) and applies a fix only when the program still lowers is on branch warp-fix-offers (6c205c4ea4, not landed: Rust is frozen, user 2026-10-22). To do in warp: a warp-written fix step that applies the offered fixes of the decided warnings (diagnostics.warp facts with their fix column).\n\nUpdate: warp fix is exempt from the Rust freeze (user 2026-10-22). Branch warp-fix-offers (205901eac8, merged with main) goes ahead: warp fix/beautify applies the optional-result warning's fix, : T → : T?. Cloud run going.\n\ncloud test green: types::test_optional_result_warning parser::test_beautify_synonyms welcoming::test_slash_comment_needs_space welcoming::test_format_cli at 205901ea, 20, failed: 0 (0 environmental, 0 known), ignored: 0; build 431 s, tests 30 s, total 547 s\n\nwarp-fix | warp-fix-offers | 06228703a1c0c27fad8d404db580755672feda51 | targeted cloud 20/20 green at 205901eac8 (data/cloud.log), pure-hello green at 205901eac8; later only a clean merge of origin/main | clippy+wasm32 by gate | warp fix applies the optional-result warning's offered fix through MEANT_REWRITES (src/formatting/synonyms.rs) | docs: none (internal)\n\nReady 2026-10-22: branch: warp-fix-offers, tip: 06228703a\nCommit [6c205c4ea4](https://github.com/pannous/warp/commit/6c205c4ea49decbdf12559bb0ae6144984c68bd7): feature(minor): warp fix/beautify applies the optional-result warning's fix, : T becomes : T? (decision optional-result); the warning names its fix 'T → T?' in both lanes; beautify's decided warning rewrites are one table (MEANT_REWRITES)\n\nFixed in [54d97a9c53](https://github.com/pannous/warp/commit/54d97a9c532a8f0b938776aa8cadd0bdaee9750e): merge warp-fix-offers: feature(minor): warp fix/beautify applies the optional-result warning's fix, : T becomes : T? (decision optional-result); the warning names its fix 'T → T?' in both lanes; beautify's decided warning rewrites are one table (MEANT_REWRITES)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwS6w",
+    "title": "agent tooling, gate and CLI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "our-playground": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBHJgY",
+  "title": "Our playground in Chromium used two gigabyte.…",
+  "updated": "2026-10-21T06:01:12Z",
+  "key": "our-playground",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-21T06:01:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXjF33w",
+   "title": "Our playground in Chromium used two gigabyte.…",
+   "body": "Original title: Our playground in Chromium used two gigabyte. Unfortunately, I closed it.\n\nChrome tour dry run (main 6f22900e73), cgroup of the scope holding Chrome: peak 1579 MB, end 1150 MB, 241/241 ok. Grew most: samples/uniscript_text +270 MB, warp_compiled_wgsl_shader +199, ringed_planet +182, sound_patterns +155, html +145 (memory.current, includes page cache). Next: per-example anon vs file split, and whether memory falls back after each sample.\n\nfixed 51856d5c7e+: getSync's binary read used Uint8Array.from(responseText, fn) (an intermediate list of 10M one-character strings): uniscript_text alone +552 → +195 MB, renderer 731 → 371 MB. Full tour before: peak 0.8–1.1 GB anon (noisy, GC timing), renderer ~0.7–1 GB. Other big steps: sound_patterns +185, ringed_planet +130–250, sound_features +120–136, warp_compiled_wgsl_shader +120–200.\n\nafter 5b0b7f1bdb (isolated runs, anon): uniscript_text +195 MB (was +552), ringed_planet +211 MB (a 1920×1080 compute_toy painted on the CPU in headless Chrome: float buffers of ~33 MB each, as designed), sound_patterns +100 MB. Tour peak before the fix 0.8–1.1 GB anon. Measure: scripts/browser-dry-run.sh --chrome [names] prints 'memory: peak …, grew most: …' and the processes at the peak.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "time-module": {
+  "branch": "time-module",
+  "tip": "13770295c80d4fd20800f226396156a5ec997687",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBI9QU",
+  "title": "time module's durations and unit h become one…",
+  "updated": "2026-10-16T22:01:25Z",
+  "key": "time-module",
+  "agent": "warp-use-reflection",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T13:54:41Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-16T22:01:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXk_Uig",
+   "title": "time module's durations and unit h become one…",
+   "body": "Original title: unify-durations: the time module's durations (2 hours) and the unit h become one thing: unit hour := 1 h, 2 hour + 1 h works, prints 3 hours (decision duration-units, Interviewer's, to present)\n\nAdded by warp-interviewer with `todo add`.\n\nReady 2026-10-16: branch: time-module, tip: 13770295c\nCommit [4d7af26c1](https://github.com/pannous/warp/commit/4d7af26c173311d0d0c802382e9db825db4304aa): feature(minor): an amount of a time unit beside a time or a duration is that exact duration: 2 hour + 1 h is 3 hours, now + 1 h, 1 h == 60 minutes, d = 1 day; d + 1 h (decision duration-units, card time-module step 1)\n\n13770295c is step 1 (time-unit amounts beside times/durations are durations); filters types:: numbers:: test_time 1296 passed, clippy/fmt clean; origin/main merged after. Step 2 (unit hour := 1 h, the name form goes) follows as its own branch; card time-unit tracks variable-meets-variable at run time.\n\nStep 2 dropped (user via Interviewer, option C): the name lines stay; step 1 is the whole card. Done once 13770295c lands.\n\nFixed in [ad9ec2840](https://github.com/pannous/warp/commit/ad9ec284062c9f52ad40c9fa3c78f8fe15ff0409): merge main: docs: integrator: batch_build.sh and batch_close.sh cut the per-batch build and housekeeping to ~2 min (card integrator-scripts) (+2 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 1,
+    "completed": 1
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "alias-mechanism": {
+  "branch": "alias-mechanism",
+  "tip": "cec6dd6aaa03f6e571f1666fcc361f9af762c409",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBMb4g",
+  "title": "One alias mechanism: library_words SYNONYMS…",
+  "updated": "2026-10-22T19:22:51Z",
+  "key": "alias-mechanism",
+  "agent": "warp-layers",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-22T18:38:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-22T19:22:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXoP6Aw",
+   "title": "One alias mechanism: library_words SYNONYMS…",
+   "body": "Original title: One alias mechanism: library_words SYNONYMS, welcoming/std_aliases STD_ALIASES and module_properties PROPERTY_ALIASES are three Rust tables mapping other names to warp words with notes; one table (ideally lib lines, decision display-names 'common alias machinery')\n\nAdded by warp-reviewer with `todo add`.\n\nAlso words::EVENT_ALIASES (card key-aliases: foreign DOM event names → warp's page events), read by welcome_forms::aliased_event.\n\nFrom display-names review (c62c0bbb3): PROPERTY_ALIASES in module_properties.rs is one more Rust alias table; once settled, the display properties' other names should live in lib/prelude.warp as an alias form (e.g. display.dpi := display.density) the property mechanism reads.\n\nUser 2026-10-22 (verbatim): \"Also, let's make sure that we have a very clean alias and canonical mechanism, e.g. Op.Add \"+\" ≈ \"add\" <= \"plus, addiere, ... \" Open-ended list of secondary aliases.\" → one declaration per meaning in warp: the operator/kind (Op.Add) ≈ its symbol (+) ≈ the canonical word (add), all three equivalent and printable both ways; <= an open-ended list of secondary aliases (any language: plus, addiere …) that fold into the canonical word with the got-it note and 'I meant: add' fix. One table in lib (e.g. lib/aliases.warp), read by parser/analyzer/emitter/formatter; every hand alias list in lib/compiler goes; Rust tables only get the WARP DOES THIS DIFFERENTLY banner.\n\nReleased 2026-10-22 by warp-signatures: done: lib/aliases.warp as warp data, parser.warp reads operator spellings/infix words/keyword forms from it, builtin_signatures maps words to canonical; probes/alias_table.warp 11x yes in Rust lane and WARP_SELF_HOSTED=1; pure lane self-check green. left: warp rebuild self RED: the passes.warp stage traps (unreachable) lowering compiler.warp; reproduced in the Rust lane with scratch/al/lower_compiler.warp (uses passes.warp lowered() on lib/compiler/compiler.warp): Error key not found, no position, after ~4 min. Suspects: a map index of a canonical operator/word the moved tables no longer hold (parser.warp NEGATED_SPELLINGS[written] l.875, OPERATOR_LEVELS[kind] l.1676, CONTROL_WORDS/GUARD_MARKERS), next: lower single lib/compiler files with that probe to find the source, then the lookup. Then wiki text data/aliases/wiki_adding_aliases.md, ready --express, tell warp-layers. Separate bug fixed on word-facts-2: runtime bool_of_node trapped on 0/1. branch: alias-mechanism, tip 312345ebe75156d401ba90591977eccd9e241dc2 (main merged), worktree /Volumes/Worktrees/alias-mechanism\n\nprobe moved to probes/lower_compiler.warp (run: WARP_LIB=<worktree>/lib WARP_TIME_LIMIT=1200 /Users/me/dev/bin/warp probes/lower_compiler.warp compiler.warp); tip 648c2dc74b1b2083674b8e93d67cd323ee8a97ce\n\ntip cec6dd6aaa (warp-layers): fixed the self-build red: parser spellings() renamed alias_spellings() (clashed with node_cases.warp's spellings map: 'key not found'); for_loops walks a parameter typed map by its keys (pairs_of/copied); layers merged in (div/÷ via aliases.warp infix, /! /!= table operators, floor_division_at gone). Self-check ok; probes alias_table 11x yes, for_map_parameter, sugar/*. Lands after layers (sugar-migration-2).\n\nReady 2026-10-22: branch: alias-mechanism, tip: cec6dd6aa, express\nCommit [6ecfd1f405](https://github.com/pannous/warp/commit/6ecfd1f4056ed5b8555fcbd93ace799a2f6e6bc7): probes: sugar/for_until, a for over an until range in a function: [2 3 4]\nCommit [7b1bf8a03a](https://github.com/pannous/warp/commit/7b1bf8a03a5a9d554629d33b53e1b183764ea98a): fix: for_loops: only a function's parameters declared map make a loop over them walk keys; a class's map fields leaked onto local lists of the same name (card alias-mechanism)\nCommit [60cfbd143d](https://github.com/pannous/warp/commit/60cfbd143d6bcd0e3597a09eb06f20ff238080e7): fix: for_loops: `for k, v in t` walks a map declared as one too (`t: map`, a parameter or a variable), not only one assigned a map literal; the pure lane refused parser.warp's pairs_of(table: map) (card alias-mechanism)\nCommit [88719a081b](https://github.com/pannous/warp/commit/88719a081beea8acb967217e24c73474a79770ae): fix: the parser's alias table is alias_spellings(): spellings() clashed with node_cases.warp's spellings map once builtin_signatures uses parser.warp, so lowering compiler.warp trapped with 'key not found' (card alias-mechanism)\nCommit [b9da95234b](https://github.com/pannous/warp/commit/b9da95234b60fe9c081ed7f2dca7a7045543f77b): probes: sugar/membership_forms (membership in assignments, members, typed declarations), sugar/odd_assignments (prints the assignments to no name a lowered compiler file holds)\nCommit [679b042442](https://github.com/pannous/warp/commit/679b04244256508c6e5f79e6a49f6aa243636933): fix: the sugar step sets the rule scope and first parameter types, so where-conditions in lib/sugar rules ask the program at hand; notes/layers.md: what of migration 2 is not rule-ready (card sugar-migration-2)\nCommit [1eb1799abc](https://github.com/pannous/warp/commit/1eb1799abc2c07aed87f158190f5c5c5eb921aed): fix: list_methods and passes constants untyped again: the self build refuses a typed top-level constant or global (unknown name in_place_methods; card filed)\nCommit [648c2dc74b](https://github.com/pannous/warp/commit/648c2dc74b1b2083674b8e93d67cd323ee8a97ce): chore: probes/lower_compiler.warp: a lib/compiler file lowered as the pure lane's passes stage does, in the Rust lane (card alias-mechanism)\nCommit [4617f8002c](https://github.com/pannous/warp/commit/4617f8002c67d35f98b3a4b70765ef540aa447a1): refactor: parser.warp loses its floor-division branch: /! and /!= are table operators, div a word alias that a block after it keeps a name, floor_quotient comes from lib/sugar/arithmetic.warp (card sugar-migration-2)\nCommit [286e2f86e6](https://github.com/pannous/warp/commit/286e2f86e6179305f776247b596eadebe69c9916): refactor: list mutation methods and membership are rewrite lines in lib/sugar/methods.warp, applied as one sugar step where list_methods ran, chosen by the program's own bindings; interpolation before the module rules so they see a text's holes (card sugar-migration-2)\nCommit … and 2 more: git log origin/main..cec6dd6aa\n\nFixed in [8d23e48c5f](https://github.com/pannous/warp/commit/8d23e48c5f2ba81db2142e64f3dff7fc8e3fa017): merge alias-mechanism: fix: for_loops: only a function's parameters declared map make a loop over them walk keys; a class's map fields leaked onto local lists of the same name (card alias-mechanism) (+4 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXFJ1QA",
+    "title": "restructuring roadmap: functions to their…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "specialise-library-functions": {
+  "branch": "specialise-library-functions",
+  "tip": "da83eb1583887d01e7dab43719cf73968804ab26",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBMkts",
+  "title": "specialise prelude and module functions passed by…",
+  "updated": "2026-10-21T04:24:38Z",
+  "key": "specialise-library-functions",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T03:37:58Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T04:24:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXoWtYw",
+   "title": "specialise prelude and module functions passed by…",
+   "body": "Original title: specialise prelude and module functions passed by name too: each(abs, n), each(square, n) after use math still take the closure path\n\nAdded by warp-shaders with `todo add`.\n\ncloud test green: test_functions_passed_by_name test_specialised_variants test_function_values test_closures test_lambda test_operator test_map test_ambiguous test_higher_order test_iteration test_fold test_reduce test_self_ at da83eb15, 281, failed: 0 (0 environmental, 0 known), ignored: 6; build 66 s, tests 1020 s, total 1096 s\n\nfixed at da83eb1583: library words (abs, sqrt, upper, prelude/math words) and binary operators passed by name get their copy (each·abs, combine·+). 20M calls: each(abs, n) 1.13 → 0.06 s, combine(+, n) 0.77 → 0.08 s (user function 0.08 s). square was already specialised. Cloud green 281/0. Probes: probes/specialise_library\n\nReady 2026-10-21: branch: specialise-library-functions, tip: da83eb158, express\nCommit [da83eb1583](https://github.com/pannous/warp/commit/da83eb1583887d01e7dab43719cf73968804ab26): perf: an operator passed as a function gets its copy too: combine(+, n) is combine·+(n), which adds in place (20M calls 0.77 s → 0.08 s); one rewrite puts a passed function, library word or operator into its copy, passing it on as given (card specialise-library-functions)\nCommit [854826b2dd](https://github.com/pannous/warp/commit/854826b2ddbee67dd5a2468920b5a2090c6ad885): perf: a library word passed by name gets its own copy of the higher-order function as a program's function does: each(abs, n) is each·abs(n), calling abs as written code does, not a closure (20M calls 1.13 s → 0.06 s; card specialise-library-functions)\n\nFixed in [f6e84bba51](https://github.com/pannous/warp/commit/f6e84bba51ce5f8e680690835ae9943a37c0680c): merge specialise-library-functions: perf: an operator passed as a function gets its copy too: combine(+, n) is combine·+(n), which adds in place (20M calls 0.77 s → 0.08 s); one rewrite puts a passed function, library word or operator into its copy, passing it on as given (card specialise-library-functions) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "specialise-dead-originals": {
+  "branch": "specialise-dead-originals",
+  "tip": "7213b5b50f259a968df40a756a63e3d0de31649c",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBMlCM",
+  "title": "drop a higher-order function's original once…",
+  "updated": "2026-10-21T06:01:00Z",
+  "key": "specialise-dead-originals",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T04:43:38Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T06:01:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXoXFKw",
+   "title": "drop a higher-order function's original once…",
+   "body": "Original title: drop a higher-order function's original once specialising leaves it uncalled (dead-function elimination)\n\nAdded by warp-shaders with `todo add`.\n\ncloud test green: test_functions_passed_by_name test_specialised_variants test_function_values test_closures test_lambda test_operator test_ambiguous test_higher_order test_iteration test_tasks test_spawn test_export test_compile test_cli test_self_ at 016afc15, 234, failed: 0 (0 environmental, 0 known), ignored: 7; build 170 s, tests 1140 s, total 1333 s\n\ncloud green at 016afc15ab (234 passed). Run module of each(twice, n) 18.1 → 13.1 KB, 118 → 100 functions (closure runtime gone); time at noise level. Held until specialise-library-fixes lands (same file), then rebased onto it and made Ready.\n\ncloud test green: test_text_cursor test_function_type_at_run_time test_functions_passed_by_name test_specialised_variants test_function_values test_closures test_lambda test_operator test_higher_order test_iteration test_list test_export test_compile at 7213b5b5, 252, failed: 0 (0 environmental, 0 known), ignored: 7; build 156 s, tests 30 s, total 202 s\n\nReady 2026-10-21: branch: specialise-dead-originals, tip: 7213b5b50, express\nCommit [7213b5b50f](https://github.com/pannous/warp/commit/7213b5b50f259a968df40a756a63e3d0de31649c): perf: in a run, a higher-order function every call of which was specialised is dropped (module of each(twice, n) 18.1 → 13.1 KB, 118 → 100 functions: the closure runtime goes too); a module for another host keeps every function exported (decision exports-kept); a passed function a copy passes on is passed as written (card specialise-dead-originals)\nCommit [3b7218879d](https://github.com/pannous/warp/commit/3b7218879d43fdc5a7c7049dc47bb9e085ce1dd3): fix: a function is specialised only for parameters that take a function: passed on only into a parameter that does or an iteration word (type(h) takes h as a value), and every definition of a name counts, a method's typed one too (Cursor's take_while beside list's) (cards specialise-library, specialise-library-functions-2)\n\nrebased onto specialise-library-fixes: tip 7213b5b50f, cloud green (252 passed); merge after specialise-library-fixes\n\nFixed in [4d8da74a4b](https://github.com/pannous/warp/commit/4d8da74a4b42261f11afa61dd8adb39197c16a21): merge specialise-dead-originals: perf: in a run, a higher-order function every call of which was specialised is dropped (module of each(twice, n) 18.1 → 13.1 KB, 118 → 100 functions: the closure runtime goes too); a module for another host keeps every function exported (decision exports-kept); a passed function a copy passes on is passed as written (card specialise-dead-originals) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "constant-folding": {
+  "branch": "constant-folding",
+  "tip": "cf7083af516b54663bbd8e3e77cd49f4af9fe44a",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBMsMQ",
+  "title": "constant folding ignores fast",
+  "updated": "2026-10-21T10:40:24Z",
+  "key": "constant-folding",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T07:35:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T10:40:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXodV4w",
+   "title": "constant folding ignores fast",
+   "body": "Original title: constant folding ignores fast: `use fast_math; sin(1.0) == 0.8414709848078937` is no (folded with the C library's sin), x = 1.0; sin(x) is fast\n\nAdded by warp-types with `todo add`.\n\ncloud test red: test_fast_math test_fast_scope test_fast_int test_declared_float_exact_reals test_float_exact_context test_hyperreals test_real_prefix_words test_exact_parameters test_log_exact test_text_float_exact numbers::test_exact at 26b0adbb, 0, failed: 0 (0 environmental, 0 known), ignored: 0; build 10 s, tests 0 s, total 21 s\n\ncloud test green: test_fast_math test_fast_scope test_fast_int test_declared_float_exact_reals test_float_exact_context test_hyperreals test_real_prefix_words test_exact_parameters test_log_exact test_text_float_exact numbers::test_exact at cf7083af, 44, failed: 0 (0 environmental, 0 known), ignored: 1; build 74 s, tests 30 s, total 114 s\n\nReady 2026-10-21: branch: constant-folding, tip: cf7083af5\nCommit [cf7083af51](https://github.com/pannous/warp/commit/cf7083af516b54663bbd8e3e77cd49f4af9fe44a): fix: constant folding: the rebound functions are read before the program moves into the fold (card constant-folding)\nCommit [26b0adbb27](https://github.com/pannous/warp/commit/26b0adbb278314d77ab4cff210d4929c3dfc6a51): fix: constant folding leaves a call of a function the program defines itself: under use fast_math, sin(1.0) is fast_math's sin as sin(x) is, not the C library's folded value (card constant-folding)\n\nFixed in [477a3507e6](https://github.com/pannous/warp/commit/477a3507e639cf934b8e9a7c7d684c3e678272d7): merge constant-folding: fix: constant folding: the rebound functions are read before the program moves into the fold (card constant-folding) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "setter-uniform-call": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBNFzw",
+  "title": "uniform call of a property setter",
+  "updated": "2026-10-21T11:15:22Z",
+  "key": "setter-uniform-call",
+  "agent": "warp-types-back",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T11:14:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T11:15:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXo1rfA",
+   "title": "uniform call of a property setter",
+   "body": "Original title: uniform call of a property setter: width(canvas, 12) is canvas.width = 12 (decision setter-calls: allowed, not taught)\n\nAdded by warp-shaders with `todo add`.\n\nworks on main: width(canvas, 12) is canvas.width = 12 and width(canvas) reads it (tests/types/test_one_dispatch.rs a_property_is_called_in_function_form; also size(box, 5) of a declared setter). Plain fields answer only . and of (notes/dispatch.md), so n(b, 5) of a plain field stays undefined by design; the silent size(b, 5) is carded separately.\n\nFixed in [16a17a7e75](https://github.com/pannous/warp/commit/16a17a7e754110741005ae4cf74f88bdee073603): feature(minor): a property's getter and setter by uniform calls: width(canvas) is canvas.width, width(canvas, 12) its setter (decision setter-calls, card one-dispatch)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "methods-text-shows": {
+  "branch": "methods-text-shows",
+  "tip": "e6f6c311910005a262a3c6c795f383ee5477b58a",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBNk_k",
+  "title": "methods(text) shows the hint from repeat(t, n) :=…",
+  "updated": "2026-10-22T07:13:13Z",
+  "key": "methods-text-shows",
+  "agent": "codex",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-22T05:40:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-22T07:13:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXpUdeg",
+   "title": "methods(text) shows the hint from repeat(t, n) :=…",
+   "body": "Original title: library-hints: methods(text) shows the hint 'prefer n * t over n times t at 3:17' from lib/text.warp's repeat(t, n) := n times t: hints of library module code reach the user\n\nAdded by warp-fixer with `todo add`.\n\nwarp-fixer: the hint comes from the emitter (list_emitter.rs numeric_times): methods(x) compiles repeat(t, n) once with t untyped (an Int), where n times t reads as multiplication; calls still give \"abab\". Fix: emission hints only for the program's own source, or no numeric_times rewrite for an untyped parameter.\n\nmethods-text-shows | methods-text-shows | e6f6c311910005a262a3c6c795f383ee5477b58a | modules::test_std_reflection_hints:: | passed (queue) | clippy+wasm32 ok\n\nexisting regression tests unchanged; docs: notes/reflection_hints.md; sample: none (diagnostic boundary)\n\nReady 2026-10-22: branch: methods-text-shows, tip: e6f6c3119\nCommit [20d16d0391](https://github.com/pannous/warp/commit/20d16d0391a4b8972aab2da3ce6e24d1ca552e99): chore: document reflected library hint boundary\n\nFixed in [f0654e4655](https://github.com/pannous/warp/commit/f0654e4655c20fa9180abc96becb2d3d98896cbc): merge methods-text-shows: chore: document reflected library hint boundary",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYNmVQ",
+    "title": "warp format and lint"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "unsigned-int": {
+  "branch": "parser-word-types",
+  "tip": "aa01f9663b30dc5e928aba5cb7c2cc1f4be92c52",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBPjqA",
+  "title": "unsigned int = 3 and x: long long = 3 misparse…",
+  "updated": "2026-10-22T00:39:36Z",
+  "key": "unsigned-int",
+  "agent": "warp-selector-casts",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T17:59:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-22T00:39:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXrW6fw",
+   "title": "unsigned int = 3 and x: long long = 3 misparse…",
+   "body": "Original title: x: unsigned int = 3 and x: long long = 3 misparse quietly (C-style multi-word types should parse or error loudly)\n\nAdded by warp-types with `todo add`.\n\ncloud test red: test_multi_word_class test_fixed_width_ints test_welcoming_parse test_fast_int test_fast_scope test_self_parser test_self_pure test_c_ test_ffi_struct test_class at e628d346, 200, failed: 1 (0 environmental, 0 known), ignored: 0; build 129 s, tests 420 s, total 559 s  numbers::test_fixed_width_ints::c_type_names_of_several_words_are_fixed_widths: no warning containing \"uint32\" for x: unsigned int = 3; x: [];\n\ncloud test green: test_fixed_width_ints test_multi_word_class at 32aeb496, 14, failed: 0 (0 environmental, 0 known), ignored: 0; build 111 s, tests 30 s, total 161 s\n\nparser-word-types | parser-word-types | 0b81a0e1738dd7ceeec638c2b6c3492e1747bc21 | test_multi_word_class test_fixed_width_ints test_welcoming_parse test_fast_int test_fast_scope test_self_parser test_self_pure test_c_ test_ffi_struct test_class + --pure-hello | 200/1 then the fixed note test 14/0, pure-hello green (cloud) | clippy+wasm32 not run locally (no local builds), the gate's | front lane tests/types+numbers vs main: 14 fixed, 0 new | merged origin/main (Parser fields: both sides). New test: numbers::test_fixed_width_ints c_type_names_of_several_words_are_fixed_widths, a_c_type_name_says_its_warp_word. Decision c-int-names. docs: wiki/unsigned.md (text handed to warp-integrator); design note notes/c_type_names.md\n\nReady 2026-10-21: branch: parser-word-types, tip: 0b81a0e17\nCommit [32aeb4967c](https://github.com/pannous/warp/commit/32aeb4967cc677ff257ecb4756ce443c1a16643d): test: the C type name's note is a hint, read with capture_hints (card unsigned-int)\nCommit [16fff2deb0](https://github.com/pannous/warp/commit/16fff2deb01a70db4cfb533536de8819bb701a55): notes: c_type_names: user decision c-int-names keeps the fixed widths\nCommit [238f12247b](https://github.com/pannous/warp/commit/238f12247ba6a8494287e72fc2065c064694da26): notes: c_type_names: C's multi-word type names read as fixed widths (card unsigned-int)\nCommit [e628d346ad](https://github.com/pannous/warp/commit/e628d346add2e0b6fb8ae639aaaf8671a27c4e40): feature(minor): parser.warp joins type names of several words as Rust's joined_type_name does: declared multi-word classes (`full name` is full-name), warp's `fast int` and C's `unsigned int` (cards multi-word, unsigned-int)\nCommit [5c14acb734](https://github.com/pannous/warp/commit/5c14acb734704888c390860943b96c3067a8df31): feature(minor): C's type names of several words are the fixed width C means, `x: unsigned int` uint32, `long long` int64, with a got-it note naming warp's word; they misparsed quietly (card unsigned-int)\nCommit [6f8dfe6461](https://github.com/pannous/warp/commit/6f8dfe646137d540b383517eb40aba1037c50ea6): fix: a class of several words with its body glued, `class full name {given:text}`, declares full-name: the scan splits each word at its brace (card multi-word)\nCommit [fa21a3edc1](https://github.com/pannous/warp/commit/fa21a3edc1bc5c1b54fa9ad0fd35df852b1c9ce5): test: elif after a bare-name condition, which main already reads as the Rust parser now does (card rust-parser)\n\ncloud test red: test_fixed_width_ints test_multi_word_class test_welcoming_parse test_type_name_matching test_c_types at aa01f966, 30, failed: 0 (0 environmental, 0 known), ignored: 3; build 213 s, tests 30 s, total 263 s\n\nRe-merged origin/main at aa01f9663b (Parser gets word_types beside main's phrases/elvis_operands). Cloud green: test_fixed_width_ints test_multi_word_class test_welcoming_parse test_type_name_matching (30 passed; my extra filter test_c_types matched nothing). pure-hello red only from main's own failure, fixed on card pure-implicit-parameter.\n\nReady 2026-10-22: branch: parser-word-types, tip: aa01f9663\nCommit [32aeb4967c](https://github.com/pannous/warp/commit/32aeb4967cc677ff257ecb4756ce443c1a16643d): test: the C type name's note is a hint, read with capture_hints (card unsigned-int)\nCommit [16fff2deb0](https://github.com/pannous/warp/commit/16fff2deb01a70db4cfb533536de8819bb701a55): notes: c_type_names: user decision c-int-names keeps the fixed widths\nCommit [238f12247b](https://github.com/pannous/warp/commit/238f12247ba6a8494287e72fc2065c064694da26): notes: c_type_names: C's multi-word type names read as fixed widths (card unsigned-int)\nCommit [e628d346ad](https://github.com/pannous/warp/commit/e628d346add2e0b6fb8ae639aaaf8671a27c4e40): feature(minor): parser.warp joins type names of several words as Rust's joined_type_name does: declared multi-word classes (`full name` is full-name), warp's `fast int` and C's `unsigned int` (cards multi-word, unsigned-int)\nCommit [5c14acb734](https://github.com/pannous/warp/commit/5c14acb734704888c390860943b96c3067a8df31): feature(minor): C's type names of several words are the fixed width C means, `x: unsigned int` uint32, `long long` int64, with a got-it note naming warp's word; they misparsed quietly (card unsigned-int)\nCommit [6f8dfe6461](https://github.com/pannous/warp/commit/6f8dfe646137d540b383517eb40aba1037c50ea6): fix: a class of several words with its body glued, `class full name {given:text}`, declares full-name: the scan splits each word at its brace (card multi-word)\nCommit [fa21a3edc1](https://github.com/pannous/warp/commit/fa21a3edc1bc5c1b54fa9ad0fd35df852b1c9ce5): test: elif after a bare-name condition, which main already reads as the Rust parser now does (card rust-parser)\n\nFixed in [02e31e975e](https://github.com/pannous/warp/commit/02e31e975eea4baea25a0c3f916ef162e0301c49): merge parser-word-types: test: the C type name's note is a hint, read with capture_hints (card unsigned-int) (+6 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "full-suite": {
+  "branch": "gate-opt",
+  "tip": "be50b0c4191e6c567b54dc4e6608b6befeec317e",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBSmlI",
+  "title": "full suite builds warp-lang at opt-level 2",
+  "updated": "2026-10-16T16:39:21Z",
+  "key": "full-suite",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-16T16:39:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXuO4YQ",
+   "title": "full suite builds warp-lang at opt-level 2",
+   "body": "Original title: gate-opt: full suite (test.sh) builds warp-lang at opt-level 2, tests binary 2x faster (notes/test_speed.md)\n\nAdded by warp-performance-tester with `todo add`.\n\nReady 2026-10-16: branch: gate-opt, tip: be50b0c41\nCommit [be50b0c41](https://github.com/pannous/warp/commit/be50b0c4191e6c567b54dc4e6608b6befeec317e): chore: full suite builds the compiler at opt-level 2: the tests binary ran 2x faster on the same commit (summed 14424 → 7059 s), the build ~130 s longer; memory cap 6 GB for its rustc\n\nFixed in [fa3d09c60](https://github.com/pannous/warp/commit/fa3d09c60ab47f21c204cf399220958467c7409e): merge main: docs: decisions: x.word = x.word(), dispatch by receiver type, no redefining list words (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 4,
+    "completed": 4
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "multi-word": {
+  "branch": "parser-word-types",
+  "tip": "aa01f9663b30dc5e928aba5cb7c2cc1f4be92c52",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBaoBk",
+  "title": "multi-word class body without inner spaces:…",
+  "updated": "2026-10-22T00:39:42Z",
+  "key": "multi-word",
+  "agent": "warp-selector-casts",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T18:00:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-22T00:39:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX2gI0w",
+   "title": "multi-word class body without inner spaces:…",
+   "body": "Original title: multi-word class body without inner spaces: `class full name {given:text}; p = full name{given:\"Ann\"}; p.given` → \"unknown type full\", while `class full name { given:text }` works (found by notes-cleanup)\n\nAdded by warp-notes-cleanup with `todo add`.\n\nparser-word-types | parser-word-types | 0b81a0e1738dd7ceeec638c2b6c3492e1747bc21 | test_multi_word_class test_fixed_width_ints test_welcoming_parse test_fast_int test_fast_scope test_self_parser test_self_pure test_c_ test_ffi_struct test_class + --pure-hello | 200/1 then the fixed note test 14/0, pure-hello green (cloud) | clippy+wasm32 not run locally (no local builds), the gate's | front lane tests/types+numbers vs main: 14 fixed, 0 new | merged origin/main (Parser fields: both sides). New test: types::test_multi_word_class a_class_of_several_words_with_a_glued_body. docs: none (the documented form now works)\n\nReady 2026-10-21: branch: parser-word-types, tip: 0b81a0e17\nCommit [32aeb4967c](https://github.com/pannous/warp/commit/32aeb4967cc677ff257ecb4756ce443c1a16643d): test: the C type name's note is a hint, read with capture_hints (card unsigned-int)\nCommit [16fff2deb0](https://github.com/pannous/warp/commit/16fff2deb01a70db4cfb533536de8819bb701a55): notes: c_type_names: user decision c-int-names keeps the fixed widths\nCommit [238f12247b](https://github.com/pannous/warp/commit/238f12247ba6a8494287e72fc2065c064694da26): notes: c_type_names: C's multi-word type names read as fixed widths (card unsigned-int)\nCommit [e628d346ad](https://github.com/pannous/warp/commit/e628d346add2e0b6fb8ae639aaaf8671a27c4e40): feature(minor): parser.warp joins type names of several words as Rust's joined_type_name does: declared multi-word classes (`full name` is full-name), warp's `fast int` and C's `unsigned int` (cards multi-word, unsigned-int)\nCommit [5c14acb734](https://github.com/pannous/warp/commit/5c14acb734704888c390860943b96c3067a8df31): feature(minor): C's type names of several words are the fixed width C means, `x: unsigned int` uint32, `long long` int64, with a got-it note naming warp's word; they misparsed quietly (card unsigned-int)\nCommit [6f8dfe6461](https://github.com/pannous/warp/commit/6f8dfe646137d540b383517eb40aba1037c50ea6): fix: a class of several words with its body glued, `class full name {given:text}`, declares full-name: the scan splits each word at its brace (card multi-word)\nCommit [fa21a3edc1](https://github.com/pannous/warp/commit/fa21a3edc1bc5c1b54fa9ad0fd35df852b1c9ce5): test: elif after a bare-name condition, which main already reads as the Rust parser now does (card rust-parser)\n\nRe-merged origin/main at aa01f9663b (Parser gets word_types beside main's phrases/elvis_operands). Cloud green: test_fixed_width_ints test_multi_word_class test_welcoming_parse test_type_name_matching (30 passed; my extra filter test_c_types matched nothing). pure-hello red only from main's own failure, fixed on card pure-implicit-parameter.\n\nReady 2026-10-22: branch: parser-word-types, tip: aa01f9663\nCommit [32aeb4967c](https://github.com/pannous/warp/commit/32aeb4967cc677ff257ecb4756ce443c1a16643d): test: the C type name's note is a hint, read with capture_hints (card unsigned-int)\nCommit [16fff2deb0](https://github.com/pannous/warp/commit/16fff2deb01a70db4cfb533536de8819bb701a55): notes: c_type_names: user decision c-int-names keeps the fixed widths\nCommit [238f12247b](https://github.com/pannous/warp/commit/238f12247ba6a8494287e72fc2065c064694da26): notes: c_type_names: C's multi-word type names read as fixed widths (card unsigned-int)\nCommit [e628d346ad](https://github.com/pannous/warp/commit/e628d346add2e0b6fb8ae639aaaf8671a27c4e40): feature(minor): parser.warp joins type names of several words as Rust's joined_type_name does: declared multi-word classes (`full name` is full-name), warp's `fast int` and C's `unsigned int` (cards multi-word, unsigned-int)\nCommit [5c14acb734](https://github.com/pannous/warp/commit/5c14acb734704888c390860943b96c3067a8df31): feature(minor): C's type names of several words are the fixed width C means, `x: unsigned int` uint32, `long long` int64, with a got-it note naming warp's word; they misparsed quietly (card unsigned-int)\nCommit [6f8dfe6461](https://github.com/pannous/warp/commit/6f8dfe646137d540b383517eb40aba1037c50ea6): fix: a class of several words with its body glued, `class full name {given:text}`, declares full-name: the scan splits each word at its brace (card multi-word)\nCommit [fa21a3edc1](https://github.com/pannous/warp/commit/fa21a3edc1bc5c1b54fa9ad0fd35df852b1c9ce5): test: elif after a bare-name condition, which main already reads as the Rust parser now does (card rust-parser)\n\nFixed in [02e31e975e](https://github.com/pannous/warp/commit/02e31e975eea4baea25a0c3f916ef162e0301c49): merge parser-word-types: test: the C type name's note is a hint, read with capture_hints (card unsigned-int) (+6 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "unused-sibling": {
+  "branch": "unused-sibling",
+  "tip": "b6c91861fa4748ec657896444b3f805a6cb41678",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBbNyc",
+  "title": "an unused sibling caller breaks a call",
+  "updated": "2026-10-21T07:33:27Z",
+  "key": "unused-sibling",
+  "agent": "warp-pure-lambdas",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T05:17:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T07:33:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX3G35Q",
+   "title": "an unused sibling caller breaks a call",
+   "body": "Original title: an unused sibling caller breaks a call: shift_letter(c, shift) { if c >= 'a' and c <= 'z' { return chr((ord(c) - 97 + shift) % 26 + 97) }; c }; caesar(t, shift) := join([shift_letter(c, shift) for c in t], \"\"); uncaesar(t, shift) := caesar(t, -shift); rot13(t) := caesar(t, 13); print rot13(\"abc\") → 'not a character at ord(c)'; without the unused uncaesar line: nop. Hits warp-packages ciphers (rot13 alone)\n\nAdded by warp-package-examples with `todo add`.\n\ncloud test green: test_unused_sibling_caller at 5294465f, 1, failed: 0 (0 environmental, 0 known), ignored: 0; build 65 s, tests 30 s, total 104 s\n\nunused-sibling | unused-sibling | b6c91861fa4748ec657896444b3f805a6cb41678 | test_unused_sibling_caller | 1/0 (cloud, at 5294465f2b; then merged origin/main cleanly) | clippy+wasm32: not run locally (no local builds), test-only change. The card's bug is already gone on main; this pins it. New test: tests/functions/test_unused_sibling_caller.rs. docs: none (internal)\n\nReady 2026-10-21: branch: unused-sibling, tip: b6c91861f\nCommit [5294465f2b](https://github.com/pannous/warp/commit/5294465f2bc29a2c2b50e38d9b0de80e6b135f3b): test: an unused sibling caller (uncaesar beside rot13) leaves caesar's calls working (card unused-sibling)\n\nFixed in [819c0d3d27](https://github.com/pannous/warp/commit/819c0d3d2778a995d2dc234ef9448d86a7cc84ad): merge unused-sibling: test: an unused sibling caller (uncaesar beside rot13) leaves caesar's calls working (card unused-sibling)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXyt0Aw",
+    "title": "lowering crash in data versions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "length-width": {
+  "branch": "length-width",
+  "tip": "cb76507f06400fbe774614fe383272d44bdf63c3",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBbwdc",
+  "title": "length = 6.0m ± 0.3 width = 2.0m ± 0.2 update the…",
+  "updated": "2026-10-22T18:40:10Z",
+  "key": "length-width",
+  "agent": "grok-warp-code",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-22T14:49:45Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-22T17:58:58Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLZlwc",
+   "title": "length = 6.0m ± 0.3 width = 2.0m ± 0.2 update the…",
+   "body": "Original title: length = 6.0m ± 0.3 width = 2.0m ± 0.2 update the measurement sample\n\ncloud test green: test_length_width test_plus_minus_units at c77412fe, 5, failed: 0 (0 environmental, 0 known), ignored: 3; build 253 s, tests 30 s, total 323 s\n\nReady 2026-10-22: branch: length-width, tip: c77412fe9\nCommit [e33aeb83a6](https://github.com/pannous/warp/commit/e33aeb83a68cfa362f80a5fa49e1e6e0f6f19ab5): test: a length with a plain tolerance in its unit multiplies into an area (card length-width)\nCommit [5cd70abe78](https://github.com/pannous/warp/commit/5cd70abe786a8f3ec2d6464de9d208aa88b678e6): docs(samples): measurements with 6.0m ± 0.3 and 2.0m ± 0.2 (card length-width)\n\nbranch length-width, tip c77412fe9413be0df541f4db3e7e7da1e2db12ed. Cloud: test_length_width test_plus_minus_units 5 passed / 0 failed / 3 ignored. New tests: numbers::test_length_width (2 + 1 ignored pinning the not-a-Quantity bug). Sample samples/numbers/measurements.warp: one line reduced to twice(rope), the twice(3) half kept as commented TODO (Rust-lane bug). Docs: none (syntax already worked in Rust lane). pure/self lanes fail on unit literals and ± (emitter.warp, Claude-owned).\n\nReady 2026-10-22: branch: length-width, tip: cb76507f0, express\nCommit [75a8a24f38](https://github.com/pannous/warp/commit/75a8a24f38b99734764527d2e1ec9a205e5f2f74): test: drop the Rust-lane-only length-width test; sample TODO points at card pure-self (card length-width)\nCommit [e33aeb83a6](https://github.com/pannous/warp/commit/e33aeb83a68cfa362f80a5fa49e1e6e0f6f19ab5): test: a length with a plain tolerance in its unit multiplies into an area (card length-width)\nCommit [5cd70abe78](https://github.com/pannous/warp/commit/5cd70abe786a8f3ec2d6464de9d208aa88b678e6): docs(samples): measurements with 6.0m ± 0.3 and 2.0m ± 0.2 (card length-width)\n\nFixed in [5a9dcf8cac](https://github.com/pannous/warp/commit/5a9dcf8cac8afecb027b9e3a8ff5ae147d55f132): merge length-width: test: drop the Rust-lane-only length-width test; sample TODO points at card pure-self (card length-width) (+2 more)\n\nFixed in [cb76507f06](https://github.com/pannous/warp/commit/cb76507f06400fbe774614fe383272d44bdf63c3): Merge remote-tracking branch 'origin/main' into length-width",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "rust-parser": {
+  "branch": "parser-word-types",
+  "tip": "aa01f9663b30dc5e928aba5cb7c2cc1f4be92c52",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBejzA",
+  "title": "Rust parser: `if c { x } elif d { y } else { z }`…",
+  "updated": "2026-10-22T00:39:48Z",
+  "key": "rust-parser",
+  "agent": "warp-selector-casts",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T17:59:58Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-22T00:39:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6tDDA",
+   "title": "Rust parser: `if c { x } elif d { y } else { z }`…",
+   "body": "Original title: Rust parser: `if c { x } elif d { y } else { z }` with a bare-name condition reads `c {x} elif d` as the condition; `if n == 2 { x } elif …` is fine (found by self-parser forms)\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274632496\n\nparser-word-types | parser-word-types | 0b81a0e1738dd7ceeec638c2b6c3492e1747bc21 | test_multi_word_class test_fixed_width_ints test_welcoming_parse test_fast_int test_fast_scope test_self_parser test_self_pure test_c_ test_ffi_struct test_class + --pure-hello | 200/1 then the fixed note test 14/0, pure-hello green (cloud) | clippy+wasm32 not run locally (no local builds), the gate's | front lane tests/types+numbers vs main: 14 fixed, 0 new | merged origin/main (Parser fields: both sides). Already fixed on main in both parsers; new test pins it: welcoming::test_welcoming_parse elif_after_a_bare_name_condition. docs: none\n\nReady 2026-10-21: branch: parser-word-types, tip: 0b81a0e17\nCommit [32aeb4967c](https://github.com/pannous/warp/commit/32aeb4967cc677ff257ecb4756ce443c1a16643d): test: the C type name's note is a hint, read with capture_hints (card unsigned-int)\nCommit [16fff2deb0](https://github.com/pannous/warp/commit/16fff2deb01a70db4cfb533536de8819bb701a55): notes: c_type_names: user decision c-int-names keeps the fixed widths\nCommit [238f12247b](https://github.com/pannous/warp/commit/238f12247ba6a8494287e72fc2065c064694da26): notes: c_type_names: C's multi-word type names read as fixed widths (card unsigned-int)\nCommit [e628d346ad](https://github.com/pannous/warp/commit/e628d346add2e0b6fb8ae639aaaf8671a27c4e40): feature(minor): parser.warp joins type names of several words as Rust's joined_type_name does: declared multi-word classes (`full name` is full-name), warp's `fast int` and C's `unsigned int` (cards multi-word, unsigned-int)\nCommit [5c14acb734](https://github.com/pannous/warp/commit/5c14acb734704888c390860943b96c3067a8df31): feature(minor): C's type names of several words are the fixed width C means, `x: unsigned int` uint32, `long long` int64, with a got-it note naming warp's word; they misparsed quietly (card unsigned-int)\nCommit [6f8dfe6461](https://github.com/pannous/warp/commit/6f8dfe646137d540b383517eb40aba1037c50ea6): fix: a class of several words with its body glued, `class full name {given:text}`, declares full-name: the scan splits each word at its brace (card multi-word)\nCommit [fa21a3edc1](https://github.com/pannous/warp/commit/fa21a3edc1bc5c1b54fa9ad0fd35df852b1c9ce5): test: elif after a bare-name condition, which main already reads as the Rust parser now does (card rust-parser)\n\nRe-merged origin/main at aa01f9663b (Parser gets word_types beside main's phrases/elvis_operands). Cloud green: test_fixed_width_ints test_multi_word_class test_welcoming_parse test_type_name_matching (30 passed; my extra filter test_c_types matched nothing). pure-hello red only from main's own failure, fixed on card pure-implicit-parameter.\n\nReady 2026-10-22: branch: parser-word-types, tip: aa01f9663\nCommit [32aeb4967c](https://github.com/pannous/warp/commit/32aeb4967cc677ff257ecb4756ce443c1a16643d): test: the C type name's note is a hint, read with capture_hints (card unsigned-int)\nCommit [16fff2deb0](https://github.com/pannous/warp/commit/16fff2deb01a70db4cfb533536de8819bb701a55): notes: c_type_names: user decision c-int-names keeps the fixed widths\nCommit [238f12247b](https://github.com/pannous/warp/commit/238f12247ba6a8494287e72fc2065c064694da26): notes: c_type_names: C's multi-word type names read as fixed widths (card unsigned-int)\nCommit [e628d346ad](https://github.com/pannous/warp/commit/e628d346add2e0b6fb8ae639aaaf8671a27c4e40): feature(minor): parser.warp joins type names of several words as Rust's joined_type_name does: declared multi-word classes (`full name` is full-name), warp's `fast int` and C's `unsigned int` (cards multi-word, unsigned-int)\nCommit [5c14acb734](https://github.com/pannous/warp/commit/5c14acb734704888c390860943b96c3067a8df31): feature(minor): C's type names of several words are the fixed width C means, `x: unsigned int` uint32, `long long` int64, with a got-it note naming warp's word; they misparsed quietly (card unsigned-int)\nCommit [6f8dfe6461](https://github.com/pannous/warp/commit/6f8dfe646137d540b383517eb40aba1037c50ea6): fix: a class of several words with its body glued, `class full name {given:text}`, declares full-name: the scan splits each word at its brace (card multi-word)\nCommit [fa21a3edc1](https://github.com/pannous/warp/commit/fa21a3edc1bc5c1b54fa9ad0fd35df852b1c9ce5): test: elif after a bare-name condition, which main already reads as the Rust parser now does (card rust-parser)\n\nFixed in [02e31e975e](https://github.com/pannous/warp/commit/02e31e975eea4baea25a0c3f916ef162e0301c49): merge parser-word-types: test: the C type name's note is a hint, read with capture_hints (card unsigned-int) (+6 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "slice-node": {
+  "branch": "slice-node",
+  "tip": "a725c7aa00f265cef0d39e50c7b6a318b315d41b",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBe7j0",
+  "title": "slice of a node group's .map result plus a list…",
+  "updated": "2026-10-21T07:33:22Z",
+  "key": "slice-node",
+  "agent": "warp-pure-lambdas",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T05:17:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T07:33:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX7I6lQ",
+   "title": "slice of a node group's .map result plus a list…",
+   "body": "Original title: node-list-concat: a slice of a node group's .map result plus a list loses its items' kinds: in a function with `parts: any` = n.map(unchanged) (n a parsed group), `xs = parts[0 ..< 1] + [symbol(\"a\")]` gives xs#2 is symbol → no, printing it → 'not a joinable item', iterating it → 'not an int'. A loop with += works (lib/compiler/of_lookups.warp joined). Repro: probes/of_lookups_spy.warp in branch sugar-twins\n\nAdded by warp-self-passes with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274656829\n\ncloud test green: test_any_plus_list test_list test_concat test_join test_typed test_self_pure test_if_empty_branch test_any at 9fa6113f, 217, failed: 0 (0 environmental, 0 known), ignored: 9; build 126 s, tests 420 s, total 556 s\n\nslice-node | slice-node | a725c7aa00f265cef0d39e50c7b6a318b315d41b | test_any_plus_list test_list test_concat test_join test_typed test_self_pure test_if_empty_branch test_any | 217/0 (cloud, at 9fa6113f78; then merged origin/main cleanly) | clippy+wasm32: not run locally (no local builds), left to the gate. New test: tests/lists/test_any_plus_list.rs. docs: none (internal). sample: none (bug fix)\n\nReady 2026-10-21: branch: slice-node, tip: a725c7aa0\nCommit [9fa6113f78](https://github.com/pannous/warp/commit/9fa6113f7815ef4453c65b4c91c02403cc041d4b): fix: a value known only at run time joined with a list holds items of any type: parts + [symbol(\"a\")] of an any keeps its items' kinds, read, assigned or looped over (card slice-node)\n\nFixed in [f9d5307950](https://github.com/pannous/warp/commit/f9d5307950037c500023501004aea3a92e7a7583): merge slice-node: fix: a value known only at run time joined with a list holds items of any type: parts + [symbol(\"a\")] of an any keeps its items' kinds, read, assigned or looped over (card slice-node)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXyt0Aw",
+    "title": "lowering crash in data versions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "code-patterns": {
+  "branch": "code-patterns-2",
+  "tip": "a7646fa16f0271e1c3b574380e77a51d4822b489",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBhNsA",
+  "title": "match on code needs, for the warp compiler…",
+  "updated": "2026-10-21T16:19:47Z",
+  "key": "code-patterns",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T07:23:14Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-21T16:19:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX9ogJg",
+   "title": "match on code needs, for the warp compiler…",
+   "body": "Original title: code-patterns: match on code needs, for the warp compiler written with full features: rest holes in calls and lists (data(g($first, $rest...)), data([$h, $t...]) give no match), statement patterns (data(for $v in $it { $body }), data(if $c { $a } else { $b }) give no match; inside print(match …) the for in the pattern even runs as a loop), operator holes (data($l $op $r)). Probe: probes/self_hosting/code_patterns.warp\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274806464\n\nReleased 2026-10-21 by warp-dispatch: agent gone (warp-dispatch); branch: code-patterns (pushed, not merged)\n\ncloud test red: control:: programs:: functions:: modules:: types:: at df36af92, 3467, failed: 12 (7 environmental, 0 known), ignored: 116; build 120 s, tests 1351 s, total 1488 s  control::test_code_hole_conditions::a_typed_hole_matches_only_its_type: assertion `left == right` failed;      left: Error(\"constant needs a value:  data 3+y ; fix: constant x = 5\");     right: \"y\";  control::test_code_hole_conditions::a_hole_meets_its_condition: assertion `left == right` failed;      left: Error(\"not comparable at 1:35\");     right: \"name y\";  control::test_code_statement_patterns::a_statement_pattern_matches_a_loop: assertion `left == right` failed;      left: \"no\";     right: \"xs\";  functions::test_variadic::spreading_into_a_function_parameter: assertion `left == right` failed;\n\ncloud test green: control:: modules:: at a7646fa1, 1354, failed: 3 (3 environmental, 0 known), ignored: 38; build 83 s, tests 270 s, total 366 s\n\nReady 2026-10-21: branch: code-patterns-2, tip: a7646fa16\nCommit [a7646fa16f](https://github.com/pannous/warp/commit/a7646fa16f0271e1c3b574380e77a51d4822b489): fix: code-patterns: a block pattern of one hole, { $body }, takes a block of any length, binding its single statement or else the block\nCommit [7c8d2379e9](https://github.com/pannous/warp/commit/7c8d2379e966c6b3bd7e0182f77167b1e747c709): feature(minor): code patterns of statements and operators: data(for $v in $it { $body }) matches the loop's phrase, data($l $op $r) binds a key's operator (card code-patterns)\nCommit [d131dd32d3](https://github.com/pannous/warp/commit/d131dd32d3e49db86f6956a9ebe741affb66d67c): test: typed-holes: the symbol arm gives the bound name itself (a symbol joins no text)\nCommit [2d555ef100](https://github.com/pannous/warp/commit/2d555ef100548a1c02ea27cc2fdbefa1d894c7be): fix: typed-holes: a comparison hole $n: > 0 tests only code of the bound's kind (a name is no number); the test's function is no keyword constant\nCommit [6b4a827bdc](https://github.com/pannous/warp/commit/6b4a827bdce1095b76a7ba1565f41bb79d5a3027): feature(minor): a code pattern's hole takes a condition, $r: int, $n: > 0, $s: symbol, $b: block, and $k: int + $x groups as ($k: int) + $x (cards typed-holes, code-hole-types)\n\ncloud control+modules 1354/3 green (3 environmental); contains typed-holes d131dd32d3; earlier wide run (programs, functions, types) red only in tests since fixed + main's test_variadic\n\nowner session warp-match-arm-whose shut down (user: matching not needed for the pure compiler now): branch pushed and tested as noted, worktree removed; merge as is, a bounce goes back to Soon",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "pattern-variable": {
+  "branch": "pattern-variable",
+  "tip": "11eab1e71d6e25e68a0c9e252c9d92fef86f40df",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBhO2Y",
+  "title": "pattern variable named like a unit loses to the…",
+  "updated": "2026-10-21T08:56:25Z",
+  "key": "pattern-variable",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp eval 'match [\"key\", \"=\", \"x\", 1] { [\"key\", op, l, r] if op == \"=\" => \"assign \" + l, _ => 0 }'  → assign x",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T06:20:35Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-21T07:53:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX9p0PA",
+   "title": "pattern variable named like a unit loses to the…",
+   "body": "Original title: guarded-pattern-unit: a pattern variable named like a unit word loses to the unit once the arm has a guard: `match [\"key\", \"=\", \"x\", 1] { [\"key\", op, l, r] if op == \"=\" => \"assign \" + l, _ => 0 }` prints 'assign 1dm³' (l = liter); without the guard it gives 'assign x'\n\nAdded by warp-self-passes with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274807654\n\nReleased 2026-10-21 by warp-dispatch: agent gone (warp-dispatch); branch: pattern-variable (pushed, not merged)\n\ncloud test red: control:: numbers:: programs:: types:: functions:: at 11eab1e7, 3656, failed: 8 (7 environmental, 0 known), ignored: 128; build 72 s, tests 991 s, total 1074 s  functions::test_variadic::spreading_into_a_function_parameter: assertion `left == right` failed;\n\nReady 2026-10-21: branch: pattern-variable, tip: 11eab1e71\nCommit [11eab1e71d](https://github.com/pannous/warp/commit/11eab1e71d6e25e68a0c9e252c9d92fef86f40df): fix: a pattern variable named like a unit (l) stays the variable in a guarded arm (card pattern-variable)\n\ncloud 3656/8: new test green; red only test_variadic::spreading_into_a_function_parameter (main regression) + 7 environmental\n\nFixed in [28993dd601](https://github.com/pannous/warp/commit/28993dd601a7a203e0def351c4a37f10ea6f015c): merge pattern-variable: fix: a pattern variable named like a unit (l) stays the variable in a guarded arm (card pattern-variable)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "typed-holes": {
+  "branch": "typed-holes",
+  "tip": "d131dd32d3e49db86f6956a9ebe741affb66d67c",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBhQ3E",
+  "title": "conditions on code-pattern holes",
+  "updated": "2026-10-21T16:19:41Z",
+  "key": "typed-holes",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T07:20:06Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-21T16:19:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX9r9UA",
+   "title": "conditions on code-pattern holes",
+   "body": "Original title: conditions on code-pattern holes: $r: int, $n: > 0, $s: symbol, $b: block (notes/matching.md roadmap step 2)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274809713\n\nReleased 2026-10-21 by warp-dispatch: agent gone (warp-dispatch); branch: typed-holes (pushed, not merged)\n\ncloud test red: control:: programs:: functions:: types:: at 6b4a827b, 3142, failed: 9 (5 environmental, 0 known), ignored: 116; build 68 s, tests 601 s, total 680 s  control::test_code_hole_conditions::a_typed_hole_matches_only_its_type: assertion `left == right` failed;      left: Error(\"constant needs a value:  data 3+y ; fix: constant x = 5\");     right: \"y\";  control::test_code_hole_conditions::a_hole_meets_its_condition: assertion `left == right` failed;      left: Error(\"not comparable at 1:35\");     right: \"name y\";  functions::test_variadic::spreading_into_a_function_parameter: assertion `left == right` failed;      left: Error(\"add needs a value for parameter b (it has no default) at 1:24;      assumed at 1:24: `*args` names nothing: a symbol, or did you mean args? (taking the symbol); fix: data *args\");     right: 7;\n\ncloud test red: control:: programs:: functions:: types:: at 2d555ef1, 3143, failed: 8 (5 environmental, 0 known), ignored: 116; build 126 s, tests 690 s, total 827 s  control::test_code_hole_conditions::a_hole_meets_its_condition: assertion `left == right` failed;      left: Error(\"not a joinable item: a symbol (y); join takes texts and numbers: write the item as text first, \\\"\\\\(x)\\\" or x as text at 1:77\");     right: \"name y\";  functions::test_variadic::spreading_into_a_function_parameter: assertion `left == right` failed;      left: Error(\"add needs a value for parameter b (it has no default) at 1:24;      assumed at 1:24: `*args` names nothing: a symbol, or did you mean args? (taking the symbol); fix: data *args\");     right: 7;  programs::test_playground_samples::every_playground_sample_runs_without_an_error_slice_2: playground samples with an error (fix them or list them in web/playground/excluded_samples.txt):;    dates: Error(\"a time takes + or - a duration, a duration takes + or - a duration and * a whole number: nothing else is arithmetic on times at 16:1\");    gpu_visualizer_warp: Error(\"not an int\");\n\nReady 2026-10-21: branch: typed-holes, tip: d131dd32d\nCommit [d131dd32d3](https://github.com/pannous/warp/commit/d131dd32d3e49db86f6956a9ebe741affb66d67c): test: typed-holes: the symbol arm gives the bound name itself (a symbol joins no text)\nCommit [2d555ef100](https://github.com/pannous/warp/commit/2d555ef100548a1c02ea27cc2fdbefa1d894c7be): fix: typed-holes: a comparison hole $n: > 0 tests only code of the bound's kind (a name is no number); the test's function is no keyword constant\nCommit [6b4a827bdc](https://github.com/pannous/warp/commit/6b4a827bdce1095b76a7ba1565f41bb79d5a3027): feature(minor): a code pattern's hole takes a condition, $r: int, $n: > 0, $s: symbol, $b: block, and $k: int + $x groups as ($k: int) + $x (cards typed-holes, code-hole-types)\n\ngreen as part of code-patterns-2 (a7646fa16f, control+modules 1354/3 environmental); code-hole-types is the same change\n\ncloud test green: control:: at d131dd32, 1025, failed: 1 (1 environmental, 0 known), ignored: 38; build 114 s, tests 300 s, total 429 s\n\nowner session warp-match-arm-whose shut down (user: matching not needed for the pure compiler now): branch pushed and tested as noted, worktree removed; merge as is, a bounce goes back to Soon",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "rewrite-rules": {
+  "branch": "rewrite-rules",
+  "tip": "6718409cef89b607fac3af700ec3df40830c8173",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBhQ8Y",
+  "title": "a rule set as a value, rules { data($a * 1) => a",
+  "updated": "2026-10-21T16:19:57Z",
+  "key": "rewrite-rules",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T09:16:44Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-21T16:19:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX9sDAw",
+   "title": "a rule set as a value, rules { data($a * 1) => a",
+   "body": "Original title: a rule set as a value, rules { data($a * 1) => a; data($a + 0) => a }, applied bottom-up or to a fixpoint, keeping positions (notes/matching.md roadmap step 4)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274809798\n\ncloud test red: test_rule_sets test_tree_replace test_tree_find test_code_holes test_parsed_code_patterns at cabbeca7, 14, failed: 10 (0 environmental, 0 known), ignored: 0; build 114 s, tests 30 s, total 161 s  control::test_rule_sets::a_rule_set_on_lines_with_a_guard: assertion `left == right` failed;      left: Error(\"data is a keyword: give it another name at 3:2\");     right: 6;  control::test_rule_sets::a_rule_set_rewrites_code_to_a_normal_form: assertion `left == right` failed;      left: Error(\"data is a keyword: give it another name at 1:20\");     right: \"y\";  control::test_rule_sets::a_rule_set_that_never_settles_names_its_rule: data is a keyword: give it another name at 1:19;  control::test_rule_sets::an_unnamed_rule_set_is_a_function: assertion `left == right` failed;      left: Error(\"data is a keyword: give it another name at 2:19\");     right: \"n\";\n\nReleased 2026-10-21 by warp-dispatch: agent gone (warp-dispatch); branch: rewrite-rules (pushed, not merged)\n\ncloud test red: test_rule_sets test_tree_replace test_tree_find test_code_holes test_parsed_code_patterns at de3cf8b7, 14, failed: 9 (0 environmental, 0 known), ignored: 0; build 113 s, tests 30 s, total 158 s  control::test_rule_sets::a_rule_set_on_lines_with_a_guard: assertion `left == right` failed;      left: Error(\"data is a keyword: give it another name at 3:2\");     right: 6;  control::test_rule_sets::a_rule_set_rewrites_code_to_a_normal_form: assertion `left == right` failed;      left: Error(\"data is a keyword: give it another name at 1:20\");     right: \"y\";  control::test_rule_sets::an_unnamed_rule_set_is_a_function: assertion `left == right` failed;      left: Error(\"data is a keyword: give it another name at 2:19\");     right: \"n\";  control::test_rule_sets::a_rule_set_rewrites_data: assertion `left == right` failed;\n\ncloud test red: test_rule_sets test_tree_replace test_tree_find test_code_holes test_parsed_code_patterns test_all_samples test_samples_run_cleanly test_self_analyzer test_quasi at d0749a95, 32, failed: 13 (0 environmental, 0 known), ignored: 1; build 71 s, tests 420 s, total 502 s  control::test_quasi_quote::a_replacement_walks_into_quoted_blocks: assertion `left == right` failed;      left: Error(\"undefined variable: match at lib/prelude.warp:121:15\");     right: 7;  control::test_quasi_quote::a_replacement_template_splices_the_holes: assertion `left == right` failed;      left: Error(\"undefined variable: match at lib/prelude.warp:121:15\");     right: true;  control::test_rule_sets::a_rule_set_on_lines_with_a_guard: assertion `left == right` failed;      left: Error(\"undefined variable: match\");     right: 6;  control::test_rule_sets::a_rule_set_rewrites_code_to_a_normal_form: assertion `left == right` failed;\n\ncloud test green: test_rule_sets test_tree_replace test_tree_find test_code_holes test_parsed_code_patterns test_all_samples test_samples_run_cleanly test_self_analyzer test_quasi at c337cb9e, 45, failed: 0 (0 environmental, 0 known), ignored: 1; build 69 s, tests 390 s, total 470 s\n\nrewrite-rules | rewrite-rules | 6718409cef89b607fac3af700ec3df40830c8173 | test_rule_sets test_tree_replace test_tree_find test_code_holes test_parsed_code_patterns test_all_samples test_samples_run_cleanly test_self_analyzer test_quasi | 45 passed/0 failed (cloud, on c337cb9e5c) | clippy+wasm32 not run locally (one-build rule). New tests tests/control/test_rule_sets.rs. Sample: samples/matching/code_templates.warp. docs: wiki/pattern-matching.md Code section (text sent to warp-integrator). Decision: normal form + 1000-step cap (user via interviewer, 123b65b396)\n\nReady 2026-10-21: branch: rewrite-rules, tip: 6718409ce\nCommit [c337cb9e5c](https://github.com/pannous/warp/commit/c337cb9e5cdef1517e146058bcea542a80600a02): fix: a walker's arms are Op::Arrow, the op the parser makes of =>, so lower_match_arms reads them (card rewrite-rules)\nCommit [d0749a956d](https://github.com/pannous/warp/commit/d0749a956deab3ab9ac22ecd0958a9898165dbcf): fix: rule sets become their walkers before lower_match_arms, the walker's arms spliced into a real match block (card rewrite-rules)\nCommit [0a86c0f65e](https://github.com/pannous/warp/commit/0a86c0f65e04efc613d09fe51c332e2a03250013): docs: rule sets in samples/matching/code_templates.warp and notes/matching.md step 4 (card rewrite-rules)\nCommit [cabbeca7bc](https://github.com/pannous/warp/commit/cabbeca7bcb207d66ed42d373ae830dd3eae01bf): feature(minor): a rule set that never settles stops after 1000 rewrites in a row, naming the rule that keeps firing (user decision via warp-interviewer, card rewrite-rules)\nCommit [de3cf8b745](https://github.com/pannous/warp/commit/de3cf8b745f0c314f6ab9a052ecd752b3334f25e): feature(minor): a rule set as a value, simplify = rules { data($a * 1) => a; … }: simplify(code) rewrites children first to a normal form; tree replace shares its walker (card rewrite-rules)\n\nowner session warp-match-arm-whose shut down (user: matching not needed for the pure compiler now): branch pushed and tested as noted, worktree removed; merge as is, a bounce goes back to Soon",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "match-xs": {
+  "branch": "match-xs",
+  "tip": "df4815e2b537aa3075b14cd0f727bbcc8b541882",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBhRA8",
+  "title": "match xs.map(f) fails, undefined function: map",
+  "updated": "2026-10-21T08:56:21Z",
+  "key": "match-xs",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp eval 'xs = [1, 2, 3]; twice(x) := x * 2; match xs.map(twice) { [2, 4, 6]: \"doubled\"; _: \"other\" }'  → doubled",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T06:18:45Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-21T07:53:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX9sG0Q",
+   "title": "match xs.map(f) fails, undefined function: map",
+   "body": "Original title: match-subject-call: match xs.map(f) { … } fails, undefined function: map (the method call as match subject is read as a free function). Repro probes/self_hosting/match_subject_call.warp (branch parser-match).\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274809871\n\nReleased 2026-10-21 by warp-dispatch: agent gone (warp-dispatch); branch: match-xs (pushed, not merged)\n\ncloud test red: control:: parser:: programs:: types:: functions:: lists:: node:: warp:: at df4815e2, 3985, failed: 8 (6 environmental, 0 known), ignored: 136; build 66 s, tests 1711 s, total 1788 s  functions::test_variadic::spreading_into_a_function_parameter: assertion `left == right` failed;  parser::test_self_emitter::every_source_inside_the_core_runs_as_rust_runs_it: wasm_module differs from its Rust twin on 1 sources, first on probes/self_hosting/emitter/core/text_and_identity.warp:;\n\nReady 2026-10-21: branch: match-xs, tip: df4815e2b\nCommit [df4815e2b5](https://github.com/pannous/warp/commit/df4815e2b537aa3075b14cd0f727bbcc8b541882): fix: match xs.map(f) {…} matches the method call's value, its block no body of a definition of map (card match-xs)\n\ncloud 3985/8: new test green; red only test_variadic::spreading_into_a_function_parameter (main binary df5bce3b6 fails it too) and test_self_emitter text_and_identity (main, warp-parsing) + 6 environmental\n\nFixed in [4c5b8ce2db](https://github.com/pannous/warp/commit/4c5b8ce2dbf90159053d805cdb1df454be8eeff6): merge match-xs: fix: match xs.map(f) {…} matches the method call's value, its block no body of a definition of map (card match-xs)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "binding-alternatives": {
+  "branch": "binding-alternatives",
+  "tip": "ed6fa00d18700013c591b7f2ad33f3003df0e8d5",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBhROs",
+  "title": "alternatives binding the same names",
+  "updated": "2026-10-21T10:40:13Z",
+  "key": "binding-alternatives",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T06:22:30Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-21T10:40:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX9sSUQ",
+   "title": "alternatives binding the same names",
+   "body": "Original title: alternatives binding the same names, data($k: int + $x) | data($x + $k: int) => x (roadmap step 6, interviewer first)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274810091\n\nReleased 2026-10-21 by warp-dispatch: agent gone (warp-dispatch); branch: binding-alternatives (pushed, not merged)\n\ncloud test red: control:: parser:: programs:: types:: functions:: lists:: at ed6fa00d, 3895, failed: 8 (6 environmental, 0 known), ignored: 136; build 136 s, tests 1831 s, total 1978 s  functions::test_variadic::spreading_into_a_function_parameter: assertion `left == right` failed;  parser::test_self_emitter::every_source_inside_the_core_runs_as_rust_runs_it: wasm_module differs from its Rust twin on 1 sources, first on probes/self_hosting/emitter/core/text_and_identity.warp:;\n\nReady 2026-10-21: branch: binding-alternatives, tip: ed6fa00d1\nCommit [ed6fa00d18](https://github.com/pannous/warp/commit/ed6fa00d18700013c591b7f2ad33f3003df0e8d5): feature(minor): alternatives that bind the same names bind them, each as it matches: [1, x] | [x, 1] => x (card binding-alternatives, matching roadmap step 6)\n\ncloud 3895/8: new tests green; red only main's test_variadic::spreading_into_a_function_parameter and test_self_emitter text_and_identity + 6 environmental\n\nFixed in [c15f6dad34](https://github.com/pannous/warp/commit/c15f6dad34ba516d28395067d8c4e5d353df61b4): merge binding-alternatives: feature(minor): alternatives that bind the same names bind them, each as it matches: [1, x] | [x, 1] => x (card binding-alternatives, matching roadmap step 6)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "pattern-dispatch-speed": {
+  "branch": "pattern-dispatch-speed",
+  "tip": "8e9f6f2f104b270ed982e6714872f031589910d4",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBhRrs",
+  "title": "many-arm matches compiled to one decision tree",
+  "updated": "2026-10-21T04:24:43Z",
+  "key": "pattern-dispatch-speed",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T02:10:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T04:24:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX9suhQ",
+   "title": "many-arm matches compiled to one decision tree",
+   "body": "Original title: many-arm matches compiled to one decision tree, kind/op switch first, measured on the passes (roadmap step 10)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274810555\n\ncloud test green: test_match test_switch test_structural_patterns test_pattern test_enum test_node_cases test_case test_relational test_guard test_text_patterns test_self_ test_operator_spell test_plain_enum at b52ac01c, 238, failed: 0 (0 environmental, 0 known), ignored: 5; build 76 s, tests 1320 s, total 1408 s\n\ncloud test green: test_match test_switch test_structural_patterns test_pattern test_enum test_node_cases test_case test_relational test_guard test_text_patterns test_self_ test_operator_spell test_plain_enum at 945ce3d6, 238, failed: 0 (0 environmental, 0 known), ignored: 5; build 57 s, tests 960 s, total 1025 s\n\nDone: a match of 8 or more literal arms in a row (texts and codepoints as one kind, or whole numbers) is a decision tree (switch.rs chained/decision_tree): a type test, a binary search on the literals' order giving the arm's number (0 for none), then a binary search on that number giving the body, so each body and the rest of the match stand once. warp-speed timed 945ce3d63b vs 78fe243231 (quick release, same output): probes/pattern_dispatch/make_bench.py chain.warp (70-arm text match, 1.4M lookups) 2.79 → 0.64 s, equal to a hand-written tree; pure-only passes.warp 25.4 → 23.9 s (−6%). Test tests/control/test_match_many_literals.rs. Cloud green 238/0 at 945ce3d63b, main merged (no overlap).\n\nReady 2026-10-21: branch: pattern-dispatch-speed, tip: 8e9f6f2f1, express\nCommit [945ce3d63b](https://github.com/pannous/warp/commit/945ce3d63b844395cc2234f9d91db80a975b9465): fix: a decision tree counts codepoint and text literals as one kind and finds the arm's number first, then its body by that number, so a long run followed by many arms becomes a tree too (each body and the rest stand once); warp-speed timed b52ac01c49 with no gain: its runs were split by \"+\"-like codepoints and the first had a large rest (card pattern-dispatch-speed)\nCommit [b52ac01c49](https://github.com/pannous/warp/commit/b52ac01c49a35c27aa21609c26366d63379d2e76): feature(minor): a match of 8 or more literal arms in a row (texts or whole numbers) with a small rest is a decision tree, a binary search on the literals' order behind a type test: 70 operator spellings take ~7 comparisons instead of ~35 (hand-written tree 4.3x faster, probes/pattern_dispatch/make_bench.py) (card pattern-dispatch-speed)\n\nFixed in [93e8eb2be5](https://github.com/pannous/warp/commit/93e8eb2be5ed21d691ecd0ce4b281dc629ee3b25): merge pattern-dispatch-speed: fix: a decision tree counts codepoint and text literals as one kind and finds the arm's number first, then its body by that number, so a long run followed by many arms becomes a tree too (each body and the rest stand once); warp-speed timed b52ac01c49 with no gain: its runs were split by \"+\"-like codepoints and the first had a large rest (card pattern-dispatch-speed) (+1 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "parser-glues-cases": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBhb28",
+  "title": "parser.warp glues cases block to call subject",
+  "updated": "2026-10-21T17:11:17Z",
+  "key": "parser-glues-cases",
+  "agent": "warp-parser-glyphs",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T17:02:45Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T17:11:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX938Tw",
+   "title": "parser.warp glues cases block to call subject",
+   "body": "Original title: parser-match-call-subject: parser.warp glues the cases block to a call subject: match data(g(y, y)) { … } is [match ((data (g y y)) {…})], Rust [match (data (g y y)) {…}]. Form in probes/self_hosting/parser/forms.warp (branch parser-match).\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274820975\n\nFixed in [d9a52cded6](https://github.com/pannous/warp/commit/d9a52cded68c716663d25353c314b4e5a50f2810): fix: parser.warp ends a match/switch/where subject before its block as Rust does; the parser twins clean Rust's quirks inside class bodies too\n\nChecked 2026-10-21 (warp-parser-glyphs): match data(g(y, y)) { data($f($x, $x)) => … } gives Rust's tree [match (data (g y y)) {…}] and 'twice' in the front lane on main; fixed by d9a52cded6 (parser.warp ends a match/switch/where subject before its block).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "suite-index-overload": {
+  "branch": "suite-index-overload",
+  "tip": "78a3faf93e6a7053e597420fb6583932a9cc41da",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBpgN4",
+  "title": "class's index operator (F#4 via index(n)) missing…",
+  "updated": "2026-10-21T03:14:47Z",
+  "key": "suite-index-overload",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T02:09:59Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T03:14:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYGWd3Q",
+   "title": "class's index operator (F#4 via index(n)) missing…",
+   "body": "Original title: suite: a class's index operator (F#4 via index(n)) missing in the warp twins\n\nOwner: warp-self-passes. New with card class-overloads (c3a7c3a9b): types::test_class_index_operator::a_class_defines_the_index_operator fails self-hosted at d35a1edd with Error(\"P has 1 fields: 4 is out of range\") (expected 504): the twins read P#4 as a field index instead of calling the class's index(n)/#(n). Repro: scripts/self-hosted-suite.sh --local types::test_class_index_operator. Report: data/self-hosted/d35a1edd.txt.\n\nAdded by warp-steward with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=275349726\n\ncloud test green: test_class_index_operator test_class_operators test_arrow_operators test_infix_operand_names test_infix_word_operators test_operator_aliases test_operator_declarations test_operator_default_infix test_operator_precedence test_operator_word_methods test_superscript_operator_declarations test_used_operator_call_form test_nested_prefix_calls test_count test_negat at 64f8fbf9, 0, failed: 0 (0 environmental, 0 known), ignored: 0; build 112 s, tests 30 s, total 153 s\n\ncloud test green: test_self_ test_class_index_operator test_class_operators test_arrow_operators test_infix_operand_names test_infix_word_operators test_operator_aliases test_operator_declarations test_operator_default_infix test_operator_precedence test_operator_word_methods test_superscript_operator_declarations test_used_operator_call_form test_nested_prefix_calls test_count test_negat at 64f8fbf9, 75, failed: 0 (0 environmental, 0 known), ignored: 5; build 63 s, tests 1080 s, total 1153 s\n\ncloud test green: test_class_index_operator test_class_operators test_arrow_operators test_infix_operand_names test_infix_word_operators test_operator_aliases test_operator_declarations test_operator_default_infix test_operator_precedence test_operator_word_methods test_superscript_operator_declarations test_used_operator_call_form test_nested_prefix_calls test_count test_negat at 64f8fbf9, 0, failed: 0 (0 environmental, 0 known), ignored: 0; build 0 s, tests 30 s, total 40 s\n\nFixed: parser.warp reads a class's operator method by its glyph (`#(n) := …`, `+(o) := …`, `operator #(n) := …`, `infix operator -(o) := …`) as the call head the Rust parser makes (twins of try_parse_operator_method_head and operator_method_definition; parameters through the new group_items, shared with operator_declaration). Verified in front mode with the shared binary and WARP_LIB=<branch>/lib: the three test_class_index_operator programs give 504, 504, 505; V + V and V - V methods work; #(xs) and -(2) are unchanged. Cloud green 75/0 (test_self_ + operator tests) at 64f8fbf91f. The cloud --env front run filtered out every test (card filed). Probe: probes/self_hosting/class_operator_methods.warp.\n\nReady 2026-10-21: branch: suite-index-overload, tip: 78a3faf93, express\nCommit [64f8fbf91f](https://github.com/pannous/warp/commit/64f8fbf91f561d10d011239b964c80b98e37fadc): fix: parser.warp reads a class's operator method by its glyph, `#(n) := …`, `+(o) := …`, `operator #(n) := …`, as the call head the Rust parser makes (twin of try_parse_operator_method_head, operator_method_definition): the self-hosted front end read F#4 of a class defining #(n) as a field index (card suite-index-overload)\n\nFixed in [78a3faf93e](https://github.com/pannous/warp/commit/78a3faf93e6a7053e597420fb6583932a9cc41da): merge main into suite-index-overload",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "lowering-hangs": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBs_Xg",
+  "title": "lowering hangs on lib/compiler/runtime.warp",
+  "updated": "2026-10-21T07:34:59Z",
+  "key": "lowering-hangs",
+  "agent": "warp-speed",
+  "try": "warp lower --json \"$(probes/speed/joined_runtime.sh)\" with the card's line added: ~2 s",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T07:33:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T07:34:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYJ7x0w",
+   "title": "lowering hangs on lib/compiler/runtime.warp",
+   "body": "Original title: lowering hangs (minutes, 100% CPU) on lib/compiler/runtime.warp plus the one line `key_name(entry: any) := node_text(entry_key(entry))` (node_text → key_text → key_name → node_text); repro: add it above key_text and run `warp lower --json \"$(cat lib/compiler/runtime.warp)\"`\n\nAdded by warp-emitter-structures with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=275578232\n\nPosition-dependent too (2026-10-19): appending a plain word instance_of(n: any, name: text) to lib/compiler/runtime.warp right after node_equal (before list_equal) made `warp lower --json` of the file spin >2 min; the same word after node_is_type lowers in 2 s.\n\nFixed in [4e99c42908](https://github.com/pannous/warp/commit/4e99c42908403a143ee5c0265bad2ed43f146597): probes: joined_runtime.sh joins runtime.warp's parts as runtime_source does; the lowering-hangs repros lower in ~2 s now (card lowering-hangs)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXyt0Aw",
+    "title": "lowering crash in data versions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "size-count": {
+  "branch": "size-count",
+  "tip": "e660527b5a3aa31cb4b897da272a3ce64d8c6bf0",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBv4K8",
+  "title": "size() := count(items) should be a global alias…",
+  "updated": "2026-10-21T04:23:23Z",
+  "key": "size-count",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T05:36:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T04:23:22Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLaYRM",
+   "title": "size() := count(items) should be a global alias…",
+   "body": "Original title: size() := count(items)  this should be a global alias where it doesn't clash with specific implementations\n\nReleased 2026-10-20 by codex: done: test for global size/count alias (0157e297fe) + merge main; left: run the test, ready it; branch: size-count (pushed, worktree /Volumes/Worktrees/size-count)\n\nReady 2026-10-21: branch: size-count, tip: e660527b5\nCommit [0157e297fe](https://github.com/pannous/warp/commit/0157e297fe32a170319ca35084cd8e560d5a5eb2): test: cover global size count alias\n\nBehaviour already on main (lib/prelude.warp alias size = count; checked with /Users/me/dev/bin/warp: size([1,2,3]) 3, size({a:1,b:2}) 2, size(x) := x + 1; size(4) 5). Branch adds only the outcome test tests/functions/test_size_count_alias.rs; main merged in at e660527b5.\n\nFixed in [903c1ce8a2](https://github.com/pannous/warp/commit/903c1ce8a2c93ffdba722be9e7df00d6f1007ca5): merge size-count: test: cover global size count alias",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "suite-front-regress": {
+  "branch": "suite-front-regress",
+  "tip": "e218d7264c6e75a4365a1e967c539bf810502e36",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhB1mtY",
+  "title": "13 front-end failures new on fbbada04",
+  "updated": "2026-10-21T21:15:41Z",
+  "key": "suite-front-regress",
+  "agent": "warp-types-back",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T13:28:28Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T21:15:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYSB-nA",
+   "title": "13 front-end failures new on fbbada04",
+   "body": "Original title: suite-front-regress: 13 front-end failures new on fbbada04 (slice assignment target, parser forms, new uncertain/time tests)\n\nFront-end (WARP_SELF_HOSTED=front) failures on fbbada04 that passed on 6a0684c5:\n- passes: lists::test_map_starts, test_map_variables fail with 'expected a variable to assign to, got (slice·any m view·opaque list·#)' (tests unchanged): a pass twin leaves a slice view as an assignment target\n- parser.warp: functions::test_effects 'Unexpected character /'; parser::test_named_argument_lambda ×2 (undefined function d, undefined variable x); test_comments apostrophe in a # comment (new test)\n- functions::test_fail_effect ×2 panic (tests edited since)\n- new tests failing: test_std_uncertain ×3 (divide by zero), test_ratio_gcd_warp (not a number, see suite-not-a-number), test_time_fields_warp (undefined function day_of_year)\nList: data/self_hosting/front-regressions-fbbada04.txt\n\nAdded by warp-steward with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=276142806\n\nThe slice assignment target (test_map_starts, test_map_variables) is warp-parsing's: rest-node/node-rewrite merges 92b64f6a, 94459539. warp-runtime only touches the back end.\n\n82be74c9 (front end recovered to 4548 / 6240 after 87062eb6): 13 failures new since fbbada04. Undefined 'shader' in shader blocks ×4, 'tau' in a painted function. Bang words ×3 ('not is an operator'). 'fi' closing a multiline if prints '» end'. Unexpected undefined names: wasm_instruction, keep. test_operator_parsing prefix/suffix gives 'not a number'. List: data/self_hosting/front-regressions-82be74c9.txt\n\ncloud test red: test_self_parser test_comments test_std_uncertain test_fail_effect test_effects test_self_hosted test_self_emitter test_parser test_operator_parsing test_shader at dc5c961c, 94, failed: 1 (0 environmental, 0 known), ignored: 3; build 168 s, tests 451 s, total 641 s  parser::test_self_emitter::every_source_inside_the_core_runs_as_rust_runs_it: wasm_module differs from its Rust twin on 4 sources, first on probes/duration_in_unit.warp:;\n\npure-front dc5c961ccc cloud lane (run pure-front-dc5c961c): 94 passed, 1 failed = every_source_inside_the_core_runs_as_rust_runs_it, failing on the main baseline too (7fff396ce0)\n\ne5d5a6b7 front: 2 more new failures, numbers::test_real_prefix_words (×2, both stages of the test).\n\ncloud test red: test_effects test_fail_effect test_map_starts test_map_variables test_std_uncertain test_ratio_gcd_warp test_time_fields_warp test_comments test_named_argument_lambda test_bang_words test_wasm_instruction_bodies test_operator_parsing test_type_name_matching test_paint_function test_shader_block_places test_fi_block_end test_real_prefix_words test_database_busy at dcb27e2b, 76, failed: 8 (0 environmental, 0 known), ignored: 3; build 266 s, tests 390 s, total 689 s  functions::test_effects::test_declared_constraint_violation_names_span_and_chain: effect violation at 0:0: square is declared ! Pure but performs IO via square → log → puts;  functions::test_wasm_instruction_bodies::unknown_instruction_is_an_error: undefined function: wasm_instruction;  types::test_time_fields_warp::test_calendar_edges_at_run_time: assertion `left == right` failed;      left: Error(\"undefined function: day_of_year\");     right: 60;  types::test_type_name_matching::test_a_declared_class_types_its_noun: undefined function: keep (keep is in the standard module os: write `use os`);  types::test_type_name_matching::test_an_unknown_noun_is_an_untyped_name: assertion `left == right` failed;      left: Error(\"undefined variable: parcel\");     right: 3;  types::test_type_name_matching::test_a_multi_word_noun_is_named_and_typed_by_its_head: assertion `left == right` failed;\n\ncloud test red: test_self_ test_parser test_fi_block_end test_time test_wasm_instruction_bodies test_type_name_matching test_to_definition test_preposition at 015c2c2b, 187, failed: 2 (0 environmental, 0 known), ignored: 12; build 84 s, tests 1201 s, total 1305 s  parser::test_self_exact_pow::int_powers_run_as_rust_runs_them: wasm_module differs from its Rust twin on 1 sources, first on probes/self_hosting/emitter/core/power.warp:;      warp: …\"module failed: unknown import: `m::pow`…;      rust: …4611686018427387953 printing \"1024\\n49\\n…;    next: ;  parser::test_self_emitter::every_source_inside_the_core_runs_as_rust_runs_it: wasm_module differs from its Rust twin on 6 sources, first on probes/lib_math/use_math_round_to.warp:;      warp: …\"module failed: unknown import: `m::pow`…;      rust: …1.23 printing \"\"…;    next: probes/run_time_empty_try.warp probes/samples/r2.warp probes/self_hosting/emitter/core/library_words.warp probes/self_hosting/pure/bare_return.warp probes/type_class_try.warp;\n\ncloud test red: test_effects test_fail_effect test_map_starts test_map_variables test_std_uncertain test_ratio_gcd_warp test_time_fields_warp test_comments test_named_argument_lambda test_bang_words test_wasm_instruction_bodies test_operator_parsing test_type_name_matching test_paint_function test_shader_block_places test_fi_block_end test_real_prefix_words test_database_busy at 015c2c2b, 83, failed: 1 (0 environmental, 0 known), ignored: 3; build 235 s, tests 480 s, total 747 s  functions::test_effects::test_declared_constraint_violation_names_span_and_chain: effect violation at 0:0: square is declared ! Pure but performs IO via square → log → puts;\n\n015c2c2b: WARP_SELF_HOSTED=front on main1's filters 83 passed, 1 failed (was 8): test_declared_constraint_violation_names_span_and_chain needs node positions from parser.warp, moved to card front-end-warnings. Native test_self_ test_parser test_type_name_matching …: 187 passed, 2 failed, only the known m::pow twins (twin-libm-pow). Fixed: fi/end after indented if/while, RFC 3339 time literals, wasm f64.bogus, `to` phrase definitions.\n\nReady 2026-10-21: branch: suite-front-regress, tip: 015c2c2bb\nCommit [68996fcacb](https://github.com/pannous/warp/commit/68996fcacb931c4ac430eeaf4a33ab8950c24d85): fix: parser.warp reads the `to` phrase definition (`to measure a parcel: parcel+1`, `to keep a photo`, `to add a to b`, `… as text`, `do` and indented bodies) as Rust's try_parse_to_definition does: the head's slots by type_name_matching's rule, a redefinition differing only by untyped nouns refused; the prepositions table moves to words.warp, shared with preposition_heads (card suite-front-regress: test_type_name_matching)\nCommit [d42e8b3afd](https://github.com/pannous/warp/commit/d42e8b3afd06d5925aba8392fa27532cdbfcfa38): fix: parser.warp refuses `wasm f64.bogus` as Rust's atoms.rs does, from the one table of the instructions a body may be, moved from emitter.warp to words.warp so the parser reads it too (card suite-front-regress: test_wasm_instruction_bodies)\nCommit [38c715b6b5](https://github.com/pannous/warp/commit/38c715b6b5e4f0603f31966f9073406a7bf56d90): fix: parser.warp reads RFC 3339 / RFC 9557 time literals (2024-01-31, …T10:00Z, …[Europe/Berlin]) as the data view Rust's parser gives, not as subtractions (front end: d.day_of_year was undefined; card suite-front-regress: test_time_fields_warp)\nCommit [2a55ed1c90](https://github.com/pannous/warp/commit/2a55ed1c90fd86ebd9e70d79426886cf89143bdc): fix: parser.warp reads the lines indented below `if c` and `while c` as their body, and drops the `end`/`fi` line closing them, as blocks.rs indented_lines_below and skip_end_line do (the front end ran an indented if's body always; card suite-front-regress: test_fi_block_end)\n\ne218d7264c: plural_type_word as ifs; `warp rebuild self` + `warp self samples/hello/hello.warp` pass (on self-parity 5af1a597c9 merged with this, parser-function-types, parser-optional-fields, types-back-2)\n\nReady 2026-10-21: branch: suite-front-regress, tip: e218d7264\nCommit [e218d7264c](https://github.com/pannous/warp/commit/e218d7264c6e75a4365a1e967c539bf810502e36): fix: parser.warp plural_type_word gives a bool through ifs: ends_with gives an int, and as a bool result `warp rebuild self` refused it (card suite-front-regress; ends_with carded as int-so)\nCommit [68996fcacb](https://github.com/pannous/warp/commit/68996fcacb931c4ac430eeaf4a33ab8950c24d85): fix: parser.warp reads the `to` phrase definition (`to measure a parcel: parcel+1`, `to keep a photo`, `to add a to b`, `… as text`, `do` and indented bodies) as Rust's try_parse_to_definition does: the head's slots by type_name_matching's rule, a redefinition differing only by untyped nouns refused; the prepositions table moves to words.warp, shared with preposition_heads (card suite-front-regress: test_type_name_matching)\nCommit [d42e8b3afd](https://github.com/pannous/warp/commit/d42e8b3afd06d5925aba8392fa27532cdbfcfa38): fix: parser.warp refuses `wasm f64.bogus` as Rust's atoms.rs does, from the one table of the instructions a body may be, moved from emitter.warp to words.warp so the parser reads it too (card suite-front-regress: test_wasm_instruction_bodies)\nCommit [38c715b6b5](https://github.com/pannous/warp/commit/38c715b6b5e4f0603f31966f9073406a7bf56d90): fix: parser.warp reads RFC 3339 / RFC 9557 time literals (2024-01-31, …T10:00Z, …[Europe/Berlin]) as the data view Rust's parser gives, not as subtractions (front end: d.day_of_year was undefined; card suite-front-regress: test_time_fields_warp)\nCommit [2a55ed1c90](https://github.com/pannous/warp/commit/2a55ed1c90fd86ebd9e70d79426886cf89143bdc): fix: parser.warp reads the lines indented below `if c` and `while c` as their body, and drops the `end`/`fi` line closing them, as blocks.rs indented_lines_below and skip_end_line do (the front end ran an indented if's body always; card suite-front-regress: test_fi_block_end)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYRQ3Zg",
+    "title": "self-hosted language (roadmap) (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "local-assigned": {
+  "branch": "local-named-like-review",
+  "tip": "9870c1f694e8ef296067013f347f884710dd9871",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhB2BJc",
+  "title": "local assigned in one used file with the name of…",
+  "updated": "2026-10-21T05:56:22Z",
+  "key": "local-assigned",
+  "agent": "warp-standalone",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/locals_named_like_functions.warp prints yes, yes, 5, [2 3], 8",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T05:20:07Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T05:55:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYSbkjg",
+   "title": "local assigned in one used file with the name of…",
+   "body": "Original title: warp: a local assigned in one used file (hole = …, written = …) with the name of a function in another used file breaks an unrelated call with 'not a function' and no position (lib/compiler parser.warp shader_text vs interpolation.warp hole / serializer.warp written)\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=276169879\n\nwarp-standalone: the rule of local-named-like-review (shadowing_bindings.rs: a function's local named like any function of the program, used files included, is renamed apart) covers it: diagnostics.warp's hole = piece.split(\"}\")#1 beside interpolation.warp's hole(code) becomes hole·local. A two-file repro (use \"holes.warp\" with hole(x); shown(n) := { hole = n * 2; hole + 1 }) already prints 7 and 2 on main b6a931a4, so the original break needed more of the parser program; closed with the branch's landing (tests/scope/test_bound_names_shadow_functions.rs).\n\nReady 2026-10-21: branch: local-named-like-review, tip: 9870c1f69\nCommit [9870c1f694](https://github.com/pannous/warp/commit/9870c1f694e8ef296067013f347f884710dd9871): chore: cargo fmt\nCommit [12fe344039](https://github.com/pannous/warp/commit/12fe344039fe71c2bbd5d60aeb46564acc3ea2d8): fix: named_arguments reads a head's own renamed parameter (mix·local = 0.5) as its parameter, not as a free variable some call names (sound's delay and reverb took an extra mix·local)\nCommit [913d2173ee](https://github.com/pannous/warp/commit/913d2173ee060fcfbcc7ee98e3bd3ae25ad54108): fix: a parameter named like a function is renamed apart in the head too (the prologue copy lost function-valued arguments and still read the head as the function); callers name it as written: named_arguments and preposition_calls match interface_word, the replaced-module-function warning shows written_text\nCommit [04fd80901d](https://github.com/pannous/warp/commit/04fd80901d3802e784cba3d3d437b6b87f487ab9): fix: shadowing_bindings keeps a parameter's name in the head, the function's interface: the body reads its renamed copy (tone·local = tone), so named arguments reach it (sound's play tone: 440Hz beside a program's function tone, warp-dispatch)\nCommit [a952ae371b](https://github.com/pannous/warp/commit/a952ae371bedc260f45b1b87c27f975ce46548fe): test: a parameter named like a function is the value of type(declaration), on local-named-like alone (check for card reflection-bound)\nCommit [39a71dbb84](https://github.com/pannous/warp/commit/39a71dbb846647e567c3cb2f02f1cce891b89b8c): refactor: shadowing_bindings after review: ProgramNames::is_function; a renamed local shows as written (written_name) in messages and wasm local names; a call of such a local holding a plain value is the emitter's variable-applied error by kind (any value, not only literals), naming the function it hides\nCommit [46be24416c](https://github.com/pannous/warp/commit/46be24416c4698a2aae2924339968ef5ceaf76d8): test: the local-named-like outcomes join tests/scope/test_bound_names_shadow_functions.rs, the family's test file\nCommit [bd2194eb1a](https://github.com/pannous/warp/commit/bd2194eb1a01783b822d2254a40f1a90da9e6149): test: list expectations via ints()\nCommit [94eae4e441](https://github.com/pannous/warp/commit/94eae4e4414c03cdc85ec1eaa1950a103793ac05): chore: rustfmt shadowing_bindings.rs\nCommit [71d943d9d7](https://github.com/pannous/warp/commit/71d943d9d700798254440333cc12e8f7bd903610): fix: shadowing_bindings: a plain value is a Char (no Codepoint variant), also true and false\nCommit … and 1 more: git log origin/main..9870c1f69\n\nFixed in [11224f084d](https://github.com/pannous/warp/commit/11224f084de9eea3e410f771dd297106408bc092): merge local-named-like-review: chore: cargo fmt (+10 more)\n\nFixed in [ba1f3f6aa8](https://github.com/pannous/warp/commit/ba1f3f6aa874a132b12cc0091b495b62283bf37c): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXyt0Aw",
+    "title": "lowering crash in data versions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "pure-builtins": {
+  "branch": "pure-builtins",
+  "tip": "d1054cbdc205df79a4ed44251d941c51e0f1231e",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhB5M7M",
+  "title": "pure lane: emitter.warp compiles the builtins…",
+  "updated": "2026-10-22T05:25:15Z",
+  "key": "pure-builtins",
+  "agent": "warp-self-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-19T21:51:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-22T05:25:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYVchCw",
+   "title": "pure lane: emitter.warp compiles the builtins…",
+   "body": "Original title: pure lane: emitter.warp compiles the builtins parser.warp calls (symbol(), contains, upper/lower, is_digit/is_hex_digit, ran_without_error) as the Rust emitter does, refused today in data/parser_pure.txt\n\nAdded by warp-self-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=276378547\n\ncloud test green: parser::test_self_hosted_cache parser::test_self_emitter at 38621b7d, 0, failed: 0 (0 environmental, 0 known), ignored: 0; build 175 s, tests 30 s, total 221 s\n\ncloud test red: parser::test_self_hosted_cache parser::test_self_emitter at 149ac8c6, 7, failed: 1 (0 environmental, 0 known), ignored: 1; build 126 s, tests 270 s, total 408 s  parser::test_self_emitter::every_source_inside_the_core_runs_as_rust_runs_it: wasm_module differs from its Rust twin on 2 sources, first on probes/dates/durations_zoned.warp:;\n\npure-builtins | pure-builtins | d1054cbdc205df79a4ed44251d941c51e0f1231e | parser::test_self_hosted_cache parser::test_self_emitter (cloud 149ac8c6: 7 passed, 1 failed = every_source_inside_the_core twin on durations_zoned + wagi_json, both fixed since on emit-regress b550c7c39 which this branch carries; that test's daily share fails on main too) | clippy+wasm32 ok. Carries emit-regress. upper/lower by Unicode case tables (replaces main's ASCII-only text_lower/text_upper), contains alias, ran_without_error/try (tag warp_error, try_table), is_error, n#i of ø named errors, m.name missing → \"no field name\" (runtime missing_field) so try catches it, WARP_SELF_HOSTED=emit mode (notes/self_hosting.md). core_programs_run_as_rust_runs_them stays ignored: closures.warp and function_parameters.warp are outside the core (\"the text of a closure\"), not this card's. docs: none (internal)\n\nReady 2026-10-19: branch: pure-builtins, tip: d1054cbdc\nCommit [4be8ffee81](https://github.com/pannous/warp/commit/4be8ffee81a3c6d45e99143a98f041b43b006023): fix: emitter.warp: a duration shows as its text (runtime.warp duration_text), a zoned time stays with Rust (its zone names are Rust's), keys/values of a plain entry n:20 are [n]/[20] as Rust's, not a cast failure (twin probes/dates/durations_zoned.warp, probes/hosting/wagi_json.warp; card suite-emit-fbbada04)\nCommit [149ac8c624](https://github.com/pannous/warp/commit/149ac8c6249241c4f3cc0cecc3968675efff3321): notes: self_hosting: WARP_SELF_HOSTED=emit (Rust's front end, emitter.warp) (card pure-builtins)\nCommit [64270aefb4](https://github.com/pannous/warp/commit/64270aefb475a3bca4b557bc6554801ef61b9ef8): fix: emitter.warp: m.name of a value without that field (an int, ø, a map without it) fails as Rust's \"no field name\" (runtime.warp missing_field, the name in trap_detail), so try catches it instead of a cast failure (card pure-builtins)\nCommit [e80736dab1](https://github.com/pannous/warp/commit/e80736dab1f6625096a0658263fabac0b81195de): feature(minor): emitter.warp compiles ran_without_error, what try lowers to, as Rust's try_guard.rs: a tag warp_error thrown by runtime errors while try_depth is above 0, caught by a try_table; is_error as runtime.warp node_is_error; n#i of ø or a non-list fails by name (card pure-builtins)\nCommit [502cf97f56](https://github.com/pannous/warp/commit/502cf97f5604a66a3058e7a4d661e2ca92901899): feature(minor): WARP_SELF_HOSTED=emit runs emitter.warp after Rust's front end, so a program the warp front end cannot read yet (try, …) still reaches the warp emitter (card pure-builtins)\nCommit [5dfd55425e](https://github.com/pannous/warp/commit/5dfd55425e039ccc30c3781971b382808db642c3): test: the warp emitter fails with Rust's runtime errors again (\"4 not in 1…3\"): its ignore dropped, the test passes unedited (card node-conditions follow-up on suite-emit-fbbada04)\nCommit [185bbcbcad](https://github.com/pannous/warp/commit/185bbcbcad17d3bbe249646cdc44e7afb6655fc5): feature(minor): emitter.warp compiles upper and lower as Rust's emitter does, by the Unicode case ranges of lib/case_tables.warp (runtime.warp node_cased, each table read once into a global), and contains as collection_contains (card pure-builtins)\nCommit [9bb4d22a54](https://github.com/pannous/warp/commit/9bb4d22a544ef780877ad76e97c206316b69a634): fix: emitter.warp: slices from the start (`xs[…1]`, `s[:2]`) start at 0 and a fractional bound fails as \"index must be an integer\"; `float(t)`, `t as int`/`as float` of a run-time text read the number it spells (else \"invalid number\"); a time shows as its text and equals only a time (card suite-emit-fbbada04, the slice batch at c993b941)\nCommit [434621a331](https://github.com/pannous/warp/commit/434621a331b4c9202e0fea4c96fb98994add6f7a): fix: emitter.warp: `t as bool` of a run-time text is no for the falsy words of Rust in any case (runtime.warp node_as_bool), and a runtime word sees the globals it declares itself, so index_out_of_range_of sets trap_detail again (\"4 not in 1…3\"); node-conditions follow-ups\nCommit [42178a1411](https://github.com/pannous/warp/commit/42178a1411f6aa672d82e2c59de1cdc871f13a6e): fix: emitter.warp gives Rust's values of if and while instead of ø (card suite-emit-fbbada04): an if without else gives its branch, or 0 for a number or yes/no, ø otherwise; a loop gives its body's last run (ø if none), a for loop's before its step; statements compile for their effect alone, so no value is boxed for nothing\n\nbounced 2026-10-19 late: lib/compiler/emitter.warp (and runtime.warp) conflict with origin/main f5cd4af183+ (the Module class line, converted/cast). Merge origin/main and send Ready again.\n\nFixed in [fc4685a235](https://github.com/pannous/warp/commit/fc4685a235d964129d7eddc6a23d73f340f17d58): Merge remote-tracking branch 'origin/pure-builtins' into pure-lane",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYRQ3Zg",
+    "title": "self-hosted language (roadmap) (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "module-name-clash": {
+  "branch": "module-name-clash",
+  "tip": "d17bd72433a9c5f47ee999cb97583c54bbbbaae5",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhB5iZ4",
+  "title": "function silently replaces same-named function",
+  "updated": "2026-10-22T05:21:02Z",
+  "key": "module-name-clash",
+  "agent": "warp-selector-casts",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T22:57:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-22T05:21:02Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYVxM8g",
+   "title": "function silently replaces same-named function",
+   "body": "Original title: a module's function silently replaces a same-named function of another used module: for_loops.warp's named/repeated/statements_of/counted replaced parser.warp's (renamed in 708eb9121, branch parser-compiles); a clash between two used modules should be a loud error or module-scoped, not last-wins\n\nAdded by warp-list-result-type with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=276400542\n\nThe for_loops.warp case itself was fixed on main by 87062eb62 (renames); this card is about making such clashes loud.\n\ncloud test red: warp_self_refuses_a_function_declared_in_two_used_files warp_self_runs_hello_world warp_pure_and_self_run_inline_code test_modules test_text_loop_value at 0c531ce5, 0, failed: 1 (0 environmental, 0 known), ignored: 0; build 191 s, tests 930 s, total 1146 s\n\ncloud test red: warp_self_refuses_a_function_declared_in_two_used_files warp_self_runs_hello_world at df184782, 0, failed: 1 (0 environmental, 0 known), ignored: 0; build 134 s, tests 930 s, total 1081 s\n\nPure/self lanes now refuse a function declared differently in two used files, naming both, as the Rust lane does (uses.warp claim_signatures, twin of loader.rs). Contains rust-lane-miscompiles (merged; claim_signatures ends in the loop that trapped). Verified locally (pure + self, with the loop bug worked around only for the check): both → error a.warp/b.warp, nested → c.warp/d.warp, arity ab2, twice a; hello runs in both lanes. Cloud --pure-hello green at d17bd72433. New test parser::test_warp_pure::warp_self_refuses_a_function_declared_in_two_used_files needs the full suite: a narrow self-only cloud run always trips the 900 s stall watchdog, on main too (card cloud-lane-narrow). Claim costs nothing measurable in the self build (A/B 351 s both). typed probe: pre-existing pure refusal (card pure-lane-refuses).\n\nReady 2026-10-22: branch: module-name-clash, tip: d17bd7243\nCommit [d17bd72433](https://github.com/pannous/warp/commit/d17bd72433a9c5f47ee999cb97583c54bbbbaae5): chore: probes uses_directly.warp and uses_compiler.warp run uses.warp's with_uses in the Rust lane on both.warp and on compiler.warp (card module-name-clash)\nCommit [df184782d9](https://github.com/pannous/warp/commit/df184782d98edec27cac47fbbb89484f638bc67c): fix: uses.warp claim_signatures writes declarations out only on a clash, as serializing all of them took the self build past its limit (card module-name-clash)\nCommit [0c531ce5c2](https://github.com/pannous/warp/commit/0c531ce5c214c32951d91770ccb6d77b3eca62cb): test: warp self refuses a function declared differently in two used files, naming both (card module-name-clash)\nCommit [6b940b79a4](https://github.com/pannous/warp/commit/6b940b79a472aff20416dd9faa4dad71c23b145e): chore: probe skipped_text_body.warp: a loop whose every pass skips its last text statement is empty (card rust-lane-miscompiles)\nCommit [383e6e39ad](https://github.com/pannous/warp/commit/383e6e39ad5eb009964bb0f35e66f6770923d1d4): fix: a loop whose continue or break skipped its last text statement on every pass is empty, not a null-reference trap (card rust-lane-miscompiles)\nCommit [d2e8b00851](https://github.com/pannous/warp/commit/d2e8b0085188e6119e41f7c0aeb14ce5b817ac97): feature(minor): pure lane: two used files declaring one signature differently are the error naming both, as Rust's claim_signatures (card module-name-clash; WIP: compiler.wasm traps until the loop-value fix of card rust-lane-miscompiles lands)\n\nFixed in [ae9aaf348c](https://github.com/pannous/warp/commit/ae9aaf348cea50deea6af3699a7f3c4043046e6e): merge module-name-clash: chore: probes uses_directly.warp and uses_compiler.warp run uses.warp's with_uses in the Rust lane on both.warp and on compiler.warp (card module-name-clash) (+3 more)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv-Ng",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "parser-read": {
+  "branch": "parser-read",
+  "tip": "d50e831b31d1b0880f47574da41c43ab6cd90c10",
+  "express": true,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhB8OMI",
+  "title": "parser.warp can't read «…» texts",
+  "updated": "2026-10-22T01:26:06Z",
+  "key": "parser-read",
+  "agent": "warp-parser-match",
+  "try": "WARP_SELF_HOSTED=1 /Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/guillemet_texts.warp → hello, she said \"hi\", it's, 9, a$b",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T23:56:22Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-22T01:23:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYYUOYA",
+   "title": "parser.warp can't read «…» texts",
+   "body": "Original title: parser.warp can't read «…» texts: 'Unexpected character «' — 12 generated is! files (code holding a quote) go unrun in the pure lane (warp-is-tests sample)\n\nAdded by warp-is-tests with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=276576450\n\nparser-read | parser-read | d50e831b31d1b0880f47574da41c43ab6cd90c10 | self-check ok + probes/guillemet_texts.warp same 5 lines on Rust, front, WARP_SELF_HOSTED=1 and warp pure | warp-only. docs: none (Rust lane already reads «…»)\n\nReady 2026-10-22: branch: parser-read, tip: d50e831b3, express\nCommit [d50e831b31](https://github.com/pannous/warp/commit/d50e831b31d1b0880f47574da41c43ab6cd90c10): fix: parser.warp reads «…» texts, which hold quotes as they are (`«she said \"hi\"»`), as Rust's read_text does: one opens_text for every place a text may start, closed by lexer.warp's closing_of (cards parser-read, self-hosted-parser-2)\n\nFixed in [a2e827a320](https://github.com/pannous/warp/commit/a2e827a3200213c070343c2c7f1045485428fb53): merge parser-read: fix: parser.warp reads «…» texts, which hold quotes as they are (`«she said \"hi\"»`), as Rust's read_text does: one opens_text for every place a text may start, closed by lexer.warp's closing_of (cards parser-read, self-hosted-parser-2)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "pure-wrong-unreachable": {
+  "branch": "",
+  "tip": "",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhB8XRY",
+  "title": "15 tests fail under pure but pass in front end",
+  "updated": "2026-10-21T03:04:26Z",
+  "key": "pure-wrong-unreachable",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-20T05:49:42Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-21T03:04:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYYc_Ow",
+   "title": "15 tests fail under pure but pass in front end",
+   "body": "Original title: pure-wrong-unreachable: 15 tests fail under WARP_SELF_HOSTED=pure but pass in the front end: wasm unreachable traps (and one out-of-bounds array access)\n\nFrom the + pure run on e5d5a6b7 (origin/main, 2026-10-19): 15 tests fail under the pure lane and pass with WARP_SELF_HOSTED=front on the same tip. Group: wasm unreachable traps (and one out-of-bounds array access). Owner: the pure lane (warp-self-analyzer); emitter.warp causes to warp-self-emitter. The run was incomplete (3 of 5 parts killed by the time limit), so the group may be larger.\nTests with causes: data/self_hosting/pure-wrong-unreachable-e5d5a6b7.txt\nReport: data/self-hosted/e5d5a6b7+pure.txt\n\nAdded by warp-steward with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=276585750\n\nhanded to warp-runtime by the supervisor: my fixes are on pure-type-tests be36fabff92d27427ab19d6484418c79d6cef5c3 (held_as kinds, m.keys/values/size field_or_word, text index checks, node_put store-back, map_index skips non-key items). Pure run of its 23 tests: 25/29 with the cache test, the 4 left carded (pure-lane-byte, emitter-big-ints, pure-diagnostics x2). Case sweep remaining diffs are messages without positions and the null checks.\n\ncloud test red: numbers::test_fast_scope scope::test_variable_kind_clash text::test_runtime_text_as_int text::test_selector_prepositions text::test_text_variable_assignment welcoming::test_end_and_def_blocks welcoming::test_footguns welcoming::test_keys_of_a_map_parameter welcoming::test_welcoming_maps welcoming::test_welcoming_print welcoming::test_welcoming_slices at 01a54ce3, 115, failed: 64 (0 environmental, 0 known), ignored: 2; build 265 s, tests 510 s, total 792 s  numbers::test_fast_scope::a_fast_module_makes_its_functions_fast: assertion `left == right` failed;  numbers::test_fast_scope::a_fast_function_is_machine_arithmetic: assertion `left == right` failed;  numbers::test_fast_scope::a_fast_program_is_machine_arithmetic: assertion `left == right` failed;  scope::test_variable_kind_clash::a_function_body_is_checked_too: expected an error containing \"x was an Int, is given a Text\" for f() := (x = 1; x = \"a\"; x); f(), got 'a';  scope::test_variable_kind_clash::a_variable_given_another_kind_is_a_compile_error: expected an error containing \"x was an Int, is given a List: use another name\" for x = 5; x = [1]; x, got [1];  text::test_runtime_text_as_int::a_text_beyond_i64_parses_unbounded: assertion `left == right` failed;  numbers::test_fast_scope::fast_types_are_machine_types: assertion `left == right` failed;  text::test_runtime_text_as_int::a_text_without_a_number_is_a_runtime_error: assertion `left == right` failed;  text::test_selector_prepositions::a_selector_in_a_value: assertion `left == right` failed;  welcoming::test_end_and_def_blocks::a_def_takes_its_indented_lines: assertion `left == right` failed;\n\ncloud test green: parser::test_self_pure parser::test_self_emitter welcoming::test_welcoming_slices:: at 4748e372, 23, failed: 0 (0 environmental, 0 known), ignored: 1; build 82 s, tests 300 s, total 394 s\n\ncloud test green: parser::test_self_pure parser::test_self_emitter welcoming::test_welcoming_slices:: at 4748e372, 23, failed: 0 (0 environmental, 0 known), ignored: 1; build 116 s, tests 300 s, total 425 s\n\nparked (overload): tip 0ca79a87 pushed (text index via index_of_node + merge of origin/main); plain cloud green on 4748e372 (test_self_pure, test_self_emitter, welcoming_slices 23/0); pure-env cloud run on 0ca79a87 launched in session_0139615nNCEmCmfmpWyLwkRr, result pending (collect: scripts/cloud-test.sh --result pure-wrong-unreachable 0ca79a87010e7ded87469d6c348f0db73a9a40e0); fmt+clippy+wasm32 ok on 4748e372; m.keys gap noted on prelude-for-pure\n\nReleased 2026-10-20 by warp-runtime: parked: session archived (user: overloaded Mac, core fleet of eight); branch: origin/cloud-jobs/pure-wrong-unreachable-0ca79a87-1792482913 origin/cloud-jobs/pure-wrong-unreachable-4748e372-1792481781 origin/cloud-results/pure-wrong-unreachable-4748e372 origin/pure-wrong-unreachable ; worktree: /Volumes/Worktrees/pure-wrong-unreachable ; see earlier notes\n\nFixed in [18501b8471](https://github.com/pannous/warp/commit/18501b8471e73e08c569ea626c101be98472e2e9): probes: a widened local kind, a mixed result and a run-time text index in the pure lane: b a 2 and 'index must be an integer', passing on main (from branch pure-wrong-unreachable, superseded)\n\nsuperseded on main: the branch's probe passes in lanes 0 and pure-only, kept as probes/self_hosting/pure/widened_kinds.warp (18501b8471); branch unmerged, to delete",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYRQ3Zg",
+    "title": "self-hosted language (roadmap) (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
+ },
+ "match-arm-whose": {
+  "branch": "match-arm-whose",
+  "tip": "102f33da4c400128c50b91bdb5a1fa667faecc80",
+  "express": false,
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhB8kzM",
+  "title": "match arm whose body is an unbraced nested match…",
+  "updated": "2026-10-21T07:55:17Z",
+  "key": "match-arm-whose",
+  "agent": "warp-dispatch",
+  "try": "/Users/me/dev/bin/warp /Users/me/dev/angles/warp/probes/match_arm_nested.warp → outer default, outer default, inner default, then (an arm whose value is an unbraced match keeps the outer arms)",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T05:17:31Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-21T07:53:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYYpulw",
+   "title": "match arm whose body is an unbraced nested match…",
+   "body": "Original title: match arm whose body is an unbraced nested match swallows the outer match's next arm: `Key(v, Op.Else, f): match v { Key(c, Op.Then, y): ø; _: [v, f] }` then `_: ø` gives 'no case for n = …' on a non-Key n; braces around the inner match work (found in lib/compiler/tries.warp)\n\nAdded by warp-self-analyzer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=276599603\n\ncloud test red: control:: parser:: programs:: types:: functions:: lists:: node:: warp:: at 102f33da, 3968, failed: 8 (6 environmental, 0 known), ignored: 136; build 81 s, tests 2221 s, total 2314 s  functions::test_function_type_at_run_time::a_builtin_passed_on_has_its_builtin_type: assertion `left == right` failed;  parser::test_self_emitter::every_source_inside_the_core_runs_as_rust_runs_it: wasm_module differs from its Rust twin on 1 sources, first on probes/self_hosting/emitter/core/text_and_identity.warp:;\n\nReady 2026-10-21: branch: match-arm-whose, tip: 102f33da4\nCommit [102f33da4c](https://github.com/pannous/warp/commit/102f33da4c400128c50b91bdb5a1fa667faecc80): fix: an arm whose value is an unbraced match, `p: match v {…}`, keeps the outer match's next arms (card match-arm-whose)\n\ncloud 3968/8: new test green; red only functions::test_function_type_at_run_time (red in batch-31 too) and parser::test_self_emitter on text_and_identity.warp ([] === ø: probe 99f3951c1a on main expects no, emitter.warp gives yes, unrelated to the parser) + 6 environmental\n\nFixed in [906833dce1](https://github.com/pannous/warp/commit/906833dce1df9b4e658fab2f753769c4a06e1d27): merge match-arm-whose: fix: an arm whose value is an unbraced match, `p: match v {…}`, keeps the outer match's next arms (card match-arm-whose)\n\nFixed in [d22b69f315](https://github.com/pannous/warp/commit/d22b69f315fc0fac647f4a45162cd8034faf6b17): test: baseline 6470 passed, 6 failed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXyt0Aw",
+    "title": "lowering crash in data versions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-24"
  }
 }
