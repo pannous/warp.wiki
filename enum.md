@@ -36,6 +36,21 @@ Coin(2)     // Dime
 An int is never a case on its own. Calling `f(c: Coin)` with `f(1)` is a type error, and its fix offers
 `f(1 as Coin)`.
 
+## Cases with spellings
+
+A case can carry a text, its raw value as in Swift or TypeScript. It converts to that text and back, and
+equals it:
+
+```warp
+enum Level { Error = "error", Warning = "warning", Hint }
+Level.Warning as text      // "warning"
+"error" as Level           // Error
+Level.Error == "error"     // yes
+Level.Hint as text         // "Hint": a case without a spelling is spelled by its name
+```
+
+A number as the raw value, `Dime = 10`, is *Planned* (card enum-raw-numbers).
+
 ## Matching
 
 A match on an enum must name every case, or end with `other`:
