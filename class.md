@@ -14,6 +14,14 @@ class contact {
 ```
 
 Again we have the concept of [[matching]] by type name: The field email is inferred to have type Email.
+
+An instance built by position reads by position too, its fields in the order the class declares them:
+
+```warp
+class Point { x: int; y: int }
+p = Point(2, 3)
+p#1   // 2, as p.x
+```
 ## Names of several words
 
 A class name may be several words; together they are one name, written with a hyphen when printed:
