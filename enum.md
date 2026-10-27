@@ -49,7 +49,14 @@ Level.Error == "error"     // yes
 Level.Hint as text         // "Hint": a case without a spelling is spelled by its name
 ```
 
-A number as the raw value, `Dime = 10`, is *Planned* (card enum-raw-numbers).
+A case can carry a number instead, as in Swift: `as int` gives it and `as Coin` takes it back; a case without one
+counts on from the case before it (the first from 0). `as index` and `as position` still count the cases.
+
+```warp
+enum Coin { Penny = 1, Nickel = 5, Dime = 10 }
+Coin.Dime as int      // 10
+5 as Coin             // Nickel
+```
 
 ## Matching
 
