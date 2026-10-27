@@ -98454,5 +98454,662 @@
    "type": "DraftIssue"
   },
   "left_board": "2026-10-26"
+ },
+ "fix-route": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCyVSo",
+  "title": "launcher routes warp fix and beautify to…",
+  "updated": "2026-10-25T10:36:45Z",
+  "key": "fix-route",
+  "agent": "grok-warp-code-2",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-22T17:40:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-25T10:36:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZLNxvw",
+   "title": "launcher routes warp fix and beautify to…",
+   "body": "Original title: launcher routes warp fix and beautify to lib/fix/command.warp\n\npackaging/bin/warp: fix|beautify run lib/fix/command.warp by warp-rust (one table line). Depends on fix-in-lib; merge after it.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280122666\n\nDEPENDS ON fix-in-lib: merge fix-in-lib first, then fix-route. fix-route = origin/fix-in-lib (63736b7dd) + merge of origin/main (bded27208, for packaging/bin/warp) + be75257fd feat(launcher). Without fix-in-lib's lib/fix/command.warp the launcher passes fix/beautify on to warp-rust unchanged. Launcher suite 34 of 34 on the box (22 old + 12 new). Express: launcher, test, notes only; no src/.\n\nReady 2026-10-24: branch: fix-route, tip: 8af917023\nCommit [be75257fd](https://github.com/pannous/warp/commit/be75257fd83d6229f25af5dfc9a035ed0c0748e9): feat(launcher): route fix and beautify to lib/fix/command.warp\nCommit [63736b7dd](https://github.com/pannous/warp/commit/63736b7dd2188c536c3aa751fcf5a4e883e43df4): refactor(fix): warp fix and warp beautify hand their whole command line to lib/fix/command.warp (card fix-in-lib)\nCommit [1a1d40936](https://github.com/pannous/warp/commit/1a1d40936e9f0986faf8cf24a77274ce80d4329f): feat(fix): lib/fix/command.warp, warp fix's and warp beautify's command line in warp: files and folders (golf and non-warp files skipped), the diff, apply? y/n, check and yes, inline code (card fix-in-lib)\nCommit [bb521c912](https://github.com/pannous/warp/commit/bb521c9127163cb81ba623077e15cfdb4d65059e): fix: lib/fix keeps a date's dashes as written: 2024-02-29 became 2024 - 02 - 29 in samples/numbers/dates.warp (card fix-in-lib)\nCommit [4a55f8a13](https://github.com/pannous/warp/commit/4a55f8a13d1aa31ee2a36048b067a5e06c9c7d10): feat: warp fix and warp beautify run lib/fix/fix.warp instead of src/formatting's beautify (card fix-in-lib)\nCommit [ddf19a77e](https://github.com/pannous/warp/commit/ddf19a77eadbaff7c672802ab9f65fdc220b5033): feat: lib/fix, warp fix's pipeline in warp: hint replacements, then the layout, read as text only (card fix-in-lib)\n\nWorker 2, 2026-10-24: readied 8af917023 (main 99c0d3f5f merged; prelude.warp kept main's inlined sum rules plus the branch's 'n floats/ints' rewrites; packaging/bin/warp the branch's lib_program with main's pure() comment). tests/launcher/test_launcher.sh: 34/34 passed (sol-warp-latest staged with a compiler pair), including the real lib/fix steps (fix check, beautify yes, fix y/n, beautify <code>). rebuild pure + pure hello green. Caveats: src/cli/formatting.rs not built (no Rust toolchain on the box); self lane not checked: 'rebuild self' killed rc=137 (out of memory) on the loaded box, as main's own.\n\nFixed in [fb11fffa3](https://github.com/pannous/warp/commit/fb11fffa32392c5bcc61e91bd035b7ef0903d6d2): Merge branch 'fix-route'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "ffi-python-adapter": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC15yo",
+  "title": "general Python adapter: call any Python…",
+  "updated": "2026-10-25T18:05:19Z",
+  "key": "ffi-python-adapter",
+  "agent": "grok-warp-python",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-22T22:20:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-25T18:05:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZO2CfQ",
+   "title": "general Python adapter: call any Python…",
+   "body": "Original title: general Python adapter: call any Python module/function from Warp via FFI (libpython embedding)\n\nUser 2026-10-23: a general adapter so Warp programs can import any Python module. Plan: dlopen libpython3.x through warp-host FFI (Py_Initialize, PyImport_ImportModule, PyObject_GetAttrString, PyObject_Call, PyLong/PyFloat/PyUnicode conversions, Py_DecRef), all written in pure Warp (lib/python.warp) over plain C imports; value conversion for numbers, text, lists, dicts; errors become Warp Errors. Needs pure-c-imports + generic pointer primitives. Mac: find libpython via python3-config / Homebrew framework. Owner: Warp Wrapper.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280356650\n\nReady 2026-10-23: branch: ffi-python-adapter, tip: e358cc742\nCommit [e358cc7422](https://github.com/pannous/warp/commit/e358cc7422279ce31c25008a0fa5bba6267ff481): docs(notes): python_adapter.md: measured with this branch's warp-host\nCommit [4edbfe6d4d](https://github.com/pannous/warp/commit/4edbfe6d4dc8d12e30159787eb0ce228feae2daf): feat(host): a C library named without the version its file carries: python finds the newest libpython3.X.so, lua liblua5.4.so\nCommit [e63a721232](https://github.com/pannous/warp/commit/e63a721232036ed6b6b80a3a1dec200a811ec995): docs(notes): python_adapter.md: Python from warp, its API, design, library discovery, measurements, open issues\nCommit [cfecea71bf](https://github.com/pannous/warp/commit/cfecea71bff217575c5d149456a5c5b1db27020a): test(host): tests/host/test_python.sh, Python from warp: math.sqrt, str methods, json.dumps of lists and maps, exceptions as Errors, references, numpy; samples/python\nCommit [8d73212d23](https://github.com/pannous/warp/commit/8d73212d230440eca75013206b5eca8f06c410e7): feat(lib): python: lib-dynload extensions and numpy load (libpython's symbols made global), python_text, subclasses of float, int and str as values\nCommit [fce190454c](https://github.com/pannous/warp/commit/fce190454c5ddaf507a491d342cbc860d9ec3c3c): feat(lib): lib/native/python.warp: Python modules from warp through libpython's C API, values converted both ways, exceptions as Errors\nCommit [48d19547ed](https://github.com/pannous/warp/commit/48d19547ed1b68cf6674fec863b4d05e7d40c767): docs(host): the shell words of warp-host, and which shell.warp words the pure pipeline still misses\nCommit [851adb972d](https://github.com/pannous/warp/commit/851adb972d6d6377d482410d4b01469f59f74c29): test(host): lib/shell.warp's words under warp-host, each in a fresh folder with its own HOME\nCommit [773fd6ee8f](https://github.com/pannous/warp/commit/773fd6ee8fe8b244c0346293b5e0c59ff48e3442): feat(lib): libc lines for pure C calls, SQLite in lib/native/sqlite3.warp with rows and execute\nCommit [6ef16755a9](https://github.com/pannous/warp/commit/6ef16755a9b3339a7ab9bf089abd404281ece5b3): feat(host): C libraries found by WARP_LIBRARY_PATH, versioned sonames and macOS frameworks; warp-rust's warp.c_calls text parameters\nCommit … and 16 more: git log origin/main..e358cc742\n\nReady 2026-10-23: branch: ffi-python-adapter, tip: 71bb36d34\nCommit [71bb36d34c](https://github.com/pannous/warp/commit/71bb36d34c8090a7a737683dac3945b5104d1786): docs(notes): python_adapter.md: measured after merging pure-c-imports, both compiler lanes\nCommit [57f273b594](https://github.com/pannous/warp/commit/57f273b594931a1fbe50ac2b9368be245ca2b4d9): feat(compiler): a bytes foreign type, pointer and length, and use crate \"regex@1\" with native files from the crates cache (~/.cache/warp/crates/native)\nCommit [2caa112957](https://github.com/pannous/warp/commit/2caa1129570aaf267f4cfa54814cc3f01a4969cd): fix(host): a plain soname (libz.so.1) before a version-named one (libz3.so.4); test_ffi's sqlite texts longer than one letter\nCommit [73bfeceea7](https://github.com/pannous/warp/commit/73bfeceea7f743055d7c92a44d26c471e84f007e): feat(host): one soname search, version_named_sonames (4edbfe6d4's), also takes libz.so.1 and libSDL2-2.0.so.0; the crates cache's lib and native folders after WARP_LIBRARY_PATH\nCommit [e358cc7422](https://github.com/pannous/warp/commit/e358cc7422279ce31c25008a0fa5bba6267ff481): docs(notes): python_adapter.md: measured with this branch's warp-host\nCommit [4edbfe6d4d](https://github.com/pannous/warp/commit/4edbfe6d4dc8d12e30159787eb0ce228feae2daf): feat(host): a C library named without the version its file carries: python finds the newest libpython3.X.so, lua liblua5.4.so\nCommit [e63a721232](https://github.com/pannous/warp/commit/e63a721232036ed6b6b80a3a1dec200a811ec995): docs(notes): python_adapter.md: Python from warp, its API, design, library discovery, measurements, open issues\nCommit [cfecea71bf](https://github.com/pannous/warp/commit/cfecea71bff217575c5d149456a5c5b1db27020a): test(host): tests/host/test_python.sh, Python from warp: math.sqrt, str methods, json.dumps of lists and maps, exceptions as Errors, references, numpy; samples/python\nCommit [8d73212d23](https://github.com/pannous/warp/commit/8d73212d230440eca75013206b5eca8f06c410e7): feat(lib): python: lib-dynload extensions and numpy load (libpython's symbols made global), python_text, subclasses of float, int and str as values\nCommit [5fdd65107d](https://github.com/pannous/warp/commit/5fdd65107d158c3f549105adb2db75f6eafb28d2): feat(lib): SDL2, raylib and zlib lines in lib/native, run_query for sqlite3, tests/host/test_ffi.sh\nCommit … and 6 more: git log origin/main..71bb36d34\n\nWorker 1, 2026-10-24: not readied. 8 unique commits; one is a warp-host Rust change (unversioned sonames: newest libpython3.X.so), and it shares the bytes foreign-type commit with pure-c-imports. test_python.sh needs a warp-host built with that change, so it can't be verified on the box without cargo. Low priority (Supervisor). Land after the ffi stack, from a Rust lane.\n\nFixed in [c5edd9775](https://github.com/pannous/warp/commit/c5edd97754fecd669bc6e579bb65883a93c4c6b0): feat(lib): merge ffi-python-adapter: Python modules from warp through libpython's C API",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZO17VA",
+    "title": "all libraries in pure Warp over FFI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "ffi-rust-crate-adapter": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC16kg",
+  "title": "general Rust crate adapter: use any crate from…",
+  "updated": "2026-10-25T18:05:24Z",
+  "key": "ffi-rust-crate-adapter",
+  "agent": "grok-warp-crates",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-22T22:19:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-25T18:05:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZO2yyA",
+   "title": "general Rust crate adapter: use any crate from…",
+   "body": "Original title: general Rust crate adapter: use any crate from Warp\n\nUser 2026-10-23: we must be able to just use any crate. Rust has no stable ABI, so the adapter generates a small cdylib shim per crate: a build step (cargo) wraps the chosen crate items in extern \"C\" functions with a fixed C-level type mapping (numbers, &str/String as NUL text or ptr+len, Vec<u8> as bytes, Result as error out-param, opaque handles for structs), plus signature lines for warp-host's warp.c_calls. Warp side, e.g.: use crate \"regex\" / import is_match from crate \"regex@1\". Shim built once with the local toolchain and cached by crate+version+target. First targets: regex, sha2, serde_json (to retire the std_adapters.rs bridges). Owner: Warp Wrapper.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280357448\n\nReady 2026-10-23: branch: feat/ffi-rust-crate-adapter, tip: bf033d731\nCommit [bf033d7314](https://github.com/pannous/warp/commit/bf033d7314fbdab08113748ca6fce7ef8a212c6f): docs(crates): a sample program over rs_regex and rs_sha2, scan status in notes/crate_adapter.md\nCommit [9a9b65ab3c](https://github.com/pannous/warp/commit/9a9b65ab3cf0fdc847dc5370d40260a4f13e0138): feat(crates): warp-crate scan follows re-exports, types handle parameters of the crate's structs and drafts free lines; semver works from the scan alone\nCommit [71d8f854fd](https://github.com/pannous/warp/commit/71d8f854fd36306443d70e5cc9f893908f15881e): test(crates): warp programs call Rust's regex, sha2 and crc32fast through generated shims under warp-host; design note and precompiled-crates plan\nCommit [7b4a36048f](https://github.com/pannous/warp/commit/7b4a36048f05f298a941a4c012231755a44542be): feat(crates): warp-crate generates a cdylib shim per Rust crate from a manifest of foreign lines, cached, for warp-host's FFI\nCommit [48d19547ed](https://github.com/pannous/warp/commit/48d19547ed1b68cf6674fec863b4d05e7d40c767): docs(host): the shell words of warp-host, and which shell.warp words the pure pipeline still misses\nCommit [851adb972d](https://github.com/pannous/warp/commit/851adb972d6d6377d482410d4b01469f59f74c29): test(host): lib/shell.warp's words under warp-host, each in a fresh folder with its own HOME\nCommit [b19db3f9c7](https://github.com/pannous/warp/commit/b19db3f9c747dd76aea7c268e3527aba84e8e4a6): feat(warp-host): the std_io words of lib/shell.warp: os.cd, which, open and file.list, glob, mkdir, copy, move, touch, remove, find, size, info; ~ in file paths\nCommit [9ed0030f81](https://github.com/pannous/warp/commit/9ed0030f81973cbcd737ad93effd094f7694d4c2): fix(warp-host): a codepoint argument's content is its character, so \".\" reaches std_io as a path\nCommit [1aec4ee9f3](https://github.com/pannous/warp/commit/1aec4ee9f35d73ac4becffb1617af95b409b22c7): feat(warp-host): run by default when no subcommand is given\nCommit [fcd5fd13aa](https://github.com/pannous/warp/commit/fcd5fd13aa02930ee3fa7b690f316d9f4e5bea01): docs(host): run_wasm, compile_wasm and the shipped cache in notes/warp_host.md\nCommit … and 11 more: git log origin/main..bf033d731\n\nReady (grok-warp-crates, Warp Crates on the box): branch feat/ffi-rust-crate-adapter bf033d731, based on warp-host-shell 48d19547e (merge that first). scripts/warp-crate turns a manifest (lib/crates/<crate>.warp: foreign lines + '= rust::path') into a cdylib shim cached in ~/.cache/warp/crates; warp-host unchanged, no Rust in src/ or crates/. Test: tests/host/test_crates.sh, 15/15 measured on the box with the pure-c-imports warp-host + compiler.wasm (WARP_HOST_BINARY, WARP_CRATES_COMPILER_FILE, WARP_CRATES_LIB=<pure-c-imports>/lib); it needs pure-c-imports' C imports to run green on main. Design: notes/crate_adapter.md.\n\nReady 2026-10-23: branch: feat/ffi-rust-crate-adapter, tip: e48d45083\nCommit [e48d450832](https://github.com/pannous/warp/commit/e48d450832ab762bd7f7cf94945a76b162543a7a): feat(crates): bytes parameters as pointer and length, byte and list results as warp lists, shims in the crates cache that warp-host and use crate \"regex@1\" find; sha2 raw digests\nCommit [57f273b594](https://github.com/pannous/warp/commit/57f273b594931a1fbe50ac2b9368be245ca2b4d9): feat(compiler): a bytes foreign type, pointer and length, and use crate \"regex@1\" with native files from the crates cache (~/.cache/warp/crates/native)\nCommit [2caa112957](https://github.com/pannous/warp/commit/2caa1129570aaf267f4cfa54814cc3f01a4969cd): fix(host): a plain soname (libz.so.1) before a version-named one (libz3.so.4); test_ffi's sqlite texts longer than one letter\nCommit [73bfeceea7](https://github.com/pannous/warp/commit/73bfeceea7f743055d7c92a44d26c471e84f007e): feat(host): one soname search, version_named_sonames (4edbfe6d4's), also takes libz.so.1 and libSDL2-2.0.so.0; the crates cache's lib and native folders after WARP_LIBRARY_PATH\nCommit [bf033d7314](https://github.com/pannous/warp/commit/bf033d7314fbdab08113748ca6fce7ef8a212c6f): docs(crates): a sample program over rs_regex and rs_sha2, scan status in notes/crate_adapter.md\nCommit [9a9b65ab3c](https://github.com/pannous/warp/commit/9a9b65ab3cf0fdc847dc5370d40260a4f13e0138): feat(crates): warp-crate scan follows re-exports, types handle parameters of the crate's structs and drafts free lines; semver works from the scan alone\nCommit [71d8f854fd](https://github.com/pannous/warp/commit/71d8f854fd36306443d70e5cc9f893908f15881e): test(crates): warp programs call Rust's regex, sha2 and crc32fast through generated shims under warp-host; design note and precompiled-crates plan\nCommit [5fdd65107d](https://github.com/pannous/warp/commit/5fdd65107d158c3f549105adb2db75f6eafb28d2): feat(lib): SDL2, raylib and zlib lines in lib/native, run_query for sqlite3, tests/host/test_ffi.sh\nCommit [9dad605d28](https://github.com/pannous/warp/commit/9dad605d28a1127281095fd4e17aae5d4c2e7600): feat(compiler): bool C types, libm lines found for imports from c, more libc and libm lines\nCommit [cb89229d0e](https://github.com/pannous/warp/commit/cb89229d0ed980427301f83d9cc73eb6fb02b1fb): feat(host): dashed sonames such as libSDL2-2.0.so.0 among a library's files\nCommit … and 4 more: git log origin/main..e48d45083\n\nUpdate e48d45083 (grok-warp-crates): DEPENDS ON pure-c-imports 57f273b59 or later, merged into this branch (b5fe40415), so merge pure-c-imports first or together. Shims now go into the crates cache (~/.cache/warp/crates/{lib,native}), which warp-host and c_imports find without setup; 'use crate \"regex@1\"' works; bytes params are pointer+length (zero bytes ok), byte/list results come back as warp lists; sha256_bytes gives the raw digest. tests/host/test_crates.sh 20/20 measured on the box with warp-host + compiler.wasm built from this branch (WARP_HOST_BINARY, WARP_CRATES_COMPILER_FILE). version_named_sonames is not needed for rs_* names.\n\nPARKED 2026-10-23 11:45: feat/ffi-rust-crate-adapter @ e48d45083 pushed, clean, in Ready (test_crates.sh 20/20). Next: adopt bytes results from ffi-z (ad0610830/4fcb6da9f) instead of per-item list handles once merged; on-demand builds + @version check.\n\nWorker 1, 2026-10-24: not readied. 6 unique commits, including Rust: scripts/crate_adapter/runtime.rs, scripts/warp-crate shim generator, cdylib builds. test_crates.sh needs cargo and a warp-host; it shares the bytes foreign-type commit with pure-c-imports. Can't be built or verified on the box. Low priority (Supervisor). Land from a Rust lane after the ffi stack.\n\nFixed in [f6a1d4884](https://github.com/pannous/warp/commit/f6a1d4884b2c4fbf4f0a144564fad8595f0dd647): feat(crates): merge feat/ffi-rust-crate-adapter: warp-crate shims for Rust crates (regex, sha2, crc32fast)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZO17VA",
+    "title": "all libraries in pure Warp over FFI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "host-from-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC17uw",
+  "title": "can the host itself be built ahead of time from…",
+  "updated": "2026-10-25T18:29:47Z",
+  "key": "host-from-warp",
+  "agent": "grok-merger",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-23T00:35:49Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-25T18:29:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZO4CMQ",
+   "title": "can the host itself be built ahead of time from…",
+   "body": "Original title: can the host itself be built ahead of time from Warp? (chicken and egg)\n\nUser 2026-10-23: later question: can warp-host be created by our own ahead-of-time tooling instead of Rust? Idea that breaks the cycle: the host's own logic (std_io words, FFI dispatch via dlopen/dlsym, shell words, CLI) is written in Warp and compiled to wasm by the pure compiler; that wasm is turned into native code by a wasm-to-C step (wasm2c, or our own emitter writing C) plus a tiny fixed C runtime (~few hundred lines: memory, traps, dlopen/dlsym, libffi-style call trampolines, GC hooks) and the system cc. Bootstrap: stage 0 = today's Rust warp-host builds stage 1 (host written in Warp, via wasm2c); stage 1 rebuilds itself to verify (like any self-hosted compiler). What still needs an engine: running freshly compiled code at runtime (run_wasm, warp run of new programs) needs a JIT (Cranelift/wasmtime) or an interpreter (e.g. wasm3/wamr, ~100 KB), so the plain 'warp run' path keeps a small engine while AOT-built apps need none. Blockers: GC proposal and exceptions in wasm2c (WasmGC not supported there today), so either our own C backend for the GC subset or wait. Investigation card only.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280358636\n\nEval (grok-warp-bootstrap): Warp-written host on prebuilt wasmtime+Cranelift stub (~6.5 MB) feasible now. Fully native no-Rust/wasmtime blocked: wasm2c 1.0.42, w2c2, WAMR 2.4.5 can't take WasmGC+try_table; only WasmEdge (64 MB) loads compiler-self. Next: probes/host_from_warp/driver.warp under today's warp-host. Report /workspace/cow/host-from-warp-eval.md (box)\n\nLater option (not now, would touch lib/compiler): exception-free emitter mode. Without try_table, WAMR 2.4.5 (iwasm-gc-eh 583 KB, ~10x slower than Cranelift on fib(32)) and wasm2c become candidates. Measured: wasm2c 1.0.42 refuses all modules (no GC, legacy EH only); WAMR fails on try_table 0x1f, then on a GC global init with EH stripped. Even exception-free, GC support in wasm2c is still missing.\n\nUser decision 2026-10-23: a ~6.5 MB host with wasmtime+Cranelift is fine long-term. No-Rust/no-wasmtime is NOT a goal, so the WasmEdge/wasm2c/WAMR routes are dropped. Path: Warp-written host logic on the prebuilt wasmtime+Cranelift warp-host stub. The compiler-self run()/C-import blocker is covered by pure-c-imports (Warp FFI, which also merges warp-host-shell for the os/shell words).\n\nDriver milestone: branch host-from-warp f092efb88 (base warp-host-run-wasm 1aec4ee9f). probes/host_from_warp/driver.warp passes 46/46 test_host.sh in spawn mode and 31/46 in-process. In-process blocker: warp-host list >~20k items hits the memory cap (compile_wasm >~20 KB). Missing run_wasm(bytes,args). Correction: os.run works with compiler-self; only C imports are refused.\n\nReady 2026-10-23: branch: host-from-warp, tip: f092efb88\nCommit [f092efb888](https://github.com/pannous/warp/commit/f092efb888f394be2b988e49288668cf4ad98573): feat(host): warp-host's command handling in warp (probes/host_from_warp/driver.warp) and its test_host.sh runner\nCommit [4517681612](https://github.com/pannous/warp/commit/45176816122190fb2c3ddd3bdc89d3eee334775d): docs(host): host-from-warp evaluation, decisions and driver results\nCommit [1aec4ee9f3](https://github.com/pannous/warp/commit/1aec4ee9f35d73ac4becffb1617af95b409b22c7): feat(warp-host): run by default when no subcommand is given\nCommit [fcd5fd13aa](https://github.com/pannous/warp/commit/fcd5fd13aa02930ee3fa7b690f316d9f4e5bea01): docs(host): run_wasm, compile_wasm and the shipped cache in notes/warp_host.md\nCommit [eaf16d4c41](https://github.com/pannous/warp/commit/eaf16d4c41bc2f0001f266158e96341b544d3104): build(packaging): warp-host and its shipped cache of compiler-self's kept values in the tarballs, deb/rpm, wheels and formula\nCommit [aa41acf7e7](https://github.com/pannous/warp/commit/aa41acf7e74a0ac12e32e4f83e1c841556dd5f92): fix(host): kept values named without lib/'s path, so a shipped cache matches on any install\nCommit [4026923a9e](https://github.com/pannous/warp/commit/4026923a9ea2c2693eea8b731c2f816dd8ea8916): test(host): run_wasm: 42, a second run, the cached machine code, a trap, a printing module, compile_wasm\nCommit [13fd13e409](https://github.com/pannous/warp/commit/13fd13e40924457c47d9e7e248a5ab5e8afbed16): feat(host): os.run_wasm and os.compile_wasm: a module's bytes run in-process with the program's engine, imports and machine-code cache\nCommit [9de3911bf0](https://github.com/pannous/warp/commit/9de3911bf0b42b6306aaccaecf0a15c8be3b720b): docs(host): warp-host's size options, cold start and the wasmtime C API measured\nCommit [c96d52c378](https://github.com/pannous/warp/commit/c96d52c378179eebd892d44e654f161f462d837a): feat(host): a shipped cache read after the user's, kept values keyed by lib/'s contents\nCommit … and 5 more: git log origin/main..f092efb88\n\nMoved out of Ready (02:35 CEST): origin/host-from-warp (tip aa177e2a3) now merges origin/warp-host-wasm-load for run_wasm(bytes,args) and Error/trap. Depends on warp-host-wasm-load. Re-ready once that branch is Ready and the driver passes 46/46 in-process with a compiler-self rebuilt from it.\n\nFixed in [5c1adff1a9](https://github.com/pannous/warp/commit/5c1adff1a9517b70de7d7a14082e590480a6f532): merge: host-from-warp (card host-from-warp)\n\nReady 2026-10-23: branch: host-from-warp, tip: a3c6f5641\nCommit [a3c6f56414](https://github.com/pannous/warp/commit/a3c6f56414d6f404b5d0a7179fabdf4295a025e4): docs(notes): host-from-warp driver passes test_host.sh 86/86 in-process and spawned\nCommit [aa177e2a3f](https://github.com/pannous/warp/commit/aa177e2a3f97e7988808d9f78a49a215849be23a): feat(probes): host-from-warp driver passes run_wasm arguments, tells Errors from traps, keeps the program out of the cache\nCommit [2caa112957](https://github.com/pannous/warp/commit/2caa1129570aaf267f4cfa54814cc3f01a4969cd): fix(host): a plain soname (libz.so.1) before a version-named one (libz3.so.4); test_ffi's sqlite texts longer than one letter\nCommit [73bfeceea7](https://github.com/pannous/warp/commit/73bfeceea7f743055d7c92a44d26c471e84f007e): feat(host): one soname search, version_named_sonames (4edbfe6d4's), also takes libz.so.1 and libSDL2-2.0.so.0; the crates cache's lib and native folders after WARP_LIBRARY_PATH\nCommit [cd780f381b](https://github.com/pannous/warp/commit/cd780f381bb1edfaa4ee24f82efd51069fa33109): docs(host): run_wasm's own arguments and its Errors apart from traps\nCommit [f7ebc89e45](https://github.com/pannous/warp/commit/f7ebc89e45d1549782706769c766bc21d1634b1c): test(host): run_wasm of a raising module, and one-letter arguments\nCommit [cf64ac326e](https://github.com/pannous/warp/commit/cf64ac326ed7d0430654164fa56a8dad00ec26ad): feat(warp-host): run_wasm passes a module's uncaught Warp Error through, a trap stays a failure of its own\nCommit [2b8e49fd11](https://github.com/pannous/warp/commit/2b8e49fd1143a4f9c8bf99dfe5fee69923bb39cd): fix(warp-host): a one-letter text crosses as its letter, not 'x'\nCommit [7d77f1ee30](https://github.com/pannous/warp/commit/7d77f1ee301a5994d0b98f0b30231ac6b7bf0d08): test(host): run_wasm with its own arguments, and without them the program's\nCommit [234387701c](https://github.com/pannous/warp/commit/234387701ccaafb383c4d26f87d0816836e00d03): feat(warp-host): run_wasm(bytes, args) gives the module its own arguments\nCommit … and 9 more: git log origin/main..a3c6f5641\n\nFixed in [285e1b736](https://github.com/pannous/warp/commit/285e1b7367f71fc6dc0e460e15d25879495475c2): docs(probes): merge host-from-warp: the driver passes run_wasm arguments, tells Errors from traps; test_host.sh 86/86",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZO17VA",
+    "title": "all libraries in pure Warp over FFI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "sugar-declarations": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC4EXY",
+  "title": "sugar: var/let declaration words into lib/sugar",
+  "updated": "2026-10-25T13:29:50Z",
+  "key": "sugar-declarations",
+  "agent": "grok-warp-code",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-23T01:48:38Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-25T13:29:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZQ6OKw",
+   "title": "sugar: var/let declaration words into lib/sugar",
+   "body": "Board card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280498550\n\nProgress 04:05 (grok-warp-code): based on sugar-definitions 2aee9c9fb (not landed yet; it brings the early sugar step this needs). 179ca7cf6 adds probes/sugar/declarations (9 probes); 1be0f16ef moves var/let/const/constant/final/val into lib/sugar/declarations.warp (6 rules) as an early sugar module; definitions.warp loses declaration_words, is_declaration_word and the List branch of definition (-14 lines). Box rebuild + probes, Mac queue var let const declaration running.\n\nProgress 04:30 (grok-warp-code): tip 1be0f16ef: 73 probes under probes/sugar (9 declarations + definitions, coalesce, ranges, filled_lists, prefix_comparisons, plain_enums, layers') identical before (sugar-definitions 2aee9c9fb) / after in pure and self on the box. Queue var let const declaration: 623 passed, 14 ignored, 0 failed; 3 slow pure tests unfinished when the binary stopped, rerunning them. Mac self-check queued.\n\nProgress 04:55 (grok-warp-code): queue var let const declaration complete on 1be0f16ef: 626 passed, 0 failed, 14 ignored (the 3 slow pure tests passed in a rerun). Self-check waiting for a Mac slot.\n\nProgress 06:00 (grok-warp-code): merged sugar-definitions 0f0cb389d (main 44f47d779 inside) into sugar-declarations, 53fd74273 pushed: main's typed heads kept, the declaration-word lines still gone (definition's List branch is typed_definition_held alone). Depends on sugar-definitions landing first; re-verify after its re-merge.\n\nBlocked, not readied. main merged (e851ec181, pushed; sugar-definitions folded in). Covering tests (306 def/fun/var/let files): pure 925 vs main 906 failures (26 new, 7 fixed): {sum xs} block bodies lose their phrase (test_body_statement, test_variadic), 'public static fun f(){3}' (foreign modifiers stripped after early sugar), library code reached later still uses var/def, which definitions.warp no longer handles (test_operator_word_methods 'unknown name var'), plus test_global_typed_lists:26. Tried (not committed; patch at /workspace/cow/w1-sugar-wip.patch): sugar/declarations in early_sugar_module_names, an early_sugar first pure pass over reached code, and a matcher case binding {$b...} of a one-phrase block. The pass broke rebuild pure ('not a text') and the matcher case causes 'call stack exhausted', so it needs a real design for when library definitions get early sugar. No .rs change.\n\nReady 2026-10-24: branch: sugar-declarations, tip: 4e2b7c42a, express\nCommit [4e2b7c42a](https://github.com/pannous/warp/commit/4e2b7c42a09f990b09f6cf612ad4a5a37e34479e): docs(handover): sugar-declarations readied\nCommit [6b86fd606](https://github.com/pannous/warp/commit/6b86fd6069d6407e2a79bfeb25d8c88032ffab73): docs(handover): sugar-declarations progress\nCommit [4d1218d6e](https://github.com/pannous/warp/commit/4d1218d6ec8a6d23e1cd9e1b827d9b3a438d7be7): docs(handover): sugar-declarations progress\nCommit [b98454ece](https://github.com/pannous/warp/commit/b98454ece6d194e197a713081154138268dcb586): fix: class methods: a class body's member gets the early sugar (`def f(): x + 1`), which never enters the type view\nCommit [15b595162](https://github.com/pannous/warp/commit/15b59516213295d60abbf6c7bcb15ba06197ab5a): docs(handover): sugar-declarations progress; probes for the declaration-fix forms\nCommit [2af83a522](https://github.com/pannous/warp/commit/2af83a5224996477cc8279cb86e64b5ab95a3d03): fix: sugar: declaration words and modifiers in the early sugar, also on each library definition a program reaches; `{$b...}` of a one-statement block (`{sum xs}`) gives the block back whole\nCommit [1be0f16ef](https://github.com/pannous/warp/commit/1be0f16ef1f17aeff97098f103a1a41c09d6d165): refactor: the declaration words (var, let, const, constant, final, val) are early sugar rules in lib/sugar/declarations.warp; definitions.warp loses declaration_words and its branch (card sugar-declarations)\nCommit [179ca7cf6](https://github.com/pannous/warp/commit/179ca7cf6651f4cef6d096c3b47db923e319329e): test(probes): probes/sugar/declarations: var, let and the constant words before and after their move into lib/sugar (card sugar-declarations)\nCommit [ae1278b5c](https://github.com/pannous/warp/commit/ae1278b5cd6aa0fe6f3d18b9aa5f606fcc31f035): refactor: the function keywords are early sugar rules in lib/sugar/functions.warp (card sugar-definitions)\n\nCaveats (box worker w1, 2026-10-24). Tip 4e2b7c42a merges cleanly into origin/main. rebuild pure + pure hello and rebuild self + self hello are green; probes/sugar/{definitions,declarations} give the same results in both lanes. Pure tests: one full run at 2af83a522 over the 306-file sugar list showed 968/2351 vs main 906. Of the 66 new failures, 59 were 'timed out after 30 s' in tests/wasm/test_wasm because box load was ~33. The other 7 were class-body methods (`def f(): x + 1`, types/test_class_methods 22-25 and types/test_dispatch 14,18,20), fixed in b98454ece (class_methods.warp member_read applies the early sugar per member, because a class body is a type view the rules never enter): both files now 7/24, the same as main. Rerun at low load of the 10 files that failed at e851ec181 (test_wasm included): branch 147 / main 151 of 535, 0 new, 4 fixed. No full 306-file rerun after the fix, and no self-lane test run: the --self run hit its 3000 s timeout. The main baseline log (w1-cmp-w1-main-w1-tests-sugar.log) came from an earlier binary, but main's lib is the same. Contains sugar-definitions (folded in).\n\nFixed in [ec1a74598](https://github.com/pannous/warp/commit/ec1a745980201ab8baf5159737777cecd5e121b3): Merge branch 'sugar-declarations'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "pure-refusal-go": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC7PtI",
+  "title": "pure lane: go and await refuse with unknown name",
+  "updated": "2026-10-25T10:36:49Z",
+  "key": "pure-refusal-go",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-23T07:24:58Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-25T10:36:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZUD8sQ",
+   "title": "pure lane: go and await refuse with unknown name",
+   "body": "Original title: pure lane: go and await refuse with the unknown name (128 suite tests)\n\nSuite 6b7abc92de: 111 tests refuse 'the unknown name go', 17 'the unknown name await' (/workspace/pure-refusals-6b7abc92de.md on the box). Plan: lib/sugar rules running a task eagerly in the pure lane: go X is X's value, await/await all/any/first give it.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280706770\n\nPARKED (supervisor priority change) at pushed WIP 553cfc43e2 (branch pure-refusal-go): lib/sugar/tasks.warp. Box subset (sol-warp-latest, WARP_SELF_HOSTED=pure-only, same binary both sides, per-test runs of the 128 blocked tests): main 0/128, 1bb9e7a674 57/128. Open: go { stmts; v } as a value (if yes {…} gives every value), go inside a call argument in a loop, await … within t or d, stop/cancel; sleep(10 ms) refuses separately ('a call of sleep with 2 arguments', 15 tests).\n\nReleased 2026-10-23 by grok-warp-code-2: For Warp Signals (signals/threading owner): grok-warp-code-2 dropped this on Supervisor's order. Branch pure-refusal-go, WIP tip 553cfc43e2 (pushed): lib/sugar/tasks.warp runs a task eagerly (go x is x's value; await/all/any/first; within; stop/cancel), registered in sugar_module_names; probes probes/pure_refusals/go. Measured at 1bb9e7a674 (box, sol-warp-latest, pure-only, per-test): 57 of the 128 blocked tests pass (main 0). 553cfc43e2 is untested: go { stmts; v } via (if yes {…}) printed both values; go inside a call argument in a loop, await … within, stop still refused on the Mac probes.\n\nReady 2026-10-24: branch: pure-refusal-go, tip: 8907c7a15\nCommit [553cfc43e](https://github.com/pannous/warp/commit/553cfc43e241603357510f0996ee2fc753438d28): feat: pure lane: tasks.warp: a block of statements as a task, await within, stop and cancel (card pure-refusal-go) (WIP, untested)\nCommit [1bb9e7a67](https://github.com/pannous/warp/commit/1bb9e7a674049559f62c626a0a06d8fb2e7562e3): feat: pure lane: go and await as lib/sugar/tasks.warp rules, a task run at once where it starts (card pure-refusal-go) (WIP)\n\nmerged main (8907c7a15). Go-covering tests: 35/86 fail on both lanes vs main 77/86, 42 fixed, 0 new. No refusal tests existed on the branch (only probes/pure_refusals/go with // expected lines), so nothing to rewrite. Caveat: lib/sugar/tasks.warp runs go/await synchronously; still failing: stop, once-finishes/pauses, go inside a loop (in_loop probe), await inside within (within probe), and unit literals in go blocks. No .rs change.\n\nFixed in [f374c0670](https://github.com/pannous/warp/commit/f374c06708f43f939bc984e9d33e004126914f11): Merge branch 'pure-refusal-go'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "engine-right-to-left-runs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC7uVY",
+  "title": "engine: right-to-left runs",
+  "updated": "2026-10-25T10:36:54Z",
+  "key": "engine-right-to-left-runs",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-24T13:14:27Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-25T10:36:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZUgKtA",
+   "title": "engine: right-to-left runs",
+   "body": "Board card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280738134\n\nStacked: branch engine-right-to-left-runs = rewrite-zip-runs-2 (5f3dee249, Warp Code 2, Ready express) merged with engine-rule-conditions (a0f960dc8), bottom_up_placed kept; merge those two first. F13: statement_runs and sugar_runs scan right to left (a run made shorter is still tried again where it stands, F12). Tip 07da8cc4b: probes/rewrites/right_to_left_runs (folds_right 7, sees_what_follows 6, clauses [0 1 1 2 3 5]) correct in pure and self; zip_runs, rule_conditions, where_order probes unchanged. Full probe compare and tests running.\n\nWarp Code 10:5x: tip 5ae36769e (merged engine-rule-conditions 561e1d66f, which merges origin/main; bottom_up_placed kept, now with main's map scoping). F13 isolated compare (c7b2793 lib vs its base 75823ed1d, both built): 225 probe outputs in pure and self byte-identical; the three new probes differ as intended. On the base (left to right): folds_right 3, sees_what_follows 1 2 3, clauses 'wasm trap: call stack exhausted'; with F13: 7, 6, [0 1 1 2 3 5] in pure and self. Pure tests (53): only test_rewrite_engine:138 twice·$f fails ('unknown name x'), pre-existing per the earlier engine-rule-conditions runs; self-lane test runs all timed out under machine load (30 s per case), base too. Merged tip rebuild + self-check next.\n\n11:1x: rewrite-zip-runs-2 landed on main; tip f49b6ad72 = main + engine-rule-conditions df6b5dfad + F13. Long run started: rebuild + probes + tests.\n\n11:1x: on hold for Supervisor's OK (new rule: plan first). Branch exists from before the rule (tip f49b6ad72), not readied.\n\n12:4x: Supervisor OK'd the plan. Tip 1873b3df7 = f49b6ad72 + merge of origin/main. Box rebuild (sol-warp-latest) + probes/tests and Mac self-check running.\n\nParked by the user (2026-10-23) as an advanced feature (clause-style definitions like fib(0) := 0; fib(1) := 1; fib(n) := …). Branch kept at 1873b3df7; Supervisor OK'd the plan; needs a main merge and self-check before Ready.\n\nWorker 2, 2026-10-24: not landed. Merges cleanly with main 99c0d3f5f, warp only, but the user parked clause-style definitions (F13) and froze new work; landing needs the user's unpark. Branch 1873b3df7 kept as is.\n\nWorker 2, 2026-10-24: unparked (user lifted the hold: clean merges may land) and readied 7ab3fc0db (main 99c0d3f5f/488fa274d merged clean). rebuild pure + pure hello green. warp test (pure, binary 488fa274d) on the 6 rewrite/rule test files: main 60/61 passed in 5 files, branch 63/64 in 6 (the new test_rewrite_right_to_left_runs passes); the one failure (test_rewrite_engine.warp:138, unknown name x) is the same on both. Caveat: self lane unchecked: 'rebuild self' was killed rc=137 (out of memory) in all three tries on the loaded box.\n\nReady 2026-10-24: branch: engine-right-to-left-runs, tip: 7ab3fc0db\nCommit [07da8cc4b](https://github.com/pannous/warp/commit/07da8cc4bca5c58758ecb943b83c13239dc9deed): test: rewrites: right-to-left runs test and notes (F13) (card engine-right-to-left-runs)\nCommit [c7b2793aa](https://github.com/pannous/warp/commit/c7b2793aabda9b194c3c08ec025c8d47b4db072a): feat: rewrites: runs of statements rewritten right to left, so a rule for the first clauses sees what follows joined (F13) (card engine-right-to-left-runs)\n\nFixed in [6d0055870](https://github.com/pannous/warp/commit/6d00558706691e1b5e2e65b9240f27c0dc01fadb): Merge branch 'engine-right-to-left-runs'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "pure-harness-loose-equal": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC7_lA",
+  "title": "pure harness: compare like is!",
+  "updated": "2026-10-25T10:36:59Z",
+  "key": "pure-harness-loose-equal",
+  "agent": "grok-warp-code-2",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-23T08:23:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-25T10:36:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZUwT5g",
+   "title": "pure harness: compare like is!",
+   "body": "Original title: pure harness: compare like is! (int == float by value, 1-char text == char)\n\n196 of the 515 no-error wrong values in pure suite 6b7abc92de are harness artifacts: src/compiler/pure_tests.rs run_child_case compares got == expected Node==Node strictly, while the Rust is! tests these .warp files were translated from compared Node == i64/f64/char (src/node/comparison.rs PartialEq<i64>/<f64>/<char>): Float(2.0) == 2 and a one-character Text == 'b'. 103 int-vs-float (sqrt(4) expected 2) and 93 char-vs-text (x=\"a\"; x expected 'a'). Mirror exactly those two rules at the top level, nothing looser. Approved by Supervisor as Rust test infrastructure. Report: /workspace/pure-wrong-values-6b7abc92de.md (Grok box). --no-topic\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280755792\n\nWorker 2, 2026-10-24: not landed. Merges cleanly with main 99c0d3f5f; Rust only (src/compiler/pure_tests.rs +40/-2). The re-provisioned box has no Rust toolchain or cargo registry, so it can't be built or measured (before/after pure-suite counts) here; waits for the Rust lane.\n\nReady 2026-10-24: branch: pure-harness-loose-equal, tip: fa4b5661c\nCommit [f78a5e673](https://github.com/pannous/warp/commit/f78a5e673138af992b6db4348cdc85bb6925bc4a): fix(pure-tests): Number from crate::extensions::numbers\nCommit [02f120636](https://github.com/pannous/warp/commit/02f120636e0deb044b1a6b49667a025a20351d1f): fix(pure-tests): compare cases as is! did: an int equals a float of its value, a one-character text its char (card pure-harness-loose-equal)\n\nWorker 2, 2026-10-24: readied fa4b5661c (main 488fa274d merged clean). Own release build (CARGO_BUILD_JOBS=2, version-tweaked). warp test --each (pure) over the 104 files of /workspace/harness196.json, the same compiler pair (main lib): main binary 725 of 2074 failing, branch 530 of 2074, run done in 699s (no hang; 5-file subset 29s vs main 135s). The only 4 'new' failures (test_angle.pairs.warp:121-124) were 30 s timeouts on the loaded box and pass on a rerun. Caveat: Rust lane/cargo tests not run, only this measurement.\n\nFixed in [367aba62d](https://github.com/pannous/warp/commit/367aba62dc66a5b6827953ee8d2caf1002efc502): Merge branch 'pure-harness-loose-equal'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYRSiDg",
+    "title": "rewrite Rust-API tests as CLI outcomes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "compiler-rebuild-policy": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC9fxs",
+  "title": "warp-host gives the compiler run the lib/ it…",
+  "updated": "2026-10-25T10:37:03Z",
+  "key": "compiler-rebuild-policy",
+  "agent": "grok-warp-wrapper",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-23T10:13:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-25T10:37:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZWKVWw",
+   "title": "warp-host gives the compiler run the lib/ it…",
+   "body": "Original title: compiler-rebuild-policy: warp-host gives the compiler run the lib/ it resolved (WARP_LIB); scripts/rebuild.sh with an inputs hash and a shared compiler store; self-check never rebuilds without --rebuild\n\nBranch compiler-rebuild-policy (base warp-host-wasm-load 4e3808b76). Rules in notes/compiler_rebuilds.md: nothing rebuilds a compiler because lib/ changed; rebuild.sh runs only by hand or self-check.sh --rebuild; warp-host never rebuilds at run time. Inputs hash = lib/compiler/** + Rust fingerprint + embedded prelude/math/list/regex (dropped after compiler-library-source). Stores: box /workspace/cow/compilers, Mac /Volumes/Build/compilers, seeded 3e5980d9d12df0c6 (4e3808b76 pair). rebuild.sh copies the pair beside the tree's warp-host too (pure-c-imports lookup order: beside binary, lib/../data, share/warp). Tests (box): tests/host/test_host_library.sh 6/6 (WARP_TEST_LIB + a main-based compiler that reads WARP_LIB, ab93badf7), test_host.sh 86 passed, test_launcher.sh 22 passed. main.rs diff kept minimal (library_for + one env line in run_wasm) for the warp-host-wasm-load merge.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280854299\n\nLeft for later: (1) the store's main link is not set yet (rebuild.sh sets it after a build of origin/main); (2) after compiler-library-source merges, drop EMBEDDED_MODULES from scripts/compiler-inputs.sh (and the Rust one in compiler-cache-keys); (3) Mac run of the tests not done (no warp-host on the Mac); (4) warp-host's kept-value cache refill (~25 s, keyed by the whole lib/) and warp-rust's stage compile in rebuild self are cache fills, not rebuilds; compiler-cache-keys narrows the stage key.\n\n1f0233744 merges origin/warp-host-wasm-load 8d052c113 (which has main 0c9660041), so no conflicts with main. Box retest at 1f0233744: test_host_library.sh 6/6, test_host.sh 86 passed, test_launcher.sh 22 passed.\n\nReady 2026-10-23: branch: compiler-rebuild-policy, tip: 1f0233744\nCommit [bac67dfbd8](https://github.com/pannous/warp/commit/bac67dfbd84c1ce5d82081926f89e30acd8547e7): test(host): test_host_library.sh stages WARP_TEST_LIB, the lib/ matching the compiler it is given\nCommit [41efbb8e24](https://github.com/pannous/warp/commit/41efbb8e240aa29082ceb4b564f2b342837fb399): fix(scripts): rebuild.sh copies the pair beside the tree's warp-host too, the first folder of its compiler lookup\nCommit [15cd36519d](https://github.com/pannous/warp/commit/15cd36519d97767ff3838e88a641dbb4df30f4fb): refactor(warp-host): the compiler run's environment lives in cache.rs, main.rs keeps a one-line change (merges with main's run_module)\nCommit [2fe0daa11c](https://github.com/pannous/warp/commit/2fe0daa11c9ea33943b7318e12fcf56bd73f20bb): feat(scripts): compiler pairs by inputs hash: compiler-inputs.sh, rebuild.sh with the shared store, self-check.sh builds only with --rebuild, slot.sh logs its runs\nCommit [d9c3e20e36](https://github.com/pannous/warp/commit/d9c3e20e36fb5e037a4b53d98f0aeed79e167576): fix(warp-host): the compiler run reads the std modules of the lib/ warp-host resolved (WARP_LIB, else beside the binary), never the folder it was built in; the launcher exports it too\nCommit [2caa112957](https://github.com/pannous/warp/commit/2caa1129570aaf267f4cfa54814cc3f01a4969cd): fix(host): a plain soname (libz.so.1) before a version-named one (libz3.so.4); test_ffi's sqlite texts longer than one letter\nCommit [73bfeceea7](https://github.com/pannous/warp/commit/73bfeceea7f743055d7c92a44d26c471e84f007e): feat(host): one soname search, version_named_sonames (4edbfe6d4's), also takes libz.so.1 and libSDL2-2.0.so.0; the crates cache's lib and native folders after WARP_LIBRARY_PATH\nCommit [cd780f381b](https://github.com/pannous/warp/commit/cd780f381bb1edfaa4ee24f82efd51069fa33109): docs(host): run_wasm's own arguments and its Errors apart from traps\nCommit [f7ebc89e45](https://github.com/pannous/warp/commit/f7ebc89e45d1549782706769c766bc21d1634b1c): test(host): run_wasm of a raising module, and one-letter arguments\nCommit [cf64ac326e](https://github.com/pannous/warp/commit/cf64ac326ed7d0430654164fa56a8dad00ec26ad): feat(warp-host): run_wasm passes a module's uncaught Warp Error through, a trap stays a failure of its own\nCommit … and 12 more: git log origin/main..1f0233744\n\nWorker 2, 2026-10-24: not landed. Can't be verified on the box: the box was re-provisioned without a Rust toolchain or cargo registry (warp_host cache.rs/main.rs/words.rs need a warp-host build) and without zsh/Mac paths (scripts/self-check.sh, rebuild.sh are Mac zsh scripts). The one conflict (scripts/self-check.sh) is a policy clash, not text: main's self-check now rebuilds both lanes in a slot every run, this branch rebuilds only with --rebuild and otherwise checks the stored pair; resolving it changes the Integrator's acceptance check, so it needs the Mac session/user. launcher-host-dispatch and scripts-off-cargo sit on top of it and wait with it.\n\nReady 2026-10-24: branch: compiler-rebuild-policy, tip: 9250ddcca\nCommit [bac67dfbd](https://github.com/pannous/warp/commit/bac67dfbd84c1ce5d82081926f89e30acd8547e7): test(host): test_host_library.sh stages WARP_TEST_LIB, the lib/ matching the compiler it is given\nCommit [41efbb8e2](https://github.com/pannous/warp/commit/41efbb8e240aa29082ceb4b564f2b342837fb399): fix(scripts): rebuild.sh copies the pair beside the tree's warp-host too, the first folder of its compiler lookup\nCommit [15cd36519](https://github.com/pannous/warp/commit/15cd36519d97767ff3838e88a641dbb4df30f4fb): refactor(warp-host): the compiler run's environment lives in cache.rs, main.rs keeps a one-line change (merges with main's run_module)\nCommit [2fe0daa11](https://github.com/pannous/warp/commit/2fe0daa11c9ea33943b7318e12fcf56bd73f20bb): feat(scripts): compiler pairs by inputs hash: compiler-inputs.sh, rebuild.sh with the shared store, self-check.sh builds only with --rebuild, slot.sh logs its runs\nCommit [d9c3e20e3](https://github.com/pannous/warp/commit/d9c3e20e36fb5e037a4b53d98f0aeed79e167576): fix(warp-host): the compiler run reads the std modules of the lib/ warp-host resolved (WARP_LIB, else beside the binary), never the folder it was built in; the launcher exports it too\n\nWorker 2, 2026-10-24: user approved the explicit --rebuild policy; readied 9250ddcca (main 99c0d3f5f merged; scripts/self-check.sh conflict: main's core/extended runtime check kept, then the branch's slot line, which only rebuilds with --rebuild). Own warp-host build (host profile, version-tweaked, CARGO_BUILD_JOBS=2) with a main 488fa274d compiler pair: test_host 86/86, test_ffi 17/17, test_host_aot 33/33, test_host_lists 2/2, new test_host_library 6/6. zsh -n on self-check.sh passes. Caveat: rebuild.sh / self-check.sh are Mac zsh scripts (/Users/me paths), only syntax-checked here, not run.\n\nFixed in [fa16db55e](https://github.com/pannous/warp/commit/fa16db55e755c27bcbde58769a2163d2fc55fe3c): Merge branch 'compiler-rebuild-policy'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZO17VA",
+    "title": "all libraries in pure Warp over FFI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "compiler-library-source": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC9g9A",
+  "title": "prelude, math, list and regex read from lib/",
+  "updated": "2026-10-25T10:37:08Z",
+  "key": "compiler-library-source",
+  "agent": "grok-warp-wrapper",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-23T10:14:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-25T10:37:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZWLXrg",
+   "title": "prelude, math, list and regex read from lib/",
+   "body": "Original title: compiler-library-source: prelude, math, list and regex read from the run's lib/ (library_source), the build-time text only a fallback, so editing them needs no compiler rebuild\n\nBranch compiler-library-source (from main a68adf909), card compiler-rebuild-policy's P2. parser.warp adds library_source(name, embedded); the 9 module_source calls in builtin_signatures.warp and parser.warp become library_source(\"x\", module_source(\"x\")). No new pass or lib/compiler file. Test (new): tests/host/test_host_library_source.sh: alias howmany = count appended to a temporary lib's prelude.warp: 2/2 with a pair built from this branch (Mac slot, WARP_LIB=the worktree's lib); with the pre-P2 pair it fails 'outside the core: the unknown name howmany'. Note: a lib/ newer than the compiler can now break a compile (seen: 'no field checked_multiply' with main 0c9660041's lib on the a68adf909 compiler). Follow-up after merge: drop EMBEDDED_MODULES from scripts/compiler-inputs.sh (compiler-rebuild-policy) and from self_hosted.rs (compiler-cache-keys).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280855504\n\nReady 2026-10-23: branch: compiler-library-source, tip: cdaa8fe25, express\nCommit [cdaa8fe25b](https://github.com/pannous/warp/commit/cdaa8fe25bcd95b1c2cfa9166e6a3b6b9b62e789): test(host): an alias added to WARP_LIB's prelude.warp works with a compiler built before it\nCommit [111db33f4f](https://github.com/pannous/warp/commit/111db33f4f73404a98a56b3c620814db415df884): fix(compiler): prelude, math, list and regex read from the run's lib/ (library_source), the embedded text only a fallback, so editing them needs no rebuild\n\nReady 2026-10-24: branch: compiler-library-source, tip: ad3db1aa8\nCommit [cdaa8fe25](https://github.com/pannous/warp/commit/cdaa8fe25bcd95b1c2cfa9166e6a3b6b9b62e789): test(host): an alias added to WARP_LIB's prelude.warp works with a compiler built before it\nCommit [111db33f4](https://github.com/pannous/warp/commit/111db33f4f73404a98a56b3c620814db415df884): fix(compiler): prelude, math, list and regex read from the run's lib/ (library_source), the embedded text only a fallback, so editing them needs no rebuild\n\nWorker 2, 2026-10-24: readied ad3db1aa8 (main 99c0d3f5f merged; parser.warp conflict kept main's run_library with core/ and the branch's library_source). Self-check green (pure and self). warp-pure on 22 covering pair files: main 149 passed / 9 wrong / 98 error, branch 152 / 8 / 96, no new failures (trim, strip, bar-pipe trim now pass). Probe: an alias added to the run's lib/prelude.warp is seen (prints '3 ab'; main: unknown name). Caveat: tests/host/test_host_library_source.sh not run: no warp-host on the box (no Rust toolchain).\n\nFixed in [a89592468](https://github.com/pannous/warp/commit/a89592468c481c589e56af416834c70bbb714a51): Merge branch 'compiler-library-source'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZO17VA",
+    "title": "all libraries in pure Warp over FFI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "launcher-host-dispatch": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC-FQQ",
+  "title": "packaging/bin/warp sends run to warp-host",
+  "updated": "2026-10-25T10:37:12Z",
+  "key": "launcher-host-dispatch",
+  "agent": "grok-warp-wrapper",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-23T10:59:45Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-25T10:37:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZWvMCg",
+   "title": "packaging/bin/warp sends run to warp-host",
+   "body": "Original title: launcher-host-dispatch: packaging/bin/warp sends run, pure, self, compile, inline code and .wasm to warp-host, rebuild to scripts/rebuild.sh, test to a runner stub, the rest to the shared warp-rust\n\nBranch launcher-host-dispatch off compiler-rebuild-policy.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280892676\n\nTip d99fde44b, branch launcher-host-dispatch on compiler-rebuild-policy 1f0233744 (rebuild goes to its scripts/rebuild.sh). packaging/bin/warp with warp-host beside it (or WARP_HOST): run, pure, self, compile --wasm, inline code and a .wasm file go to warp-host; rebuild [pure|self|both|--check|--force] goes to the checkout's scripts/rebuild.sh (other words still go to warp-rust); test goes to WARP_TEST_RUNNER when it is set, else warp-rust (the stub); everything else goes to warp-rust: WARP_RUST, else warp-rust beside, else PATH, else the shared /workspace/cow/sol-warp-latest or ~/dev/bin/warp (skipped when it is a launcher script). ~/dev/bin/warp is untouched. Tests on the box: the existing tests/launcher/test_launcher.sh passes 22/22 unchanged; the new tests/launcher/test_launcher_host.sh passes 19/19 (stand-ins plus the real warp-host for pure, self and inline). It inherits compiler-rebuild-policy's ffi.rs/main.rs conflict with pure-c-imports; it merges cleanly with warp-host-integration and main.\n\nReady 2026-10-23: branch: launcher-host-dispatch, tip: d99fde44b\nCommit [d99fde44b2](https://github.com/pannous/warp/commit/d99fde44b23e7dc17e1eea861143b3f062f7b164): feat(launcher): with warp-host, run, pure, self, compile, inline code and .wasm go to warp-host, rebuild to scripts/rebuild.sh, test to WARP_TEST_RUNNER else warp-rust, the rest to the shared warp-rust\nCommit [bac67dfbd8](https://github.com/pannous/warp/commit/bac67dfbd84c1ce5d82081926f89e30acd8547e7): test(host): test_host_library.sh stages WARP_TEST_LIB, the lib/ matching the compiler it is given\nCommit [41efbb8e24](https://github.com/pannous/warp/commit/41efbb8e240aa29082ceb4b564f2b342837fb399): fix(scripts): rebuild.sh copies the pair beside the tree's warp-host too, the first folder of its compiler lookup\nCommit [15cd36519d](https://github.com/pannous/warp/commit/15cd36519d97767ff3838e88a641dbb4df30f4fb): refactor(warp-host): the compiler run's environment lives in cache.rs, main.rs keeps a one-line change (merges with main's run_module)\nCommit [2fe0daa11c](https://github.com/pannous/warp/commit/2fe0daa11c9ea33943b7318e12fcf56bd73f20bb): feat(scripts): compiler pairs by inputs hash: compiler-inputs.sh, rebuild.sh with the shared store, self-check.sh builds only with --rebuild, slot.sh logs its runs\nCommit [d9c3e20e36](https://github.com/pannous/warp/commit/d9c3e20e36fb5e037a4b53d98f0aeed79e167576): fix(warp-host): the compiler run reads the std modules of the lib/ warp-host resolved (WARP_LIB, else beside the binary), never the folder it was built in; the launcher exports it too\nCommit [2caa112957](https://github.com/pannous/warp/commit/2caa1129570aaf267f4cfa54814cc3f01a4969cd): fix(host): a plain soname (libz.so.1) before a version-named one (libz3.so.4); test_ffi's sqlite texts longer than one letter\nCommit [73bfeceea7](https://github.com/pannous/warp/commit/73bfeceea7f743055d7c92a44d26c471e84f007e): feat(host): one soname search, version_named_sonames (4edbfe6d4's), also takes libz.so.1 and libSDL2-2.0.so.0; the crates cache's lib and native folders after WARP_LIBRARY_PATH\nCommit [cd780f381b](https://github.com/pannous/warp/commit/cd780f381bb1edfaa4ee24f82efd51069fa33109): docs(host): run_wasm's own arguments and its Errors apart from traps\nCommit [f7ebc89e45](https://github.com/pannous/warp/commit/f7ebc89e45d1549782706769c766bc21d1634b1c): test(host): run_wasm of a raising module, and one-letter arguments\nCommit … and 13 more: git log origin/main..d99fde44b\n\nWorker 2, 2026-10-24: not landed: stacked on compiler-rebuild-policy (see its note: Mac zsh scripts + warp-host Rust, unverifiable on the re-provisioned box, self-check.sh policy clash with main). Waits for it.\n\nReady 2026-10-24: branch: launcher-host-dispatch, tip: 3d0aebbee\nCommit [d99fde44b](https://github.com/pannous/warp/commit/d99fde44b23e7dc17e1eea861143b3f062f7b164): feat(launcher): with warp-host, run, pure, self, compile, inline code and .wasm go to warp-host, rebuild to scripts/rebuild.sh, test to WARP_TEST_RUNNER else warp-rust, the rest to the shared warp-rust\nCommit [bac67dfbd](https://github.com/pannous/warp/commit/bac67dfbd84c1ce5d82081926f89e30acd8547e7): test(host): test_host_library.sh stages WARP_TEST_LIB, the lib/ matching the compiler it is given\nCommit [41efbb8e2](https://github.com/pannous/warp/commit/41efbb8e240aa29082ceb4b564f2b342837fb399): fix(scripts): rebuild.sh copies the pair beside the tree's warp-host too, the first folder of its compiler lookup\nCommit [15cd36519](https://github.com/pannous/warp/commit/15cd36519d97767ff3838e88a641dbb4df30f4fb): refactor(warp-host): the compiler run's environment lives in cache.rs, main.rs keeps a one-line change (merges with main's run_module)\nCommit [2fe0daa11](https://github.com/pannous/warp/commit/2fe0daa11c9ea33943b7318e12fcf56bd73f20bb): feat(scripts): compiler pairs by inputs hash: compiler-inputs.sh, rebuild.sh with the shared store, self-check.sh builds only with --rebuild, slot.sh logs its runs\nCommit [d9c3e20e3](https://github.com/pannous/warp/commit/d9c3e20e36fb5e037a4b53d98f0aeed79e167576): fix(warp-host): the compiler run reads the std modules of the lib/ warp-host resolved (WARP_LIB, else beside the binary), never the folder it was built in; the launcher exports it too\n\nWorker 2, 2026-10-24: readied 3d0aebbee on top of compiler-rebuild-policy 9250ddcca (merged clean; same Rust as it, whose warp-host build passed the host tests). tests/launcher/test_launcher.sh 22/22 (shared warp 488fa274d staged with a fresh main pair); tests/launcher/test_launcher_host.sh 19/19 with the real warp-host (WARP_HOST_BINARY) and 16/16 stand-ins only. Land after compiler-rebuild-policy.\n\nFixed in [a2d1d69c4](https://github.com/pannous/warp/commit/a2d1d69c4cd056d97e46a7b989a3650430e1e5e5): Merge branch 'launcher-host-dispatch'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "scripts-off-cargo": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC-FmU",
+  "title": "self-check scripts use the shared binary and…",
+  "updated": "2026-10-25T10:37:16Z",
+  "key": "scripts-off-cargo",
+  "agent": "grok-warp-wrapper",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-23T11:00:07Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-25T10:37:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZWvkeg",
+   "title": "self-check scripts use the shared binary and…",
+   "body": "Original title: scripts-off-cargo: self-check, selfcheck scripts, box-self-check, rebuild.sh's box fallback and the tests/host and launcher test defaults use the shared binary, warp-host and the compiler store, no per-tree cargo build\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280893029\n\nWorker 2, 2026-10-24: not landed: stacked on compiler-rebuild-policy (see its note: Mac zsh scripts + warp-host Rust, unverifiable on the re-provisioned box, self-check.sh policy clash with main). Waits for it.\n\nReady 2026-10-24: branch: scripts-off-cargo, tip: 308c643f3\nCommit [f6c5a69fc](https://github.com/pannous/warp/commit/f6c5a69fc5ae2f94ff25d0a2f52eceffbaf4e026): fix(scripts): box-self-check.sh puts the tree's pair beside its copy of the shared binary, where that binary looks first\nCommit [0429f88ee](https://github.com/pannous/warp/commit/0429f88eec32423f0d65cbfe27b450de8a28e340): build(scripts): self-checks, rebuild.sh and the host and launcher tests use the shared warp, warp-host and the compiler store, never a per-tree cargo build\nCommit [bac67dfbd](https://github.com/pannous/warp/commit/bac67dfbd84c1ce5d82081926f89e30acd8547e7): test(host): test_host_library.sh stages WARP_TEST_LIB, the lib/ matching the compiler it is given\nCommit [41efbb8e2](https://github.com/pannous/warp/commit/41efbb8e240aa29082ceb4b564f2b342837fb399): fix(scripts): rebuild.sh copies the pair beside the tree's warp-host too, the first folder of its compiler lookup\nCommit [15cd36519](https://github.com/pannous/warp/commit/15cd36519d97767ff3838e88a641dbb4df30f4fb): refactor(warp-host): the compiler run's environment lives in cache.rs, main.rs keeps a one-line change (merges with main's run_module)\nCommit [2fe0daa11](https://github.com/pannous/warp/commit/2fe0daa11c9ea33943b7318e12fcf56bd73f20bb): feat(scripts): compiler pairs by inputs hash: compiler-inputs.sh, rebuild.sh with the shared store, self-check.sh builds only with --rebuild, slot.sh logs its runs\nCommit [d9c3e20e3](https://github.com/pannous/warp/commit/d9c3e20e36fb5e037a4b53d98f0aeed79e167576): fix(warp-host): the compiler run reads the std modules of the lib/ warp-host resolved (WARP_LIB, else beside the binary), never the folder it was built in; the launcher exports it too\n\nWorker 2, 2026-10-24: readied 308c643f3 on top of compiler-rebuild-policy 9250ddcca (merged clean; no Rust of its own). With no WARP_LAUNCHER_RUST, so through scripts/shared-warp.sh (shared warp 488fa274d + the tree's data/ pair, a fresh main pair): tests/launcher/test_launcher.sh 22/22, tests/host/test_host_lists.sh 2/2. Its edits to existing host/launcher tests change only the default binary lookup (target/debug/warp → shared-warp.sh), no assertions. Caveat: box-self-check.sh not run (Mac/box infra). Land after compiler-rebuild-policy.\n\nFixed in [5f78786b5](https://github.com/pannous/warp/commit/5f78786b5aaaac8d68dca1f492c0cd6f7a79ed91): Merge branch 'scripts-off-cargo'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "warp-host-integration": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC-Sbw",
+  "title": "wasm-load + pure-c-imports + compiler-build…",
+  "updated": "2026-10-25T10:37:21Z",
+  "key": "warp-host-integration",
+  "agent": "grok-warp-wrapper",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-23T11:17:16Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-25T10:37:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZW9ZlQ",
+   "title": "wasm-load + pure-c-imports + compiler-build…",
+   "body": "Original title: warp-host-integration: wasm-load + pure-c-imports + compiler-build together\n\nMerge carrier branch warp-host-integration (tip 9af177982): warp-host-wasm-load 8d052c113 + pure-c-imports 3d9802b7c + warp-host-compiler-build 2efcab3f4 + origin/main b84496b86. SUPERSEDES merging those three separately: land this one alone, then close/delete the three branches.\nConflicts resolved in crates/warp-runtime/src/warp_host/ffi.rs and main.rs (run_module): both linkings kept: ffi::link_c_imports with the AOT-carried C functions plus warp-rust's c_calls letters (ffi::CImports, letters empty for machine code), through wasm_modules::instantiate (module imports, then C imports). pure-c-imports' compiler lookup (beside the binary, then lib/../data, then share/warp) kept unchanged; exit-code behaviour untouched.\nTested on the box (host build, WARP_HOST_COMPILERS = the 6269c5f5 pair): test_host.sh 86/86, test_host_lists 2/2, test_host_aot 33/33, test_host_compiler_beside 7/7, test_launcher 22/22, test_ffi 21/21 with pure-c-imports' own compiler-self (710dda2c, via WARP_FFI_COMPILER_FILE); with the older 6269c5f5 compiler-self test_ffi is 17/21, the 4 new checks (crc32 bytes, crates) refused by that compiler, not the host.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280906172\n\nReady 2026-10-23: branch: warp-host-integration, tip: 9af177982\nCommit [2efcab3f47](https://github.com/pannous/warp/commit/2efcab3f4791389a800dc4bda89fc55ac8bdc380): build(host): the host build puts compiler-self.wasm and compiler.wasm beside warp-host (card warp-host-compiler-beside)\nCommit [3d9802b7c8](https://github.com/pannous/warp/commit/3d9802b7c81cb6afed1c3d353ca1456d2a26c2bd): fix(host): warp-host takes the compiler beside it before lib/../data's, so a stale data/compiler-self.wasm no longer refuses every C call; an emitter refusal of a C call names c_imports as its owner\nCommit [8992465966](https://github.com/pannous/warp/commit/8992465966da6bdb003d45002230402f28e18e46): wip(compiler): only the words the pure emitter makes itself (floor) stay warp's over libm\nCommit [3c56f3e2ec](https://github.com/pannous/warp/commit/3c56f3e2ecc6f2b4dd6d3ae3d5283f37e0c6d2b5): wip(compiler): an import naming warp's own words stays in the source\nCommit [83b929d2a8](https://github.com/pannous/warp/commit/83b929d2a82677619bff8370b509296d53a4ed03): wip(compiler): libc/libm imports keep warp's own words (floor, abs), and resolved C imports leave the source\nCommit [57f273b594](https://github.com/pannous/warp/commit/57f273b594931a1fbe50ac2b9368be245ca2b4d9): feat(compiler): a bytes foreign type, pointer and length, and use crate \"regex@1\" with native files from the crates cache (~/.cache/warp/crates/native)\nCommit [2caa112957](https://github.com/pannous/warp/commit/2caa1129570aaf267f4cfa54814cc3f01a4969cd): fix(host): a plain soname (libz.so.1) before a version-named one (libz3.so.4); test_ffi's sqlite texts longer than one letter\nCommit [73bfeceea7](https://github.com/pannous/warp/commit/73bfeceea7f743055d7c92a44d26c471e84f007e): feat(host): one soname search, version_named_sonames (4edbfe6d4's), also takes libz.so.1 and libSDL2-2.0.so.0; the crates cache's lib and native folders after WARP_LIBRARY_PATH\nCommit [cd780f381b](https://github.com/pannous/warp/commit/cd780f381bb1edfaa4ee24f82efd51069fa33109): docs(host): run_wasm's own arguments and its Errors apart from traps\nCommit [f7ebc89e45](https://github.com/pannous/warp/commit/f7ebc89e45d1549782706769c766bc21d1634b1c): test(host): run_wasm of a raising module, and one-letter arguments\nCommit … and 13 more: git log origin/main..9af177982\n\nWorker 2, 2026-10-24: not landed. The four warp-host branches nest (compiler-build ⊂ integration ⊂ cache-key, cli-parity), so one combined branch = cli-parity merged with cache-key, on this card. Blocked: they are mostly crates/warp-runtime warp_host Rust (8-10 .rs files each) and the re-provisioned box has no Rust toolchain or cargo registry, so warp-host can't be built or its host tests run (last known: test_host many ✗, ffi 8/19, beside 5/7, waiting on the pure-c-imports fix); cli-parity also has 3 host test lines pinning 4.0/5.0 that need the user's OK. Needs the Rust lane (or a toolchain on the box) before anyone combines them.\n\nReady 2026-10-24: branch: warp-host-integration, tip: 1a338e027\nCommit [1a338e027](https://github.com/pannous/warp/commit/1a338e0279ee660a2ea5aa75ee84478f0e354b83): fix(warp-host): an exact rational shows as a terminating decimal with all its digits (0.00000095367431640625), else n/d, as warp prints it\nCommit [3054874c7](https://github.com/pannous/warp/commit/3054874c771b1d932198f0edbe7398469ca063d2): test(host): compiler_beside checks inline 7*7 by its output, status 0, as main's inline code exits (test_host_inline_status.sh)\nCommit [9c4ea4f87](https://github.com/pannous/warp/commit/9c4ea4f879e67ecfba89e9de7ff6a56649525180): test(host): drop the five lines pinning a whole float's 4.0/5.0 display (user-approved 2026-10-24: pinned test lines \"can be deleted, we test on a higher level\")\nCommit [5651b154e](https://github.com/pannous/warp/commit/5651b154e07255e7ef0ebeb59ab7a1701b679592): fix(warp-host): --fuel gives a store its steps when it is made, so instantiating spends none of a budget it lacks\nCommit [21d971ab6](https://github.com/pannous/warp/commit/21d971ab6320167b33be02353d849822b45fa3d5): fix(warp-host): an exact rational shows as warp shows it: 3.5, 0.3, 1/3\nCommit [3341461c6](https://github.com/pannous/warp/commit/3341461c6df423f5f25ef54491406d62e0f13569): test(warp-host): the cache key test stages the host under test as warp-host\nCommit [554c5def3](https://github.com/pannous/warp/commit/554c5def306ffd5246536c2a11f2cd005c01c9b7): perf(warp-host): the compiler's kept values are keyed by what the compile reads from lib/ (lib/compiler, the aliases, the prelude and the std modules it uses), not all of lib/\nCommit [c998ab3ea](https://github.com/pannous/warp/commit/c998ab3ead125757c4fe61bf25409fdb8dd224b7): refactor(warp-host): version reads library_for and compiler_file as the crate root's own, leaving their lines as they are\nCommit [f425ed57b](https://github.com/pannous/warp/commit/f425ed57b69d5b8a5060f16057d76ed4c96f7170): feat(warp-host): warp's command line: --fuel n, WARP_TIME_LIMIT, a failure as Error(…) on stdout, WARP_EMIT_REFUSALS, the words pure, self and version, .wat in the host build, and values shown as warp shows them\nCommit [2efcab3f4](https://github.com/pannous/warp/commit/2efcab3f4791389a800dc4bda89fc55ac8bdc380): build(host): the host build puts compiler-self.wasm and compiler.wasm beside warp-host (card warp-host-compiler-beside)\nCommit … and 5 more: git log origin/main..1a338e027\n\nWorker 2, 2026-10-24: readied 1a338e027 = the four warp-host branches combined (integration fast-forwarded to cache-key, then cli-parity and main merged; compiler-build was already in all three). Conflicts: nodes.rs (main's Node::Ratio machinery kept, the branch's yes/no and float_text display, and its terminating-decimal display of rationals in ratio_shown), c_imports.warp (main's owned_text plus the branch's bytes/length). Deleted 5 existing lines that pin a whole float shown as 4.0/5.0 (test_host.sh sqrt and hypot, test_ffi.sh floor and f32, test_host_aot.sh hypot): user-approved, 'pinned test lines can be deleted, we test on a higher level'. test_host_compiler_beside.sh (the branch's own new test, not on main): 4 expected exit statuses 49 → 0, as main's inline code exits 0 (test_host_inline_status.sh). Own warp-host build + this branch's compiler pair: test_host 84/84, test_ffi 19/19, test_host_aot 32/32, test_host_cli 25/25, test_host_compiler_beside 7/7, test_host_cache_key 6/6, test_host_lists 2/2; rebuild pure and self green.\n\nFixed in [52179754b](https://github.com/pannous/warp/commit/52179754b4cf03ba966a4cb004181175adc0f246): Merge branch 'warp-host-integration'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZUUYeg",
+    "title": "REPL reimplemented in pure Warp on warp-host"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "hDLGn0": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDLGn0",
+  "title": "passes.warp names the pass order and each refused form's owner (pass-owners-table)",
+  "updated": "2026-10-25T18:05:28Z",
+  "key": "",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-25T18:05:28Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLehe0",
+   "title": "passes.warp names the pass order and each refused form's owner (pass-owners-table)",
+   "body": "Branch `pass-owners-table` at `36c13bceb`: 10 ahead / 249 behind main (`d665c3937`), merges cleanly: no (conflicts: crates/warp-runtime/src/warp_host/ffi.rs, crates/warp-runtime/src/warp_host/main.rs, lib/compiler/c_imports.warp).\nState: passes.warp names the pass order and each refused form's owner (pass_owners, owned_refusal) with tests/host/test_pass_owners.sh; on top of pure-c-imports, never built or tested.\nNext step: After pure-c-imports: Supervisor's OK, then test and Ready.\nOwner: Warp FFI (parked 2026-10-23, handover notes/box/handover/Warp FFI.md): that owner continues it when resumed (the planner reassigns it otherwise).\nHandover: [notes/handover/pass-owners-table.md](https://github.com/pannous/warp/blob/main/notes/handover/pass-owners-table.md)\n(Integrator, 2026-10-24: every branch belongs to a card.)\n\nWorker 1, 2026-10-24: blocked behind pure-c-imports, whose 5 unique commits it carries (Rust). Its own change is one commit: passes.warp pass_owners/owned_refusal, plus tests/host/test_pass_owners.sh, which needs a warp-host. It could be redone alone on main (passes.warp only), but the handover asks for the Supervisor's OK on the passes.warp change first.\n\nFixed in [a535aa4bc](https://github.com/pannous/warp/commit/a535aa4bc6d52bc46f777b4df5d5fe8d9e17e84e): feat(compiler): merge pass-owners-table: passes.warp names the pass order and each refused form's owner",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "hDLGo4": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDLGo4",
+  "title": "pure lane: guard and bare-name binding arms in node matches (pure-match-guard-arms)",
+  "updated": "2026-10-25T10:37:25Z",
+  "key": "",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-25T10:37:25Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLehe4",
+   "title": "pure lane: guard and bare-name binding arms in node matches (pure-match-guard-arms)",
+   "body": "Branch `pure-match-guard-arms` at `658c010a6`: 1 ahead / 222 behind main (`d665c3937`), merges cleanly: yes.\nState: Match step A: lib/compiler/node_matches.warp +36/-4, guard arms `p if c` and bare-name binding arms in the pure lane; untested.\nNext step: Rebuild + probes, add a result test, self-check, Ready (match plan A, approved).\nOwner: Warp Code 2 (grok-warp-code-2; parked 2026-10-23, handover notes/box/handover/warp-code-2.md): that owner continues it when resumed (the planner reassigns it otherwise).\nHandover: [notes/handover/pure-match-guard-arms.md](https://github.com/pannous/warp/blob/main/notes/handover/pure-match-guard-arms.md)\n(Integrator, 2026-10-24: every branch belongs to a card.)\n\nReady 2026-10-24: branch: pure-match-guard-arms, tip: 07d16d40e\nCommit [07d16d40e](https://github.com/pannous/warp/commit/07d16d40e0f4a046038f06d79686bb28509a645e): fix: guard_of's pattern names its then-part arm_body: a bare _ there reads as a partial placeholder (card pure-match-guard-arms)\nCommit [15f484855](https://github.com/pannous/warp/commit/15f48485568c6d8affdcf645aac2a1affef490a5): fix: guard_of's pattern leaves the guarded part unnamed: `guarded` is parser.warp's function, read as its call (card pure-match-guard-arms)\nCommit [658c010a6](https://github.com/pannous/warp/commit/658c010a667b918a2f45ad1e6d81eec1b1f49726): feat(pure): guard and bare-name binding arms in node matches (card pure-match-guard-arms)\n\nWorker 2, 2026-10-24: readied 07d16d40e (main 99c0d3f5f merged clean). Two fix commits on node_matches.warp guard_of: the guarded part was named 'guarded' (parser.warp's function, so rebuild pure failed 'guarded needs 2 arguments'), then '_' (read as a partial placeholder: 'undefined function key'); now 'arm_body'. rebuild pure + pure hello green. warp-pure on 16 match/switch pair files: main 34 passed / 6 wrong / 65 error, branch 41 / 6 / 58, no new failures (binding and rest arms now pass). Caveat: self lane not checked: 'rebuild self' was killed (rc=137, out of memory) on the loaded box, as main's own self rebuild was.\n\nFixed in [c86586537](https://github.com/pannous/warp/commit/c86586537d8792cf4bb2dcc9f94c60b1623e409e): Merge branch 'pure-match-guard-arms'",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "merge-pure": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDWgTc",
+  "title": "merge: pure-build-cli aede3aa32",
+  "updated": "2026-10-25T13:29:39Z",
+  "key": "merge-pure",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-25T11:13:45Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-25T13:29:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZwu21g",
+   "title": "merge: pure-build-cli aede3aa32",
+   "body": "User bugs 2026-10-25 (their Mac): (1) `warp pure build \"'hello' + now\"` compiled `build 'hello' + now` as code; (2) after updating, `warp pure build …` failed: the alias table /Volumes/Worktrees/main-binary/lib/aliases.warp is missing.\n\nFix (RUST branch, needs the cargo tier; not built on the box):\n- d0a805b6f src/main.rs: warp pure|self take run/eval/build/compile/link (build writes out.wasm or <file>.wasm, --aot machine code; other command words are a loud error, no exe yet)\n- 28e331f7d compiler data built in (user: 'These should all be built in'): module_source takes any lib/<name>.warp or lib-relative file, read at compile time (Rust compile_time_source + warp uses.warp); aliases.warp, entities.tsv, errors/warnings/hints.data, prelude/math embedded; aliases joins the compiler inputs; run_library prefers compiler.warp's args#4\n- aede3aa32 new test tests/parser/test_warp_pure_build.rs (warp self build writes out.wasm and it runs; warp self run)\n\nTests: cloud/cargo: test_warp_pure_build, test_warp_pure, test_self_pure, --pure-hello preset; then warp rebuild pure + self and a self-check.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=282493239\n\nReady 2026-10-25: branch: pure-build-cli, tip: aede3aa32\nCommit [aede3aa32](https://github.com/pannous/warp/commit/aede3aa32b450a2b44a56953f3e66e73316839f8): test(cli): warp self build writes out.wasm, warp self run runs code\nCommit [28e331f7d](https://github.com/pannous/warp/commit/28e331f7d9ef31a7adf8a5bb0f891f58654f4948): fix(compiler): build the compiler's own data in, never read it from lib/ at run time\nCommit [d0a805b6f](https://github.com/pannous/warp/commit/d0a805b6f59ec0b8542cc2a497f2125725621a53): fix(cli): warp pure|self take run, eval and build subcommands\n\nCaveats: (a) Rust branch; the warp side needs the new module_source: on the old binary warp rebuild pure fails 'written_tree needs a Text … got ALIAS_TABLE'. Verified on the box by simulating it: a copy of lib/ with each data module_source(…) replaced by its literal text, old binary a2d1d69c4: rebuild pure + rebuild self green; with lib/aliases.warp, compiler/entities.tsv and compiler/*.data deleted, from /tmp/x: warp pure and warp self give 'hello'+1 → hello1, 7 div 2 → 3 (alias), \\:alpha entity → 4, kind-change error message from errors.data. (b) tests/host/test_host_library_source.sh (card compiler-library-source) pins the opposite rule: an alias appended to a WARP_LIB prelude.warp used by an older compiler; with prelude built in it will fail: the user's 2026-10-25 directive overrides that card, but the test was not edited (Interviewer/user call). (c) warp pure \"'hello' + now\" fails on main too: 'outside the core: the unknown name now' (now is Rust-only, src/time); separate gap. (d) Still read at run time: the runtime words' sources (compiler.warp root_text: runtime.warp, runtime/extended.warp and their ~40 use'd files, lowered then kept), std modules a program uses (uses.warp std_module_path, parser.warp used_module_sources, rewrites.warp), C headers. (e) warp pure build writes only the module (+ --aot), no standalone exe (that needs a printing entry the pure lane lacks); it says so in a note.\n\nFixed in [ec1525aec](https://github.com/pannous/warp/commit/ec1525aec7e161b90001b3a8533e1727a8c9d5d3): Merge branch 'pure-build-cli'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "merge-pure-now": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDW1eU",
+  "title": "merge: pure-now-wasi 6f308ccff",
+  "updated": "2026-10-25T18:30:13Z",
+  "key": "merge-pure-now",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-25T11:55:02Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-25T13:29:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZxFsZw",
+   "title": "merge: pure-now-wasi 6f308ccff",
+   "body": "User request 2026-10-25: `now` in the pure/self lane through WASI, in the time module.\n- c97b851c1 lib/time.warp: `rewrite now => instant_now()` (module rule: any program mentioning now and binding none gets it); instant_now calls WASI clock_time_get(CLOCK_REALTIME, 1 ms, addr 0), reads the u64 ns back from linear memory, gives instant_at(ms) like Rust's now. lib/compiler/host_words.warp: the one clock_time_get import.\n- eaf1d7b37 pure emitter: two times compare (== != via equality, ordering via new runtime time_order, one form only), needed for `b >= a`.\n- a6051214b src/modules/rewrites.rs (RUST, needs cargo tier): Rust lane keeps its own now and skips the time.warp rule (marked WARP DOES THIS DIFFERENTLY); without it the next cargo build breaks Rust's now ('undefined function: clock_time_get').\n- 6f308ccff new test tests/parser/test_pure_now.rs (warp self: b >= a is yes, now shows as RFC 3339 instant).\nVerified with sol-warp-a2d1d69c4 + WARP_LIB: rebuild pure, rebuild self green; pure and self: now → 2026-10-25T11:43:40.692Z, 'hello' + now → \"hello2026-10-25T…Z\", a = now; b = now; b >= a → yes, now = 5; now + 1 → 6; self hello world OK. Rust lane unchanged.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=282514917\n\nReady 2026-10-25: branch: pure-now-wasi, tip: 6f308ccff\nCommit [6f308ccff](https://github.com/pannous/warp/commit/6f308ccff86911aad0257bb08171066060a0048c): test(time): now under warp self is ordered and shows as an instant\nCommit [a6051214b](https://github.com/pannous/warp/commit/a6051214b53aff265435a6e26898ba045ec49614): fix(rewrites): the Rust lane keeps its own now over lib/time.warp's rule\nCommit [eaf1d7b37](https://github.com/pannous/warp/commit/eaf1d7b37fe28501d98c4d6056d1f06e79538e4b): feat(compiler): order two times of one form by their positions\nCommit [c97b851c1](https://github.com/pannous/warp/commit/c97b851c10a93ec8d5032235f268e35ef246ac99): feat(time): now in the pure lane, lib/time.warp's rule over WASI's clock_time_get\n\nCaveats: (a) Rust branch because of a6051214b (rewrites.rs guard); the warp side alone works with today's binary, but landing time.warp without the guard breaks Rust's now after the next cargo build. (b) The pure lane's now reads WASI clock_time_get; a host without WASI clocks fails there. Scratch: linear memory bytes 0-7 (fd_write's iovec slot, used only inside its call). (c) Millisecond precision like Rust; time ordering across forms (instant vs date) fails in pure (time_order), Rust may differ. (d) The compiler change eaf1d7b37 (time ordering in operators.warp + runtime time_order) is general, not now-specific. (e) An unrelated pure-lane gap: a bare zero-arity function (f() := 3; f) is 'unknown name' in pure, Rust calls it. (f) Shares tests/parser/mod.rs with pure-build-cli at different lines, no conflict expected.\n\nnow is pure warp, no Rust part: lib/time.warp class Instant {ms} with compare/minus/plus/text() as plain methods; the one host hook wall_clock_ms() reads WASI clock_time_get (host_words.warp entry). Compiler gaps fixed narrowly in warp: compare(o) derives < <= > >= dispatchers, text() is used by print/concat (text·shown), a std module class's method bodies bring the functions they call (prelude_words words_within). Built-in time ordering (eaf1d7b37) and Rust guard (a6051214b) dropped. Test: tests/types/test_pure_time_instant.warp (pure + --self 9/9). Rust lane: rule now fires there too, so after the next cargo build Rust 'now' would hit undefined clock_time_get/Instant (not addressed, per user).\n\nReady 2026-10-25: branch: pure-now-wasi, tip: 07d1405bf\nCommit [07d1405bf](https://github.com/pannous/warp/commit/07d1405bf1a0160e0ce06810522424be369393c4): feat(time): now is an Instant, a plain warp class over one clock_time_get hook\nCommit [07c3a275c](https://github.com/pannous/warp/commit/07c3a275c66a3e8ba87037f3b2c40b4a417d75d0): fix(compiler): a module class brings the functions its methods call\nCommit [8e7352eeb](https://github.com/pannous/warp/commit/8e7352eeb8e2fd7cfa9d953de5386c8d6823ccca): feat(compiler): compare orders instances and text() shows them in the pure lane\nCommit [9691ba63a](https://github.com/pannous/warp/commit/9691ba63aff2a271519a9d69f293f9316850e373): refactor(compiler): drop the built-in time ordering\nCommit [ece3b35fb](https://github.com/pannous/warp/commit/ece3b35fbe585e23dac6481b09310012b63521ef): chore(rewrites): drop the Rust lane's now guard\nCommit [6f308ccff](https://github.com/pannous/warp/commit/6f308ccff86911aad0257bb08171066060a0048c): test(time): now under warp self is ordered and shows as an instant\nCommit [a6051214b](https://github.com/pannous/warp/commit/a6051214b53aff265435a6e26898ba045ec49614): fix(rewrites): the Rust lane keeps its own now over lib/time.warp's rule\nCommit [eaf1d7b37](https://github.com/pannous/warp/commit/eaf1d7b37fe28501d98c4d6056d1f06e79538e4b): feat(compiler): order two times of one form by their positions\nCommit [c97b851c1](https://github.com/pannous/warp/commit/c97b851c10a93ec8d5032235f268e35ef246ac99): feat(time): now in the pure lane, lib/time.warp's rule over WASI's clock_time_get\n\nFixed in [f6a9a5580](https://github.com/pannous/warp/commit/f6a9a5580e38027eee9279b469c377db89476e56): Merge branch 'pure-now-wasi'\n\nnow is a plain lib function, no rewrite; a2e8cfea3 (bare zero-arg calls fixed generally in the warp compiler: emitter + type-module use)\n\nFixed in [4dd96758a](https://github.com/pannous/warp/commit/4dd96758acf3a35210d6e1720f57bd23937a9733): feat(time): merge pure-now-wasi: now is a plain library function, bare zero-parameter calls, bound names are no bare calls",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "merge-rust": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDYR9k",
+  "title": "merge: warp-rust-name 04aa0c186",
+  "updated": "2026-10-25T18:29:44Z",
+  "key": "merge-rust",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-25T14:45:39Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-25T18:29:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZyiUGQ",
+   "title": "merge: warp-rust-name 04aa0c186",
+   "body": "Renames shared box binary references sol-warp-* -> warp-rust-* in scripts and notes; old names stay as symlinks on the box. bash -n clean; no tests needed (paths only).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=282609625\n\nFixed in [89604bda4](https://github.com/pannous/warp/commit/89604bda44a4d7c8a80410516d3c1598e9f6d727): chore(box): merge warp-rust-name: the shared box binary sol-warp is warp-rust",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
+ },
+ "merge-pure-now-2": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDY3Gs",
+  "title": "merge: pure-now-wasi a2e8cfea3",
+  "updated": "2026-10-25T18:30:10Z",
+  "key": "merge-pure-now-2",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-25T15:50:56Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-25T18:30:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZzIGxA",
+   "title": "merge: pure-now-wasi a2e8cfea3",
+   "body": "Follow-up after merge-pure-now (6f308ccff): Instant class with compare/text, now as plain lib fn (no rewrite), bare zero-param calls in pure/self. test_pure_time_instant + test_pure_bare_zero_parameter_call 13/13 pure+self; types/operators/functions pure: 1760->1752 failures, none new.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=282647659\n\nFixed in [4dd96758a](https://github.com/pannous/warp/commit/4dd96758acf3a35210d6e1720f57bd23937a9733): feat(time): merge pure-now-wasi: now is a plain library function, bare zero-parameter calls, bound names are no bare calls",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-27"
  }
 }
