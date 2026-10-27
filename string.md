@@ -72,7 +72,7 @@ We may get away with some smart workarounds that cover 99.99 % of the use cases
 
 ## templates interpolation
 template string are those which contain dynamic content which can be evaluated ad hoc or later.
-Double-quoted text interpolates holes with braces or parentheses (user decision D1, 2026-10-03):
+Double-quoted text interpolates holes with braces or parentheses :
 ```text
 "Hello \(friend)"                  // canonical (Swift) form
 "It took ${time - start} milliseconds"  // accepted, the normalizer hints "\(time - start)"

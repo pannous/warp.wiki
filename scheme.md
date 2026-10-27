@@ -27,3 +27,6 @@ Or put the other way round: classes are thin meta wrappers around structs.
 While the type information for struct instances is only available at compile time, the [[header]] of [[class]] [[instances]] is part of the data in memory.
 
 Compare with NamedTuple(x: Int32, y: String) in ruby and record in C#
+
+### TODO
+Connect with typed [[data]] DSL and patterns, and pattern matching 

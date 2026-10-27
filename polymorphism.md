@@ -1,12 +1,10 @@
-The ability to write code that can operate on different types is called polymorphism.
+The ability to write functions that can operate on different types is called polymorphism, multiple dispatch or overloading.
 
 In dynamic languages you often find beasts such as:
 ```text
 function foo(x)
     if x is Integer
         x + x
-    elif x is Float
-        x / 2.0
     elif x is String
         length(x)
     else
@@ -18,6 +16,7 @@ This is clearly unidiomatic and should be written as
 ```warp
 foo(x:int) := x + x
 foo(x:text) := x.length
+foo(x:any) := 1
 foo(3)       # 6
 foo("abc")   # 3
 ```
@@ -43,8 +42,8 @@ A function can have variants that differ only in what they return; the type the 
 ```warp
 class pdf{body}
 class docx{body}
-render(t):pdf  := pdf("%PDF " + t)
-render(t):docx := docx("<w:t>" + t)
+render(text t) as pdf  := pdf("%PDF " + t)
+render(text t) as docx := docx("<w:t>" + t)
 x = (render "hello") as pdf
 docx example = render "hello MS"
 ```

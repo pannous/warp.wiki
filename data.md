@@ -1,10 +1,18 @@
 **Data** is unevaluated content never meant to run (vocabulary: [[charged]]): a data file, `data e` in a program,
-and plain words ([[symbol]]s). Angle usually uses the [wasp](https://github.com/pannous/) data format:
+and plain words ([[symbol]]s). The [[warp]] format is the same for data and code, so passive data needs to be either declared as data type explicitly or from context:
+
+```warp
+data any_tree{can contain anything:{no function or keyword forbidden}}
+``` 
+
+The `data` keyword corresponds to quoted code / quote in lisp
+
+Often we want our data to be semantically tied to the rest of the programs and typed,   
+so one ordinarily encounters code fragments that look like data, or data fragments that are code :
 
 ```text
-# … stands for more fields
 person{name="Joe"}
-person{name:"Joe" number:12345 address:{street=…}}
+person{name:"Joe" number:12345 address:{street="…"}}
 ```
 
 Everything is a [[node]] internally. Nodes have internal primitive [[type]]s:  
@@ -78,6 +86,15 @@ a{ href = "/about" "About" }   // <a href="/about">About</a>
 ```
 
 A block that also holds a statement stays code: `kill{ hp = 0; print hp }` runs.
+
+# DSL
+We can easily create domain-specific languages by having a function accept data as a type, and then when we call the function, everything it receives will be treated as data by the compiler.
+```
+def sql(command:data):=database.execute(command)
+sql select * from demo where syntax == "arbitrary"
+```
+
+In order to secure these DSLs with our own syntax, there are patterns and [[scheme]] 
 
 ## Significant colon
 

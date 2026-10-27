@@ -60,7 +60,7 @@ Charged means it carries code that fires later, at every use. Uncharged means an
 `!` charges it. A value has already fired.
 
 `:=` and `def` share one timing: `:=` is the expression form, `def` the statement form. Both behave like Python's
-`def` (section 3). A `:=` without parameters is **always charged** (user decision P71, 2026-10-06): a *getter* that
+`def` (section 3). A `:=` without parameters is **always charged** : a *getter* that
 evaluates its expression at every use and reads the variables as they are then; assigning it afterwards (`z = 6`,
 `z += 1`) is an error that names the definition. Inside an object, `key := value` is a getter entry too (section 4).
 

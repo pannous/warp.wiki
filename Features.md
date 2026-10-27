@@ -20,7 +20,7 @@ called `print`. A linter might automatically transform between the angle standar
 Exampes:
 
 * tabs vs spaces
-* snake_case, kebab_case-case, CamelCase, context case
+* snake_case, kebab-case, CamelCase, dot·case, context case, nocase
 * use, using, import, include, require
 * print: println and writeln are print, with a note (`puts` writes text without a newline, `log` is the logarithm)
 
