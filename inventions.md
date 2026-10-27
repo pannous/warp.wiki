@@ -241,3 +241,18 @@ x.upper!
 ```
 
 The result of pure functions must be used or explicitly assigned to '_' as in rust.
+### Names from the expected type
+
+An argument for a parameter typed `T` also finds `T`'s values by name, without importing them.
+Units are values (`ms` is a `Time` of magnitude 1) and `3ms` is implicit multiplication, so:
+
+```text
+# not yet: names from the expected type (card expected-type-names), units as values (card unit-literals)
+sleep(duration: Time) := …   # declared in a library
+sleep(3ms)                   # no `use units` needed: the parameter wants a Time, so Time's ms is found
+paint(Red)                   # the same for any type: Color's Red, without Color.Red
+```
+
+A local of the same name is used when it fits the type (with a warning that it shadows the type's value);
+when it does not fit, the type's value wins and the warning names the local. Without an expected type,
+`x = 3ms` asks for `use units`.
