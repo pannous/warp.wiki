@@ -14,6 +14,8 @@ warp app page.warp         # show its page in a window of its own (macOS web vie
 
 `warp build` makes a standalone executable (no warp needed to run it) and writes the WebAssembly module beside it;
 `--wasm` makes only the module, `--exe` only the executable. A page program builds into an app that shows its page.
+The module is trimmed: what the program never reaches of the runtime is dropped and the rest optimized, by Binaryen's
+`wasm-opt` (`brew install binaryen`). `--trim=unused` only drops, `--trim=none` keeps the module as compiled.
 A plain run writes no executable unless `WARP_EXECUTABLE=1` is set.
 An executable calls C functions as warp does (`use c`, `use sqlite3`): it carries their signatures, read from the
 headers at build time, and loads the library where it runs.
