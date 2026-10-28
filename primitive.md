@@ -10,3 +10,26 @@ While primitives can appear as a [[node]] type, when reading or writing a primit
 and directly handles the primitives on stack or in memory.
 
 [[structs]] are data schemes specifying the layout of potentially nested [[tuple]]s of primitives.
+
+## `@primitive`: code without GC
+
+Code marked `@primitive` is compiled to plain wasm with only these primitives, no GC objects and no runtime, so it
+runs where GC wasm cannot: wasm2c and a C compiler make it a native program.
+
+```warp
+@primitive
+fib(n: i64): i64 := if n < 2 then n else fib(n - 1) + fib(n - 2)
+fib 30
+```
+
+A file whose first line is `@primitive` is built so whole. A single function can be marked inside an ordinary
+program, and is called like any other: its arguments are converted at the boundary, as for a C function.
+
+```warp
+@primitive sq(x: i32): i32 := x * x
+sq(7) + 1   # 50
+```
+
+The types are those of [[c]] functions: `i8 u8 i16 u16 i32 u32 i64 u64 f32 f64`, `int` (32 bits), `long`, `bool`,
+`char` and `pointer`. Widening is implicit, narrowing is written: `x as u8`. A [[struct]] in a primitive file is a
+fixed C layout in memory. Anything else (texts, lists, calls of ordinary functions) is refused at its line.
