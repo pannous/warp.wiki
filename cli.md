@@ -13,7 +13,8 @@ warp app page.warp         # show its page in a window of its own (macOS web vie
 ```
 
 `warp build` makes a standalone executable (no warp needed to run it) and writes the WebAssembly modules beside it;
-`--wasm` makes only the modules, `--exe` only the executable. A page program builds into an app that shows its page.
+`--wasm` makes only the modules, `--exe` only the executable. Later (decision build-kinds-detected): `warp build` detects the kind of program, so a page program builds into an app
+that shows its page, and a program with routes builds a server; no option word.
 One compile gives three modules:
 - `app.full.wasm`: the program with warp's whole runtime copied in front of it, as compiled
 - `app.wasm`: that one trimmed: what the program never reaches of the runtime is dropped and the rest optimized, by
@@ -23,7 +24,7 @@ One compile gives three modules:
 A plain run (`warp app.warp`, `warp run app.warp`) writes no files.
 An executable calls C functions as warp does (`use c`, `use sqlite3`): it carries their signatures, which the compiler
 keeps in the module, and loads the library where it runs.
-`warp compile --page app.warp` writes app.wasm for a web page, with the modules it imports as .wasm files beside it.
+Later: a page program's build also writes app.wasm for a web page, with the modules it imports as .wasm files beside it.
 
 ## Formatting
 
