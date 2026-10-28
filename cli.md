@@ -20,9 +20,9 @@ One compile gives three modules:
   Binaryen's `wasm-opt` (`brew install binaryen`). `--trim=unused` only drops, `--trim=none` keeps it as compiled
 - `app.mod.wasm`: the program alone, importing the runtime from `runtime.wasm` (beside warp), which a host instantiates
   once and shares between programs; warp runs it so, as the browser playground does
-A plain run writes no executable unless `WARP_EXECUTABLE=1` is set.
-An executable calls C functions as warp does (`use c`, `use sqlite3`): it carries their signatures, read from the
-headers at build time, and loads the library where it runs.
+A plain run (`warp app.warp`, `warp run app.warp`) writes no files.
+An executable calls C functions as warp does (`use c`, `use sqlite3`): it carries their signatures, which the compiler
+keeps in the module, and loads the library where it runs.
 `warp compile --page app.warp` writes app.wasm for a web page, with the modules it imports as .wasm files beside it.
 
 ## Formatting
