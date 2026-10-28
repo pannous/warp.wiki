@@ -661,12 +661,11 @@ operations to be explicit; inferred mutability is the same fact the ownership an
 
 ### Rounding mode
 **Python 3, .NET** `round(2.5)` → *2* surprises users of **JS/Excel** (`3`) and vice versa.  
-Warp before: `round(2.5)` → `2` (banker's rounding), with no name for the rule and no alternative.  
-Warp: `round` is round half even (IEEE 754 default, Python 3, .NET): `round(2.5)` → `2`, `round(3.5)` → `4`; `round_half_even`
-names it; `round_half_up(2.5)` → `3`, `round_half_up(-2.5)` → `-2` (ties toward +∞, like JS `Math.round`), `round_half_up(5/2)` → `3`.  
-Decision: `round` stays half even, `round_half_up` and `round_half_even` are explicit (alternatives: a mode argument
-`round(x, half: up)`; switching `round` to half up like JS/Excel, a silent change).
-Not yet: rounding goes through f64 (exact rationals could round exactly); no half-away-from-zero (Excel for negatives).
+Warp: `round` rounds halves away from zero (decision round-halves): `round(2.5)` → `3`, `round(-2.5)` → `-3`;
+banker's rounding is `round_even`: `round_even(2.5)` → `2`, `round_even(3.5)` → `4`. An exact half seen at compile time
+gets a hint about Python's rule.  
+Glyphs: `⌊x⌋` floor, `⌈x⌉` ceil, `⌊x⌉` round; `x as int` truncates toward zero.  
+Not yet: rounding goes through f64 (exact rationals could round exactly).
 (`test_rounding_mode_is_named`)
 
 ### Negative modulo
