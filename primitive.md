@@ -33,3 +33,13 @@ sq(7) + 1   # 50
 The types are those of [[c]] functions: `i8 u8 i16 u16 i32 u32 i64 u64 f32 f64`, `int` (64 bits, as everywhere in warp), `long`, `bool`,
 `char` and `pointer`. Widening is implicit, narrowing is written: `x as u8`. A [[struct]] in a primitive file is a
 fixed C layout in memory. Anything else (texts, lists, calls of ordinary functions) is refused at its line.
+
+A primitive file becomes a native program with `warp build native app.warp` (wasm2c and a C compiler on the PATH):
+
+```warp
+@primitive
+for i in 1..arg_count() { print arg(i) }
+```
+
+Its words: `print`, `write`, `text_of(n)`, `arg_count()`, `arg(i)`, `read_file(path)`, `write_file(path, content)`,
+`exit(code)`; texts are a (address, length) pair in memory.
