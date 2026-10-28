@@ -30,6 +30,6 @@ program, and is called like any other: its arguments are converted at the bounda
 sq(7) + 1   # 50
 ```
 
-The types are those of [[c]] functions: `i8 u8 i16 u16 i32 u32 i64 u64 f32 f64`, `int` (32 bits), `long`, `bool`,
+The types are those of [[c]] functions: `i8 u8 i16 u16 i32 u32 i64 u64 f32 f64`, `int` (64 bits, as everywhere in warp), `long`, `bool`,
 `char` and `pointer`. Widening is implicit, narrowing is written: `x as u8`. A [[struct]] in a primitive file is a
 fixed C layout in memory. Anything else (texts, lists, calls of ordinary functions) is refused at its line.
