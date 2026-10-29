@@ -6714,23 +6714,24 @@
   "left_board": "2026-10-12"
  },
  "class-method": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzg--HWE",
-  "title": "Library-word method dispatch by type",
-  "updated": "2026-10-12T08:40:08Z",
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD7iUo",
+  "title": "class method named in breaks every 'for x in xs'",
+  "updated": "2026-10-27T16:26:19Z",
   "key": "class-method",
-  "agent": "warp-e0",
+  "agent": "warp-class-method",
   "try": "",
   "repeat": "",
+  "now_by_todo": "2026-10-27T15:43:41Z",
   "assignees": [
    "pannous"
   ],
   "column": "Done",
-  "column_since": "2026-10-06T21:09:40Z",
+  "column_since": "2026-10-27T16:26:19Z",
   "content": {
    "__typename": "Issue",
-   "id": "I_kwDOLOquxM8AAAABWlopPQ",
-   "title": "Library-word method dispatch by type",
-   "body": "Original title: class method named like a library word (sum, count, pop) is called only where the receiver is known to hold an instance (assigned a construction, p:Point, for p in a list of constructions); an unknown receiver x.sum() takes the library word: dispatch at run time by type (x is Point) instead (notes/classes.md)\n\nFixed in [a53502f91](https://github.com/pannous/warp/commit/a53502f91c820514d882f0106598183bb3f85e8b): Merge remote-tracking branch 'origin/main' into HEAD",
+   "id": "I_kwDOLOquxM8AAAABaVLiGg",
+   "title": "class method named in breaks every 'for x in xs'",
+   "body": "Original title: method-named-in: a class method named in (q.in(\"m\")) breaks every 'for x in xs' of the program: unknown name for (lib/units.warp names it amount_in)\n\nAdded by warp-samples with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284920138\n\nFixed in [b1a4e2976c](https://github.com/pannous/warp/commit/b1a4e2976cb629f84a8d190909bab31ef260aa07): merge origin/main into class-method: a method's name changes no syntax elsewhere (in(u) keeps for-in, float() keeps is float), a map entry's value named by one capital is that value; units K, N, L and q.in(u) again; units as functions of no parameters; self-check + gate tier 1; functions+numbers+operators+types 7 fewer failures, none new",
    "state": "CLOSED",
    "assignees": {
     "nodes": [
@@ -6740,8 +6741,8 @@
     ]
    },
    "parent": {
-    "id": "I_kwDOLOquxM8AAAABWlompQ",
-    "title": "Classes with methods (roadmap)"
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
    },
    "subIssuesSummary": {
     "total": 0,
@@ -6749,7 +6750,7 @@
    },
    "type": "Issue"
   },
-  "left_board": "2026-10-12"
+  "left_board": "2026-10-29"
  },
  "functions-generic": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzg--Wpw",
@@ -14534,33 +14535,37 @@
   "left_board": "2026-10-12"
  },
  "instance-field": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzg_U2b8",
-  "title": "Callee field append not visible to caller",
-  "updated": "2026-10-10T15:50:19Z",
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDzbRI",
+  "title": "an instance's field read refuses the import…",
+  "updated": "2026-10-27T06:20:41Z",
   "key": "instance-field",
-  "agent": "warp-c6",
+  "agent": "",
   "try": "",
   "repeat": "",
-  "assignees": [
-   "pannous"
-  ],
+  "now_by_todo": "",
+  "assignees": [],
   "column": "Done",
-  "column_since": "2026-10-08T08:47:01Z",
+  "column_since": "2026-10-27T06:20:41Z",
   "content": {
-   "__typename": "DraftIssue",
-   "id": "DI_lAHOAAfgFs4BlzNRzgLUHjc",
-   "title": "Callee field append not visible to caller",
-   "body": "Original title: instance-field-mutation: class bag{items: texts}; put(x, v) := x.items.add(v); b = bag([\"hi\"]); put(b, \"yo\"); b.items gives [\"hi\"]: a callee's field append doesn't reach the caller's instance. Value semantics by design or a bug? (found on list-element-field)\n\nFixed in [b32e40617](https://github.com/pannous/warp/commit/b32e40617163560fe52448bb07b17b7208d2cd65): test: baseline 3491 passed, 0 failed",
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaNaSTQ",
+   "title": "an instance's field read refuses the import…",
+   "body": "Original title: instance-field-value: an instance's field read as the program's value refuses 'the import fd_write, not declared': 'class C { n: int }; b = C{n: 2}; b.n' (also C{n: 2}.n, x = b.n; x); with print b.n it prints 2; a map's b.n works. The emitter compiles a printing runtime word the reached words miss\n\nAdded by warp-core-types-parser with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284388626\n\nFixed in [0e33101cbc](https://github.com/pannous/warp/commit/0e33101cbccca1d5c7a22a6b74d176e5c21c5f18): fix: a class field read as a program's value works again (\"the import fd_write, not declared\" since instance-field-order): the runtime words the emitter calls for a field read count as reached, and fd_write is imported whenever write_output is; gate probe field_value (card text-field)",
+   "state": "CLOSED",
    "assignees": {
-    "nodes": [
-     {
-      "login": "pannous"
-     }
-    ]
+    "nodes": []
    },
-   "type": "DraftIssue"
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
   },
-  "left_board": "2026-10-12"
+  "left_board": "2026-10-29"
  },
  "samples-run": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzg_U2cE",
@@ -100836,5 +100841,1832 @@
    "type": "Issue"
   },
   "left_board": "2026-10-28"
+ },
+ "unit-literals": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC3bOg",
+  "title": "pure lane: port static units stage 1 to warp",
+  "updated": "2026-10-27T15:42:54Z",
+  "key": "unit-literals",
+  "agent": "warp-samples",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T14:51:13Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T15:22:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZQVhfw",
+   "title": "pure lane: port static units stage 1 to warp",
+   "body": "Original title: pure lane: unit literals (5 ms, 5ms, km) unknown: port static units stage 1 to warp\n\nRoot cause: the Rust lane's static units pass (src/numbers/units*, ~4700 lines) lowers unit literals to exact SI amounts, checks dimensions, converts the final value back; the pure lane has none (parser.warp reads 500ms as 500*ms, 5 ms as two words). ~100 suite failures (6b7abc92de), channels.warp. Proposal (stage 1): read unit_definitions of lib/units.warp in warp; lower a unit literal the program doesn't bind to its exact SI amount; a simple dimension signature per expression (+ - comparisons agree, * / combine, variables carry their assignment), DimensionError on mismatch; a loud refusal wherever a quantity would be shown (str/print/final value) until stage 3. ~30 tests (comparisons, ratios, sleep). Needs a new lowering step (or analyzer.warp extension): no-new-passes reason in the commit. Awaiting Supervisor decision.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280456424\n\nBranch libgap-units-2 (unit literals as pure sugar, 4 wip commits 10-23) is unmerged: its sugar makes the seed trap on compiler.warp:109 (throw failing) in warp rebuild pure. Continue there; it was left out of merge-all on 2026-10-26.\n\nDecided shape (user, units-quantity-lib): one sugar rule `$n $u => Quantity($n, $u)` for a declared unit; Quantity in lib/units.warp with + - * / == as its operators (3km == 3000m, prints 5km, 5km + 2s errors at run time). Branch libgap-units-2 is reference only. Assigned to the timed Codex worker (lib + sugar).\n\nReleased 2026-10-27 by its agent: for codex: see note\n\nREVISED by the user's idea (2026-10-27): no sugar rule. Units are values: lib/units.warp declares km = Quantity(1, \"km\") etc. (a unit is a quantity of magnitude 1, an instance; dimensions Length/Duration are the classes). 5km is Julia-style implicit multiplication 5 * km through Quantity's * with a number; 90km/h, 9.81m/s² via / and powers. Units visible after `use units`; a local name shadows a unit like any name, with a warning when a shadowing local follows a number directly (5s with local s). Zero core.\n\nON HOLD: the user wants to discuss the shape first (2026-10-27); nobody builds it until that converges.\n\nDECIDED (user 2026-10-27, 'very beautiful, have it implemented'): units are values. lib/units.warp: Quantity class with + - * / == and powers; dimensions Time/Length/… as classes; unit values ms, s, min, km, m … = Quantity(1, unit) as their dimension. 5km is implicit multiplication 5 * km. Printing keeps the written unit; == by value (5km == 5000m). Library words that take durations/lengths get typed parameters (sleep(duration: Time)). Without use units and without an expected type, '3ms' is an error with the fix-it 'use units'. The compiler part (names from the expected type) is card expected-type-names.\n\nShape for the compiler rule (warp-text-field, expected-type-names): declare each unit as a value OF its type, e.g. Time.ms / Time.s / Length.km (members of the dimension class), so 'a free name x where T.x exists reads as T.x' finds them; `use units` brings the bare names ms, km into scope as well.\n\nneeds core: numeric-left multiplication of a class instance traps (5 * Distance(1)); existing quantity(5, \"m\") fails on unknown name for, so the library cannot yet provide the decided quantity operations. Typed expected-type names also have their own card.\n\nReleased 2026-10-27 by codex: done: checked existing units and reproduced compiler blockers; left: implement decided units once numeric-left operator dispatch and quantity compilation work; branch: unit-literals\n\nCodex 12:35 found the compiler gaps blocking units-as-values: `quantity(5, \"m\")` fails to compile with an unknown name, and multiplying a number by a class instance (5 * km) traps. Needs operators on classes, part of declared-class stage 2 (warp-fixer). Codex retries after that lands.\n\nFixed in [2672d21e11](https://github.com/pannous/warp/commit/2672d21e113c4bd6ec700cd325182cf3b1ae2d6f): merge origin/main into unit-literals: units are values in lib/units.warp (5km = 5 * km, Length/Mass/Time/... classes, == by amount, shown in the written unit, sleep(duration: Time), quantity(\"5 km\")); aliases.warp equal spells ==; smoke; functions+numbers+operators+types 3 fewer failures, none new\n\nFixed in [a24528b898](https://github.com/pannous/warp/commit/a24528b8982beb8aa098496d6aa324b804700f07): merge origin/main into unit-literals: units are values in lib/units.warp (5km = 5 * km, dimension classes, == by amount, written unit shown, sleep(duration: Time)); smoke",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "number-computed-float": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBcCgs",
+  "title": "ArgumentJudge knows only literal and variable…",
+  "updated": "2026-10-27T23:36:01Z",
+  "key": "number-computed-float",
+  "agent": "warp-text-field",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T22:08:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T23:36:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX37yNw",
+   "title": "ArgumentJudge knows only literal and variable…",
+   "body": "Original title: f(x:number) := x; f(sqrt(2)) is refused: ArgumentJudge knows only literal and variable kinds, so a number parameter given a computed float stays exact (follow-up of replacing-float)\n\nAdded by warp-supervisor with `todo add`.\n\nFixed in [abc6c1f0f4](https://github.com/pannous/warp/commit/abc6c1f0f4e16d19837104351ea8a2a23845d7b1): number-computed-float: merge origin/main: a call takes the overload its computed arguments fit (f(sqrt(2)) the float one, f(2 * -3) the int one): ArgumentJudge reads a builtin's declared result, √/∛ give a float, -x/abs keep the kind, + - * join known numbers; test/functions/test_computed_argument_kinds",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "pure-exact-constants": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCGgaY",
+  "title": "pure lane: π / pi refuse with the unknown name",
+  "updated": "2026-10-27T14:48:02Z",
+  "key": "pure-exact-constants",
+  "agent": "warp-samples",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T11:22:30Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T14:48:02Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYh9naw",
+   "title": "pure lane: π / pi refuse with the unknown name",
+   "body": "Original title: pure lane: π / pi refuse with the unknown name view·opaque (parser.warp's opaque \"number\" view of exact constants): `π is real`, `x = pi; x > 3.14` — 11 of 1130 pure-only pairs\n\nAdded by warp-pure-lambdas with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277250470\n\nFixed in [dc04aa0555](https://github.com/pannous/warp/commit/dc04aa0555c5b75b3faee2c47ea11b344a7eea08): feature(major): π, τ, pi, tau, ℯ, euler and ∞ are plain names lib/reals.warp defines (decision exact-constants, option B): the exact Real, a rational multiple of a power of π with class operators, shows as written, π/2, 3π/4, 2π, π^2; a float makes a float. reals is an implicit type module, a module's definition may start with a name beyond ASCII. test_exact_pi; test/functions+numbers+operators+types 12 fewer failures, none new (card pure-exact-constants)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "pure-class-operators": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCGg94",
+  "title": "pure lane: class operator methods refuse with…",
+  "updated": "2026-10-27T14:16:02Z",
+  "key": "pure-class-operators",
+  "agent": "warp-samples",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T13:18:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T14:16:02Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYh-GdA",
+   "title": "pure lane: class operator methods refuse with…",
+   "body": "Original title: pure lane: class operator methods `class V{x:int; +(o) := V(x + o.x)}` refuse with view·opaque (test_class_operators)\n\nAdded by warp-pure-lambdas with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277251038\n\n2026-10-27 warp-samples: also the infix form: `class Vec{x:int; y:int}; infix operator +(a: Vec, b: Vec) := Vec(a.x + b.x, a.y + b.y); (Vec(1, 2) + Vec(3, 4)).x` traps 'cast failure'; two `*` overloads (number·R, R·number) give 'unknown name pattern·clause·*'. Blocks exact reals in lib (pure-exact-constants step 2).\n\nFixed in [dbcca67aa3](https://github.com/pannous/warp/commit/dbcca67aa327683ccb900f1055b6d4d220506872): feature(minor): an operator declared outside its class, `infix operator +(a: Vec, b: Vec)`, `+(…)`, `plus(…)`, `*(v: Vec, k: int)`, is its first parameter's class's operator method, reaching the class's operator dispatcher (card pure-class-operators); test_class_operators: all but the Python and Kotlin spellings pass",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYRQ3Zg",
+    "title": "self-hosted language (roadmap) (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "once-twice": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPgR0",
+  "title": "once/twice/thrice as prelude words in both lanes",
+  "updated": "2026-10-27T10:07:50Z",
+  "key": "once-twice",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-27T10:07:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqjDDw",
+   "title": "once/twice/thrice as prelude words in both lanes",
+   "body": "Original title: count-words-library: once/twice/thrice as prelude words in both lanes, twice(body: block) := 2 times body! (doc comment: the user's demo def twice(a:block){a();a()}), and Rust's count-word sugar (warp_parser/control/loops.rs try_parse_count_word) goes; Interviewer: test_count_word_blocks keeps its values. Blocked by a Rust-lane bug: with twice(body: block) := 2 times body! defined, twice{n+=10} adds 10 once, twice \"ab\" is undefined, thrice [0] errors 'n times x repeats a text'\n\nAdded by warp-pure-lambdas with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277840157\n\nFixed in [a150d5f2b9](https://github.com/pannous/warp/commit/a150d5f2b9a01de3cfef62ec42fbde44a2523ad3): merge origin/main into block-parameters-captures: shared captures (a variable a lambda changes, or a block given to a block parameter assigns, lives in a Cell the closure shares; P124, handler-blocks-share), block parameters ({…} given to a function/block parameter is its lazy body), times/once/twice/thrice as prelude functions with the sugar rules and the emitter's repetition retired; smoke + self-check (self lane skipped: no warp-self.wasm) + gate tier 1 green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYqi2rA",
+    "title": "count-word sugar as prelude words"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "block-parameters-captures": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDsPVI",
+  "title": "block parameters + shared captures, then n times…",
+  "updated": "2026-10-27T10:07:19Z",
+  "key": "block-parameters-captures",
+  "agent": "warp-samples",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T08:29:49Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T10:07:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaGQP3A",
+   "title": "block parameters + shared captures, then n times…",
+   "body": "Original title: n-times-prelude: block parameters + shared captures, then n times as plain library function:\ninfix times(n: number, b: block); \nretire the lib/sugar/loops.warp rule\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283917650\n\nFixed in [a150d5f2b9](https://github.com/pannous/warp/commit/a150d5f2b9a01de3cfef62ec42fbde44a2523ad3): merge origin/main into block-parameters-captures: shared captures (a variable a lambda changes, or a block given to a block parameter assigns, lives in a Cell the closure shares; P124, handler-blocks-share), block parameters ({…} given to a function/block parameter is its lazy body), times/once/twice/thrice as prelude functions with the sugar rules and the emitter's repetition retired; smoke + self-check (self lane skipped: no warp-self.wasm) + gate tier 1 green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYqi2rA",
+    "title": "count-word sugar as prelude words"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "test-blocks-unknown": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDtHWM",
+  "title": "Sample gaps (4): `test …` blocks unknown",
+  "updated": "2026-10-27T07:42:09Z",
+  "key": "test-blocks-unknown",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-27T07:42:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaHJP8Q",
+   "title": "Sample gaps (4): `test …` blocks unknown",
+   "body": "- samples/modules/test_ffi_extended.warp: outside the core: the unknown name test at samples/modules/test_ffi_extended.warp:12:1 (no owner)\")\n- samples/numbers/factorial.warp: outside the core: the unknown name test at samples/numbers/factorial.warp:5:1 (no owner)\")\n- samples/numbers/power.warp: outside the core: the unknown name test at samples/numbers/power.warp:8:1 (no owner)\")\n- samples/objects/references.warp: outside the core: the unknown name test at samples/objects/references.warp:13:1 (no owner)\")\n\nFound by the sample sweep 2026-10-26 (notes/sample_status.md, data/sample_gaps/results.txt).\n\nAdded by warp-sample-gaps with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283975011\n\nFixed in [ce8fa7ba5b](https://github.com/pannous/warp/commit/ce8fa7ba5b4c7db59b31664ad199b8cbc7b18f52): feature(minor): sample forms: `for 1…100: print it` (a colon loop's bare statement as its block), tuples as list items `[(1, 0), (2, 1)]` (rule place `element`), `for (dx, dy) in …` destructures, a plain run skips `test C`; a one-statement program's statement takes the rules `where statement` (card sample-gaps)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "sound-import-failure": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDtHsM",
+  "title": "Sample gaps: `use sound` fails: lib/sound.warp…",
+  "updated": "2026-10-27T11:05:58Z",
+  "key": "sound-import-failure",
+  "agent": "warp-samples",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T10:29:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T11:05:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaHJi6g",
+   "title": "Sample gaps: `use sound` fails: lib/sound.warp…",
+   "body": "Original title: Sample gaps (8): `use sound` fails (si_amount / typed field of Sample): lib/sound.warp does not compile\n\n- samples/gpu/gpu_visualizer.warp: outside the core: the call si_amount(…) at samples/gpu/gpu_visualizer.warp:1:42 (no owner)\")\n- samples/sound/filters.warp: outside the core: the call si_amount(…) at samples/sound/filters.warp:1:71 (no owner)\")\n- samples/sound/music.warp: outside the core: the call si_amount(…) at samples/sound/music.warp:1:64 (no owner)\")\n- samples/sound/rhythm.warp: outside the core: the call si_amount(…) at samples/sound/rhythm.warp:1:71 (no owner)\")\n- samples/sound/signal_graph.warp: outside the core: the call si_amount(…) at samples/sound/signal_graph.warp:1:71 (no owner)\")\n- samples/sound/synth.warp: outside the core: the call si_amount(…) at samples/sound/synth.warp:1:71 (no owner)\")\n- samples/sound/visualizer.warp: outside the core: the call si_amount(…) at samples/sound/visualizer.warp:1:42 (no owner)\")\n- samples/sound/voices.warp: outside the core: the call si_amount(…) at samples/sound/voices.warp:1:71 (no owner)\")\n\nFound by the sample sweep 2026-10-26 (notes/sample_status.md, data/sample_gaps/results.txt).\n\nAdded by warp-sample-gaps with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283975363\n\nneeds core: use sound fails with outside the core: a node for a typed field of Sample; sample(path) constructs Sample from dynamically loaded values, and core/emitter/instances.warp refuses the node-typed field value. The sound API and typed fields must not be weakened to hide this.\n\nReleased 2026-10-27 by codex: done: reproduced use sound failure and located typed-field refusal; left: core support for dynamically typed Sample constructor fields, then verify si_amount and sound tests; branch: sound-import-failure\n\nFixed in [2a6ae953a1](https://github.com/pannous/warp/commit/2a6ae953a17a9f910287a7d0b98ebcea1dab4e65): test: function-typed overloads, typed list fields, libm sin/cos, use sound's notes",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "indented-body-undefined": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDtIy8",
+  "title": "functions with an indented body not defined",
+  "updated": "2026-10-27T07:42:04Z",
+  "key": "indented-body-undefined",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-27T07:42:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaHKuUw",
+   "title": "functions with an indented body not defined",
+   "body": "Original title: Sample gaps (3): functions with an indented body (`def f(n):` / `def f(n)` + tab block) not defined\n\n- samples/golf/collatz.warp: outside the core: the call stopping_time(…) at samples/golf/collatz.warp:2:19 (no owner)\")\n- samples/golf/look-and-say.warp: outside the core: the call say(…) at samples/golf/look-and-say.warp:2:9 (no owner)\")\n- samples/golf/rot13.warp: outside the core: the call rotated(…) at samples/golf/rot13.warp:3:13 (no owner)\")\n\nFound by the sample sweep 2026-10-26 (notes/sample_status.md, data/sample_gaps/results.txt).\n\nAdded by warp-sample-gaps with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283976495\n\nFixed in [e0cce9cfa2](https://github.com/pannous/warp/commit/e0cce9cfa237384748febd5150443d164c0f08d8): feature(minor): `def f(x):` and `def f(x)` with the lines indented below are definitions (Python's form, 4 code.golf samples) (card indented-body-undefined)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "sample-gaps-web": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDtMmg",
+  "title": "Sample gaps: web/html: tag names div, form, html…",
+  "updated": "2026-10-27T13:43:19Z",
+  "key": "sample-gaps-web",
+  "agent": "warp-samples",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T12:39:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T13:43:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaHPLTg",
+   "title": "Sample gaps: web/html: tag names div, form, html…",
+   "body": "Original title: Sample gaps (14): web/html: tag names div, form, html unknown (`an instance of div, a class not declared here`), html_dsl, keyframes, fetch\n\n- samples/web/component_binding.warp: outside the core: the unknown name div at samples/web/component_binding.warp:8:14 (no owner)\")\n- samples/web/component_totals.warp: outside the core: the unknown name div at samples/web/component_totals.warp:10:10 (no owner)\")\n- samples/web/computed_tags.warp: outside the core: the unknown name div at samples/web/computed_tags.warp:5:21 (no owner)\")\n- samples/web/form_submit.warp: outside the core: an instance of div, a class not declared here at samples/web/form_submit.warp:6:6 (no owner)\")\n- samples/web/html.warp: outside the core: an instance of html, a class not declared here at samples/web/html.warp:2:7 (no owner)\")\n- samples/web/html_dsl.warp: outside the core: the unknown name html at samples/web/html_dsl.warp:7:1 (no owner)\")\n- samples/web/keyed_counters.warp: outside the core: the unknown name div at samples/web/keyed_counters.warp:10:10 (no owner)\")\n- samples/web/keyframes.warp: outside the core: the operator : on text and node at samples/web/keyframes.warp:4:124 (no owner)\")\n- samples/web/leaving_list.warp: outside the core: an instance of div, a class not declared here at samples/web/leaving_list.warp:7:10 (no owner)\")\n- samples/web/live_region.warp: outside the core: the unknown name fetch at samples/web/live_region.warp:4:11 (no owner)\")\n- samples/web/page_custom_event.warp: outside the core: an instance of div, a class not declared here at samples/web/page_custom_event.warp:7:10 (no owner)\")\n- samples/web/page_elements.warp: outside the core: an instance of div, a class not declared here at samples/web/page_elements.warp:6:9 (no owner)\")\n- samples/web/select_binding.warp: outside the core: an instance of div, a class not declared here at samples/web/select_binding.warp:6:9 (no owner)\")\n- samples/web/typed_form.warp: outside the core: an instance of form, a class not declared here at samples/web/typed_form.warp:8:9 (no owner)\")\n\nFound by the sample sweep 2026-10-26 (notes/sample_status.md, data/sample_gaps/results.txt).\n\nAdded by warp-sample-gaps with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283980392\n\n2026-10-27 warp-samples: the shape is decided (interviewer): typed `data` parameters (the sibling of `block`, the argument quoted with data-names splicing, decisions data-parameter/data-names/markup-elements-functions). Plan sent to warp-interviewer for OK: core/lambdas.warp wrapper table + emitter quotes.warp spliced quote (~50 lines). Native samples it covers: html, html_dsl, computed_tags, select_binding, typed_form, component_binding; the rest also need handlers (on click/submit).\n\nFixed in [c4ce3b42b2](https://github.com/pannous/warp/commit/c4ce3b42b27fe1699e2af3c545c17b834a334bd5): merge origin/main into sample-gaps-web: data blocks and data parameters (core/data_blocks.warp pass after definitions, emitter/quotes.warp spliced quote, lib/markup.warp pairs); smoke + self-check + gate tier 1; test/web+types+lists+functions+node 16 fewer failures, none new",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "multiline-enum-parse": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDvbnk",
+  "title": "multi-line enum followed by a statement gives…",
+  "updated": "2026-10-27T06:36:39Z",
+  "key": "multiline-enum-parse",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T06:30:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T06:36:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaJlCVg",
+   "title": "multi-line enum followed by a statement gives…",
+   "body": "Original title: a multi-line enum followed by a statement on the next line gives nothing: 'enum Level {\\n Error\\n Warning\\n}\\nLevel.Warning' prints nothing (rc 0), with '}; Level.Warning' it works\n\nAdded by warp-core-types-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284126841\n\nthe program runs (print works); only its value is not shown\n\nnot multi-line: any program holding the type value Error shows no value: 'enum L { Error }; 7', 'x = Error; 7', '[Error, 7]' print nothing (rc 0), 'enum L { Fail }; 7' shows 7, print(Error) shows 'class Error'; lowered program is right, so likely the harness's read-back of a type value named Error (src/, Rust) — interviewer\n\nReleased 2026-10-27 by warp-core-types-emitter: found: not multi-line, a type value named Error hides the program's value; likely harness (Rust) — needs interviewer\n\nFixed in [825b58af5a](https://github.com/pannous/warp/commit/825b58af5a59b0ba22aa698c6ec16c563f3f6fed): multiline-enum-parse: a program naming Error shows its value again",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "enum-case": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDveEg",
+  "title": "enum case with a number raw value",
+  "updated": "2026-10-27T06:52:49Z",
+  "key": "enum-case",
+  "agent": "warp-core-types-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T06:13:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T06:40:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaJn5KQ",
+   "title": "enum case with a number raw value",
+   "body": "Original title: enum-raw-numbers: an enum case with a number as raw value, `enum Coin { Penny = 1, Dime = 10 }`, `Coin.Dime as int` is 10 (decision enum-raw-values; text raw values landed with enum-spelled-cases)\n\nAdded by warp-core-types-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284129352\n\nFixed in [c05f726a37](https://github.com/pannous/warp/commit/c05f726a3767b3145222b17c1a50e29559947bfd): merge origin/main into core-types-emitter: enum cases with numbers\n\nlanded as 482f95a13d",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYU62WQ",
+    "title": "WARP_SELF_HOSTED=1 'enum Op { Colon, Assign };…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "prefix-operator-dispatch": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDwtuI",
+  "title": "prefix operator ∆ calls operator_∆ with 2…",
+  "updated": "2026-10-27T06:29:08Z",
+  "key": "prefix-operator-dispatch",
+  "agent": "warp-core-types-parser",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T05:40:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T06:29:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaKzuGw",
+   "title": "prefix operator ∆ calls operator_∆ with 2…",
+   "body": "Original title: print-prefix-operator: 'prefix operator ∆ := it * 2; print ∆ 5' calls operator_∆ with 2 arguments (outside the core … no owner); 'x = ∆ 5' works\n\nAdded by warp-core-types-parser with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284210914\n\nFixed in [1c39cb7e88](https://github.com/pannous/warp/commit/1c39cb7e88699e7590593b44b1e94a409a3dcddd): merge origin/main into function-literal: a declared operator's glyph is no free symbol (print ∆ 5); a pattern clause's literal parameter names nothing (fib(0) := 0 works)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "rewrites-typed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDxr1w",
+  "title": "rewrites.warp typed: its 111 'any' parameters get…",
+  "updated": "2026-10-27T04:53:30Z",
+  "key": "rewrites-typed",
+  "agent": "warp-core-types-parser",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T02:58:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T04:53:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaLrnUg",
+   "title": "rewrites.warp typed: its 111 'any' parameters get…",
+   "body": "Original title: rewrites.warp typed: its 111 'any' parameters get real types (Node, rule classes, enums) (typed-signatures, user: fewer anys)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284274524\n\nFixed in [636fd3c681](https://github.com/pannous/warp/commit/636fd3c6818726c6eb2ed827dba1485d299d270c): merge origin/main into rewrites-typed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "core/*.warp gets types and enums instead of codes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "function-literal": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDxtDc",
+  "title": "function with literal clause traps on f(0)",
+  "updated": "2026-10-27T06:29:13Z",
+  "key": "function-literal",
+  "agent": "warp-core-types-parser",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T05:40:45Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T06:29:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaLsysg",
+   "title": "function with literal clause traps on f(0)",
+   "body": "Original title: pattern-clause-trap: a function with a literal clause traps: 'f(0) := 1; f(n) := 2; f(5)' and 'f(0) := 1; f(5)' give wasm unreachable (warp pure, main 6e02fceaf8); 'f(n) := 2; f(5)' gives 2. Already on main 6cd34f8d12, before clauses.warp got its Clause class\n\nAdded by warp-core-types-parser with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284275767\n\nFixed in [1c39cb7e88](https://github.com/pannous/warp/commit/1c39cb7e88699e7590593b44b1e94a409a3dcddd): merge origin/main into function-literal: a declared operator's glyph is no free symbol (print ∆ 5); a pattern clause's literal parameter names nothing (fib(0) := 0 works)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "instance-field-order": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDx8Oc",
+  "title": "a class instance's fields in declared order",
+  "updated": "2026-10-27T04:29:20Z",
+  "key": "instance-field-order",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T03:22:49Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T04:29:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaL5WfQ",
+   "title": "a class instance's fields in declared order",
+   "body": "Original title: class-field-slots: a class instance's fields in declared order, a field read by its place (slot_field, checked by name, map_get otherwise): Parser field reads were half of a rebuild's parse\n\nAdded by warp-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284291303\n\nlanded 4175e6e6fd (interviewer OK): instances hold fields in declared order; a read of a field every declaring class places alike takes slot_field (checked by name, map_get otherwise, a declared instance missing its place warns). compiler.warp's stage 172 s -> 146 s; no miss warned in the refresh. Next: use the receiver's declared class when known, so fields whose names clash across classes (code, at, n) take the path too.\n\nstep 2 landed: a parameter declared as a class reads at that class's places (p.code, p.at, p.n): stage 165 s -> 153 s, no miss warned. Seed e01f0d45 carries step 1; the next refresh carries step 2.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "declared-class": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDx8u8",
+  "title": "declared class becomes its own wasm GC struct type",
+  "updated": "2026-10-27T13:01:53Z",
+  "key": "declared-class",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T05:50:08Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T13:01:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaL54Rw",
+   "title": "declared class becomes its own wasm GC struct type",
+   "body": "Original title: class-structs: a declared class becomes its own wasm GC struct type (fields as struct.get), and the map-entry layout of class instances goes away (warp-interviewer 2026-10-27, after instance-field-order)\n\nAdded by warp-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284291823\n\nFixed in [0f41795caf](https://github.com/pannous/warp/commit/0f41795cafb0a6f2f2643bb6b353bcd022101dc8): declared-class stage 2: merge origin/main",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "rebuild-writes-main": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDym8Q",
+  "title": "warp rebuild pure writes the installed main…",
+  "updated": "2026-10-27T04:44:00Z",
+  "key": "rebuild-writes-main",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T04:37:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T04:44:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaMjlag",
+   "title": "warp rebuild pure writes the installed main…",
+   "body": "Original title: WARP_LIB=<worktree>/lib warp rebuild pure writes the installed main compiler (main-builds/<hash>/warp.wasm) instead of <worktree>/lib/warp.wasm: the rebuild target must follow WARP_LIB (compiler-lookup)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284335044\n\nFixed in [4336bbb93f](https://github.com/pannous/warp/commit/4336bbb93faa45a879061bfe0e2092fe47cf95e5): fix: with WARP_LIB a rebuild writes into that lib/, never beside the binary: build_path took the binary's folder when the warp.wasm there was missing, so a worktree's rebuild replaced the installed compiler (card rebuild-writes-main)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "core/*.warp gets types and enums instead of codes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "recursive-class-return": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDyqjI",
+  "title": "compiler code returning a class from a recursive…",
+  "updated": "2026-10-27T06:09:41Z",
+  "key": "recursive-class-return",
+  "agent": "warp-core-types-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T05:21:38Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T06:09:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaMm84w",
+   "title": "compiler code returning a class from a recursive…",
+   "body": "Original title: optional-class-field: compiler code returning a class? from a recursive function (rewrites.warp split_at_where as WhereCut?, 'return if left == ø then ø else WhereCut{template: left.template, …}' and 'if inner == ø { … return … }; inner.conditions') fails warp rebuild pure: 'the field conditions of a ? at core/compiler.warp:1:14'; the same forms work in a program. split_at_where stays a pair (card rewrites-typed)\n\nAdded by warp-core-types-parser with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284338738\n\ncommit 636fd3c681 names this card optional-class-field\n\nFixed in [97e1e605ef](https://github.com/pannous/warp/commit/97e1e605efd809f6f2533544af8b644c35f832fb): fix: a field of a recursive call's result, its kind still pending at the first reading, is read as the node it may be (`inner = cut(…); inner.n`), as an element is (card recursive-class-return)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "core/*.warp gets types and enums instead of codes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "self-uses-installed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDytFc",
+  "title": "warp rebuild self compiles with the installed…",
+  "updated": "2026-10-27T05:08:38Z",
+  "key": "self-uses-installed",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T04:49:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T05:08:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaMpbrg",
+   "title": "warp rebuild self compiles with the installed…",
+   "body": "Original title: promote-self / warp rebuild self compiles with the installed main-builds/<hash>/warp.wasm instead of the tree's lib/warp.wasm, so a branch needing a newer compiler fails its self test (workaround WARP_SEED=<tree>/lib/warp.wasm)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284341335\n\nfixed by 4336bbb93f (rebuild-writes-main): the reported case ran harness 150126a00, whose build_path could take the binary's folder; with 4336bbb93 installed, WARP_LIB=<tree>/lib warp rebuild self says '<tree>/lib/warp.wasm compiles compiler.warp once more … promoted to <tree>/lib/warp-self.wasm' (checked twice, also from an empty lib/ self). One warm failure seen once on a first promotion did not recur; reopen with its output if it does.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "core/*.warp gets types and enums instead of codes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "core-typed-rest": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDywhU",
+  "title": "fewer anys in the remaining core files",
+  "updated": "2026-10-27T05:40:18Z",
+  "key": "core-typed-rest",
+  "agent": "warp-core-types-parser",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T04:54:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T05:40:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaMs92Q",
+   "title": "fewer anys in the remaining core files",
+   "body": "Original title: fewer anys in the remaining core files outside emitter/runtime/analyzer: walk, serializer, node_matches, node_cases, plain_enums, source_checks, arity_overloads, definitions, index_positions, property_accessors, lexer leftovers (core total 933 -> 395 so far)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284344853\n\nFixed in [ce1bd26b34](https://github.com/pannous/warp/commit/ce1bd26b341e1becda9bc7bf5e4ee8ff37d430b9): merge origin/main into core-typed-rest: seven pass files, walk and serializer typed; property_accessors with Property and PropertyTable classes; gate probe properties",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "core/*.warp gets types and enums instead of codes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "map-class": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDy65A",
+  "title": "a map a class field defaults to is lost through a…",
+  "updated": "2026-10-27T06:20:20Z",
+  "key": "map-class",
+  "agent": "warp-core-types-parser",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T05:40:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T06:20:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaM4Hyw",
+   "title": "a map a class field defaults to is lost through a…",
+   "body": "Original title: class-default-map-alias: a map a class field defaults to is lost through a local: 'class C { n: int; m: map = {} }; b = C{n: 2}; g = b.m; g[\"z\"] = 2; b.m.has(\"z\")' is no (yes with m given explicitly; b.m[\"z\"] = 2 works)\n\nAdded by warp-core-types-parser with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284355472\n\nFixed in [0f4cc89d98](https://github.com/pannous/warp/commit/0f4cc89d986efb8b34b5a143670c9df339319c10): merge origin/main into map-class: a class field's empty-map default holds a map, gate probe class_default_map",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "text-field": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDy_4Y",
+  "title": "a text field read as the program's value fails",
+  "updated": "2026-10-27T05:59:33Z",
+  "key": "text-field",
+  "agent": "warp-core-types-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T05:21:02Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T05:59:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaM9y3g",
+   "title": "a text field read as the program's value fails",
+   "body": "Original title: a text field read as the program's value fails: 'class TC { kind: text }; t = TC(\"int\"); t.kind' gives Error(\"outside the core: the import fd_write, not declared\") (print(t.kind) works) — the emitter shows a text result without having declared fd_write\n\nAdded by warp-core-types-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284360582\n\nFixed in [04754b2629](https://github.com/pannous/warp/commit/04754b2629ca5f2281e26423d9e70628cb844266): merge origin/main into core-types-emitter: class field reads as a program's value work again",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "rewrites-returns": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDzfwM",
+  "title": "rewrites.warp split_at_where returns WhereCut?",
+  "updated": "2026-10-27T07:43:40Z",
+  "key": "rewrites-returns",
+  "agent": "warp-text-field",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T06:53:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T07:43:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaNe0mQ",
+   "title": "rewrites.warp split_at_where returns WhereCut?",
+   "body": "Original title: wherecut: rewrites.warp split_at_where returns WhereCut? (class) instead of a pair, once a seed carries 97e1e605ef (recursive-class-return fix)\n\nAdded by warp-core-types-parser with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284393219\n\nFixed in [5563821c63](https://github.com/pannous/warp/commit/5563821c63e026735025d13bb3f07d92ac39ddf8): merge origin/main into core-types-emitter: split_at_where gives a WhereCut",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXKGxpg",
+    "title": "cleanup roadmap, week 42"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "pattern-clause-refusal": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDzmbs",
+  "title": "pattern clauses with list or data patterns refuses",
+  "updated": "2026-10-27T07:33:38Z",
+  "key": "pattern-clause-refusal",
+  "agent": "warp-text-field",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T06:53:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T07:33:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaNlOOQ",
+   "title": "pattern clauses with list or data patterns refuses",
+   "body": "Original title: clause-list-patterns: pattern clauses with list or data patterns: 'len([]) := 0; len([h, t...]) := 1 + len(t); len([4, 5, 6])' refuses 'a test of the type \"list\"'; 'simplify(data($a * 1)) := a; simplify(n) := n; simplify(7)' calls the unknown pattern·clause·simplify (test/functions/test_pattern_clauses)\n\nAdded by warp-core-types-parser with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284400059\n\nFixed in [519e1313a6](https://github.com/pannous/warp/commit/519e1313a661dca78e694cdd1d390f92dca6d930): merge origin/main into core-types-emitter: pattern clauses take lists and code apart",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "class-position-index": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD0QX8",
+  "title": "class may define its own position or index…",
+  "updated": "2026-10-28T00:01:36Z",
+  "key": "class-position-index",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T22:45:42Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T00:01:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaON-Lw",
+   "title": "class may define its own position or index…",
+   "body": "Original title: position-index-pair: a class may define its own position (#) or index ([]) function; defining one derives the other (p#1 == p[0]); default for classes: declared field order (decision instance-position)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284443007\n\nReleased 2026-10-28 by warp-class-method: agent gone (warp-class-method); branch: none\n\nFixed in [45de9529de](https://github.com/pannous/warp/commit/45de9529def0fb07fa6864a8e4cd0f61b10487b3): merge missing-pure: wasm memory instructions as function bodies (f64/i64 load/store, memory.size/grow); a class's own positions (card class-position-index): b#p its position(p), b[i] its index(i), either deriving the other, setters position(p, v)/index(i, v), #b its count(); lib/sound.warp: class samples in linear memory, play(fill, d) of a block filler pure, sound uses units and reals, F#4 by PitchClass position; tests test_wasm_memory_bodies, test_class_positions, test_sound_blocks; smoke + self-check + gate tier 1 green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "p1-default-position": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD0Q8U",
+  "title": "`p#1` gives first field as default position…",
+  "updated": "2026-10-27T08:02:51Z",
+  "key": "p1-default-position",
+  "agent": "warp-text-field",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T07:50:35Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T08:02:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaOOiEw",
+   "title": "`p#1` gives first field as default position…",
+   "body": "Original title: class-position-quickfix: `p#1` gives a class instance's first field (user 2026-10-27), as the default position function of classes so an override (class-position-index, Later) needs no rewrite\n\nAdded by warp-text-field with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284443589\n\nFixed in [dd357b186e](https://github.com/pannous/warp/commit/dd357b186efcd80811ff778f44df10bfe409b34a): merge origin/main into core-types-emitter: class instances read by position",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "enum-cases": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD0TsQ",
+  "title": "enum cases compare and index as small ints",
+  "updated": "2026-10-27T08:32:45Z",
+  "key": "enum-cases",
+  "agent": "warp-text-field",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T08:03:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T08:32:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaORYdg",
+   "title": "enum cases compare and index as small ints",
+   "body": "Original title: enum-fast-cases: enum cases compare and index as small ints, enum-keyed maps/tables fast, no Op·is/ValueKind·is calls in hot paths (user 2026-10-27, decision D: a case is its own value; needed for the emitter's ValueKind kinds and declared-class stage 3)\n\nAdded by warp-text-field with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284446404\n\nFixed in [829987c35f](https://github.com/pannous/warp/commit/829987c35fe4495e48745e3e0346da9cb729c4a2): merge origin/main into core-types-emitter: enum cases made once, compared by identity",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "class-position-quickfix": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD0T1A",
+  "title": "class instances answer p#1 by field position",
+  "updated": "2026-10-28T02:58:23Z",
+  "key": "class-position-quickfix",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T07:23:04Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T02:58:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaORhSg",
+   "title": "class instances answer p#1 by field position",
+   "body": "Original title: class instances answer p#1 by field position (user 10:00: quick fix; the position/index pair later in class-position-index); lets TypedCode replace [kind, code] pairs file by file\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284446544\n\nReleased 2026-10-27 by warp-text-field: agent gone (warp-text-field); branch: none\n\nFixed in [da0255ecb9](https://github.com/pannous/warp/commit/da0255ecb9019c56c0a95cf58bfb6ac2dfa2e84b): feature(minor): a class instance reads its fields by position, `P(2, 3)#1` is 2, through instance_position, the default position function of classes (user 2026-10-27, card p1-default-position)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "core/*.warp gets types and enums instead of codes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "enum-case-speed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD0T-U",
+  "title": "enum compare and map-key speed in the language",
+  "updated": "2026-10-28T02:57:53Z",
+  "key": "enum-case-speed",
+  "agent": "warp-text-field",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-28T02:43:36Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-28T02:57:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaORrSg",
+   "title": "enum compare and map-key speed in the language",
+   "body": "Original title: enum compare and map-key speed in the language (user 10:00, kinds-as-cases D): comparing or keying by a spelled enum case as fast as by an int, so the emitter's kind tables and comparisons don't slow down\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284446693\n\nReleased 2026-10-27 by warp-text-field: agent gone (warp-text-field); branch: none\n\nFixed in [e99905ef40](https://github.com/pannous/warp/commit/e99905ef40d91a0c1a1218862c664ae7ab44ad29): enum-case-speed: merge origin/main: k == Shade.Green compares with the case itself (runtime case_equal), 20M compares 0.67 s → 0.49 s; a user enum named Kind no longer captures the runtime's own Kind.Int (it trapped show, silently wrong before); map keys by case were already near int speed (1.33 s vs 1.13 s for 3M); test/types/test_enum_case_equality",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "core/*.warp gets types and enums instead of codes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "whole-table": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD1KMY",
+  "title": "the whole system_value_kinds table and its…",
+  "updated": "2026-10-27T09:23:20Z",
+  "key": "whole-table",
+  "agent": "warp-text-field",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T08:33:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T09:23:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaPENKQ",
+   "title": "the whole system_value_kinds table and its…",
+   "body": "Original title: system-values-out-of-emitter: the whole system_value_kinds table (battery, mouse_x, window_width, key_pressed…) and its host-name map leave core/emitter.warp; host values are declared in lib (user: 'these don't belong into the emitter at all')\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284502214\n\nFixed in [45ad0b39a4](https://github.com/pannous/warp/commit/45ad0b39a4d006570248df587c52feb776c76cec): merge origin/main into core-types-emitter: system values declared in the prelude, not the emitter",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "case-enum-carry": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD1O5w",
+  "title": "a case knows its enum: carry the enum through…",
+  "updated": "2026-10-27T11:08:47Z",
+  "key": "case-enum-carry",
+  "agent": "warp-text-field",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T10:36:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T11:08:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaPI_Ug",
+   "title": "a case knows its enum: carry the enum through…",
+   "body": "Original title: enum-identity-per-enum: a case knows its enum: carry the enum through lowering instead of dropping Coin.Dime to a bare Dime early (lib/sugar/enums.warp), each case made once per enum, so cases of different enums never equal (Level.Error == ValueKind.Error is no; user) and plain enums compare by identity too\n\nAdded by warp-text-field with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284507036\n\nFixed in [c30582a179](https://github.com/pannous/warp/commit/c30582a179b2ea39eb23c9acb1e28e50695a1ba8): merge origin/main into case-enum-carry: a case keeps its enum",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYU62WQ",
+    "title": "WARP_SELF_HOSTED=1 'enum Op { Colon, Assign };…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "prelude-definition-reachability": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD1tgw",
+  "title": "bare prelude definition is not reached by a…",
+  "updated": "2026-10-27T10:30:49Z",
+  "key": "prelude-definition-reachability",
+  "agent": "warp-text-field",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T10:25:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T10:30:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaPmtyQ",
+   "title": "bare prelude definition is not reached by a…",
+   "body": "Original title: a bare prelude definition `online := system_value(\"online\") != 0` is not reached by a program naming online ('unknown name online'); `online() := …` is (prelude_words reaches only definitions with a head)\n\nAdded by warp-text-field with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284538380\n\nFixed in [1ce820689d](https://github.com/pannous/warp/commit/1ce820689d587f314ca7f04c2152b059a9763a67): fix: a value a module defines and the program reaches holds before the program reads it: reached value definitions go in front, functions where the module wants them (`operator_laws` of the prelude was an unknown name; card prelude-definition-reachability)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "expected-type-names": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD1t6g",
+  "title": "names from the expected type: argument for a…",
+  "updated": "2026-10-27T22:07:53Z",
+  "key": "expected-type-names",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T09:23:26Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-27T22:07:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaPnDNQ",
+   "title": "names from the expected type: argument for a…",
+   "body": "Original title: names from the expected type: an argument for a parameter typed T also finds T's values by name (sleep(3ms) without use units finds Time's ms; paint(Red) finds Color.Red); a signature naming T loads T's module on demand; a local of the same name is used if it fits T (warning: shadows the unit), else T's value wins (warning names the local) (user 2026-10-27)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284538792\n\nUser 2026-10-27: `on escape {}` should work too: on(key: Key, handler: block) makes Key's values findable, so escape reads as Key.escape. With overloads of on (Key, Frame, Click …), a free name picks the overload whose parameter type has that value; two types both having it is an ambiguity error naming both.\n\nlanded be6cb0990a: enum cases and program properties; left: a signature naming a T no file declares loads T's std module (units, after Codex's unit-literals declares Time.ms), and the 'a local that doesn't fit loses' half (needs the local's kind)\n\nlanded 8c003adaa6: a local holding no T loses to T's value; left: T's std module on demand (units)\n\npart 1 landed 0f11fe4fa1; phrase calls (sleep 50ms) WIP on branch emitter-kinds, not built; part 2 (fix-it use units) open. Handover notes/handover/core-types-emitter.md\n\nReleased 2026-10-27 by warp-text-field: agent gone (warp-text-field); branch: none\n\nFixed in [8786b8de2c](https://github.com/pannous/warp/commit/8786b8de2c10b454c16ce695a70f887a67e421fc): feature(minor): expected-type-names part 2: an unknown name a bundled module defines says which: x = 3ms gives \"the unknown name ms: `use units` defines it\"\n\nFixed in [041a4b87a1](https://github.com/pannous/warp/commit/041a4b87a129788337be314fb87d1225d32fcce3): chore: handover core-types-emitter consumed: its WIP landed in fba4e330cd and 8786b8de2c",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "core/*.warp gets types and enums instead of codes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "startup-time": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD1yFE",
+  "title": "warp 3+3 takes 0.45-0.65 s to run",
+  "updated": "2026-10-27T10:04:13Z",
+  "key": "startup-time",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T09:12:25Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T10:04:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaPqhFA",
+   "title": "warp 3+3 takes 0.45-0.65 s to run",
+   "body": "Original title: warp 3+3 takes 0.45-0.65 s: a time profile shows ~40% in file-system calls (open, getattrlist, stat, openat, getdirentries) and ~140 ms in one Rust function, before and around the compile: the harness hashes the compiler bytes (sha256 of 1.9 MB, more than once per run), reads and hashes warp-seed.wasm for kept_scope on every run, checks the shipped .cwasm (23 MB) and opens the kept-values cache file by file. Goal: under 0.15 s for warp 3+3 (user 2026-10-27)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284543057\n\nFixed in [e4c33f7337](https://github.com/pannous/warp/commit/e4c33f7337e7d258952f36764d1935fc58899c2f): startup-time: merge origin/main",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "shared-test-slots": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD2EwA",
+  "title": "warp test runs share the Mac: each run takes…",
+  "updated": "2026-10-27T11:37:53Z",
+  "key": "shared-test-slots",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T11:29:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T11:37:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaP7Ajw",
+   "title": "warp test runs share the Mac: each run takes…",
+   "body": "Original title: warp test runs share the Mac: each run takes cores/2 cases at once (pure_tests.rs), so three sessions' runs plus a rebuild and the gate drove the load to 82 on 10 cores (10:29). One machine-wide pool of case slots (slot files in a shared folder) that every warp test, gate and sweep takes from, so parallel sessions queue instead of piling up\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284562176\n\nFixed in [8d9693c95f](https://github.com/pannous/warp/commit/8d9693c95fa8732e1f6547f47e64078e2d0b6254): feature(minor): every warp test case takes a slot of one machine-wide pool (lock files in ~/.cache/warp/test-slots, as many as cores, WARP_TEST_SLOTS): parallel runs queue instead of piling up; a lone run uses every slot (card shared-test-slots)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "kept-value-key": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD2m9g",
+  "title": "a kept value's key is the compiler's digest plus…",
+  "updated": "2026-10-27T11:56:19Z",
+  "key": "kept-value-key",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T11:38:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T11:56:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaQbHjw",
+   "title": "a kept value's key is the compiler's digest plus…",
+   "body": "Original title: kept-keys-by-compiler: a kept value's key is the compiler's digest plus the content its name already carries (source texts), or the makers' use closure for os.keep_of; no hash of lib/ at all, so the library-digests sidecar of startup-time goes. Check first that no kept value keyed by a path alone (RUNTIME_WORDS) depends on a lib/ file read at run time\n\nAdded by warp-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284597208\n\nFixed in [7cfc43065f](https://github.com/pannous/warp/commit/7cfc43065f478eab7fc49dfd58f5abc238778131): kept-value-key: merge origin/main",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "missing-pure": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD3i0k",
+  "title": "linear_new is missing pure: play(tone, d) refuses",
+  "updated": "2026-10-28T00:01:29Z",
+  "key": "missing-pure",
+  "agent": "warp-class-method",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T22:19:34Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-28T00:01:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaRTGpg",
+   "title": "linear_new is missing pure: play(tone, d) refuses",
+   "body": "Original title: linear_new (an emitter word of Rust's) is missing on pure: lib/sound.warp's play(fill: (samples, float) -> any, …) block filler, so play(tone, d) with a tone known only at run time refuses (run-time dispatch compiles that variant)\n\nAdded by warp-samples with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284658505\n\nFixed in [45de9529de](https://github.com/pannous/warp/commit/45de9529def0fb07fa6864a8e4cd0f61b10487b3): merge missing-pure: wasm memory instructions as function bodies (f64/i64 load/store, memory.size/grow); a class's own positions (card class-position-index): b#p its position(p), b[i] its index(i), either deriving the other, setters position(p, v)/index(i, v), #b its count(); lib/sound.warp: class samples in linear memory, play(fill, d) of a block filler pure, sound uses units and reals, F#4 by PitchClass position; tests test_wasm_memory_bodies, test_class_positions, test_sound_blocks; smoke + self-check + gate tier 1 green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "atomic-install": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD3qO8",
+  "title": "after-push links ~/dev/bin/warp to a new harness…",
+  "updated": "2026-10-27T11:18:00Z",
+  "key": "atomic-install",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T11:14:08Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T11:18:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaRbEjA",
+   "title": "after-push links ~/dev/bin/warp to a new harness…",
+   "body": "Original title: after-push links ~/dev/bin/warp to a new harness before its compilers exist: at 12:11 the link pointed at main-builds/d98945e97/ holding only the binary, so every warp outside a worktree failed ('no warp.wasm') for the minutes the compiler rebuild took. Build or copy warp.wasm/warp-self.wasm (+ .cwasm) into the new folder first, then switch the link in one rename\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284666095\n\nFixed in [bb35b292b9](https://github.com/pannous/warp/commit/bb35b292b95aba977be955f116ecbff536917266): fix: after-push installs a new harness atomically: its compilers, machine code and kept values copied into its folder first, then ~/dev/bin/warp switched by one rename; the new binary's warp.wasm built through rebuild.sh, stamped, so it is not built twice (card atomic-install)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "class-operator-overloads": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD5A-4",
+  "title": "class operator overloads: operator works on…",
+  "updated": "2026-10-27T13:01:48Z",
+  "key": "class-operator-overloads",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T12:44:12Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T13:01:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaStYSA",
+   "title": "class operator overloads: operator works on…",
+   "body": "Original title: class operator overloads: an operator declared for a class works with the class on either side and with a number (5 * km, Quantity + Quantity, ==), in core; unblocks units-as-values (Quantity) and pi as lib's exact Real (user decision 2026-10-27)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284754926\n\nFixed in [0f41795caf](https://github.com/pannous/warp/commit/0f41795cafb0a6f2f2643bb6b353bcd022101dc8): declared-class stage 2: merge origin/main",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "core/*.warp gets types and enums instead of codes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "method-name-clash": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD5BCI",
+  "title": "class method named like a lib function or sugar…",
+  "updated": "2026-10-28T02:15:35Z",
+  "key": "method-name-clash",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T22:36:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-28T02:15:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaStbaQ",
+   "title": "class method named like a lib function or sugar…",
+   "body": "Original title: class-method-name-clash: a class method named like a lib module's function (tally of lib/list.warp) or a sugar method word (add: $xs.add($v) => $xs += [$v]) collides: class_methods.warp routes only typed library words and program functions, so c.add(3) becomes c += [3] and the lifted tally(self, x) meets list.warp's tally(xs) (test_class_method_changes.warp:23)\n\nAdded by warp-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284754978\n\nparked: branch method-name-clash df85219c36, notes/handover/method-name-clash.md on the branch; the fallback must meet the sugar rules, bigger than a fixer card\n\nReleased 2026-10-27 by warp-fixer: done: ';'-joined fields split (branch); left: routed call fallback vs sugar rules (handover on branch); branch: method-name-clash\n\nSupervisor plan: route by static type. Receiver statically of class C -> m·method(x) directly, no dispatcher; statically not C (list, int, V…) -> the call stays as written so the sugar sees it; only a receiver of unknown type (any) gets the runtime dispatcher, whose fallback is the written method form on self: any, which the sugar still rewrites. No dead branch is compiled against a static type. Branch method-name-clash df85219c36 + notes/handover/method-name-clash.md. Core OK pending via interviewer.\n\nFixed in [7a8d242418](https://github.com/pannous/warp/commit/7a8d24241858b33cf347111bc0bf4c0a17956793): method-name-clash: merge origin/main: routed method calls go by the receiver's static type (decision method-routing-by-type): a value statically no instance keeps its call as written (names.add(x) beside a class's add(o)), an instance of a class calls its method directly, others the dispatcher; dispatcher fallbacks no definition takes are dropped (tally(xs) beside tally(x)); ';'-joined fields split; xs.max()/xs.min() sugar",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "key-op-case": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD5VFw",
+  "title": "Key holds its operator as the Op case",
+  "updated": "2026-10-27T15:30:18Z",
+  "key": "key-op-case",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T13:03:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T15:27:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaS_7aA",
+   "title": "Key holds its operator as the Op case",
+   "body": "Original title: a Key holds its operator as the Op case, not its spelling: key_operator turns the spelling into the case at every read (10% self time of a rebuild); parser and passes build Keys with Op cases (rebuild speed, unblocked by kinds-as-cases D and fast enum identity)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284775516\n\nFixed in [d89c3bb18e](https://github.com/pannous/warp/commit/d89c3bb18efc9b737fa239ca3bb3e5d806aff580): key-op-case: merge origin/main\n\nFixed in [11fda63344](https://github.com/pannous/warp/commit/11fda63344d4e8dcbb5efbeaa792d3c63d18dfe5): key-op-case: merge origin/main (unit literals, scripts-rebuild)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "enum-case-param": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD5wi8",
+  "title": "a spelled enum case in a typed parameter gives…",
+  "updated": "2026-10-27T21:56:25Z",
+  "key": "enum-case-param",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T17:00:04Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-27T21:56:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaTZubw",
+   "title": "a spelled enum case in a typed parameter gives…",
+   "body": "Original title: spelled-case-as-text: a spelled enum case held in a typed parameter or result gives its name, not its spelling, under as text: enum K { List = \"list\" }; f(k: K): K := k; f(K.List) as text gives \"List\" (K.List as text gives \"list\"); kind_spelling in analyzer.warp prints refusals as List\n\nAdded by warp-text-field with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284803631\n\nWIP on branch emitter-kinds (0e840d1e32): plain_enums enum_results lets type_of/held_spelled read a call's declared enum; built + gate green, self test and push left. Handover notes/handover/core-types-emitter.md\n\nReleased 2026-10-27 by warp-text-field: agent gone (warp-text-field); branch: none\n\nFixed in [fba4e330cd](https://github.com/pannous/warp/commit/fba4e330cda04cc231ace4c55f990cc98bff0cf7): merge origin/main into emitter-kinds: a call of a function giving a spelled enum's case shows and compares by its spelling (f(Kind.List) as text is \"list\", g() == \"b\"; card enum-case-param); sleep 50ms as a phrase uses units like sleep(50ms) (expected-type-names)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "core/*.warp gets types and enums instead of codes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "runtime-global-shadowing": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD6T9o",
+  "title": "runtime global hides a program's global of the…",
+  "updated": "2026-10-27T22:54:22Z",
+  "key": "runtime-global-shadowing",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T22:09:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T22:54:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaT7YLA",
+   "title": "runtime global hides a program's global of the…",
+   "body": "Original title: runtime-global-shadows: a runtime global (global x = [] at the top of a core/runtime file) hides a program's global of the same name: the program's reads become 'the unknown name x' (emitter is_global keys runtime_globals by name only); found as runtime/nodes.warp's spelling_tables against parser.warp's (card key-op-case)\n\nAdded by warp-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284839898\n\nFixed in [ba4cbb172f](https://github.com/pannous/warp/commit/ba4cbb172f06fc4ba969e467af66c9ad1075b04d): runtime-global-shadowing: merge origin/main: program globals keyed apart from the runtime's (global_key), so a runtime global no longer hides a program's of the same name",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "real-for-float": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD7HqY",
+  "title": "a Real where a float is wanted",
+  "updated": "2026-10-27T22:38:50Z",
+  "key": "real-for-float",
+  "agent": "warp-class-method",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T22:06:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T22:38:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaUxchw",
+   "title": "a Real where a float is wanted",
+   "body": "Original title: real-coercion: a Real (lib/reals.warp) where a float is wanted: float f = π*2, float sine(float x) given π/2, sin π, x % τ with x a float (cast failure); also unary -π\n\nAdded by warp-samples with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284892838\n\nFixed in [bee9079dc5](https://github.com/pannous/warp/commit/bee9079dc599722a641cb18539c1883a1347aeef): merge real-for-float: a library word a program defines for its own class overloads it (sin(x: Real) beside math's sin(x: float), dispatched by is); lib/reals.warp gives exact sin/cos of whole half-π multiples (sin π = 0, cos π = -1); only declared classes count as overload types; test/numbers/test_library_word_overloads; smoke + self-check + gate tier 1 green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "class-text-coercion": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD7JK8",
+  "title": "x as text of a class with text() says 'not a text'",
+  "updated": "2026-10-28T01:57:25Z",
+  "key": "class-text-coercion",
+  "agent": "warp-text-field",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T15:29:36Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T16:00:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaUy4Fw",
+   "title": "x as text of a class with text() says 'not a text'",
+   "body": "Original title: class-text-conversion: x as text of a class with text() says 'not a text' (as string works); the main result and str(x) show the struct, not text()\n\nAdded by warp-samples with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284894383\n\nFixed in [c0494668e6](https://github.com/pannous/warp/commit/c0494668e6c3a1fcd0e81f8968593f17a65f8527): fix: a class's text() shows its instances under str and as text, as print shows them: str(5km) and 5km as text give \"5km\" (the type of as never becomes a function value, also where the program defines text()) (card class-text-coercion)\n\nFixed in [ac50b6e2d6](https://github.com/pannous/warp/commit/ac50b6e2d6d882a6e789c5cd21809a93580d2fea): class-text-coercion: merge origin/main: a program's value prints as warp shows it (decision all-shown-by-warp): the compiled module exports show (shown_text: print's text, a class's text()), the harness (src/run/wasm_reader.rs shown_by_program) prints the text it gives: 3km + 500m → 3.5km, π/2 → π/2, P(3) → P3 by its text(); a text result stays quoted; test/gate/shown_result",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "scripts-rebuild": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD7Nto",
+  "title": "scripts/rebuild.sh's input hash leaves out the…",
+  "updated": "2026-10-27T15:27:21Z",
+  "key": "scripts-rebuild",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T15:09:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T15:27:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaU3G0g",
+   "title": "scripts/rebuild.sh's input hash leaves out the…",
+   "body": "Original title: rebuild-seed-hash: scripts/rebuild.sh's input hash (compiler-inputs.sh) leaves out the seed: after a seed refresh, rebuild.sh pure reports hit-lib and keeps the warp.wasm the old seed built; --force needed\n\nAdded by warp-text-field with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284899034\n\nFixed in [50a05fd76a](https://github.com/pannous/warp/commit/50a05fd76aec6c860875b3986ecbb14eb82bc2cd): scripts-rebuild: merge origin/main",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
+ },
+ "global-named-capital": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD7jCg",
+  "title": "global named by one capital read in function says…",
+  "updated": "2026-10-27T16:26:25Z",
+  "key": "global-named-capital",
+  "agent": "warp-global-named-capital",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T15:43:50Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-27T16:26:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaVMOCw",
+   "title": "global named by one capital read in function says…",
+   "body": "Original title: capital-globals: a global named by one capital, K = …, N = …, L = …, read inside a function says 'unknown name any' (read as a type parameter); lib/units.warp names them kelvin, newton, liter\n\nAdded by warp-samples with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284920872\n\nFixed in [b1a4e2976c](https://github.com/pannous/warp/commit/b1a4e2976cb629f84a8d190909bab31ef260aa07): merge origin/main into class-method: a method's name changes no syntax elsewhere (in(u) keeps for-in, float() keeps is float), a map entry's value named by one capital is that value; units K, N, L and q.in(u) again; units as functions of no parameters; self-check + gate tier 1; functions+numbers+operators+types 7 fewer failures, none new",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-29"
  }
 }
