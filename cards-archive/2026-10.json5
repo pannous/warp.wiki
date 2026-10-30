@@ -6354,23 +6354,24 @@
   "left_board": "2026-10-12"
  },
  "class-ticket": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzg-9ceA",
-  "title": "Static read in constructor fails",
-  "updated": "2026-10-12T08:40:11Z",
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEVUEY",
+  "title": "class Ticket{static sold = 0",
+  "updated": "2026-10-29T01:19:27Z",
   "key": "class-ticket",
-  "agent": "warp-32",
+  "agent": "separate-modules",
   "try": "",
   "repeat": "",
+  "now_by_todo": "2026-10-29T01:05:53Z",
   "assignees": [
    "pannous"
   ],
   "column": "Done",
-  "column_since": "2026-10-06T19:24:19Z",
+  "column_since": "2026-10-29T01:19:27Z",
   "content": {
    "__typename": "Issue",
-   "id": "I_kwDOLOquxM8AAAABWlornQ",
-   "title": "Static read in constructor fails",
-   "body": "Original title: class Ticket{static sold = 0; id = 0; value{ sold += 1; id = sold }}: 'sold needs 1 argument' (a static read inside the value{} constructor)\n\nFixed in [fdc7a1977](https://github.com/pannous/warp/commit/fdc7a197705f15a9f0d64cdc37152eb098629181): Merge remote-tracking branch 'origin/main' into HEAD",
+   "id": "I_kwDOLOquxM8AAAABavIuiQ",
+   "title": "class Ticket{static sold = 0",
+   "body": "Original title: class-static-members: class Ticket{static sold = 0; …} drops static (declarations.warp P78 modifier rule), so sold is a per-instance field and the counter is silently 1, not 2 (test/types/test_tagged_objects.warp:12); a class's static member should be one shared global or refused loudly\n\nAdded by warp-separate-modules with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286609478\n\nFixed in [8f294df454](https://github.com/pannous/warp/commit/8f294df45419fe5986ffd437cbb21e8b1e213024): feature(minor): a class's static field is one global of the class — class Ticket{static sold = 0; value{ sold += 1 }} counts across instances, Clicker.clicks reads and sets it, Circle(1).k too (core/passes/class_statics.warp; card class-ticket)",
    "state": "CLOSED",
    "assignees": {
     "nodes": [
@@ -6380,8 +6381,8 @@
     ]
    },
    "parent": {
-    "id": "I_kwDOLOquxM8AAAABWlompQ",
-    "title": "Classes with methods (roadmap)"
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
    },
    "subIssuesSummary": {
     "total": 0,
@@ -6389,7 +6390,7 @@
    },
    "type": "Issue"
   },
-  "left_board": "2026-10-12"
+  "left_board": "2026-10-30"
  },
  "whenever-dark": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzg-9fhg",
@@ -106980,6 +106981,1236 @@
    "parent": {
     "id": "I_kwDOLOquxM8AAAABasrSrA",
     "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "native-relative-path": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhETOUs",
+  "title": "native warp: program named by relative path with…",
+  "updated": "2026-10-28T21:17:42Z",
+  "key": "native-relative-path",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T21:17:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABasv3wg",
+   "title": "native warp: program named by relative path with…",
+   "body": "Original title: native warp: a program named by a relative path with ../ prints 0 and exits 1 (cd data/dist && ./warp ../../samples/hello/hello.warp), the absolute path prints Hello; found preparing release 1.5\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286472523\n\nFixed in [acdac3d060](https://github.com/pannous/warp/commit/acdac3d060ac0a242bd6fedfc36a4c4d92e724a2): fix: the native warp hands warp.wasm's commands their paths reachable — above the current folder or through a link (warp build native ../x.warp) (cards native-paths, native-relative-path)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "version-without-cargo": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhETO3w",
+  "title": "warp version reads Cargo.toml beside lib/",
+  "updated": "2026-10-28T20:36:21Z",
+  "key": "version-without-cargo",
+  "agent": "separate-modules",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-28T20:28:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-28T20:36:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaswhDQ",
+   "title": "warp version reads Cargo.toml beside lib/",
+   "body": "Original title: warp version reads the version from the Cargo.toml beside lib/ (commands.warp version_text): a release without the Rust harness has none ('no Cargo.toml beside it'), and it names the lib the compiler was compiled from (compiler.warp of /Volumes/Worktrees/wasmtime-native-rebuild/lib), not the installed one; 1.5 needs the version in warp (core change, interviewer)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286473084\n\nFixed in [e1c579d2a9](https://github.com/pannous/warp/commit/e1c579d2a999a1b372a119a547c976c25b274aa0): version-without-cargo: merge origin/main — VERSION constant in commands.warp, warp version needs no Cargo.toml",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "native-install-paths": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhETUoc",
+  "title": "native warp finds its lib in one search order",
+  "updated": "2026-10-28T20:26:51Z",
+  "key": "native-install-paths",
+  "agent": "fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-28T20:22:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-28T20:26:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABas2K0g",
+   "title": "native warp finds its lib in one search order",
+   "body": "Original title: native-install-paths: the native warp finds its lib in one search order (WARP_LIB, its own folder, <prefix>/share/warp), loud when none; warp.wasm's commands get it as WARP_LIB\n\nAdded by warp-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286478983\n\nFixed in [f76ffff73d](https://github.com/pannous/warp/commit/f76ffff73d548ee93c856e9153cb86ee60111346): native-install-paths: merge origin/main — the native warp finds its lib/ in one search order (WARP_LIB, its own folder, the folder its links lead to, <prefix>/share/warp), loud when none holds prelude.warp, and hands it to warp.wasm as WARP_LIB, so warp.wasm and its commands (build) never read a lib baked in at build time; real_path on resolved_path",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABasrSrA",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "version-reads": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhETaBQ",
+  "title": "warp version reads Cargo.toml beside lib/…",
+  "updated": "2026-10-28T20:36:26Z",
+  "key": "version-reads",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T20:36:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABas8OvQ",
+   "title": "warp version reads Cargo.toml beside lib/…",
+   "body": "Original title: version-without-cargo: warp version reads Cargo.toml beside lib/, missing beside the shipped native warp\n\nAdded by warp-separate-modules with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286484500\n\nFixed in [e1c579d2a9](https://github.com/pannous/warp/commit/e1c579d2a999a1b372a119a547c976c25b274aa0): version-without-cargo: merge origin/main — VERSION constant in commands.warp, warp version needs no Cargo.toml",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "native-warp-test": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhETcbk",
+  "title": "`warp test` on the native warp",
+  "updated": "2026-10-28T22:19:36Z",
+  "key": "native-warp-test",
+  "agent": "fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-28T21:13:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-28T22:19:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABas-6Mw",
+   "title": "`warp test` on the native warp",
+   "body": "Original title: native-warp-test: `warp test` on the native warp (parallel --case children, slot pool, one thread at high load, same ✓/✗ as pure_tests.rs on test/numbers); hands off to warp-rust until then\n\nAdded by warp-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286486969\n\nFixed in [2542db49d4](https://github.com/pannous/warp/commit/2542db49d45d8598e8ebae5292680cb5efd2b41c): native-warp-test: warp test runs on the native warp, written in warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "native-instantiate-order": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhETkJk",
+  "title": "Linux native build fails: native_main's…",
+  "updated": "2026-10-28T20:54:33Z",
+  "key": "native-instantiate-order",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-28T20:41:18Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T20:54:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABatHh-Q",
+   "title": "Linux native build fails: native_main's…",
+   "body": "Original title: Linux native build fails: native_main's instantiate passes wasm2c's import structs as (wasi, warp_wasmtime, c) while wasm2c's header declares them sorted by module name (c, warp__wasmtime, wasi__snapshot__preview1); gcc 14 (Debian, rust:latest, aarch64) refuses -Wincompatible-pointer-types, macOS clang only warns. Blocks the 1.5 Linux tarballs (repro: ~/Library/Caches/warp-linux-test/run.sh in docker)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286494873\n\nFixed in [7ba8235257](https://github.com/pannous/warp/commit/7ba8235257b204902eec54a04b8419bfba1698c4): native-instantiate-order: merge origin/main — wasm2c's instantiate gets its imports sorted by module name (gcc 14 on Linux)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaj0NrA",
+    "title": "Rust harness in warp: primitive mode → wasm2c →…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "class-int-pi": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhETqmM",
+  "title": "class C{r:int; pi = 3; f() := pi * r} says 'pi…",
+  "updated": "2026-10-28T21:36:11Z",
+  "key": "class-int-pi",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T21:33:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABatPDnQ",
+   "title": "class C{r:int; pi = 3; f() := pi * r} says 'pi…",
+   "body": "Original title: constant-shadowing-class-pi: class C{r:int; pi = 3; f() := pi * r} says 'pi was a function' (test/welcoming/test_constant_shadowing:10, red since ~12ac0782d1: symbol_words walks class bodies, reaching reals' pi())\n\nAdded by warp-tables-as-constants with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286501475\n\nFixed in [8df0cf6d2f](https://github.com/pannous/warp/commit/8df0cf6d2f1471aa1bc45313bcd7e8620293d4ec): class-int-pi: merge origin/main — a class's own fields and methods are no library words its body reaches (constant_shadowing:10)\n\nFixed in [982f995fb3](https://github.com/pannous/warp/commit/982f995fb3dab75a66fab19d1eb97430d0c35438): class-int-pi: merge origin/main — a class's own fields and methods are no library words its body reaches (constant_shadowing:10)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "warp-beautify-check": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhET4e0",
+  "title": "warp beautify check <file> on the native warp…",
+  "updated": "2026-10-28T21:25:40Z",
+  "key": "warp-beautify-check",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T21:25:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABatfaXQ",
+   "title": "warp beautify check <file> on the native warp…",
+   "body": "Original title: native-beautify-file-list: warp beautify check <file> on the native warp formats it, then fails 'list <file> failed: WASI error 54' (lib/fix lists a file path as a folder; the Rust host's file.list answered it)\n\nAdded by warp-native-harness with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286515693\n\nFixed in [8ea9ac9803](https://github.com/pannous/warp/commit/8ea9ac980383b2fc06696e67b2acc7d2d2dce81c): feature(minor): bare warp — a piped program runs as one program, its value shown; on a terminal the version and the help, then the console",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABao0B0g",
+    "title": "WASI symlink and preopen handling"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "fuel-native-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhET934",
+  "title": "warp fuel <steps> <file|code> on the native warp",
+  "updated": "2026-10-28T21:31:53Z",
+  "key": "fuel-native-warp",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T21:31:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABatlzyg",
+   "title": "warp fuel <steps> <file|code> on the native warp",
+   "body": "Original title: native-fuel: warp fuel <steps> <file|code> on the native warp — the driver counts wasmtime fuel for a module with the fuel section (decision fuel-metering)\n\nAdded by warp-native-harness with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286521214\n\nFixed in [7bfa540db5](https://github.com/pannous/warp/commit/7bfa540db531b5df5395441ddbf9635d8790cd46): wasmtime-native-rebuild: merge origin/main — fuel metering on the native warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "warp-format-lint": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhET-b0",
+  "title": "warp format/lint on the native warp",
+  "updated": "2026-10-28T21:25:35Z",
+  "key": "warp-format-lint",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T21:25:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABatmUcg",
+   "title": "warp format/lint on the native warp",
+   "body": "Original title: native-format-lint: warp format/lint on the native warp — no formatter in warp yet (the Rust one left with rust-bootstrap)\n\nAdded by warp-native-harness with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286521789\n\nFixed in [8ea9ac9803](https://github.com/pannous/warp/commit/8ea9ac980383b2fc06696e67b2acc7d2d2dce81c): feature(minor): bare warp — a piped program runs as one program, its value shown; on a terminal the version and the help, then the console",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "runtime-error-builder": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEUDQ0",
+  "title": "one runtime word builds a runtime error's…",
+  "updated": "2026-10-28T22:00:47Z",
+  "key": "runtime-error-builder",
+  "agent": "warp-tables-as-constants",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-28T21:21:07Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-28T22:00:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABatrXfQ",
+   "title": "one runtime word builds a runtime error's…",
+   "body": "Original title: trap-sentence: one runtime word builds a runtime error's sentence (trap_name, trap_detail, trap_position) that every host prints: native driver, Rust, browser (gap 5)\n\nAdded by warp-tables-as-constants with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286526733\n\nFixed in [e8e6e8c33e](https://github.com/pannous/warp/commit/e8e6e8c33efcd708b7551606762134cc1ff0ceb2): runtime-error-builder: merge origin/main — one runtime word (core/runtime/error_sentences.warp trap_sentence) builds a runtime error's sentence from trap_name, trap_detail and trap_position as Rust's trap_error and located_at did; every program exports trap_message and the native driver prints it, so native and Rust print the same lines; caught errors take their words from trap_name (failed_in and the emitter's fix table gone); a % 0 says divide by zero at its place; int64 overflow named",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABah1qwg",
+    "title": "runtime prebuilt and prepended, user code behind"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "samples-implicit-use": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEUIiU",
+  "title": "a name a library defines is unknown without its…",
+  "updated": "2026-10-29T01:19:17Z",
+  "key": "samples-implicit-use",
+  "agent": "warp-tables-as-constants",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-28T23:19:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-28T23:47:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABatxV8g",
+   "title": "a name a library defines is unknown without its…",
+   "body": "Original title: a name a library defines is unknown without its use (the unknown name sum: `use prelude` defines it; red: use draw; m: use units; agent; sound) (6 samples): [`use [a-z]*` defines it] modules/agent.warp numbers/measurements.warp objects/data_structures.warp sound/sound_kick_samples.warp web/component_totals.warp web/keyframes.warp \n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286532133\n\nFixed in [4c4e9eccc6](https://github.com/pannous/warp/commit/4c4e9eccc6ea93af9be36d7aa1298f20135ef6fa): samples-implicit-use: merge origin/main — a word of one standard module works without its use (print red, sleep 1 minute, A4): warp rebuild writes the word index lib/modules/words.tsv, the compiler adds the module's use after the last line and hints it; a word of two modules fails naming both; member names and the program's own classes never pull a module in",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "samples-value-after-assignment": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEUIsk",
+  "title": "outside the core: a value after an assignment",
+  "updated": "2026-10-29T02:28:59Z",
+  "key": "samples-value-after-assignment",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-29T02:28:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABatxhlA",
+   "title": "outside the core: a value after an assignment",
+   "body": "Original title: 'outside the core: a value after an assignment' (3 samples): advanced/circle.warp advanced/filled_circle.warp advanced/mandelbrot_canvas.warp \n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286532297\n\nFixed in [a4d4fdb7e5](https://github.com/pannous/warp/commit/a4d4fdb7e5191718eacfe949990bbbcdfbd6d843): wasmtime-native-rebuild: merge origin/main — standard module keys (held_key, ESC…), exit() is exit(0), headless window values natively, paint samples in the spec's spelling",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "color-words": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEULRo",
+  "title": "color words move into standard module color",
+  "updated": "2026-10-28T23:17:00Z",
+  "key": "color-words",
+  "agent": "warp-tables-as-constants",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-28T23:12:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-28T23:17:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABat0fFQ",
+   "title": "color words move into standard module color",
+   "body": "Original title: color-module: the color words of lib/draw.warp (named colors, rgb, hsv, with_alpha, alpha_of) move into their own standard module color; draw uses it (decision implicit-standard-words)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286534938\n\nFixed in [69ca83c2dc](https://github.com/pannous/warp/commit/69ca83c2dc2c6404f846a36b932f7402227ac097): color-words: merge origin/main — the color words in their own standard module color, which draw uses",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABasrSrA",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "triage-count-in": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEUacA",
+  "title": "count in y, count(xs, x)",
+  "updated": "2026-10-29T02:38:41Z",
+  "key": "triage-count-in",
+  "agent": "fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-29T00:45:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-29T01:37:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABauEiYA",
+   "title": "count in y, count(xs, x)",
+   "body": "Original title: count x in y, .count(x), count(xs, x) trap: length code of bool\n\nNight triage 2026-10-28 (notes/test_triage.md), gap group. Tests: test/text/test_count_in, test_counts_in_warp; test/functions/test_words_in_phrases; test/welcoming/test_footguns; 18 lines\n\nAdded by warp-reviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286550464\n\nFixed in [d86426e255](https://github.com/pannous/warp/commit/d86426e25522d49a72788662d0515363cb5f7717): triage-count-in: merge origin/main — count x in y, count(y, x), y.count(x) count occurrences\n\nFixed in [d8425c606c](https://github.com/pannous/warp/commit/d8425c606cc625b256266caa00aa73f9be1e4c32): count-one-argument: merge origin/main — one-value count xs counts again: the prelude's two-value count is count_in (an arity variant of count), count x in y rewritten from the call form",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYqi2rA",
+    "title": "count-word sugar as prelude words"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "silent-wrong-results-2": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEUeTc",
+  "title": "silently wrong results found by the night triage…",
+  "updated": "2026-10-28T23:36:13Z",
+  "key": "silent-wrong-results-2",
+  "agent": "separate-modules",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-28T21:59:27Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-28T23:36:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABauJTkw",
+   "title": "silently wrong results found by the night triage…",
+   "body": "Original title: silently wrong results found by the night triage, part 2: calls and lowering\n\nNight triage 2026-10-28 (notes/test_triage.md, control/types/functions). Each gives a wrong value without an error:\n- a function value applied without parens isn't called: sq = x=>x*x; sq 3 gives the list 'x => x*x 3'; g = function add; g 1 2 (test/functions/test_lambdas:4, 6, 11; test_function_values:12; test_braceless_closure_call:5, 6; test_alias_definition:15)\n- random with an argument and no parens gives [float, arg]: random 1..2, random xs, random int (test/functions/test_random_dispatch, test_bare_host_words:25-36)\n- map square xs, map floor [1], map (x -> x*2) [1,2,3] give a list (test/functions/test_function_words_consume:8, test_map_library_word_first:12, test_ocaml_fun:4)\n- match 2 { 1, 2 => \"small\"; _ => \"big\" } gives \"big\" (test/control/test_match_alternatives:10-12)\n- Person{name:\"A\" hobbies:[1 2]}.name gives \"Person\" (test/types/test_tagged_objects:4)\n- int 3.7 == 3 gives 0 (test/types/test_nested_type_calls:15)\n- a class's text()/toString()/equals(o) isn't used by as text, printing in lists, == or in (test/types/test_class_witnesses:5, 6, 10, 12; test_printable_items; test_trait_equals_membership)\n- global n inside a lambda doesn't write the global (test/functions/test_lambda_global:4, 5); a closure counter returns 1 each time (test_nonlocal_lambdas.warp:4)\n\nAdded by warp-reviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286554423\n\nFixed in [e3235a9a42](https://github.com/pannous/warp/commit/e3235a9a4259a9e78e71678e492ee677761b5d55): silent-wrong-results-2: merge origin/main — global/nonlocal in lambdas change the one variable",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9DDcg",
+    "title": "function values in rows and maps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "module-hygiene": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEUgMk",
+  "title": "module hygiene: module names never reach the…",
+  "updated": "2026-10-29T00:44:47Z",
+  "key": "module-hygiene",
+  "agent": "warp-samples-implicit-use",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-28T23:49:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-29T00:44:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABauLfbA",
+   "title": "module hygiene: module names never reach the…",
+   "body": "Original title: module hygiene: module names never reach the program's names, or the reverse\n\nNight triage 2026-10-28 (notes/test_triage.md modules). For warp-tables-as-constants.\n- A program's helper names leak into the prelude: round_to(x, d) := 99; round(2.555, 2) gives 99; first_items(x, n) := 99; [5, 6, 7].first(2) gives 99 (test/modules/test_prelude_shadowing:4, 6)\n- use draw; global hue = 10; c = hsv(120, 1, 1); hue gives 2: the module writes the program's global (test/modules/test_use_modules:16)\n- use collections; OrderedMap() lists an internal key view·opaque in keys(m) (test/modules/test_std_words.warp:4); LinkedHashMap counts 2 keys for 1 (test_std_collections:35)\n\nAdded by warp-reviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286556361\n\nFixed in [e56cee64d5](https://github.com/pannous/warp/commit/e56cee64d56060f1515608c9357d3bbf7af471ca): module-hygiene: merge origin/main — a module's names never reach the program's, nor the reverse: an alias or arity variant of a word the program redefines calls the module's own (round(x, 2) beside a program's round_to, xs.first(2) beside first_items); f() := {} and f() := [] return an empty map and list, not an opaque view (OrderedMap's keys, LinkedHashMap's count); renamed keeps a {…}'s entry keys",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABasrSrA",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "primitive-bit-and": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEUgXo",
+  "title": "in @primitive code gives x and gives 127",
+  "updated": "2026-10-28T22:29:59Z",
+  "key": "primitive-bit-and",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T22:29:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABauLtSQ",
+   "title": "in @primitive code gives x and gives 127",
+   "body": "Original title: primitive-bit-and: in @primitive code '(e xor 4294967295 as u32) & x' gives x and '(e & f) xor (e & x)' gives 127 (probes in the native driver's sha256, worked around by a word both(x, y))\n\nAdded by warp-native-harness with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286556538\n\nFixed in [8fcab6b852](https://github.com/pannous/warp/commit/8fcab6b8526291cfc431302e7732abf4770344db): fix: a xor of whole numbers may be a whole number, so & and | after it are bits: (3 xor 1) & 6 is 2, no longer the logical and giving 6 (card primitive-bit-and)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYBfGdw",
+    "title": "element-wise numeric operators"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "primitive-c-math-names": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEUg2U",
+  "title": "primitive foreign line named sqrt or cbrt makes…",
+  "updated": "2026-10-28T22:30:05Z",
+  "key": "primitive-c-math-names",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T22:30:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABauMT5w",
+   "title": "primitive foreign line named sqrt or cbrt makes…",
+   "body": "Original title: primitive-c-math-names: a primitive foreign line named sqrt or cbrt ('sqrt(x: f64): f64 from \"c\"') makes warp build native trap silently (prints 0, exit 1): the names collide with the √/∛ sugar; it should be refused naming the line or just work\n\nAdded by warp-native-harness with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286557029\n\nFixed in [b01d69082a](https://github.com/pannous/warp/commit/b01d69082a5c36e3d34dd3c3bd1709a0ae6386a7): fix: an operator word at a definition's head names the definition (sqrt(x: f64): f64 from \"c\" no longer traps the build), and in primitive code √x calls the sqrt the file declares (card primitive-c-math-names)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "native-rpath-builds-folder": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEUhR4",
+  "title": "executable built by installed warp carries rpath",
+  "updated": "2026-10-28T22:29:54Z",
+  "key": "native-rpath-builds-folder",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T22:29:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABauM3ig",
+   "title": "executable built by installed warp carries rpath",
+   "body": "Original title: native-rpath-builds-folder: a native executable built by the installed warp carries an rpath to ~/dev/bin/warp-builds/native-<commit>, which goes away when a newer native warp is installed: libwarp_wasmtime.dylib then fails to load; use a stable path (~/dev/bin or share/warp)\n\nAdded by warp-native-harness with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286557470\n\nFixed in [88fa46e47c](https://github.com/pannous/warp/commit/88fa46e47c109bdc25ee55a543e3803a6934604f): fix: native executables find libwarp_wasmtime by the stable lib link the warp was invoked through (~/dev/bin/lib), never the build folder an install removes (card native-rpath-builds-folder); window openers refused under WARP_NO_WINDOW or CI; the driver's sha256 drops its workarounds",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaB7bLA",
+    "title": "rust-bootstrap roadmap step 3a"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "duration-literal-parsing": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEUh4E",
+  "title": "1 minute, 2 hours, 1 month 2 days parse as…",
+  "updated": "2026-10-28T22:07:57Z",
+  "key": "duration-literal-parsing",
+  "agent": "separate-modules",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-28T22:00:04Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-28T22:07:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABauNhSA",
+   "title": "1 minute, 2 hours, 1 month 2 days parse as…",
+   "body": "Original title: calendar-durations: 1 minute, 2 hours, 1 month 2 days parse as calendar-duration data the core refuses ('a data'): sleep 1 minute fails; ms/s/kg work as unit quantities\n\nAdded by warp-separate-modules with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286558081\n\nFixed in [550f1e9ab6](https://github.com/pannous/warp/commit/550f1e9ab6605ec7edf7d0bd0ceb32c73e98fe50): duration-literal-parsing: merge origin/main — second, minute, hour are units' fixed quantities (sleep 1 minute); day and longer stay calendar durations",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYPezHw",
+    "title": "time and date text civil-date arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "runtime-error-print": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEUw-E",
+  "title": "native warp prints '0' for a runtime error…",
+  "updated": "2026-10-28T23:11:30Z",
+  "key": "runtime-error-print",
+  "agent": "warp-tables-as-constants",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-28T22:47:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-28T23:11:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaufwgg",
+   "title": "native warp prints '0' for a runtime error…",
+   "body": "Original title: native-error-message-zero: the native warp prints '0' for a runtime error instead of its message (1/0, int(\"abc\"), 2^70 | 1 cast trap; Rust: 'divide by zero at 1:1', 'invalid number at 1:5', 'wasm trap: cast failure at 1:1'); raised_message reads trap_detail as non-empty. Also raise \"boom\" lacks ' at 1:1', and x=[1]; x#5 gives [5 1] instead of an index error\n\nAdded by warp-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286573537\n\nFixed in [9960684b58](https://github.com/pannous/warp/commit/9960684b582106ea23c1d9583acbcf9fa6aead9e): runtime-error-print: merge origin/main — an engine trap reads as one line at its place (wasm trap: cast failure at 1:1), the compiler's refusals carry no position of its own source; a class field default survives member aliasing (gate class_default_map green again)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "module-c-lines-prebuild": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEVTjo",
+  "title": "wagi.wasm does not prebuild when a standard…",
+  "updated": "2026-10-29T03:05:29Z",
+  "key": "module-c-lines-prebuild",
+  "agent": "warp-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-29T02:45:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-29T03:02:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABavIJ0w",
+   "title": "wagi.wasm does not prebuild when a standard…",
+   "body": "Original title: module-c-lines-prebuild: wagi.wasm does not prebuild: a standard module's own foreign line (wagi's puts) is not claimed when the module itself is compiled for modules/; unprebuilt modules now leave an empty file and compile from source (collections, fast_math, wagi, wasmtime)\n\nAdded by warp-native-harness with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286608954\n\nReleased 2026-10-29 by warp-samples-implicit-use: done: a WIP fix in core/passes/prelude_words.warp (an operator's function alias is never renamed to the library copy); left: test it, wagi.wasm prebuild; branch: module-c-lines-prebuild (8003af91b8, worktree /Volumes/Worktrees/module-c-lines-prebuild)\n\nFixed in [3d29f58186](https://github.com/pannous/warp/commit/3d29f58186a9926e55d9ab6fe08a7b2ad7e5bd7a): module-c-lines-prebuild: merge origin/main — shell, wagi and fast_math prebuild: an operator's function alias keeps its name, puts/puti/putl/putf are prelude words over print, a decimal stays exact only while its denominator fits an int64, fast_math uses float π and τ; wasmtime needs a C header reader (card wasmtime-pure-compiler)\n\nFixed in [3496940100](https://github.com/pannous/warp/commit/3496940100ecce4a6e4de04ecba087316ea12bd9): module-c-lines-prebuild: merge origin/main — shell, wagi and fast_math prebuild: an operator's function alias keeps its name, puts/puti/putl/putf are prelude words over print, a decimal stays exact only while its denominator fits an int64, fast_math uses float π and τ; wasmtime needs a C header reader (card wasmtime-pure-compiler)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABasrSrA",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "cli-refusal-position": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEVT-Y",
+  "title": "CLI refusals carry the compiler's own position",
+  "updated": "2026-10-28T23:12:29Z",
+  "key": "cli-refusal-position",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T23:12:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABavImNw",
+   "title": "CLI refusals carry the compiler's own position",
+   "body": "Original title: cli-refusal-position: CLI refusals carry the compiler's own position since runtime-error-builder: 'warp verify is not in the native warp yet: warp-rust verify runs it at core/compiler.warp:90:25' (test_warp_native.sh red)\n\nAdded by warp-native-harness with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286609382\n\nFixed in [9960684b58](https://github.com/pannous/warp/commit/9960684b582106ea23c1d9583acbcf9fa6aead9e): runtime-error-print: merge origin/main — an engine trap reads as one line at its place (wasm trap: cast failure at 1:1), the compiler's refusals carry no position of its own source; a class field default survives member aliasing (gate class_default_map green again)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "native-verify-arity": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEVi6U",
+  "title": "native warp's 'verify 1' answers 'expected 0…",
+  "updated": "2026-10-28T23:45:30Z",
+  "key": "native-verify-arity",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T23:45:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABavZvVg",
+   "title": "native warp's 'verify 1' answers 'expected 0…",
+   "body": "Original title: native-verify-arity: the native warp's 'verify 1' answers 'expected 0 arguments, got 1' (test_warp_native.sh expects the not-in-native-warp line); since tests.warp landed\n\nAdded by warp-native-harness with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286624677\n\nFixed in [d46d068dad](https://github.com/pannous/warp/commit/d46d068dad0f8213c38cad582fc8a36f7976a425): fix: the native warp shows a compile refusal again, not 'expected 0 arguments, got 1': trap_message is called with as many arguments as the module's export takes (the seed-built compiler's takes none)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaj0NrA",
+    "title": "Rust harness in warp: primitive mode → wasm2c →…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "ffi-text-arrays": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEVjUo",
+  "title": "foreign line's texts parameter crosses a list of…",
+  "updated": "2026-10-28T23:40:50Z",
+  "key": "ffi-text-arrays",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-28T23:40:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABavaRIg",
+   "title": "foreign line's texts parameter crosses a list of…",
+   "body": "Original title: ffi-text-arrays: a foreign line's texts parameter crosses a list of texts as a NULL-terminated char ** (argv)\n\nAdded by warp-native-harness with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286625098\n\nFixed in [0836079550](https://github.com/pannous/warp/commit/08360795506d5ace2318648748bd43715a8672cf): wasmtime-native-rebuild: merge origin/main — a foreign line's texts parameter: a list of texts as a NULL-terminated char ** argv in the native driver (ffi-text-arrays)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "int-comparison-precedence": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEVjew",
+  "title": "int 3.7 == 3 parses as int(3.7 == 3)",
+  "updated": "2026-10-29T01:52:08Z",
+  "key": "int-comparison-precedence",
+  "agent": "separate-modules",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-29T01:19:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-29T01:52:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABavadPQ",
+   "title": "int 3.7 == 3 parses as int(3.7 == 3)",
+   "body": "Original title: prefix-type-call-precedence: int 3.7 == 3 parses as int(3.7 == 3), so it is int(no); a type word before a value should bind tighter than a comparison (as a call) — parser decision for the Interviewer\n\nAdded by warp-separate-modules with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286625260\n\nFixed in [4f359ef6cf](https://github.com/pannous/warp/commit/4f359ef6cf5f3d25751c49ebf800de14e145e453): int-comparison-precedence: merge origin/main — type-word conversions take the value before a comparison",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "compiler-built": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEVz-8",
+  "title": "main's compiler, built by the seed, cannot build…",
+  "updated": "2026-10-29T00:27:34Z",
+  "key": "compiler-built",
+  "agent": "warp-samples-implicit-use",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-29T00:02:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-29T00:27:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABavslhw",
+   "title": "main's compiler, built by the seed, cannot build…",
+   "body": "Original title: stage-two-runtime: main's compiler, built by the seed, cannot build runtime.wasm (intrinsics.warp: int of node at 1:41); self-check must rebuild the runtime with the self-built compiler\n\nAdded by warp-tables-as-constants with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286642159\n\nFixed in [0fceebacc2](https://github.com/pannous/warp/commit/0fceebacc21552b75a6b064a1144ed2038d956dc): compiler-built: merge origin/main — only a tag's {…} of entries answers a field, so f(length: int)'s parameters never hide their .length: main's compiler built by itself lowers the runtime again (the seed refresh failed on intrinsics.warp: int of node); self-check has the self build build runtime.wasm too",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYRQ3Zg",
+    "title": "self-hosted language (roadmap) (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "fails-index": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEWBnw",
+  "title": "on main q = {g: 5}; q.g fails index out of range",
+  "updated": "2026-10-29T00:54:32Z",
+  "key": "fails-index",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-29T00:54:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABav7H_Q",
+   "title": "on main q = {g: 5}; q.g fails index out of range",
+   "body": "Original title: map-field-read: on main q = {g: 5}; q.g fails index out of range, s = {f: x => x * 2, g: x => x + 1}; s.g(s.f(4)) refused as a call of g with 2 arguments (test_field_function_values:6, test_welcoming_maps:10, test_min_max:4); main's installed compiler gave 9 — a recent main change, suspects 4faa7a86d8, ecdb41ba69\n\nAdded by warp-tables-as-constants with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286656124\n\nFixed in [8ef9bc18c2](https://github.com/pannous/warp/commit/8ef9bc18c28a5b388231f941d7c33aafef930a7d): wasmtime-native-rebuild: merge origin/main — implicit uses skip field names and loop variables (fails-index: q = {g: 5}; q.g, s.g(s.f(4)), [… for c in …] work again)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "whole-float-cast-kind": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEW1cA",
+  "title": "whole number cast to float loses its float kind…",
+  "updated": "2026-10-29T02:17:20Z",
+  "key": "whole-float-cast-kind",
+  "agent": "separate-modules",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-29T01:52:13Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-29T02:17:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABawyTAg",
+   "title": "whole number cast to float loses its float kind…",
+   "body": "Original title: whole-float-cast-kind: a whole number cast to float loses its float kind outside a local: (2 as float) is float → no, g(x) := x is number; g(2.0 as float) → no, [2.0 as float] prints [2], global p = 0.0 as float; p is float → no; so siren_sound's sin(phase) (global phase = 0.0 as float) fails 'fits no single variant of sin(Real), sin(float)'. x = 2 as float; x is float → yes\n\nAdded by warp-native-harness with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286709184\n\nFixed in [83c5d01695](https://github.com/pannous/warp/commit/83c5d016955103560d678b32ad9d99ce1c5dd396): whole-float-cast-kind: merge origin/main — inline casts keep their type in type tests",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "native-server": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEXEbI",
+  "title": "native warp serves a program's routes over HTTP…",
+  "updated": "2026-10-29T03:11:34Z",
+  "key": "native-server",
+  "agent": "fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-29T02:39:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-29T03:08:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaxBmJg",
+   "title": "native warp serves a program's routes over HTTP…",
+   "body": "Original title: native-server: the native warp serves a program's routes (lib/router.warp route_table, route_answer) over HTTP: a lib/web module over sockets by C FFI (socket/bind/listen/accept/read/write), `warp app.warp` with routes serves on 8080 as warp-rust did, `warp run` once without; until then core/passes/routes.warp appends routes_unserved() (decision libraries-not-core)\n\nAdded by warp-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286724530\n\nFixed in [776b6a776f](https://github.com/pannous/warp/commit/776b6a776fa671d7f351e6cb16fffd4e74734198): native-server: merge origin/main — a plain warp app.warp serves its routes over HTTP (lib/web.warp over C sockets, WARP_PORT else 8080; warp run runs once); the native driver passes C bytes parameters; a module a pass brings calls C by its foreign lines; route status/headers are lib/router.warp's answer state\n\nFixed in [a25e56f5aa](https://github.com/pannous/warp/commit/a25e56f5aa1d905349d49a8dca0272a154c19c5c): native-server: merge origin/main — a plain warp app.warp serves its routes over HTTP (lib/web.warp over C sockets, WARP_PORT else 8080; warp run runs once); the native driver passes C bytes parameters; a module a pass brings calls C by its foreign lines; route status/headers are lib/router.warp's answer state",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwENQ",
+    "title": "web apps, markup and routes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "spelled-enum": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEXM44",
+  "title": "a spelled enum's case boxed is its case name",
+  "updated": "2026-10-29T02:53:15Z",
+  "key": "spelled-enum",
+  "agent": "separate-modules",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-29T02:18:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-29T02:53:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaxJ5Iw",
+   "title": "a spelled enum's case boxed is its case name",
+   "body": "Original title: enum-case-vs-value: a spelled enum's case boxed is its case name, not its value — enum K {A = \"a\"}; xs = [K.A]; xs#1 == \"a\" is no while x = K.A; x == \"a\" is yes; in the compiler a table's ValueKind.Float and a cast's \"float\" kind differ under in/any (worked around by runtime_words.warp same_kind); `word as ValueKind` gives the text, not the case\n\nAdded by warp-separate-modules with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286733198\n\nFixed in [2ef6a3c44a](https://github.com/pannous/warp/commit/2ef6a3c44ad273dc9c3e95f9ea909035d8792fbb): spelled-enum: merge origin/main — a stored enum case equals its spelling at run time",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "file-run-closure-show": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEXNcE",
+  "title": "failed to compile closure_lambda_2, 'type…",
+  "updated": "2026-10-29T02:58:22Z",
+  "key": "file-run-closure-show",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-29T02:58:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaxKWaA",
+   "title": "failed to compile closure_lambda_2, 'type…",
+   "body": "Original title: file-run-closure-show: a file 'use draw; canvas(4, 4); on frame { show() }' fails natively: failed to compile closure_lambda_2, 'type mismatch: expected anyref but nothing on stack'; the same as inline code runs, and warp build --wasm gives valid b.full.wasm/b.wasm (b.mod.wasm: invalid heap type). Blocks samples events/arrow_keys and advanced/particles (render)\n\nAdded by warp-native-harness with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286733761\n\nFixed in [131e6f3931](https://github.com/pannous/warp/commit/131e6f3931760b0d721777c0bcb9f81d1f18c58c): wasmtime-native-rebuild: merge origin/main — a linked module's host builders are no program words (a file run's show() in a closure is draw's: arrow_keys, particles natively); globals widen as locals (global t = 0.0 then a float)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-10-30"
+ },
+ "native-fails": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEXj7A",
+  "title": "the native warp fails in a folder it can't write:…",
+  "updated": "2026-10-29T03:19:08Z",
+  "key": "native-fails",
+  "agent": "warp-native-harness",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-29T02:59:04Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-29T03:19:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaxgraA",
+   "title": "the native warp fails in a folder it can't write:…",
+   "body": "Original title: native-readonly-lib: the native warp fails in a folder it can't write: 'read <lib>/runtime.wasm failed: WASI error 2' (EACCES) after 'warp.wasm.driver.cwasm: not writable'. So the .deb/.rpm (/usr/lib/warp, root-owned) don't run and v1.5.1's packages job failed. Repro: unpack a release tarball, chmod -R a-w, warp '6*7'. Reading needs no write right; caches go to a user cache dir. Then rerun Release with repackage=true for v1.5.1\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286756784\n\nFixed in [093077a120](https://github.com/pannous/warp/commit/093077a1203ab196572eb8f9a8c113679873ebfa): native-fails: merge origin/main — the native warp runs from a read-only lib/: machine code in the user's cache folder, files only read opened read-only",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABao0B0g",
+    "title": "WASI symlink and preopen handling"
    },
    "subIssuesSummary": {
     "total": 0,
