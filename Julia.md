@@ -30,6 +30,13 @@ contact.number=12345
 ```
 Such data definition an manipulation facilities look rather ugly in Julia with either immutable tuples, or horrible contact=Dict( :name => "James ) , where you can't even access the name with contact.name or contact["name"].
 
+### Broadcasting without the dot call
+Julia broadcasts only when asked: `sqrt.(xs)`, `length.(xs)`. warp drops the dot call `f.(…)` (decision
+no-dot-call-broadcast): a function of numbers broadcasts by itself, `sqrt [4, 9]` is `[2 3]`, `abs xs` maps over xs,
+and `each` applies any other function to every item, `length each xs`. Written `abs.(xs)`, warp answers with that
+did-you-mean. The element-wise operators `.*`, `.+` … stay. The dot may come back as one universal explicit broadcast
+(card universal-broadcast-op), for a function whose list overload means something else, as `abs(xs: list) := norm`.
+
 ## Proper/sane inheritance
 `Pair{String,String} isa Pair == false`  WTF
 
