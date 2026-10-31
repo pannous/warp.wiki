@@ -155,6 +155,18 @@ The behavior of operators can be documented or changed by declaring either the s
 `to add a tree to an image: paint tree on image`  
 `tree + image := paint tree on image`
 
+A built-in operator is overloaded by its operands' kinds, chosen at compile time (decision rules-to-typed-operators):
+```warp
+infix operator +(a: text, b: int) := 7               // "a" + 3 is 7; 2 + 3 stays 5
+infix operator |(x: any, g: function) := g(x)        // 3 | inc is inc(3)
+infix operator |(a: type, b: type) := a | b          // text | int stays the union
+```
+A parameter's type is a kind: `function` (also a library word of one value), `type`, `text`, `list`, `map`, `int`,
+`number`, `symbol`, or `any`. The most specific overload that fits applies (fewer `any` first); one whose body is the
+operator itself keeps the built-in where its kinds fit; where none fits, the built-in stays. The overload is spliced
+in where the operator stands, so it costs nothing at run time. An operand of a class (`+(a: Vec, b: Vec)`) makes it
+the class's method instead. The pipe and composition of lib/sugar/calls.warp are written this way.
+
 All Operators automatically receive a self modifying variant:
 `x ⊛= b` is always a shorthand for `x = x ⊛ b` for all custom operators (⊛ here being a wildcard placeholder).
 
