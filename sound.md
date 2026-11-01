@@ -46,6 +46,18 @@ Filters (`lowpass`, `highpass`, `bandpass` with `resonance`), `vibrato`, `tremol
 settings too. Effects run between the voices and the speaker: `distortion`, `delay_time` / `delay_feedback` /
 `delay_mix`, `reverb_mix`, all off by default (samples/sound/signal_graph.warp).
 
+## Buses
+
+A bus holds an effect chain shared by signals sent to it. Construct a bus, add effects with `|>`, and send a
+signal with `out(signal, bus)`:
+
+```warp
+is! 'use sound; room = bus() |> delay(0.3, 0.5, 1); count(room.chain)' 1
+```
+
+For example, `out(osc(A4, 0.1s), room)` sends the oscillator through the delay. See
+`samples/sound/sound_pipes.warp` for a larger graph.
+
 ## Timing and voices
 
 `at 2 beats play C4` places a sound on the program's timeline. `go { … }` is a voice of its own that starts where

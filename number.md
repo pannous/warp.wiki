@@ -31,6 +31,16 @@ float gives a float (`0.1f + 0.2` is 0.30000000000000004); compare floats with `
 A repeating decimal is written with an overline on its period (U+0305 after each repeating digit) and is the exact
 ratio: `0.3̅ * 3` is 1, and `1/3 as decimal` writes `0.3̅`. `0.(3)` is no repeating decimal.
 
+The numerator and denominator of an exact number are in lowest terms; an integer has denominator 1.
+These `is!` examples check the result of each expression:
+
+```warp
+is! '0.3̅ * 3' 1
+is! '(1/3) as decimal' '0.3̅'
+is! 'numerator(6/8)' 3
+is! 'denominator(-1/3)' 3
+```
+
 # Number methods
 
 `x.word` is `word(x)`, with or without parentheses: `x.round`, `x.floor()`, `x.ceil`, `x.abs`, `x.sqrt`, `x.cbrt`

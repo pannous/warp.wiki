@@ -104,6 +104,19 @@ p: int | text = [1]    // error: a list is no int or text
 Unions work for variables, fields, parameters and result types (`def f(x) as int or text {…}`), and with classes:
 `s: Circle or Square`. `x is (int or text)` tests one.
 
+A union can also type the first parameter of a function. A following comparison applies to the function's result:
+
+```warp
+is! 'f(v: int or text) := v; [f(2), f("a")]' [2, "a"]
+is! 'f(x: int or text) := if x is int then x else 0; f 2 < 3' true
+```
+
+`type` reports the inferred element type of a list when one is known:
+
+```warp
+is! 'type([1/2, 3/4])' 'list of rational'
+```
+
 ### Empty fields
 
 A field holds ø only when its type says so with `?`. A class whose field needs its own class can never be built:

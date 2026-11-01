@@ -70,6 +70,16 @@ match "/users/7" { "/users/" + id: int => id + 1000; _ => 0 }   // 1007
 
 The class words digit(s), letter(s), hex, space and word are hole types here only: `"0x" + h: hex`.
 
+These outcome checks show conversion and character-class holes, and a half-open range. `13..20` includes 13 but
+excludes 20; `13 to 19` includes both ends, and `65..` has no upper bound.
+
+```warp
+is! 's = "/users/7"; match s { "/users/" + id: int => id + 1; _ => 0 }' 8
+is! 's = "v12"; match s { "v" + n: digits => n; _ => "no" }' '12'
+is! 'match 19 { 13..20 => "teen"; _ => "other" }' 'teen'
+is! 'match 20 { 13..20 => "teen"; _ => "other" }' 'other'
+```
+
 ## Instances and enum cases
 
 Of an instance, `..` leaves the other fields out:
