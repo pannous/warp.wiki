@@ -55,7 +55,8 @@ signal with `out(signal, bus)`:
 is! 'use sound; room = bus() |> delay(0.3, 0.5, 1); count(room.chain)' 1
 ```
 
-For example, `out(osc(A4, 0.1s), room)` sends the oscillator through the delay. See
+Send a signal with `room(signal)` or `signal |> room` too: a bus is a callable instance. For example,
+`out(osc(A4, 0.1s), room)` and `osc(A4, 0.1s) |> room` both send the oscillator through the delay. See
 `samples/sound/sound_pipes.warp` for a larger graph.
 
 ## Timing and voices

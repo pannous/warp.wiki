@@ -211,6 +211,16 @@ that can be user defined:
 class person{name, email?, address{street,city?}}
 ```
 
+## Callable instances
+
+An instance with a `call` method can be called like a function. The method receives the instance and the arguments:
+
+```warp
+is! 'class A { k: int; call(x) := x + k }; a = A(1); [a(2), A(10)(2)]' [3, 12]
+```
+
+A separately defined `call(a: A, x)` also works; a value can be passed to the instance with `x |> a`.
+
 # Algebraic datatypes
 
 While classes are product types, enums and unions are classical sum types. This concept is extended in languages like [[rust]]:
