@@ -6629,5 +6629,1661 @@
    "type": "Issue"
   },
   "left_board": "2026-11-01"
+ },
+ "front-warning-positions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCdQFI",
+  "title": "front lane warnings lose their position",
+  "updated": "2026-10-30T21:55:12Z",
+  "key": "front-warning-positions",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-22T12:58:15Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:55:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY3riYA",
+   "title": "front lane warnings lose their position",
+   "body": "Original title: front lane warnings lose their position: 'for labels an argument of f with a colon' has no 'at 2:5' (Rust lane has it); and `f(x: bool): text? := if x then \"a\" else ø; f(yes)` gives \"a\" where Rust gives 'a' (found by parser-colon-forms)\n\nAdded by warp-selector-casts with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278741074\n\nReleased 2026-10-22 by warp-parser-match: Handed back by warp-parser-match (quota wind-down). Real bug: the card's examples already work (the 'labels an argument' error has 'at 2:5' in the front lane; 'a' vs \"a\" is a char-vs-text difference, not positions). The gap: lib/compiler/diagnostics.warp recorded each warp check's fact as [level, message, fix, topic] with no position, so every warning from a warp check (kind_change, lints, arity_overloads, main_globals, definitions optional_result, source_checks) has no place in warp pure / warp self. Done on branch warning-positions, tip 585fa3f516 (pushed, UNTESTED): diagnose(fact, at) takes the node the check looked at; place_of(at) appends [line, column] ([0, 0] for a node a pass made); kind_changes' given_kind diagnoses itself at the assigned value (Rust puts it there: 2:5), kind_changes only returns the first change; said_text says ' at line:col' before '; fix:' (Rust's runner adds the file and the source line from that suffix); src/compiler/self_hosted.rs diagnosed() reads fields 4 and 5 into Diagnostic.line/column (supervisor-approved glue, 2 lines). New test tests/parser/test_self_pure.rs pure_diagnostics_name_their_position (pure-only: 'x = 1\\nx = \"a\"\\nx' ends 'use another name at 2:5'). Left: scripts/self-check.sh on the worktree (my run was stopped), then warp self on scratch-style programs (x = 1 / x = \"a\"; x = -7 % 3; 0.1 + 0.2 == 0.3) for 'at line:col'; cloud: --pure-hello + test_self_pure test_warp_pure; check that nodes after lowering still carry positions in kind_changes/main_globals (main_globals uses the function definition as its place: maybe the changed name's mention is better). Worktree /Volumes/Worktrees/warning-positions (version tweak uncommitted).\n\ntriage 2026-10-30: works on main f971d85e33: `f(x: bool): text? := if x then \"a\" else ø; f(yes)` gives 'a'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX7PwLw",
+    "title": "lint hint correctness and style rules"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "emitter-refuses": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCdeK8",
+  "title": "emitter.warp refuses a continue in a while loop",
+  "updated": "2026-10-30T22:13:35Z",
+  "key": "emitter-refuses",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:13:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY35vkA",
+   "title": "emitter.warp refuses a continue in a while loop",
+   "body": "Original title: emitter.warp refuses a `continue` in a while loop whose last statement may be its step (`while at < n { if skip { at = s; continue }; …; at = at + 1 }`), so `warp rebuild self` refuses such compiler code; parser.warp at_c_style_for_head was written with else-if instead (card parser-each-loops)\n\nAdded by warp-types-back with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278755503\n\ntriage 2026-10-30: works on main f971d85e33: `f(n) := { at = 0; s = 0; while at < n { at = at + 1; if at == 2 { continue }; s = s + at }; s }; f(4)` gives 8",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYRQ3Zg",
+    "title": "self-hosted language (roadmap) (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "self-text-interpolation": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCdhmY",
+  "title": "self-compiled compiler: text \";,\\n})]\" makes warp…",
+  "updated": "2026-10-30T22:16:13Z",
+  "key": "self-text-interpolation",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:16:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY39M7A",
+   "title": "self-compiled compiler: text \";,\\n})]\" makes warp…",
+   "body": "Original title: self-compiled compiler: the text \";,\\n})]\" in lib/compiler/parser.warp makes `warp rebuild self` refuse 'outside the core: the unknown name interpolation' (\"\\n;,)]}\" works); repro: put it in pipe_parameters on self-parity 5af1a597c9 and rebuild self\n\nAdded by warp-parser-glyphs with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278759014\n\ntriage 2026-10-30: warp rebuild self / scripts/promote-self.sh: the compiler compiles itself on main\n\nFixed in [f971d85e33](https://github.com/pannous/warp/commit/f971d85e33fb5d67aeecb5e93cb29144b9e1ebef): fix: the timed Codex worker continues the previous run and leaves usable work (card codex-cron)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX92m6Q",
+    "title": "intermediate phase, self-hosting rewrite's…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pattern-part": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCegYQ",
+  "title": "pattern part `nothing` does not match ø",
+  "updated": "2026-10-30T22:13:40Z",
+  "key": "pattern-part",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:13:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY49ubg",
+   "title": "pattern part `nothing` does not match ø",
+   "body": "Original title: pattern part `nothing` (an alias of ø) does not match ø: match Key(ø, Op.While, 1) { Key(nothing, Op.While, t): … } falls to _; either it names a variable or it matches ø, now it does neither (repro scratch/loopforms/cast.warp, found by parser-loop-forms)\n\nAdded by warp-passes-audit with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278823300\n\ntriage 2026-10-30: works on main f971d85e33: `match Key(ø, Op.While, 1) { Key(nothing, Op.While, t): t; _: 0 }` gives 1",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-node-enums": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCe4aI",
+  "title": "pure lane: user program naming Bracket/Separator…",
+  "updated": "2026-10-30T21:52:34Z",
+  "key": "pure-node-enums",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:52:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY5VGVw",
+   "title": "pure lane: user program naming Bracket/Separator…",
+   "body": "Original title: pure lane: a user program naming Bracket/Separator (node.warp's enums) is refused 'unknown name view·opaque at 36:1': `x = List([1, 2], Bracket.Round, Separator.None); print x` (Rust: (1 2)); the enum Bracket declaration of node.warp line 36 reaches the emitter as an opaque type view. Blocks running compiler stage scripts (use walk.warp) through warp pure\n\nAdded by warp-pure-lambdas with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278847906\n\ntriage 2026-10-30: works on main f971d85e33: `x = List([1, 2], Bracket.Round, Separator.None); print x` gives (1 2)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYRQ3Zg",
+    "title": "self-hosted language (roadmap) (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "text-operand": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCfOjE",
+  "title": "and with a text operand in a condition fails",
+  "updated": "2026-10-30T21:48:47Z",
+  "key": "text-operand",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:48:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY5q4aQ",
+   "title": "and with a text operand in a condition fails",
+   "body": "Original title: and with a text operand in a condition: `t = \"sql\"; if #xs == 2 and t { … }` fails 'not an int' (Rust compiler; `yes and t` gives \"sql\", so if receives the text). Repro /Volumes/Worktrees/parser-condition-words/scratch/cw/and.warp\n\nAdded by warp-self-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278870577\n\ntriage 2026-10-30: works on main f971d85e33: `t = \"sql\"; xs=[1 2]; if #xs == 2 and t { 1 } else { 2 }` gives 1",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "bool-call-int": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCfwS0",
+  "title": "call of a function declared `: bool` is an Int to…",
+  "updated": "2026-10-30T21:55:28Z",
+  "key": "bool-call-int",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:55:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY6MiHw",
+   "title": "call of a function declared `: bool` is an Int to…",
+   "body": "Original title: a call of a function declared `: bool` is an Int to the analyzer: `def f(c: text): bool := c == \" \"; x = false; x = f(\"a\")` fails 'x was a Bool, is given an Int: use another name' (main, warp eval); parser.warp code has to inline the comparison instead of calling lexer.warp's is_blank\n\nAdded by warp-parser-match with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278905133\n\ntriage 2026-10-30: works on main f971d85e33: `def f(c: text): bool := c == \" \"; x = false; x = f(\"a\")` gives no",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "parser-stage-hints": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCf9ao",
+  "title": "parser.warp's hints never reach a front-lane run",
+  "updated": "2026-10-30T22:01:26Z",
+  "key": "parser-stage-hints",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:01:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY6ZOvg",
+   "title": "parser.warp's hints never reach a front-lane run",
+   "body": "Original title: parser.warp's hints never reach a front-lane run: PARSE_STAGE hands back the tree only, no diagnostics like the pure stage's [view, diagnosed]; Rust's parser hints (trailing while: control::test_times_count_once::trailing_while_stays_a_plain_while_with_a_hint, got []) are lost under WARP_SELF_HOSTED=front. Needs a parser-side list of [level, message, fix, topic] the parse stage returns and self_hosted.rs reports (found by parser-loop-forms)\n\nAdded by warp-passes-audit with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278918570\n\nOverlaps front-end-warnings (warp-parser-glyphs: diagnostics in front mode, positions): one channel for both.\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "error-runtime-positions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhChkMw",
+  "title": "runtime error in warp pure / warp self names no…",
+  "updated": "2026-10-30T21:48:53Z",
+  "key": "error-runtime-positions",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:48:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY8AVrg",
+   "title": "runtime error in warp pure / warp self names no…",
+   "body": "Original title: error-runtime-positions: a runtime error in warp pure / warp self names no position at all (index out of range: 5 not in 1…2), where the Rust lane says file:3:1 with the line; emitter.warp should set the exported trap_position global per statement as Rust's emit_trap_position (card error-names follow-up)\n\nAdded by warp-parser-glyphs with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279023820\n\ntriage 2026-10-30: works on main f971d85e33: `xs=[1 2]; xs#5` gives index out of range: 5 not in 1…2 at 1:11",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "missing-file-evaluated": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhChlmc",
+  "title": "warp prints 'Could not read file' and then…",
+  "updated": "2026-10-30T22:15:54Z",
+  "key": "missing-file-evaluated",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:15:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY8BmKA",
+   "title": "warp prints 'Could not read file' and then…",
+   "body": "Original title: missing-file-evaluated: warp scratch/no/such.warp prints 'Could not read file' and then evaluates the path as code (type error: int / text …); a missing .warp file should only fail loudly\n\nAdded by warp-parser-glyphs with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279025255\n\ntriage 2026-10-30: works on main f971d85e33: `warp data/no/such.warp` gives no file data/no/such.warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI2tTg",
+    "title": "major code cleanup and simplification. (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-negated-calls": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCiVIM",
+  "title": "pure lane: `print -1` and `f -x` refuse 'unknown…",
+  "updated": "2026-10-30T21:51:32Z",
+  "key": "pure-negated-calls",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:51:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY8vp0Q",
+   "title": "pure lane: `print -1` and `f -x` refuse 'unknown…",
+   "body": "Original title: pure lane: `print -1` and `f -x` (a negated value after a word of one value, Rust negated_calls.rs) refuse 'unknown name print': parser.warp reads `f -2` and `f - 2` alike (no SpacedMinus mark); once it tells them apart, library_calls.warp counted_calls (branch print-hash-count) takes the glued minus as it takes `#`\n\nAdded by warp-parser-match with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279073923\n\ntriage 2026-10-30: works on main f971d85e33: `f -2` gives outside the core: the unknown name f at 1:1 (no owner)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-lane-puts": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCiVrk",
+  "title": "pure lane: puts is outside the core: puts(7)…",
+  "updated": "2026-10-30T21:52:24Z",
+  "key": "pure-lane-puts",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:52:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY8wOiw",
+   "title": "pure lane: puts is outside the core: puts(7)…",
+   "body": "Original title: pure lane: puts is outside the core: `puts(7)` refuses 'outside the core: group ( puts' (Rust lane prints 7 without newline)\n\nAdded by warp-parser-match with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279074489\n\ntriage 2026-10-30: works on main f971d85e33: `puts(7)` gives 7 0",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABY4xsDg",
+    "title": "pure lane: declared list answers ø gives []"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-print-arguments": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCjC6I",
+  "title": "pure lane: print with several arguments is…",
+  "updated": "2026-10-30T21:52:29Z",
+  "key": "pure-print-arguments",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:52:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY9aQYQ",
+   "title": "pure lane: print with several arguments is…",
+   "body": "Original title: pure lane: print with several arguments is outside the core: `print \"doubled\", 4` refuses 'outside the core: the call print(…)' (Rust lane prints 'doubled 4')\n\nAdded by warp-parser-match with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279120802\n\ntriage 2026-10-30: works on main f971d85e33: `print \"doubled\", 4` gives doubled 4",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "front-lane-match": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCjXGA",
+  "title": "front lane: match one-line `_ =>` inside call…",
+  "updated": "2026-10-30T21:48:58Z",
+  "key": "front-lane-match",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:48:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY9tLLw",
+   "title": "front lane: match one-line `_ =>` inside call…",
+   "body": "Original title: front lane: `print(match n { 2 | 3 => \"x\", _ => \"other\" })` → Error(\"undefined: match …(closure_new closure_lambda_1)\"): parser.warp reads a one-line match with `_ =>` inside a call's parentheses as a list with a lambda (Rust lane prints x)\n\nAdded by warp-parser-match with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279141472\n\ntriage 2026-10-30: works on main f971d85e33: `n=2; print(match n { 2 | 3 => \"x\", _ => \"other\" })` gives x",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-big-power": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCjXmQ",
+  "title": "pure lane: `print 2^70` → Error(\"an exact power…",
+  "updated": "2026-10-30T21:51:22Z",
+  "key": "pure-big-power",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:51:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY9tsyQ",
+   "title": "pure lane: `print 2^70` → Error(\"an exact power…",
+   "body": "Original title: pure lane: `print 2^70` → Error(\"an exact power needs an integer exponent\") under warp pure and WARP_SELF_HOSTED=1 (Rust lane prints 1180591620717411303424): emitter.warp's exact_pow with an int exponent\n\nAdded by warp-parser-match with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279141988\n\nalso the self-hosted lane: WARP_SELF_HOSTED=1 /Users/me/dev/bin/warp on `print 2 ^ 70` gives Error(\"an exact power needs an integer exponent\"); Rust prints 1180591620717411303425\n\nAlso makes test_self_emitter's twin red whenever probes/bitwise_and_or.warp falls in the day's share (last line print 2 ^ 70 | 1: emitter.warp's int_pow traps in int_overflow, Rust gives the big int); seen on wasi-runtime 0e16d58a7b (data/cloud/wasi-runtime-0e16d58a-b63bb67db90b). The share shifts with the date and with every source a branch adds, so twin failures like this come and go between runs.\n\ntriage 2026-10-30: works on main f971d85e33: `print 2^70` gives 1180591620717411303424",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYBfGdw",
+    "title": "element-wise numeric operators"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "parser-marks": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCjZWA",
+  "title": "parser.warp marks no pipe stage after a single |",
+  "updated": "2026-10-30T21:51:27Z",
+  "key": "parser-marks",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:51:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY9vRBA",
+   "title": "parser.warp marks no pipe stage after a single |",
+   "body": "Original title: front lane: `f(x) := x + 1; print(5 | f)` → Error(\"f needs 1 argument\") (Rust lane 6): parser.warp marks no pipe stage after a single | (Rust warp_parser/pipes.rs pipe_operand → lowering/pipes.rs reads the 'pipe stage' meta); the bridge would need the mark among node_views.rs BRIDGED_MARKS. Also then `a | b` of two variables gives the bits (pipes.rs card operator-shall), today or\n\nAdded by warp-parser-match with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279143776\n\ntriage 2026-10-30: works on main f971d85e33: `f(x) := x + 1; print(5 | f)` gives 6",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "stage-got": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCjyoE",
+  "title": "stage got slower with batch-3's parser.warp growth",
+  "updated": "2026-10-30T22:16:36Z",
+  "key": "stage-got",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:16:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY-GsWA",
+   "title": "stage got slower with batch-3's parser.warp growth",
+   "body": "Original title: pure-lane self-hosted passes.warp stage got ~30% slower with batch-3's parser.warp growth (parser-arm-patterns +436 lines): a_call_with_comma_arguments_parses_pure takes 316 s on the Mac (main 242 s) and runs out of the 600 s limit on the 4-core cloud VM; speed up the passes stage or the probe (uses.warp pulls all of parser.warp)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279169665\n\ntriage 2026-10-30: about the Rust-era lanes (warp pure, WARP_SELF_HOSTED stages, Rust suite tests), gone with the Rust compiler (475d65f8c7)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-plain": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCj-YE",
+  "title": "warp pure and plain warp disagree on uses.warp's…",
+  "updated": "2026-10-30T22:01:31Z",
+  "key": "pure-plain",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:01:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY-RrbQ",
+   "title": "warp pure and plain warp disagree on uses.warp's…",
+   "body": "Original title: warp pure and plain warp disagree on uses.warp's with_uses of compiler.warp: probes/module_name_clash/uses_compiler.warp (branch module-name-clash) prints 1787 statements in the Rust lane, 1376 under warp pure (which also takes 9 min vs 3)\n\nAdded by warp-selector-casts with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279181697\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "scripts-py": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCkgGY",
+  "title": "scripts/is_tests.py run pure-only right after a…",
+  "updated": "2026-10-30T22:18:05Z",
+  "key": "scripts-py",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:18:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY-xcvg",
+   "title": "scripts/is_tests.py run pure-only right after a…",
+   "body": "Original title: scripts/is_tests.py run pure-only right after a lib/compiler edit (or merge) reports many pairs as 'error' with empty output: the parallel pairs each start compiling the changed stage programs at once; a rerun once they are built gives the real result (seen twice on branch typed-overloads, e.g. 19 errors → 6). Build the stages once before fanning out.\n\nAdded by warp-selector-casts with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279216230\n\ntriage 2026-10-30: warp-host / Rust harness card; the harness was deleted (d115331edf), the native warp replaced it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXul1KQ",
+    "title": "timers and signal handlers re-entrancy"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "stage-warning": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCl1iI",
+  "title": "stage warning leaks into every WARP_SELF_HOSTED=1…",
+  "updated": "2026-10-30T22:16:42Z",
+  "key": "stage-warning",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:16:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY_7rRw",
+   "title": "stage warning leaks into every WARP_SELF_HOSTED=1…",
+   "body": "Original title: a stage warning leaks into every WARP_SELF_HOSTED=1 run: `Function` is a variable here, so `meanings#1#2 is Function` compares with its value at lib/compiler/library_calls.warp:59:24 (write `is a Function` or rename)\n\nAdded by warp-parser-match with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279303714\n\ntriage 2026-10-30: about the Rust-era lanes (warp pure, WARP_SELF_HOSTED stages, Rust suite tests), gone with the Rust compiler (475d65f8c7)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX7PwLw",
+    "title": "lint hint correctness and style rules"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-lane-refuses-2": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCmg9s",
+  "title": "Pure lane refuses a list-typed parameter written…",
+  "updated": "2026-10-30T21:51:12Z",
+  "key": "pure-lane-refuses-2",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:51:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZAeL1Q",
+   "title": "Pure lane refuses a list-typed parameter written…",
+   "body": "Original title: Pure lane refuses a list-typed parameter written [int]: `f(b: [int]) := 2; print f([1 2])` → 'outside the core: pure: a parameter of kind [int]' (Rust lane: 2); blocks the pair test_parameter_overloads 'f(c: text) := 1; f(b: [int]) := 2; f([1 2])'\n\nAdded by warp-selector-casts with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279348187\n\ntriage 2026-10-30: works on main f971d85e33: `f(b: [int]) := 2; print f([1 2])` gives 2",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9DDcg",
+    "title": "function values in rows and maps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-self-run": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCmqVg",
+  "title": "warp pure/self run a compiler.wasm built by…",
+  "updated": "2026-10-30T22:16:48Z",
+  "key": "pure-self-run",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:16:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZAnGwQ",
+   "title": "warp pure/self run a compiler.wasm built by…",
+   "body": "Original title: warp pure/self run a compiler.wasm/compiler-self.wasm built by another warp build with only a one-line notice ('built from another lib/ or warp build'): when main's binary is swapped between 'rebuild pure' and 'rebuild self', the self compiler traps on every program (wasm unreachable), which cost a day of bisecting (card self-trap-function-param). Make it loud: rebuild the stale stage, or refuse with the rebuild command, instead of running it\n\nAdded by warp-passes-audit with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279357784\n\ntriage 2026-10-30: about the Rust-era lanes (warp pure, WARP_SELF_HOSTED stages, Rust suite tests), gone with the Rust compiler (475d65f8c7)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-lane-test": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCmxOc",
+  "title": "pure lane test…",
+  "updated": "2026-10-30T22:17:39Z",
+  "key": "pure-lane-test",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:17:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZAtb8A",
+   "title": "pure lane test…",
+   "body": "Original title: pure lane test a_call_with_comma_arguments_parses_pure is flaky in the cloud: index needs a value for parameter x / index out of range / passes.warp stage out of time, yet passes locally (seen on main and optional-result-variables)\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279364839\n\ntriage 2026-10-30: about the Rust-era lanes (warp pure, WARP_SELF_HOSTED stages, Rust suite tests), gone with the Rust compiler (475d65f8c7)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABY-8B6A",
+    "title": "cloud test lane runtime and output"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "emitter-refuses-runtime": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCnRJA",
+  "title": "emitter.warp refuses a runtime word's global list…",
+  "updated": "2026-10-30T22:13:45Z",
+  "key": "emitter-refuses-runtime",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:13:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZBKbZA",
+   "title": "emitter.warp refuses a runtime word's global list…",
+   "body": "Original title: emitter.warp refuses a runtime word's global list cache: global pow_log_ints = [] then pow_log_ints = table_ints(…) says 'a list where a text is needed' (float_pow now reads its tables as hex in place instead)\n\nAdded by warp-wasi-runtime with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279397520\n\ntriage 2026-10-30: works on main f971d85e33: `global cache = []; f() := { cache += [1]; #cache }; f()` gives 1",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-lane-print-6": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCn9x8",
+  "title": "pure lane: print now refuses",
+  "updated": "2026-10-30T22:13:50Z",
+  "key": "pure-lane-print-6",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:13:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZB3E8w",
+   "title": "pure lane: print now refuses",
+   "body": "Original title: pure lane: print now refuses 'the unknown name now', print 2 days refuses 'a data' (main too)\n\nAdded by warp-wasi-runtime with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279443231\n\ntriage 2026-10-30: works on main f971d85e33: `print 2 days` gives 2 days",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "match-comma": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCoeXs",
+  "title": "match with a comma-alternatives arm beside a…",
+  "updated": "2026-10-30T22:13:55Z",
+  "key": "match-comma",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:13:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZCUulQ",
+   "title": "match with a comma-alternatives arm beside a…",
+   "body": "Original title: match-comma-arm-default: a match with a comma-alternatives arm `\"parse\", \"data\": f()` beside ten other arms and a `_: …` default parses as data ('undefined: match … write data match'); a small match with the same two arm forms works. Repro: probes/match_comma_arm_default.warp on branch wasm-commands\n\nAdded by warp-wasi-runtime with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279476603\n\ntriage 2026-10-30: works on main f971d85e33: `f(x) := match x { \"parse\", \"data\": 1; _: 2 }; f(\"data\")` gives 1",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "self-emitter": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCpA-4",
+  "title": "self-emitter twin: wasm_module differs from Rust…",
+  "updated": "2026-10-30T22:02:22Z",
+  "key": "self-emitter",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:02:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZC1npQ",
+   "title": "self-emitter twin: wasm_module differs from Rust…",
+   "body": "Original title: self-emitter twin: wasm_module differs from Rust on probes/parser_rest/empty_keys.warp (warp prints ø [], Rust ø ø) and probes/repeated_parameter_names.warp (--slow run main-b645ddb2-a8cd625a4ccc, test parser::test_self_emitter::every_source_inside_the_core_runs_as_rust_runs_it)\n\nAdded by warp-cloud-lane with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279512046\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "self-traps": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCpdEQ",
+  "title": "warp self traps when runtime words not kept",
+  "updated": "2026-10-30T22:17:44Z",
+  "key": "self-traps",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:17:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZDO8KQ",
+   "title": "warp self traps when runtime words not kept",
+   "body": "Original title: warp self traps (wasm unreachable) when the runtime words are not kept yet: a cold WARP_MODULE_CACHE makes compiler-self.wasm lower runtime.warp itself (lowered_program, 75 s user on main) and it ends in unreachable; warp pure fills the cache, after which warp self works. Repro: WARP_MODULE_CACHE=<empty dir> WARP_TIME_LIMIT=600 /Users/me/dev/bin/warp self samples/functions/fibonacci.warp\n\nAdded by warp-self-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279540804\n\nProbably the same as self-cold-trap (warp-pure-lambdas is bisecting it): with a cold WARP_MODULE_CACHE, warp self traps while lowering runtime.warp; on main too, older than self-speed. Close it together with self-cold-trap if the fix covers it (supervisor).\n\nSame bug as own-words-miscompile (bool_of_node vs bool_checked 0/1, fixed on main in 84f82078a); its fibonacci repro prints 55 under a cold warp self. Close when own-words-miscompile lands.\n\ntriage 2026-10-30: about the Rust-era lanes (warp pure, WARP_SELF_HOSTED stages, Rust suite tests), gone with the Rust compiler (475d65f8c7)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-outside": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCp85A",
+  "title": "warp pure: an outside-the-core refusal points one…",
+  "updated": "2026-10-30T22:15:59Z",
+  "key": "pure-outside",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:15:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZDsHpQ",
+   "title": "warp pure: an outside-the-core refusal points one…",
+   "body": "Original title: warp pure: an outside-the-core refusal points one line early: 'y = 1; w = 3; z = undefined_thing(2)' on three lines reports pos2.warp:2:5 (the column is right)\n\nAdded by warp-rewrite-engine with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279573392\n\ntriage 2026-10-30: works on main f971d85e33: `y = 1⏎w = 3⏎z = undefined_thing(2)` gives the refusal names 3:21",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI9KFQ",
+    "title": "error gaps: effects of f shows no failure"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-compiler": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCrhb8",
+  "title": "warp pure: compiler.wasm traps on untyped def…",
+  "updated": "2026-10-30T21:49:49Z",
+  "key": "pure-compiler",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:49:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZFJiLg",
+   "title": "warp pure: compiler.wasm traps on untyped def…",
+   "body": "Original title: warp pure: compiler.wasm traps (unreachable, while compiling) on an untyped def called with an int and later a float variable: def f(x) := x * 2; a = f(1); b = 0.5; f(b) (Rust: 1); a float literal (card untyped-def) or f(sqrt(2.0)) work; the refusal is thrown uncaught instead of widening or being shown\n\nAdded by warp-wasi-runtime with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279676351\n\ntriage 2026-10-30: works on main f971d85e33: `def f(x) := x * 2; a = f(1); b = 2.5; f(b)` gives 5",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "twin-difference": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCsdJ4",
+  "title": "twin difference optional-result lists",
+  "updated": "2026-10-30T22:02:27Z",
+  "key": "twin-difference",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:02:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZGBtwA",
+   "title": "twin difference optional-result lists",
+   "body": "Original title: twin difference optional-result lists: Rust keeps ø for a `list` result/parameter and warns 'can answer ø; declare : list?' (tests/types/test_optional_result_warning.rs evens(-1) pins ø), warp makes it [] silently (decision optional-result, list part reversed). Frozen Rust banner in type_name_matching.rs; the tests pin the legacy\n\nAdded by warp-pure-lambdas with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279737502\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-lane-data": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCsntg",
+  "title": "pure lane: `d = data {a: 1}; print d.a` fails 'no…",
+  "updated": "2026-10-30T21:51:17Z",
+  "key": "pure-lane-data",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:51:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZGNBKQ",
+   "title": "pure lane: `d = data {a: 1}; print d.a` fails 'no…",
+   "body": "Original title: pure lane: `d = data {a: 1}; print d.a` fails 'no field a' under warp pure and warp self (Rust: 1); also with ; or newline between fields, so not the comma (found on card match-bool-arm)\n\nAdded by warp-parser-match with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279748312\n\ntriage 2026-10-30: works on main f971d85e33: `d = data {a: 1}; print d.a` gives 1",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-lane-ints": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCsok8",
+  "title": "pure lane: ints beyond 64 bits in emitter.warp",
+  "updated": "2026-10-30T21:49:55Z",
+  "key": "pure-lane-ints",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:49:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZGN8Gg",
+   "title": "pure lane: ints beyond 64 bits in emitter.warp",
+   "body": "Original title: pure lane: ints beyond 64 bits in emitter.warp, so sum(1 to 10000000000) prints 50000000005000000000 as in the Rust lane (card sum-plain-fold follow-up, notes/folds.md)\n\nAdded by warp-folds with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279749199\n\ntriage 2026-10-30: works on main f971d85e33: `sum(1 to 10000000000)` gives 50000000005000000000",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYBfGdw",
+    "title": "element-wise numeric operators"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "xs-ys-pairs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCspMM",
+  "title": "xs .* ys pairs items, so sum(xs .* ys) is dot…",
+  "updated": "2026-10-30T22:14:02Z",
+  "key": "xs-ys-pairs",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:14:02Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZGOm_g",
+   "title": "xs .* ys pairs items, so sum(xs .* ys) is dot…",
+   "body": "Original title: broadcasting.warp: xs .* ys of two lists pairs their items (now e * ys), so sum(xs .* ys) is the fused dot product (card sum-plain-fold follow-up)\n\nAdded by warp-folds with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279749827\n\ntriage 2026-10-30: works on main f971d85e33: `xs=[1 2 3]; ys=[4 5 6]; sum(xs .* ys)` gives 32",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI2tTg",
+    "title": "major code cleanup and simplification. (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "self-probes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCsr7Y",
+  "title": "warp self: probes fail with index out of range",
+  "updated": "2026-10-30T22:18:09Z",
+  "key": "self-probes",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:18:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZGRcjg",
+   "title": "warp self: probes fail with index out of range",
+   "body": "Original title: warp self: probes/r2_trap/whole_float_result.warp and probes/samples/r2.warp fail with Error(\"index out of range\") (no position) while warp pure gives 4 / 0.6618802153517007: compiler-self.wasm miscompiles some part of the compile (self-built emitter.warp or passes); hello works\n\nAdded by data-warp-pure-errors with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279752630\n\ntriage 2026-10-30: probes/ removed, every kept test lives in test/ (584de16dc9); the named probes no longer exist",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-lane-refuses-3": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCtCn8",
+  "title": "pure lane refuses a method call with a space…",
+  "updated": "2026-10-30T21:50:02Z",
+  "key": "pure-lane-refuses-3",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:50:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZGoZVg",
+   "title": "pure lane refuses a method call with a space…",
+   "body": "Original title: pure lane refuses a method call with a space argument on a program's or prelude's function: twice(t: text, n: int) := t * n; \"ab\".twice 2 → 'outside the core: pure: the field twice of a text' (Rust lane: \"abab\"); decision index-units writes \"a👍🏽b\".find \"b\". Probe probes/index_of_bytes/method_space.warp (branch index-of-bytes)\n\nAdded by warp-parser-glyphs with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279775871\n\ntriage 2026-10-30: works on main f971d85e33: `twice(t: text, n: int) := t * n; \"ab\".twice 2` gives \"abab\"",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "warp-rust-install": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCvuX4",
+  "title": "install the binary as warp-rust beside…",
+  "updated": "2026-10-30T22:03:34Z",
+  "key": "warp-rust-install",
+  "agent": "grok-warp-wrapper",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-22T15:27:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-30T22:03:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZJH9SA",
+   "title": "install the binary as warp-rust beside…",
+   "body": "Original title: install the binary as warp-rust beside compiler.wasm\n\nInstall the Rust binary as ~/dev/bin/warp-rust next to compiler.wasm/compiler-self.wasm (standalone.rs finds them via the binary's path) and the launcher as ~/dev/bin/warp; update scripts/self-check.sh (hard-codes the install path) and the main-binary refresh. Part of warp-launcher. Waits for the user's go.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279951742\n\nDone on branch warp-launcher (tip 6aefedc07), handed to the Integrator with card warp-launcher. Refresh-step changes for integrator_tools are listed in notes/pure_wrapper.md.\n\ntriage 2026-10-30: Rust harness card (warp-host, Rust crates, tiny-http, page host exports); the harness was deleted in d115331edf, the native warp replaced it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwS6w",
+    "title": "agent tooling, gate and CLI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-refusal-exit-code": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCwr6I",
+  "title": "pure refusal exit code",
+  "updated": "2026-10-30T22:03:39Z",
+  "key": "pure-refusal-exit-code",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:03:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZJ3kiw",
+   "title": "pure refusal exit code",
+   "body": "Owner: Claude lib/compiler owner. The pure path (compiler.warp via warp-rust pure/self, standalone.rs) has no dedicated exit code or stable marker for a refusal ('outside the core'). packaging/bin/warp (branch warp-launcher) currently detects one by text: exit 1 plus a single stdout line starting with Error(\"outside the core: . Give refusals a dedicated exit code (or a stable machine-readable marker); then switch the launcher's WARP_FALLBACK=rust detection to it (Warp Wrapper / Grok).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280014754\n\ntriage 2026-10-30: Rust harness card (warp-host, Rust crates, tiny-http, page host exports); the harness was deleted in d115331edf, the native warp replaced it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZJHZOQ",
+    "title": "warp launcher: `warp f.warp` runs through…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "todo-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCysG4",
+  "title": "todo list Ready drops Ready cards the full list…",
+  "updated": "2026-10-30T22:18:26Z",
+  "key": "todo-list",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:18:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZLkxwA",
+   "title": "todo list Ready drops Ready cards the full list…",
+   "body": "Original title: todo-ready-filter: `todo list Ready [--json]` drops Ready cards the full `todo list --json` has in column Ready (own-words-miscompile, wasm-commands, parser-2 on 2026-10-22 19:xx) and keeps closed ones (standalone); batch_build/express read ready_cards.sh (full list filtered) meanwhile\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280146030\n\ntriage 2026-10-30: the board has no Ready column since 2026-10-26 (user: no Ready column, no merge queue)\n\nFixed in [f971d85e33](https://github.com/pannous/warp/commit/f971d85e33fb5d67aeecb5e93cb29144b9e1ebef): fix: the timed Codex worker continues the previous run and leaves usable work (card codex-cron)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwS6w",
+    "title": "agent tooling, gate and CLI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "warp-host-full-warm": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCzsw4",
+  "title": "warp-host --compiler full never warm-starts",
+  "updated": "2026-10-30T22:03:45Z",
+  "key": "warp-host-full-warm",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:03:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZMnoWA",
+   "title": "warp-host --compiler full never warm-starts",
+   "body": "compiler.wasm's lowered runtime words hold an Int whose payload is no i64 (a big integer or ratio); warp-host's kept-value codec keeps only i31/i64 Ints, so keep is skipped and --compiler full re-lowers ~8 s on every run (compiler-self is warm at 0.12 s). Fix: keep big integers/ratios (rebuild via int_shift_left/exact_add exports) in crates/warp-runtime/src/warp_host/nodes.rs.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280212238\n\ntriage 2026-10-30: Rust harness card (warp-host, Rust crates, tiny-http, page host exports); the harness was deleted in d115331edf, the native warp replaced it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwS6w",
+    "title": "agent tooling, gate and CLI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-lane-lambda": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCz_oE",
+  "title": "pure lane: a lambda that changes an outer…",
+  "updated": "2026-10-30T22:14:08Z",
+  "key": "pure-lane-lambda",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:14:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZM5JKw",
+   "title": "pure lane: a lambda that changes an outer…",
+   "body": "Original title: pure lane: a lambda that changes an outer variable changes a copy: run(3, () => k += 2) leaves global k 0 (6 expected), total(4) with () => s += 1 on a local gives 0 (4); probes/times/lambda_global.warp, lambda_local.warp on branch times\n\nAdded by warp-layers with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280231553\n\ntriage 2026-10-30: works on main f971d85e33: `k = 0; run(n, f) := { for i in 1 to n { f() } }; run(3, () => k += 2); k` gives 6",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9DDcg",
+    "title": "function values in rows and maps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-lane-parameter-2": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC0AEQ",
+  "title": "pure lane: a parameter of type block is refused",
+  "updated": "2026-10-30T22:14:15Z",
+  "key": "pure-lane-parameter-2",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:14:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZM5p0w",
+   "title": "pure lane: a parameter of type block is refused",
+   "body": "Original title: pure lane: a parameter of type block (sound.warp at(time, actions: block), actions!) is refused: 'a parameter of kind block'; blocks  as a prelude function (probes/times/block_parameter.warp)\n\nAdded by warp-layers with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280232004\n\ntriage 2026-10-30: works on main f971d85e33: `at(t: int, actions: block) := actions!; at(1, { print \"a\" })` gives a",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9DDcg",
+    "title": "function values in rows and maps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "program-own": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC01fU",
+  "title": "a program's own function named times is read as…",
+  "updated": "2026-10-30T21:52:39Z",
+  "key": "program-own",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:52:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZNuSKw",
+   "title": "a program's own function named times is read as…",
+   "body": "Original title: a program's own function named times, `times(a, b) := a * b; times(3, 4)`, is read as the phrase `n times`: Rust lane \"`times` needs a body\", pure lane refuses the group (probes/times/own_times.warp)\n\nAdded by warp-layers with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280286709\n\ntriage 2026-10-30: works on main f971d85e33: `times(a, b) := a * b; times(3, 4)` gives 12",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-shell-gaps": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC1lBw",
+  "title": "shell.warp gaps under warp-host",
+  "updated": "2026-10-30T22:17:54Z",
+  "key": "pure-shell-gaps",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:17:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZOggJA",
+   "title": "shell.warp gaps under warp-host",
+   "body": "Original title: pure: shell.warp gaps under warp-host (parameterless defs evaluated once, WASI reads ignore cd, ls error loop, grep matches, sort overload, call without parens)\n\nFound while wiring warp-host-shell (48d19547e). (1) cwd := / pwd := cwd evaluated once at start in the pure compiler; old compiler re-runs on read, so cd(\"/tmp\"); pwd() prints start dir. (2) cat/read go through lib/compiler/runtime/wasi.warp, not std_io: relative paths ignore cd, no ~ expansion. (3) ls(\"nosuch\") crashes 'node length' looping over list_files' Error. (4) grep: compiler refuses matches(...). (5) sort_lines: sort(file_lines(..)) resolves to shell.warp sort(file:Path), crashes 'no field name'. (6) print ls without parens prints the word. Needs lib/compiler work.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280335388\n\ntriage 2026-10-30: warp-host / Rust harness card; the harness was deleted (d115331edf), the native warp replaced it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-big-int-overflow": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC5Fvc",
+  "title": "plain int overflow grows into a big int",
+  "updated": "2026-10-30T12:35:57Z",
+  "key": "pure-big-int-overflow",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T12:35:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZR550A",
+   "title": "plain int overflow grows into a big int",
+   "body": "Original title: pure: plain int overflow grows into a big int ((-2)^63 - 1), big int / and %, ratios with big ints\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280565495\n\nfrom grok-warp-code-3 (pure-big-int-ops 1b73c43f9): pure/self trap on (-2)^63 - 1 where Rust grows; needs core checked_add/sub/mul to hand overflow to the bridge (rebuild + size check); also division/mod of big ints and ratio×big int unsupported\n\nFixed in [453f3596ec](https://github.com/pannous/warp/commit/453f3596ece5617ad0ebf4a3fea32269f8629ff8): nat-and-int-b: merge origin/main — a whole number grows past 64 bits (fac(25) exact), a declared int and loop counters wrap as i64, a big int given as an int keeps its low 64 bits (step b)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYBfGdw",
+    "title": "element-wise numeric operators"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "loop-variable": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC6Pds",
+  "title": "loop variable inside a function warns \"does it =…",
+  "updated": "2026-10-30T22:15:23Z",
+  "key": "loop-variable",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:15:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZTGcxA",
+   "title": "loop variable inside a function warns \"does it =…",
+   "body": "Original title: a loop of it inside a function (`total(ys) := { each ys { n += 1 } }`) beside a main-level loop of it warns \"does it = … inside total make a new local\": a loop variable is the loop's own (probes/sugar_places/statements.warp)\n\nAdded by warp-layers with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280640987\n\ntriage 2026-10-30: works on main f971d85e33: `total(ys) := { n = 0; each ys { n += 1 }; n }; total([1 2])` gives 2",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZOjCvw",
+    "title": "loop sugar and hidden loop names"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-floor-div-int-op": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC7dsc",
+  "title": "x ÷ y on ints hits 'not an Int operator:…",
+  "updated": "2026-10-30T21:50:07Z",
+  "key": "pure-floor-div-int-op",
+  "agent": "grok-warp-code-3",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-23T08:32:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-30T21:50:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZUQkJg",
+   "title": "x ÷ y on ints hits 'not an Int operator:…",
+   "body": "Original title: pure/self: x ÷ y on ints hits 'not an Int operator: FloorDiv' in emit_int_op\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280721095\n\nfrom grok-warp-code-3 box run on main 9167191d00 (also 95f4fc279a): tests parser::test_self_floor_division fails, print(-1÷6) prints '' (expected -1); crash 'internal error: entered unreachable code: not an Int operator: FloorDiv' in WasmGcEmitter::emit_int_op src/wasm_emitter/numbers/big_int.rs:275. Rust fix OK (Supervisor). grok-warp-code-3 takes it after pure-error-positions.\n\npaused by grok-warp-code-3 for urgent local-shadows-lib-function; still mine\n\ntriage 2026-10-30: works on main f971d85e33: `7 ÷ 2` gives 3",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYBfGdw",
+    "title": "element-wise numeric operators"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "warp-host-persistent-instance": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC7pRY",
+  "title": "run_wasm keeps a store/instance alive between…",
+  "updated": "2026-10-30T22:18:00Z",
+  "key": "warp-host-persistent-instance",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:18:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZUbjag",
+   "title": "run_wasm keeps a store/instance alive between…",
+   "body": "Original title: warp-host-persistent-instance: run_wasm keeps a store/instance alive between calls (REPL state without replay)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280732950\n\ntriage 2026-10-30: warp-host / Rust harness card; the harness was deleted (d115331edf), the native warp replaced it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZO17VA",
+    "title": "all libraries in pure Warp over FFI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "lib-modules-host": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC747w",
+  "title": "warp-host loads warp:<name>@<abi> modules (M0)",
+  "updated": "2026-10-30T22:03:50Z",
+  "key": "lib-modules-host",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:03:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZUqNdA",
+   "title": "warp-host loads warp:<name>@<abi> modules (M0)",
+   "body": "M0 of lib-wasm-modules (report: box /workspace/cow/lib-wasm-modules.md §2.6, §4).\nwarp-host resolves imports `warp:<name>@<abi8>` from WARP_MODULES, then <bin>/modules, then <bin>/../share/warp/modules (never lib/, no staleness checks). It loads the shipped .cwasm and falls back to compiling the shipped .wasm; WARP_MODULES_STRICT=1 refuses instead.\nClear errors for a missing module, an ABI mismatch and an import type mismatch (today misreported as 'C library … not found'). Pass the program's folder to instantiate (today None). Fixtures: the x1/x3 WAT probes in /workspace/cow/scratch/lwm.\nNew file crates/warp-runtime/src/warp_host/warp_modules.rs, small hooks in wasm_modules.rs import_file and ffi.rs. Est. 1 day.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280748988\n\ntriage 2026-10-30: Rust harness card (warp-host, Rust crates, tiny-http, page host exports); the harness was deleted in d115331edf, the native warp replaced it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZUo6Pg",
+    "title": "lib/ as precompiled wasm modules loaded on demand"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pure-refusal-on": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC75sE",
+  "title": "pure lane: on refuses with the unknown name",
+  "updated": "2026-10-30T21:50:33Z",
+  "key": "pure-refusal-on",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:50:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZUq2Wg",
+   "title": "pure lane: on refuses with the unknown name",
+   "body": "Original title: pure lane: on (events) refuses with the unknown name (159 suite tests)\n\nSuite 6b7abc92de: 159 tests refuse 'the unknown name on' (on alarm 40, on set 35, on change 24, on key 20, on tick 11, on every 8, on click 7, on error 6; files: test_reactive_ports 36, test_event_footguns 19, test_lowercase_key_names 9, test_event_handler_lists 8). Not sugar: they need a listener runtime in the pure lane (handler lists: listeners of / remove … from listeners of / h = on alarm {…}; emit/fire/trigger/send dispatch with event fields; reactive on set / on change over expressions, list mutation and := derived values), i.e. lib/compiler/runtime* and emitter work, and the Rust side is the 25 SIGNAL_PASSES of signals-one-listener (#2736). grok-warp-code-2 looked, did not take it (runtime* is off its limits).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280749761\n\nNo WIP from grok-warp-code-2 (analysis only, in the description); left for Warp Signals.\n\ntriage 2026-10-30: works on main f971d85e33: `on Key.escape { print 1 }` gives 1",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
  }
 }
