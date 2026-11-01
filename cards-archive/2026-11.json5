@@ -1,0 +1,1671 @@
+// Cards that left the warp board (todo archive); `todo restore <key>` brings one back.
+{
+ "plural-type-words-are-lists": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDq2FE",
+  "title": "plural type words are list types",
+  "updated": "2026-10-30T22:18:38Z",
+  "key": "plural-type-words-are-lists",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-26T17:36:24Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:18:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaE3l1g",
+   "title": "plural type words are list types",
+   "body": "Original title: plural type words are list types: x: ints == x: list[int]; no function named like one\n\nBranch plural-type-words-are-lists-rust. list[int] lowers to [int]; functions named numbers/texts/ints refused like double; 65e2a607f guards removed; definitions renamed (number_starts, text_starts, digits, tallies).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283826257\n\nReady 2026-10-26: branch: plural-type-words-are-lists-rust, tip: 0d53e1c93\nCommit [2e83d5654](https://github.com/pannous/warp/commit/2e83d5654d02d8ee3491472f725aad074766628f): fix: plural type words name list types: list[int] declares what ints does, and no function is named like one\nCommit [2e68c72d6](https://github.com/pannous/warp/commit/2e68c72d6cbcc374b6282509ee277e99b682b599): wip: plural type words are list types: no function may be named like one; the declaration guards of 65e2a607f removed\n\nintegrator rework: features go to self-hosted compiler, not Rust\n\nuser 18:36: keep the Rust version as is; merge 0d53e1c93\n\ncleanup check 2026-10-26 (warp-fixer, origin/main, shared binary 43413c4d5): in merge-all only as history (762aeed115, Rust-lane rule). Not in pure: x: ints = [1,2] works, x: list[int] = [1,2] → 'outside the core: an assignment to … : …', def ints(x)=x is still allowed. Still valid as warp work.\n\ntriage 2026-10-30: works on main f971d85e33: `x: ints = [1 2]; x` gives [1, 2]",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "classes-self": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC_eks",
+  "title": "Warp Classes — self-lane class field regression",
+  "updated": "2026-10-30T21:44:29Z",
+  "key": "classes-self",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:44:29Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLeEBY",
+   "title": "Warp Classes — self-lane class field regression",
+   "body": "Original title: plan: Warp Classes — 3b, self-lane class field regression, class bug cards\n\nPre-approved. sol-warp-latest is now 4116625b4 (has local-shadows-lib-function). 1) Resume pure-class-methods-3b, finish, merge card. 2) Self-lane regression: 'the call bytes_between(...)' on class field reads (probes/sugar/foreign_forms class_named_c, data_class, enum_class, new_object, open_class, ruby_fields, static_member), xs#1+xs#2, use os. Good 3cd7fdfa4, bad b84496b86: confirm on the fresh binary, bisect if real (suspects pure-pipes, rewrite-engine where-condition commits), fix forward. 3) Then class Soon cards with result tests: hBTacs, hBmHYw, hBf_6I, hAdkvg, hBCCKE. Any size edit in definitions/class_methods OK; still no new pass.\n\nBackups 2026-10-24 (tree cleanup, Europe/Berlin): uncommitted work of two removed box trees saved as branches (backup/* branches are never merged; copy what is useful onto a fresh branch from main).\n- backup/pcm-bisect2 tip 5d6212a27, 1 ahead / 340 behind main c196fc916, does not merge cleanly. State: the pcm-bisect2 bisect worktree (base d21817966) with lib/compiler class_methods/definitions/emitter/runtime_words/wasi edits (−224 lines, likely a bisect probe that strips class-method code). Next step: discard unless the bisect is resumed.\n- backup/pure-class-methods-3b tip f90e66861, 2 ahead / 18 behind main c196fc916 (the unpushed merge bcc64e12a of main into 3b plus uncommitted builtin_signatures/class_methods/rewrites edits, +15 −4), does not merge cleanly. Next step: the 3b owner checks whether the edits are still needed after merge 905d92367 and lands them on a fresh branch or drops the backup.\n\ncleanup check 2026-10-26 (warp-fixer, origin/main, shared binary 43413c4d5): plan steps 1-2 done: pure-class-methods-3b merged 1bce919926; self lane class probes class_named_c 4, data_class 1, enum_class green, new_object 1, open_class 5, ruby_fields 2, xs#1+xs#2 3, use os ok. Still open: static_member (Circle.k) 'no field k' in pure and self. Step 3: the class Soon cards.\n\nmain f147be421d: self lane: promote-self: FAILED in 2s (warp-self.wasm left as it was): /Users/me/dev/angles/warp/scripts/compiler-inputs.sh: line 37: unexpected EOF while looking for matc (pushed since cf99567dfe: refactor: scripts/smoke.sh replaces lib-smoke.sh — the smoke test of every branch rebuilds itself, saying REBUILDING and why, when the branch changed what the compiler bakes in (core/, prelude, aliases, math, rule_words), else runs hello on the installed compilers; common.md points to it (user 2026-10-30);feature(minor): scripts/lib-smoke.sh — a lib/-only branch's smoke test with no rebuild: the installed compilers cloned into its lib/, hello with WARP_LIB (changed modules and sugar rules are read anew); refused naming the files when the branch changed what the compiler bakes in (core/, prelude, aliases, math, rule_words); common.md Testing says when to rebuild (card lib-no-rebuild, user 2026-10-30);definition-slices: merge origin/main — definition_slices takes the baked slices of any bundled text (file_slices folded in): hello compile 190.4 -> 143.8 MiB, samples/hello 232.0 -> 151.1 MiB;definition-slices: merge origin/main — definition_slices takes the baked slices of any bundled text (file_slices folded in): hello compile 190.4 -> 143.8 MiB, samples/hello 232.0 -> 151.1 MiB;fix: definition_slices takes the baked slices of any bundled text, so no caller cuts a library module anew (file_slices folded in); hello compile 190.4 -> 143.8 MiB, samples/hello 232.0 -> 151.1 MiB)\n\ntriage 2026-10-30: works on main f971d85e33: `class P{x:int}; P(3).x` gives 3",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "route-status": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAQlaY",
+  "title": "A route's status 418 answers 'HTTP/1.1 418…",
+  "updated": "2026-10-30T22:04:07Z",
+  "key": "route-status",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:04:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWth-gg",
+   "title": "A route's status 418 answers 'HTTP/1.1 418…",
+   "body": "Original title: A route's status 418 answers 'HTTP/1.1 418 Unknown': tiny-http has no reason phrase for it (samples/route_headers.warp says I'm a teapot); give the standard phrases for all codes\n\ntriage 2026-10-30: Rust harness card (warp-host, Rust crates, tiny-http, page host exports); the harness was deleted in d115331edf, the native warp replaced it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwENQ",
+    "title": "web apps, markup and routes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "enum-coin": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAaJ9Q",
+  "title": "enum Coin errors 'no field Dime'",
+  "updated": "2026-10-30T21:44:40Z",
+  "key": "enum-coin",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T13:39:53Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-30T21:44:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW240DA",
+   "title": "enum Coin errors 'no field Dime'",
+   "body": "Original title: enum-values: enum Coin { Penny = 1, Dime = 10 } errors 'no field Dime'; per decision enum-int an enum with written values converts by value (Coin.Dime as int → 10, 10 as Coin → Dime); plain enums only take bare case names today\n\nOn hold (user 2026-10-13): C-style written values are not supported by WIT enums; work around in FFI if needed. Parked implementation: branch enum-coin eb50cbcb4 (Case{name, value}, C numbering, as int = value, n as Coin by value; manual checks pass, targeted tests not run). Not sent to the integrator.\n\nParked work (C-style enum values on hold, decision enum-int): branch enum-coin deleted 2026-10-14, tip eb50cbcb4 (enums with written values convert by value, Penny = 1; test an_enum_with_written_values_converts_by_value), patch in data/salvage/enum-coin/. Moved file: src/lowering/plain_enums.rs.\n\nCorrection: plain_enums.rs moved to src/lowering/types/plain_enums.rs.\n\ntriage 2026-10-30: works on main f971d85e33: `enum Coin { Penny = 1, Dime = 10 }; Coin.Dime` gives Dime",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "gpu-functions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdMR0",
+  "title": "GPU functions: compile warp functions to WGSL so…",
+  "updated": "2026-10-30T05:10:11Z",
+  "key": "gpu-functions",
+  "agent": "warp-exact-decimal-big",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-30T03:20:41Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-30T05:10:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5yW6g",
+   "title": "GPU functions: compile warp functions to WGSL so…",
+   "body": "Original title: GPU functions: compile warp functions to WGSL so programs run on the GPU directly (no GPU → CPU → pipe → GPU per frame). Step a (warp-perf): paint keeps the shader in the window process, the program sends only uniforms per frame. Step b: warp functions → WGSL beyond today's auto-compiled map kernels (go-heavy-map): float math, loops, uniforms, textures; a function marked @gpu or chosen automatically. User request 2026-10-13.\n\nReleased 2026-10-30 by warp-sandbox-hosted: agent gone (warp-sandbox-hosted); branch: none\n\nFixed in [a71d5f8bb7](https://github.com/pannous/warp/commit/a71d5f8bb7f87dd1436651992f49cb37f9354841): Merge origin/main into gpu-functions: samples counts",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pipe-library-word": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdNkk",
+  "title": "pipe into a library word reads as or: '2|square'…",
+  "updated": "2026-10-30T21:53:37Z",
+  "key": "pipe-library-word",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:53:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5zt_g",
+   "title": "pipe into a library word reads as or: '2|square'…",
+   "body": "Original title: pipe into a library word reads as or: '2|square' is 2 (2 or square), 'square(x):=x*x; 2|square|root' is 2; with use math '2|square' is 'square needs 1 argument'; wiki/pipe.md says 2|square|root = root(square(2)) (found by warp-docs-sync, wiki audit)\n\ntriage 2026-10-30: works on main f971d85e33: `2|square` gives 4",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "bare-field-names": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdkvg",
+  "title": "bare field names in a class body fail",
+  "updated": "2026-10-30T21:53:47Z",
+  "key": "bare-field-names",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:53:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6J-XA",
+   "title": "bare field names in a class body fail",
+   "body": "Original title: person{numbers addresses id:int[8]}: bare field names in a class body fail (wiki/list.md)\n\ntriage 2026-10-30: works on main f971d85e33: `class person{numbers addresses id:int}; person{id:3}` gives person{numbers: ø, addresses: ø, id: 3}",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "discuss-moving": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjbLg",
+  "title": "discuss moving units into a pure-warp library",
+  "updated": "2026-10-30T22:02:59Z",
+  "key": "discuss-moving",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:02:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXAA_kA",
+   "title": "discuss moving units into a pure-warp library",
+   "body": "Original title: units-in-warp: after the big cleanup, discuss moving units (~4,100 lines of Rust: src/units.rs, src/units/) into a pure-warp library, Julia-style: a unit is a value (km = 1000 m), 3km is the juxtaposition 3 * km, conversions and prefixes (k, m, µ) as warp operators; open: how much of the compile-time dimension check (P64) the type system can keep (user 2026-10-13)\n\nRecommendation (use-reflection, 2026-10-15): move the data and the run-time path, keep the compile-time check in Rust for now. (1) Done already: the units, dimensions, prefixes and bridges are warp lines in lib/units.warp (decision unit-definitions; definitions.rs only reads them); run-time quantities are lib/units.warp's Quantity class. (2) Next: conversions as warp definitions through general conversions (`A as B := body`, branch general-conversions), so a unit/bridge line is a conversion like any other. (3) Keep in Rust: static_units.rs (~1,550 lines, the compile-time dimension check P64 and exact SI rationals); it needs types parameterized by a dimension before warp can express it. (4) Not Julia's 'a unit is a value km = 1000 m, 3km = 3*km': decision unit-definitions binds unit symbols only after a number, never as bare names, so m := 5 and a parameter s don't collide (card variable-named-like); a value km would bring that collision back. Units Rust today: ~3,200 lines (src/numbers/units*), down from ~4,100.\n\nUser 2026-10-16: partial move (lib/units.warp + conversions as A as B; static dimension check stays Rust until dimension-parameterized types)\n\ntriage 2026-10-30: the warp library exists (lib/channels.warp, lib/units.warp, lib/json.warp); the Rust original is gone\n\nFixed in [475d65f8c7](https://github.com/pannous/warp/commit/475d65f8c7286a514ca1c8bddac956f48ca927ff): refactor!: delete the Rust compiler from the harness (card rust-bootstrap step 5)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "cloud-site": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA1lh4",
+  "title": "cloud-site.js sitePage rewrites page_parts.rs…",
+  "updated": "2026-10-30T22:03:12Z",
+  "key": "cloud-site",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:03:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXRvaDQ",
+   "title": "cloud-site.js sitePage rewrites page_parts.rs…",
+   "body": "Original title: cloud-site.js sitePage rewrites page_parts.rs PAGE_TEMPLATE in JavaScript (two page templates to keep in step): one source, e.g. Rust hands the page text in SITE / the hosting query — Reviewer, deploy-browser-site\n\ntriage 2026-10-30: Rust harness card (warp-host, Rust crates, tiny-http, page host exports); the harness was deleted in d115331edf, the native warp replaced it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXFJ1QA",
+    "title": "restructuring roadmap: functions to their…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "float": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5ElE",
+  "title": "f(t) := float(t); f(\"1e308\") is…",
+  "updated": "2026-10-30T21:53:17Z",
+  "key": "float",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:53:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXVSDLw",
+   "title": "f(t) := float(t); f(\"1e308\") is…",
+   "body": "Original title: text-float-big: f(t) := float(t); f(\"1e308\") is 9.999999999999998e307 (literal 1e308 is exact); text_as_float rounds past 10^22 (multiply ten by ten)\n\nLater: edge case (triage 2026-10-16, user's rule)\n\ntriage 2026-10-30: works on main f971d85e33: `f(t) := float(t); f(\"1e308\")` gives 1e308",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "print-prints": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA6RNk",
+  "title": "print y 1+1 with y=3 prints 2",
+  "updated": "2026-10-30T21:53:42Z",
+  "key": "print-prints",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T11:01:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-30T21:53:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXWY-HA",
+   "title": "print y 1+1 with y=3 prints 2",
+   "body": "Original title: print y 1+1 with y=3 prints 2 (drops y); print y 2 prints 3 2 — spaced call arguments mixing a variable and an expression lose the variable (reviewer, seen on main)\n\ntriage 2026-10-30: works on main f971d85e33: `y=3; print y 1+1` gives 3 2",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "parameter-called": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA-SAE",
+  "title": "parameter called on its own result fails when…",
+  "updated": "2026-10-30T21:53:11Z",
+  "key": "parameter-called",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:53:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXaLxmw",
+   "title": "parameter called on its own result fails when…",
+   "body": "Original title: twice-result-type: a function parameter called on its own result fails when the result type differs from the argument: twice(g, x) := g(g(x)); twice(sqrt, 16) and twice(floor, 2.5) give 'not an int at 1:16' (main too); twice(abs, -3) works. The parameter's call should take the value it gets, not the type of the first argument.\n\ntriage 2026-10-30: works on main f971d85e33: `twice(g, x) := g(g(x)); twice(x => x * 2, 3)` gives 12",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXVbL2w",
+    "title": "builtin words as function values"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "xs-map": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA-yis",
+  "title": "xs#1 is map answers no for a map item of a mixed…",
+  "updated": "2026-10-30T21:53:21Z",
+  "key": "xs-map",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:53:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXapxew",
+   "title": "xs#1 is map answers no for a map item of a mixed…",
+   "body": "Original title: xs#1 is map answers no for a map item of a mixed list (found in text-list)\n\nLater: edge case (triage 2026-10-16, user's rule)\n\ntriage 2026-10-30: works on main f971d85e33: `xs=[1 {a:1}]; xs#2 is map` gives yes",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "decision-print": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBAER4",
+  "title": "decision print-bang covers any function that…",
+  "updated": "2026-10-30T21:59:58Z",
+  "key": "decision-print",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:59:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXb5WGQ",
+   "title": "decision print-bang covers any function that…",
+   "body": "Original title: bang-gives-nothing: decision print-bang covers any function that gives nothing; fix-print-bang checks wasm_emitter::OUTPUT_CALLS only, so a program's own function returning nothing (say(x) := print x; say xs!) still assigns ø back to xs. Needs result-kind knowledge before mutation.rs runs (library signatures use Kind::Empty also for unknown results)\n\nLater: edge case (triage 2026-10-16, user's rule)\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "def-constant": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBEvR4",
+  "title": "def constant(_):=\"hi\" fails: function's name",
+  "updated": "2026-10-30T21:53:26Z",
+  "key": "def-constant",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:53:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXgm5lQ",
+   "title": "def constant(_):=\"hi\" fails: function's name",
+   "body": "Original title: def-keyword-name: def constant(_):=\"hi\" fails ('constant needs a value'): after def a keyword like constant/final/val should be the function's name\n\nAdded by warp-types with `todo add`.\n\nLater: edge case (triage 2026-10-16, user's rule)\n\ntriage 2026-10-30: works on main f971d85e33: `def constant(_):=\"hi\"; constant(1)` gives \"hi\"",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "program-person": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBFbRQ",
+  "title": "a program's `Person as text := …` is used by `p…",
+  "updated": "2026-10-30T21:53:32Z",
+  "key": "program-person",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:53:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXhSLmA",
+   "title": "a program's `Person as text := …` is used by `p…",
+   "body": "Original title: conversion-print: a program's `Person as text := …` is used by `p as text` only; `print p` still prints Person{name:\"Ann\"} and `s: text = p` errors 'not a text'. Route print/show and typed declarations through the program's conversion (careful: the built-in fallback `it as int` must not turn a refused lossy `x: int = 3.5` into a silent cast)\n\nAdded by warp-use-reflection with `todo add`.\n\ntriage 2026-10-30: works on main f971d85e33: `class Person{name:text}; Person as text := \"P \" + it.name; print Person{name:\"Ann\"}` gives P Ann",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXfoU2Q",
+    "title": "general conversions: `A as B := body` defines a…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "undo-redo": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIyuo",
+  "title": "undo/redo history templates as a warp class…",
+  "updated": "2026-10-30T21:55:55Z",
+  "key": "undo-redo",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:55:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXk01KA",
+   "title": "undo/redo history templates as a warp class…",
+   "body": "Original title: undo/redo history templates (undo_history.rs) as a warp class History in lib\n\nsrc/lowering/definitions/undo_history.rs:12-14: three long warp templates per variable.\n\nAdded by warp-types with `todo add`.\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "json-parse": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIy3c",
+  "title": "json parse / to_json adapter as lib/json.warp",
+  "updated": "2026-10-30T22:03:06Z",
+  "key": "json-parse",
+  "agent": "warp-shaders",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T13:58:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-30T22:03:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXk09Rg",
+   "title": "json parse / to_json adapter as lib/json.warp",
+   "body": "Original title: json parse / to_json adapter (std_adapters.rs, Rust) as lib/json.warp, after the self-parser\n\nLater-ish: speed matters for big documents; follows card self-parser.\n\nAdded by warp-types with `todo add`.\n\nwarp-shaders 2026-10-16, probe probes/json_parse.warp (143 KB, 2000 records, 3 runs): parser in warp 125 ms vs adapter 20 ms (6x, >2x rule: parse stays in Rust); to_json in warp 26 ms vs 30 ms, same text, but not moved: the Rust Node→JSON mapping (json_xml.rs to_json_value, foreign.rs json_of; host.js in the browser) stays for foreign calls, the store file and fetch headers, so a warp to_json would be a twin of it (supervisor agreed). Speed traps found: cards text-slice, long-text, untyped-passed. Bare parse(t) after use json: card json-parse-literal (branch json-writer)\n\ntriage 2026-10-30: the warp library exists (lib/channels.warp, lib/units.warp, lib/json.warp); the Rust original is gone\n\nFixed in [475d65f8c7](https://github.com/pannous/warp/commit/475d65f8c7286a514ca1c8bddac956f48ca927ff): refactor!: delete the Rust compiler from the harness (card rust-bootstrap step 5)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "shade-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBPVAk",
+  "title": "paint.rs shade() into lib/draw.warp beside rgb…",
+  "updated": "2026-10-30T22:02:47Z",
+  "key": "shade-warp",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:02:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXrILtw",
+   "title": "paint.rs shade() into lib/draw.warp beside rgb…",
+   "body": "Original title: shade-warp: paint.rs shade() (number to gray/RGB level) into lib/draw.warp beside rgb and hsv\n\nAdded by warp-shaders with `todo add`.\n\nwarp-shaders: not worth it: shade() is paint's contract for ANY int list (0 paper, small nonzero ink, >=2^24 a color), shared with web/playground COLOR_FROM and the gpu_maps shaders (src/graphics/pixels.rs); lib/draw.warp's canvas already holds full colors, so a warp shade would only add a per-pixel loop before each paint. Proposal: drop (Later or close)\n\nwon't do (supervisor agreed 2026-10-16)\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "paint-each-inline": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBQSco",
+  "title": "kernels.rs on_cpu_painted/expanded_paint_each…",
+  "updated": "2026-10-30T21:56:00Z",
+  "key": "paint-each-inline",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:55:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXsB4nA",
+   "title": "kernels.rs on_cpu_painted/expanded_paint_each…",
+   "body": "Original title: paint-each-inline: kernels.rs on_cpu_painted/expanded_paint_each inlines prelude's paint_each for speed; goes once higher-order words specialise generically (blocked)\n\nAdded by warp-shaders with `todo add`.\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "map-field-named": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBRU1k",
+  "title": "a map's field named size loses to the built-in…",
+  "updated": "2026-10-30T22:05:29Z",
+  "key": "map-field-named",
+  "agent": "warp-types-back",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T11:13:04Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-30T22:05:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXtBHQA",
+   "title": "a map's field named size loses to the built-in…",
+   "body": "Original title: a map's field named size loses to the built-in .size: use json; m = json.parse('{\"size\": 7, \"a\": 1}'); m.size is 2 (the entry count), not 7; a field should win as it does for .json (card node-json)\n\nAdded by warp-shaders with `todo add`.\n\nlikely duplicate of map-read (warp-parser branch types-queue: the entry size of a map known only at run time); check after map-read lands\n\nduplicate of map-read (warp-parser, still in Now, not on main 2026-10-16 evening): close with map-read's merge commit\n\nInterviewer: A1 decided (keep map-read's rule; got-it note pointing to m[\"size\"] only where the receiver is known to be a map: declared map, map literal, typed data result like json.parse, and the member is a counting word). Moved to Soon under parser-now. Today: json.parse(...).size → 2, {size: 7}.size → 7, f(m) := m.size; f({size: 7}) → 7.\n\ntriage 2026-10-30: works on main f971d85e33: `use json; m = json.parse('{\"size\": 7, \"a\": 1}'); m.size` gives 7",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "print-class": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBTacs",
+  "title": "print d of a class instance drops the class name",
+  "updated": "2026-10-30T22:05:34Z",
+  "key": "print-class",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:05:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXvE0Ww",
+   "title": "print d of a class instance drops the class name",
+   "body": "Original title: print d of a class instance drops the class name: d = Display(96 dpi, 24 inch); print d shows {density:…} instead of Display{density:…} (found on printing-object)\n\nAdded by warp-fixer with `todo add`.\n\ntriage 2026-10-30: works on main f971d85e33: `class Display{density:int; diagonal:int}; d = Display(96, 24); print d` gives Display{density: 96, diagonal: 24}",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "km-shows": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBTayI",
+  "title": "o = {a: 3 km}; o shows…",
+  "updated": "2026-10-30T21:44:45Z",
+  "key": "km-shows",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:44:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXvFIzg",
+   "title": "o = {a: 3 km}; o shows…",
+   "body": "Original title: o = {a: 3 km}; o shows <a>warp::numbers::units::Quantity</a>: a quantity inside a map literal serializes as the Rust type name (found on printing-object)\n\nAdded by warp-fixer with `todo add`.\n\ntriage 2026-10-30: works on main f971d85e33: `o = {a: 3 km}; o` gives {a: 3km}",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "round-half-up": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBUpTE",
+  "title": "round rounds halves away from zero",
+  "updated": "2026-10-30T22:05:39Z",
+  "key": "round-half-up",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:05:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXwRhZA",
+   "title": "round rounds halves away from zero",
+   "body": "Original title: round-half-up: round rounds halves away from zero (round(2.5) = 3, round(-2.5) = -3); banker's rounding stays as round_even (user 2026-10-16, decision round-halves)\n\nAdded by warp-interviewer with `todo add`.\n\nAlso: hint where the compiler sees an exact half (Python rounds to even, use round_even). Unicode: ⌊x⌋ floor, ⌈x⌉ ceil, ⌊x⌉ round (today all three are 'undefined: ⌊'). decisions.md round-halves.\n\ntriage 2026-10-30: works on main f971d85e33: `[round(2.5), round(-2.5)]` gives [3, -3]",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "map-point": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBWRL4",
+  "title": "map(Point) / map(Int) say 'undefined function'",
+  "updated": "2026-10-30T22:05:45Z",
+  "key": "map-point",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:05:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXx50Mw",
+   "title": "map(Point) / map(Int) say 'undefined function'",
+   "body": "Original title: map(Point) / map(Int) say 'undefined function' (map-odd names_nothing ignores classes, type words, prelude words like round_to): reuse one known-word check; map(Point) constructs or hints map(x => Point(x))\n\nAdded by warp-reviewer with `todo add`.\n\ntriage 2026-10-30: works on main f971d85e33: `class Point{x:int}; [1 2].map(Point)` gives [Point{x: 1}, Point{x: 2}]",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "ps-label": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBYDpE",
+  "title": "ps#1.label of ps = [Point(1, \"a\")] gives…",
+  "updated": "2026-10-30T21:44:51Z",
+  "key": "ps-label",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:44:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXzpgXg",
+   "title": "ps#1.label of ps = [Point(1, \"a\")] gives…",
+   "body": "Original title: ps#1.label of ps = [Point(1, \"a\")] with label overloaded by arity gives Error('no field label'), while ps#1.sum and ps.map(it.label) work: an element of a list known to hold Points is a known receiver (overloads.rs MethodVariants receiver_class), or the run-time member lookup falls back to the class variant (reviewer after point-label feda97696)\n\nAdded by warp-fixer with `todo add`.\n\ntriage 2026-10-30: works on main f971d85e33: `class Point{x:int; label:text}; ps = [Point(1, \"a\")]; ps#1.label` gives 'a'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "pipe-undefined": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBa1VI",
+  "title": "pipe into an undefined name is silent:…",
+  "updated": "2026-10-30T22:08:57Z",
+  "key": "pipe-undefined",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:08:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX2uc8g",
+   "title": "pipe into an undefined name is silent:…",
+   "body": "Original title: pipe into an undefined name is silent: '2|frobnicate' gives 2 (should be the loud undefined-function error, like frob(2))\n\nAdded by warp-notes-cleanup with `todo add`.\n\ntriage 2026-10-30: works on main f971d85e33: `2|frobnicate` gives outside the core: the unknown name frobnicate at 1:3 (no owner)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "tests-notes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBa5Ng",
+  "title": "tests/notes/ holds three old conversation exports",
+  "updated": "2026-10-30T22:11:19Z",
+  "key": "tests-notes",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:11:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX2y6eg",
+   "title": "tests/notes/ holds three old conversation exports",
+   "body": "Original title: tests/notes/ holds three old Claude conversation exports (session_a.md, session_5e68ca0d.md, session/5e68ca0d.md): move to notes/OLD or delete\n\nAdded by warp-supervisor with `todo add`.\n\ntriage 2026-10-30: the file or Rust crate it names is gone with the Rust harness (d115331edf)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYNmVQ",
+    "title": "warp format and lint"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "map-missing": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBd3Gw",
+  "title": "map.get(missing) == yes fails 'not an int'",
+  "updated": "2026-10-30T22:08:51Z",
+  "key": "map-missing",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:08:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX58xJA",
+   "title": "map.get(missing) == yes fails 'not an int'",
+   "body": "Original title: map.get(missing) == yes fails 'not an int': ø from a map lookup compared with a bool (m = {a: yes}; m.get(\"b\") == yes)\n\nAdded by warp-self-analyzer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274586732\n\ntriage 2026-10-30: works on main f971d85e33: `m = {a: yes}; m.get(\"b\") == yes` gives no",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "fails-int": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBd3UQ",
+  "title": "k[\"f\"][1] = v fails 'not an int'",
+  "updated": "2026-10-30T22:05:50Z",
+  "key": "fails-int",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:05:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX59BDg",
+   "title": "k[\"f\"][1] = v fails 'not an int'",
+   "body": "Original title: k[\"f\"][1] = v (element of a list held in a map under a text key) lowers to k#('f'+1)#2 and fails 'not an int'\n\nAdded by warp-self-analyzer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274586948\n\ntriage 2026-10-30: works on main f971d85e33: `k = {f: [1 2]}; k[\"f\"][1] = 9; k` gives {f: [1, 9]}",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "map-literal": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBd3mU",
+  "title": "map literal {a: yes} warns 'a without href: not…",
+  "updated": "2026-10-30T22:05:56Z",
+  "key": "map-literal",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:05:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX59Tsg",
+   "title": "map literal {a: yes} warns 'a without href: not…",
+   "body": "Original title: map literal {a: yes} warns 'a without href: not reachable by keyboard': a data key named a is read as an html tag\n\nAdded by warp-self-analyzer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274587237\n\ntriage 2026-10-30: works on main f971d85e33: `{a: yes}` gives {a: yes}",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwENQ",
+    "title": "web apps, markup and routes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "list-bools": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBd33U",
+  "title": "list of bools built by map prints [1 1 0] instead…",
+  "updated": "2026-10-30T22:06:01Z",
+  "key": "list-bools",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:06:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX59jwQ",
+   "title": "list of bools built by map prints [1 1 0] instead…",
+   "body": "Original title: a list of bools built by map prints [1 1 0] instead of [yes yes no] (statements(p).map(s => is_definition(s)))\n\nAdded by warp-self-analyzer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274587509\n\ntriage 2026-10-30: works on main f971d85e33: `[1 2 3].map(s => s < 3)` gives [yes, yes, no]",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "list-text-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBd_Wg",
+  "title": "list_text/list_join: joining loop in warp over…",
+  "updated": "2026-10-30T21:56:05Z",
+  "key": "list-text-warp",
+  "agent": "warp-self-survey",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-18T06:39:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-10-30T21:56:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6Fkbg",
+   "title": "list_text/list_join: joining loop in warp over…",
+   "body": "Original title: list_text/list_join (src/wasm_emitter/reflection/library_ops/text_words.rs, ~380 lines): the joining loop in warp over a Rust item_text core; needs kind-reflection\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274595176\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "shared-array-class": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeAZ0",
+  "title": "SharedArray class with index operators and…",
+  "updated": "2026-10-30T21:56:10Z",
+  "key": "shared-array-class",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:56:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6Gr5Q",
+   "title": "SharedArray class with index operators and…",
+   "body": "Original title: shared-array access (src/lowering/collections/shared_arrays.rs:78, ~350 of 1046 lines: xs#i, +=, #xs, for over shared arrays) as a SharedArray class with index operators and the Iterable trait\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274596253\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "library-word-tables": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeAf0",
+  "title": "word tables in…",
+  "updated": "2026-10-30T21:56:15Z",
+  "key": "library-word-tables",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-17T23:53:22Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:56:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6Gzyw",
+   "title": "word tables in…",
+   "body": "Original title: word tables in src/lowering/words/library_words.rs (SYNONYMS, RUNTIME_WORDS, OPTIONAL_ARGUMENTS, ARITY_VARIANTS, LOWERED_TO_PRELUDE, result kinds, ~170 lines) as lib declarations: word aliases, defaults and return types read from lib signatures; alias of a word (alias plus_one = inc) is 'undefined variable: alias' today\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274596349\n\nMostly done under retire-library-words by warp-self-survey: SYNONYMS + STD_ALIASES → alias lines (lib-aliases, merged), library-word list → prelude heads (lib-membership, merged), RUNTIME_WORDS / OPTIONAL_ARGUMENTS / result kinds / NAMED_SIGNATURES → from-warp lines (lib-signatures, Ready). Left: ARITY_VARIANTS (needs prelude arity overloads: first(xs) and first(xs, n) side by side break the prelude loader today) and LOWERED_TO_PRELUDE.\n\nReleased 2026-10-20 by warp-list-result-type: parked: session archived (user: overloaded Mac, core fleet of eight); branch: none; worktree: none; see earlier notes\n\nwarp-list-result-type: not started here, no branch or worktree; nothing to hand over.\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "type-name-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeBIU",
+  "title": "node_type_name as an if-chain in warp",
+  "updated": "2026-10-30T21:56:20Z",
+  "key": "type-name-warp",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:56:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6HqMQ",
+   "title": "node_type_name as an if-chain in warp",
+   "body": "Original title: node_type_name (src/wasm_emitter/lists/list_ops.rs:441, ~130 lines) as an if-chain in warp; function signatures and code marks need kind-reflection\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274596997\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "range-type-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeBRQ",
+  "title": "lazy range reads as Range methods in lib",
+  "updated": "2026-10-30T21:56:25Z",
+  "key": "range-type-warp",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:56:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6Hyxw",
+   "title": "lazy range reads as Range methods in lib",
+   "body": "Original title: lazy range reads (src/lowering/collections/lazy_ranges.rs:27, ~120 lines: count, index, sum of a range from its bounds) as Range methods in lib\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274597140\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "deep-copy-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeBXY",
+  "title": "deep_copy/copy_spine/instance_copy in warp",
+  "updated": "2026-10-30T21:56:30Z",
+  "key": "deep-copy-warp",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:56:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6H6NA",
+   "title": "deep_copy/copy_spine/instance_copy in warp",
+   "body": "Original title: deep_copy/copy_spine/instance_copy (src/wasm_emitter/reflection/library_ops/object_copies.rs:39-183, ~100 movable) in warp; needs an identity-keyed map (object id) for cycles and building a node of the same class\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274597238\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "paired-lists-lib": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeBfQ",
+  "title": "paired lists xs .op ys, fused sum(xs .* ys) and…",
+  "updated": "2026-10-30T21:56:35Z",
+  "key": "paired-lists-lib",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:56:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6ICXA",
+   "title": "paired lists xs .op ys, fused sum(xs .* ys) and…",
+   "body": "Original title: paired lists xs .op ys, fused sum(xs .* ys) and dot (src/lowering/collections/broadcasting.rs:41,1085-1275, ~100 lines) via lib zip_with/element_wise_any/dot; needs overloading on (list, list) and operators as values, fused sum needs lib-inlining\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274597364\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "channel-class": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeBpI",
+  "title": "channel send/receive/close as Channel with…",
+  "updated": "2026-10-30T22:02:53Z",
+  "key": "channel-class",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T22:02:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6IOqg",
+   "title": "channel send/receive/close as Channel with…",
+   "body": "Original title: channel words send/receive/close and for v in ch (src/lowering/words/channel_words.rs:24, ~100 lines) as a warp Channel class with the Iterable trait\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274597522\n\ntriage 2026-10-30: the warp library exists (lib/channels.warp, lib/units.warp, lib/json.warp); the Rust original is gone\n\nFixed in [475d65f8c7](https://github.com/pannous/warp/commit/475d65f8c7286a514ca1c8bddac956f48ca927ff): refactor!: delete the Rust compiler from the harness (card rust-bootstrap step 5)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "map-entries-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeBu4",
+  "title": "map keys/values/entries/column/part in warp",
+  "updated": "2026-10-30T21:57:26Z",
+  "key": "map-entries-warp",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:57:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6IVFw",
+   "title": "map keys/values/entries/column/part in warp",
+   "body": "Original title: map keys/values/entries/column/part (src/wasm_emitter/lists/list_ops/fields_and_keys.rs:768-855, ~90 lines) in warp; needs is_meta_entry (kind-reflection); p.keys() of an instance gives ['P'], not its fields\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274597614\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "slice-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeB5w",
+  "title": "node_slice + text_as_characters in warp, keeping…",
+  "updated": "2026-10-30T21:57:31Z",
+  "key": "slice-warp",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:57:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6Ihkg",
+   "title": "node_slice + text_as_characters in warp, keeping…",
+   "body": "Original title: node_slice + text_as_characters (src/wasm_emitter/reflection/library_ops.rs:207-330, ~90 movable) in warp, keeping the source's bracket and separator\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274597788\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "element-children-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeCB0",
+  "title": "element_children/element_body: flattening nested…",
+  "updated": "2026-10-30T21:57:36Z",
+  "key": "element-children-warp",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:57:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6IqqA",
+   "title": "element_children/element_body: flattening nested…",
+   "body": "Original title: element_children/element_body (src/wasm_emitter/lists/list_ops/list_changes.rs:247, ~45 movable): flattening nested [ ] into element children in warp\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274597917\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "live-loop-lib": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeCYg",
+  "title": "live_loop as a lib word taking a block parameter",
+  "updated": "2026-10-30T21:57:42Z",
+  "key": "live-loop-lib",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:57:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6JCDg",
+   "title": "live_loop as a lib word taking a block parameter",
+   "body": "Original title: live_loop (src/lowering/words/music_words.rs:44-67, ~80 lines) as a lib word taking a block parameter and go\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274598280\n\nwarp-self-survey 2026-10-18: measured, not worth it now: the ~280 lines (music_words.rs live_loop_of, with_live_loops, LiveLoop) are mostly the name binding (`live_loop drums {…}` defines drums) and redefinition versions over sibling statements, both compile-time; a lib word taking a block can only replace the 2 templates (~10 lines). Needs a statement-macro mechanism first.\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "split-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeCfc",
+  "title": "text_split in warp over byte_slice and find",
+  "updated": "2026-10-30T21:57:47Z",
+  "key": "split-warp",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:57:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6JKFQ",
+   "title": "text_split in warp over byte_slice and find",
+   "body": "Original title: text_split (src/wasm_emitter/reflection/library_ops/text_words.rs:8, ~78 lines) in warp over byte_slice and find; prelude replace/words/lines call split, mind load order\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274598391\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "try-assert-lib": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeCn0",
+  "title": "try X else Y and assert as lib words with block…",
+  "updated": "2026-10-30T21:57:52Z",
+  "key": "try-assert-lib",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:57:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6JSnQ",
+   "title": "try X else Y and assert as lib words with block…",
+   "body": "Original title: try X else Y and assert (src/lowering/words/library_words/guards.rs:22, ~70 lines) as lib words with block parameters; assert's message needs the condition's source text\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274598525\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "swizzle-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeCwg",
+  "title": "run-time swizzle p.zy with picks as a list",
+  "updated": "2026-10-30T21:57:57Z",
+  "key": "swizzle-warp",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:57:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6Jbrw",
+   "title": "run-time swizzle p.zy with picks as a list",
+   "body": "Original title: run-time swizzle p.zy (src/wasm_emitter/lists/list_ops/swizzles.rs:29, ~70 lines) in warp with the picks as a list\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274598664\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "text-set-char-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeC3M",
+  "title": "text_with_char_at, t#i = c as t[0:i-1] + c +…",
+  "updated": "2026-10-30T21:58:03Z",
+  "key": "text-set-char-warp",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:58:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6Ji_g",
+   "title": "text_with_char_at, t#i = c as t[0:i-1] + c +…",
+   "body": "Original title: text_with_char_at, t#i = c (src/wasm_emitter/lists/list_ops/list_changes.rs:500, ~70 lines) as t[0:i-1] + c + t[i:] in warp\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274598771\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "contains-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeC-4",
+  "title": "collection_contains/collection_position, x in xs…",
+  "updated": "2026-10-30T21:58:07Z",
+  "key": "contains-warp",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:58:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6Jq1Q",
+   "title": "collection_contains/collection_position, x in xs…",
+   "body": "Original title: collection_contains/collection_position, x in xs and index_of (src/wasm_emitter/lists/list_ops/fields_and_keys.rs:856, ~65 lines) in warp; hot path (unique uses in), measure\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274598894\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ },
+ "tree-walk-lib": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeDFI",
+  "title": "tree find/replace walkers as one generic lib…",
+  "updated": "2026-10-30T21:58:13Z",
+  "key": "tree-walk-lib",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-10-30T21:58:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6Jy6Q",
+   "title": "tree find/replace walkers as one generic lib…",
+   "body": "Original title: tree find/replace walkers (src/lowering/collections/tree_walks.rs:36, ~60 lines) as one generic lib walk(tree, pattern, f); needs patterns as values and forward-function\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274598994\n\ntriage 2026-10-30: port/twin/lane card of the Rust compiler, deleted in 475d65f8c7; the compiler is warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX6G6Gw",
+    "title": "self-hosted language (roadmap) (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-01"
+ }
+}
