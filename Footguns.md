@@ -429,7 +429,10 @@ reason it was refused, NumPy's broadcasting (add 4 to each element), has its own
 `.*` `./`). A list on the right concatenates, `[1 2 3] + [4 5]`; a one-item list, `xs += [4]`, hints that the brackets
 are not needed. Not yet implemented (card xs-item): today `[1 2 3]+4` is still the type error naming both forms.
 `./` glued to what follows, not to an operand before it, is a file path (card play-mozart): `play ./mozart.mp3`,
-`xs ./2` is the list `[xs "./2"]`; divide each with a space, `xs ./ 2`, or glued to the operand, `xs./2`. A list variable plus a number
+`xs ./2` is the list `[xs "./2"]`; divide each with a space, `xs ./ 2`, or glued to the operand, `xs./2`. In practice
+a mild footgun: values divided element-wise (number lists, vectors) rarely meet code that handles paths, so a wrong
+reading shows up at once as a type error. Paths are written as these literals, not quoted texts (decision
+path-literals-preferred, [[significant-whitespace]]). A list variable plus a number
 (`pixel + 4`, the ignored `test_array_operations`) stays a type error.
 `1 -1` (a space before the sign, none after) asks list or arithmetic; unanswered it is the list `[1 -1]` with a warning,
 the subtraction is written `1 - 1`. Only after a number literal: `x -1` subtracts.
