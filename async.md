@@ -21,12 +21,6 @@ html=await job
 Here `await` makes sure the task is started (if it was paused) and waits for its value.
 (Decided 2026-10-03: `!` after a function mutates in place and `{…}!` evaluates, so `job!` is not await.)
 
-Implemented (warp, 2026-10-04): a module runs on one thread, so `go f(x)` runs the task to its end where it starts;
-`await job` is then its value, and a task auto-casts to its value (`job + 1`). `once job finishes: …` (also `once the
-download finishes:` for `go download(url)`) runs at once, the task being done; a handler of a pause or stop
-(`on download.stop : …`) never runs and `stop job` / `job.stop()` have nothing to stop: both are warnings (errors under
-`use strict`).
-
 Real threads (warp, 2026-10-04, user decision; design in notes/threads.md): `go f(x)` runs f on its own thread, in a
 fresh instance of the program, so two tasks overlap:
 
@@ -52,8 +46,25 @@ apply(g, v) := g(v)
 await go apply(shout, "hey")
 ```
 
-`stop job`, `pause job` and `resume job` control a running task; awaiting a stopped one is the error
-`task f: task stopped`. A task pauses where a loop starts, natively and in the browser:
+Natively a task runs truly in parallel on its own thread, with no extra keyword. Only the JavaScript page runs tasks
+cooperatively (one at a time, switching where a task sleeps or waits) until it offers real threads (decision
+tasks-parallel, 2026-11-03). `task` and `thread` name the same type.
+
+### Controlling a task (decided 2026-11-03)
+
+| word | does | reading the job afterwards |
+|---|---|---|
+| `finish job` / `await job` | lets it run to its end and waits for it | its value |
+| `pause job` / `stop job` | suspends it; `resume job` or an await continues it | its value (the await resumes it) |
+| `cancel job` / `job.cancel()` | ends it now, without a result | the error `job was cancelled` |
+| `end job` | refused: `end job: did you mean finish job (let it run to its end) or cancel job (end it now)?` | — |
+
+- `finish` is a soft alias of `await`: a library word, so a program may define its own `finish`.
+- `stop` means `pause`, as a stopped job in a Unix shell, and warns `stop pauses job; to end it: cancel job`.
+- `end` has no default because neither reading can be undone: cancel loses the work, finish may never return.
+- A task put into a place typed as a value is awaited in between: `n: int = go f(3)` is `n: int = await go f(3)`,
+  also for a value-typed parameter, a value-typed return, and a program's final value. An untyped place or one typed
+  `task`/`thread` keeps the task: `job = go f(3)`, `job: task = go f(3)`.
 
 ```wasp
 spin(n) := { i = 0; while i < n { i += 1 }; i }
@@ -63,8 +74,23 @@ resume job
 await job
 ```
 
-`once job finishes:` and `on job.stop:` run at the first statement that sees the event. In the browser tasks run on
-Workers (the playground isolates itself for shared memory).
+```wasp
+job = go spin(100000000000)
+cancel job
+try await job else -1    # -1
+```
+
+`once job finishes:`, `once job pauses:`, `on job.stop:` and `on job.cancel:` run when the task does so. On real
+threads that is when the task gets there, so a variable a handler sets is read after `await job`:
+
+```wasp
+job = go 3
+once job finishes: x = 7
+await job
+x    # 7
+```
+
+In the browser tasks run on Workers (the playground isolates itself for shared memory).
 
 Shared arrays are the one thing tasks share (P44): `shared hits = int[1]` makes Ints every task reaches (`float[n]`
 makes floats), `go count(hits)` passes the same array, and `hits#1 += 1` adds atomically:
