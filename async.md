@@ -94,6 +94,9 @@ x    # 7
 
 In the browser tasks run on Workers (the playground isolates itself for shared memory).
 
+How it is built and where it goes next (isolates on real threads, the native port's steps, and green threads in
+WebAssembly: stack switching, JSPI, Asyncify): [notes/threads.md](https://github.com/pannous/warp/blob/main/notes/threads.md).
+
 Shared arrays are the one thing tasks share (P44): `shared hits = int[1]` makes Ints every task reaches (`float[n]`
 makes floats), `go count(hits)` passes the same array, and `hits#1 += 1` adds atomically:
 
