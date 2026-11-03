@@ -14420,5 +14420,1919 @@
    "type": "Issue"
   },
   "left_board": "2026-11-02"
+ },
+ "paint-shader-values": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBRtDg",
+  "title": "paint(shader, values) without a size answers 'not…",
+  "updated": "2026-11-01T04:31:06Z",
+  "key": "paint-shader-values",
+  "agent": "warp-shaders",
+  "try": "WARP_NO_WINDOW=1 bash test/gpu/test_paint_sizes.sh",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T03:41:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T04:31:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXtW63w",
+   "title": "paint(shader, values) without a size answers 'not…",
+   "body": "Original title: paint-shader-values: paint(shader, values) without a size answers 'not an int' (samples/compute_toys/dandelion.warp passes 960, 540): a map as the second argument should be the values at the default size\n\nAdded by warp-compute-toys with `todo add`.\n\nFixed in [fd81b9e423](https://github.com/pannous/warp/commit/fd81b9e42379182ebe096c6b9cabc9b09ea718b1): fix: paint(s) and paint(s, values) paint at the program's own width and height where it assigns both, else at the view's size, and paint(shader, width, height) of a shader without holes paints it (cards paint-shader-dimensions, paint-shader-values, canvas-paint-arity; Supervisor under the night rule)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwKTg",
+    "title": "samples and demo programs"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "sample-never": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBWiTQ",
+  "title": "sample warp_compiled_wgsl_shader never ends…",
+  "updated": "2026-11-01T04:44:41Z",
+  "key": "sample-never",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T03:38:28Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-01T04:44:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXyJrWw",
+   "title": "sample warp_compiled_wgsl_shader never ends…",
+   "body": "Original title: wgsl-shader-headless: sample warp_compiled_wgsl_shader never ends without a GPU adapter (cloud Linux --full, main 2acda915): 'still running after 60s, loop while window_open'; turns playground slice 3 red in the cloud lane\n\nAdded by warp-cloud-tests with `todo add`.\n\nReleased 2026-11-01 by warp-shaders: agent gone (warp-shaders); branch: none\n\nChecked 2026-11-01 (warp-shaders): the sample ends on every path. Its loop is a 5 s clock loop (since 5f17f8de58, before the card's 2acda915; 'loop while window_open' was a guess). GPU: 5.0 s, about 100 PNGs. WARP_GPU=off (CPU, the cloud box's case): one 960×540 frame of swirl on the CPU takes 16.5 s here and then the loop ends. A slower GPU-less box crosses the 60 s harness limit, and that was the 'never ends'. A missing adapter fails loudly natively (warp_gpu.c 'no GPU adapter', exit 1) and in the browser (host-gpu.js answeredWithin, 5 s). No fix is needed: a cheaper CPU fallback must not shrink paint_each's size (test/gpu/test_gpu_matches_cpu.sh compares the two pixel by pixel). The cloud lane is gone since 2026-10-28.\n\nFixed in [b29ae3d849](https://github.com/pannous/warp/commit/b29ae3d849a662598a0b746303d47a48c41a2f28): match-symbol-arms: merge origin/main — match-symbol-arms: merge origin/main — an undeclared capitalised word in a match arm is a symbol value: Saturday | Sunday => yes matches data(Sunday), not Monday; a declared enum case (plain or of a sum type), class, variable or function of that name wins (node_matches symbol_values, ~30 lines; decision (1), night rule OK); test test_match_symbol_arms 2/2, 107 match/enum/pattern/class files unchanged",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "refuses-calling": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBlaCM",
+  "title": "shader_of(g) refuses g calling program functions",
+  "updated": "2026-11-01T05:11:30Z",
+  "key": "refuses-calling",
+  "agent": "warp-float-param-typing",
+  "try": "WARP_NO_WINDOW=1 warp 'k(p) := p.x * 3; g(x, y) := [k([x, y]), 0.0, 0.0]; paint(g, 4, 4)'",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T04:43:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T05:11:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYCIdRg",
+   "title": "shader_of(g) refuses g calling program functions",
+   "body": "Original title: shader-of-helpers: shader_of(g) refuses a g calling the program's functions ('WGSL cannot compute g ((k [x, y]))') while paint(g, w, h) translates the same g to a shader; shader_of misses the program functions (with_program_functions). Repro: k(p) := p.x * 3; g(x, y) := k([x, y]); print shader_of(g)\n\nAdded by warp-ocean with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=275081251\n\nFixed in [428ad1d0e0](https://github.com/pannous/warp/commit/428ad1d0e03435a116926d4b5c3485fa1eba1dba): fix: a unit word the program binds as a function is its own after a number argument: paint(g, 4, 4) of a function g is no 4 grams, apply(4, h) no 4 hours (card refuses-calling, Supervisor under the night rule)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "typed-parse": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDYmYM",
+  "title": "Typed parse: parse<T>(json) checks the data…",
+  "updated": "2026-11-01T12:21:53Z",
+  "key": "typed-parse",
+  "agent": "codex",
+  "try": "/Users/me/dev/bin/warp 'class User { id: number }; parse(\"{id:7}\", User).id'",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T05:48:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T06:44:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZy1hJQ",
+   "title": "Typed parse: parse<T>(json) checks the data…",
+   "body": "Original title: Typed parse: parse<T>(json) checks the data against a declared type\n\nIdea from a Bun example (screenshot from the user, 2026-10-25):\n\n    import { JSON } from \"bun\";\n    type User = { id: number; name: string };\n    JSON.parse<User>('{\"id\":\"7\",\"name\":\"Ada\"}');\n    // TypeError: id must be number, received string\n    // bun build --compile --aot\n\nThe type argument of parse is not only a cast: the declared type becomes a validator (ahead of time, generated from the type), so wrong data fails at the parse with a precise message naming the field, the expected type and what was received.\n\nFor warp: a typed parse, e.g. parse<User>(text) or user := User(json), that checks field names and types against the class/type declaration and reports the first mismatch with its path (id must be number, received string). Open questions: coercion (\"7\" to 7) opt-in or never; nested and list fields; optional fields; whether the check is compiled from the type.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=282630531\n\nprogress: reproduced generic parse refusal and positional class construction; next investigate library sugar and declaration reflection for a generated validator (tip fc9d733547)\n\nprogress: merged current main; existing computed rule words can inspect the whole program and class declarations; next add outcome tests and generate validation (tip 8a1d0a56caa99277c6eb26f5a29a10e5927b3e99)\n\nprogress: added outcome test; valid typed parse fails with unknown name parse of User, mismatch already refuses; next generate class validator without coercion (tip 13c6026262b7ea8998de0f7ead956ab8db8d7687)\n\nprogress: outcome test committed; generic spelling is one symbol and type-hole patterns do not match; two-argument rewrite matches, next generate validator via rule word (tip 80c776f23319ae39568baf94c951672258588cc9)\n\nprogress: merged origin/main; reproduced failing generic outcome; investigating generated library validator (tip 5d19b4d8c0)\n\nprogress: added failing outcome test for parse(text, User), confirming the library spelling matches a rewrite; next generate class validation (tip 668db94649056b5738ece3b990c2e493c3b6ab75)\n\nprogress: outcome test now requires the mismatch diagnostic; direct JSON map checks and construction work, extra keys require explicit checking; next finish generator (tip 68f7b6a7a5)\n\nprogress: added experimental class-based generator, not registered or complete; build running, next register and verify before implementing missing field and nested checks (tip 1129c211b4)\n\nprogress: registered experimental generator; next build and validate checks (tip f5281dd054a64ada6ac4ab8ce61be42586465b11)\n\nprogress: added nested, list, missing and unknown field outcomes; generator build in progress (tip 34912cdf6c78281ecc8d030a3a829fd5d6119be5)\n\nprogress: verified nested construction and list predicates; map membership needs keys.contains on installed compiler; build still in progress (tip 7cd3e846087d15501df46817f29f0d3d07298324)\n\nprogress: added caught missing, unknown and nested field diagnostics; waiting for generator build (tip 6548c648d066a7587c192419f227c1fbae9a6bff)\n\nprogress: specified optional, null and defaulted field outcomes; generator build continues (tip 2267232862fa2eb4aaffd79ccd02038155e5d5da)\n\nprogress: smoke passed but generator fails no field id; experimental Type annotation handling next to rebuild and verify (tip 07aed6c24adebcac718bfa18a70f59c36071c6c0)\n\nprogress: Type annotation experiment rebuilding; numeric diagnostic probe needs normalization (tip 4a01027a4e955d0acf3901fb0f34e10e082522ea)\n\nprogress: merged current main; resumed interrupted annotation build, then verify generator and complete validation\n\nprogress: added failing outcome for rejecting a non-object JSON root; annotation compiler rebuild running, then verify and implement validation (tip 3403e9a9d2)\n\nprogress: root object outcome and direct diagnostic probe recorded; annotation build still running, then verify generated validator and complete field checks (tip 9669f9e0fd)\n\nprogress: merged current main; previous build ended without a result, rebuilding before validator checks (tip a9ec254dd2)\n\nprogress: added a generic mismatch diagnostic outcome, which currently refuses the unknown parse of User; build running before validator checks (tip 174f1c78e6)\n\nprogress: added generic diagnostic test; smoke compiler build failed hash 3a88dad5dfb35e21 but current scripts discarded underlying diagnostic, waiting for build-failed-store before retry; validator remains incomplete (tip e927742275)\n\nprogress: merged retained-build-diagnostics tooling from main; prior hash failed without retained cause; rebuild with new tooling after current dot-product build finishes (tip da30f9e4f5)\n\nprogress: merged failure-retention tooling and recorded retry instructions; rebuild after dot-product build finishes (tip 3843ab6a9a)\n\nprogress: restarted smoke with retained diagnostics; check running build before further compiler changes and merge latest main before final validation (tip 42187a8297)\n\nprogress: merged current main; retained build was interrupted with only seed step in log, restarting via stale-lock recovery; validator remains incomplete (tip 1d4342a6b973a5f301ee32415ba0708679ad7c6d)\n\nprogress: added one-based list mismatch diagnostic outcome; installed compiler refuses parse, retained-log rebuild running before validator changes (tip f932399d157d4fe4705ce484691c82d153a1d46d)\n\nprogress: generic parse matches adjacent-node rewrite hole; next guard a computed rule word on parse of and generate validation (tip 2229afff2534bf8279c6f89f13f27d37446cc45f)\n\nprogress: retained seed build failed on Type pattern; use class-view type inspection and add guarded generic rewrite, rebuild and validator checks next (tip 57f222e51599fd32dd1f93637dbbc739579d60c2)\n\nprogress: retrying smoke for annotation fix and guarded generic rule; verify outcomes after build (tip cc2a0a7b13eccc6b7b2751d41c2b30f64cc5cdb6)\n\nprogress: revised compiler smoke passes; 15 of 21 typed parse outcomes fail, generic library rule does not fire and generated two-argument code is an error value; debugging required (tip 79ca216521ecdb55e2f4b0afc0b0c4c4fcc33cb3)\n\nprogress: direct generated-code probe exposed middle-dot temporary parsing as an operator; scoped lambda returns 7, generator updated, rebuild pending (tip 4b26eeb9e4e0faf090246da21c2025e1dad966f6)\n\nprogress: multiline generic inline rule reaches generator; investigate difference from semicolon and sugar timing before judging library route (tip aad4124f4ee55a7747a5c010ff33e4e6d737bb74)\n\nprogress: scoped temporary build passes smoke but 15/21 outcomes fail; probes identify Node versus View extraction and unescaped source text, fixes require rebuild (tip bbbe246c2bf177839ea81543b82ac3def29a2416)\n\nprogress: merged current main before validating annotation and JSON escaping fixes (tip 01355b3557857ec8c11059bede638962ee089832)\n\nprogress: merged main and started smoke for Node-view and quoting fixes; rerun outcomes and complete validation after build (tip b17372e8f382f02e844b0ef024e0f5265ff19b00)\n\nprogress: direct probes show default-preserving construction and one-based list diagnostic paths; current compiler build continues before implementation (tip 83ad89a857259568a0f493eb1908c2d16c8efa47)\n\nprogress: retained seed build failed because quoted_text has no owner; switched to existing to_json serializer, rebuild and outcomes still needed (tip 8169c69bfb1a5d27aad8124158acdf84764aa4af)\n\nprogress: merged current main before checking serializer build (tip 6002dc5b2bf544ecf9d20b02a114393239df49c4)\n\nprogress: started merged-main smoke for to_json serializer and Type-view extraction, inspect build then rerun outcomes (tip bcf99a73fe42a519393834252123798aed55d47b)\n\nprogress: to_json also unavailable to compiler; local escaping round-trips quote/backslash in direct probe, rebuild and all typed outcomes remain (tip 4e291c2bb6268fb0975c9e3d75e42064be5eddca)\n\nprogress: merged main before validating local source escaping (tip 0fa6167e8dbe6ab32c9a72d037aeb6b247516cc8)\n\nprogress: merged main and started smoke for locally escaped JSON source, inspect result then rerun outcomes (tip f35fd0cba68820858f3bb409f132f2560274583f)\n\nprogress: Node text escaping round-trips in direct runtime probe; compiler build still running, typed outcomes unverified (tip ec2dd1d2ef8a807026ba511cf5aa1f4639d47d06)\n\nprogress: smoke passed; inline generic JSON5 constructs User id 7, quoted JSON and library cases still fail; changed source handling to preserve syntax nodes, rebuild needed (tip 5fe0a97bc9a2f3dadaa197113fe3ce81310b7c37)\n\nprogress: merged main for syntax-node construction validation (tip cabd11a467fb2d118f1c7f2be066e939f99c0ee8)\n\nprogress: merged main and started smoke for preserving input AST, then rerun inline quoted and typed outcomes (tip 4a751f74d93a3133067fd4d4b3085481fa55cc61)\n\nReleased 2026-10-31 by codex: agent gone (codex); branch: typed-parse (pushed, not merged)\n\nprogress: added computed-source outcomes; inline generic variable works with use json, automatic rules still fail; investigate binding and reach (tip e10f8e2d49)\n\nprogress: merged origin/main; smoke rebuilding, computed-source outcomes still need implementation (tip df83232a99635c8d45ee4d449700499ffe1d6453)\n\nprogress: identified reserved $source binding; inline $input rule returns 7 for computed input, literal still fails; build running before applying fix (tip b517f2a1d7)\n\nprogress: fixed reserved input-hole binding in both library rules; merged-main smoke passed, rebuild and complete validator outcomes next (tip df7ab38ce8)\n\nprogress: input binding fix pushed; smoke failed rebake due stale baked tables, direct worktree build running for outcome feedback; landing blocked on smoke (tip b81eb8696d)\n\nprogress: merged current main; prior direct build ended without compiler artifact, retrying smoke and validator outcomes (tip 7045c88c83468ece289ef30c154f5e8f4c766195)\n\nprogress: added failing boolean validation outcomes; merged-main smoke rebuilding, then implement and verify validation (tip fe2350360262dd899146b992ab923768da7cd332)\n\nprogress: generic property grouping reproduced and inline rewrite works; investigating early JSON module rule reach while build runs (tip a1c3de1ce3630f2db081bf4ef713a5b11efb5314)\n\nprogress: merged-main smoke passed but 19/25 typed outcomes fail; inline early rule works for simple field, module-rule experiment blocked by retained rebake failure (tip 9d9e24edc695139332751741d02323bcc6cc1d5d)\n\nprogress: merged main for rebake repair; verifying the early JSON rule and validator (tip 6c1e8e7b97e57a8be00ac7afa0b30745a599ffc4)\n\nprogress: added outcomes for required false and zero values; merged-main smoke rebuilding before early rule and validator checks (tip a1ec9cc76cb9d7011ea3e2538237fd76246d98b7)\n\nprogress: early two-argument JSON rule works and smoke passes; root object check added from a passing direct probe, rebuild and remaining validator outcomes next (tip 96cf104935af36710cfaedb182c2f32b58134b4d)\n\nprogress: root-object validation passes its outcome and smoke; remaining fields, diagnostics and generic parsing need implementation (tip 4bffbdcaea296dc8f03c290a4bbfc83a20520f46)\n\nprogress: root outcome passes; unknown field check added after direct probe, rebuilding before validation (tip 037228d07ff2b638a7fcba2189ec4e83d37ce767)\n\nprogress: unknown-field and root outcomes pass with smoke; missing, nested, list, optional and generic validation remain (tip e4a51d56e3c11f1b70a821b317d643b52bc57cb4)\n\nprogress: merged current main after root and unknown field checks passed; complete remaining validator and generic parsing (tip 52c1111c14813837ac6108b6128e899df2755b6f)\n\nprogress: generated required-field checks based on a passing direct probe; smoke build running, generator and remaining validation still need verification (tip 63d6cdb2ee377b79227355b4f76f40c1a051e485)\n\nprogress: required-field diagnostic now passes and smoke is green; 7 of 16 focused outcomes fail on optional/default, nested and list fields; generic spelling remains (tip 1c7857a9db1066a8f8a7c0f433b5ebaf35f1581a)\n\nprogress: merged current main; required-field outcome and smoke passed, optional/default and nested validation next (tip 795f8f4f8b6719d2675459f4da4816e73b43f07e)\n\nprogress: conditional construction and optional type checks generated from passing direct probes; smoke build running, outcome verification and nested/list/generic validation next (tip c7d90949ac5dcce352ab43b8d4fa472233511c42)\n\nprogress: smoke passes and optional mismatch diagnostic works, but generated assignments regress valid cases with GPU-list diagnostic; fix construction then complete nested/list/generic validation (tip c410e345732f74d6a0a84ac98544666bd8ff1095)\n\nprogress: reproduced five valid falsy/default/optional outcomes failing with GPU-list diagnostic; merged current main, investigating generated construction (tip 4c2cd2e05d)\n\nprogress: named constructor replaces failing generated member assignments; direct equivalent returns 0, merged-main smoke building; check generated outcomes and default evaluation before landing (tip 07b6d16dfc)\n\nprogress: added outcomes for default side effects; direct probe exposes eager default evaluation in proposed constructor, so it is not safe to land; smoke still building (tip 604bcea468)\n\nprogress: added constructor side-effect outcome; direct probe shows defaults-instance construction runs init twice, so the experiment must be corrected; smoke build continues (tip 7c71f0878d)\n\nprogress: smoke passed; falsy outcomes pass but optional/default and construction effects fail; added unverified lazy default syntax substitution, next merge main and rebuild (tip 1d8630e140)\n\nprogress: merged current main for lazy-default rebuild; prior smoke passed but optional/default and init outcomes still fail (tip 048a760b51)\n\nprogress: merged main and launched smoke for unverified lazy-default generator; constructor init, null optional, nested/list and generic remain (tip a7e4a9e686)\n\nprogress: inline early rewrite constructs with init correctly; generated form still does not, compare placement after lazy-default build (tip 3d5161d6e7)\n\nprogress: computed typed_json generator skips init even as inline rule, while a literal inline rewrite runs init; comparing generated AST after lazy-default build (tip f8ed2a7e26)\n\nprogress: lazy defaults and falsy fields pass with smoke; optional null/absence and init fail, nested/list/generic remain; focused evidence in handover (tip b7183f4283)\n\nprogress: direct list probes pass, added recursive list-check generator; unverified pending merged-main smoke, optional/init/nested/generic remain (tip 3e7fd720d4)\n\nprogress: started merged-main smoke for recursive list validation; optional/init/nested/generic remain (tip 148416c027)\n\nprogress: list build failed at seed because local check assignment is misread; reduced probe confirms it, renamed local, rebuild and focused outcomes next (tip 2fa27c549f)\n\nprogress: reduced probe isolated the check local-name failure; renamed generator local and launched smoke, list checks unverified (tip 9ebc90cab4)\n\nprogress: smoke passes and list numeric value plus precise element mismatch now pass; 5 of 19 focused cases still fail on nested, optional and init; generic remains (tip 9de1b2c01f)\n\nSupervisor (night rule, 2026-10-31 05:15): ~10 runs, nothing landed. Next run: LAND what passes now (flat fields of a class, the field-path error) as a first step with its tests, then split the rest into new cards: typed-parse-nested, typed-parse-optional, typed-parse-generic (parse<T> spelling). One landed slice beats a growing branch.\n\nprogress: verified recursive list values and nested index diagnostics using individual CLI outcomes; test runner held for safety, flat slice still needs safe class initialization before landing (tip b152477fcf)\n\nprogress: corrected escaping in new nested-list diagnostic outcome; individual CLI outcomes passed, test runner remains held (tip 27113299b9)\n\nprogress: reproduced skipped init and added a constructor-refusal outcome; next implement and verify the guard, then isolate the flat slice (tip 31aec74b57)\n\nprogress: added unverified guard refusing constructors whose init would otherwise be skipped; merged main and will smoke-build and run its outcome (tip a71f814f6a)\n\nprogress: preserved the unfinished typed-parse branch; isolated flat-slice outcome tests on typed-parse-flat 29a276afaa; guard build is running and implementation follows\n\nprogress: isolated required-flat validator and guards on typed-parse-flat eb3a4108e5; implementation awaits smoke and outcome verification; original branch preserves unfinished work\n\nprogress: created nested, optional, generic and constructor follow-up cards; original branch preserves experiments, flat slice eb3a4108e5 awaits verification (tip 2063ad31e7)\n\nprogress: flat slice now includes missing/unknown-field outcomes and handover on typed-parse-flat 983f0d29aa; awaiting sequential smoke build and tests\n\nprogress: flat-slice handover and paired outcomes are pushed at typed-parse-flat 0aad94415f; formatter pair-separator issue filed, awaiting smoke and tests\n\nprogress: constructor refusal passed smoke and its outcome; isolated flat slice typed-parse-flat 0aad94415f is building before focused tests (tip a33087bea1)\n\nprogress: constructor refusal verified, and flat slice adds a computed-source outcome at typed-parse-flat e852e3d2af; its merged-main smoke is running\n\nprogress: 11 flat outcomes pass against preserved-branch compiler; isolated flat compiler and unsupported-field guards still building and unverified (typed-parse-flat tip 2cf52625d1)\n\nprogress: flat slice passed smoke and 14 outcomes at typed-parse-flat 068c0b6b6e; removing unreachable experimental generation before final revalidation\n\nprogress: flat slice passed smoke and 14 outcomes; removed unreachable list/default generator code on typed-parse-flat 4177fb7df0, final rebuild and outcomes pending\n\nprogress: cleanup smoke running; exact log and next steps are in typed-parse-flat handover at tip 5fb3fa9499; earlier flat implementation passed 14 outcomes\n\nprogress: cleaned flat slice passed smoke and all 14 focused outcomes; merging latest main for landing (typed-parse-flat tip 63054426ac)\n\nprogress: flat slice landed on main at 63054426ac and card closed; original branch tip d142356926 is intentionally retained for the four named follow-up cards, not for wholesale merge\n\nInstallation warning: after-push failed to build native warp (card native-warp), so /Users/me/dev/bin/warp still uses the earlier compiler and the try line is not ready until installation is repaired. The isolated compiler passed smoke and 14 focused outcomes.\n\nprogress: retained branch handover records failed native installer and unupdated installed CLI; source and tests remain on main (preserved branch tip 1a72736ddb)\n\nunmerged-branches review 2026-11-01: Codex's card, 73 commits; keep the branch. Only the flat-field slice landed on main.\n\nfull suite 2026-11-01: test_typed_parse_root.pairs.warp:2 now says 'expected object, received list of int' (expected '… received list'): a better message? upgrade the test if so\n\n2026-11-01 codex continuation: installed CLI returns 7 for the flat example and \"expected object, received list of int\" for the root-list probe. The retained typed-parse branch contains unfinished pre-split generator code and tests; merging it wholesale would reintroduce those experiments. Restored /Volumes/Worktrees/typed-parse at 1a72736ddb without modifying it. Isolate the root-diagnostic test upgrade from current main before landing; retain this branch as the follow-up experiment source.\n\nprogress: isolated the improved root-list diagnostic expectation on typed-parse-root; original baseline failed with list of int, focused rerun and smoke next (tip 02ed001dc5)\n\nprogress: merged current main into isolated diagnostic test; focused test passed, merged smoke next (tip de175e99e3)\n\ndismiss (cleanup 2026-11-01, restructuring-hold): branch typed-parse at 1a72736ddb deleted; its diff against main is data/patches/typed-parse.patch in the main checkout. The flat slice landed (63054426ac); nested, optional, generic and constructor are cards typed-parse-nested/-optional/-generic/-constructor, which take their tests from the patch.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "canvas-paint-arity": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDtH9w",
+  "title": "Sample gaps: canvas words: paint(…) with 1 or 3…",
+  "updated": "2026-11-01T04:31:12Z",
+  "key": "canvas-paint-arity",
+  "agent": "warp-shaders",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T03:41:54Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T04:31:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaHJy7A",
+   "title": "Sample gaps: canvas words: paint(…) with 1 or 3…",
+   "body": "Original title: Sample gaps (6): canvas words: paint(…) with 1 or 3 arguments, window size typing\n\n- samples/gpu/kaleidoscope.warp: outside the core: a call of paint with 1 arguments at samples/gpu/kaleidoscope.warp:69:8 (no owner)\")\n- samples/graphics/finger_paint.warp: outside the core: a call of paint with 3 arguments at samples/graphics/finger_paint.warp:6:15 (no owner)\")\n- samples/graphics/paint_function.warp: outside the core: a call of paint with 3 arguments at samples/graphics/paint_function.warp:27:7 (no owner)\")\n- samples/graphics/paint_text.warp: outside the core: a call of paint with 3 arguments at samples/graphics/paint_text.warp:6:15 (no owner)\")\n- samples/graphics/webgpu.warp: outside the core: a call of paint with 1 arguments at samples/graphics/webgpu.warp:17:8 (no owner)\")\n- samples/graphics/window_size.warp: outside the core: a text where a int is needed at samples/graphics/window_size.warp:2:45 (no owner)\")\n\nFound by the sample sweep 2026-10-26 (notes/sample_status.md, data/sample_gaps/results.txt).\n\nAdded by warp-sample-gaps with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283975644\n\nneeds core: current pure compiler rejects use draw clear(...) and use graphics shader paint with one argument; shader built-in values and call dispatch need compiler support. Three-argument paint_function already runs.\n\nReleased 2026-10-28 by codex: done: verified three-argument paint_function runs and reproduced remaining failures; left: compiler support for shader paint and draw clear, then sample checks; branch: canvas-paint-arity\n\nReleased 2026-10-28 by codex: agent gone (codex); branch: none\n\nneeds core: shader paint call dispatch and draw clear require compiler support; previous investigation verified three-argument paint_function\n\nReleased 2026-10-28 by codex: done: reviewed prior investigation and current card evidence; left: compiler support for shader paint and draw clear; branch: none\n\nneeds core: shader paint call dispatch and draw clear require compiler support; prior investigation verified three-argument paint_function\n\nReleased 2026-10-29 by codex: done: reviewed existing investigation; left: compiler support for shader paint and draw clear; branch: none\n\nneeds core: shader paint call dispatch and draw clear require compiler support; prior investigation verified three-argument paint_function\n\nReleased 2026-10-29 by codex: done: reviewed prior investigation and current board evidence; left: compiler support for shader paint and draw clear; branch: none\n\nneeds core: shader paint call dispatch and draw clear require compiler support; prior investigation verified three-argument paint_function\n\nReleased 2026-10-29 by codex: done: reviewed prior investigation and current board evidence; left: compiler support for shader paint and draw clear; branch: none\n\nneeds core: shader paint call dispatch and draw clear require compiler support; prior investigation verified three-argument paint_function\n\nReleased 2026-10-30 by codex: done: reviewed existing investigation and board evidence; left: compiler support for shader paint and draw clear; branch: none\n\nneeds core: shader paint call dispatch and draw clear require compiler support; prior investigation verified three-argument paint_function\n\nReleased 2026-10-30 by codex: done: reviewed existing investigation and board evidence; left: compiler support for shader paint and draw clear; branch: none\n\nneeds core: shader paint call dispatch and draw clear require compiler support; prior investigation verified three-argument paint_function\n\nReleased 2026-10-30 by codex: done: reviewed prior investigation and current board evidence; left: compiler support for shader paint and draw clear; branch: none\n\nneeds core: prior investigation identifies shader paint call dispatch and draw clear compiler support; three-argument paint_function was already verified\n\nReleased 2026-10-30 by codex: done: reviewed prior investigation; left: compiler support for shader paint and draw clear; branch: none\n\n2026-11-01 (warp-shaders): all six samples run on main: kaleidoscope and webgpu (paint of 1 argument), finger_paint, paint_function and paint_text (3), window_size. paint(s) and paint(s, values) now paint at the program's width and height (fd81b9e423).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "sample-gaps-misc": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDtJso",
+  "title": "Sample gaps: misc language gaps",
+  "updated": "2026-11-01T15:55:09Z",
+  "key": "sample-gaps-misc",
+  "agent": "warp-quality",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-31T22:54:45Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T09:47:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaHLz9g",
+   "title": "Sample gaps: misc language gaps",
+   "body": "Original title: Sample gaps (13): misc language gaps: key: values at main level (greeting:), `fun`, `plus`, block arguments, code_as_data, arity overloads, value after assignment, `random() * 2 * pi` number, parallel `left right =`, `stop`, errors.warp bracket mismatch, parse(json)\n\n- samples/advanced/filled_circle.warp: outside the core: a value after an assignment at samples/advanced/filled_circle.warp:6:1 (no owner)\")\n- samples/advanced/mandelbrot_canvas.warp: outside the core: a value after an assignment at samples/advanced/mandelbrot_canvas.warp:21:1 (no owner)\")\n- samples/advanced/particles.warp: outside the core: a number at samples/advanced/particles.warp:24:22 (no owner)\")\n- samples/errors/errors.warp: `]` closes the group opened at 4:9, which needs `}` at /Users/me/dev/angles/warp/lib/compiler/compiler.warp:114:15\")\n- samples/errors/try_failed_json.warp: outside the core: the call parse(…) at samples/errors/try_failed_json.warp:4:16 (no owner)\")\n- samples/functions/block_arguments.warp: not a function at samples/functions/block_arguments.warp:4:15\")\n- samples/functions/code_as_data.warp: outside the core: quoted code whose position or comment is read at samples/functions/code_as_data.warp:9:22 (no owner)\")\n- samples/functions/functions.warp: outside the core: a call of square with 2 arguments at samples/functions/functions.warp:42:11 (no owner)\")\n- samples/hello/comments.warp: outside the core: the unknown name greeting at samples/hello/comments.warp:12:1 (no owner)\")\n- samples/hello/natural.warp: outside the core: the unknown name plus at samples/hello/natural.warp:24:14 (no owner)\")\n- samples/hello/sample.warp: outside the core: the unknown name fun at samples/hello/sample.warp:16:1 (no owner)\")\n- samples/tasks/parallel_let.warp: outside the core: the unknown name left at samples/tasks/parallel_let.warp:9:2 (no owner)\")\n- samples/tasks/threads.warp: outside the core: the unknown name stop at samples/tasks/threads.warp:26:1 (no owner)\")\n\nFound by the sample sweep 2026-10-26 (notes/sample_status.md, data/sample_gaps/results.txt).\n\nAdded by warp-sample-gaps with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283977418\n\nReleased 2026-10-31 by warp-speed: done: triage only (sent to warp-quality); left: M1–M8 all; branch: none\n\nfull suite 2026-11-01 at 09348ebc88: new red, likely M2 (plus/minus infix words 30bfb8a311) and M3c (lone untyped parameter takes a number 9f73dd50f6): test_infix_word_operators.warp:14 'infix operator plus' unknown name infix; test_rule_conditions.warp:5,11,27 'rewrite plus($x) … where not method/shadowed' unknown name method/shadowed; test_number_list_elements.warp:27 'def plus(a, b)' unknown name def at 2:1; test_kind_tested_parameter.warp:4,5 neg(x) on a list gives 2 / index out of range; test_one_dispatch.pairs.warp:59 first(x) := x * 2; first([5,6,7], 2) refused 'a call of first·library with 2 arguments'; test_class_forms_ported.pairs.warp:4 data class P(val x: Int) 'given more values than fields'; test_type_of_node_values.pairs.warp:10 x: int|text = 3; type(x) gives nat\n\nUser decisions (morning review, via Supervisor): M2 undone: 30bfb8a311 reverted with git revert (plus, minus, divided by are plain aliases again), which clears the plus red lines of the 09348ebc88 suite. M3a undone: not landed (branch commit 4d75fab9e3 dropped); samples/functions/functions.warp writes def add(a, b) := a + b. Staying: M1 45189548aa, M3b e2b4dc8f69, M3c 86a99be4ff, M4 ddf75ebb2b, M5 baabe7e9c2. M3c follow-up: a lone parameter whose kind the body asks takes anything (test_kind_tested_parameter:4,5). Not from M2/M3c: test_one_dispatch:59 (first·library, red since one of ~41 main commits before a9d9a4e1cc), test_class_forms_ported:4, test_type_of_node_values:10.\n\nLanded 65a029c874: M2 revert, M3a sample edit (def add(a, b)), M3c follow-up for kind-tested parameters.\n\ndismiss (cleanup 2026-11-01, restructuring-hold): branch sample-gaps-misc at b8deb071d8 deleted; its diff against main is data/patches/sample-gaps-misc.patch in the main checkout. M3a and M2 were undone by the user; M5, M3b and M1 are on main.\n\nAlso dismissed (cleanup 2026-11-01): sample-gaps-misc-next at 4bdc2930d4 and sample-gaps-misc-wip at be2d0050cd (local only, never pushed): data/patches/sample-gaps-misc-next.patch and sample-gaps-misc-wip.patch. M3a and M2 were undone by the user; M5, M3b and M1 are on main.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "paint-shader-dimensions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEIZlE",
+  "title": "paint(shader) use program's width and height",
+  "updated": "2026-11-01T04:30:59Z",
+  "key": "paint-shader-dimensions",
+  "agent": "warp-shaders",
+  "try": "WARP_NO_WINDOW=1 bash test/gpu/test_paint_sizes.sh",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T03:41:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T04:30:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABah6B5g",
+   "title": "paint(shader) use program's width and height",
+   "body": "Original title: paint-program-size: paint(shader) should use the program's own width and height when it defines them (wiki/graphics.md), and a bare width/height be canvas.width/height otherwise; today it paints at the view's size\n\nAdded by warp-global-named-capital with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=285763153\n\nFixed in [fd81b9e423](https://github.com/pannous/warp/commit/fd81b9e42379182ebe096c6b9cabc9b09ea718b1): fix: paint(s) and paint(s, values) paint at the program's own width and height where it assigns both, else at the view's size, and paint(shader, width, height) of a shader without holes paints it (cards paint-shader-dimensions, paint-shader-values, canvas-paint-arity; Supervisor under the night rule)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwKTg",
+    "title": "samples and demo programs"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "wasm-playground-build": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEcR4s",
+  "title": "browser playground builds Rust compiler for wasm32",
+  "updated": "2026-11-01T07:23:10Z",
+  "key": "wasm-playground-build",
+  "agent": "warp-web-host",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T07:07:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T07:23:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABa2fDcA",
+   "title": "browser playground builds Rust compiler for wasm32",
+   "body": "Original title: playground-self-hosted: the browser playground (web/playground/build.sh, pages.yml, disabled) builds the Rust compiler (src/) for wasm32 and runs cargo browser-test; src/ is gone (rust-gone, kept on branch rust-harness). Have the page host warp.wasm, the self-hosted compiler, in JavaScript (its WASI and host words), and run the browser suite through it; pages.yml stays off until then\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=287065995\n\nFixed in [207e59d8aa](https://github.com/pannous/warp/commit/207e59d8aaa8494da635c0d73dc190b1d743b4e2): wasm-playground-build: merge origin/main — the playground hosts the self-hosted compiler: driver.js runs warp.wasm (build.sh copies the installed lib/ into warp-lib/, no cargo) over wasi.js as core/native/driver.warp runs it, then the module it wrote with the page's host words and _start; errors and exit status as natively; hello prints Hello 🌍2026 in the headless page",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYRQ3Zg",
+    "title": "self-hosted language (roadmap) (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "bare-overloaded-word": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEvwBU",
+  "title": "bare word naming overloaded word is variant's call",
+  "updated": "2026-11-01T12:22:04Z",
+  "key": "bare-overloaded-word",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-30T11:03:55Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-01T04:05:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbKb5EQ",
+   "title": "bare word naming overloaded word is variant's call",
+   "body": "Original title: bare-overloaded-word: a bare word naming a word overloaded by arity with a zero-argument variant is that variant's call (x = sound; save canvas as: …), from source and prebuilt\n\nAdded by warp-keys-enum with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=288342037\n\nReleased 2026-10-30 by warp-keys-enum: Branch bare-overloaded-word on origin (WIP, merged with main at ab7abd4831's parent era). core/passes/arity_overloads.warp resolved(): a bare word naming an arity-overloaded word becomes its zero-argument variant (bare_variant), else refused naming the variants; call heads, parameters (parameters_in), assigned names (names_assigned, main_assigned), lambda parameters, Colon labels (calls_renamed) and match-arm pattern names (prelude_words pattern_names) stay. Test test/functions/test_bare_overloaded_word.pairs.warp passed 5/5 on the pre-merge build (x = sound → Recording, x = canvas → Picture). Open: since merging main the rebaked compiler fails 'unknown name pattern·clause·tested at core/compiler.warp:1495:13' (tested is type_tests.warp tested(subject) and parser.warp def tested(left, word, after_is)); find what the new resolved() changes for those two definitions vs main's, e.g. by running the stage-1 compiler's lower on parser.warp. Interviewer OK given (shape incl. loud refusal). samples/sound/sound_kick_samples.warp also needs card save-named-as.\n\nunmerged-branches review 2026-11-01: superseded by main 09348ebc88: the branch's test_bare_overloaded_word passes 5/5 on main. Branch deletable.\n\ndismiss (cleanup 2026-11-01, restructuring-hold): branch bare-overloaded-word at 902fb21da3 deleted; its diff against main is data/patches/bare-overloaded-word.patch in the main checkout. WIP; redo from the patch if the card is taken again.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "lists-text-rewrite": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFCE4E",
+  "title": "lib/sugar/lists.warp's text#$n rule rewrites…",
+  "updated": "2026-11-01T06:21:34Z",
+  "key": "lists-text-rewrite",
+  "agent": "warp-operators",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-31T19:01:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T06:21:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbdmnyw",
+   "title": "lib/sugar/lists.warp's text#$n rule rewrites…",
+   "body": "Original title: sugar-scope-modules: lib/sugar/lists.warp's text#$n rule rewrites a module function's own parameter text: sound.warp pattern_end(text: text…) read text[i] as zero_fill(i, \"\") (only the program's bindings keep a rule out, rewrites.warp unbound_rules); found by sample-gaps-sound\n\nAdded by warp-shaders with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289543041\n\nFixed in [2c20103152](https://github.com/pannous/warp/commit/2c20103152a1a8be211475f2c446974072802a75): lists-text-rewrite: merge origin/main — a rule whose pattern spells a word the enclosing definition binds does not fire there, so a module word's parameter text reads text[i] as its letter, not text#$n's i empty texts (core/passes/rewrites.warp spells_bound_word in conditions_hold_at); a preposition parameter for d binds d, not for (bound_by_definition by parameter_name), so loops and comprehensions in such functions still lower; sound's pattern_end names its parameter text again; test test/lists/test_parameter_shadows_rule_word",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABasrSrA",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "code-templates-rules-value": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFEmR4",
+  "title": "A rules {…} value rewriting code at any depth",
+  "updated": "2026-11-01T05:04:13Z",
+  "key": "code-templates-rules-value",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T04:10:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T05:04:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbgOPCw",
+   "title": "A rules {…} value rewriting code at any depth",
+   "body": "samples/matching/code_templates.warp:28: `simplify = rules { data($a * 1) => a; data($a + 0) => a }` is a value that rewrites at any depth, children first, until no rule fits; today: unknown name rules. Split from pattern-matching-gaps (shape I).\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289708318\n\nFixed in [cec146c83c](https://github.com/pannous/warp/commit/cec146c83c72060d6f7bdaa168cb81ab8ecafe8d): code-templates-rules-value: merge origin/main — code-templates-rules-value: merge origin/main — a rule set is a value: simplify = rules { data($a * 1) => a; data($a + 0) => a } rewrites code at any depth, children first, each node again while a rule fits (lib/sugar/arms.warp rule, prelude rewritten_everywhere; core: prelude_words is_quoted_arm, an arm of quoted code brings the matcher, 4 lines; night rule OK); test test_rules_value 3/3",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "tree-patterns-sample": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFEmsc",
+  "title": "Tree patterns sample: find, replace with, named…",
+  "updated": "2026-11-01T04:20:07Z",
+  "key": "tree-patterns-sample",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T03:21:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T04:20:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbgOtng",
+   "title": "Tree patterns sample: find, replace with, named…",
+   "body": "Original title: Tree patterns sample: find, replace … with, named patterns with .. rest, schemas (as Config)\n\nsamples/matching/tree_patterns.warp fails today on the self-hosted compiler: infix `page find {type: \"image\", src}` (unknown name find); `replace P with T`; `pattern Tagged = [\"tag\", label, ..]`; `x as Config` schemas with `debug?:`. Roadmap: tree-patterns. Split from pattern-matching-gaps (shape I).\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289708743\n\nFixed in [e5ea783a60](https://github.com/pannous/warp/commit/e5ea783a6024d4b8c8dd7a2347df3eded347d45c): tree-patterns-sample: merge origin/main — tree-patterns-sample: merge origin/main — x find p collects every match at any depth, x replace p with t rewrites children first (also as a call's argument), a map pattern's debug?: bool may be missing, x as Config converts field by field (node_matches with_named_patterns, prelude converted_to_pattern; night rule OK); test test_tree_find_replace 6/6, sample matching/tree_patterns runs",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW21lTA",
+    "title": "Tree patterns: structural matching of data and…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "type-list-number": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFFWOM",
+  "title": "type T = list or number silently drops Bogus",
+  "updated": "2026-11-01T06:32:46Z",
+  "key": "type-list-number",
+  "agent": "warp-units",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T01:54:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T06:32:46Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbhCbmQ",
+   "title": "type T = list or number silently drops Bogus",
+   "body": "Original title: union-unknown-member: type T = list or number or Bogus silently drops Bogus; must say unknown type Bogus\n\nAdded by warp-units with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289757411\n\nFixed in [fa092e9dc0](https://github.com/pannous/warp/commit/fa092e9dc0aeec9d05e5f43461984942c9d9a3c6): type-list-number: merge origin/main again",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "real-param-failure": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFFX24",
+  "title": "f(b: real) given 2.5 fails 'a parameter of kind…",
+  "updated": "2026-11-01T06:01:49Z",
+  "key": "real-param-failure",
+  "agent": "warp-quality",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T02:35:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T06:01:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbhE1Jg",
+   "title": "f(b: real) given 2.5 fails 'a parameter of kind…",
+   "body": "Original title: real-parameter-float: f(b: real) given 2.5 fails 'a parameter of kind rational' (samples/hello/sample.warp calculate(1, 2.5)); a float argument for a real parameter\n\nAdded by warp-quality with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289759086\n\nFixed in [66ac4c818f](https://github.com/pannous/warp/commit/66ac4c818fceb8c1d9c313098704fc4a097c195d): real-param-failure: merge origin/main — a real, exact or rational parameter is held as a node: g(b: real) := b; g(2.5) is 2.5 (test_exact_parameters:4-7, test_float_exact_context, test_angle green)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "tests-leave": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFFs8k",
+  "title": "tests leave chord_blocks.wav / chord_signal.wav…",
+  "updated": "2026-11-01T16:40:02Z",
+  "key": "tests-leave",
+  "agent": "codex",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T16:35:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T16:40:02Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbhfWXg",
+   "title": "tests leave chord_blocks.wav / chord_signal.wav…",
+   "body": "Original title: tests leave chord_blocks.wav / chord_signal.wav in test/functions: a test's written files go to data/ or a temp dir, or get removed by the test\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289780681\n\nprogress: real sound save and per-process cleanup outcome passes; next update the two sound overload cases (tip 9c445a379f)\n\nprogress: original sound tests remove per-process recordings; focused outcomes 5/5 pass, next merge and smoke (tip ab68408de8)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "rule-words-core": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFF3T0",
+  "title": "function in lib/rule_words.warp named like a core…",
+  "updated": "2026-11-01T05:51:22Z",
+  "key": "rule-words-core",
+  "agent": "warp-quality",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T02:25:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T05:51:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbhrIPQ",
+   "title": "function in lib/rule_words.warp named like a core…",
+   "body": "Original title: rule-word-name-clash: a function in lib/rule_words.warp named like a core one (read_names of core/emitter/prebuilt.warp) silently replaces it inside the compiler: calls landed in the other definition ('no field bytes'); the compile should refuse a duplicate name loudly\n\nAdded by warp-quality with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289791293\n\nFixed in [0e6dc4d52b](https://github.com/pannous/warp/commit/0e6dc4d52bb7c8e562bae73aba8d71cac3d80aff): rule-words-core: merge origin/main — a module word's call that the program's word of that name and arity would take is refused loudly (lib/math.warp's norm is hidden by the program's norm, which its distance would call), also in the compiler's own build; it found lib/rule_words.warp's program_statements whose calls the emitter's had taken, renamed level_statements; test test_hidden_module_word",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "core/*.warp gets types and enums instead of codes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "float-param-typing": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFGK9c",
+  "title": "a parameter f: -> float gives what its type says",
+  "updated": "2026-11-01T03:37:09Z",
+  "key": "float-param-typing",
+  "agent": "warp-float-param-typing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T03:01:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T03:37:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbiDEeg",
+   "title": "a parameter f: -> float gives what its type says",
+   "body": "Original title: function-value-result: a parameter f: (float) -> float gives what its type says: whole(t) := 3 passed for it, apply(whole, 1.0) is float (test_function_typed_parameters:7/12)\n\nAdded by warp-shaders with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289811415\n\nFixed in [539eb358eb](https://github.com/pannous/warp/commit/539eb358eb7e29451e4cfbe3f66fb4098054b138): float-param-typing: merge origin/main — a call of a function-typed parameter converts its result to the declared number, text or bool kind (closures.warp parameter_result); test test_function_value_results",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "match-symbol-arms": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFGQ50",
+  "title": "undeclared capitalised word in a match arm is a…",
+  "updated": "2026-11-01T04:41:58Z",
+  "key": "match-symbol-arms",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T03:16:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T04:41:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbiJpqg",
+   "title": "undeclared capitalised word in a match arm is a…",
+   "body": "Original title: An undeclared capitalised word in a match arm is a symbol value\n\nsamples/matching/matching.warp:13: match day { Saturday | Sunday => yes; other => no } — decision (1) of 2026-10-31 night (notes/night_2026-10-31.md): an undeclared capitalised word in an arm compares against the symbol; a declared enum case or class of that name wins.\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289817501\n\nFixed in [b29ae3d849](https://github.com/pannous/warp/commit/b29ae3d849a662598a0b746303d47a48c41a2f28): match-symbol-arms: merge origin/main — match-symbol-arms: merge origin/main — an undeclared capitalised word in a match arm is a symbol value: Saturday | Sunday => yes matches data(Sunday), not Monday; a declared enum case (plain or of a sum type), class, variable or function of that name wins (node_matches symbol_values, ~30 lines; decision (1), night rule OK); test test_match_symbol_arms 2/2, 107 match/enum/pattern/class files unchanged",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "unmerged-branches": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFGf4o",
+  "title": "unmerged branches older than 12 h: land…",
+  "updated": "2026-11-01T04:06:46Z",
+  "key": "unmerged-branches",
+  "agent": "warp-units",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T04:04:53Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T04:06:46Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbibzuA",
+   "title": "unmerged branches older than 12 h: land…",
+   "body": "Original title: branch-triage: 15 unmerged branches older than 12 h (prune-worktrees 2026-11-01): land, supersede or park each, note 'land: <branch> <tip>' or the reason on its card\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289832842\n\nReviewed 2026-11-01 (warp-units): bare-overloaded-word superseded and closed; the other 10 left, each with its reason on its card; the four the Supervisor decided are noted. Deletable for the morning: git push origin --delete bare-overloaded-word\n\nFixed in [09348ebc88](https://github.com/pannous/warp/commit/09348ebc8895d68b6aac87df5893adaa8ad912d8): fix: full-suite.sh runs a copy of the installed warp's folder, which an install mid-run replaced (the 2026-11-01 run died)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "template-hole": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFGqHQ",
+  "title": "template hole splices its value, $(expr) a…",
+  "updated": "2026-11-01T06:53:07Z",
+  "key": "template-hole",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T04:42:41Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T06:53:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbio-qg",
+   "title": "template hole splices its value, $(expr) a…",
+   "body": "Original title: code-template-splices: a template hole splices its value, data($b - $a) with a, b bound (an arm result keeps $b literally), $(expr) a computed value, $xs... items (notes/quasi_quote.md; samples/matching/code_templates.warp lines 1-4)\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289843316\n\nFixed in [a187a10ee8](https://github.com/pannous/warp/commit/a187a10ee89e821ee429af71f574fa0e1acde33d): template-hole: merge origin/main — template-hole: merge origin/main — a quote with holes where no pattern stands is a template: $a splices a's value, $(expr) expr's, $xs... xs's items, also in a match arm's result (swap, tail, n times b → for loop) and a lambda (core/passes/code_templates.warp ~95 lines, before node_matches, so a result's holes bind; prelude filled_template; night rule OK). Cost: one scan of the program's own nodes before the prelude joins (writes_templates), the pass returns at once without a template; stage two 3282.3 G instructions vs its main base ddf8652c83 3273.9 G (+0.25%). test_quasi_quote 16/22 (main 7/22; left: unit-named holes, replace into code, where); samples/matching/code_templates.warp prints yes on every line",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW21lTA",
+    "title": "Tree patterns: structural matching of data and…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "call-argument-flattening": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFGvJ0",
+  "title": "parser flattens a call's arguments so the units…",
+  "updated": "2026-11-01T10:18:57Z",
+  "key": "call-argument-flattening",
+  "agent": "warp-float-param-typing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T05:11:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T10:18:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbivTrg",
+   "title": "parser flattens a call's arguments so the units…",
+   "body": "Original title: call-args-units: the parser flattens a call's arguments (f(4, h) and f(4 h) both parse as (f 4 h)), so the units rule merges 4 with a following unit word across the comma: 'f(a, b) := [a, b]; f(4, s)' is 'a call of f with 1 arguments'. A word the program binds (value or function) is safe since refuses-calling; a bare unit word as the next argument is not. Fix: the parser keeps a call's comma-separated arguments apart from juxtaposed words\n\nAdded by warp-float-param-typing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289848477\n\nFixed in [e1fb39b2fd](https://github.com/pannous/warp/commit/e1fb39b2fdaad671497a7ad9eff1a8886ac876f9): call-argument-flattening: merge origin/main (main moved during the smoke)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "p-size-subtraction": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFHGgQ",
+  "title": "p = {size: 5}; p.size -1 should be [5, -1] but…",
+  "updated": "2026-11-01T06:13:10Z",
+  "key": "p-size-subtraction",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T05:50:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T06:13:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbjI0vw",
+   "title": "p = {size: 5}; p.size -1 should be [5, -1] but…",
+   "body": "Original title: glued-negative-member: p = {size: 5}; p.size -1 should be [5, -1] (decision glued-negative, test_minus_after_callable.pairs.warp:22 added d284beff3a) but fails 'the call size(…)'\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289872388\n\nFixed in [b07b500f0f](https://github.com/pannous/warp/commit/b07b500f0fbbde9261f4e761fa70c9ae0e6793f6): p-size-subtraction: merge origin/main — p-size-subtraction: merge origin/main — p.size -1 of a map p is its field followed by the new item -1, [5, -1], as x -1 of a variable is (decision glued-negative): a lib/sugar/methods.warp rule before the spaced method call, lib only; test_minus_after_callable 11/13 (main 10/13; int8 -3 and ceil -2.5 red before)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "first-arity-refused": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFHH-Q",
+  "title": "first(x) := x * 2 refused with 2 arguments",
+  "updated": "2026-11-01T07:15:48Z",
+  "key": "first-arity-refused",
+  "agent": "warp-units",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T06:03:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T07:15:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbjKYMQ",
+   "title": "first(x) := x * 2 refused with 2 arguments",
+   "body": "Original title: first-arity-library: first(x) := x * 2; first([5,6,7], 2) == [5, 6] is refused 'a call of first·library with 2 arguments' (test_one_dispatch.pairs.warp:59; prelude_words aliased_call: arity_variant gives first itself) — red since the full suite 2026-11-01 (green at 302b5481cd, red at 09348ebc88; not M2/M3c per warp-quality, red on a9d9a4e1cc too)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289873892\n\nFixed in [852960dbb5](https://github.com/pannous/warp/commit/852960dbb5e09baf04fbc35bb7c216c8661bc950): first-arity-refused: merge origin/main again",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "data-class-p": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFHIJQ",
+  "title": "data class P(val x: Int)",
+  "updated": "2026-11-01T09:23:51Z",
+  "key": "data-class-p",
+  "agent": "warp-operators",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T06:22:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T09:23:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbjKl4w",
+   "title": "data class P(val x: Int)",
+   "body": "Original title: data-class-val-fields: data class P(val x: Int); P(1) == P(1) is refused 'an instance of P given more values than fields' (test_class_forms_ported.pairs.warp:4; suspect 1f1bc2f2d1 final class structs) — red since the full suite 2026-11-01 (green at 302b5481cd, red at 09348ebc88; not M2/M3c per warp-quality, red on a9d9a4e1cc too)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289874068\n\nFixed in [f56651828e](https://github.com/pannous/warp/commit/f56651828e9adf524a052b9db9c3b22327ae068e): data-class-p: merge origin/main — a class's primary constructor declares its fields: class P(val x: Int, var w: Int = 2) reads as class P { x: Int; w: Int = 2 }, val/var/let dropped (core/parsing/parser.warp constructor_fields); Kotlin/Java type names are prelude types (Int, Long, Double, Float, String, Boolean, Char; a program's own class Int shadows them, user-confirmed), reached from a class field's type too (core/passes/prelude_words.warp is_named_type; class P { x: fraction } works again). It was green by accident before: P(val x: Int) declared no field, so P(1) == P(2) was yes (2d69349a76 made that refuse). 24 green in test/types + test/functions (test_class_forms_ported:4,5, Swift/Kotlin func forms with Int), 0 new red; test test/types/test_primary_constructor_fields",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "union-type-inference": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFHIVI",
+  "title": "x: int|text = 3 gives nat, test wants int",
+  "updated": "2026-11-01T06:44:04Z",
+  "key": "union-type-inference",
+  "agent": "warp-units",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T05:59:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T06:44:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbjK1UQ",
+   "title": "x: int|text = 3 gives nat, test wants int",
+   "body": "Original title: union-type-of-nat: x: int|text = 3; type(x) gives nat, test wants int (test_type_of_node_values.pairs.warp:10) — red since the full suite 2026-11-01 (green at 302b5481cd, red at 09348ebc88; not M2/M3c per warp-quality, red on a9d9a4e1cc too)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289874258\n\nFixed in [b23c806613](https://github.com/pannous/warp/commit/b23c80661369c8ab0bf1314fee52092ff4bfa440): union-type-inference: merge origin/main — x: int|text = 3; type(x) is int again, not nat: a union slot with an int member names its boxed whole number int (emitter int_members beside boxed_ints, which eb0b97aa0c keeps to all-int unions for arithmetic; operators.warp int_member_slot); test test_union_slot_type, test_type_of_node_values:10 green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "member-negative-items": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFHP2A",
+  "title": "member taking no argument but its receiver is no…",
+  "updated": "2026-11-01T07:46:25Z",
+  "key": "member-negative-items",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T06:53:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T07:46:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbjTlvQ",
+   "title": "member taking no argument but its receiver is no…",
+   "body": "Original title: member-negative-items: a member taking no argument but its receiver, followed by a spaced negative number, is no call: xs.size -1, t.length -1, class field p.x -1 give \"the call size(…)\" (map p.size -1 fixed b07b500f0f; xs.add -1 stays a call)\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289881952\n\nFixed in [5ed78c1c2c](https://github.com/pannous/warp/commit/5ed78c1c2c503b45fb7f10137a6f7d2500c34647): member-negative-items: merge origin/main — member-negative-items: merge origin/main — a member taking nothing but its receiver (a word of one parameter, or a field) followed by a spaced negative number makes items, not a call: xs.size -1, t.length -1, class field p.x -1, map m.siz -1 (decision glued-negative); xs.add -1 stays its call; two lib/sugar/methods.warp rules replace the map-only one, lib only; test test_member_negative_items 5/5, test_minus_after_callable unchanged",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "hints-at-parse-cost": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFHTv4",
+  "title": "when hints are off skip computing…",
+  "updated": "2026-11-01T06:28:40Z",
+  "key": "hints-at-parse-cost",
+  "agent": "warp-hints-at-parse-cost",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T06:24:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T06:28:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbjYGKg",
+   "title": "when hints are off skip computing…",
+   "body": "Original title: hints-at-parse-cost: when hints are off (WARP_HINTS=0/--no-hints) skip computing hints/warnings/fix-its at the source, measure gain\n\nAdded by warp-hints-cost with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289885950\n\nFixed in [4fbc1941bc](https://github.com/pannous/warp/commit/4fbc1941bcf02aabae0e1d06b02de8307bda04fb): chore: hints and warnings cost under 0.5 % of a compile, nothing to skip (card hints-at-parse-cost)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX7PwLw",
+    "title": "lint hint correctness and style rules"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "round-two-call": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFHWqs",
+  "title": "round takes a call of two, round_to should get",
+  "updated": "2026-11-01T09:07:25Z",
+  "key": "round-two-call",
+  "agent": "warp-units",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T07:25:21Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T09:07:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbjb0rw",
+   "title": "round takes a call of two, round_to should get",
+   "body": "Original title: round(x) := 0; round(2.345, 2) gives 0: a program's one-parameter round takes a call of two, which the library's round_to should get (found on first-arity-refused)\n\nAdded by warp-units with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289888939\n\nFixed in [11d9f2f872](https://github.com/pannous/warp/commit/11d9f2f8728b0388a8324d902a9f30fe1f72a985): round-two-call: merge origin/main again",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9DDcg",
+    "title": "function values in rows and maps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "declared-alias-generic": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFHjWU",
+  "title": "declared alias wins over one-letter generic…",
+  "updated": "2026-11-01T09:08:42Z",
+  "key": "declared-alias-generic",
+  "agent": "warp-units",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T07:06:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T09:08:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbjp4gw",
+   "title": "declared alias wins over one-letter generic…",
+   "body": "Original title: generic-letter-alias: a declared alias wins over the one-letter generic reading: type T = int; f(x: T) := x * 2; f(\"a\") is a type error, T generic only where nothing declares it (user decision via Supervisor)\n\nAdded by warp-units with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289901925\n\nFixed in [433788503a](https://github.com/pannous/warp/commit/433788503a5b2c51f54540e698e3700eb5704e45): declared-alias-generic: merge origin/main again",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "samples-web-sweep": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFHkZ0",
+  "title": "samples-web-sweep",
+  "updated": "2026-11-01T09:23:07Z",
+  "key": "samples-web-sweep",
+  "agent": "warp-web-samples",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T07:08:13Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T09:23:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbjrCZw",
+   "title": "samples-web-sweep",
+   "body": "Added by warp-web-samples with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289903005\n\nFixed in [ae94840d9c](https://github.com/pannous/warp/commit/ae94840d9cf2aebda33533f3185db1f6725abfd4): samples-web-sweep: merge origin/main — sweep polls each sample's report in short evals; test/samples-web.txt 149 of 236",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwKTg",
+    "title": "samples and demo programs"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "web-playground": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFHqBc",
+  "title": "web/playground/keywords.py reads the Rust…",
+  "updated": "2026-11-01T09:47:52Z",
+  "key": "web-playground",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-01T09:47:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbjxDng",
+   "title": "web/playground/keywords.py reads the Rust…",
+   "body": "Original title: playground-keywords: web/playground/keywords.py reads the Rust sources (src/lowering/welcoming/soft_keywords.rs), gone; build.sh keeps the last keywords.js — derive hard/soft keywords and std modules from lib/core warp instead\n\nAdded by warp-web-host with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289908759\n\nFixed in [8789976ccf](https://github.com/pannous/warp/commit/8789976ccfd57a5492b5a0db2dddf31b1bea9e56): fix: keywords.py without the Rust sources: the editors' hard and soft keywords are its own lists (P165; the compiler keeps none in one place), the modules use completes are core/passes/rewrites.warp std_module_names; build.sh builds keywords.js and keywords.txt or fails, so a collected site never lacks them (the copy stopped there and left out warp-lib)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwENQ",
+    "title": "web apps, markup and routes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "hidden-name-shadow-warning": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFHvYw",
+  "title": "warns \"does match·bound",
+  "updated": "2026-11-01T09:43:16Z",
+  "key": "hidden-name-shadow-warning",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T07:37:08Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T09:43:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbj20nQ",
+   "title": "warns \"does match·bound",
+   "body": "Original title: hidden-name-shadow-warning: samples/matching/matching.warp warns \"does match·bound = … inside area make a new local …\" — a name the compiler makes (match·bound) and an arm-bound name (a) should never get the main-level shadow warning\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289914252\n\nFixed in [396c4fdb1c](https://github.com/pannous/warp/commit/396c4fdb1c3dd0c2dfb2acb9beb744f2c056331d): hidden-name-shadow-warning: merge origin/main — hidden-name-shadow-warning: merge origin/main — the local-or-global warning never names what the user did not write: a name the compiler makes (match·bound) and a name only a match arm binds (t = match·bound#\"t\", each value it gets reads a made name) (core/passes/main_globals.warp, ~10 lines; night rule OK); samples/matching/matching.warp warns nothing, x = 1; f() := { x = 2; x } still warns",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX7PwLw",
+    "title": "lint hint correctness and style rules"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "list-cell-build": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFHwKQ",
+  "title": "host builds a list a cell at a time and reads…",
+  "updated": "2026-11-01T09:49:12Z",
+  "key": "list-cell-build",
+  "agent": "warp-float-param-typing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T07:38:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T09:49:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbj3rRg",
+   "title": "host builds a list a cell at a time and reads…",
+   "body": "Original title: host-list-builders: a host builds a list a cell at a time (new_list, built_list copies rest: O(n²)) and reads floats by item_at + shown_at, so samples/gpu/gpu_million.warp stops after 10 s in the page. Export float_item_at(list, i) and bulk new_ints / new_floats(address, count, info) from linear memory like new_bytes (core/emitter/host.warp host_builders); playground values.js and the native driver use them (warp-web-samples, core OK'd)\n\nAdded by warp-float-param-typing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289915044\n\nFixed in [4b1e1809de](https://github.com/pannous/warp/commit/4b1e1809ded66f3ef688e718f3f131bb83947b8c): list-cell-build: merge origin/main (main moved during the smoke)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "server-routes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFH6Ac",
+  "title": "route \"/…\" {markup} answers text/html through…",
+  "updated": "2026-11-01T10:36:23Z",
+  "key": "server-routes",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T08:01:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T10:36:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkBtTw",
+   "title": "route \"/…\" {markup} answers text/html through…",
+   "body": "Original title: server-routes: route \"/…\" {markup} answers text/html through to_html, server def f is def + POST /rpc/f, form post \"/todos\" {…} is form{method: \"post\" action: \"/todos\" …} (samples/servers/server.warp, samples/storage/todo_app.warp; playground plan)\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289925127\n\nFixed in [9ec0cc95ad](https://github.com/pannous/warp/commit/9ec0cc95ad4e920ebbbcfc85943838e2e875763b): server-routes: merge origin/main — server-routes: merge origin/main — route \"/…\" {markup} answers its block's HTML (Content-Type text/html, :id:int bound as get's), server def f is f + POST /rpc/f (its parameter the body), form post \"/t\" {…} is form{method: \"POST\", action: \"/t\", …} (lib/web.warp rules); a route's one-phrase body stays one statement; first/last n of xs call the arity variant (core: of_lookups looked_up, prelude_words variant_words, ~6 lines; night rule OK); samples/servers/server.warp runs; test test_page_routes 8/8",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlxN4A",
+    "title": "Hosting warp programs (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "watercolor-demo": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFH6eM",
+  "title": "a warp demo after https://watercolor.bizar.ro/:…",
+  "updated": "2026-11-01T09:49:40Z",
+  "key": "watercolor-demo",
+  "agent": "warp-web-samples",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T08:37:45Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T09:49:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkCSIQ",
+   "title": "a warp demo after https://watercolor.bizar.ro/:…",
+   "body": "Original title: watercolor-demo: a warp demo after https://watercolor.bizar.ro/ (Luis Bizarro): the window is cold-press paper; a round brush lays water + pigment that bleed, bloom into the paper grain and dry with dark tide-line edges, strokes run dry; right button smudges with clear water, scroll changes hue, shift+scroll brush size, R rainbow, D washes from the centre; pigments mix subtractively (blue into wet yellow is green). Water flow, pigment transport, settling and drying as GPU compute (warp shaders/gpu_compute, WGSL), painted with paint(); samples/gpu/watercolor.warp, runs natively and in the playground\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289925603\n\nFixed in [96232331c1](https://github.com/pannous/warp/commit/96232331c1d1347bfb0c23c40f813ae23eb812c6): watercolor-demo: merge origin/main — samples/gpu/watercolor.warp, a GPU watercolor (natively; the page waits on GPU-list exports, card playground-bulk-lists)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "linked-type-call": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFH7bg",
+  "title": "stored_add fails 'not a function' in a…",
+  "updated": "2026-11-01T11:52:10Z",
+  "key": "linked-type-call",
+  "agent": "warp-quality",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T08:08:16Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T11:52:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkDbig",
+   "title": "stored_add fails 'not a function' in a…",
+   "body": "Original title: linked storage.wasm: stored_add fails 'not a function' (type(instance) of the program's class not callable in a prebuilt-linked module word, migrated's model()); same body in the program works\n\nAdded by warp-quality with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289926584\n\nFixed in [79f7c60b17](https://github.com/pannous/warp/commit/79f7c60b17f13f43d5577c32e1f47fccd9df5eb3): linked-type-call: merge origin/main — type(instance) in a linked module's code names the program's class (is_class_instance, the program's hook), and a linking program makes the dispatchers a module's calls of a value go through: storage's stored_add(\"ps\", P(\"Ann\")) with the prebuilt storage.wasm works (was 'not a function')",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABah1qwg",
+    "title": "runtime prebuilt and prepended, user code behind"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "orm-bare-field": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFH9tg",
+  "title": "people where age > 18 is unknown name age",
+  "updated": "2026-11-02T02:43:29Z",
+  "key": "orm-bare-field",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-02T02:43:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkF3nw",
+   "title": "people where age > 18 is unknown name age",
+   "body": "Original title: samples/storage/orm.warp:19: people where age > 18, a bare field name in a where filter of a list of instances, is 'unknown name age': the filter should read age as each item's field\n\nAdded by warp-quality with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289928920\n\nFixed in [239358c257](https://github.com/pannous/warp/commit/239358c2572b34347c4518a445b8276c8a557ddf): Merge origin/main into where-bare-fields: a filter names the item's fields bare, people where age > 18 (decision P223; rule word bare_fields_read in lib/rule_words.warp, lib/sugar/lists.warp; test/lists/test_where_bare_fields)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "task-stop": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFH-DM",
+  "title": "stop endless is 'unknown name stop'",
+  "updated": "2026-11-01T18:53:00Z",
+  "key": "task-stop",
+  "agent": "warp-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T10:30:54Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T18:52:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkGKvA",
+   "title": "stop endless is 'unknown name stop'",
+   "body": "Original title: samples/tasks/threads.warp:26: stop endless (stopping a running task by name) is 'unknown name stop'\n\nAdded by warp-quality with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289929267\n\nFixed in [bd8896aa47](https://github.com/pannous/warp/commit/bd8896aa47b940e71d7705067636933f8ffda127): task-stop: merge origin/main — task-stop: merge origin/main — a main variable a lambda or handler changes is the one the program's functions read: a global, its first assignment declaring it, not a cell they can't see (total := price * count beside on key { price = 10 } was unknown name price; samples/servers/server.warp's route / answered 500 as user_count's global users was another variable; core lambdas.warp celled_scope, ~20 lines, supervisor OK under decision lambda-assign-writes-through; self-check passed); stop t / cancel t fire (their rule's result ø read as no match, lib/sugar/tasks.warp); tests test_lambda_changed_main 4/4, test_task_stop 2/2, test_global_assigned_in_main 2/2; test/scope + test/functions no regressions against the baseline",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXul1KQ",
+    "title": "timers and signal handlers re-entrancy"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "hash-list-bytes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFH_lA",
+  "title": "sha256 of a list hashes its shown text",
+  "updated": "2026-11-01T09:33:01Z",
+  "key": "hash-list-bytes",
+  "agent": "warp-units",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T08:14:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T09:33:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkIBlw",
+   "title": "sha256 of a list hashes its shown text",
+   "body": "Original title: sha256 of a list hashes its shown text: sha256([104, 0, 105]) natively 5df350e8… (of \"[104, 0, 105]\"), the bytes h·NUL·i hash 80de1542…; driver.warp hash_answered reads the subject by shown(), lists must pass their items as bytes, other values refused (playground sweep, Supervisor)\n\nAdded by warp-units with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289930832\n\nFixed in [bb6b8bdfd5](https://github.com/pannous/warp/commit/bb6b8bdfd542cfbc0df51e9eaab5afae369f32a9): hash-list-bytes: merge origin/main — sha256 and crc32 of a list hash its bytes: sha256([104, 0, 105]) natively is 80de1542… (h·NUL·i), no more the hash of its shown text (driver.warp hash_answered reads the subject by c_bytes as a foreign bytes parameter; lib/hash.warp takes text or list, another value refused loudly); test test_hash_bytes 4/4 with the branch's native warp; samples/crates/regex_and_sha2.warp agrees with the playground",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "int-type-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFIDoE",
+  "title": "Int is int in warp",
+  "updated": "2026-11-01T09:21:36Z",
+  "key": "int-type-warp",
+  "agent": "warp-operators",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T08:27:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T09:21:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkNYyw",
+   "title": "Int is int in warp",
+   "body": "Original title: foreign-type-hint: a type of the prelude's foreign-names block (Int, String, …) gives the hint 'Int is int in warp' (normalize::advise) wherever a program writes it; general, marked once, not per name\n\nAdded by warp-operators with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289934977\n\nFixed in [8865f02d58](https://github.com/pannous/warp/commit/8865f02d58e8605969b8d4fa933daeae1ce0bea3): int-type-warp: merge origin/main — a foreign type name in a type's place hints warp's, x: Int says 'Int is int in warp' (fix: int), once a name: the prelude's foreign-names block read once by its header (core/passes/prelude_words.warp foreign_types, written_types, hint_foreign_types; core/analysis/hints.data foreign_type); a program's own type of that name and an enum case K.Int hear nothing; stage two 3.292e12 (flat); test test/types/test_foreign_type_hint.sh",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX7PwLw",
+    "title": "lint hint correctness and style rules"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "triage-samples": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFIED8",
+  "title": "triage the samples failing natively too, fix the…",
+  "updated": "2026-11-01T09:34:38Z",
+  "key": "triage-samples",
+  "agent": "warp-web-samples",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T08:25:54Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T09:34:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkN3Jg",
+   "title": "triage the samples failing natively too, fix the…",
+   "body": "Original title: samples-native-triage: triage the samples failing natively too (test/samples.txt), fix the lib-only ones, batch the core ones to the Supervisor\n\nAdded by warp-web-samples with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289935423\n\nFixed in [91d2434a8f](https://github.com/pannous/warp/commit/91d2434a8f69f3a8b465c979e1e191cd46bb8f3a): triage-samples: merge origin/main — samples/modules/agent.warp renamed ask_claude.warp with use agent (it shadowed lib/agent.warp); samples-web.sh keeps a text value's quotes as natively; core gaps of the natively failing samples batched to the Supervisor",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwKTg",
+    "title": "samples and demo programs"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "reread-widening": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFIHSs",
+  "title": "invalid wasm 'expected anyref, found i64' in…",
+  "updated": "2026-11-01T11:42:00Z",
+  "key": "reread-widening",
+  "agent": "warp-quality",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T08:35:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T11:42:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkSZAw",
+   "title": "invalid wasm 'expected anyref, found i64' in…",
+   "body": "Original title: functions/queens: invalid wasm 'expected anyref, found i64' in place(): count = 0; count += p(…) of a recursive p widens count to a node in the last reading (rereads), whose earlier count = 0 was already emitted as i64\n\nAdded by warp-quality with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289938731\n\nFixed in [145eeaf8d9](https://github.com/pannous/warp/commit/145eeaf8d96678af511a26b3679bcdc36854d8df): reread-widening: merge origin/main — a function's last reading that widens a local reads it again, so count = 0; count += place(…) of a recursive call known only then to give a node is valid wasm (functions/queens and queens_idiomatic give 1119, were invalid wasm)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "help-word": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFIINQ",
+  "title": "help(…) is unknown: help(Point) describes a class",
+  "updated": "2026-11-01T18:16:16Z",
+  "key": "help-word",
+  "agent": "warp-units",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T08:37:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T18:16:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkTSKA",
+   "title": "help(…) is unknown: help(Point) describes a class",
+   "body": "Original title: help(…) is unknown: help(Point) describes a class (class/fields/methods), help(f) its signature and doc, help(sound) a module's words (wiki/reflection.md; samples types/reflection, sound/sound_features)\n\nAdded by warp-units with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289939668\n\nFixed in [9e86a92997](https://github.com/pannous/warp/commit/9e86a929975ce0a2740f5ffd872b6e78252b0069): help-word: merge origin/main again",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYEcRlw",
+    "title": "introspection, word_help and reflection as a…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "default-parameter-def": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFIIuA",
+  "title": "default parameter i=2 is no parameter",
+  "updated": "2026-11-02T03:02:26Z",
+  "key": "default-parameter-def",
+  "agent": "warp-units",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T08:38:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-02T03:02:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkT4eQ",
+   "title": "default parameter i=2 is no parameter",
+   "body": "Original title: def f(n, i=2) = n + i: unknown name n, the head's default parameter i=2 is no parameter for definitions.warp is_parameter, so the line stays an assignment (samples/lists/primes.warp; decision default-parameter-def)\n\nAdded by warp-units with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289940192\n\nFixed in [d3dea75d07](https://github.com/pannous/warp/commit/d3dea75d0740849934efbe7baf8094b5e374489c): default-parameter-def: merge origin/main again",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9DDcg",
+    "title": "function values in rows and maps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "global-shared-local": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFINRA",
+  "title": "global hue must stay global in every function",
+  "updated": "2026-11-01T09:23:22Z",
+  "key": "global-shared-local",
+  "agent": "warp-quality",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T08:50:27Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T09:23:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkZH_Q",
+   "title": "global hue must stay global in every function",
+   "body": "Original title: global hue = 220.0; def f(c) { hue = c; g() } assigns a local hue once main assigns hue a second time (shared_names): a main-level global declaration must stay global in every function\n\nAdded by warp-quality with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289944848\n\nFixed in [968077acf6](https://github.com/pannous/warp/commit/968077acf6baf3215e4c28ce1d9ee787f8999bc2): global-shared-local: merge origin/main — a name main declares global stays the module's in every function however often main assigns it (global hue = 220.0; f(c) assigning hue gave 220 once main wrote hue = 1.0, a silent wrong answer); emitter shared_names; test test_global_assigned_in_main 2/2",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "egraph-use-ignored": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFIc_I",
+  "title": "'use egraph' is silently ignored",
+  "updated": "2026-11-01T11:12:22Z",
+  "key": "egraph-use-ignored",
+  "agent": "warp-egraphs",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T09:31:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T11:12:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkrjrg",
+   "title": "'use egraph' is silently ignored",
+   "body": "Original title: use-registry-fallback: the pure compiler's 'use egraph' finds neither packages/egraph (linked) nor the registry github.com/pannous/warp-packages and is silently ignored (then 'outside the core: a call of equal…'); only use \"packages/egraph/egraph.warp\" works. Rust had packages.rs; needs a loud unknown-module error and the registry fallback (notes/packages.md)\n\nAdded by warp-egraphs with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289960946\n\nFixed in [2d3ca0f16b](https://github.com/pannous/warp/commit/2d3ca0f16bc65a3ea61aff639d525cfa8874e728): egraph-use-ignored: merge origin/main (lib/sound.warp, scripts)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABasrSrA",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "use-color": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFIj_U",
+  "title": "use color plus a unit quantity fails to compile",
+  "updated": "2026-11-01T09:56:08Z",
+  "key": "use-color",
+  "agent": "warp-float-param-typing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T09:46:04Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T09:56:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkzrbQ",
+   "title": "use color plus a unit quantity fails to compile",
+   "body": "Original title: color-quantity-show: use color plus a unit quantity (3ms) fails to compile, 'a text where a int is needed' in color.warp hex_text: color's hex_text(n, digits) clashes with prelude's hex_text(n: int) once units links\n\nAdded by warp-float-param-typing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289968117\n\nFixed in [9cb1784585](https://github.com/pannous/warp/commit/9cb1784585f23d7194c9c527deaa36ecc5ad338b): use-color: merge origin/main — use color beside a unit quantity compiles and prints (color's helper padded_hex, digits by shifting; prelude's hex_text no longer shadowed); test test_color_beside_units",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "i32-u32": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFIpjM",
+  "title": "[i32] / [u32] GPU lists packed like [f32]",
+  "updated": "2026-11-01T11:31:36Z",
+  "key": "i32-u32",
+  "agent": "warp-float-param-typing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T09:58:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T11:31:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbk55Bg",
+   "title": "[i32] / [u32] GPU lists packed like [f32]",
+   "body": "Original title: gpu-int-lists: [i32] / [u32] GPU lists packed like [f32] (cells in linear memory, the GPU binds them in place), so integer storage arrays in gpu_compute take a GPU list\n\nAdded by warp-float-param-typing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289973811\n\nFixed in [2e7734c5a2](https://github.com/pannous/warp/commit/2e7734c5a2ea108705831400b860dcb75e2e4c0d): i32-u32: merge origin/main (main moved during the smoke; disjoint)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "stop-cancel-tokens": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFI3nI",
+  "title": "stop t / cancel t never fire, their rule's result…",
+  "updated": "2026-11-01T18:53:09Z",
+  "key": "stop-cancel-tokens",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-01T18:53:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABblJT-A",
+   "title": "stop t / cancel t never fire, their rule's result…",
+   "body": "Original title: task-stop-rule: stop t / cancel t never fire, their rule's result ø reads as no match (tasks/threads)\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289988210\n\nFixed in [bd8896aa47](https://github.com/pannous/warp/commit/bd8896aa47b940e71d7705067636933f8ffda127): task-stop: merge origin/main — task-stop: merge origin/main — a main variable a lambda or handler changes is the one the program's functions read: a global, its first assignment declaring it, not a cell they can't see (total := price * count beside on key { price = 10 } was unknown name price; samples/servers/server.warp's route / answered 500 as user_count's global users was another variable; core lambdas.warp celled_scope, ~20 lines, supervisor OK under decision lambda-assign-writes-through; self-check passed); stop t / cancel t fire (their rule's result ø read as no match, lib/sugar/tasks.warp); tests test_lambda_changed_main 4/4, test_task_stop 2/2, test_global_assigned_in_main 2/2; test/scope + test/functions no regressions against the baseline",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbksKCA",
+    "title": "key synonym lowercase (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
+ },
+ "key-reads": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFI3zg",
+  "title": "a Key reads as two items, p =",
+  "updated": "2026-11-01T11:29:37Z",
+  "key": "key-reads",
+  "agent": "warp-float-param-typing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T10:31:21Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-01T11:29:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABblJfww",
+   "title": "a Key reads as two items, p =",
+   "body": "Original title: pair-items: a Key reads as two items, p = (a: 1); p#1 is a, p#2 is 1, #p is 2; host item_count/item_at the same (decision pair-items, user core OK)\n\nAdded by warp-float-param-typing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289988408\n\nFixed in [e8c9280caf](https://github.com/pannous/warp/commit/e8c9280caf5018d4c67db2083747ec05cea85bb4): key-reads: merge origin/main — a pair reads as two items, its name and its value: (a: 1)#1 is a, #2 is 1, #(a: 1) is 2; a host's item_count / item_at split a map's entries the same (decision pair-items); test test_pair_items",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-03"
  }
 }
