@@ -2,6 +2,17 @@
 
 Footguns in other programming languages and how they are avoided in Warp 
 
+## Beware of constructed footguns
+
+Not every ambiguity a grammar allows is a footgun. A case invented at the desk (`xs ./2` with a list of numbers
+meeting a path, `1.friend`, an operator spaced on one side only) that never turns up in real programs doesn't earn
+special rules, refusal paths or long test lists: that is bloat (clean-compiler-first). Before spending time on one ask:
+- Does it appear in the wild, in samples, user code or other languages' bug reports?
+- Would a wrong reading go unnoticed? A type error at once is cheap, a plausible wrong value is not
+  (refuse, never guess).
+- Do the general rules already give an answer? Then that answer stands, however odd it looks.
+If the case is only constructed, write it down here in one line, maybe with an existing fix-it, and move on.
+
 # Solved
 
 See [Solved elsewhere](Solved-elsewhere.md) for comparisons with other languages.
