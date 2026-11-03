@@ -62,6 +62,8 @@ tasks-parallel, 2026-11-03). `task` and `thread` name the same type.
 - `finish` is a soft alias of `await`: a library word, so a program may define its own `finish`.
 - `stop` means `pause`, as a stopped job in a Unix shell, and warns `stop pauses job; to end it: cancel job`.
 - `end` has no default because neither reading can be undone: cancel loses the work, finish may never return.
+- Cancelling a task that already finished changes nothing: it keeps its value. Only an unfinished task reads
+  `job was cancelled`.
 - A task put into a place typed as a value is awaited in between: `n: int = go f(3)` is `n: int = await go f(3)`,
   also for a value-typed parameter, a value-typed return, and a program's final value. An untyped place or one typed
   `task`/`thread` keeps the task: `job = go f(3)`, `job: task = go f(3)`.
