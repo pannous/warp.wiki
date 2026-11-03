@@ -94,6 +94,10 @@ x    # 7
 
 In the browser tasks run on Workers (the playground isolates itself for shared memory).
 
+Sharing a tree between tasks: you don't, you hand it over (pass a copy, return pieces, or let one owner task apply
+changes sent through a channel); only numbers are truly `shared`:
+[notes/sharing_between_tasks.md](https://github.com/pannous/warp/blob/main/notes/sharing_between_tasks.md).
+
 How it is built and where it goes next (isolates on real threads, the native port's steps, and green threads in
 WebAssembly: stack switching, JSPI, Asyncify): [notes/threads.md](https://github.com/pannous/warp/blob/main/notes/threads.md).
 
