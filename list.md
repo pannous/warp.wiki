@@ -69,8 +69,9 @@ x*y   // 11, 1*3+2*4
 All functions automatically consume lists via auto [[broadcasting]]:
 ```wasp
 square:=it*it
-square [1 2 3] == [1 4 9]
+square([1 2 3]) == [1 4 9]
 ```
+`square [1 2 3] == [1 4 9]` reads two ways for an untyped parameter (decision refuse-never-guess): the compiler asks for the parentheses.
 
 Bare `square 1 2 3` still errors (arity); broadcasting needs a list argument — see [[broadcasting]].
 
