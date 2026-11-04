@@ -40,8 +40,8 @@ pq = PriorityQueue([5, 1, 3])
 ```warp
 Set([1, 2, 3]).intersection(Set([2, 3, 4])).items
 ```
-→ `wasm trap: null reference at /workspace/cow/trees/wiki-probes/ex/40.warp:29:116`
+→ `wasm trap: null reference` (intended: `[2, 3]`)
 
-**Fails today**, a core bug (card collections-binding): Set's union and intersection trap with a null reference, and `use collections` also breaks list code in other modules (nfd gives [] beside it). The intended result is [2, 3].
+**Fails today**, a core bug (card set-method): Set's union and intersection trap with a null reference in a program (a class method named remove beside an init breaks them). The bundled collections module also breaks unicode's nfd when both are used (card linked-collections-unicode).
 
 Source: [lib/collections.warp](https://github.com/pannous/warp/blob/main/lib/collections.warp). Back to the [[library reference|library-reference]].
