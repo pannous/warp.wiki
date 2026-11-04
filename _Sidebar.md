@@ -18,7 +18,7 @@
 
 [[standard library|standard-library]]
 
-[[use]] modules & [[cargo]] crates, [[script]] mode
+[[use]] modules & [[cargo]] crates, [[script]] mode, [[extension hooks|Extension-hooks]]
 
 [[iteration]]
 
