@@ -15,10 +15,9 @@ developers that they are overloading aliases.
 # adding aliases
 
 aliases can be added at compile time and runtime via keyword `alias` :
-`alias length = count`
-or
-`alias length => count`
-to indicate the standard form.
+`alias length => count` (the new name points to its meaning) or `alias count <= length` (the same, canonical word first).
+The arrow says which word is the standard form; plain `alias length = count` is refused with that fix, and `warp fix`
+rewrites it.
 
 # aliasing internal keywords
 
