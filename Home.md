@@ -4,6 +4,8 @@
 
 «Data is Code and Code is Data»
 
+Library guides with runnable examples: [[library reference|library-reference]] (all modules: [[standard library|standard-library]]).
+
 # Examples
 
 Hello World is just
