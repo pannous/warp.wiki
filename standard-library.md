@@ -2,6 +2,8 @@
 
 Made by `warp help --markdown` from lib/*.warp: each module with its words, a word with the comment above it. A module comes with `use <module>`; the prelude needs none.
 
+Guides with example calls and their results: [[library reference|library-reference]].
+
 ## prelude
 
 The prelude (notes/stdlib.md §8): words every program has without `use`; only those it calls come along. Each is `name(parameters) := body` (modules::prelude_word_arity reads the parameters); library_words maps other spellings and method forms onto them (`isdigit(c)`, `xs.first()`, `round(x, 2)` → round_to)

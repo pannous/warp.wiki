@@ -16,7 +16,7 @@
 
 [[keyword]]s
 
-[[standard library|standard-library]]
+[[standard library|standard-library]] and the [[library reference|library-reference]]
 
 [[use]] modules & [[cargo]] crates, [[script]] mode, [[extension hooks|Extension-hooks]]
 
