@@ -23570,5 +23570,1112 @@
    "type": "Issue"
   },
   "left_board": "2026-11-05"
+ },
+ "extension-command-rows": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFsKZw",
+  "title": "Extension rows name their commands so…",
+  "updated": "2026-11-03T14:29:03Z",
+  "key": "extension-command-rows",
+  "agent": "warp-markup-handler-spacing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T13:46:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T14:29:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcJJPlQ",
+   "title": "Extension rows name their commands so…",
+   "body": "Original title: extension-command-rows: Extension rows name their commands (word → handler) so compiler.warp stops naming extensions/commands.warp and extension_command (follow-up of commands-extension 29062b3310)\n\nAdded by warp-units with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292301212\n\nFixed in [c12ce68f92](https://github.com/pannous/warp/commit/c12ce68f927689987aad60655b95780e09eb6d76): Merge branch 'parser-rows' (card extension-command-rows): an Extension row names its command words and the function running them (commands, runs); compiler.warp runs every command it does not know through run_extension_command and no longer names extensions/commands.warp or extension_command; is_command takes every row's words; the commands extension registers in extensions/extensions.warp beside uncertain and gpu_lists",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcDz8QQ",
+    "title": "roadmap to 30% core / 70% extensions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "integer-division-operator": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFsSH8",
+  "title": "every integer division in core/ is written ÷ so…",
+  "updated": "2026-11-03T14:16:40Z",
+  "key": "integer-division-operator",
+  "agent": "integer-division-operator",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T13:44:07Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T14:16:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcJSOcg",
+   "title": "every integer division in core/ is written ÷ so…",
+   "body": "Original title: core-int-division: every integer division in core/ is written ÷ (plain / of ints such as literals.warp numerator / divisor, driver.warp status / 256 and milliseconds / 1000, and the 21 /! become ÷), so the compiler builds without exact ratios and big_numbers stays optional (decision core-int-division, 9d019f4194); smoke + self-check; confirm the compiler build no longer pulls extensions/big_numbers\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292309119\n\nqueued: the first refactor worker that lands (warp-sugar or warp-error-text-trap) takes it next, before parser-rows resumes\n\npriority (user): spawned its own worker now, a third feature worker — rule bent for a small mechanical card the user wants first\n\nFixed in [de1d968259](https://github.com/pannous/warp/commit/de1d96825905df94c8cac4af720ed7b613bf2d9b): Merge origin/main into integer-division-operator",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "tasks-signals-extensions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFsXrg",
+  "title": "tasks and signals leave the core for extensions/",
+  "updated": "2026-11-03T18:28:16Z",
+  "key": "tasks-signals-extensions",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T17:33:54Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T18:28:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcJYRPw",
+   "title": "tasks and signals leave the core for extensions/",
+   "body": "Original title: tasks-signals-extension: tasks (go, await, task values) and signals (signal cells, emit words, on change) leave the core for extensions/\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292314808\n\nplan (warp-sugar, after class-methods-extension 4fb067cb8a): same shape as class_methods/big_numbers. (1) tasks: the settling hook (walk.warp settling_word/task_starting_word, emitter.warp settled at 3 call sites, prelude_words.warp:304) becomes a row of extensions/tasks.warp; the emitter keeps one generic 'a place typed as a value takes a node → call the settling word the rows name' hook. task_* host words (host_words.warp:54-63) become the extension's host_exports row. 'go' leaves GLUED_BLOCK_WORDS for an operator/glued-word row (needs parser-rows). (2) signals: signal_new/listeners(_set) leave builtin_signatures.warp:62-64 and analyzer.warp cell_words for the extension's library_words row; signal_poll/listen/watch/send host words to its host_exports; emit_words (words.warp:85, parser.warp:2533 emitted) becomes an operator row; 'on change' stays in extensions/sugar/signals. lib/tasks.warp and lib/signals.warp stay libraries. Order: wait for parser-rows (rows for go/emit words) and Extension host_exports/library_words fields; then one branch, smoke + self-check + gate 1. Open question: whether signal_send/task host words are wanted in the core native harness at all (driver.warp answers them) — that stays core until a host-registration row exists.\n\nFixed in [9f3e1aca25](https://github.com/pannous/warp/commit/9f3e1aca2523a5f0b1a416088fa47b16054943c1): Merge origin/main into tasks-signals-extensions (card tasks-signals-extensions): tasks leave the core for extensions/go_tasks.warp — go joins its row's block_words (out of parser.warp's GLUED_BLOCK_WORDS), and the settling of a task a value place takes (n: int = go f(3), decision task-to-value-awaits) is the new generic Extension field value_settlers (starter word → settling word), which prelude_words brings and the emitter calls, so walk.warp's settling_word/task_starting_word go; signals needed no move (lib/signals.warp, event phrases in extensions/event_phrases.warp); the thread-era host words (task_*, shared_*, channel_new..close, signal_send/poll/watch) and the signal cell words no pass writes are dropped; extension.warp's with_entries folds into joined_maps. Checked: smoke, self-check, gate tier 1; task/signal/event tests: no new red against the baseline (test_reactive_ports:23 red on main already)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcDz8QQ",
+    "title": "roadmap to 30% core / 70% extensions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "closure-dispatch-class-guard": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFsdrc",
+  "title": "closure dispatch: one type test before the class…",
+  "updated": "2026-11-03T15:35:02Z",
+  "key": "closure-dispatch-class-guard",
+  "agent": "warp-error-text-trap",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T14:46:16Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T15:35:02Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcJfQpA",
+   "title": "closure dispatch: one type test before the class…",
+   "body": "Original title: closure dispatch: one type test before the class chain\n\nFaster compiler (common.md smaller-faster). Every closure_call_N dispatcher (closures.warp class_value_calls) first runs one names_class(closure, \"<Class>\") per program class, about 50 in warp.wasm, each allocating the class name with array.new_data, before its br_table. So every lambda call (map/filter/any…) pays 50 calls + 50 allocations. In the build profile names_a_type is 4.1% of compile time, same_bytes and GC copying above it. Fix: guard the chain with one names_a_type(closure) test (a class value is rare), maybe a br_table on the class name too. Found by integer-division-operator.\n\nAdded by warp-integer-division-operator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292320951\n\nFixed in [8700f19947](https://github.com/pannous/warp/commit/8700f19947af6509ce51552acf4d40987ada1430): Merge branch 'closure-dispatch-class-guard' (card closure-dispatch-class-guard): a closure call tests once whether the closure is a type value before the per-class chain of ~50 names_class calls (each allocating a class name) on every lambda call. Measured: a compiler built with it compiles compiler.warp in 212.7/204.3 s user CPU against 247.5/236.2 s without (about -14%); the seed-built warp.wasm gains it at the next seed refresh. Checked: smoke, self-check, test_class_value_calls 5/5, test/functions no new red (451 as on main)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbIcsAQ",
+    "title": "Whole runtime slow, add bulk memory fast paths (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "node-floor-quotient": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFseX4",
+  "title": "÷ of run-time values floors an exact ratio",
+  "updated": "2026-11-03T18:06:05Z",
+  "key": "node-floor-quotient",
+  "agent": "warp-error-text-trap",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T17:08:41Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T18:06:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcJf85A",
+   "title": "÷ of run-time values floors an exact ratio",
+   "body": "Faster/smaller compiler. emitter.warp ~1065: `a ÷ b` (/!) whose operands aren't static ints compiles to floored(\"/\"), i.e. exact_ratio/exact_div of big_numbers then a floor. In the compiler, e.g. parser closing_end_follows `(first + last) ÷ 2` (last = list length, a Node). A runtime word that floors two int nodes in i64, and reaches ratios only through a bridge hook, keeps big numbers out of it. Step toward compiler-without-big-numbers.\n\nAdded by warp-integer-division-operator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292321662\n\nFixed in [7f06274364](https://github.com/pannous/warp/commit/7f06274364d0aff15443531b873bfc3afad91665): Merge origin/main (number suffix readers)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYBfGdw",
+    "title": "element-wise numeric operators"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "compiler-without-big-numbers": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFse3E",
+  "title": "the compiler build without extensions/big_numbers",
+  "updated": "2026-11-03T18:06:10Z",
+  "key": "compiler-without-big-numbers",
+  "agent": "warp-error-text-trap",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T17:08:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T18:06:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcJgh4Q",
+   "title": "the compiler build without extensions/big_numbers",
+   "body": "After integer-division-operator (core writes ÷) warp.wasm still has the ~40 big_numbers functions (exact_ratio, exact_div, big_int_*, float_pow…). Reached by: ÷ of Node operands (card node-floor-quotient); the emitter calling exact_* by name (number_value→exact_decimal, bare_atom→exact_constant, unmarked_operation→float_power, intrinsic→ratio_node); generic runtime words through the bridge hook bodies (node_add→exact_add, node_text→exact_text, float_of_node→big_int_float, truncated_int→big_exact_trunc). Goal: the compiler's own build lowers its runtime without the big_numbers root (hooks bodiless), programs still get it (with card after-refresh).\n\nAdded by warp-integer-division-operator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292322161\n\ndecision extension-row-optional (user): option A, Extension row flag; compiler's build without big_numbers, overflow traps\n\nFixed in [7f06274364](https://github.com/pannous/warp/commit/7f06274364d0aff15443531b873bfc3afad91665): Merge origin/main (number suffix readers)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcDz8QQ",
+    "title": "roadmap to 30% core / 70% extensions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "main-constant-tables": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFsfck",
+  "title": "module constant tables built instruction by…",
+  "updated": "2026-11-03T21:53:12Z",
+  "key": "main-constant-tables",
+  "agent": "warp-error-text-trap",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T18:06:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T21:53:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcJhO5A",
+   "title": "module constant tables built instruction by…",
+   "body": "Original title: module constant tables built instruction by instruction in main\n\nSmaller compiler. warp.wasm's $main is 56k of 724k wat lines (8%): the module-level constant maps and lists (op tables like emitter.warp's op map) built call by call: 852 int_node, 447 held_list_item, 280 held_field, 1004 trap_position sets. A constant table of plain scalars could come from one data segment (or a packed text) decoded once. Also 1962 trap_position sets module-wide.\n\nAdded by warp-integer-division-operator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292322761\n\nFixed in [37b0a15cfd](https://github.com/pannous/warp/commit/37b0a15cfd19edeb7646e871c1fb3e9b2c3d7fa8): Merge origin/main into main-constant-tables (comments and notes only)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "core/*.warp gets types and enums instead of codes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "runtime-drops-loud": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFsrR0",
+  "title": "runtime build that leaves words out must fail",
+  "updated": "2026-11-03T16:08:36Z",
+  "key": "runtime-drops-loud",
+  "agent": "warp-error-text-trap",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T14:08:28Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T14:46:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcJvxOA",
+   "title": "runtime build that leaves words out must fail",
+   "body": "Original title: runtime-drops-loud: a runtime build that leaves words out (a seed reading a constant-table key it does not know) must fail at that step naming the first missing word and the key, not exit 0 with a half runtime (found in gpu-lists-extraction)\n\nAdded by warp-error-text-trap with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292334877\n\nFixed in [b5383dcbd5](https://github.com/pannous/warp/commit/b5383dcbd5ce986bc630b7db44e40a935af548cf): Merge origin/main into runtime-drops-loud",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABah1qwg",
+    "title": "runtime prebuilt and prepended, user code behind"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "task-cancel-fallout": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFuICc",
+  "title": "samples tasks/threads.warp hangs and…",
+  "updated": "2026-11-03T15:50:27Z",
+  "key": "task-cancel-fallout",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T15:26:22Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T15:50:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcLHflQ",
+   "title": "samples tasks/threads.warp hangs and…",
+   "body": "Original title: task-cancel-raises fallout: samples tasks/threads.warp hangs (stop endless now a pause, try await endless waits forever) and laws/kitchensink.warp refuses 'on is defined by signals and tasks: say which' (lib/tasks.warp's rewrite on $x.stop rows claim the general on); from 7f0916f284 / fb9883ce9f\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292429863\n\nFixed in [c1d1ece69a](https://github.com/pannous/warp/commit/c1d1ece69a47759b7772a07477ba52b59cb4e0fb): Merge origin/main into task-cancel-fallout (card task-cancel-fallout): the fallout of task-cancel-raises fixed forward. A module rule whose second word is a hole with a member after it (on $x.stop) fits only a statement naming that member, so kitchensink's on alarm / on change no longer refuse with 'on is defined by signals and tasks'; a failed task keeps its error's text (a field holds no Error), so try await of a failed task no longer fails again at the end; samples/tasks/threads.warp cancels its endless task, since stop only pauses now. Checked: smoke, self-check, gate tier 1, both samples run to their end",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "emitter-times": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFx75A",
+  "title": "emitter/times.warp leaves the core for…",
+  "updated": "2026-11-03T19:54:47Z",
+  "key": "emitter-times",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T19:38:45Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T19:54:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcPFFtw",
+   "title": "emitter/times.warp leaves the core for…",
+   "body": "Original title: times-extension: emitter/times.warp (time values: literals, fields, operators, intrinsics) leaves the core for extensions/time_values.warp, used where it was (interim before dates-times-extraction's library values)\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292679568\n\nFixed in [6ebda0ea99](https://github.com/pannous/warp/commit/6ebda0ea99b93ca36d7b2c20fa269c48fa6956c0): refactor: time values (literals, fields, + - *, intrinsics, the local_offset host word) leave the core for extensions/time_values.warp, used where emitter/times.warp was (card emitter-times, decision core-is-self; no Extension field fits its five emitter hooks yet, so no row, as quotes.warp); shift_ops, which runtime_words uses, stays core there",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcDz8QQ",
+    "title": "roadmap to 30% core / 70% extensions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "int-types-extraction": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFyO7U",
+  "title": "int types leave the core for extensions/int_types/",
+  "updated": "2026-11-03T20:21:14Z",
+  "key": "int-types-extraction",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T19:55:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T20:21:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcPU1yA",
+   "title": "int types leave the core for extensions/int_types/",
+   "body": "Original title: int-types-extension: int types (type Color = int, type Angle = float marks) leave the core for extensions/int_types/, used by definitions where they were\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292699061\n\nFixed in [bf9f3e79d3](https://github.com/pannous/warp/commit/bf9f3e79d34b752a443cd34299194dd34b8ed625): Merge origin/main into int-types-extraction (card int-types-extraction): int types (type Color = int, type Angle = float marks and their shows) leave the core for extensions/int_types/ (marks.warp, shows.warp) under the root extensions/int_types.warp, which the definitions pass uses where it ran them (after kinds.warp, which their marks read at load); the marks' kinds, boxing and output stay core. A definitions-stage row hook would carry it and class_rewrites both (card). Checked: smoke, self-check, gate tier 1; the int type test files: no regressions against the baseline",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcDz8QQ",
+    "title": "roadmap to 30% core / 70% extensions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "core-extensions-move": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFyo94",
+  "title": "a, b = … leaves the core for extensions/",
+  "updated": "2026-11-03T20:45:41Z",
+  "key": "core-extensions-move",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T20:22:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T20:45:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcPtiVQ",
+   "title": "a, b = … leaves the core for extensions/",
+   "body": "Original title: multiple-assignments-extension: a, b = … (multiple_assignments.warp) leaves the core for extensions/, through the passes field after the clauses (pass order kept)\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292725726\n\nFixed in [851ba21928](https://github.com/pannous/warp/commit/851ba21928301fcb03669fe32a379dd477a210f0): Merge origin/main into core-extensions-move (card core-extensions-move): multiple assignments (a, b = b, a + b; x, y = [1, 2]) leave the core for extensions/multiple_assignments.warp, run through its row's passes field after arity_overloads behind the function clauses' row (WARP_TIMES: arity_overloads, clauses, multiple_assignments, type_tests, as before); statements stays core in walk.warp. Checked: smoke, self-check, gate tier 1; a, b = 0, 1 Fibonacci with x, y = [3, 4] gives 4355; the test files with multiple assignments: no regressions against the baseline",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcDz8QQ",
+    "title": "roadmap to 30% core / 70% extensions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "elvis-is-or": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFzt1o",
+  "title": "duplicates or: a ?: b gives same as a or b for 0…",
+  "updated": "2026-11-03T23:07:18Z",
+  "key": "elvis-is-or",
+  "agent": "warp-error-text-trap",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T21:54:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T23:07:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcQ0NqQ",
+   "title": "duplicates or: a ?: b gives same as a or b for 0…",
+   "body": "Original title: ?: duplicates or: a ?: b gives the same as a or b for 0, \"\", no, ø, 5; or also catches a raise. Make ?: an alias rule of or (got-it note) or drop it (wiki check via interviewer). From the user's todo in extensions/sugar/fallbacks.warp\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292796250\n\nFixed in [11fbf101b0](https://github.com/pannous/warp/commit/11fbf101b04a73a79ce57b23e4bbb5ae802c3bb0): Merge origin/main into elvis-is-or (notes only)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "rust-twin-comments": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFzuVw",
+  "title": "the core's comment lines naming the retired Rust…",
+  "updated": "2026-11-03T22:22:28Z",
+  "key": "rust-twin-comments",
+  "agent": "warp-markup-handler-spacing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T21:43:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T22:22:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcQ00Sg",
+   "title": "the core's comment lines naming the retired Rust…",
+   "body": "Original title: the core's 493 comment lines naming the retired Rust compiler go (notes/parser_cleanup.md step 1)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292796764\n\nFixed in [d670ab7570](https://github.com/pannous/warp/commit/d670ab7570e8b69c6c618c4514efa5267e8e31c8): Merge branch 'rust-twin-comments' (card rust-twin-comments, parser-cleanup step 1): the core's comments naming the retired Rust compiler go: whole 'Rust twin: …' lines, twin references inside comments, and every 'as Rust's …', rust-harness path, *.rs name and Rust-lane sentence rewritten so the why stays (87 core files, comments only, no code line changed; Rust as a language, e.g. turbofish, |x| lambdas, unwrap, stays). parser.warp 4316 → 4115 lines. Stage-two CPU after: 195.9 s / 3.654e12 instructions (comments only; main's own figure was still being measured). Checked: smoke, self-check",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "library-module": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFzuyY",
+  "title": "lib/ file helpers leave parser.warp for one module",
+  "updated": "2026-11-03T22:55:24Z",
+  "key": "library-module",
+  "agent": "warp-markup-handler-spacing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T21:43:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T22:55:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcQ1bKw",
+   "title": "lib/ file helpers leave parser.warp for one module",
+   "body": "Original title: lib/ file helpers (library_texts, LIBRARY_FILES …) leave parser.warp for one module beside their users (notes/parser_cleanup.md step 2)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292797222\n\nFixed in [9f190ce234](https://github.com/pannous/warp/commit/9f190ce23418c344aff5207e51167a6e6905198c): Merge origin/main into library-module",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "one-operator-reader": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFzvV8",
+  "title": "one reader for every operator declaration",
+  "updated": "2026-11-03T23:23:50Z",
+  "key": "one-operator-reader",
+  "agent": "warp-markup-handler-spacing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T21:44:41Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T23:23:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcQ2CBg",
+   "title": "one reader for every operator declaration",
+   "body": "Original title: one reader for every operator declaration, (infix|prefix|suffix|postfix|circumfix)? operator $op := body (notes/parser_cleanup.md step 3)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292797791\n\nOK (Interviewer): one operator_statement record; postfix = suffix synonym; decision one-operator-reader\n\nFixed in [4bbdf34d53](https://github.com/pannous/warp/commit/4bbdf34d531edac599d613df5cccbf2107faec65): Merge origin/main into one-operator-reader",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "atoms-as-rows": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFzwAA",
+  "title": "parser's atoms as rows of atom_readers table",
+  "updated": "2026-11-04T01:41:20Z",
+  "key": "atoms-as-rows",
+  "agent": "warp-markup-handler-spacing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T23:23:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T01:41:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcQ2vGg",
+   "title": "parser's atoms as rows of atom_readers table",
+   "body": "Original title: the parser's own atoms as rows of the atom_readers table, bare_atom a lookup (notes/parser_cleanup.md step 4)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292798464\n\nUsage map (warp-sugar, probe 0b167221c90f0101, data/coverage/coverage_rows.tsv): parser.warp functions the self-build never calls, all reached only from core call sites, 313 lines. Biggest: sum_type 31, attribute 16, trailing_attribute 14, circumfixed 12, pipe_parameters 11, line_and_column 11, skip_end_line 11, star_is_rest_or_spread 11, circumfix_closing 10, colon_body 9, headed_phrase 9, lines_below 9, print_call_from 9, words_binding 9, ten_to_the 8; attributes + sum_type ~60 lines are the clearest row candidates. Truly dead in parsing: positions.warp line_widths, one_point_each.\n\nOK (Interviewer): core atoms as atom_readers rows, clash refused at load; decision atoms-as-rows\n\nFixed in [230957d979](https://github.com/pannous/warp/commit/230957d97974f37dc7a97f517dada2197493e2bd): Merge branch 'atoms-as-rows' (card atoms-as-rows): the parser's atoms as rows (decision atoms-as-rows): bare_atom reads a name at once, any other atom by the reader its first character's row names (digits, vulgar fractions, quotes, . \\ * $ @, brackets, truth glyphs, exact constants; extensions' atom_readers join them), else as the character it is; a character two rows claim is refused loudly (extension.warp claimed_once, beside main's new extension_map). With it the supervisor's polish of one-operator-reader: OperatorStatement.keyword bool instead of compared text, OperatorAlias / Circumfix rows instead of positional lists. parser.warp 3969 -> 3984 lines (each atom branch its own reader). Self-compile vs main b91711e249: stage-two 3.683e12 -> 3.699e12 instructions (+0.4%), warp-self 3.635e12 -> 3.650e12 (+0.4%). Checked: smoke, self-check, gate tier 1 green; 30 atom forms, alias and declared-operator probes same as main",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "dead-twin-leftovers": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFz6-4",
+  "title": "remove the 46 lines of core functions nothing…",
+  "updated": "2026-11-03T22:37:26Z",
+  "key": "dead-twin-leftovers",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T21:58:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T22:37:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcRCT1A",
+   "title": "remove the 46 lines of core functions nothing…",
+   "body": "Original title: dead-twin-leftovers: remove the 46 lines of core functions nothing calls (Rust-twin leftovers: walk.warp views/reported, analyzer inferred_kinds, emitter wasm_module, positions line_widths)\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292809710\n\nFixed in [d1189b68e6](https://github.com/pannous/warp/commit/d1189b68e6a23994811547d1a5f66af733f63536): Merge origin/main into dead-twin-leftovers (card dead-twin-leftovers): core functions nothing calls leave — the Rust-twin leftovers walk.warp reported/has_operator/view_head_name/views_in/lists_in, analyzer inferred_kinds, emitter wasm_module/hosted_wasm_module, positions line_widths/one_point_each — and the run-linked lane (compiler.warp linked_output, LINKED_ARGUMENT, runs_linked: the Rust harness's sixth compile argument the native driver never passes); about 80 core lines. Found by a whole-compiler usage probe (data/coverage). Checked: smoke, self-check",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "mod-wasm-extension": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF0J_w",
+  "title": "warp build's x.mod.wasm leaves the core for the…",
+  "updated": "2026-11-03T23:19:05Z",
+  "key": "mod-wasm-extension",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T22:16:36Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T23:06:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcRRmKw",
+   "title": "warp build's x.mod.wasm leaves the core for the…",
+   "body": "Original title: mod-wasm-extension: warp build's x.mod.wasm (prebuilt.warp's link lane, ~195 lines) leaves the core for the build command's extension; outcome test first\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292825084\n\nFixed in [46ceb9b718](https://github.com/pannous/warp/commit/46ceb9b7180bd52c564fe1e8298a067db8c357cb): Merge origin/main into mod-wasm-extension (card mod-wasm-extension): warp build's x.mod.wasm leaves the core — prebuilt.warp's link lane (linked_bytes, linked_imports, reached_hooks, hook_elements, runtime_import and the runtime.wasm readers only it uses) moves to extensions/commands/separate_module.warp, build.warp writes stem.mod.wasm itself after compile_written, the core keeps one flag (separate_module_wanted: code relocatable, runtime kept whole); about 150 core lines. New outcome test test/native/test_separate_module.sh (written first, on main's behaviour): x.mod.wasm linked to runtime.wasm under node prints what the program prints. Checked: smoke, self-check, the new test\n\nlanded in 5d2b076095 (the earlier 46ceb9b718 push was rejected; that commit is inside 5d2b076095)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABah1qwg",
+    "title": "runtime prebuilt and prepended, user code behind"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "rust-stage-leftovers": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF0aF0",
+  "title": "retired Rust driver's stage machinery leaves the…",
+  "updated": "2026-11-03T22:59:37Z",
+  "key": "rust-stage-leftovers",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T22:38:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T22:59:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcRjuRg",
+   "title": "retired Rust driver's stage machinery leaves the…",
+   "body": "Original title: rust-stage-leftovers: the retired Rust driver's stage machinery leaves the core (passes.warp stage/checked, the unchanged slots, compile_file's .view.json path with stage_view/bridged/view_json/showing_positions)\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292841565\n\nFixed in [7548cec739](https://github.com/pannous/warp/commit/7548cec7397cca0f5b38d38d73b25e0dfe069dd2): Merge origin/main into rust-stage-leftovers (card rust-stage-leftovers): the retired Rust driver's stage machinery leaves the core — passes.warp stage/checked/lowered and the two unchanged pass slots (interpolation, sugar_phrases, number_words_pass now inline in pure_passes), compiler.warp compile_file's .view.json mode (no host asks for it), walk.warp stage_view/bridged/plain/without_layers/view_json/json_text and showing_positions (view_of is the old unpositioned_view_of); about 85 core lines. Checked: smoke, self-check",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "fold-near": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF0xCs",
+  "title": "fold near-duplicate core functions, two landings…",
+  "updated": "2026-11-04T01:56:24Z",
+  "key": "fold-near",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-04T01:56:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcR6yWw",
+   "title": "fold near-duplicate core functions, two landings…",
+   "body": "Original title: core-duplicate-helpers: fold near-duplicate core functions (extension hook tables + read_* loops, field getter/setter dispatch; declaration collectors, all_distinct, map_keys/values, without_keys/unbound, arm parts, if-node builder, is_step; prebuilt with_entries → with_section_entries), two landings A and B (supervisor-approved)\n\nAdded by warp-error-text-trap with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292865067\n\nFixed in [6dde37dae9](https://github.com/pannous/warp/commit/6dde37dae996166b0ac1072b61bf367b7a1033fd): Merge origin/main into core-duplicate-helpers",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "structural-guarded": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF06z0",
+  "title": "node_matches' structural/guarded arms to an…",
+  "updated": "2026-11-03T23:59:22Z",
+  "key": "structural-guarded",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-03T23:21:58Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-03T23:59:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcSERYA",
+   "title": "node_matches' structural/guarded arms to an…",
+   "body": "Original title: node-matches-extension: node_matches' structural/guarded arms (~80 core lines) to an extension, then prelude_words (58), definitions' conversions (~30); section_ids gains table/element\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292875069\n\nFixed in [f3b63ea5eb](https://github.com/pannous/warp/commit/f3b63ea5eb6b4d57e56b9622b7e9f87ef6591e21): Merge origin/main into structural-guarded (card structural-guarded): a match's guards (n if n > 5 => e), binding names (n => …), structural patterns (lists, maps, text cuts, quoted code) and named patterns (pattern D = …) leave the core for extensions/match_patterns.warp — a new Extension row field arm_lowerings (no existing field lowers arms) plus its passes row before node_matches; node_matches lowers cases, values, types and _ and refuses any other arm naming its owner. Also section_ids gains table and element (the loose table_section_id/element_section_id go). About 90 core lines out. Checked: smoke, self-check, the 45 match test files and samples/matching identical to main (30 ✓, 35 known ✗)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "implicit-standard": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF1V70",
+  "title": "implicit standard uses behind one row field",
+  "updated": "2026-11-04T01:01:37Z",
+  "key": "implicit-standard",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T00:23:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T01:01:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcSflMw",
+   "title": "implicit standard uses behind one row field",
+   "body": "Original title: implicit-uses-extension: implicit standard uses (implicit_modules + helpers, ~110 core lines) behind one row field implicit_uses (source, folder) -> modules; warp uses through the same field; only if the self-build needs no implicit use\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292902845\n\nFixed in [467bc23281](https://github.com/pannous/warp/commit/467bc23281bd0ad805223910366b25a6c3177c93): fix: the implicit-use finders' parameter is no library word (find called lib's find)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "definition-conversions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF1WkM",
+  "title": "conversions and rewrites leave core definitions()…",
+  "updated": "2026-11-04T00:23:28Z",
+  "key": "definition-conversions",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T00:01:30Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T00:23:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcSgbeQ",
+   "title": "conversions and rewrites leave core definitions()…",
+   "body": "Original title: definition-conversions: a program's conversions (A as B := …) and the class and int-type rewrites leave core definitions() for extension rows running after a core pass definition_heads (one mechanism: the passes field; class_rewrites global goes)\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292903491\n\nFixed in [54b61d7398](https://github.com/pannous/warp/commit/54b61d7398294e580b27e6f36b923576b06114cd): refactor: a program's conversions leave core definitions.warp for extensions/conversions.warp; class methods, int types and conversions run as extension rows' passes after the new core pass definition_heads (the class_rewrites global and the nested calls go: one mechanism) (card definition-conversions)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "lambda-param-shadowing": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF10jc",
+  "title": "lambda parameter named like a library word calls…",
+  "updated": "2026-11-04T01:25:23Z",
+  "key": "lambda-param-shadowing",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T01:02:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T01:25:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcS-yFw",
+   "title": "lambda parameter named like a library word calls…",
+   "body": "Original title: a lambda parameter named like a library word (find => find(a, b)) calls the library's word, not the parameter: rebuild's modules step failed with lib/list.warp index's ValueError (seen on card implicit-standard)\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292934199\n\nFixed in [d42c8fc15a](https://github.com/pannous/warp/commit/d42c8fc15a0cdcc7bb01833952994d8a6a1ac3a4): fix: a lambda's parameters shadow overloaded and library functions of their names, as a definition's do: one helper, shadowed, for both binders (card lambda-param-shadowing)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbD2mNQ",
+    "title": "lambda bodies and local scope"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "compiler-untaken-lines": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF2oOo",
+  "title": "core lines the compiler never takes move to…",
+  "updated": "2026-11-04T02:38:23Z",
+  "key": "compiler-untaken-lines",
+  "agent": "warp-error-text-trap",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T01:57:34Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T02:38:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcTvveg",
+   "title": "core lines the compiler never takes move to…",
+   "body": "Original title: program-only-small: core lines the compiler itself never takes (emitter 55, analyzer 33, index_positions 22, tries 18, source_checks 16, plain_enums 15) move to extensions through existing row fields, one file group per landing\n\nAdded by warp-error-text-trap with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292987114\n\nLanded: tries group 210dfad4de (checked division/index and assert-else → extensions/checked_tries.warp, a passes row after parse_words; test test_assert_else); analysis group 41c1e0d036 (new Extension field lints, text lints → extensions/text_lints.warp, test test_text_lints.sh; analyzer kinds → lib/rule_words.warp, its one user).\nStays because:\n- analyzer written_kind, is_update: branches inside the kind inference that no field reaches.\n- plain_enums case_number, numbered_case (Coin.Dime as int, 10 as Coin) and is_value_of: they sit inside the plain_enums pass's case_conversion and expected_value. 15 lines don't earn a new conversion hook. They would move with the conversions extension if it ever gets subject typing.\n- index_positions: the whole pass is the feature and runs in with_used; card leaves-core (Later, a stage key on the passes row).\n- emitter form_of, opaque_form, opening_of, bracket_pair: the core's own outside-the-core refusal message. Every build must be able to refuse loudly.\n- emitter bitwise (3 & 5): emits wasm i64.and/or inline. A row has no emitter hook, and library_words would turn it into a runtime call.\n- emitter forced_cast, names_int (x as! int) and as_rational (x as rational): emitter cast forms. No row field emits code.\n- emitter collect_referred_outside, collect_assigned: reached_words' pruning of the imports runtime words need, core machinery.\n- emitter value_printed_as_data: the driver's print-the-value-as-data mode.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcDz8QQ",
+    "title": "roadmap to 30% core / 70% extensions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "parse-words-extension": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF2pz8",
+  "title": "core/parsing/parse_words.warp moves to an…",
+  "updated": "2026-11-04T02:50:41Z",
+  "key": "parse-words-extension",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T02:00:55Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T02:50:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcTxX6g",
+   "title": "core/parsing/parse_words.warp moves to an…",
+   "body": "Original title: parse-words-extension: core/parsing/parse_words.warp (the parse(text) words pass and the parse-code command, 30 program-only lines) moves to an extension\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292988735\n\nFixed in [dd2e1b5bcc](https://github.com/pannous/warp/commit/dd2e1b5bcca3828a3e2dc3fc688c326e8b83250c): Merge origin/main into parse-words-extension (card parse-words-extension): parse(text) words to extensions/parse_words.warp, Extension field passes_before",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbkGo9w",
+    "title": "parsing and braceless calls (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "parser-forms-to-extensions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF2yXM",
+  "title": "parser's attributes and sum types into extensions",
+  "updated": "2026-11-04T02:39:36Z",
+  "key": "parser-forms-to-extensions",
+  "agent": "warp-markup-handler-spacing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T02:13:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T02:39:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcT6O0g",
+   "title": "parser's attributes and sum types into extensions",
+   "body": "Added by warp-markup-handler-spacing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292997491\n\nFixed in [8225781320](https://github.com/pannous/warp/commit/8225781320f1136ef384847dcc32f8200e66691a): Merge origin/main into parser-forms-to-extensions",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcTmCCQ",
+    "title": "parser.warp checklist idioms"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
+ },
+ "leaves-core": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF20f0",
+  "title": "index_positions leaves the core as a whole pass",
+  "updated": "2026-11-04T03:30:13Z",
+  "key": "leaves-core",
+  "agent": "warp-markup-handler-spacing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T02:57:02Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T03:30:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcT8bMw",
+   "title": "index_positions leaves the core as a whole pass",
+   "body": "Original title: index-positions-stage: index_positions (declared index/position counts) leaves the core as a whole pass; a passes row gets a general stage key (with_used vs pure) saying where it runs, instead of a hook just for that stage; may unstick other passes (from compiler-untaken-lines)\n\nAdded by warp-error-text-trap with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292999677\n\nFixed in [62cddce8ef](https://github.com/pannous/warp/commit/62cddce8efd74c842ed9e69bb0696b589c319c21): Merge branch 'leaves-core' (card leaves-core): index_positions leaves the core as one whole pass: with_used's steps are one pass list, used_passes (rules_rewritten, with_type_module_uses, expected_types_used, modules_used), which extensions place theirs in by the same before/after rule as the pure passes; named_passes refuses a name of no pass of any stage. extensions/index_positions.warp follows rules_rewritten; property_accessors, in extensions/ but called by hand, is now a row before with_type_module_uses. core/passes/index_positions.warp (163 lines) out of the core, no new field. Self-compile vs parser-forms-to-extensions 443f3534ca: stage-two 3.699e12 -> 3.717e12 instructions (+0.5%), warp-self 3.656e12 -> 3.646e12 (-0.3%). Checked: smoke, self-check, gate tier 1 green; 7 index/property forms, 18 attribute/sum-type forms same as main",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-05"
  }
 }
