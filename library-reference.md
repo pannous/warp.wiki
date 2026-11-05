@@ -27,6 +27,8 @@ Guides to library modules, each with its `use` line and example calls; every res
 - [[Markdown|library-markdown]]: `use markdown`
 - [[Templates (Mustache)|library-template]]: `use template`
 - [[XML|library-xml]]: `use xml`
+- [[Regular expressions and capture groups|library-regex]]: `use regex` (and temp_folder, delete_file of `use file`)
+- [[Command line options and commands|library-cli]]: `use cli`
 - Encodings (parked): `use encoding` has base64, hex, base32, base58, ascii85 and z85: `base64_encode("foo")` is "Zm9v".
 
 Samples combining them, in [samples/modules](https://github.com/pannous/warp/tree/main/samples/modules): csv_report.warp (csv, tables), free_slots.warp (intervals, time), config_patch.warp (map, diff), slug_paths.warp (slugs, path).
