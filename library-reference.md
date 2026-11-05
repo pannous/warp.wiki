@@ -22,6 +22,7 @@ Guides to library modules, each with its `use` line and example calls; every res
 - [[Geometry|library-geometry]]: `use geometry`
 - [[Fractions|library-fractions]]: `use fractions`
 - [[Collections|library-collections]]: `use collections`
+- [[Compress|library-compress]]: `use compress` (deflate/inflate, gzip/gunzip, zlib; `_text` = UTF-8 decode)
 - [[Functions over functions|library-functions]]: `use functions`
 - [[YAML, TOML and INI|library-config-formats]]: `use yaml`, `use toml`, `use ini`
 - [[Markdown|library-markdown]]: `use markdown`
