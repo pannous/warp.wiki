@@ -26555,5 +26555,1916 @@
    "type": "Issue"
   },
   "left_board": "2026-11-06"
+ },
+ "lib-map-helpers": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGAVY0",
+  "title": "lib maps: deep merge, pick/omit keys, nested…",
+  "updated": "2026-11-04T15:29:42Z",
+  "key": "lib-map-helpers",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T14:46:21Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T15:29:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcdmiRQ",
+   "title": "lib maps: deep merge, pick/omit keys, nested…",
+   "body": "Original title: lib maps: deep merge, pick/omit keys, filter and map over entries, nested get/set by path\n\nSupervisor 2026-11-04. Library-only in lib/map.warp (check what exists first: merge, invert, map_values, get_or), tests in test/. deep_merge(a, b), pick(m, keys), omit(m, keys), filter over entries, map_keys, get_path(m, path) and set_path(m, path, value) for nested maps and lists. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293623181\n\nFixed in [20c94b420](https://github.com/pannous/warp/commit/20c94b4206f56e9f1216600302185adbfa3603c9): Merge remote-tracking branch 'origin/main' into lib-map-helpers",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcdmUqQ",
+    "title": "lists, maps and nested data helpers"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-combinatorics-search": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGAf00",
+  "title": "lib lists: permutations, combinations, powerset…",
+  "updated": "2026-11-04T15:31:39Z",
+  "key": "lib-combinatorics-search",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T14:55:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T15:25:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcdwqaw",
+   "title": "lib lists: permutations, combinations, powerset…",
+   "body": "Original title: lib lists: permutations, combinations, powerset, binary search, sorted insert\n\nSupervisor 2026-11-04. Library-only in lib/list.warp (or a non-baked module), tests in test/lists. permutations(xs[, k]), combinations(xs, k), powerset(xs), binary_search(sorted, x) returning position or none, insert_sorted(xs, x). Check existing names first (cartesian, product, pairwise exist). No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293633869\n\nDecisions: orders lexicographic by input position; duplicates kept positionally; combinations k=0 -> [[]], k>n -> [], k<0 refused; powerset by size then position; binary_search 1-based like index_of, 0 when absent (first of equal ones); added lower_bound (first position not below x); insert_sorted returns a new list, equal elements after existing ones. choose(n,k) in math.warp left as the count. Pushed after the 16:25 window.\n\nFixed in [4610334ab](https://github.com/pannous/warp/commit/4610334abdcbe4cd7efb6417b58e0668f3e52d40): Merge remote-tracking branch 'origin/main' into lib-combinatorics-search",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcdmUqQ",
+    "title": "lists, maps and nested data helpers"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-func-helpers": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGAt4c",
+  "title": "lib functions: memoize, retry with backoff…",
+  "updated": "2026-11-04T15:35:21Z",
+  "key": "lib-func-helpers",
+  "agent": "Grok Coder B",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T15:09:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T15:35:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcd-a_A",
+   "title": "lib functions: memoize, retry with backoff…",
+   "body": "Original title: lib functions: memoize, retry with backoff, debounce/throttle, title_case\n\nSupervisor 2026-11-04. Library-only (non-baked module where possible, lib/timers.warp for debounce/throttle), tests in test/. memoize(f) caching by argument, retry(f, times, delay) with exponential backoff returning the first success or raising the last error, debounce(f, ms) and throttle(f, ms), title_case(t) next to snake_case/camel_case/kebab_case. Check existing names first. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293648263\n\nParked (core): memoize of several arguments needs variadic lambdas/spread: '(xs...) => count(xs)' gives 'wrong number of arguments', 'h(f, xs...) := f(xs...)' gives 'operator to with nothing after it'; memoize takes one argument (a list for several). A map captured by a closure traps: 'make() := { m = map(); x => { m[x] = 1; count(keys(m)) } }; c = make(); c(1); c(2)' gives 'wasm trap: out of bounds array access' ('m = {}' reads as a list: 'index out of range'), so memoize keeps two lists. 'return' inside try is refused ('a return out of a try'). Trailing-edge debounce needs a host timer (lib/timers.warp is page-only), so debounce is leading-edge. title_case skipped: it would duplicate text's title, and a module alias does not export (levenshtein, lib-text-distance-dedent). Seen meanwhile, pre-existing on main (timers.warp untouched): test_daily_timer:4-5, test_time_of_day:4-5, test_clock_timers:2-4, test_prefix_keyword_condition:5 fail with 'sound is defined 2 times, with 0 and 1 parameters'.\n\nFixed in [a1dbe15ec](https://github.com/pannous/warp/commit/a1dbe15ece46e02565e4e898773cdcff437637de): Merge remote-tracking branch 'origin/main' into lib-func-helpers",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZUo6Pg",
+    "title": "lib/ as precompiled wasm modules loaded on demand"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-data-structures": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGBDyk",
+  "title": "lib collections: priority queue, deque, LRU…",
+  "updated": "2026-11-04T15:55:30Z",
+  "key": "lib-data-structures",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T15:27:34Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T15:55:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABceUtkw",
+   "title": "lib collections: priority queue, deque, LRU…",
+   "body": "Original title: lib collections: priority queue (heap), deque, LRU cache, set operations\n\nSupervisor 2026-11-04. Library-only in lib/collections.warp (check what exists first), tests in test/. A binary-heap priority queue (push, pop smallest, peek, size, optional key function), a deque (push/pop both ends), an LRU cache with capacity, set operations union/intersection/difference/symmetric difference/subset on lists or sets. Avoid clashing with prelude names. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293670697\n\ncore cards filed: core-set-first-instance (pre-existing on main), core-while-nested-method-arg. Workarounds in tests.\n\nDecisions: extended the existing mutable classes in lib/collections.warp (style of Stack/Queue). PriorityQueue (alias MinHeap, heapq): min-heap, push(x) / push_with(x, priority) (two names, not an overload); pop/peek refuse empty. Deque: peek_front/peek_back/is_empty added, pops refuse empty. LRUCache(capacity) (alias LruCache): get refreshes, missing key gives ø, put evicts least recent, capacity <= 0 refused, keys kept by value in parallel lists. Set: union, intersection, difference, symmetric_difference (new Sets, receiver order first), is_subset, is_superset, equals, is_empty; membership is the existing has/contains.\n\nFixed in [6dcbd71bc](https://github.com/pannous/warp/commit/6dcbd71bc0146c32996c9e3a64a0c87d2676d6fd): Merge remote-tracking branch 'origin/main' into lib-data-structures",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcdmUqQ",
+    "title": "lists, maps and nested data helpers"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-path-helpers": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGBIzA",
+  "title": "lib paths: join, dirname, basename, extension…",
+  "updated": "2026-11-04T16:03:15Z",
+  "key": "lib-path-helpers",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T15:31:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T16:03:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABceZnlQ",
+   "title": "lib paths: join, dirname, basename, extension…",
+   "body": "Original title: lib paths: join, dirname, basename, extension, normalize, relative, glob match\n\nSupervisor 2026-11-04. Library-only, pure text functions in lib/file.warp or os.warp (check what exists first), tests in test/. path_join, dirname, basename, extension/stem, normalize (. and ..), relative_path(from, to), glob_match(pattern, name) with * ? [..] and **. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293675824\n\nFixed in [f4850dbeb](https://github.com/pannous/warp/commit/f4850dbebf76edd34a7b9f913855792fc341349d): Merge remote-tracking branch 'origin/main' into lib-path-helpers",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbv4jiQ",
+    "title": "standard libraries and external data connectors"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-semver-natsort": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGBO5A",
+  "title": "lib versions and sorting",
+  "updated": "2026-11-04T15:48:34Z",
+  "key": "lib-semver-natsort",
+  "agent": "Grok Coder B",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T15:39:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T15:48:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcegUKg",
+   "title": "lib versions and sorting",
+   "body": "Original title: lib versions and sorting: semver parse/compare/satisfies, natural sort\n\nSupervisor 2026-11-04. Library-only, non-baked module (use semver) plus natural_sort in list or text; tests in test/. semver parse (major.minor.patch, prerelease, build), compare per semver.org precedence, satisfies(version, range) for ^ ~ >= < and x ranges; natural_sort(xs) so file2 < file10. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293682064\n\nFixed in [f5b964e5d](https://github.com/pannous/warp/commit/f5b964e5d5dcec38030449477677e37f9627d3a9): feat(lib): semver and ordering modules (versions, ranges, natural sort)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcdmUqQ",
+    "title": "lists, maps and nested data helpers"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-bytes-bits": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGBcdA",
+  "title": "lib bytes and bits: pack/unpack ints and floats…",
+  "updated": "2026-11-04T16:09:38Z",
+  "key": "lib-bytes-bits",
+  "agent": "Grok Coder B",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T15:50:38Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T16:09:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcevoPg",
+   "title": "lib bytes and bits: pack/unpack ints and floats…",
+   "body": "Original title: lib bytes and bits: pack/unpack ints and floats, endianness, popcount, bit_length\n\nSupervisor 2026-11-04. Library-only, non-baked module (use bytes, check name clashes first), tests in test/. pack/unpack of u8..u64, i8..i64, f32, f64 in little and big endian to and from byte lists, popcount, bit_length, leading/trailing zeros, rotate_left/right for 32 and 64 bit. Mind the int wrap and arithmetic >> notes on core-int-defaults-shift. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293695952\n\nSeen (core, not blocking): the literal -0.0 loses its sign (float_bits(-0.0), float_bits(0.0 - 0.0) and float_bits(-(0.0)) are all 0, expected 0x8000000000000000); 1.0 / 0.0 raises 'divide by zero' instead of giving infinity. Tests build -0, inf and NaN from bytes. An unsigned 64-bit value of 2^63 or more reads as its negative i64 twin (int semantics, core-int-defaults-shift).\n\nFixed in [7685e0132](https://github.com/pannous/warp/commit/7685e0132f6fdd00ea1accb0810180fa4e184055): Merge remote-tracking branch 'origin/main' into lib-bytes-bits",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcbnJVw",
+    "title": "encoding and identifiers library"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-ini-toml": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGBjGo",
+  "title": "lib config parsers: INI and TOML read/write",
+  "updated": "2026-11-04T16:26:38Z",
+  "key": "lib-ini-toml",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T15:57:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T16:26:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABce3OJg",
+   "title": "lib config parsers: INI and TOML read/write",
+   "body": "Supervisor 2026-11-04. Library-only, non-baked modules (use ini, use toml), tests in test/ including toml-test style cases. INI: sections, key=value, comments, to and from nested maps. TOML 1.0: tables, dotted keys, inline tables, arrays of tables, strings (basic, literal, multiline), ints, floats, booleans, dates as time values or text; toml_text writes back. Clear errors with line numbers. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293702762\n\nDecisions: modules lib/ini.warp and lib/toml.warp (non-baked), globals parse_ini/to_ini and parse_toml/to_toml in json's style. INI: full-line ; # comments only, first = or : splits, trimmed, matching quotes stripped, values stay texts, duplicate keys and sections refused, keys before a section at top level, [a.b] not nested, to_ini refuses deeper maps. TOML: full 1.0 incl. all string kinds, int bases, inf/nan, dates as {toml: kind, value: text} (Instant can't hold local dates/offsets); to_toml writes whole floats as .0; NaN written nan. Errors 'toml line N: …'; messages ending in ' a'/' at' get a period (core-error-sentence-tail). CRLF normalised (CR LF is one character).\n\nFixed in [4f5d7b2ae](https://github.com/pannous/warp/commit/4f5d7b2ae758fbf439c649d810230d453ad7f169): Merge remote-tracking branch 'origin/main' into lib-ini-toml",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcbnJVw",
+    "title": "encoding and identifiers library"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-durations": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGBrRY",
+  "title": "lib durations: parse and format 1h30m, ISO 8601…",
+  "updated": "2026-11-04T16:40:24Z",
+  "key": "lib-durations",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T16:05:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T16:40:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABce-4wA",
+   "title": "lib durations: parse and format 1h30m, ISO 8601…",
+   "body": "Original title: lib durations: parse and format 1h30m, ISO 8601 durations, relative time 3 minutes ago\n\nSupervisor 2026-11-04. Library-only in lib/time.warp or time_arithmetic.warp (check what exists first), tests in test/. parse_duration('1h30m', '90s', '2d 4h') to milliseconds, format_duration(ms) compact and long forms, ISO 8601 durations (PT1H30M) in and out, relative_time(t[, now]) like '3 minutes ago' and 'in 2 days'. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293711126\n\nFixed in [034d4c6b4](https://github.com/pannous/warp/commit/034d4c6b4d1e84bb2beb0ac6d5a0727b67e21e7d): Merge remote-tracking branch 'origin/main' into lib-durations",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYPezHw",
+    "title": "time and date text civil-date arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-url-parse": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGBykM",
+  "title": "lib url parsing and validation",
+  "updated": "2026-11-04T16:34:19Z",
+  "key": "lib-url-parse",
+  "agent": "Grok Coder B",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T16:12:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T16:34:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcfFWWA",
+   "title": "lib url parsing and validation",
+   "body": "Original title: lib url parsing and validation: parse_url, build_url, resolve relative, IPv4/IPv6, email check\n\nSupervisor 2026-11-04. Library-only, extend lib/url.warp (use url) or add use net_address; tests in test/. parse_url(t) to scheme, user, host, port, path, query map, fragment per RFC 3986; url_text(parts); resolve_url(base, relative); ipv4/ipv6 parse and validate (with :: compression), cidr_contains(cidr, ip); is_email(t) with a practical pattern. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293718595\n\nSeen (core, worked around in lib/url.warp remove_dot_segments): in a module function, after 'else if input == \"/.\" { input = \"/\" }' the next 'output = output + [input[0 ..< cut]]' fails with 'not a list' (input \"/\", cut 1, output []); assigning 'input = \"/\" + input[2..]' (the same text) works. Standalone repro: the body of remove_dot_segments as a program with that line, rds(\"/.\").\n\nFixed in [7e6378a0b](https://github.com/pannous/warp/commit/7e6378a0b423388ea44a78c298d30c2c186e0320): Merge remote-tracking branch 'origin/main' into lib-url-parse",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwENQ",
+    "title": "web apps, markup and routes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-yaml": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGCF2U",
+  "title": "lib yaml: read and write a practical YAML 1.2…",
+  "updated": "2026-11-04T16:58:53Z",
+  "key": "lib-yaml",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T16:28:35Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T16:58:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcfWScA",
+   "title": "lib yaml: read and write a practical YAML 1.2…",
+   "body": "Original title: lib yaml: read and write a practical YAML 1.2 subset\n\nSupervisor 2026-11-04. Library-only, non-baked module (use yaml), tests in test/. parse_yaml: block mappings and sequences, flow [..] {..}, plain/quoted scalars with 1.2 core schema types, literal | and folded > blocks, comments, multiple documents, anchors and aliases. to_yaml writes back readable block style. Errors with line numbers. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293738341\n\nDecisions: lib/yaml.warp (non-baked), globals parse_yaml (one document; ø for none; refuses several, naming parse_yaml_all), parse_yaml_all (list of documents), to_yaml (block style, double quotes only where a plain scalar would read back differently). Core schema; ø for null; anchors share values; << merges map or list, own keys win. Refused with line numbers: tabs, bad indentation, undefined alias, duplicate key, unclosed flow/quotes, tags, ? keys, % directives. No shared helper extracted from toml/json: overlap is a hex table and infinity, their escape tables differ. to_yaml writes whole floats with .0.\n\nFixed in [a088ae016](https://github.com/pannous/warp/commit/a088ae016b8bac11ad5fdb5249920128b276866f): Merge remote-tracking branch 'origin/main' into lib-yaml",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcbnJVw",
+    "title": "encoding and identifiers library"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-templates": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGCN6M",
+  "title": "lib templates: Mustache-style text templates",
+  "updated": "2026-11-04T17:06:01Z",
+  "key": "lib-templates",
+  "agent": "Grok Coder B",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T16:38:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T17:06:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcfeOiA",
+   "title": "lib templates: Mustache-style text templates",
+   "body": "Supervisor 2026-11-04. Library-only, non-baked module (use template; check clashes with core interpolation and lib/markup.warp first), tests in test/ from the Mustache spec (interpolation, sections, inverted, comments, partials, set delimiters). render(template, data[, partials]) with HTML escaping by default via use html, {{{raw}}} unescaped. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293746595\n\nMustache spec (github.com/mustache/spec specs/*.json): all 136 cases of interpolation, sections, inverted, comments, partials, delimiters are test/modules/test_template_*.pairs.warp (generated from the JSON, case names as section titles); lambdas (~lambdas.json) skipped as optional. Harness notes: a ' inside the code column must be written \\' (else the line and those after are silently dropped, 0 tests); an empty map is {} (map() is the type).\n\nFixed in [0c7e0e517](https://github.com/pannous/warp/commit/0c7e0e5175b65063203c14534b0fdeb986f7d3a9): Merge remote-tracking branch 'origin/main' into lib-templates",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwENQ",
+    "title": "web apps, markup and routes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-numerics": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGCUHw",
+  "title": "lib numerics: root finding, integration…",
+  "updated": "2026-11-04T17:11:08Z",
+  "key": "lib-numerics",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T16:42:28Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T17:11:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcfkwnA",
+   "title": "lib numerics: root finding, integration…",
+   "body": "Original title: lib numerics: root finding, integration, interpolation, polynomial fit\n\nSupervisor 2026-11-04. Library-only, non-baked module (use numeric; check lib/math.warp and matrix.warp first), tests in test/. find_root(f, a, b) by bisection/Brent, newton(f, df, x0), integrate(f, a, b) adaptive Simpson, linear_interpolate(xs, ys, x), polynomial evaluate/derivative/roots for low degree, polyfit(xs, ys, degree) by least squares using lib/matrix solve. Clear errors on no bracket or no convergence. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293752956\n\nFixed in [a66b45004](https://github.com/pannous/warp/commit/a66b450045135ba959d520762a5ad99db141c47d): Merge remote-tracking branch 'origin/main' into lib-numerics",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcfkjVg",
+    "title": "numeric library for root finding, integration…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-markdown": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGCnFo",
+  "title": "lib markdown: Markdown to HTML (CommonMark core)",
+  "updated": "2026-11-04T17:32:46Z",
+  "key": "lib-markdown",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T17:01:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T17:32:46Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcf4YVA",
+   "title": "lib markdown: Markdown to HTML (CommonMark core)",
+   "body": "Supervisor 2026-11-04. Library-only, non-baked module (use markdown; check lib/markup.warp and web/ for overlap first), tests in test/ from CommonMark spec examples. markdown_html(t): headings (ATX and setext), paragraphs, emphasis/strong, inline code and fenced code blocks, links and images, block quotes, ordered and unordered lists with nesting, hard breaks, thematic breaks, HTML escaping via use html; GFM tables and strikethrough as a bonus. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293772378\n\nDecisions: use markdown -> markdown_html(text), non-baked lib/markdown.warp. CommonMark 0.31.2: 568/652 spec examples pass (all non-HTML sections >=85%; HTML blocks 0/44 and Raw HTML 7/20 by design). Raw HTML is ESCAPED (safe default) via html_escape from use html; tabs expand to 4-col stops (Tabs 8/11); flanking uses ASCII punctuation only (354); no Unicode case folding for ref labels (540); lazy continuation edge cases 93/238, 216, 315, 317, 574 deviate. GFM tables 15/16 (1 = escaped HTML) + strikethrough 2/2. lib/html HTML_NAMED extended with ~60 entities. No overlap with lib/markup (value->HTML). Tests: test/modules/test_markdown.pairs.warp (54 grouped pairs). Landed 52da0fd3d.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcf4Mfw",
+    "title": "markup, markdown and web text rendering"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "core-pairs-quote-drop": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGCyHA",
+  "title": "warp test silently drops pairs lines after an…",
+  "updated": "2026-11-05T03:47:06Z",
+  "key": "core-pairs-quote-drop",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T23:58:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T00:08:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcgEJzA",
+   "title": "warp test silently drops pairs lines after an…",
+   "body": "Original title: core: warp test silently drops pairs lines after an unclosed quote\n\nFor the core/extensions team (runner in extensions/commands/tests.warp), found by Grok Coder B, measured 2026-11-04 on origin/main 0c7e0e517. No duplicate on the board (searched pairs, quote; nearest error-kind-expectations, format-turns: other causes).\nRepro (a file x.pairs.warp, 3 lines, tab between the columns):\n  '1 + 1'<TAB>2\n  '\"I'm\"'<TAB>\"I'm\"\n  '2 + 2'<TAB>4\nwarp test reports 1 test instead of 3 (✓ 1 tests passed), no warning. With the second line written '\"I\\'m\"' all 3 run.\nWhere: extensions/commands/tests.warp cases_in (lines 152-158): the whole file is parsed as warp source (parsed(source)), and for each statement pair_parts (163-167) or check_parts (169-176) is tried; a statement that is neither is skipped silently (line 156 'if parts != ø'). An unescaped ' inside a '…' column (or a «…« whose closing guillemet is written as an opening one) ends the text early and opens a new one that runs over the next lines, so they become one statement with no tab-pair shape: dropped. test_listed/test_verdicts both use it, so the counts agree and nothing looks wrong.\nFix direction: in cases_in, a statement that is not a pair, an is! check, a comment or a definition must be a loud error naming file:line ('not a test pair: an unclosed quote?'), never skipped; optionally read pairs files line by line (one case a line, as the header comment says), refusing a line whose columns don't parse. Also: a pair line whose code spans lines should say so.\nAudit (all 1470 test/**/*.pairs.warp via warp test-list): 6 files, 20 pair lines hidden: test/text/test_quoted_container_texts.pairs.warp 8 expected/1 listed (hidden 5,6,7,10,11,12,13; «…« on line 4); test/errors/test_errors_one_rule.pairs.warp 7/2 (hidden 4,5,6,7,9; apostrophe in remark line 3); test/text/test_map_text.pairs.warp 5/2 (hidden 6,9,10; «…« line 5); test/lists/test_global_typed_lists.pairs.warp 16/14 (hidden 22,23; «…« line 19); test/modules/test_std_html.pairs.warp 6/4 (hidden 2,7; apostrophe line 2); test/modules/test_url_parse.pairs.warp 17/16 (hidden 23; apostrophe line 23). The «…« lines come from 8d5f1cd13 (shown-spaced upgrade). Full table: /workspace/handover/pairs-quote-drop-audit.md (box).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293783664\n\nFixed by Grok Coder B in 66a350103 (on main via 37329b4f1): test_std_html.pairs.warp lines 2 and 7 and test_url_parse.pairs.warp line 23 now use \\'; test-list 6/6 and 17/17, all 23 pass. The other four files in /workspace/handover/pairs-quote-drop-audit.md remain.\n\nCoder C 2026-11-04: also, one pairs line with an escaped empty attribute value made a whole file report '0 tests passed' with no error (lib-xml tests). Same silent-drop family.\n\nFixed in [a0b31a3080](https://github.com/pannous/warp/commit/a0b31a3080afaf557f0c4afc19944a4b377bb5d3): fix: a pairs line that reads as no case (an unclosed quote joining it to the lines after) fails naming its line, never silently dropped (card core-pairs-quote-drop)\n\n40 pair lines fail as 'reads as no test pair' (unclosed quote) on the full test/ run; files listed in /workspace/handover/test-failure-triage.md",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcDz8QQ",
+    "title": "roadmap to 30% core / 70% extensions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-diff": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGCy4o",
+  "title": "lib diff: line and list diffs, unified diff text…",
+  "updated": "2026-11-04T17:43:59Z",
+  "key": "lib-diff",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T17:13:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T17:43:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcgFBNA",
+   "title": "lib diff: line and list diffs, unified diff text…",
+   "body": "Original title: lib diff: line and list diffs, unified diff text, apply patch\n\nSupervisor 2026-11-04. Library-only, non-baked module (use diff), tests in test/. diff(a, b) on lists via Myers or LCS giving equal/insert/delete runs, line_diff(text_a, text_b), unified_diff(a, b, context = 3) in git-style text with @@ hunks, apply_patch(text, unified) refusing a mismatched context, similarity ratio like difflib. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293784458\n\nFixed in [504b14d89](https://github.com/pannous/warp/commit/504b14d8904a83bfe27191ad0132ae980bdd5af0): Merge remote-tracking branch 'origin/main' into lib-diff",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcgEu4Q",
+    "title": "line and list diff, unified patch text"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-cron": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGCz6k",
+  "title": "lib cron: parse cron expressions, next and…",
+  "updated": "2026-11-04T17:22:49Z",
+  "key": "lib-cron",
+  "agent": "Grok Coder B",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T17:14:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T17:22:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcgGEug",
+   "title": "lib cron: parse cron expressions, next and…",
+   "body": "Original title: lib cron: parse cron expressions, next and previous run times\n\nSupervisor 2026-11-04. Library-only, non-baked module (use cron), tests in test/. parse_cron for 5-field expressions with ranges, steps, lists, names (MON, JAN) and @daily/@hourly macros, next_run(expr, after) and previous_run, matches(expr, time), in UTC and with lib/time zones. Clear errors for bad fields. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293785513\n\nFixed in [37329b4f1](https://github.com/pannous/warp/commit/37329b4f1b5d52eb7e4c561b4e5941bcb13448ba): feat(cron): cron_parse, cron_matches, cron_next and cron_previous for 5-field Vixie cron expressions in a time zone",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcdmUqQ",
+    "title": "lists, maps and nested data helpers"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-deflate": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGC93E",
+  "title": "lib compression: inflate/deflate, gzip and zlib…",
+  "updated": "2026-11-04T17:49:50Z",
+  "key": "lib-deflate",
+  "agent": "Grok Coder B",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T17:24:45Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T17:49:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcgQ0Dg",
+   "title": "lib compression: inflate/deflate, gzip and zlib…",
+   "body": "Original title: lib compression: inflate/deflate, gzip and zlib containers\n\nSupervisor 2026-11-04. Library-only, non-baked module (use compress), pure warp on byte lists, tests in test/ with known vectors from gzip/zlib output. inflate (stored, fixed and dynamic Huffman blocks), deflate (at least fixed Huffman with LZ77, must round-trip and be readable by gzip), gzip/gunzip and zlib wrappers with crc32/adler32 checks. Clear errors on corrupt input. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293795697\n\nFixed in [0a2e3daff](https://github.com/pannous/warp/commit/0a2e3daff4a0f3795bce74f363b0eac1fbe42376): Merge remote-tracking branch 'origin/main' into lib-deflate",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcbnJVw",
+    "title": "encoding and identifiers library"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-xml": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGDHco",
+  "title": "lib xml: parse and write XML, simple path queries",
+  "updated": "2026-11-04T18:14:07Z",
+  "key": "lib-xml",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T17:34:50Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T18:14:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcgamlg",
+   "title": "lib xml: parse and write XML, simple path queries",
+   "body": "Supervisor 2026-11-04. Library-only, non-baked module (use xml; check lib/markup.warp and web/ for overlap first), tests in test/. parse_xml to an element tree (name, attributes, children, text), namespaces kept as prefixes, CDATA, comments, entities via lib/html.warp table plus numeric refs, xml_text writes back with escaping, xml_find/xml_find_all with a small path syntax (a/b, //b, [@attr='v']). Errors with line numbers. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293805514\n\nDecisions: use xml (non-baked lib/xml.warp). parse_xml(t) -> element map {name, prefix, local, ns, attributes (qualified name -> value, document order, xmlns kept), children (elements and texts, mixed content kept), text (own direct text)}. Declaration, comments and PIs skipped. CDATA literal. Entities: only amp lt gt quot apos plus numeric refs (via html_entity); other names refused. DOCTYPE skipped incl. internal subset, but <!ENTITY refused (no expansion, no billion laughs). Whitespace-only text runs dropped unless CDATA; other text verbatim; attribute tab/newline -> space; CR LF -> LF; BOM skipped. Namespaces: xmlns/xmlns:p scoped, undeclared prefix refused, xml predeclared; path 'tag' matches local name in any ns, 'p:tag' by written prefix, '{uri}tag' by URI (warp interpolates {} in literals: use chr(123)/chr(125)). Paths: tag, *, a/b, //tag, a//b, ., .., [@a], [@a='v'], [n]; leading / and other syntax refused ('xml path P: ...'); results not deduplicated. Errors 'xml line L, column C: ...'. xml_text, xml_find (ø if none), xml_find_all, to_xml (round-trips: parse_xml(to_xml(e)) == e). No overlap: lib/html only has escaping/entities (reused). Tests test/modules/test_xml.pairs.warp, 9 grouped pairs. Landed cbd5c2118.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcf4Mfw",
+    "title": "markup, markdown and web text rendering"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-complex": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGDRtQ",
+  "title": "lib complex numbers: Complex class with arithmetic",
+  "updated": "2026-11-04T18:18:35Z",
+  "key": "lib-complex",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T17:45:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T18:18:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcgk0AA",
+   "title": "lib complex numbers: Complex class with arithmetic",
+   "body": "Original title: lib complex numbers: Complex class with arithmetic and math functions\n\nSupervisor 2026-11-04. Library-only, non-baked module (use complex), tests in test/. Complex(re, im) with + - * / and == via lib operator definitions where lib can define them, abs, arg, conj, polar/from_polar, exp, log, sqrt, pow, sin, cos, and text form like 3+4i. No new literal syntax (an i suffix would need a user interview); no core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293816020\n\nFixed in [23a522819](https://github.com/pannous/warp/commit/23a522819786124e6b9a1e04df82bc9bfe6d4dd1): Merge remote-tracking branch 'origin/main' into lib-complex",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcfkjVg",
+    "title": "numeric library for root finding, integration…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "core-def-class-return-local": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGDVl4",
+  "title": "class-returning def with a local fails",
+  "updated": "2026-11-05T02:15:49Z",
+  "key": "core-def-class-return-local",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T01:40:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T02:15:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcgoyag",
+   "title": "class-returning def with a local fails",
+   "body": "Original title: class-returning def with a local fails: the call f(…) (no owner)\n\nRepro (WARP_LIB=$PWD/lib warp h.warp): class Hz { cs: list }\\ndef hz(xs: list): Hz {\\n\\tcounts = [0]\\n\\tHz(xs)\\n}\\nprint(hz([1,1]).cs)  -> 'outside the core: the call hz(…) at h.warp:2:8 (no owner)'. Works without the local, without ': Hz', or as hz(xs): Hz := { … }. A class from another module (cron_next(): Instant) is fine. Worked on build 3413967160e15ef3 (main 37329b4f1), fails on 98173ff193e3bae2/ebe001e1134d30d7 (main after the lib-markdown merge 52da0fd3d). Also: f(data, x) passes ONE argument (data swallows the rest), repro def zf(xs: list, b: int): bool { yes }; d = [1]; print(zf(d, 0)) works but with a variable named data fails. lib/compress.warp works around both (Grok Coder B, lib-deflate).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293819998\n\nGrok Coder C bisect (2026-11-04 ~19:00 CET): NOT caused by lib-markdown (52da0fd3d), and not a regression in that range. (1) 37329b4f1..52da0fd3d touches only lib/markdown.warp, lib/html.warp and test/modules/test_markdown.pairs.warp; no core change. (2) A scratch tree of 52da0fd3d with lib/markdown.warp removed and lib/html.warp at 37329b4f1 rebuilds to exactly the 'good' hash 3413967160e15ef3 (store hit), and the card repro FAILS there too: 'the call hz(…) at h.warp:2:8 (no owner)'. (3) The repro fails identically with every warp.wasm in /workspace/warp-store built 16:29-18:49 today (40 builds, incl. 3413967160e15ef3, 68623eb620f76cab, 98173ff193e3bae2, ebe001e1134d30d7, bd14b9f283c7e8c5), so the earlier 'worked on 3413967160' was probably a different shape. Shapes: a top-level 'def hz(xs: list): Hz { counts = [0]; Hz(xs) }' fails; the same with 'return Hz(xs)' fails; without the local it works; the same function as 'global hz(xs: list): Hz := { counts = [0]; Hz(xs) }' in a module loaded with use works. So it is a core bug, long-standing: def with a block body + same-file class return type + any local before the constructor; the call site's owner resolution fails. Suspect core: the def block-body return typing / owner lookup that raises '(no owner)', versus the := form. No lib change made.\n\nFixed in [f582a395c9](https://github.com/pannous/warp/commit/f582a395c9da85692b0f212a68dcf36aaaace33d): Merge origin/main into core-def-class-return-local (card core-def-class-return-local): def hz(xs: list): Hz { counts = 0; Hz(xs) } works, a signature's result type before its block is no construction of the class (parser result_body_follows); f(data, 7) passes two arguments, in a call data is a word and only a spaced line quotes the item after it (walk.warp, quotes.warp). Checked: smoke, self-check, gate tier 1, test/functions + test/node + test/control against the baseline (no regressions)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbksKCA",
+    "title": "key synonym lowercase (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-json-tools": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGDXJo",
+  "title": "lib json tools: JSON Pointer, JSON Patch, merge…",
+  "updated": "2026-11-04T18:04:41Z",
+  "key": "lib-json-tools",
+  "agent": "Grok Coder B",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T17:51:58Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T18:04:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcgqZdg",
+   "title": "lib json tools: JSON Pointer, JSON Patch, merge…",
+   "body": "Original title: lib json tools: JSON Pointer, JSON Patch, merge patch, schema validation\n\nSupervisor 2026-11-04. Library-only, non-baked module (use json_tools; check lib/json.warp first), tests in test/ with RFC examples. json_pointer get/set (RFC 6901), json_patch apply (RFC 6902: add, remove, replace, move, copy, test), merge_patch (RFC 7396), validate(value, schema) for a practical JSON Schema subset (type, properties, required, items, enum, min/max, pattern) with path-named errors. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293821594\n\nFixed in [d2218126b](https://github.com/pannous/warp/commit/d2218126bb0a10e29aef79b5a5402eb2fe6ffe9c): feat(json_tools): JSON Pointer, JSON Patch, JSON Merge Patch and a JSON Schema validator",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcbnJVw",
+    "title": "encoding and identifiers library"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-text-tables": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGDksA",
+  "title": "lib text tables: aligned plain, box and markdown…",
+  "updated": "2026-11-04T18:27:56Z",
+  "key": "lib-text-tables",
+  "agent": "Grok Coder B",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T18:06:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T18:27:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcg5RTg",
+   "title": "lib text tables: aligned plain, box and markdown…",
+   "body": "Original title: lib text tables: aligned plain, box and markdown tables with unicode display width\n\nSupervisor 2026-11-04. Library-only, non-baked module (use tables; check text.warp for existing width helpers), tests in test/. display_width(t) counting wide CJK/emoji as 2 and combining marks as 0, pad_display, table_text(rows[, headers], style = plain|box|markdown|csv-like) with per-column alignment (numbers right), truncation with ellipsis to a max width, rows as lists or maps. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293835456\n\nFixed in [5c1bba7c7](https://github.com/pannous/warp/commit/5c1bba7c7429e3f5912ca1eb77b1d486835b49fc): Merge remote-tracking branch 'origin/main' into lib-text-tables",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcf4Mfw",
+    "title": "markup, markdown and web text rendering"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-geometry": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGDuJo",
+  "title": "lib geometry: 2D points, vectors, polygons…",
+  "updated": "2026-11-04T18:45:53Z",
+  "key": "lib-geometry",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T18:16:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T18:45:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABchDQqg",
+   "title": "lib geometry: 2D points, vectors, polygons…",
+   "body": "Original title: lib geometry: 2D points/vectors, polygons, convex hull, haversine\n\nSupervisor 2026-11-04. Library-only, non-baked module (use geometry), tests in test/. First git grep lib/ (math, draw, matrix) and reuse existing helpers. vec add/sub/scale/dot/cross/norm/angle/rotate, distance, bounding box, polygon area (shoelace) and centroid, point_in_polygon, segment intersection, convex_hull (monotone chain), haversine distance and initial bearing in km. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293845146\n\nDecisions: use geometry (non-baked lib/geometry.warp). Points/vectors are number lists [x, y] (or [x, y, z]); polygons open lists of [x, y]; geo points [lat, lon] degrees. Baked math.warp already has dot, norm, distance, cross(3D), to_radians/to_degrees and angle(x, y)=atan2, so this module uses vec_ names (vec_add, vec_sub, vec_scale, vec_dot, vec_norm, vec_cross 3D vector, vec_cross2 2D scalar, vec_angle unsigned radians 0..pi, vec_rotate 2D counter-clockwise) and geo_distance; all check numbers/dimensions and refuse mismatches. bounding_box -> [[mins], [maxs]]. polygon_signed_area (CCW positive), polygon_area (abs), polygon_centroid (zero area refused); <3 points refused. point_in_polygon: boundary counts as inside. segment_intersection: point or ø; collinear overlap -> overlap end nearest a. convex_hull: monotone chain, CCW from lowest x then y, collinear and duplicates dropped, <3 distinct points returned sorted. haversine_km (R 6371), initial_bearing degrees [0, 360); latitude outside -90..90 refused. Tolerance 1e-9 for on-segment/parallel tests. Tests test/modules/test_geometry.pairs.warp (8 grouped pairs). Landed f0a296af5.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABchC8Sg",
+    "title": "2D and geographic geometry library"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-text-slugs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGDy-Y",
+  "title": "lib text slugs: slugify, ascii_fold, case…",
+  "updated": "2026-11-04T18:55:33Z",
+  "key": "lib-text-slugs",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T18:21:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T18:55:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABchH40g",
+   "title": "lib text slugs: slugify, ascii_fold, case…",
+   "body": "Original title: lib text slugs: slugify, ascii_fold, case conversions, word-aware truncate\n\nSupervisor 2026-11-04. Library-only, non-baked module (use slugs), tests in test/. First git grep lib/text.warp for existing case/truncate helpers and reuse them. ascii_fold (strip Latin diacritics, ß to ss, æ to ae, optional German ä to ae style), slugify(t, sep='-'), snake/kebab/camel/pascal/constant case conversions handling acronyms (HTTPServer to http_server), truncate_words with an ellipsis, normalize_whitespace. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293850086\n\nFixed in [7f7de078b](https://github.com/pannous/warp/commit/7f7de078bffa278aebcec7d903d2079906fc779e): Merge remote-tracking branch 'origin/main' into lib-text-slugs",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcbnJVw",
+    "title": "encoding and identifiers library"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-unicode-normalize": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGD7LY",
+  "title": "lib unicode normalization: NFC, NFD, NFKC, NFKD…",
+  "updated": "2026-11-04T18:57:17Z",
+  "key": "lib-unicode-normalize",
+  "agent": "Grok Coder B",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T18:30:08Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T18:51:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABchQQyw",
+   "title": "lib unicode normalization: NFC, NFD, NFKC, NFKD…",
+   "body": "Original title: lib unicode normalization: NFC, NFD, NFKC, NFKD and case folding\n\nSupervisor 2026-11-04. Library-only, non-baked module (use unicode), data tables generated from UnicodeData.txt/CompositionExclusions into lib/ (keep the generator script in scripts/ or the module header), tests from NormalizationTest.txt (a sampled subset is fine). nfc/nfd/nfkc/nfkd, is_normalized, casefold (CaseFolding.txt full folding), canonical ordering of combining marks, Hangul algorithmic composition. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293858486\n\nFixed in [0b1a82c19](https://github.com/pannous/warp/commit/0b1a82c192fae18d297824bba8643f48e2213542): Merge remote-tracking branch 'origin/main' into lib-unicode-normalize",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXpSodg",
+    "title": "unicode strings and iteration"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-fractions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGELWs",
+  "title": "lib fractions: exact Fraction arithmetic…",
+  "updated": "2026-11-04T19:45:14Z",
+  "key": "lib-fractions",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T18:50:22Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T19:45:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABchiXAQ",
+   "title": "lib fractions: exact Fraction arithmetic…",
+   "body": "Original title: lib fractions: exact Fraction(n, d) arithmetic, parsing, limit_denominator\n\nSupervisor 2026-11-04. Library-only, non-baked module (use fractions), tests in test/. First check whether core/reals already gives exact rationals (1/3); if so, stop and report. Model the API on lib/complex.warp (operators with a Fraction on the left, helper functions for mixed forms; core-left-number-operator-cast is a known gap). Normalized sign and gcd, + - * / ** with int exponents, comparisons, from_float (exact), from_decimal text '0.125', parse '3/4' and '1 1/2', limit_denominator (Python semantics), to_float, mixed-number text form, continued fractions. No new literal syntax; no core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293875051\n\nExistence check (Grok Coder C, 2026-11-04 ~19:50 CET; no edits, card not taken): core ALREADY has exact rationals (class rational; core/runtime/types.warp, core/emitter/operators.warp, core/runtime/bridge.warp). Works: 1/3 stays exact and prints 1/3; 2/6 -> 1/3 (gcd-normalized); numerator()/denominator() exist (numerator(-3/4) = -3, denominator(3 / -4) = 4: sign on the numerator); + - * / exact (1/3 - 1/2 = -1/6, 1/3*3/7 = 1/7, 1/3 + 1/6 = 1/2); int on either side works (2 + 1/3 = 7/3); comparisons exact (1/3 == 2/6, 1/3 < 1/2, 1/3 > 0.3); x / y of int variables is exact (7/3); big ints fine; 1/0 raises 'divide by zero'; float(1/3) converts; x is rational works. Gaps: (a) a ratio whose value is a short decimal PRINTS as a decimal (1/2 -> 0.5, -3/4 -> -0.75, (1/3)/(2/9) -> 1.5), though numerator/denominator show it is still exact; (b) a rational ** int gives a FLOAT ((2/3)**2 = 0.4444444444444444, (2/3)**-2 = 2.2500000000000004; numerator of it is the float) - core gap; (c) rational + float -> mixed (1/3 + 0.5 printed 5/6?, check); (d) no rational('3/4') word (no owner), int('3/4') = invalid number. Missing lib helpers worth a smaller card over the existing kind (no Fraction class needed): parse of '3/4', '-3/4', '1 1/2'; from_decimal('0.125'); exact from_float (binary value, like Python Fraction(0.1)); limit_denominator (Python semantics); mixed-number text; continued fraction expansion and inverse; an exact rational power helper until core fixes (b). Suggested core cards: core-rational-power-exact, core-rational-print-as-ratio.\n\nSupervisor: rescoped per C's findings. Helpers over the existing core rational kind, no new class: parse '3/4' and '1 1/2', from_decimal, exact from_float, limit_denominator, mixed-number text, continued fractions, and an exact rational power helper until core-rational-power-exact lands.\n\nDecisions (landed 70694da0a): use fractions, non-baked lib/fractions.warp, helpers over the core rational kind, no class. parse_fraction('n', 'n/d', '-n/d', 'w n/d', '-w n/d'; mixed part needs 0<=n<d, sign on the whole; decimals refused -> from_decimal). from_decimal('0.125', '-1.5e-3', '12.', '.5') exact. from_float exact via float_bits (0.1 -> 3602879701896397/36028797018963968); values needing more than the core's 64-bit ints (1e-10, 1e30), inf and NaN refused. limit_denominator: Python 3.12 algorithm exactly. mixed_text(3/2) '1 1/2', (-3/2) '-1 1/2', (-1/2) '-1/2'. continued_fraction: floor terms (Python convention); from_continued_fraction refuses [] and a zero tail ([1, 0]). fraction_pow: exact int powers, 0**negative refused, 64-bit overflow refused; retire when core-rational-power-exact lands. Overflow anywhere is refused, never wrapped. Printing untouched. Tests test/modules/test_fractions.pairs.warp (8 grouped pairs, values from python3 fractions).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcfkjVg",
+    "title": "numeric library for root finding, integration…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-encodings-more": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGEP_U",
+  "title": "lib encodings 2: base32, base58, ascii85/z85…",
+  "updated": "2026-11-04T19:09:31Z",
+  "key": "lib-encodings-more",
+  "agent": "Grok Coder B",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T18:53:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T19:09:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABchnqEA",
+   "title": "lib encodings 2: base32, base58, ascii85/z85…",
+   "body": "Original title: lib encodings 2: base32, base58, ascii85/z85, punycode and IDNA\n\nSupervisor 2026-11-04. Library-only, extend non-baked lib/encoding.warp (or new module if it grows large), tests in test/ from spec vectors. base32 (RFC 4648 standard and hex alphabets, padding), base58 (Bitcoin alphabet, leading zeros), ascii85 and z85 (ZeroMQ spec vectors), punycode encode/decode (RFC 3492 sample strings), domain_to_ascii/domain_to_unicode (IDNA, using use unicode nfc). No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293879797\n\nFixed in [136b7c381](https://github.com/pannous/warp/commit/136b7c3811ba25aca3f1edbf23e764b1e7b8bcf2): Merge remote-tracking branch 'origin/main' into lib-encodings-more",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcbnJVw",
+    "title": "encoding and identifiers library"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-intervals": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGETvI",
+  "title": "lib intervals: merge, overlap, gaps, sets, date…",
+  "updated": "2026-11-04T19:46:14Z",
+  "key": "lib-intervals",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T18:57:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T19:40:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABchrwgg",
+   "title": "lib intervals: merge, overlap, gaps, sets, date…",
+   "body": "Original title: lib intervals: merge, overlap, gaps, interval sets, date ranges\n\nSupervisor 2026-11-04. Library-only, non-baked module (use intervals), tests in test/. First check lib/numeric, uncertain, units for existing interval notions and don't clash. Half-open [a,b) by default with closed option: overlaps, contains, intersection, union, merge_intervals, subtract (gaps), total_length, IntervalSet with add/remove/contains, point stabbing query, and working on time values from lib/time (free slots between busy ranges). No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293883634\n\nFixed in [b85171af9](https://github.com/pannous/warp/commit/b85171af99367ba23e76c428cbf582287d22c5ba): Merge remote-tracking branch 'origin/main' into lib-intervals",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbv4jiQ",
+    "title": "standard libraries and external data connectors"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-money": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGEgbc",
+  "title": "lib money: exact Money amounts, ISO 4217…",
+  "updated": "2026-11-04T19:34:14Z",
+  "key": "lib-money",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T19:12:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T19:34:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABch572A",
+   "title": "lib money: exact Money amounts, ISO 4217…",
+   "body": "Original title: lib money: exact Money amounts, ISO 4217 currencies, rounding modes, allocation, formatting\n\nSupervisor 2026-11-04. Library-only, non-baked module (use money), tests in test/. Exact amounts in minor units (ints) or core rationals, never floats. ISO 4217 table (code, minor units, symbol), Money(amount, 'EUR') with + - and scalar * that refuse mixed currencies, rounding modes (half-even, half-up, down, up), allocate/split by ratios without losing cents, parse '€1.234,56' and 'cd /workspace/wt-main && /home/box/bin/todo-full add Now \"lib money: exact Money amounts, ISO 4217 currencies, rounding modes, allocation, formatting\" --key lib-money -b \"Supervisor 2026-11-04. Library-only, non-baked module (use money), tests in test/. Exact amounts in minor units (ints) or core rationals, never floats. ISO 4217 table (code, minor units, symbol), Money(amount, 'EUR') with + - and scalar * that refuse mixed currencies, rounding modes (half-even, half-up, down, up), allocate/split by ratios without losing cents, parse '€1.234,56' and '$1,234.56', format with symbol/code and grouping (en and de styles). No exchange rates or network. No core/ or extensions/ edits.\" 2>&1 | tail -1,234.56', format with symbol/code and grouping (en and de styles). No exchange rates or network. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293896631\n\nFixed in [ee98e72ce](https://github.com/pannous/warp/commit/ee98e72ce6ca7bff000904df36056422b825beb9): Merge remote-tracking branch 'origin/main' into lib-money",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbv4jiQ",
+    "title": "standard libraries and external data connectors"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-graphs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGE5TI",
+  "title": "lib graphs: BFS/DFS, Dijkstra, A*, topological…",
+  "updated": "2026-11-04T19:53:07Z",
+  "key": "lib-graphs",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T19:36:31Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T19:48:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABciSbXQ",
+   "title": "lib graphs: BFS/DFS, Dijkstra, A*, topological…",
+   "body": "Original title: lib graphs: adjacency graphs, BFS/DFS, Dijkstra, A*, topological sort, components, MST\n\nSupervisor 2026-11-04. Library-only, non-baked module (use graphs), tests in test/. Reuse lib/collections PriorityQueue/Deque. Graph from edge lists or maps, directed/undirected, weighted. bfs, dfs, shortest_path (unweighted), dijkstra, a_star with heuristic fn, topological_sort with cycle detection (report a cycle), connected and strongly connected components (Tarjan, iterative to avoid deep recursion), minimum_spanning_tree (Kruskal with union-find), has_path. Cross-check results against networkx where available. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293922098\n\nFixed in [e0a81defb](https://github.com/pannous/warp/commit/e0a81defb8ea53d9640bfa1680550007a7dd108f): Merge remote-tracking branch 'origin/main' into lib-graphs\n\nFixed in [65219f009](https://github.com/pannous/warp/commit/65219f0092da8f0710104812ce4d00addc0780ed): Merge remote-tracking branch 'origin/main' into lib-graphs",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABciSQOg",
+    "title": "graph algorithms library"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-coverage-audit": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGFDq0",
+  "title": "lib coverage audit: tests for most-used untested…",
+  "updated": "2026-11-04T21:21:25Z",
+  "key": "lib-coverage-audit",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T19:47:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T21:21:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcicwcQ",
+   "title": "lib coverage audit: tests for most-used untested…",
+   "body": "Original title: lib coverage audit: tests for the most-used untested functions in text, list, map, time, file\n\nSupervisor 2026-11-04. User wants work people actually use. Rank functions in lib/text, list, map, prelude, time, file, json, regex by how often samples/ and test/ call them; find which have no direct test. Add new pairs tests (new files only, never edit existing tests) for the top ~60 untested ones, including edge cases (empty, unicode, negative indices). Fix small lib bugs found, with a test each; core bugs go to core cards for Claude. Report the ranked list and bugs found. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293932717\n\nLanded af8b7734c. Heuristic (script kept out of repo, /tmp/audit/rank.py): defined names = top-level 'name(' lines with := / from / { / ): in lib/text,list,map,prelude,time,file,json,regex plus 'alias a => b' (alias uses count for the target); uses = word-boundary 'name(' or '.name' in samples/**/*.warp and test/**/*.warp, comment lines skipped; bare paren-less uses NOT counted. 'Tested' = at least one test/**/*.warp line with such a use (alias uses count). 459 defs, 32 aliases; 187 had no test line (mostly internals: json_*, civil_*, fits_*, host/UI words). New tests cover 34 previously untested public words (is_digit_text is_letter_text indentation common_start is_map map_entries map_without as_list count_item sorted_by_key fourth_root is_hex_digit is_word_char consists_of is_integer radix_text binary_text thrice as_decimal floor_mod is_digits is_letters is_hex unsigned int_part float_part unmarked weekday_of_day last_sunday nth_sunday year_of_seconds write_bytes read_bytes json_text) and 33 weakly tested ones (<=3 test lines: merge days_in_month is_numeric is_leap_year update padded to_base is_upper flatten get_or setdefault lines center is_blank is_palindrome camel_case index_where lower_bound omit ends_with date_of pad_right truncate kebab_case drop chunk invert two_digits first_match find_all remove_suffix snake_case between). Not covered (core gaps): append_file, glob (core-file-append-glob). Lib fixes: text+json use together (prelude), floor_mod sign, merge no-mutate/update in place, days_in_month range, padded sign, snake_case acronyms+unicode, from_base digit check, is_integer without use text, chunk size. Core cards: core-try-divide-by-zero, core-regex-utf8, core-file-append-glob, core-lambda-block-capture. Top 80 by use: 1. count (prelude) 792 calls, test lines before 631, new test yes; 2. add (prelude) 343 calls, test lines before 225, new test no; 3. json (json) 251 calls, test lines before 122, new test no; 4. type (prelude) 220 calls, test lines before 212, new test no; 5. str (prelude) 218 calls, test lines before 183, new test yes; 6. twice (prelude) 207 calls, test lines before 165, new test no; 7. sum (prelude) 160 calls, test lines before 103, new test no; 8. map (prelude) 157 calls, test lines before 129, new test no; 9. sleep (prelude) 112 calls, test lines before 81, new test no; 10. items (map) 72 calls, test lines before 50, new test no; 11. map_get_or (prelude) 70 calls, test lines before 49, new test no; 12. first (prelude) 66 calls, test lines before 50, new test yes; 13. random (prelude) 66 calls, test lines before 59, new test no; 14. collection_contains (prelude) 64 calls, test lines before 51, new test no; 15. sort (prelude) 62 calls, test lines before 49, new test no; 16. string (prelude) 60 calls, test lines before 59, new test no; 17. pop (prelude) 59 calls, test lines before 42, new test no; 18. split (prelude) 52 calls, test lines before 36, new test yes; 19. map_keys (prelude) 51 calls, test lines before 48, new test no; 20. float (prelude) 48 calls, test lines before 30, new test no; 21. pick (map) 47 calls, test lines before 39, new test yes; 22. filter (prelude) 46 calls, test lines before 30, new test no; 23. upper (prelude) 42 calls, test lines before 40, new test yes; 24. copy (prelude) 40 calls, test lines before 31, new test no; 25. int (prelude) 39 calls, test lines before 28, new test no; 26. join (prelude) 34 calls, test lines before 15, new test yes; 27. symbol (prelude) 33 calls, test lines before 21, new test no; 28. error (prelude) 33 calls, test lines before 33, new test no; 29. insert (prelude) 31 calls, test lines before 25, new test no; 30. paint (prelude) 30 calls, test lines before 7, new test no; 31. chars (prelude) 27 calls, test lines before 24, new test no; 32. remove (prelude) 27 calls, test lines before 26, new test no; 33. nearest (prelude) 27 calls, test lines before 27, new test no; 34. save (file) 27 calls, test lines before 24, new test no; 35. ord (prelude) 26 calls, test lines before 20, new test yes; 36. log (prelude) 25 calls, test lines before 15, new test no; 37. format (text) 24 calls, test lines before 10, new test no; 38. chr (prelude) 23 calls, test lines before 11, new test yes; 39. map_values (map) 22 calls, test lines before 21, new test no; 40. last (prelude) 22 calls, test lines before 17, new test yes; 41. write (file) 21 calls, test lines before 20, new test no; 42. parse_json (json) 21 calls, test lines before 19, new test no; 43. unique (list) 20 calls, test lines before 17, new test yes; 44. take (list) 20 calls, test lines before 14, new test yes; 45. find (prelude) 20 calls, test lines before 18, new test yes; 46. clear (prelude) 20 calls, test lines before 12, new test no; 47. byte_slice (prelude) 19 calls, test lines before 13, new test no; 48. eval (prelude) 18 calls, test lines before 17, new test no; 49. display_width (prelude) 18 calls, test lines before 18, new test no; 50. ordinalize (text) 17 calls, test lines before 5, new test yes; 51. binary_search (list) 17 calls, test lines before 5, new test yes; 52. slice (prelude) 17 calls, test lines before 13, new test yes; 53. parse_pattern (time) 17 calls, test lines before 17, new test no; 54. title (text) 16 calls, test lines before 9, new test yes; 55. trim (prelude) 16 calls, test lines before 12, new test yes; 56. read (prelude) 16 calls, test lines before 16, new test no; 57. words (text) 15 calls, test lines before 14, new test yes; 58. all (prelude) 15 calls, test lines before 13, new test no; 59. tally (list) 14 calls, test lines before 9, new test yes; 60. reverse (prelude) 14 calls, test lines before 13, new test yes; 61. time_field_of (prelude) 14 calls, test lines before 10, new test no; 62. days_from_date (time) 14 calls, test lines before 10, new test yes; 63. exists (file) 14 calls, test lines before 12, new test yes; 64. product (list) 13 calls, test lines before 11, new test yes; 65. lower (prelude) 13 calls, test lines before 10, new test yes; 66. to_json (json) 13 calls, test lines before 13, new test no; 67. letters (text) 12 calls, test lines before 10, new test no; 68. index (list) 12 calls, test lines before 11, new test no; 69. parse_duration (time) 12 calls, test lines before 12, new test no; 70. parse_iso_duration (time) 12 calls, test lines before 12, new test no; 71. fold (prelude) 11 calls, test lines before 8, new test no; 72. any (prelude) 11 calls, test lines before 10, new test no; 73. starts_with (prelude) 11 calls, test lines before 5, new test yes; 74. bytes (prelude) 11 calls, test lines before 11, new test no; 75. replace (prelude) 11 calls, test lines before 7, new test yes; 76. human_size (text) 10 calls, test lines before 4, new test yes; 77. fill (list) 10 calls, test lines before 6, new test no; 78. from_base (prelude) 10 calls, test lines before 4, new test yes; 79. relative_time (time) 10 calls, test lines before 10, new test no; 80. edit_distance (text) 9 calls, test lines before 9, new test no; ",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-consistency-audit": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGFM1Q",
+  "title": "lib consistency audit: duplicate and clashing…",
+  "updated": "2026-11-04T20:00:38Z",
+  "key": "lib-consistency-audit",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T19:56:09Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T20:00:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABciljWw",
+   "title": "lib consistency audit: duplicate and clashing…",
+   "body": "Original title: lib consistency audit: duplicate and clashing names across lib modules (report only)\n\nSupervisor 2026-11-04. Report-only, no renames (API changes need the user via the Interviewer). List: functions doing the same thing under different names across lib/*.warp (e.g. text snake_case vs slugs to_snake, math normalize vs unicode_normalize, Interval/Span/Extent), inconsistent naming (prefixes, verb vs noun, _of suffixes), argument-order mismatches, and functions that raise vs return ø for the same kind of failure. For each, a concrete proposal (keep, alias, or deprecate) and the call sites affected. Write it to /workspace/handover/lib-consistency-audit.md and report the top 10.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293942100\n\nReport only, no code change: /workspace/handover/lib-consistency-audit.md (34 findings, top 10 first). Audited origin/main at 65219f009; the commit linked on done is that audited revision, not a fix. Park: core card core-class-alias-arrow (collections' 12 class aliases fail: unknown name '> Deque').",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcilVxA",
+    "title": "lib consistency audit: naming and API overlap…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-audit-bugfixes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGFTH4",
+  "title": "lib fixes from consistency audit: decoders raise…",
+  "updated": "2026-11-04T20:23:28Z",
+  "key": "lib-audit-bugfixes",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T20:03:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T20:23:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABciryPg",
+   "title": "lib fixes from consistency audit: decoders raise…",
+   "body": "Original title: lib fixes from the consistency audit: decoders raise on bad input, html_escaped escapes ', wagi uses url_decode, shared hex helpers\n\nSupervisor 2026-11-04, from /workspace/handover/lib-consistency-audit.md items 4, 6, 9, 10 (bug-level, no public renames). base64_decode and hex_decode raise on invalid input like the other decoders; markup html_escaped also escapes ' (delegate to html_escape); wagi url_decoded delegates to url_decode; hash/uuid use encoding's hex helpers internally without changing their public names. New tests only. API renames/deprecations (items 1, 2, 5, 7, 8) wait for the user.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293948542\n\nItem 9 partly parked: markup's html_escaped now escapes ' exactly as html_escape (5 escapes, &#39;), but as a copy, not a call: 'use html' inside lib/markup.warp does not make html_escape reachable (\"the call html_escape(…) … no owner\", also after a rebake; markup loads implicitly from tags, its own use lines seem unprocessed; html is also a markup tag name). True delegation waits on that core behaviour. Item 10: wagi's private hex_value was removed (no other user); wagi's utf8_text kept. Item 6: hash.hex_bytes now raises on bad/odd hex (was silently wrong). Pre-existing failure, unrelated and unchanged: test/web/test_markup_lines.warp:4 (form attributes dropped).\n\nFixed in [9ca9f9247](https://github.com/pannous/warp/commit/9ca9f9247b7ba650d5442c8f93e8ed55c35c2c84): Merge remote-tracking branch 'origin/main' into lib-audit-bugfixes",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcbnJVw",
+    "title": "encoding and identifiers library"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-docs-wiki-rest": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGFiMY",
+  "title": "lib docs: wiki reference pages for the remaining…",
+  "updated": "2026-11-04T20:32:05Z",
+  "key": "lib-docs-wiki-rest",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T20:18:09Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T20:32:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABci7BdQ",
+   "title": "lib docs: wiki reference pages for the remaining…",
+   "body": "Original title: lib docs: wiki reference pages for the remaining module groups\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293963974\n\nwiki only: pannous/warp.wiki master c7be014, no main-repo change; core bug filed as collections-binding",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-audit-bugfixes-2": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGFq3I",
+  "title": "lib audit bugfixes 2",
+  "updated": "2026-11-04T20:34:53Z",
+  "key": "lib-audit-bugfixes-2",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T20:26:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T20:34:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcjDKhw",
+   "title": "lib audit bugfixes 2",
+   "body": "Original title: lib audit bugfixes 2: bug-level fixes from consistency audit findings 11-34\n\nSecond pass over /workspace/handover/lib-consistency-audit.md findings 11-34: only wrong results, silent bad output, missing escaping and internal duplication (delegating, public names kept). No renames, deprecations or API changes; those go to a list in the report. lib/ and test/ only.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293972850\n\nFixed in [c2dafe631](https://github.com/pannous/warp/commit/c2dafe6317f218d854fbb0a20a480621fec253f4): lib audit bugfixes 2: parse_date refuses non-dates instead of rolling over, median of an empty list raises (card lib-audit-bugfixes-2)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-markup-regression-bisect": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGFz3A",
+  "title": "zlib_decompress tasks slept shadowing bisect…",
+  "updated": "2026-11-04T20:43:24Z",
+  "key": "lib-markup-regression-bisect",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T20:36:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T20:43:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcjMSMw",
+   "title": "zlib_decompress tasks slept shadowing bisect…",
+   "body": "Original title: lib: zlib_decompress, tasks slept shadowing, bisect test_markup_lines:4, file cards for the 14 use/dir failures\n\nSupervisor's pick from /workspace/handover/lib-consistency-audit.md: finding 21 (zlib_decompress for bytes), finding 12 (tasks' slept shadows prelude's, fix without a new public name), bisect test/web/test_markup_lines.warp:4 (form method/action dropped; ok at form-routes 2026-10-20), and cards for the 14 known use-as / use-a-b / dir-order failures.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293982064\n\nNo lib change, nothing pushed. 21: zlib_decompress(subject): list already exists (lib/compress.warp:209, bytes; zlib_decompress_text wraps it). 12: tasks' slept replacing prelude's is by design (prelude.warp:489 'the tasks module's runs the tasks due meanwhile, which replaces this'), so not changed. Markup: cause is core-side, filed core-markup-form-word (markup's form function word eats form{…}'s first line; proved by a local rename of lib/markup.warp:424, not landed); no exact culprit (pre-store era). 14 failures: cards core-use-module-as (7), core-use-comma-list (3), core-dir-order (2), core-prelude-redefinition (1); litre_hectare:4 is open card use-units. Done linked to origin/main c2dafe631, the audited revision, not a fix.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-perf-bench": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGF7EE",
+  "title": "lib performance: fix worst hot spots vs python",
+  "updated": "2026-11-04T21:09:36Z",
+  "key": "lib-perf-bench",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T20:45:41Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T21:09:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcjUoKA",
+   "title": "lib performance: fix worst hot spots vs python",
+   "body": "Original title: lib performance: benchmark common lib functions vs python, fix the worst hot spots\n\nSupervisor 2026-11-04. Benchmark commonly used lib functions (sort, split/join, replace, contains/index_of, map get/set, list append/filter/map, json parse/stringify, csv parse, regex match, string building) at 1k/100k sizes against python equivalents; keep the bench as test/bench/lib_bench.sh (not run in smoke). Find quadratic or obviously slow paths (repeated concatenation, list copies in loops) and fix the worst 3-5 in lib with tests unchanged in behavior. Core-level slowness goes to core cards with numbers. Report a before/after table.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293989441\n\nBench: test/bench/lib_bench.sh. Fixed json_text_read, json_quoted (long texts by runs), json_skipped. csv_rows by runs tried and reverted (no gain, short rows slower). Core cards: core-text-append-cost, core-regex-long-subject. Found, not fixed (behaviour kept identical): to_json of a control character other than \\n\\t\\r, and of a CRLF, raises 'index must be an integer' (json_quoted's code / 16).\n\nFixed in [1b5e2919f](https://github.com/pannous/warp/commit/1b5e2919fa05c2728458d2fe45b08ebc83256f1b): Merge remote-tracking branch 'origin/main' into lib-perf-bench",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbIcsAQ",
+    "title": "Whole runtime slow, add bulk memory fast paths (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "test-module-program-mode": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGF8sw",
+  "title": "run lib module tests as standalone programs too",
+  "updated": "2026-11-04T21:34:07Z",
+  "key": "test-module-program-mode",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T20:47:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T21:34:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcjWaRw",
+   "title": "run lib module tests as standalone programs too",
+   "body": "Original title: test: run lib module tests as standalone programs too (bundled module path)\n\nSupervisor 2026-11-04, from Coder A's collections-binding finding: warp test compiles lib from source while programs use the bundled precompiled module copy, so use graphs/collections pass 99 tests but fail as programs. Add a test/ runner that executes each test/modules pairs case (or a sample per module) as a standalone program through the normal bundled path and diffs results; list every module that diverges. Test-side only; root-cause fixes go to linked-collections-unicode for Claude.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293991116\n\nFixed in [824506d03](https://github.com/pannous/warp/commit/824506d032f75b2a70ab26c4caa8236309b31e24): Merge remote-tracking branch 'origin/main' into test-module-program-mode",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-json-ctrl-and-builders": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGGRyo",
+  "title": "to_json control characters and CRLF as RFC 8259…",
+  "updated": "2026-11-04T21:39:37Z",
+  "key": "lib-json-ctrl-and-builders",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T21:11:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T21:39:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcjt4EA",
+   "title": "to_json control characters and CRLF as RFC 8259…",
+   "body": "Original title: lib: to_json control characters and CRLF as RFC 8259 escapes; list-and-join text builders where lib_bench gains\n\n1) json_quoted raises 'index must be an integer' on U+0000-U+001F other than \\n \\t \\r, and on a CRLF grapheme (code / 16): emit \\u00xx (lowercase, as python's json.dumps), \\b \\f short escapes, CRLF as \\r\\n. 2) work around core-text-append-cost: collect parts in a list and join once where test/bench/lib_bench.sh shows a gain.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294012714\n\nFixed in [5dceb3149](https://github.com/pannous/warp/commit/5dceb3149c08a0b6a747d914805495d35efcf6af): Merge remote-tracking branch 'origin/main' into lib-json-ctrl-and-builders",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "installed-pure-compiler": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGGZhE",
+  "title": "pure compiler: hello got no module at…",
+  "updated": "2026-11-04T21:40:40Z",
+  "key": "installed-pure-compiler",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T21:20:16Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-04T21:40:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcj2VTg",
+   "title": "pure compiler: hello got no module at…",
+   "body": "Original title: main 02f1c17a2f: installed pure compiler: hello got no module at /Volumes/Worktrees/own-name-arity-overloads/lib/warp.wasm (pushed since 13a2fb957a: Merge origin/main into own-name-arity-overloads (card own-name-arity-overloads): no overloaded-value refusal (sound, random work again), own overload sets of library words, early globals settle (sound.wasm prebuilds);Merge origin/main into own-name-arity-overloads (card own-name-arity-overloads): no overloaded-value refusal (sound, random work again), own overload sets of library words, early globals settle (sound.wasm prebuilds);Merge origin/main into own-name-arity-overloads (card own-name-arity-overloads): repairs main's regression from 2a67d21bb2 (use sound, bare random; +267 failures in the cloud suite): an overloaded function named as a value is no longer refused (it returns with card function-redefinition-error's option A, where the call fixes the arity); a program's own definitions of a library word by several arities (twice(x), twice(x, y) beside lib's twice) are one overload set of its own; a global declared early (89c5af34f1) joins each reading's kind with the earlier ones', so the module readings settle: the modules step looped on sound once the refusal no longer stopped it, and sound.wasm prebuilds again. Checked: smoke with module prebuild, self-check, gate tier 1, use sound, random;fix: a global declared early joins each reading's kind with what earlier readings learned, so a value whose kind follows the global's own settles instead of flipping it forever (the modules step looped on sound once its refusal was gone; sound.wasm prebuilds again);Merge origin/main into own-name-arity-overloads (card own-name-arity-overloads): repairs main's regression from 2a67d21bb2 (use sound, bare random; +267 failures in the cloud suite) by no longer refusing an overloaded function named as a value (the refusal returns with card function-redefinition-error's option A); a program's own definitions of a library word by several arities (twice(x), twice(x, y) beside lib's twice) are one overload set of its own, each call taking its arity's. Checked: smoke with module prebuild, self-check, use sound, random, test_own_overloaded_value)\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294020625\n\nFixed in [ac321d33ab](https://github.com/pannous/warp/commit/ac321d33abdd77dfba6488c7eeb8b86f980afa81): fix(integrate): on-push.sh also clears the pusher's WARP_* variables before after-push.sh",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "installed-self-compiler": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGGaMY",
+  "title": "installed self compiler: hello got no module",
+  "updated": "2026-11-04T21:40:10Z",
+  "key": "installed-self-compiler",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T21:21:03Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-04T21:40:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcj3Bnw",
+   "title": "installed self compiler: hello got no module",
+   "body": "Original title: main 02f1c17a2f: installed self compiler: hello got no module at /Volumes/Worktrees/own-name-arity-overloads/lib/warp-self.wasm (pushed since 13a2fb957a: Merge origin/main into own-name-arity-overloads (card own-name-arity-overloads): no overloaded-value refusal (sound, random work again), own overload sets of library words, early globals settle (sound.wasm prebuilds);Merge origin/main into own-name-arity-overloads (card own-name-arity-overloads): no overloaded-value refusal (sound, random work again), own overload sets of library words, early globals settle (sound.wasm prebuilds);Merge origin/main into own-name-arity-overloads (card own-name-arity-overloads): repairs main's regression from 2a67d21bb2 (use sound, bare random; +267 failures in the cloud suite): an overloaded function named as a value is no longer refused (it returns with card function-redefinition-error's option A, where the call fixes the arity); a program's own definitions of a library word by several arities (twice(x), twice(x, y) beside lib's twice) are one overload set of its own; a global declared early (89c5af34f1) joins each reading's kind with the earlier ones', so the module readings settle: the modules step looped on sound once the refusal no longer stopped it, and sound.wasm prebuilds again. Checked: smoke with module prebuild, self-check, gate tier 1, use sound, random;fix: a global declared early joins each reading's kind with what earlier readings learned, so a value whose kind follows the global's own settles instead of flipping it forever (the modules step looped on sound once its refusal was gone; sound.wasm prebuilds again);Merge origin/main into own-name-arity-overloads (card own-name-arity-overloads): repairs main's regression from 2a67d21bb2 (use sound, bare random; +267 failures in the cloud suite) by no longer refusing an overloaded function named as a value (the refusal returns with card function-redefinition-error's option A); a program's own definitions of a library word by several arities (twice(x), twice(x, y) beside lib's twice) are one overload set of its own, each call taking its arity's. Checked: smoke with module prebuild, self-check, use sound, random, test_own_overloaded_value)\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294021318\n\nFixed in [ac321d33ab](https://github.com/pannous/warp/commit/ac321d33abdd77dfba6488c7eeb8b86f980afa81): fix(integrate): on-push.sh also clears the pusher's WARP_* variables before after-push.sh",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-coverage-audit-2": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGGcys",
+  "title": "lib coverage audit 2: functions 81-160",
+  "updated": "2026-11-05T02:47:14Z",
+  "key": "lib-coverage-audit-2",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T21:24:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T02:47:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcj535w",
+   "title": "lib coverage audit 2: functions 81-160",
+   "body": "New tests for ranked functions 81 to about 160 from the lib-coverage-audit ranking (see that card's note); small lib bugs fixed with tests; core bugs filed as cards.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294023979\n\nland: a1ae4da9b (partial; card stays in Now). Fix c42a46675: from_utf8 refuses invalid UTF-8, repeat refuses a negative count (core card core-text-times-negative). Tests: test_coverage2_text (8), test_coverage2_list (8), test_coverage2_prelude_map (9), test_fix_from_utf8_repeat (3). COVERED: center, is_upper, between, wrap, format_number, dedent, repeat, to_utf8/from_utf8, lower_bound, take_while, median, insert_sorted, quantile, intersection, union, fill, fold, reduce, count_of, round_to, mean, sort_by, deep_merge, set_path. REMAINING of 81-160: snake_case, any, bytes, is_integer, relative_time, edit_distance, chunk, update, get_path, number, zone_named, format_pattern, pad_left, capitalize, count_of empty part, random_between, floor_mod, is_digit_text, weekday, format_duration, get_or, each, bracketed, text_holes, to_base, replace_all, is_unicode_letter, truncate, is_blank, is_palindrome, zip, flatten, percentile, index_where, histogram, combinations, setdefault, code_point_list, collection_position, is_digit, kind_number, is_letter_text, format_time, format_iso_duration, lines, remove_suffix, correlation, permutations, with_attribute, range, now, two_digits, format_date, zone_instant, find_all, kebab_case. NEEDS A DECISION: count_of(t, \"\") 0 vs python len+1; round_to(2.5,0)=3 half-up vs banker's 2; round_to(-1.005,2)=-1.01 vs float -1.0; format_duration(1500)=1s drops ms; mean([]) raises 'divide by zero' vs a clear 'mean of an empty list' like median. Ranked 81-160 list: /tmp/audit/r81.txt.\n\nland: df3a5248d (batch 3; card stays in Now). Fixes e3b50d4cb: mean([]) raises 'mean of an empty list' (Supervisor-approved); to_base refuses a base outside 2-36 (base 1 looped forever); floor_mod by zero raises (was an uncatchable trap); truncate refuses width < 1 (index error); two_digits(-5) is '-05' (was '0-5'). Pinned (deliberate): count_of(t, \"\")=0, format_duration(1500)='1s'. round_to pins NOT added: main now gives round_to(2.5,0)=2 and round_to(-1.005,2)=-1 (core regression, card core-round-untyped-half). COVERED now additionally: is_integer, floor_mod, is_digit_text, is_letter_text, is_digit, remove_suffix, truncate, is_blank, is_palindrome, pad_left, capitalize, lines, find_all, to_base, index_where, flatten, chunk, get_or, setdefault, two_digits, mean([]). REMAINING: any, bytes, relative_time, edit_distance, update, get_path, number, zone_named, format_pattern, random_between, weekday, format_duration (beyond pin), get_or done, each, bracketed, text_holes, replace_all, is_unicode_letter, zip, percentile, histogram, combinations, code_point_list, collection_position, kind_number, format_time, format_iso_duration, correlation, permutations, with_attribute, range, now, format_date, zone_instant. DEFERRED (acronym decision): snake_case, kebab_case. NEEDS A DECISION: is_letter_text('é') is false (ASCII only; is_unicode_letter exists); lines('') is [''] and lines keeps a trailing \\r on CRLF (Python splitlines gives [] / strips \\r).\n\nCorrection: ignore 'get_or done' inside the REMAINING list above; get_or is covered.\n\nland: c8d06e764 (batch 4; card stays in Now). Fix ad1f1fbad: lines strips the \\r of CRLF line endings (Supervisor-approved). Pinned (deliberate): is_letter_text('é') false (ASCII only; use is_unicode_letter), lines('') == ['']. COVERED additionally: any, update, get_path, each, replace_all, zip, range, edit_distance, number, weekday, format_date, format_time, relative_time, random_between. Skipped: bracketed (internal code-rewriting helper, prelude rule machinery). Not tested: replace_all on non-ASCII corrupts UTF-8 (replace_all('ünï','[ü]','u') gives 'uun' + a broken byte; existing card core-regex-utf8). NEEDS A DECISION: number(' 7 ') raises 'invalid number' (Python float accepts surrounding spaces); update mutates and returns the map (Python returns None). REMAINING: bytes, zone_named, format_pattern, format_duration (beyond pin), text_holes, is_unicode_letter, percentile, histogram, combinations, code_point_list, collection_position, kind_number, format_iso_duration, correlation, permutations, with_attribute, now, zone_instant. DEFERRED: snake_case, kebab_case (acronym decision), round_to pins (core-round-untyped-half).\n\nland: 8f28148ea (batch 5, final; card stays in Now for the deferrals). Tests: test_coverage5_list_text (12), test_coverage5_time (9). COVERED: bytes, zone_named, format_pattern, format_duration (beyond the pin), is_unicode_letter, percentile, histogram, combinations, collection_position, format_iso_duration, correlation, permutations, now, zone_instant (incl. DST gap/overlap with earlier/later). Skipped as internal: text_holes, kind_number, with_attribute. Not tested: code_point_list returns chars, not the declared ints (card core-code-point-list-chars). No fixes. NEEDS A DECISION: format_duration(-5000) gives '-5000ms' (could be '-5s'); percentile([], 50) error says 'quantile of an empty list'; code_point_list chars vs ints. Process note: the push merged 3 new core commits from main that were checked only after the push (rebuild, smoke, gate 0-1 and 107 tests in 21 files all green on 8f28148ea). AUDIT 81-160 OTHERWISE COMPLETE. DEFERRED: snake_case, kebab_case (acronym decision), round_to pins (core-round-untyped-half).\n\nland: 69bdf78aa (part A wrap-up). Fix: format_duration of a negative duration is the positive formatting with a minus (-5s), percentile of an empty list raises 'percentile of an empty list' (test_fix_duration_percentile). number(' 7 ') stays strict (Supervisor). Follow-up cards: lib-case-acronyms, lib-round-to-pins. Audit complete.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcilVxA",
+    "title": "lib consistency audit: naming and API overlap…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "program-mode-full": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGGock",
+  "title": "run every lib module pairs case as a standalone…",
+  "updated": "2026-11-05T00:41:44Z",
+  "key": "program-mode-full",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T21:38:08Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T00:41:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABckGUZg",
+   "title": "run every lib module pairs case as a standalone…",
+   "body": "Original title: run every lib module pairs case as a standalone program (check_program_mode.sh --all)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294035913\n\nFixed in [e4e635b8e](https://github.com/pannous/warp/commit/e4e635b8e557fc675d82c1f0eabe9d8b38fad52a): Merge remote-tracking branch 'origin/main' into program-mode-full",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-json-reader-markdown-scan": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGGq2U",
+  "title": "lib json reader \\u by code point",
+  "updated": "2026-11-04T22:00:04Z",
+  "key": "lib-json-reader-markdown-scan",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T21:40:59Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T22:00:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABckI8ag",
+   "title": "lib json reader \\u by code point",
+   "body": "Original title: lib json reader \\u by code point; markdown scan by index\n\n1) json reader \\u hex digits by code point (combining mark after \\^@ raises), surrogates, uppercase, invalid; tests vs json.loads. 2) markdown md_run by index, no tokens+[..] copies; identical output, CommonMark count unchanged. 3) test_json_parse_form lines 4,7 parse() not a map: card or fix.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294038373\n\nFixed in [f4ed76c5c](https://github.com/pannous/warp/commit/f4ed76c5c16f8656218a555b2a99a7eb66db873c): Merge remote-tracking branch 'origin/main' into lib-json-reader-markdown-scan",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-config-conformance": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGHNhw",
+  "title": "lib toml/yaml conformance: toml-test and…",
+  "updated": "2026-11-04T22:43:33Z",
+  "key": "lib-config-conformance",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T22:24:04Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T22:43:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABckvRhA",
+   "title": "lib toml/yaml conformance: toml-test and…",
+   "body": "Original title: lib toml/yaml conformance: toml-test and yaml-test-suite subset\n\nVendor toml-test (TOML 1.0) and a yaml-test-suite subset under test/, runners out of smoke, fix biggest failure groups lib-side, park core.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294073884\n\nFixed in [8650f33c2](https://github.com/pannous/warp/commit/8650f33c261e029d4e6491fd517e94589cade8ac): Merge remote-tracking branch 'origin/main' into lib-config-conformance\n\nLeft in yaml subset (7/140, lib-side, not core): multi-line plain scalars in flow collections (8KB6 NJ66 8UDB), escaped tab before a fold in double quotes (DE56/00 /01), AB8U, an anchor alone above a zero-indented sequence (SKE5). toml: 9 non-UTF-8 invalid cases skipped (a warp text can't hold them). Core: core-int-result-wraps-bignum.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-csv-url-conformance": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGHelU",
+  "title": "lib csv/url conformance: csv-spectrum + RFC 4180…",
+  "updated": "2026-11-04T23:12:25Z",
+  "key": "lib-csv-url-conformance",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T22:46:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T23:12:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABclB3hA",
+   "title": "lib csv/url conformance: csv-spectrum + RFC 4180…",
+   "body": "Original title: lib csv/url conformance: csv-spectrum + RFC 4180 edges, WHATWG urltestdata\n\nVendor csv-spectrum and urltestdata.json under test/, runners out of smoke, fix biggest failure groups lib-side, park core.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294091349\n\nFixed in [f415c1664](https://github.com/pannous/warp/commit/f415c16641ef50eba42015581d1cd37fb417bb40): Merge remote-tracking branch 'origin/main' into lib-csv-url-conformance",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-html-conformance": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGHy50",
+  "title": "lib html conformance: html5lib tokenizer char…",
+  "updated": "2026-11-04T23:35:38Z",
+  "key": "lib-html-conformance",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T23:14:54Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T23:35:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABclYNYw",
+   "title": "lib html conformance: html5lib tokenizer char…",
+   "body": "Original title: lib html conformance: html5lib tokenizer char refs, WHATWG entities; yaml leftovers\n\nVendor html5lib-tests tokenizer + entities.json under test/html, runners out of smoke, fix lib-side; finish the 7 yaml subset failures if cheap.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294112157\n\nFixed in [9891abc69](https://github.com/pannous/warp/commit/9891abc695ccf5fb3a404f4bf2fe179298bd2e1b): merge origin/main",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "lib-template-yaml-conformance": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGIZNo",
+  "title": "lib template + yaml conformance",
+  "updated": "2026-11-05T00:36:41Z",
+  "key": "lib-template-yaml-conformance",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T00:09:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T00:36:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcmBz6A",
+   "title": "lib template + yaml conformance",
+   "body": "Original title: lib template + yaml conformance: mustache spec runner, yaml 7 parked cases\n\nMustache spec (core 6 + optional), yaml 8KB6 NJ66 8UDB DE56/00 DE56/01 AB8U SKE5.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294151386\n\nFixed in [190c36712](https://github.com/pannous/warp/commit/190c36712f910695e810474dcba33e81c785427e): merge origin/main",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
+ },
+ "prebuilt-link-extension": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGIZas",
+  "title": "prebuilt link lane moves into an extension behind…",
+  "updated": "2026-11-05T00:22:17Z",
+  "key": "prebuilt-link-extension",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T00:10:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T00:22:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcmCD9A",
+   "title": "prebuilt link lane moves into an extension behind…",
+   "body": "Original title: prebuilt-link-extension: the prebuilt link lane (linking prebuilt standard modules into a program, ~200 program-only core lines per the coverage probe) moves from core/emitter/prebuilt.warp into an extension behind the existing hooks (night OK of warp-supervisor 2026-11-05)\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294151595\n\nClosed: already moved (82b48ef616, card mod-wasm-extension); the remainder has no clean seam. Fresh coverage (main's compiler instrumented, runtime + hello + self-build): ~/Library/Logs/warp/prebuilt-link-extension/coverage-2026-11-05.txt; prebuilt.warp's self-build reaches 82 of 111 functions; the unreached 214 lines are library-module linking (~110, ~16 core call sites) and host-import dropping (~60, toggles in self-built code).\n\nFixed in [5fd0c7dadc](https://github.com/pannous/warp/commit/5fd0c7dadc25dcf8f9b983db4479198ea759aa4a): chore: night log: prebuilt-link-extension closed, load-time-linking question",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABah1qwg",
+    "title": "runtime prebuilt and prepended, user code behind"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-06"
  }
 }
