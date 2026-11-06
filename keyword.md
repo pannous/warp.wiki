@@ -139,7 +139,8 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 
 | word | aliases | meaning | example |
 |---|---|---|---|
-| export | | visible to importers | `export f(x) := x; f(1)` → `1` |
+| public | | an untyped library word its importers may call; a typed one is visible already (decision library-word-visibility) | `public pad(t, n) := …` in lib/text.warp |
+| export | | a wasm export the host calls back (decision host-callback-exports) | `export timer_fired(id: int) := …` |
 | mutable | mut | may change (after a declaration word) | `var x = 1; x = 2; x` → `2` (`let mut x` works as `var x`, with a note: write var) |
 | final | | never reassigned | `final k = 3; k` → `3` |
 | static | | belongs to the class, not its instances | `static k = 3; k` → `3` |
@@ -148,7 +149,7 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 | linear | | an array in linear memory | `linear xs = float[8]` |
 | async | | accepted, tasks need no marking | |
 
-Other languages' modifiers are accepted and skipped with a warning ("public has no meaning in warp"): public,
+Other languages' modifiers are accepted and skipped with a warning ("private has no meaning in warp"):
 private, protected, internal, fileprivate, open, sealed, abstract, override, virtual, inline, extern, external,
 local, native, atomic, synchronized, transient, volatile, thread_local, constexpr.
 
