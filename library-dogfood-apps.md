@@ -21,7 +21,7 @@ mixed_text(parse_fraction("2 1/4") * (6 / 4))
 ```warp
 use intervals
 busy = merge_intervals([extent(540, 600), extent(570, 660), extent(720, 840)])
-subtract_intervals(extent(540, 1050), busy).map(e => str(e.lo) + "-" + str(e.hi))
+subtract_intervals(extent(540, 1050), busy).map(e => text(e.lo) + "-" + text(e.hi))
 ```
 → `["660-720", "840-1050"]`
 

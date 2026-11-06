@@ -411,7 +411,7 @@ The standard library units module (card units-dynamic, notes/units_runtime.md): 
 - `class Quantity`
 - `same_dimension(q:Quantity, o:any, action)`: o when it measures what q measures, else the loud DimensionError
 - `bound_of(x, bound)`: the bound of an amount with tolerance by name (inside Quantity, `amount.low` would call its method low)
-- `quantity_text(q:Quantity)`: "5km": the amount in its own unit (str(q) of a parameter q:Quantity misses the text witness, card param-text-witness); a Gaussian amount keeps its σ apart from the unit, "12.00 ± 0.60σ m"
+- `quantity_text(q:Quantity)`: "5km": the amount in its own unit (text(q) of a parameter q:Quantity misses the text witness, card param-text-witness); a Gaussian amount keeps its σ apart from the unit, "12.00 ± 0.60σ m"
 - `unit_product(first, second)`: `m·m` is `m²`
 - `unit_factor(u)`: one unit by name, a power of one (`m²`, `s^2`) or a product of them (`m·kg`, `kg*m`): [its SI amount, its dimension]
 - `unit_measure(u)`: a unit as written, `km/h` or `m/s²`: [its SI amount, its dimension]

@@ -20,7 +20,7 @@ fast = memoize(slow)
 
 ```warp
 global tries = 0
-flaky() := { tries += 1; if tries < 3 { raise "busy" }; "ok after " + str(tries) }
+flaky() := { tries += 1; if tries < 3 { raise "busy" }; "ok after " + text(tries) }
 retry(flaky, 5, 1)
 ```
 → `ok after 3`

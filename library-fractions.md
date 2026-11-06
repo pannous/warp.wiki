@@ -22,7 +22,7 @@ mixed_text(parse_fraction("7/4"))
 
 ```warp
 x = from_decimal("0.125")
-str(numerator(x)) + "/" + str(denominator(x))
+text(numerator(x)) + "/" + text(denominator(x))
 ```
 → `1/8`
 

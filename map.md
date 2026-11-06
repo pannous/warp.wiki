@@ -89,7 +89,7 @@ A key named like a list word is the map's field: `f(m) := m.first; f({first: 9})
 `count` of a map passed in counts its entries, as a map's size is its own property: `f(m) := m.count;
 f({count: 5, b: 2})` is 2.
 
-A map is written with braces; its text is "{a:1 b:2}" in `str`, `print` and interpolation:
+A map is written with braces; its text is "{a:1 b:2}" in `text`, `print` and interpolation:
 
 ```wasp
 m = {a:1, b:{c:2, d:3}}

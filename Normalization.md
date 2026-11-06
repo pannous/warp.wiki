@@ -53,7 +53,7 @@ To do: one should also educate the user about exact/precise numbers
 | Non-canonical | Canonical | Style Option |
 |---------------|-----------|--------------|
 | `int('123')` | `'123' as int` | `CastStyle::AsOperator` |
-| `str(42)` | `42 as string` | |
+| `str(42)` | `text(42)` (warp fix rewrites it, with a warning) | |
 | `String(x)` | `x as string` | `prefer_string_over_str: true` |
 | `float(x)` | `x as float` | |
 | `char(65)` | `65 as char` | |

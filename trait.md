@@ -133,7 +133,7 @@ and every built-in protocol. A default class has to be well optimized, since eve
 
 ## Printable
 
-A type gives its own text by defining `text` for itself (P31): `as text`, `str`, `text`, `print` and an interpolation
+A type gives its own text by defining `text` for itself (P31): `as text`, `text`, `print` and an interpolation
 hole all call it; every other value keeps its own text.
 
 ```wasp
