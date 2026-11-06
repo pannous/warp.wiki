@@ -59,6 +59,10 @@ Otherwise adding types is encouraged, though never obligatory:
 fib int i = if i<2 : 0 else fib(i - 1) + fib i - 2
 ```
 
+An omitted type and `any` are not the same: `f(x)` asks the compiler to infer the type and build a fitting version,
+`f(x: any)` takes every value boxed (as a [[node]]) and decides at run time. See [[function]] "Untyped and `any`
+parameters".
+
 # Custom types
     type Human = {
       name: string;

@@ -36,6 +36,24 @@ The suffix word is the function name plus `d` or `ed` (`squared`, `sorted`) for 
 An ungrouped mix with arithmetic, `1+2 squared`, is ambiguous: the compiler asks whether it means `1+(2 squared)` or
 `(1+2) squared` (user, 2026-10-03); unanswered it is an error naming both forms. `2 squared+1` is `(2 squared)+1`.
 
+## Untyped and `any` parameters
+Two ways to leave a parameter open, with different meanings:
+- `f(x)`, **untyped**: "work it out for me". The compiler infers x's type from the body and the calls, and builds a
+  fitting version: `f(x) := x * 2` is a numeric function for `f(3)` and a text repeat for `f("ab")`.
+- `f(x: any)`: "I take everything, decided at run time". One dynamic version for every value; x is held boxed, as a
+  [[node]] (`f(x: any)` is `f(x: node)`), and nothing is inferred.
+```warp
+f(x) := x * 2; f(3)                                         // 6
+f(x) := x * 2; f("ab")                                      // "abab"
+describe(x: any) := type(x); [describe(3), describe([1])]   // [class nat, class list of int]
+```
+Not yet: one untyped function called with different types in the same program gets one version per kind
+(card untyped-param-inference); today it is inferred once.
+
+For clashes between libraries both count as untyped: neither says what the function is about, so overloading can't
+keep two modules' versions apart. A library word without a parameter type or a return type is private to its module
+unless marked `export` (decision library-word-visibility).
+
 ## Partial application
 
 A `_` leaves an argument open and makes a new function:
