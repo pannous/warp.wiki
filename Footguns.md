@@ -457,7 +457,7 @@ Warp: `2`; `x#i op= v` is `x#i = x#i op v` with the same value semantics as `x#i
 Warp before: `const x=5;x=6;x` → `6`.
 Warp: `Error('x is const, cannot assign it again: x=6 at 1:11; fix: use a new name instead of x, or declare it without const')`,
 also for `x+=1`, `x++` and element assignment `a#1=3`; the check runs before emission (`check_constants`), then `const x=v`
-lowers to `x=v`. Not yet: `::=` does not parse (card constant-define-operator), and a const is not scoped (a function
+lowers to `x=v`. A const is not scoped (a function
 parameter of the same name is not reassigned, so no false positives, but no shadowing rules either).
 (`test_const_is_single_assignment`)
 
