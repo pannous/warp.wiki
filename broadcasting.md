@@ -65,3 +65,4 @@ for x in [1,2,3] { print x+1 }
 
 MAYBE we adopt ruby style symbols for function pointers too:
 map [1,2,3] :++
+See also [[argument#Gathering]], its mirror: extra arguments gather into a last list parameter, `total 1 2 3` = `total([1, 2, 3])`.
