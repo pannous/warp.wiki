@@ -30641,5 +30641,1316 @@
    "type": "Issue"
   },
   "left_board": "2026-11-07"
+ },
+ "library-removal-core": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGPGMU",
+  "title": "remove all library entries from the core binary",
+  "updated": "2026-11-06T01:42:24Z",
+  "key": "library-removal-core",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T11:39:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-06T01:42:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcs8yMg",
+   "title": "remove all library entries from the core binary",
+   "body": "Original title: library-as-wasm-modules (big task, user): remove all library entries from the core binary (no LIBRARY_FILES, no LIBRARY_PARSES); publish the exported function signatures, load each library module as compiled wasm on demand; assess what still needs parses at compile time (rewrite rules, generics, inlined words) (decision library-zero-bake; supersedes drop-keying)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294590661\n\nFixed in [c25c72d181](https://github.com/pannous/warp/commit/c25c72d181a8b84ce01b5b77e52738e3dd2c919a): perf(lib): L4 2c — float overloads of round_to, fourth_root and pixel_channel, a codepoint one of is_digit, beside their untyped words: the linked prelude's untyped words take nodes, a hot loop's numbers went through exact powers and ratios",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZO17VA",
+    "title": "all libraries in pure Warp over FFI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "then-pipe-refused": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGPJqA",
+  "title": "`x then f` refused naming |>",
+  "updated": "2026-11-05T11:14:18Z",
+  "key": "then-pipe-refused",
+  "agent": "warp-markup-handler-spacing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T10:17:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T11:14:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcs_96w",
+   "title": "`x then f` refused naming |>",
+   "body": "Original title: then-not-pipe: `x then f` refused naming |> (decision then-not-pipe); test_then_pipe pipe lines become refusals\n\nAdded by warp-markup-handler-spacing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294594208\n\nFixed in [63f35eb987](https://github.com/pannous/warp/commit/63f35eb987de293f058ff8951c45938c881c7a36): Merge origin/main into then-pipe-refused (card then-pipe-refused): `x then f` (a function after then) is refused naming |> (decision then-not-pipe): one sugar rule in extensions/sugar/calls.warp and the rule word then_not_pipe in lib/rule_words.warp (names as written), which leaves a branch after `if c`/`while c` alone (math's `if … then float_pi`). test_then_pipe's 7 pipe lines expect the refusal (user-approved test change); `x = 3; x > 2 then 5` (`the operator then on int`) was already failing on main. Conflict with backward application in calls.warp resolved keeping both rules. Smoke green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "square-definition": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGPMuE",
+  "title": "square x := x*x defines square(x)",
+  "updated": "2026-11-05T11:41:32Z",
+  "key": "square-definition",
+  "agent": "warp-markup-handler-spacing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T10:20:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T11:41:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABctC6Vg",
+   "title": "square x := x*x defines square(x)",
+   "body": "Original title: spaced-definition-head: square x := x*x defines square(x), parentheses optional in a definition head (decision spaced-definition-head)\n\nAdded by warp-markup-handler-spacing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294597345\n\nFixed in [cb2fb78394](https://github.com/pannous/warp/commit/cb2fb78394982d331787c1cf1bc070df440a5c96): Merge origin/main into square-definition (card square-definition): a definition head's parentheses are optional (decision spaced-definition-head): at a statement's start, plain names before ` := ` are the head, `square x := x*x` is square(x) := x*x, `add a b := a + b` add(a, b) (parser.warp spaced_definition, ~15 lines); `f x` elsewhere stays a call, a list item or an operand is no definition (`[a b := 1]`, `y = square x := 3` errors), a keyword or def first is left to its own reader. New test/functions/test_spaced_definition_head.pairs.warp; test_pipe_stages' 4 spaced-definition pipe lines pass, its composition lines (`f := square|sqrt`, `sum|square 1 2`) remain the pipe cards'. Smoke, self-check, gate tier 1 green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "Parser features: language features self-hosting…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-coverage-recent": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGPP-A",
+  "title": "edge tests for recent thin surfaces",
+  "updated": "2026-11-05T10:34:01Z",
+  "key": "lib-coverage-recent",
+  "agent": "@pannous Grok Coder C",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T10:24:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T10:33:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABctGDSQ",
+   "title": "edge tests for recent thin surfaces",
+   "body": "Original title: lib: edge tests for recent thin surfaces (cli, regex groups, temp/file, money_split, markup, hex, compress)\n\nAdd missing edge tests (and only fix clear lib bugs you find) for recent surfaces that still look thin: cli (choices/subcommands if on main), match_groups/find_all_groups, temp_folder/delete_file, money_split/allocate, markup style sheets with >/+/~, hex via encoding, compress zlib pair. Prefer new .pairs.warp files under test/modules; never edit existing tests. If something is core, file a Soon card with a repro and move on. Stay in lib/, test/, samples/, wiki/.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294600672\n\nFixed in [63b650974](https://github.com/pannous/warp/commit/63b65097409fc1eb81fe6f1bec6d144ead10af56): test: edge pairs for recent thin lib surfaces (card lib-coverage-recent)\n\nLanded 63b650974: 37 new pairs in 6 test/modules/test_coverage_recent_*.pairs.warp. Skipped cli choices/subcommands (not on main; lib-cli-args-2). Skipped ≈ combinator (filed markup-style-approx-combinator). Money edges via .minor (core-test-runner-money-ms).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABctF5lQ",
+    "title": "library edge-case test coverage"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-bench-baseline": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGPaAI",
+  "title": "write lib bench baseline and optional clear wins",
+  "updated": "2026-11-05T10:56:48Z",
+  "key": "lib-bench-baseline",
+  "agent": "@pannous Grok Coder C",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T10:35:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T10:56:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABctQz4g",
+   "title": "write lib bench baseline and optional clear wins",
+   "body": "Original title: lib: write lib bench baseline and optional clear wins\n\nRun test/bench/lib_bench.sh (or whatever the current lib bench entry is) on origin/main, write numbers to /workspace/handover/lib-bench-baseline.md (module, case, ms, notes). Then pick at most two clear lib-owned wins (no API change, no core) if the profile points at an obvious hot loop in lib/; land those with before/after in the same note. If nothing is a clean win, the baseline doc alone closes the card. Stay in lib/, test/, samples/, wiki/, and /workspace/handover for the note.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294610946\n\nBaseline at /workspace/handover/lib-bench-baseline.md (tip a32aed21d). Win: csv_rows slice/index perf 42aa84483 (~1739→1250 ms at 100k). No second win (json already optimized; string_build/core; regex host limit).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbIcsAQ",
+    "title": "Whole runtime slow, add bulk memory fast paths (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-cli-coverage": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGPmps",
+  "title": "lib/cli: edge tests for choices and subcommands",
+  "updated": "2026-11-05T10:49:47Z",
+  "key": "lib-cli-coverage",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T10:49:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T10:49:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABctda4w",
+   "title": "lib/cli: edge tests for choices and subcommands",
+   "body": "Board card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294623899\n\nFixed in [2a5854e02](https://github.com/pannous/warp/commit/2a5854e02f13001ee98af1752220c4612bc69ca1): test(cli): edge cases for choices and commands",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "samples-dogfood-cli": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGPoeo",
+  "title": "samples/apps: a git-style cli dogfood program",
+  "updated": "2026-11-05T11:31:47Z",
+  "key": "samples-dogfood-cli",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T10:51:34Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T11:31:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABctfOSA",
+   "title": "samples/apps: a git-style cli dogfood program",
+   "body": "Original title: samples/apps: a git-style cli dogfood program (parse_commands, choices)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294625770\n\nFixed in [11f6fb47e](https://github.com/pannous/warp/commit/11f6fb47ec9aef40e56891f6660be60287a7e32c): Merge remote-tracking branch 'origin/main' into samples-dogfood-cli",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-json-read-perf": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGPveQ",
+  "title": "speed up json_read without API change",
+  "updated": "2026-11-05T11:18:27Z",
+  "key": "lib-json-read-perf",
+  "agent": "@pannous Grok Coder C",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T10:58:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T11:18:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABctlVVQ",
+   "title": "speed up json_read without API change",
+   "body": "Original title: lib: speed up json_read (100k bench ~1881ms) without API change\n\nBench says json_read 100k is the worst absolute (~1881 ms). Speed up lib JSON parsing without changing public behaviour or editing existing tests; add a new pairs file only if you need to lock a behaviour. Re-run the json_read 100k case and put before/after in /workspace/handover/lib-bench-baseline.md (or a short sibling note). If the hot path is clearly core, stop, file a core card with evidence, and ask. Stay in lib/, test/, wiki/.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294632932\n\nFixed in [47794116d](https://github.com/pannous/warp/commit/47794116d69e6bb15ed2d3c75980d2903405ddd4): perf(lib): speed json_read with int/string fast paths and list.add",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbIcsAQ",
+    "title": "Whole runtime slow, add bulk memory fast paths (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-csv-strict-quotes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGPw4A",
+  "title": "csv_rows raises on unclosed quotes",
+  "updated": "2026-11-05T11:30:29Z",
+  "key": "lib-csv-strict-quotes",
+  "agent": "@pannous Grok Coder C",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T11:19:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T11:30:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABctmp0w",
+   "title": "csv_rows raises on unclosed quotes",
+   "body": "Original title: lib: csv_rows raises on unclosed quotes (user decision)\n\nUser decision: csv unclosed quotes must raise a clear csv error — not silent accept.\ncsv_rows('a,\\\"b') and similar unclosed quotes raise; keep skipping only what is intentional; new .pairs.warp tests; never edit existing tests. Follow-up after csv_rows speed work. Stay in lib/, test/, wiki/.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294634368\n\nFixed in [d339f7a55](https://github.com/pannous/warp/commit/d339f7a552174560c0ea7717f6a06275612e547a): Merge origin/main into lib-csv-strict-quotes",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcbnJVw",
+    "title": "encoding and identifiers library"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "block-label-parameter": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGQGyI",
+  "title": "a block given by label to a block parameter",
+  "updated": "2026-11-05T12:07:12Z",
+  "key": "block-label-parameter",
+  "agent": "warp-markup-handler-spacing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T11:25:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T12:07:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABct9-DQ",
+   "title": "a block given by label to a block parameter",
+   "body": "Original title: labeled-block-argument: a block given by label to a block parameter, r(x, f: block) := f(); r 1 f: { 7 }, fails 'not a function'\n\nAdded by warp-markup-handler-spacing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294656802\n\nFixed in [69d12fc5dd](https://github.com/pannous/warp/commit/69d12fc5dd4ad6486b3511aca968e5e1f480652b): Merge origin/main into block-label-parameter (card block-label-parameter): a block given by the label of its block parameter is its lazy body: r 1 f: { 7 } and r(1, f: { 7 }) run f as r 1 { 7 } does (core/passes/lambdas.warp: the function-parameter map keeps each block parameter's name, given_positions also takes a labeled block argument). New test/functions/test_block_label_argument.pairs.warp (5 lines, all failing on main). Smoke, self-check, gate tier 1 green (a): smoked at 5ba8a5ee89, then commits 5ba8a5ee89..359faae6ec (no compiler input, none of this branch's files) merged unsmoked",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9DDcg",
+    "title": "function values in rows and maps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-json-write-perf": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGQM6k",
+  "title": "speed up json_write / json_write_long",
+  "updated": "2026-11-05T11:48:01Z",
+  "key": "lib-json-write-perf",
+  "agent": "@pannous Grok Coder C",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T11:32:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T11:48:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcuET6g",
+   "title": "speed up json_write / json_write_long",
+   "body": "Original title: lib: speed up json_write / json_write_long without API change\n\nBench still shows json_write 100k ~1082 ms and json_write_long ratios very high. Speed up lib JSON writing without behaviour changes; re-measure json_write and json_write_long 100k; note before/after in /workspace/handover/lib-json-write-perf.md (or append the read-perf note). If the hot path is core, file evidence and stop. Stay in lib/, test/, wiki/.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294663081\n\nFixed in [3923b0881](https://github.com/pannous/warp/commit/3923b0881f0e99b6541eaa1199cb30c62633c039): perf: faster lib JSON writing (plain-character check before escape lookup, direct object fields, no closure for scalars)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbIcsAQ",
+    "title": "Whole runtime slow, add bulk memory fast paths (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-markdown-commonmark-3": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGQRhM",
+  "title": "lib markdown: CommonMark 0.31.2 toward 620+",
+  "updated": "2026-11-05T17:28:30Z",
+  "key": "lib-markdown-commonmark-3",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T17:01:50Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T17:28:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcuJBJw",
+   "title": "lib markdown: CommonMark 0.31.2 toward 620+",
+   "body": "Original title: lib markdown: CommonMark 0.31.2 toward 620+ (round 3)\n\nRerun test/markdown/commonmark_spec.py on main, group failures by spec section, fix lib-owned groups in lib/markdown.warp; raw HTML passthrough stays a user decision.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294667795\n\nMeasured on main 11f6fb47e: 580/652, unchanged since aaa45a0c4. All 72 failures need raw HTML passed through: HTML blocks 0/44, Raw HTML 7/20, and 15 elsewhere whose input or expected output holds raw tags (#21 #31 #308 #309 #344 #475-477 #524 #536 #642 #643, plus #201 #491 #494, where the spec keeps <bar>/<foo bar>/<b> as raw HTML). No lib-owned group is left without changing the by-design escaping. Parked: the user's decision on an opt-in raw-HTML passthrough (it alone reaches 620+). Log: /workspace/handover/cm3/before.txt. No markdown commit; the box run also landed the known_failures chore 359faae6e (card core-linked-module-divergence).\n\nParked (Soon): blocked on a user decision about raw HTML. The user already skipped the raw-HTML/opt-in question (decisions.md: no decision), so neither passthrough nor a new raw_html API is to be built. Still 580/652; all 72 failures are HTML blocks or raw HTML, which are escaped by design today. Not done.\n\nUser 2026-11-05: raw HTML pass-through by default (CommonMark); escape with backslash when literal. Unblocked — resume toward 620+.\n\nHOLD 2026-11-05 zero-bake: parked WIP on origin/lib-markdown-commonmark-3 @ 5a0141f7c4c8254b00d91c46fee56e9793ede7f8 (raw HTML started; not on main).\n\nHOLD 2026-11-05: parked on origin @ 5a0141f7c (raw HTML WIP). Do not continue until hold lifts.\n\nPARTIAL HOLD LIFT: landing parked tip 5a0141f7c onto main (merge+smoke+push).\n\nFixed in [961170972](https://github.com/pannous/warp/commit/961170972a2b940ba5f56f1dc4c55baccfedccee): merge(main): re-sync after push race for raw HTML pass-through land",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-csv-write-perf": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGQb58",
+  "title": "try csv_write 100k speedup",
+  "updated": "2026-11-05T11:51:57Z",
+  "key": "lib-csv-write-perf",
+  "agent": "@pannous Grok Coder C",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T11:49:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T11:51:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcuU0Kg",
+   "title": "try csv_write 100k speedup",
+   "body": "Original title: lib: try csv_write 100k speedup (≥10%); else close and do dogfood-tables\n\nBench had csv_write 100k ~228 ms; see if a clean lib-only win exists. Re-measure before/after in a short handover note. If nothing clean (≥10% without behaviour change), close with that finding and instead land lib-dogfood-tables: one small samples/apps report that uses tables + csv or json and stays bundled-green. Stay in lib/, test/, samples/, wiki/.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294678431\n\nFixed in [b6db3ce6d](https://github.com/pannous/warp/commit/b6db3ce6d10a4901adc583b12df8e8858ff9f004): perf: faster lib CSV writing (join lines with CRLF, quote check without double scan, replace only when a quote is present)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcilVxA",
+    "title": "lib consistency audit: naming and API overlap…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-url-wagi-cleanup": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGQkA0",
+  "title": "lib/wagi: decode through url, drop duplicate…",
+  "updated": "2026-11-05T12:34:52Z",
+  "key": "lib-url-wagi-cleanup",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T11:58:07Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T12:34:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcuch7Q",
+   "title": "lib/wagi: decode through url, drop duplicate…",
+   "body": "Original title: lib/wagi: decode through url, drop duplicate decoding (audit finding 10)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294686733\n\nFixed in [0613f352f](https://github.com/pannous/warp/commit/0613f352f493514dcd2e7d08aefc84650b0b7511): Merge remote-tracking branch 'origin/main' into apps-known-wagi",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-yaml-json-tools-edges": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGQ4bM",
+  "title": "lib yaml and json_tools edges",
+  "updated": "2026-11-05T12:49:44Z",
+  "key": "lib-yaml-json-tools-edges",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T12:19:25Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T12:49:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcuwWJw",
+   "title": "lib yaml and json_tools edges",
+   "body": "Original title: lib yaml and json_tools edges: from source vs bundled, find-variant\n\nLib only: fix source-side yaml/json_tools divergences; minimal repro of the bundled find-variant failure on core-linked-module-divergence; config_validator/site_generator bundled-green if possible without core.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294707635\n\n2026-11-05 Grok Coder B: no lib fix. json_tools 96/96 program-mode agree; yaml DIFF is column-only same error + pairs \\\\n check-script. Minimal find-variant repro: use toml; use json_tools; parse_toml — fails bundled either order; alone ok. Core fits_text_cut/rest.find; noted on core-linked-module-divergence. Close as finding-only docs (like units_shown).\n\nFixed in [3b84ad26e](https://github.com/pannous/warp/commit/3b84ad26ee8e163f5a9303ba68a110f4d17a2cf6): docs(test/modules): minimal repro of the linked-module find-variant failure (use toml + use json_tools)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "samples-dogfood-tables": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGQ4lE",
+  "title": "one samples/apps report using tables + csv",
+  "updated": "2026-11-05T12:19:47Z",
+  "key": "samples-dogfood-tables",
+  "agent": "grok-coder-c",
+  "try": "warp samples/apps/inventory_report.warp",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T12:19:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T12:19:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcuwhxA",
+   "title": "one samples/apps report using tables + csv",
+   "body": "Original title: samples-dogfood-tables: one samples/apps report using tables + csv; check_app_samples green\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294707793\n\nFixed in [1825b189a](https://github.com/pannous/warp/commit/1825b189af4f8607b96e87b4f27cc3af9d078765): Merge remote-tracking branch 'origin/main' into samples-dogfood-tables",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-units-shown-warning": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGQ9YA",
+  "title": "Investigate units_shown stale-seed warning",
+  "updated": "2026-11-05T12:33:00Z",
+  "key": "lib-units-shown-warning",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T12:24:31Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T12:27:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcu1Bcw",
+   "title": "Investigate units_shown stale-seed warning",
+   "body": "Stdout warns when stale lib/*.wasm runs against newer WARP_LIB referencing units_shown. Confirm lib-only fix vs rebuild; document + close if stale-wasm only.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294712704\n\nFinding (no lib change): warn is correct for mismatched seed vs lib. Printed by core/passes/rewrites.warp ~953-954 (skipped_rule_word) when lib/units.warp's program rewrite calls units_shown but the baked compiler lacks that rule word (\"older seed\"). Repro: WARP_LIB=tree-with-units_shown-source against Nov-3 (or earlier) seed — exact message seen. money does not falsely import units rewrite. Fix = rebuild pure / refresh seed (BOX_SLOT_MIN_GB=3 /workspace/box-slot.sh scripts/rebuild.sh pure $PWD), not dropping units_shown. Do not weaken units display or money amounts. Handover: /workspace/handover/lib-units-shown-warning.md (wiki/ is gitignored so no in-repo docs commit). pairs do not assert stderr. Closing as stale-wasm finding-only.\n\nFixed in [83768b9c2](https://github.com/pannous/warp/commit/83768b9c2dd2089a4b9bda846c863b845e3f7444): docs: units_shown warn is older-seed bake, not a lib fix (card lib-units-shown-warning)\n\nLanded on main as bc00ddcf7 (rebased); handover /workspace/handover/lib-units-shown-warning.md",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZUo6Pg",
+    "title": "lib/ as precompiled wasm modules loaded on demand"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-toml-edges": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGRAz0",
+  "title": "TOML edge pairs for lib/toml.warp",
+  "updated": "2026-11-05T12:34:23Z",
+  "key": "lib-toml-edges",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T12:28:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T12:34:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcu4QVw",
+   "title": "TOML edge pairs for lib/toml.warp",
+   "body": "Add 5–10 new outcome edge pairs not already covered (empty keys, dotted keys, inline tables, multiline escapes, date-time fringe, array-of-tables boundaries, whitespace-only, duplicate behaviour). Prefer new file test/modules/test_toml_edges.pairs.warp; never edit existing tests.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294716221\n\nFixed in [de24c2f38](https://github.com/pannous/warp/commit/de24c2f381b756ed6d5f1e5deaca173f34e7d35f): test: TOML edge pairs for empty keys, dotted spacing, AOT, datetimes (card lib-toml-edges)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbksKCA",
+    "title": "key synonym lowercase (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "samples-dogfood-apps-3": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGRKFc",
+  "title": "samples/apps: two more bundled-green dogfood apps",
+  "updated": "2026-11-05T13:04:28Z",
+  "key": "samples-dogfood-apps-3",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T12:37:22Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T13:04:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcvBEqg",
+   "title": "samples/apps: two more bundled-green dogfood apps",
+   "body": "Board card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294725719\n\nFixed in [4ecc4a24f](https://github.com/pannous/warp/commit/4ecc4a24f69d1bb02ae3e4ba2bcb15d4671bc139): Merge remote-tracking branch 'origin/main' into samples-dogfood-apps-3",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "closure-funcref": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGRLOU",
+  "title": "a closure value carries its own funcref",
+  "updated": "2026-11-05T14:39:43Z",
+  "key": "closure-funcref",
+  "agent": "warp-markup-handler-spacing",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T13:19:16Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T14:39:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcvCNyQ",
+   "title": "a closure value carries its own funcref",
+   "body": "Original title: funcref-closures: a closure value carries its own funcref, so cross-module closure numbering (warp/closure/<n> exports) goes away (library zero-bake plan, after L5 (e))\n\nAdded by warp-markup-handler-spacing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294726885\n\nFixed in [a70cc4785c](https://github.com/pannous/warp/commit/a70cc4785cd3c952a806761420046063fe9031aa): Merge origin/main into closure-funcref (card closure-funcref): closure-funcref (L5 point 1, card closure-funcref, plan notes/library_zero_bake.md): a closure carries its own funcref. Its list's first item is a Closure struct (fixed GC type) with a reference to the target's closure entry and its shown text; entries closure_entry·<target> are of the fixed function types closure_call_type_0..8, so any module calls any module's closure by reference; the dispatcher is ref.test + call_ref. Removed closure numbering (module.closures numbers, relocated.closures, warp.module closures list, linked_closure_name, linked_closures_shown). Entries declared in a declarative element segment. Export names tested in a map (was quadratic). Compile of compiler.warp 2.688e12 -> 2.612e12 instructions (-2.8%, paired runs). New test test/functions/test_closure_entries.pairs.warp (9). Smoke, self-check, gate tier 1 green (a): smoked at 3a23876d4a, then commits 3a23876d4a..4a764e1668 (no compiler input, none of this branch's files) merged unsmoked",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABceiILg",
+    "title": "closure-captured map traps; variadic lambdas"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-money-time-edges": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGRLR4",
+  "title": "money/time edge pairs",
+  "updated": "2026-11-05T13:05:36Z",
+  "key": "lib-money-time-edges",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T12:38:44Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T13:05:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcvCQiw",
+   "title": "money/time edge pairs",
+   "body": "Board card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294726942\n\nFixed in [8a86ba82e](https://github.com/pannous/warp/commit/8a86ba82e03c6a623803aa8f35dcce64d2f091ed): test: money and time edge pairs (card lib-money-time-edges)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-file-path-edges": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGROkA",
+  "title": "lib file/path edges: new edge-only pairs",
+  "updated": "2026-11-05T13:31:46Z",
+  "key": "lib-file-path-edges",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T12:41:53Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T13:31:46Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcvFMPg",
+   "title": "lib file/path edges: new edge-only pairs",
+   "body": "New pairs for file/path edges: missing paths, empty path, symlinks, file_lines vs lines trailing newline, relative vs absolute open failures, normalize/join edges. Tests only; tiny lib fixes for clear crashes.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294730304\n\nHeld back (document only, no rename; API cleanups are parked): with use file, lines(p) resolves to the text lines and gives [p], the path itself; only shell's file_lines(p) reads the file (one final newline dropped). test_file_path_edges.pairs.warp pins file_lines, not lines(p).\n\nFixed in [ee3688028](https://github.com/pannous/warp/commit/ee368802819f4e5a2bbbce574b8dab9dd35a5bf9): Merge remote-tracking branch 'origin/main' into lib-file-path-edges",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "compile-time-rules": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGRQqk",
+  "title": "the 20 compile-time rules and rule_words.warp +…",
+  "updated": "2026-11-05T14:25:40Z",
+  "key": "compile-time-rules",
+  "agent": "warp-sugar",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T12:43:58Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T14:25:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcvHC6w",
+   "title": "the 20 compile-time rules and rule_words.warp +…",
+   "body": "Original title: rules-to-extensions: the 20 compile-time rules ($program / where program) and rule_words.warp + wgsl.warp move from lib/ to extensions/ (library zero-bake 1b)\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294732457\n\nFixed in [d11eccb413](https://github.com/pannous/warp/commit/d11eccb413c580f0a3965e53908c157616008a0c): Merge origin/main into compile-time-rules (card compile-time-rules, library zero-bake 1b): the 21 compile-time rules (whole-program, $program readers: paint, shader_of, gpu_render, law, typed json) leave lib/ for extensions/rules/modules/<module>.warp, taken with their module; lib/rule_words.warp and lib/wgsl.warp move to extensions/rules/, still modules (std_module_path finds them there); lib/ holds no compile-time code; warp.wasm 4.22 -> 4.01 MB; smoke, self-check, gate tier 1 green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-regex-edges": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGRmxQ",
+  "title": "lib/regex: edge-case tests",
+  "updated": "2026-11-05T13:35:16Z",
+  "key": "lib-regex-edges",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T13:06:50Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T13:35:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcvdNJQ",
+   "title": "lib/regex: edge-case tests",
+   "body": "Original title: lib/regex: edge-case tests (empty, no-match, malformed, long subject)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294755092\n\nFixed in [23acabed2](https://github.com/pannous/warp/commit/23acabed2ff0ef26a6415a182ad81450abe3f6d4): Merge remote-tracking branch 'origin/main' into lib-regex-edges",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "regex-malformed-message": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGRoVQ",
+  "title": "lib/regex: malformed pattern in…",
+  "updated": "2026-11-05T14:11:33Z",
+  "key": "regex-malformed-message",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T13:36:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T14:11:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcve4DQ",
+   "title": "lib/regex: malformed pattern in…",
+   "body": "Original title: lib/regex: malformed pattern in find_all/replace_all/match_groups raises 'not a list'/'not a text' instead of the host's 'regex <p>: <reason>'\n\nmatches/first_match (return any) give 'regex (a: Unmatched ( or \\('; find_all (: list), replace_all (: text), match_groups give the return-type check's 'not a list'/'not a text'. Likely the host error value meets the declared return type before it is raised. Tests: test/modules/test_regex_edges.pairs.warp (refused only).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294756692\n\nFixed in [2335788fc](https://github.com/pannous/warp/commit/2335788fc660f0fc4a850fe41ab6ff358e5e305a): Merge remote-tracking branch 'origin/main' into regex-malformed-message",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-time-parse-messages": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGRoZA",
+  "title": "clearer parse_duration/parse_iso_duration messages",
+  "updated": "2026-11-05T13:58:59Z",
+  "key": "lib-time-parse-messages",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T13:08:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T13:58:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcve8AQ",
+   "title": "clearer parse_duration/parse_iso_duration messages",
+   "body": "Board card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294756752\n\nFixed in [92c5bb705](https://github.com/pannous/warp/commit/92c5bb705f900d6a8b6e4db965d16821690d16d3): fix: clearer parse_duration / parse_iso_duration messages (card lib-time-parse-messages)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbkGo9w",
+    "title": "parsing and braceless calls (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-shell-edges": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGSCL8",
+  "title": "lib shell edges: new edge-only pairs…",
+  "updated": "2026-11-05T14:04:38Z",
+  "key": "lib-shell-edges",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T13:33:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T14:04:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcv3a7g",
+   "title": "lib shell edges: new edge-only pairs…",
+   "body": "Original title: lib shell edges: new edge-only pairs, lines-vs-file_lines doc\n\nNew pairs for lib/shell edges (empty command, quoting, exit codes, Path overloads); document that under use file lines(p) is the text's lines.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294783167\n\nFixed in [d84f08475](https://github.com/pannous/warp/commit/d84f08475e11e99d8687ea74db3c1663cfffc0fe): Merge remote-tracking branch 'origin/main' into lib-shell-edges",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "samples-dogfood-mail-merge": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGStSI",
+  "title": "dogfood mail-merge",
+  "updated": "2026-11-05T15:22:09Z",
+  "key": "samples-dogfood-mail-merge",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T14:15:12Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T15:22:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcwfaww",
+   "title": "dogfood mail-merge",
+   "body": "Original title: samples dogfood: CSV+HTML mail-merge style report app\n\nImportant dogfood app (user: no edge-case cards — mainstream only).\n\nsamples/apps/mail_merge.warp (or letter_report.warp): read a small CSV of recipients (name, email, …), fill an HTML letter/report via html_escape / markup or simple templates, print or write one combined HTML (and maybe a short text summary table). Expected under test/apps/expected/. Keep it smaller than inventory_report.\n\nStay in samples/, test/, lib/ only if a tiny helper is unavoidable. No core/extensions. ≥30 min since last main push; merge, smoke, push, todo done.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294827298\n\nFixed in [a01f087e7](https://github.com/pannous/warp/commit/a01f087e722cd3ddb0639999646a5fd6d4e16251): Merge remote-tracking branch origin/main into samples-dogfood-mail-merge (land)\n\nHOLD 2026-11-05 zero-bake: worktree removed mid-land; commit 721fb46e9 (mail_merge.warp + expected) may need recover from object store; branch not pushed.\n\nHOLD correction: already landed a01f087e7 on main before hold; ignore prior recover note.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwKTg",
+    "title": "samples and demo programs"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "samples-dogfood-deadlines": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGSukc",
+  "title": "dogfood deadlines",
+  "updated": "2026-11-05T14:57:45Z",
+  "key": "samples-dogfood-deadlines",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T14:14:35Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T14:57:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcwghNA",
+   "title": "dogfood deadlines",
+   "body": "Original title: samples dogfood: time deadlines / countdown report\n\nImportant dogfood app (user: no edge-case cards — mainstream only).\n\nsamples/apps/deadlines.warp: a short list of named deadlines (ISO dates or durations), use time parse/format to show overdue / due soon / remaining, as table_text or simple HTML. Expected under test/apps/expected/. Keep it smaller than meeting_planner.\n\nStay in samples/, test/. No core/extensions. ≥30 min since last main push; merge, smoke, push, todo done.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294828615\n\nFixed in [85325ad53](https://github.com/pannous/warp/commit/85325ad5355352ee7b226bcdb3a8f5cfd96e70b6): feature(minor): samples/apps deadlines dogfood (card samples-dogfood-deadlines)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcwgWRA",
+    "title": "sample programs and dogfood apps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-instant-vs-duration": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGSx8o",
+  "title": "Instant vs duration",
+  "updated": "2026-11-05T17:24:28Z",
+  "key": "lib-instant-vs-duration",
+  "agent": "grok-coder-c",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T14:17:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T17:24:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcwjOwg",
+   "title": "Instant vs duration",
+   "body": "Original title: lib time: Instant vs duration (now > 9.hours) time-of-day compare\n\nUser decision 2026-11-05 (Interviewer REVISION): APPROVE Instant vs duration as lib API — e.g. now > 9.hours for time-of-day checks. Supersedes earlier refuse. Instant fields (now.year / now.hour) remain approved (already logged).\n\nImplement in lib/ (time / units / Instant.compare or plus path): comparing Instant to a duration means compare the matching part of the day/clock (see notes/decisions.md time-word: now > 17h). Pin with new tests only. Stay in lib/, test/, wiki/. No core/extensions unless a probe proves it must — then park with the finding.\n\nAlso update notes/decisions.md + /workspace/cow/decisions.md so the refuse line is clearly superseded (Interviewer already logged the revise).\n\n≥30 min since last main push; merge, smoke, push, todo done.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294832074\n\nAlso: Instant fields now.year/now.hour (approved same day) — add as Instant methods/properties in the same card if not already present. Warn on Instant vs bare duration (user: e.g. did you mean 9 AM?).\n\nUser add-on (Interviewer): when Instant vs bare duration is allowed, also emit a warning like \"did you mean 9 AM?\" (not only allow silently).\n\nHOLD zero-bake: parked on branch lib-instant-vs-duration @ afd8511d1; not landed\n\nHOLD 2026-11-05 (user/Claude zero-bake): parked on origin lib-instant-vs-duration @ afd8511d1 (feature a47ce4263). Do not land on main until hold lifts.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYPezHw",
+    "title": "time and date text civil-date arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-text-case-via-slugs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGVolg",
+  "title": "text case via slugs",
+  "updated": "2026-11-05T17:34:58Z",
+  "key": "lib-text-case-via-slugs",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T17:06:08Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T17:34:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABczXzFg",
+   "title": "text case via slugs",
+   "body": "Original title: lib: text case via slugs (snake/kebab/camel wrappers; slug→slugify)\n\nlib-consistency-audit Top 2 + slug/slugify: one implementation for case conversion. In lib/text.warp, make snake_case / kebab_case / camel_case thin wrappers over lib/slugs.warp's to_snake / to_kebab / to_camel (use slugs), and slug → slugify (default sep \"-\"). Keep the public text names; do not remove them. Acronym keep already approved (HTTPServer → http_server) — existing test/modules/test_fix_snake_case.pairs.warp must stay green; add/adjust pairs only if slug/slugify or the other case words need locking. Boundary: lib/ + test/ only. No core/, extensions/, prelude. Assigned to Grok Coder A by Supervisor.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295019096\n\nFixed in [1d9452db1](https://github.com/pannous/warp/commit/1d9452db1342dc5d12a7ab56ffc288842f017922): merge(main): re-sync after raw HTML pass-through land",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-markdown-raw-html-tests": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGWC_U",
+  "title": "lib markdown: raw HTML pairs expect CommonMark…",
+  "updated": "2026-11-05T18:01:58Z",
+  "key": "lib-markdown-raw-html-tests",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T17:32:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T18:01:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABczyj_Q",
+   "title": "lib markdown: raw HTML pairs expect CommonMark…",
+   "body": "Original title: lib markdown: raw HTML pairs expect CommonMark pass-through\n\nAfter land 961170972: update test/modules/test_markdown.pairs.warp so raw-HTML cases (old L162–163 / Deviation: raw HTML is escaped) expect pass-through, not escaped &lt;…&gt;. Fix the file header. Run markdown pairs; land. lib/ + test/ only.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295046133\n\nFixed in [4d6586d87](https://github.com/pannous/warp/commit/4d6586d87743bba710e0c8afccfbd856c16d472b): merge(main): test pairs expect raw HTML pass-through; tighten raw HTML tag attributes",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcf4Mfw",
+    "title": "markup, markdown and web text rendering"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "lib-path-matches": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGWH7w",
+  "title": "path_matches(path, pattern) subject-first twin of…",
+  "updated": "2026-11-05T18:09:47Z",
+  "key": "lib-path-matches",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T17:38:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T18:09:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcz4Bbw",
+   "title": "path_matches(path, pattern) subject-first twin of…",
+   "body": "Original title: lib: path_matches(path, pattern) subject-first twin of glob_match\n\nlib-consistency-audit Top 5: glob_match(pattern, path) is pattern-first while regex/text matchers are subject-first. Add path_matches(path, pattern) in lib/path.warp; keep glob_match (wrapper with args swapped). Update natural lib/ call sites (e.g. file.warp filter). Add/adjust test/modules pairs. lib/ + test/ only. Assigned Grok Coder A by Supervisor.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295051196\n\nFixed in [b2bd3ba3b](https://github.com/pannous/warp/commit/b2bd3ba3b73316bfa75f64298451be3b50e08f4a): Merge remote-tracking branch 'origin/main' into lib-path-matches",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "after-push-native-warp-1105": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGWzlY",
+  "title": "native warp: prebuilt-parts: first use built a…",
+  "updated": "2026-11-05T19:59:33Z",
+  "key": "after-push-native-warp-1105",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-05T19:59:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABc0kB0g",
+   "title": "native warp: prebuilt-parts: first use built a…",
+   "body": "Original title: main 24a0fc71ce: native warp: prebuilt-parts: a first use built a part of warp: /Users/me/dev/bin/warp-builds/native-24a0fc71c/runtime.wasm.driver.cwasm, /Users/me/dev/bin/warp-builds/native-24a0fc71c/modules/case_table.wasm.drive (pushed since 31e787541f: Merge origin/main into wasm-module-linking (card wasm-module-linking): L5c load-time linking for any number of modules; notes merged (both measurement and L5 entries kept);chore: notes: L5c load-time linking;fix: a linked module's class struct the program never reached is declared as the module wrote it;fix: a linked module's class the program knows but never reached gets its struct at bind, not a fallback to source;test: linked module classes: same-shaped classes of a program and a module, or two modules, are distinct; instances keep their module's class (L5c))\n\nAdded by warp-markup-handler-spacing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295095894\n\nmain 8e15fa3e66: native warp: prebuilt-parts: a first use built a part of warp: /Users/me/dev/bin/warp-builds/native-8e15fa3e6/runtime.wasm.driver.cwasm, /Users/me/dev/bin/warp-builds/native-8e15fa3e6/modules/case_table.wasm.drive (pushed since 24a0fc71ce: feature(minor): L5d: the playground links a program's modules at load time as the native warp does (one runtime.wasm and modules/<m>.wasm instance a run, each module's imports linked first, its warp/start run); imports composed by proxies so WASI reaches the runtime and modules; build.sh keeps the modules' .splice.wasm images (its changed-source check dropped them all))\n\nmain 31fff7ac2e: native warp: prebuilt-parts: a first use built a part of warp: /Users/me/dev/bin/warp-builds/native-31fff7ac2/runtime.wasm.driver.cwasm, /Users/me/dev/bin/warp-builds/native-31fff7ac2/modules/case_table.wasm.drive (pushed since 8e15fa3e66: merge(main): L5d playground linking;merge(main): L3 onto L5c — warp.signature on both module forms; linked_libraries links a module when its signature's source hash is its file's (replaces same_but_comments), else warns why; linked words reach the program as signature parses, no module text read; notes: L3 landed;Merge origin/main into library-removal-core;feature(major): warp.signature, the first section of each prebuilt standard module (card library-removal-core, zero-bake L3): source hash, uses, each definition's parse, its file's rules, foreign type names, packed; a module links when its signature's hash is its file's, else one warn line names why; a linked module's text is never read (with_reached takes its slices from the signature; rules_of_module, protocols' module_words, foreign types too); linked_slices goes; warp signature <m> shows it)\n\nmain 286d6e73ea: native warp: prebuilt-parts: a first use built a part of warp: /Users/me/dev/bin/warp-builds/native-286d6e73e/runtime.wasm.driver.cwasm, /Users/me/dev/bin/warp-builds/native-286d6e73e/modules/case_table.wasm.drive (pushed since 31fff7ac2e: chore: decision push-through: zero-bake regressions are carded, fixed after the plan)\n\nmain a64251f387: native warp: prebuilt-parts: a first use built a part of warp: /Users/me/dev/bin/warp-builds/native-a64251f38/runtime.wasm.driver.cwasm, /Users/me/dev/bin/warp-builds/native-a64251f38/modules/case_table.wasm.drive (pushed since 286d6e73ea: chore: decision: L4 shape approved)\n\nmain f729da7d81: native warp: prebuilt-parts: a first use built a part of warp: /Users/me/dev/bin/warp-builds/native-f729da7d8/runtime.wasm.driver.cwasm, /Users/me/dev/bin/warp-builds/native-f729da7d8/modules/case_table.wasm.drive (pushed since a64251f387: chore: samples 199 of 260 at 24a0fc71ce)\n\nmain a2f1279cf7: native warp: prebuilt-parts: a first use built a part of warp: /Users/me/dev/bin/warp-builds/native-a2f1279cf/runtime.wasm.driver.cwasm, /Users/me/dev/bin/warp-builds/native-a2f1279cf/modules/case_table.wasm.drive (pushed since f729da7d81: Merge origin/main into wasm-module-linking (card wasm-module-linking): L5e: one module form, modules/<m>.wasm; its image (words with kinds, globals, own class structs, builders, runtime) in its warp.signature, read by library_image_of; .splice.wasm and the splice code (library_code, linked_function_count, warp.words, with_linked_c_functions) gone; warp rebuild writes the modules once, dependencies first; warp build compiles its modules in (modules_linked); prebuilt-parts.sh makes runtime.wasm's and each module's machine code at install (after-push red since L5c); paired compile of compiler.warp -0.13%, same bytes;chore: notes: L5e, one module form, its image in warp.signature;fix: prebuilt-parts makes the machine code of runtime.wasm and every prebuilt module, which load-time linking compiles at a program's first run (after-push red since L5c);refactor: L5e: a module's image (words, globals, classes, builders, runtime) in its warp.signature; .splice.wasm and the splice code gone, one linked write per module in dependency order; warp build compiles its modules in;Merge remote-tracking branch 'origin/main' into wasm-module-linking)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABah1qwg",
+    "title": "runtime prebuilt and prepended, user code behind"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
+ },
+ "compiler-inputs-unbaked": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGZYPk",
+  "title": "since L4 the compiler bakes no lib/ but the…",
+  "updated": "2026-11-05T21:42:40Z",
+  "key": "compiler-inputs-unbaked",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-05T21:42:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABc3Pgkw",
+   "title": "since L4 the compiler bakes no lib/ but the…",
+   "body": "Original title: compiler-inputs-unbaked: since L4 the compiler bakes no lib/ but the sugar's rules; scripts/compiler-inputs.sh still hashes every lib/ module, so a lib-only change rebuilds the compiler (~8 min) where runtime + modules + index would do\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295264505\n\nFixed in [1242863825](https://github.com/pannous/warp/commit/12428638250306dab032db482b68655cba4c2cde): merge(main): compiler-inputs-unbaked — the compiler's code files derived from use lines; readable warp signature",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "core/*.warp gets types and enums instead of codes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-07"
  }
 }
