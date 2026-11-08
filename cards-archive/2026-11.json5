@@ -38492,5 +38492,1643 @@
    "type": "Issue"
   },
   "left_board": "2026-11-08"
+ },
+ "apply-lowering": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCnIyI",
+  "title": "apply lowering passes per statement, not one…",
+  "updated": "2026-11-06T09:14:10Z",
+  "key": "apply-lowering",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:14:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZBCIBg",
+   "title": "apply lowering passes per statement, not one…",
+   "body": "Original title: idea (user): apply the lowering passes per line/statement instead of one whole-program walk per pass. Comments (warp-passes-audit): + locality: every pass runs on one statement while it is hot, and a line without any trigger word skips the whole table at once; + incremental: a statement's lowered form could be cached by its text plus the program facts it reads, so an edit re-lowers one line (playground, warp watch); + parallel per statement. - many passes read whole-program facts (bindings, declared classes, arity overloads, definitions in other lines), and some move or insert statements (imports, hoisting, enum and class expansion), so it needs two phases: facts once, then every local pass per top-level statement; - a statement can span many lines (functions, blocks), so 'line' means top-level statement; - pass order constraints still hold inside the statement. Same lesson as the keyword table (card arrow-result-entry): only purely local rewrites fit, and the trigger/scope rules must not grow special cases. Measure first: WARP_PHASE_TIMES on a large program shows how much the source passes cost at all\n\nAdded by warp-passes-audit with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279388962\n\nClosed as obsolete: idea card; arrow-result-entry was measured and parked (passes cost ~0.1%), per-statement lowering buys no speed; park until a playground incremental need arises (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI2tTg",
+    "title": "major code cleanup and simplification. (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "extrema-plain-fold": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCncNc",
+  "title": "min/max as plain folds over the order with the…",
+  "updated": "2026-11-06T08:43:02Z",
+  "key": "extrema-plain-fold",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-22T06:14:59Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:43:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZBVG3w",
+   "title": "min/max as plain folds over the order with the…",
+   "body": "Original title: min/max as plain folds over the order with the one empty-fold error, replacing min_max.warp's copy of the Rust lowering (notes/rust_hacks.md row 7; see lib/extrema.warp, emitter-refuses-reduce)\n\nAdded by warp-rust-hacks with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279408855\n\nReleased 2026-10-22 by warp-folds: done: nothing (sum-plain-fold landed first, 8adb3adfb0). Plan: prelude min2(a, b) := if a < b then a else b, max2 alike; min(xs)/max(xs) as reduce over that order, a variadic min(a, b, c) the reduce of its arguments; an empty list is the one reduce-of-empty error (no identity in operator_laws); lambdas.warp already lowers fold/reduce with any function or operator and fuses a mapped list (each_of); then delete lib/compiler/min_max.warp and its pass entry in passes.warp. Watch out: in the Rust lane a lambda as an if-then-else branch miscompiles (rust-lane-lambda-2), and so do same-named functions across lib/compiler files (rust-lane-function-2); check with self-check.sh (the self build) before ready. Rust: banners only, at min_max.rs EXTREMA/EMPTY_LIST_ERRORS and broadcasting.rs EXTREMUM_WORDS. left: all; branch: none\n\nCorrection: lambdas.warp iteration_extras has fold but not reduce; add reduce there (seed with the first item, loop over the rest) as part of this card.\n\nDone already: lib/compiler/min_max.warp is gone; min/max are rewrite rules in extensions/sugar/extremes.warp (pairwise compare, list fold, empty_extremum error) plus lib/extrema.warp (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI2tTg",
+    "title": "major code cleanup and simplification. (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "events-declared-by-types": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCnd68",
+  "title": "events declared by the types that raise them",
+  "updated": "2026-11-06T11:12:00Z",
+  "key": "events-declared-by-types",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T11:11:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZBWd4Q",
+   "title": "events declared by the types that raise them",
+   "body": "Original title: events declared by the types that raise them (element: click key input submit change focus blur; system: interrupt exit), one listener-word list (notes/rust_hacks.md row 15)\n\nAdded by warp-rust-hacks with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279410607\n\nTriage 2026-11-06: no core change needed: listener words list (notes/rust_hacks.md row 15): events declared on element/system types in lib/markup.warp, lib/signals.warp, extensions/event_phrases.warp\n\nClosed as obsolete: the hand-listed event tables existed only in Rust (rust_hacks row 15); warp events are open names (sprint-spec)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlvQ_g",
+    "title": "Effect handlers (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "ffi-kinds-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCnmGo",
+  "title": "analyzer.warp no kind header-declared C functions",
+  "updated": "2026-11-06T08:43:30Z",
+  "key": "ffi-kinds-warp",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:43:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZBfAuA",
+   "title": "analyzer.warp no kind header-declared C functions",
+   "body": "Original title: FFI result kinds in warp: analyzer.warp knows no kind for calls of header-declared C functions (raylib InitWindow…, libc strlen/atoi/atof/strcmp), which call_kinds listed by hand; read them from the foreign declarations as Rust reads headers (notes/rust_hacks.md row 1)\n\nAdded by warp-signatures with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279418986\n\nClosed as obsolete: Rust-era (call_kinds by hand, Rust header reading); C calls now take their kinds from foreign lines in extensions/c_imports/imports.warp:56 (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "evaluator-so": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCoPC0",
+  "title": "a warp evaluator so the wasmtime REPL runs lines",
+  "updated": "2026-11-06T08:42:35Z",
+  "key": "evaluator-so",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:42:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZCHLUA",
+   "title": "a warp evaluator so the wasmtime REPL runs lines",
+   "body": "Original title: repl-evaluator: a warp evaluator so the wasmtime REPL runs lines; first check whether the compiler's compile-time evaluation (kept runtime words, constant folding) can be that evaluator rather than a new one\n\nAdded by warp-wasi-runtime with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279460909\n\nDone already: lib/repl.warp:114 evaluated(source) compiles with compile_wasm and runs with run_wasm (card pure-repl) (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwS6w",
+    "title": "agent tooling, gate and CLI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "warnings-compiler": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCoQHs",
+  "title": "warnings compiler.warp says ignore `// got it`…",
+  "updated": "2026-11-06T09:12:28Z",
+  "key": "warnings-compiler",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:12:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZCIMPg",
+   "title": "warnings compiler.warp says ignore `// got it`…",
+   "body": "Original title: warp pure / warp self: the warnings compiler.warp says ignore `// got it` (topic@expression) and `use strict` / --strict, which Rust's report honours (src/errors/diagnostic report, is_silenced)\n\nAdded by warp-pure-errors with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279462011\n\nDone already: core/analysis/diagnostics.warp:4 reads 'TAB topic@expression' that got it silences; strict handled as mode (prelude_words.warp:645) (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX7PwLw",
+    "title": "lint hint correctness and style rules"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "sort-parser": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCpKFM",
+  "title": "sort parser.warp's keyword branches into notation",
+  "updated": "2026-11-06T09:07:45Z",
+  "key": "sort-parser",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-22T08:27:08Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:07:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZC99uQ",
+   "title": "sort parser.warp's keyword branches into notation",
+   "body": "Original title: language layers survey (user 2026-10-22): sort parser.warp's keyword branches and each lib/compiler file into core notation (parser: atoms, keys, groups, comments, operator table), kernel (forms analyzer/emitter must know: := assignment call lambda if match one loop types use) and sugar (expressible as rewrite rules into the kernel); table notes/layers.md with sizes, the proposed kernel list for the user to decide, and the order to move sugar into lib/sugar/*.warp rewrite modules\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279521363\n\nReleased 2026-10-23 by warp-layers: agent gone (warp-layers); branch: none\n\nDone already: notes/layers.md exists; continued by decisions core-is-self and parser-cleanup (2026-11-03, notes/parser_cleanup.md) (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI2tTg",
+    "title": "major code cleanup and simplification. (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "alias-network": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCpOxY",
+  "title": "alias network for class methods",
+  "updated": "2026-11-06T12:41:19Z",
+  "key": "alias-network",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T12:41:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZDCZbA",
+   "title": "alias network for class methods",
+   "body": "Original title: alias network for class methods (user 2026-10-22, verbatim: 'Ideally, but a bit more complicated would be a network of mutual lookup relations: if a class provides plus but not add then + falls back to plus if a class provides add but not plus a.plus(b) should fall back to add.'): method lookup on a class walks the alias line of lib/aliases.warp (operator ≈ symbol ≈ canonical <= secondaries) in every direction and takes the one the class defines; ambiguity (two defined) is the canonical one, with a note\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279526166\n\nTriage 2026-11-06: no core change needed: no method lookup over lib/aliases.warp's alias line; a fallback rule in extensions/class_methods/methods.warp (method dispatch) plus lib/aliases.warp\n\nFixed in [0378821dd1](https://github.com/pannous/warp/commit/0378821dd1428a86a93e1aa4b858866e2ddc8204): fix(alias-network): a class's method answers the other word spellings of its alias entry (extensions/class_methods/methods.warp aliases_derived (add<->plus, equals->equal; count entry left out, it is networked already) + test/types/test_alias_network.pairs.warp (5 pass); compiler rebuilt in the cloud from seed-2026-11-06-42a5d1be (warp.wasm.new; stage two reads the Mac-only baked (cloud-05))",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "under-plain": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCpsyc",
+  "title": "under plain wasmtime compiler-self.wasm keeps…",
+  "updated": "2026-11-06T09:21:45Z",
+  "key": "under-plain",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:21:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZDcYFQ",
+   "title": "under plain wasmtime compiler-self.wasm keeps…",
+   "body": "Original title: wasi-module-cache: under plain wasmtime compiler-self.wasm keeps nothing (kept/keep are host words answered with defaults), so every run lowers runtime.warp cold; a WASI file cache in warp (keep writes the lowered runtime words, kept reads them back) would make it warm, needs a lossless node text and reader (option B, supervisor 2026-10-22)\n\nAdded by warp-wasi-runtime with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279556903\n\nClosed as obsolete: kept/keep runtime cache is gone (no kept_of/keep_of in core or lib); zero-bake links the runtime as modules instead of lowering runtime.warp per run (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "emitter-refuses-typed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCtqPo",
+  "title": "emitter.warp refuses typed global `global…",
+  "updated": "2026-11-06T08:41:35Z",
+  "key": "emitter-refuses-typed",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:41:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZHTunQ",
+   "title": "emitter.warp refuses typed global `global…",
+   "body": "Original title: emitter.warp refuses a typed global declaration `global kept_sugar: list = []` (self build: outside the core: the declaration global `… = …`), so lib/ globals stay untyped against decision beautiful-types\n\nAdded by warp-layers with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279816442\n\nDone already: typed globals compile: lib/draw.warp:7 global canvas_width: int = view_width; core/emitter/emitter.warp:928 (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "fix-in-lib": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCvuJ8",
+  "title": "warp fix as library command, independent of…",
+  "updated": "2026-11-06T08:43:58Z",
+  "key": "fix-in-lib",
+  "agent": "grok-warp-code-2",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-22T15:26:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-06T08:43:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZJHzLw",
+   "title": "warp fix as library command, independent of…",
+   "body": "Original title: warp fix as a library command (lib/*.warp), independent of compiler and parser; applies hint replacements\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279951519\n\nUser 2026-10-22: turn the warp fix / beautify rewrites into a library command written in warp, independent of the compiler and parser. No Rust changes (freeze). Today they are Rust: src/formatting/rules.rs (layout table), src/formatting/synonyms.rs (MEANT_REWRITES + note_alias 'I meant' fixes, applied only if the program lowers the same). The one coupling: hints emitted when specific syntax is met carry a replacement suggestion, and warp fix applies those replacements. First example: the typed-array index form float[2] gets a hint suggesting '2 floats', and warp fix rewrites it. Needs 'ys = 2 floats' to work first (lib rule like rewrite $n floats => float[$n]; today only 'ys : 2 floats' works). Must not touch xs[2] indexing or text[2]. Related: alias-mechanism (#1527, lib/aliases.warp, read by the formatter too), warp-fix (#1445, done, 54d97a9c5), lib/compiler/warnings.data + hints.data (pure-lane diagnostics), sugar pass filled_lists (Warp Code 2).\n\ncloud test green: test_format_cli test_piped_answers test_format_files_only test_beautify_synonyms test_slash_comment_needs_space test_optional_result_warning at 4a55f8a1, 25, failed: 0 (0 environmental, 0 known), ignored: 0; build 178 s, tests 30 s, total 232 s\n\nStatus 2026-10-22 19:05 (grok-warp-code-2), branch fix-in-lib tip 63736b7dd2, paused for a higher-priority card. Works: lib/fix/{scan,layout,rewrites,fix,command}.warp. fixed(code) applies hints (float[2]/int[2] declared or assigned -> 2 floats/ints, C++ auto -> var, glued // and div -> /!), then the layout rules (# comments, trailing whitespace, blank lines, spaces, after , ; :, around operators, final newline). command.warp is the whole CLI (files, golf and non-warp skips, diff, apply? y/n, check, yes, inline code). Entry: warp-rust run lib/fix/command.warp -- <fix|beautify> [check|yes] <file|folder|code>... Rust: src/cli/formatting.rs +15 -1 routes fix and beautify to command.warp. lib/prelude.warp: rewrite $n floats/ints => float[$n]/int[$n]. Results: probes/fix/fixed.warp 30/30 in the Rust lane and in warp pure; probes/fix/cli.sh ok against the command.warp entry; self-check ok; cloud 25/25 green on 4a55f8a1 (the earlier text-only bridge), not yet run on the 63736b7d routing. Samples sweep: 118 files, 9 changed, 8 same output, and 1 that differs only because the installed binary lacks the new prelude rule. Next: cloud run on 63736b7d (test_format_cli test_piped_answers test_format_files_only test_beautify_synonyms test_slash_comment_needs_space test_optional_result_warning), then todo ready without --express, or drop the Rust patch if packaging/bin/warp routes fix/beautify. Missing: indentation, ternary spacing, o-b minus spacing, optional result T?, most note_alias synonyms, soft hints listing, meaning check. Pure lane: ys = 2 floats refuses ('the length of a int'). Rust-lane bug: f(p: P): P? misreads p (Hint? left unwritten).\n\nRust patch dropped (b161aa32a9); routing via launcher packaging/bin/warp -> lib/fix/command.warp. Still needs: port the remaining rules (indentation, ternary/minus/slash spacing, T?, word swaps, soft hints).\n\nDone already: lib/fix/ (fix.warp, rewrites.warp, layout.warp, command.warp): warp fix/beautify in warp, text-only; float[2] -> 2 floats hint at lib/fix/rewrites.warp:9,81 (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYNmVQ",
+    "title": "warp format and lint"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "linear-hint-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCwFC8",
+  "title": "prefer xs = float[n] over linear",
+  "updated": "2026-11-06T08:51:19Z",
+  "key": "linear-hint-warp",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-30T21:37:04Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:51:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZJY6IQ",
+   "title": "prefer xs = float[n] over linear",
+   "body": "Original title: linear-hint-warp: the 'prefer xs = float[n] over linear' hint for sum(xs .* ys), written in warp analysis (lib/compiler), since sum became a prelude fold\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279974959\n\nFrom after-sum (grok-warp-code-2): lists::test_linear_hint::linear_arrays_of_dot_are_hinted_too fails on 'linear xs = float[3]; linear ys = float[3]; sum(xs .* ys)'. Root cause (Rust, frozen): src/lowering/collections/shared_arrays.rs only_linear_uses counts every symbol named xs in the whole program; prelude reach brings in sum(xs) := fold(xs, 0, +), whose parameter xs counts as a non-linear use, so xs is not 'picked' and the hint is skipped. Same for any program function with a parameter named like the array: 'linear xs = float[3]; linear ys = float[3]; g(xs) := xs; dot(xs, ys)' loses the hint, 'g(v) := v' keeps it. Fix: the warp-written analysis scopes names (a parameter is not the array). No Rust fix (frozen).\n\nneeds core: core parsing and analysis must recognize linear declarations and inspect scoped uses to emit the requested hint; current compiler rejects linear as an unknown name before library code runs.\n\nReleased 2026-10-30 by codex: done: reproduced unknown linear name; left: compiler recognition and scoped hint analysis; branch: linear-hint-warp\n\nClosed as obsolete: Rust-era test (lists::test_linear_hint, frozen Rust); no linear-hint analysis in warp core, the hint is not part of the self-hosted compiler (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "llm-pure": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCwhsk",
+  "title": "run generated programs through the pure pipeline",
+  "updated": "2026-11-06T09:17:42Z",
+  "key": "llm-pure",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:17:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZJvfJg",
+   "title": "run generated programs through the pure pipeline",
+   "body": "Original title: llm.py: run generated programs through the pure pipeline once coverage allows\n\nscripts/llm/llm.py sets WARP_PIPELINE=rust for its warp run call (warp-launcher branch). Drop that once enough tests pass through pure (4695/10701 on 2026-10-22).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280004297\n\nClosed as obsolete: Rust era: scripts/llm/llm.py:185 sets WARP_PIPELINE=rust, which no longer exists (only the self-hosted compiler); dropping the variable is a one-line scripts/ change (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZJHZOQ",
+    "title": "warp launcher: `warp f.warp` runs through…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "sugar-of-lookups": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCwtsI",
+  "title": "sugar: of_lookups into lib/sugar/<topic>.warp",
+  "updated": "2026-11-06T09:21:16Z",
+  "key": "sugar-of-lookups",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-22T16:10:25Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:21:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZJ43IA",
+   "title": "sugar: of_lookups into lib/sugar/<topic>.warp",
+   "body": "Board card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280016578\n\nNot rule-ready (warp-layers, 2026-10-22 18:25): of_lookups is a Rust-driven twin stage; stays a pass. Replaced by sugar-coalesce for grok-warp-code.\n\nParked (supervisor 2026-10-22): of_lookups is not rule-ready, a twin stage the Rust compiler drives (warp-layers, notes/compiler_rewrite.md). Warp Code stays on sugar-coalesce.\n\nReleased 2026-10-22 by grok-warp-code: done: nothing; left: waits until Rust no longer drives the of_lookups twin; branch: none\n\nAbandoned attempt (local branch of-lookups-attempt a16ccf56a1, deleted 2026-10-23): of_lookups as a keyword-rewrite entry; the bottom-up walk rewrites the parser's inner pair (name of) q before its phrase, so `x = name of q with a` gave (q.name with) a.\n\nDone already: extensions/of_lookups.warp: one rule a of b is b.a (extension, not a core pass) (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "format-unit-lines": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCw8ww",
+  "title": "warp format respaces a program's own unit lines…",
+  "updated": "2026-11-06T09:16:13Z",
+  "key": "format-unit-lines",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:16:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZKEPSQ",
+   "title": "warp format respaces a program's own unit lines…",
+   "body": "Original title: format-unit-lines: warp format respaces a program's own unit lines outside a data block (prefix T := 10^12 → 10 ^ 12, unit x := m/s), which src/numbers/units/definitions.rs's text reader then can't read; the warp-written units reader should read the parsed tree instead\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280032012\n\nClosed as obsolete: the reader that broke was Rust src/numbers/units/definitions.rs; units are lib/units.warp now (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "pure-c-imports": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCzfdM",
+  "title": "pure emitter: wasm imports for from c declarations",
+  "updated": "2026-11-06T08:59:58Z",
+  "key": "pure-c-imports",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-23T01:09:55Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:59:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZMZdzA",
+   "title": "pure emitter: wasm imports for from c declarations",
+   "body": "Original title: pure emitter: wasm imports for from c declarations + warp.c_functions section\n\nM3 of warp-host (notes/warp_host.md): the pure emitter emits wasm imports for `from c`/import-from-lib declarations, plus a warp.c_functions descriptor custom section, so warp-host can dlopen/dlsym them. Owner: Claude (lib/compiler).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280198611\n\nmilestone 1 pushed at 2caa11295: merged origin/warp-host-shell + origin/main, compiler-self builds (needed a fresh cargo build of the Rust warp: the Oct-22 binary refused environ_sizes_get). Box: tests/host/test_ffi.sh 17/17, test_host 68/68 (needs WARP_WAT2WASM), test_launcher 22/22. One soname helper version_named_sonames (4edbfe6d4 folded in, plain soname first: libz3 was taken for z).\n\nReady 2026-10-23: branch: pure-c-imports, tip: 2caa11295\nCommit [2caa112957](https://github.com/pannous/warp/commit/2caa1129570aaf267f4cfa54814cc3f01a4969cd): fix(host): a plain soname (libz.so.1) before a version-named one (libz3.so.4); test_ffi's sqlite texts longer than one letter\nCommit [73bfeceea7](https://github.com/pannous/warp/commit/73bfeceea7f743055d7c92a44d26c471e84f007e): feat(host): one soname search, version_named_sonames (4edbfe6d4's), also takes libz.so.1 and libSDL2-2.0.so.0; the crates cache's lib and native folders after WARP_LIBRARY_PATH\nCommit [5fdd65107d](https://github.com/pannous/warp/commit/5fdd65107d158c3f549105adb2db75f6eafb28d2): feat(lib): SDL2, raylib and zlib lines in lib/native, run_query for sqlite3, tests/host/test_ffi.sh\nCommit [9dad605d28](https://github.com/pannous/warp/commit/9dad605d28a1127281095fd4e17aae5d4c2e7600): feat(compiler): bool C types, libm lines found for imports from c, more libc and libm lines\nCommit [cb89229d0e](https://github.com/pannous/warp/commit/cb89229d0ed980427301f83d9cc73eb6fb02b1fb): feat(host): dashed sonames such as libSDL2-2.0.so.0 among a library's files\nCommit [48d19547ed](https://github.com/pannous/warp/commit/48d19547ed1b68cf6674fec863b4d05e7d40c767): docs(host): the shell words of warp-host, and which shell.warp words the pure pipeline still misses\nCommit [851adb972d](https://github.com/pannous/warp/commit/851adb972d6d6377d482410d4b01469f59f74c29): test(host): lib/shell.warp's words under warp-host, each in a fresh folder with its own HOME\nCommit [773fd6ee8f](https://github.com/pannous/warp/commit/773fd6ee8fe8b244c0346293b5e0c59ff48e3442): feat(lib): libc lines for pure C calls, SQLite in lib/native/sqlite3.warp with rows and execute\nCommit [6ef16755a9](https://github.com/pannous/warp/commit/6ef16755a9b3339a7ab9bf089abd404281ece5b3): feat(host): C libraries found by WARP_LIBRARY_PATH, versioned sonames and macOS frameworks; warp-rust's warp.c_calls text parameters\nCommit [2a73f24ac1](https://github.com/pannous/warp/commit/2a73f24ac1cf2c96c2ae8f434970b60db0cd221e): feat(compiler): C imports on the pure lane: foreign lines, import and use of a C library become host imports with a warp.c_functions section and text_heap\nCommit … and 15 more: git log origin/main..2caa11295\n\nReady 2026-10-23: branch: pure-c-imports, tip: 57f273b59\nCommit [57f273b594](https://github.com/pannous/warp/commit/57f273b594931a1fbe50ac2b9368be245ca2b4d9): feat(compiler): a bytes foreign type, pointer and length, and use crate \"regex@1\" with native files from the crates cache (~/.cache/warp/crates/native)\nCommit [2caa112957](https://github.com/pannous/warp/commit/2caa1129570aaf267f4cfa54814cc3f01a4969cd): fix(host): a plain soname (libz.so.1) before a version-named one (libz3.so.4); test_ffi's sqlite texts longer than one letter\nCommit [73bfeceea7](https://github.com/pannous/warp/commit/73bfeceea7f743055d7c92a44d26c471e84f007e): feat(host): one soname search, version_named_sonames (4edbfe6d4's), also takes libz.so.1 and libSDL2-2.0.so.0; the crates cache's lib and native folders after WARP_LIBRARY_PATH\nCommit [5fdd65107d](https://github.com/pannous/warp/commit/5fdd65107d158c3f549105adb2db75f6eafb28d2): feat(lib): SDL2, raylib and zlib lines in lib/native, run_query for sqlite3, tests/host/test_ffi.sh\nCommit [9dad605d28](https://github.com/pannous/warp/commit/9dad605d28a1127281095fd4e17aae5d4c2e7600): feat(compiler): bool C types, libm lines found for imports from c, more libc and libm lines\nCommit [cb89229d0e](https://github.com/pannous/warp/commit/cb89229d0ed980427301f83d9cc73eb6fb02b1fb): feat(host): dashed sonames such as libSDL2-2.0.so.0 among a library's files\nCommit [773fd6ee8f](https://github.com/pannous/warp/commit/773fd6ee8fe8b244c0346293b5e0c59ff48e3442): feat(lib): libc lines for pure C calls, SQLite in lib/native/sqlite3.warp with rows and execute\nCommit [6ef16755a9](https://github.com/pannous/warp/commit/6ef16755a9b3339a7ab9bf089abd404281ece5b3): feat(host): C libraries found by WARP_LIBRARY_PATH, versioned sonames and macOS frameworks; warp-rust's warp.c_calls text parameters\nCommit [2a73f24ac1](https://github.com/pannous/warp/commit/2a73f24ac1cf2c96c2ae8f434970b60db0cd221e): feat(compiler): C imports on the pure lane: foreign lines, import and use of a C library become host imports with a warp.c_functions section and text_heap\n\n57f273b59: bytes foreign type (ptr+length) and use crate \"x@1\" / native files + libs from ~/.cache/warp/crates (WARP_CRATES_CACHE). test_ffi.sh 21/21 on the box. Cloud lane paused, so no pure-suite run.\n\nPARTIAL pure tests on Mac (slot, queue.sh) at 57f273b59, quick-release build + warp rebuild: test_ffi 19/19 passed (2 skipped); test_launcher 22/22 passed; test_host 66/68 (2 failed: C strlen + sqlite3 via WAT, both because wabt's wat2wasm on PATH can't assemble GC 'rec' types: environmental, rerun with warp's wat2wasm pending); pure sweep 'warp test tests' running; vs main pending\n\nPARTIAL update at 57f273b59: test_host 68/68 passed with warp's own wat2wasm (WARP_WAT2WASM, branch build); the 2 earlier failures were only wabt's wat2wasm lacking GC. test_ffi 19/19 (2 skipped), test_launcher 22/22. Pure sweep 'warp test tests' and main comparison still running\n\nPARTIAL pure sweep at 57f273b59 (slot+queue.sh, 'warp test tests', quick-release build, warp rebuild): 5566 of 10732 failed in 1632 files, so 5166 pass (48%); 4624 of the failures are refusals ('outside the core'). Hosts: test_ffi 19/19 (2 skipped), test_host 68/68 (warp's wat2wasm), test_launcher 22/22. Main a7479a2c2 sweep running for comparison; main test_host 68/68, launcher 22/22\n\npure tests on Mac (slot, queue.sh, 'warp test tests', quick-release builds + warp rebuild) at 57f273b59 vs main a7479a2c2, same tests: pure sweep branch 5566 of 10732 failed (5166 pass), main 5576 failed (5156 pass). 60 fixed by branch (mostly tests/ffi: import from 'm'/'c', use m). 50 fail only on branch: 16 timeouts (load ~180 during branch run; branch 29 timeouts vs main 13) + ~23 typed def heads 'unknown name x' and as-assignments that main fixed after the branch's last merge (408d9b96f pure-def-heads), so merge main first. Likely branch-caused: floor via m returns a non-int 3/-3 (test_ffi.warp:6, test_ffi_import_group:8, test_rounding_builtins:4,6) and test_ffi.warp:206 'unknown import c::atof'; also cast-failure traps in test_minus_after_callable:4,6 and test_words_in_phrases:31 (cause unclear). Hosts: test_ffi 19/19 (2 skipped), test_host 68/68 (warp's wat2wasm; 66/68 with wabt's), test_launcher 22/22; main test_host 68/68, launcher 22/22. Lists: /Volumes/Build/pure-c-imports-test/logs/new.txt\n\nMerger note (tip 899246596, origin/main 44f47d779 merged): 'outside the core: the call strlen(…)' is what a compiler without the c_imports hook prints, usually a stale compiler-self: warp-host looks beside itself, then in lib/../data, and `warp rebuild` without WARP_LIB can read another checkout's lib. Rebuild in the merged tree with `WARP_LIB=$PWD/lib target/debug/warp rebuild` and stage that tree's compilers. Also fixed: imports whose names are all C functions leave the source (no unused c::atof import), and libm's floor stays warp's int floor (ceil/round still libm's, the pure emitter has none). Box counts on 899246596: test_ffi 21/21, test_host 68/68; on 83b929d2a: test_host_lists 2/2, test_launcher 22/22.\n\nReady 2026-10-23: branch: pure-c-imports, tip: 836b8e9a4\nCommit [8992465966](https://github.com/pannous/warp/commit/8992465966da6bdb003d45002230402f28e18e46): wip(compiler): only the words the pure emitter makes itself (floor) stay warp's over libm\nCommit [3c56f3e2ec](https://github.com/pannous/warp/commit/3c56f3e2ecc6f2b4dd6d3ae3d5283f37e0c6d2b5): wip(compiler): an import naming warp's own words stays in the source\nCommit [83b929d2a8](https://github.com/pannous/warp/commit/83b929d2a82677619bff8370b509296d53a4ed03): wip(compiler): libc/libm imports keep warp's own words (floor, abs), and resolved C imports leave the source\nCommit [57f273b594](https://github.com/pannous/warp/commit/57f273b594931a1fbe50ac2b9368be245ca2b4d9): feat(compiler): a bytes foreign type, pointer and length, and use crate \"regex@1\" with native files from the crates cache (~/.cache/warp/crates/native)\nCommit [2caa112957](https://github.com/pannous/warp/commit/2caa1129570aaf267f4cfa54814cc3f01a4969cd): fix(host): a plain soname (libz.so.1) before a version-named one (libz3.so.4); test_ffi's sqlite texts longer than one letter\nCommit [73bfeceea7](https://github.com/pannous/warp/commit/73bfeceea7f743055d7c92a44d26c471e84f007e): feat(host): one soname search, version_named_sonames (4edbfe6d4's), also takes libz.so.1 and libSDL2-2.0.so.0; the crates cache's lib and native folders after WARP_LIBRARY_PATH\nCommit [5fdd65107d](https://github.com/pannous/warp/commit/5fdd65107d158c3f549105adb2db75f6eafb28d2): feat(lib): SDL2, raylib and zlib lines in lib/native, run_query for sqlite3, tests/host/test_ffi.sh\nCommit [9dad605d28](https://github.com/pannous/warp/commit/9dad605d28a1127281095fd4e17aae5d4c2e7600): feat(compiler): bool C types, libm lines found for imports from c, more libc and libm lines\nCommit [cb89229d0e](https://github.com/pannous/warp/commit/cb89229d0ed980427301f83d9cc73eb6fb02b1fb): feat(host): dashed sonames such as libSDL2-2.0.so.0 among a library's files\nCommit [773fd6ee8f](https://github.com/pannous/warp/commit/773fd6ee8fe8b244c0346293b5e0c59ff48e3442): feat(lib): libc lines for pure C calls, SQLite in lib/native/sqlite3.warp with rows and execute\nCommit … and 2 more: git log origin/main..836b8e9a4\n\nUpdate: Ready at 836b8e9a4 (origin/main d21817966 merged; ffi.rs conflict with warp-host-aot resolved: link_c_imports takes main's described C functions plus warp-rust's lettered imports, which .cwasm runs don't carry). Box counts at 836b8e9a4 with both compilers rebuilt by WARP_LIB=$PWD/lib target/debug/warp rebuild: test_ffi 21/21, test_host 68/68, test_host_lists 2/2, test_launcher 22/22.\n\nReleased 2026-10-23 by grok-merger: grok-merger 2026-10-23 10:30: not merged. 836b8e9a4 merged with main 7b437156b (box tree, WARP_LIB=tree, fresh compiler.wasm + compiler-self.wasm, fresh host cache): cargo build/test ok, rebuild pure/self + hello ok, test_host 69/0, test_host_lists 3/0, but tests/host/test_ffi.sh 0 ok / 21 fail: every C call refused Error(\"outside the core: the call strlen(…)\") (erf, fmin, getenv, atoi, sqlite3_open…). Not a stale compiler: compiler-self.wasm contains c_functions. Owner: merge origin/main, run test_ffi, re-Ready.\n\nWorker 1, 2026-10-24: blocked, needs the Rust lane. Merging main into ffi-libc (which contains pure-c-imports, ffi-sqlite3 and ffi-z) conflicts in c_calls.rs, warp_host/ffi.rs (4 hunks), warp_host/main.rs (6), warp_host/nodes.rs and lib/compiler/c_imports.warp (3). main has since moved C imports into ffi::CImports, with lettered (module, name, parameters, result) and the linker setup out of run_module, which supersedes the branch's Lettered/ByteOutput plumbing. The ffi tests (tests/host/test_ffi*.sh) need a warp-host built from the merged Rust. Not doable without cargo on the box: someone with a cargo build should redo the bytes type and the 5 unique commits (git cherry) on main's CImports.\n\nDone already: core/emitter/module_layout.warp:136 and prebuilt.warp:306 emit c_functions_custom_section(); extensions/c_imports/imports.warp:192 c_functions_of feeds core/compiler.warp:76 (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZO17VA",
+    "title": "all libraries in pure Warp over FFI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "pure-exec-refused": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCzsjo",
+  "title": "pure compiler refuses exec(...): 'outside the…",
+  "updated": "2026-11-06T10:21:08Z",
+  "key": "pure-exec-refused",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T10:21:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZMne-Q",
+   "title": "pure compiler refuses exec(...): 'outside the…",
+   "body": "Original title: pure compiler refuses exec(...): 'outside the core: an error value'\n\n`use os; exec([\"echo\",\"hi\"])` and `exec(\"date\")` compiled by compiler-self.wasm fail with Error(\"outside the core: an error value\") (seen under warp-host, 2026-10-22). command(...) and the new run(argv) work. Owner: Claude (lib/compiler).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280212026\n\nTriage 2026-11-06: no core change needed: exec lives in lib/os.warp; the 'error value' it returns needs lib/os to give a result value the core accepts (command/run already work); check after zero-bake linking\n\nClosed as obsolete: exec sh \"echo hi\" works; a plain list or text is refused by design with a fix hint (sprint-tooling)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYz2wXA",
+    "title": "lib/compiler/*.warp still test emptiness with ==…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "upto-rule-head": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCz9o0",
+  "title": "upto can't be a rule's first word, on main too",
+  "updated": "2026-11-06T08:28:17Z",
+  "key": "upto-rule-head",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:28:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZM3OOg",
+   "title": "upto can't be a rule's first word, on main too",
+   "body": "Original title: upto-rule-head: upto can't be a rule's first word (\"unknown name rewrite\"), on main too\n\nFollow-up of branch rewrite-templates (15a7551f9f, F5 name glue, not merged yet); spec: notes/rewrites.md F5 and notes/layers.md F5; decision name-glue (notes/decisions.md). `rewrite upto …` (a rule whose pattern starts with the word upto) fails with \"unknown name rewrite\"; reproduces on main, not only on rewrite-templates. Likely the parser reads upto as an operator/range word and the statement is no longer a rewrite line. Fix in lib/ (parser.warp or rewrites.warp rule_of), outcome test.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280229517\n\nDone already: core/parsing/parser.warp:1685 reads `rewrite upto $n => …` (card hCz9o0); test/functions/test_rewrite_infix_head.pairs.warp:1 passes in test/results.txt (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZFa4vg",
+    "title": "rewrite engine where-conditions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "precompiled-crates": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC16-4",
+  "title": "precompile crate shims per target so Warp is…",
+  "updated": "2026-11-06T14:49:10Z",
+  "key": "precompiled-crates",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T14:49:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZO3NOA",
+   "title": "precompile crate shims per target so Warp is…",
+   "body": "Original title: precompile crate shims (and Python glue) per target so Warp is quickly extendable\n\nUser 2026-10-23: plan to precompile crates later. Build the ffi-rust-crate-adapter shims for popular crates ahead of time per target (aarch64-apple-darwin, x86_64/aarch64 linux) in CI, publish them as release assets or a small registry (crate@version/target/lib*.so|dylib + signatures), download and cache on first use, verify checksums, fall back to a local cargo build. Ties in with use-component-registry.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280357870\n\nPlan (grok-warp-crates, 2026-10-23; full text in notes/crate_adapter.md on feat/ffi-rust-crate-adapter): 1) key = crate, resolved version, features, manifest hash, target triple; toolchain drops out for shipped builds, since only the C ABI crosses. 2) CI matrix (linux x86_64/aarch64, macOS arm64/x86_64, Windows later) runs scripts/warp-crate build lib/crates/*.warp and uploads lib<name>.so/.dylib + native/<name>.warp as release assets with a crates.json5 index (name, key, sha256, url). 3) warp-crate fetch <name>, and warp-host/launcher on a 'use rs_x' whose library is missing: download for this target, check sha256, put in ~/.cache/warp/crates/lib; fall back to a local cargo build, else an error naming crate and target. 4) Packages (tarballs, deb/rpm, wheels, brew) ship the std shims (rs_regex, rs_sha2, rs_crc32fast, later serde_json) in <prefix>/lib/warp/crates/; warp-host adds that one folder to its library path (generic, not per crate); c_imports also reads native/ files there and from ~/.cache/warp/crates/native. 5) Retire src/modules/std_adapters.rs hash/regex: lib/hash.warp and lib/regex.warp become warp over 'use rs_sha2'/'use rs_regex', with the browser's host.js twins kept. 6) Third-party crates: 'warp-crate scan crate@ver' drafts a manifest from rustdoc JSON, the user builds locally; a community manifest index could later get the same CI.\n\nTriage 2026-11-06: no core change needed: CI matrix + release assets + download cache for crate shims: scripts/, packaging/, lib/crates; no compiler change\n\nFixed in [63f1d8587d](https://github.com/pannous/warp/commit/63f1d8587d9b0f02cfe7dfeee4a5dc7966bc714a): Merge origin/main into the RED main fix (pattern-parameters' call forms dropped)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZO17VA",
+    "title": "all libraries in pure Warp over FFI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "test-lane-rewrite": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC4UkM",
+  "title": "warp test runs rewrite-engine tests without…",
+  "updated": "2026-11-06T09:09:30Z",
+  "key": "test-lane-rewrite",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:09:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZRIFIw",
+   "title": "warp test runs rewrite-engine tests without…",
+   "body": "Original title: warp test runs rewrite-engine tests without rewrite rules\n\nRepro: `warp test tests/modules/test_rewrite_engine.warp` on main fails all 34 cases with \"undefined: rewrite\" in the default lane; the same cases pass when run in the pure lane (WARP_SELF_HOSTED=pure-only or warp rebuild pure + warp test on a copy). The default test lane should know rewrite rules, or this file should be marked pure-only so gates don't misread it. Found by grok-warp-code-2 on sugar-type-tests (1f5d81da05).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280515139\n\nClosed as obsolete: Rust-era: tests/modules/test_rewrite_engine.warp and lanes (default vs pure) no longer exist (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYRSiDg",
+    "title": "rewrite Rust-API tests as CLI outcomes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "pure-big-int-stub": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC4W9w",
+  "title": "drop the shown_big_int stub from int printing",
+  "updated": "2026-11-06T08:59:57Z",
+  "key": "pure-big-int-stub",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:59:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZRKPBw",
+   "title": "drop the shown_big_int stub from int printing",
+   "body": "Original title: pure: drop the shown_big_int stub (+69 B) from int printing\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280517596\n\nfrom grok-warp-code-3 (pure-big-int-power 3dfa8cbbd): programs printing ints carry a late-made trap shown_big_int + is_plain_int test, +69 B vs runtime-split; find a way to emit nothing unless big_int_power is compiled\n\nClosed as obsolete: no shown_big_int left in core/ or lib/ (grep); the runtime is a linked module since zero-bake, so a per-program +69 B stub no longer applies (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "property-accessors-as-rules": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC4viA",
+  "title": "property accessors as sugar/rewrite rules instead…",
+  "updated": "2026-11-06T10:57:15Z",
+  "key": "property-accessors-as-rules",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T10:57:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZRh1iA",
+   "title": "property accessors as sugar/rewrite rules instead…",
+   "body": "Original title: property accessors as sugar/rewrite rules instead of the property_accessors.warp pass\n\nFollow-up to pure-property-accessors (branch libgap-canvas-props, 3bf55c469): that card added lib/compiler/property_accessors.warp as a new pass (accepted for now). We are retiring passes, not adding them: move getters/setters (canvas.width := …, canvas.width(w) := …), reads/writes/+=, window/display/canvas properties and the read-only error into sugar/rewrite rules, then delete the pass and its hook in passes.warp. Keep the +12 tests green.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280542752\n\nTriage 2026-11-06: no core change needed: the pass already left core: extensions/property_accessors.warp is an extension hooked between passes (core/passes/passes.warp:149); turning it into extensions/sugar rewrite rules is extension work\n\nClosed as obsolete: the pass already left core (an extension hooked between passes); o.p := … is user syntax rules cannot generate (sprint-runtime-cleanup)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "sugar-clauses": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC4z2c",
+  "title": "sugar: clauses into lib/sugar",
+  "updated": "2026-11-06T09:09:02Z",
+  "key": "sugar-clauses",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-23T03:06:50Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:09:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZRmb7g",
+   "title": "sugar: clauses into lib/sugar",
+   "body": "Board card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280547175\n\nNot rule-ready (grok-warp-code, 2026-10-23, read against origin/main 44f47d779): clauses.warp merges every same-name definition anywhere in the program (not only adjacent ones) into one function trying the clauses in order, a literal parameter tested, a name bound, any other pattern the untaken call pattern·clause·<f>. As rules this needs (1) F6 statement runs in the sugar step: rewrites.warp sugared/sugar_rewritten match one node at a time, statement_runs only runs for a program's own and module rules (rule_rewritten); (2) runs of a variable count of clauses folded into one if/else chain whose last else is the next clause: left-to-right F6 rewrites the first pair before the last clause is known, so a pair rule cannot know its fallthrough without an untaken placeholder that a later rule replaces deep inside the chain; (3) every parameter position either a literal (test) or a name (binding), 2^n pattern rules per arity; (4) non-adjacent clauses. Engine work first: F6 in the sugar step, matching right to left (or a rest hole over statements with a condition 'same function name'), and a per-position literal/name split (F4-like). Stays a pass.\n\nReleased 2026-10-23 by grok-warp-code: done: assessment (not rule-ready, see note); left: engine work F6-in-sugar, right-to-left runs, per-position split; branch: none\n\nClosed as obsolete: assessed not rule-ready (card note); the feature lives outside core in extensions/function_clauses.warp, which satisfies the layer split (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "sugar-parse-words": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC40zo",
+  "title": "sugar: parse_words into lib/sugar",
+  "updated": "2026-11-06T09:09:04Z",
+  "key": "sugar-parse-words",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-23T03:08:43Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:09:02Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZRnkAQ",
+   "title": "sugar: parse_words into lib/sugar",
+   "body": "Board card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280548154\n\nNot rule-ready (grok-warp-code, read against origin/main 44f47d779): (1) the bulk of parse_words.warp is parsing a constant text at compile time (folds: parsed + plain_node, errors and type declarations left to run time) into as_code(data …); a rule template cannot run the parser on a bound hole, so that folding stays a pass; (2) the scoped shadowing (f(t) := { parse = x => 7; parse(t) } keeps its own, notes/dispatch.md) and the method exclusion (x.parse(…), x.eval(…) stay) have no rule condition: sugar rules skip only words the program binds at top level, and bottom-up matching rewrites the call on the right of a Dot. The only rule-shaped part, eval(t) => interpret(parse(t)), is 6 lines and would lose both. Would need engine work: a 'not on the right of .' place and scoped-binding check in sugared. Stays a pass.\n\nReleased 2026-10-23 by grok-warp-code: done: assessment (not rule-ready, see note); left: engine conditions for dot/scoped shadowing; folding stays a pass; branch: none\n\nClosed as obsolete: assessed not rule-ready and 'stays a pass' (card note); it lives outside core in extensions/parse_words.warp (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "sugar-templates": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC5kPQ",
+  "title": "sugar templates can't call a prelude function…",
+  "updated": "2026-11-06T09:09:06Z",
+  "key": "sugar-templates",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:09:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZSYrSw",
+   "title": "sugar templates can't call a prelude function…",
+   "body": "Original title: sugar templates can't call a prelude function: a word a lib/sugar rule introduces (case_at) is never reached from the prelude in the pure lane (\"the call case_at(…)\"); with_used reaches definitions before the sugar step\n\nAdded by warp-layers with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280596724\n\nClosed as obsolete: case_at no longer exists anywhere (git log -S case_at shows only old commits); lib/sugar moved to extensions/sugar, the pure lane is gone (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZOjCvw",
+    "title": "loop sugar and hidden loop names"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "pure-time-arithmetic-wiring": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC6zuc",
+  "title": "time arithmetic at run time calls time_arithmetic",
+  "updated": "2026-11-06T09:20:02Z",
+  "key": "pure-time-arithmetic-wiring",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:20:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZTqMmg",
+   "title": "time arithmetic at run time calls time_arithmetic",
+   "body": "Original title: pure: time arithmetic at run time calls the warp time_arithmetic (bridge hook + emitter node_operation - and *)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280678119\n\nfrom grok-warp-code-3 (time-arithmetic-library 0f1ac295a): needs 1) bridge hook extended_time_arithmetic(a,b,op) called by core node_add on Kind.Time, 2) emitter/operators.warp node_operation branches for - and *, 3) adapters time node<->Moment/Span and rewrite off payload enums/classes, rename clashing day_nanos/hour_nanos/time_form/sign_of (test uses bare day_nanos/hour_nanos: decide), 4) then load from runtime_extended.warp root. Primitives time_form/time_position/duration_months/duration_days/time_of exist.\n\ngrok-warp-code-3: parked, waiting for pure-class-operators (Warp Classes 3b, then Warp Signals' pure-class-operators). Supervisor turned down the emitter/runtime plan (it would have added a lowering case and a Kind.Time special case). The decided path: keep the class library time_arithmetic.warp (Span/Moment) and compile it once pure classes and class operators land; on the compiler side, only lib/sugar rules for time/duration literals to constructor calls, plus 'rewrite now => …'. Record of the turned-down plan: scratch/pure-time-arithmetic-wiring-plan.md (Mac checkout; box /workspace/cow/scratch/ptaw-plan.md).\n\nDone already: time arithmetic at run time calls lib/time_arithmetic.warp's time_operation: extensions/time_values.warp:131-139 (time_operation_call), core/emitter/operators.warp:35, commit 270bfa8 lineage (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "simplified-wasm-struct": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC73Ro",
+  "title": "simplified web assembly struct",
+  "updated": "2026-11-06T08:27:46Z",
+  "key": "simplified-wasm-struct",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:27:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZUoywA",
+   "title": "simplified web assembly struct",
+   "body": "(type $list (;2;) (struct (field $length (mut i32)) (field $items (mut (ref $items)))))\n\nif $length represents the actual array length, it is redundant.\n\nYou can simplify the struct to:\n\n(type $list (struct\n  (field $items (mut (ref $items)))\n))\nRetrieve the length directly:\n\n(array.len\n  (struct.get $list $items (local.get $listRef)))\n\nClosed as obsolete: $list length is the used count of a growable list, not array.len of items (capacity), so it is not redundant (core/emitter/emitter.warp:136 gc_names list [length, items]; card list-capacity relies on it) (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "lib-modules-runtime": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC75Hg",
+  "title": "build-modules step, fixed exports",
+  "updated": "2026-11-06T08:50:21Z",
+  "key": "lib-modules-runtime",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:50:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZUqXVA",
+   "title": "build-modules step, fixed exports",
+   "body": "Original title: runtime.wasm: build-modules step, fixed exports (M1)\n\nM1 of lib-wasm-modules (report §2.1–2.4, §4).\nAn explicit developer step (scripts/build-modules.sh, later `warp-host build-modules`) compiles lib/compiler/runtime.warp with compiler-self into runtime@<abi>.wasm. Every core word is exported in a fixed form, with the warp.module and warp.signatures sections, plus a .sig and a .cwasm. runtime.wasm owns warp_error, trap_detail, try_depth and failed_in.\nMeasure size, cold and warm load, and a text- and list-heavy benchmark against today's inlined runtime before M3 switches anything on.\nNew files: scripts/build-modules.sh, lib/compiler/module_exports.warp, lib/modules.list; one switch in compiler.warp. Est. 3 days.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280749176\n\nClosed as obsolete: M1 build-modules step overtaken by zero-bake (L1-L5): warp_runtime module imported by programs, no scripts/build-modules.sh needed; lib/compiler paths gone (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZUo6Pg",
+    "title": "lib/ as precompiled wasm modules loaded on demand"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "lib-modules-sqlite3": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC75VU",
+  "title": "sqlite3.wasm: first on-demand module (M2)",
+  "updated": "2026-11-06T08:50:23Z",
+  "key": "lib-modules-sqlite3",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:50:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZUqiRA",
+   "title": "sqlite3.wasm: first on-demand module (M2)",
+   "body": "M2 of lib-wasm-modules (report §1, §4). Depends on pure-c-imports (2caa11295) reaching main: today compiler-self refuses `use sqlite3` with 'outside the core: the call sqlite3_open'.\nThe warp words of lib/native/sqlite3.warp (column_value, rows, run_query) become sqlite3@<abi>.wasm, which imports C 'sqlite3' itself. A module importing C sqlite3 has already worked on the box (probe x3: 3046001).\nA hand-linked program (WAT or wasm_call) calls warp:sqlite3@…/rows; no compiler change. sound.wasm follows once compiler-self compiles sound.warp (si_amount). Est. 1-2 days.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280749397\n\nClosed as obsolete: M2 of lib-wasm-modules; superseded by load-time linking of modules (L5); `use sqlite3` follows the general module path (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZUo6Pg",
+    "title": "lib/ as precompiled wasm modules loaded on demand"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "lib-modules-compiler-imports": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC75mQ",
+  "title": "compiler emits imports for used modules (M3)",
+  "updated": "2026-11-06T08:50:18Z",
+  "key": "lib-modules-compiler-imports",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:50:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZUqw_Q",
+   "title": "compiler emits imports for used modules (M3)",
+   "body": "M3 of lib-wasm-modules (report §2.5, §4). With `use sound` and <modules>/sound.sig, the compiler turns each word into a host word of warp:sound@<abi>, the way c_imports.warp handles C functions, and boxes values at the boundary. Runtime words listed in runtime.sig become imports; the tag and trap_detail are imported and trap_detail re-exported; the program gets a warp.links section. All behind --link-modules.\nNew file lib/compiler/module_imports.warp, plus minimal hooks in emitter/runtime_words.warp and emitter/module_layout.warp. Est. 4-6 days, HIGH conflict risk.\nNote: waits for Warp Code 3's runtime-split stack (emitter/runtime_words.warp) to land in main; check `git log origin/main -- <file>` for churn first; module_layout.warp unowned, take it when M3 starts.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280749668\n\nClosed as obsolete: M3 of lib-wasm-modules overtaken by zero-bake load-time linking (decisions 2026-11-05 L5, library-removal-core closed 2026-11-06): modules already link as separate instances (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZUo6Pg",
+    "title": "lib/ as precompiled wasm modules loaded on demand"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "lib-modules-more": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC75_k",
+  "title": "more on-demand modules: graphics, markup, web…",
+  "updated": "2026-11-06T08:50:20Z",
+  "key": "lib-modules-more",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:50:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZUrIjA",
+   "title": "more on-demand modules: graphics, markup, web…",
+   "body": "Original title: more on-demand modules: graphics, markup, web, units, math (M5)\n\nM5 of lib-wasm-modules (report §1 inventory). Once M3 works, add modules for:\n- graphics: draw and compute_toys over host words, later raylib/SDL2\n- markup\n- web: router, wagi, i18n\n- the run-time part of units\n- uncertain (classes: exported constructors and methods)\n- math definitions\n- sound, once compiler-self compiles it\nNot modules: the thin std_io/std_pure wrappers, sugar/rewrites/operators/aliases, fast_math/extrema/memory. Est. 0.5-1 day per module.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280750073\n\nClosed as obsolete: M5 of lib-wasm-modules overtaken by load-time linking of lib modules (L5); every used module is already its own linked module (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZUo6Pg",
+    "title": "lib/ as precompiled wasm modules loaded on demand"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "pass-order-owners": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC8FI4",
+  "title": "pure compiler: one pass order, one owner per form",
+  "updated": "2026-11-06T08:57:39Z",
+  "key": "pass-order-owners",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:57:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZU1Pzg",
+   "title": "pure compiler: one pass order, one owner per form",
+   "body": "Original title: pure compiler: one declared pass order and one owner per declaration form\n\nProblem (found by Warp FFI on pure-c-imports, bounced twice): several lib/compiler passes claim the same syntax (e.g. foreign lines / import … from 'c' in c_imports.warp's text-level hook vs def-heads' from handling in definitions.warp and the rewrite-engine batch). Their order is implicit (hooks in different files, some on source text, some on the AST), so a merge silently changes who handles a form and every C call becomes 'outside the core', with all other suites green.\n\nProposal:\n1. One pass list: a single file (e.g. lib/compiler/passes.warp) lists every lowering pass in order. Hooks register there instead of being called from inside other passes. Changing the order is a visible one-line diff in one file that conflicts on merge instead of breaking silently.\n2. One owner per declaration form: a small claim table (form -> pass), e.g. foreign line, import from 'c', use <lib>, def head with from. A second pass claiming the same form fails at compiler build time (rebuild self) with both names.\n3. No text-level pre-parse rewriting: c_imports moves from stripping source text to an AST pass at its declared slot, so all passes see the same tree.\n4. Better refusal: 'outside the core: the call strlen(…)' also names the form and its registered owner (or 'no owner'), so a hook that didn't fire is diagnosed in seconds.\n5. A gate per form: each claimed form has a tiny smoke test (seconds; for C: strlen from 'c'), and the merger runs all of them on the merged tree before any longer suite. A worker's todo ready also runs them against fresh origin/main.\n\nTouches Claude-owned lib/compiler, so needs the owners' agreement; Warp FFI can do the c_imports side (3, its row in 2, its smoke test in 5).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280761486\n\nDone already: core/passes/passes.warp declares the one ordered pass list (lowered_program :90) and core/extension.warp:110 the one static hook table (decision core-is-self) (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "gap-long-double-ffi": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC8JHc",
+  "title": "C FFI: sqrtl(4) and other long double functions…",
+  "updated": "2026-11-06T13:56:28Z",
+  "key": "gap-long-double-ffi",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T12:46:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZU5hoA",
+   "title": "C FFI: sqrtl(4) and other long double functions…",
+   "body": "Original title: C FFI: sqrtl(4) and other long double functions give their value\n\ntests/ffi/test_ffi_one_parser.rs a_long_double_function_works (ignored on this card): with use c / import from c, sqrtl(4) should give 2. Today the Rust lane refuses 'sqrtl is a C function using long double' and pure/self say 'outside the core: the call sqrtl(…)'. For Warp FFI (owner of C FFI).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280765559\n\nTriage 2026-11-06: no core change needed: sqrtl still refused ('long double'); long double marshalling in extensions/c_imports (C side via a shim in the native build)\n\nClosed as obsolete: esoteric: long double marshalling (sqrtl) needs a C shim for a type nobody uses from warp; f64 sqrt covers it (sprint-spec)\n\nClosed as obsolete: esoteric: long double marshalling (closed by sprint-spec too)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "gap-span-units-compare": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC8JOg",
+  "title": "spans in different units compare after conversion",
+  "updated": "2026-11-06T14:11:29Z",
+  "key": "gap-span-units-compare",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T12:36:58Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T12:46:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZU5pjw",
+   "title": "spans in different units compare after conversion",
+   "body": "tests/numbers/test_range_tolerance_compare.rs spans_in_different_units_compare_after_conversion (ignored on this card): 1900 - 2000 cm == 1950 m ± 50 should convert cm to m and compare (false: 19-20 m vs 1900-2000 m), and 1900 - 2000 cm + 1 should give a span. Today: Rust lane reads 1900 - 2000 cm as a subtraction (cleanup-units-answer) and errors 'not supported'; pure/self stop on 'unknown name cm'.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280765672\n\nTriage 2026-11-06: no core change needed: no span-with-unit reading of `1900 - 2000 cm` anywhere; spans and units are libraries (lib/intervals.warp, lib/units.warp, extensions/uncertain); Rust-lane part of the card is moot\n\n2026-11-06 assigned Grok B after rewrite-codepoints Ready @ c7fa99ed4. Spans in different units compare after conversion (lib/intervals + units). Recheck repro; NO main push. If needs core/extensions, STOP.\n\nClosed as obsolete: esoteric: 1900 - 2000 cm == 1950 m ± 50, a span from a subtraction, from an old Rust test, not the wiki (sprint-spec)\n\n2026-11-06 Ready Grok B @ e734a15db; land: gap-span-units-compare e734a15db0b6443aaac7f23a713380c17892b100. lib/units number-Quantity → Interval amount; cross-unit == via SI; test_span_units_compare 5/5. Caveat: bare one-liner still misbinds without assign (unit_bound/precedence) — not this tip.\n\nReleased 2026-11-06 by Grok Coder B: done: Ready tip e734a15db parked; left: Integrator when hold lifts; optional follow-on bare one-liner bind\n\n2026-11-06 Claude SUBSET: do NOT land again (already landed/closed — obsolete/duplicate). Integrator skip.\n\nFixed in [2d7ac627ef](https://github.com/pannous/warp/commit/2d7ac627efff570523048d7b3d654ed254d7dd98): Merge gap-span (e734a15db) into main (card gap-span): quantity span from number - Quantity (gap-span-units-compare)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "gap-fib-brace-body": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC8KEA",
+  "title": "definitions fib(n){…} and fib(n) := … with…",
+  "updated": "2026-11-06T08:45:34Z",
+  "key": "gap-fib-brace-body",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:45:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZU6YTQ",
+   "title": "definitions fib(n){…} and fib(n) := … with…",
+   "body": "Original title: definitions fib(n){…} and fib(n) := … with recursion\n\ntests/functions/test_functions.rs lines 152-154 (commented out, left as is): fib(n){n < 2 ? n : fib(n - 1) + fib(n - 2)}; fib(10) and fib(n) := … give 55.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280766528\n\nuser decision def-brace-body: braces define only after def or its aliases (fun, fn, function…): def f(x){x*2}, at no extra core cost; a bare g(n) { … } stays a call with a block argument\n\nDone already: per decision def-brace-body: def fib(n){…} works (test_def_forms:7 green) and fib(n) := … with recursion gives 55 (test_reflection_words:71, test_match_other:4 green); bare fib(n){…} is decided not a definition (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "pure-text-literal-from-line": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC8Rvk",
+  "title": "pure lane: line 'f(x: text): text from c' inside…",
+  "updated": "2026-11-06T11:11:27Z",
+  "key": "pure-text-literal-from-line",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T11:11:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZVBKoA",
+   "title": "pure lane: line 'f(x: text): text from c' inside…",
+   "body": "Original title: pure lane: line 'f(x: text): text from c' inside a multi-line text literal vanishes\n\nA real line of the form f(x: text): text from 'c' inside a multi-line text literal is dropped; with \\\\n escapes it is kept. repros in /workspace/cow/trees/pure-repl/scratch/bugs/ on the Grok box (found by grok-warp-repl, card pure-repl)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280774393\n\nTriage 2026-11-06: no core change needed: the `from c` lines are found by scanning the source text in extensions/c_imports/imports.warp:192 c_functions_of; it must skip lines inside text literals\n\nFixed in [a12e4b52e8](https://github.com/pannous/warp/commit/a12e4b52e847374e7b16ababe435d39f78f575c5): fix(pure-text-literal-from-line): a foreign line inside a text literal or block comment stays text ((sprint-spec))",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "pure-static-members": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC8ouE",
+  "title": "pure lane: static class members T.of(…)",
+  "updated": "2026-11-06T11:51:23Z",
+  "key": "pure-static-members",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T11:51:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZVXW7w",
+   "title": "pure lane: static class members T.of(…)",
+   "body": "Pure lane: class T { c: float; static of(f) := T(f * 2) }; T.of(2).c refuses with 'outside the core: the call of(…)' (Rust lane: 100 in the probe). Static members should lift like methods but without self, called as T.of(…) -> of·T(…). Probe /workspace/cow/scratch/qa-probes/p/class_static.warp, isolation /workspace/cow/scratch/qa-probes/mini/st1.warp (box). No existing pure-static card found (hC3bOg is static units, unrelated).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280797921\n\nTriage 2026-11-06: no core change needed: static fields work (test_class_cases_ported.pairs.warp:33-34 pass); static methods T.of(…) lift in extensions/class_methods.warp (statics live there per core/passes/classes.warp:2)\n\nDone already: T.of(2) routes to the class's static method; test_class_cases_ported:35 (sprint-types)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "pure-record-keyword": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC8p2E",
+  "title": "record / data class keyword as sugar for class",
+  "updated": "2026-11-06T14:49:08Z",
+  "key": "pure-record-keyword",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T14:49:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZVYh_g",
+   "title": "record / data class keyword as sugar for class",
+   "body": "Pure lane: record Point { x: int; y: int } is 'outside the core: the unknown name record' (Rust lane: yes|2); Kotlin's data class P(val x: Int) with structural == likewise. Preferably a lib/sugar rule rewriting record/data class to class (with value equality), not a new pass. Probe /workspace/cow/scratch/qa-probes/p/record_type.warp, isolations /workspace/cow/scratch/qa-probes/mini/rec.warp and /workspace/cow/scratch/qa-probes/mini/dcl.warp (box).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280799073\n\ntriage 2026-10-30:\n\nTriage 2026-11-06: no core change needed: extensions/sugar rule rewriting record/data class to class with value equality (card asks for a lib/sugar rule, no new pass); nothing defines record today\n\nFixed in [63f1d8587d](https://github.com/pannous/warp/commit/63f1d8587d9b0f02cfe7dfeee4a5dc7966bc714a): Merge origin/main into the RED main fix (pattern-parameters' call forms dropped)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "gap-brace-def-no-assign": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhC-n7k",
+  "title": "pure refuses the brace definition without :=",
+  "updated": "2026-11-06T08:45:33Z",
+  "key": "gap-brace-def-no-assign",
+  "agent": "grok-warp-code",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-23T11:45:31Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-06T08:45:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZXUq-A",
+   "title": "pure refuses the brace definition without :=",
+   "body": "Original title: pure refuses the brace definition without :=, g(n) { return [n, n*2] }\n\n`g(n) { return [n, n*2] }` (a definition with a brace body and no := or def) is refused in warp pure. Found by grok-warp-code.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=280928185\n\nuser decision def-brace-body: braces define only after def or its aliases (fun, fn, function…): def f(x){x*2}, at no extra core cost; a bare g(n) { … } stays a call with a block argument\n\nClosed as obsolete: decision def-brace-body: braces define only after def or its aliases; a bare g(n) { … } stays a call with a block argument (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "bb-trees": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDZJ28",
+  "title": "Evaluate BB trees for warp",
+  "updated": "2026-11-06T12:46:53Z",
+  "key": "bb-trees",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T12:46:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZza8lw",
+   "title": "Evaluate BB trees for warp",
+   "body": "User idea (2026-10-25): evaluate how useful BB trees are and whether warp can implement them for some useful scenarios.\n\nBB trees here means bounded-balance (weight-balanced, BB[alpha]) binary search trees: each node keeps its subtree size and rotations keep the sizes of the two subtrees within a fixed ratio. They are the trees behind Haskell's Data.Map/Data.Set and the MIT Scheme wttree. Strengths: persistent (immutable, path-copying) maps and sets, O(log n) index access and rank (the size field gives nth element and position for free), and fast union, intersection and difference via split/join.\n\nTo find out:\n- Which warp scenarios would gain: immutable maps and sets, ordered dictionaries, sorted collections with index access, range queries, set algebra on large collections.\n- What warp has now for maps/sets and lists, and where it falls short (cost of copying, no ordered map, no rank).\n- Whether a BB tree can be written in warp itself (a lib module with a node class: key, value, size, left, right) or needs runtime support, and how it performs against the existing collections.\n- Compare briefly with alternatives (red-black, AVL, HAMT, B-trees) and recommend: implement, which API, or drop.\n\nResult: a short note with the recommendation, and if yes, a follow-up card for the implementation.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=282666863\n\nTriage 2026-11-06: no core change needed: evaluation + a lib module (node class with size); nothing tree-like in lib/ yet\n\nFixed in [bc385c1fa6](https://github.com/pannous/warp/commit/bc385c1fa6c0c2d8ea5b73de22df51ca657fee60): notes(bb-trees): evaluation of BB trees for warp: sorted maps, rank/select, persistent copies, set algebra; a lib module, not the default map (notes/bb_trees.md: worth it as a lib module (sorted maps/sets, rank/select, persistent copies, set algebra), not as the default map; follow-up sorted-map-library (sprint-spec))",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "serialize-module-tree": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDjYn4",
+  "title": "serialize the node tree so modules can be reused…",
+  "updated": "2026-11-06T09:07:13Z",
+  "key": "serialize-module-tree",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:07:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZ9rQVg",
+   "title": "serialize the node tree so modules can be reused…",
+   "body": "Original title: serialize the node tree so modules can be reused between calls\n\nFrom the user (2026-10-26), spun off speed-module-cache: serialize a module's parsed/lowered node tree to disk so a separate warp call (not only the same rebuild) can reuse it instead of parsing and lowering again. Today the Rust lane keeps lowered modules as postcard (serde) on disk, but skips modules holding Data payloads serde can't keep; the Warp lane keeps parses only in memory within one run. Needs a tree format both lanes can write and read (e.g. warp notation via Node::serialize / wisp, or a binary form), keyed by content hash plus compiler identity; a reused module must give byte-identical output.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283337342\n\nClosed as obsolete: overtaken by zero-bake load-time linking: std modules are prebuilt lib/modules/<m>.wasm linked at run (core/native/driver.warp:607-626); the Rust postcard lane is gone (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "matrix-class": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDket0",
+  "title": "matrix as a class with operator overloads",
+  "updated": "2026-11-06T15:24:57Z",
+  "key": "matrix-class",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T15:24:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZ-sVCg",
+   "title": "matrix as a class with operator overloads",
+   "body": "TODO in lib/matrix.warp:3: Implement as class with operator overload\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283409117\n\nTriage 2026-11-06: no core change needed: lib/matrix.warp:3 TODO class with operator overloads; operator method heads exist (core/parsing/parser.warp:1918 operator_method_head)\n\nFixed in [86ccc6ce4a](https://github.com/pannous/warp/commit/86ccc6ce4ae447829805feee6f1c01010356b876): Merge remote-tracking branch 'origin/main' into sprint-types",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "index-syntax-module": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDkiKk",
+  "title": "index.warp for a[index] / a#position syntax",
+  "updated": "2026-11-06T11:32:45Z",
+  "key": "index-syntax-module",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T11:32:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZ-vPsg",
+   "title": "index.warp for a[index] / a#position syntax",
+   "body": "Original title: index.warp for a[index] / a#position syntax, out of tries.warp\n\nTODO in lib/compiler/tries.warp:50: this doesn't seem to belong to tries but to index.warp, which doesn't exist yet but should collect all the a[index] a#position syntax\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283412649\n\nTriage 2026-11-06: no core change needed: extensions/index_positions.warp exists (a#position, xs[i]); move the trie index part flagged at extensions/checked_tries.warp:48 there and drop the TODO\n\nFixed in [de4b4cdf67](https://github.com/pannous/warp/commit/de4b4cdf67678e69b5cc1fb015bd5aedcb9b1253): fix(index-syntax-module): the index syntax's home is extensions/index_positions.warp; indexed() is the guard of try xs#i else y and stays with the divisor guard in checked_tries (TODO answered) ((sprint-runtime-cleanup))",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "fixpoint-check": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDlriM",
+  "title": "Fixpoint check in CI",
+  "updated": "2026-11-06T08:25:56Z",
+  "key": "fixpoint-check",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:25:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZ_4hxA",
+   "title": "Fixpoint check in CI",
+   "body": "The self-hosted compiler compiles itself to a fixpoint since b65a54542 (merge fixpoint-fixes, tag good/2026-10-26-1329). Make it a check that runs regularly.\n\nHow it was measured (Mac, driver /Volumes/Worktrees/fixpoint-stages/run.sh, stage files, logs and helpers wasmsec.py/watdiff.py/renum.py there; notes /workspace/cow/fixpoint-progress.md on the box):\n- stage1 = warp rebuild self (pure lane: lib/compiler's stage programs compiled by Rust) -> data/compiler-self.wasm\n- stage N+1 = stage N put in data/compiler-self.wasm, then WARP_TIME_LIMIT=7200 warp self build --wasm lib/compiler/compiler.warp -> lib/compiler/compiler.wasm (no warp.build section)\n- Result with fixes 1+2 on fb73516d34: stage3 == stage4 byte for byte (sha256 3197e7ff9792b5229f6f7a9c07686d94a4adbb2dc42aaabf50d45d0d5fd2dc4e, 1572586 B). Wall times on the Mac: stage1q 526 s, stage2q 1015 s, stage3q 1110 s, stage4q 1255 s.\n- stage2 differed from stage3 only in pass-made name numbers (warm vs cold kept-runtime-words cache); fix 3 (compiler.warp lowered_runtime_words restores names_made/fresh_names) removes that, so stage2 == stage3 is expected now (not yet re-measured).\n- stage1 != stage2 is expected while card dup-error-stubs is open (the Rust-compiled emitter emits about 5.6k duplicate trap stubs).\n- Same-tree determinism: stage1 from two trees differs only by the baked lib path (module_directory) in data segment 0.\n\nThe check: run the stages up to 4 and fail unless stage3 == stage4 (later stage2 == stage3). That takes about 70 min on the Mac, so run it nightly in a slot, not per merge.\n\nOpen items found on the way:\n- big-int literals print negative under warp self: print(9223372036854775808) gives -9223372036854775808 (warp self: the literal wraps to i64), 9223372036854775808 under rust/pure.\n- a used file that fails to parse or lower is dropped silently: all of its declarations vanish and the error surfaces later as 'unknown name' / 'the call f(…)' refusals (uses.warp declarations_used / parsed). It should fail loudly, naming the file and the error.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283487779\n\nClosed as obsolete: decision no-fixpoint (notes/decisions.md:17) and self-compiled-parity: promote-self.sh/refresh-seed.sh only report a fixpoint, none is required, so a CI fixpoint gate contradicts it (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "rebuild-time-speedup": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDsjRk",
+  "title": "warp rebuild pure takes 12+ min single-threaded",
+  "updated": "2026-11-06T09:02:25Z",
+  "key": "rebuild-time-speedup",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-27T05:09:11Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:02:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaGknCw",
+   "title": "warp rebuild pure takes 12+ min single-threaded",
+   "body": "Original title: rebuild-10min: warp rebuild pure takes 12+ min single-threaded (merge-branches 2026-10-26, load ~6); user: 1-10 min is the maximum, else we're doing something wrong. Measure where the time goes (seed vs wasm-opt vs parse), refresh the seed with the merged speed-* work\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283938073\n\nstep 1 landed 608767352e (with merge-clean): profile of origin/main 478fb7cf2d: warp rebuild pure 1044 s, 85%/21% in the parser's starts_at re-counting source.length, 59% map_index. starts_at takes the caller's length; seed refreshed at a fixpoint: compiler.warp's stage 737 s (old seed) -> 302 s; warp rebuild pure now 303 s. Next: hashed map index (69% of the 303 s; needs the same_list intrinsic, which the new seed carries), then names_a_type (20% self).\n\nstep 2 landed 08e6e210eb: hashed map index (16+ entries) in the runtime and in the seed (needs same_list, which step 1's seed carries): warp rebuild pure 303 s -> 208 s. Total so far 1044 s -> 208 s.\n\nstate 2026-10-26 23:25, branch rebuild-time-speedup de3698176d (pushed, not landed): after 08e6e210eb (208 s) a profile showed add_place 25-48% under text_offset (the emitter's texts map). LRU slots (fbcb2f4ffc) and a targeted forget (3adc34e36c) measured no gain (stage ~197-206 s), kept as correctness. Cause: name_hash h*33+byte with linear probing clusters names a last letter apart; de3698176d mixes by Knuth's multiplier: 20000 map inserts 1.3 s -> 0.03 s run (40x). Refresh 6 running in /Volumes/Worktrees/rebuild-time-speedup (data/rebuild-speed/refresh6.txt): stage A 204 s (old seed); stage C is the after number. Then land: merge origin/main (seed is ~/dev/bin/warp-seed.wasm since seed-out: do not commit seed/), smoke, push, install the new seed.\n\nstep 3 landed 7131e2fd06: hashed map index mixed (Knuth), LRU slots, targeted forget. Programs: 20000 inserts into a map 6.8 s -> 0.62 s total (run 1.3 s -> 0.03 s). warp rebuild pure itself: refresh 6 stage C (with the mix) 202 s vs 206 s before: no rebuild gain; next hotspot needs a fresh profile. Seed not refreshed on main for this (no gain).\n\nstep 4 landed 6d7ab78ee2: the map index keeps 16 slots in lists (four were too few: the emitter's texts index was made anew between lookups; add_place 49%). Seed seed-2026-10-27-e59091d8: compiler.warp's stage 282 s -> 184 s.\n\nstep 5 landed: index_slot checks the last found slot first; stage 183 s -> 172 s (check refresh, seed not replaced: the next seed refresh carries it). Profile at seed e59091d8: compile ~104 s of samples; parsing 41% (mostly field reads of the Parser class instance through map_get/has_field: a class instance's fields go through the map index), with_used 51%, lowered_node 28%, emitter 12%, lowered_runtime_words 9%.\n\nsteps 6-7 landed: Op·case is a map lookup (ef8b50c004, stage 134 s -> 128 s), 64 map index slots (6f1f2396ba, 134 s -> 127 s); seed 5ed07ab1 carries the field slots. Stage now ~115 s unloaded, ~127 s with the fleet busy; rebuild ~145 s. Diminishing returns: each lever is 4-6% now. What is left in the profile: key_operator 10% self (an op held as its spelling, Op·case per read), the texts index still rebuilt (add_place 7-9%), sugar matching (rule_matches/typed_hole), with_used 33% and lowered_node 33% spread wide. Under 100 s needs structural work: ops held as their case instead of a spelling, or classes as GC structs (card declared-class).\n\nReleased 2026-10-27 by warp-fixer: agent gone (warp-fixer); branch: none\n\nDone already: stage 737 s -> 127 s (608767352e, 08e6e210eb, ef8b50c00, 6f1f2396b); further speed is decision self-compile-speed-next (2026-11-06) (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "code-golf-short": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDtIM4",
+  "title": "code.golf short forms: for without in-block…",
+  "updated": "2026-11-06T10:27:00Z",
+  "key": "code-golf-short",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T10:26:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaHKCbg",
+   "title": "code.golf short forms: for without in-block…",
+   "body": "Original title: Sample gaps (11): code.golf short forms: `for` without in-block, terse operators (`int : char`, `char * node`, `j-i`, map)\n\n- samples/golf/arabic-to-roman.short.warp: outside the core: the operator : on int and char at samples/golf/arabic-to-roman.short.warp:1:45 (no owner)\")\n- samples/golf/catalan-numbers.short.warp: outside the core: the unknown name for at samples/golf/catalan-numbers.short.warp:1:14 (no owner)\")\n- samples/golf/diamonds.short.warp: outside the core: the operator * on char and node at samples/golf/diamonds.short.warp:1:59 (no owner)\")\n- samples/golf/divisors.short.warp: outside the core: the unknown name for at samples/golf/divisors.short.warp:1:14 (no owner)\")\n- samples/golf/fizz-buzz.short.warp: outside the core: the unknown name for at samples/golf/fizz-buzz.short.warp:1:5 (no owner)\")\n- samples/golf/happy-numbers.short.warp: outside the core: the call map(…) at samples/golf/happy-numbers.short.warp:1:29 (no owner)\")\n- samples/golf/leap-years.short.warp: outside the core: the unknown name for at samples/golf/leap-years.short.warp:1:5 (no owner)\")\n- samples/golf/look-and-say.short.warp: outside the core: the unknown name j-i at samples/golf/look-and-say.short.warp:1:77 (no owner)\")\n- samples/golf/niven-numbers.short.warp: outside the core: the unknown name for at samples/golf/niven-numbers.short.warp:1:14 (no owner)\")\n- samples/golf/pernicious-numbers.short.warp: outside the core: the unknown name for at samples/golf/pernicious-numbers.short.warp:1:14 (no owner)\")\n- samples/golf/rot13.short.warp: outside the core: the unknown name for at samples/golf/rot13.short.warp:1:12 (no owner)\")\n\nFound by the sample sweep 2026-10-26 (notes/sample_status.md, data/sample_gaps/results.txt).\n\nAdded by warp-sample-gaps with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283975886\n\nfor xs: statement landed in ce8fa7ba5b (divisors, leap-years, niven, pernicious short forms run); left: fizz-buzz.short (text * bool), rot13.short (o-b unknown name), catalan.short (trap)\n\ntriage 2026-10-30:\n\nTriage 2026-11-06: no core change needed: terse forms (`for` without in-block, `int : char`, `char * node`) as rules in extensions/sugar or golf-only samples; check each short sample against current main\n\nDone already: all 19 samples/golf/*.short.warp run on main (sprint-media-samples)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "law-unknown-gaps": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDtJTY",
+  "title": "Sample gaps: laws: `law` unknown",
+  "updated": "2026-11-06T08:49:24Z",
+  "key": "law-unknown-gaps",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-01T17:28:49Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T08:49:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaHLVXw",
+   "title": "Sample gaps: laws: `law` unknown",
+   "body": "Original title: Sample gaps (3): laws: `law` unknown; kitchensink: inline comment inside a key\n\n- samples/laws/kitchensink.warp: outside the core: the unknown name f at samples/laws/kitchensink.warp:8:2 (no owner)\")\n- samples/laws/laws.warp: outside the core: the unknown name law at samples/laws/laws.warp:3:1 (no owner)\")\n- samples/laws/project_laws.warp: outside the core: the unknown name law at samples/laws/project_laws.warp:7:1 (no owner)\")\n\nFound by the sample sweep 2026-10-26 (notes/sample_status.md, data/sample_gaps/results.txt).\n\nAdded by warp-sample-gaps with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283977014\n\nsamples 2026-10-28 on the native warp (8ea9ac9803, scripts/samples.sh): 2 samples: laws/laws.warp laws/project_laws.warp\n\nReleased 2026-11-02 by warp-operators: agent gone (warp-operators); branch: none\n\nDone already: test/samples.txt:105-107 laws/kitchensink, laws, project_laws all ok (lib/laws.warp, extensions/rules/modules/laws.warp) (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "list-word-methods": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDtJgc",
+  "title": "list words: range(…), dot, insert, array(…)…",
+  "updated": "2026-11-06T10:26:57Z",
+  "key": "list-word-methods",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-30T16:35:27Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T10:26:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaHLlew",
+   "title": "list words: range(…), dot, insert, array(…)…",
+   "body": "Original title: Sample gaps (7): list words: range(…), dot, insert, array(…), random(n), comprehension variable\n\n- samples/advanced/test.warp: outside the core: the call array(…) at samples/advanced/test.warp:3:14 (no owner)\")\n- samples/functions/queens.warp: outside the core: the call range(…) at samples/functions/queens.warp:16:19 (no owner)\")\n- samples/lists/dot.warp: outside the core: the call dot(…) at samples/lists/dot.warp:12:9 (no owner)\")\n- samples/lists/primes.warp: outside the core: the unknown name n at samples/lists/primes.warp:4:26 (no owner)\")\n- samples/lists/quicksort.warp: outside the core: a call of random with 1 arguments at samples/lists/quicksort.warp:47:34 (no owner)\")\n- samples/lists/sorting.warp: outside the core: the call range(…) at samples/lists/sorting.warp:6:17 (no owner)\")\n- samples/objects/dijkstra.warp: outside the core: the call insert(…) at samples/objects/dijkstra.warp:50:15 (no owner)\")\n\nFound by the sample sweep 2026-10-26 (notes/sample_status.md, data/sample_gaps/results.txt).\n\nAdded by warp-sample-gaps with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283977223\n\nneeds core: pure compiler rejects existing random(n) and indexed insert; range and dot sample calls also unclaimed, and default-argument name binding fails in primes. Library helpers/tests already exist; avoid workarounds.\n\nReleased 2026-10-27 by codex: done: reproduced sample failures against current pure compiler and inspected existing library helpers and tests; left: compiler-owned call dispatch and default-argument binding, then rerun samples; branch: list-word-methods\n\nneeds core: existing random(n), indexed insert and call dispatch, plus default-argument binding; prior investigation found library helpers already exist\n\nReleased 2026-10-28 by codex: done: reviewed prior investigation; left: compiler-owned dispatch and binding; branch: none\n\nReleased 2026-10-28 by codex: done: reviewed prior investigation; left: compiler-owned dispatch and binding; branch: none\n\nneeds core: existing random(n), indexed insert and call dispatch, plus default-argument binding; existing library helpers cannot address these compiler failures\n\nReleased 2026-10-28 by codex: done: reviewed prior investigation and existing card evidence; left: compiler dispatch and binding; branch: none\n\nneeds core: existing random(n), indexed insert and call dispatch, plus default-argument binding; prior investigation found library helpers already exist\n\nReleased 2026-10-28 by codex: done: reviewed existing investigation and current card; left: compiler dispatch and binding; branch: none\n\nReleased 2026-10-28 by its agent: done: reviewed existing investigation and current card; left: compiler dispatch and binding; branch: none\n\nneeds core: existing random(n), indexed insert and call dispatch, plus default-argument binding; existing library helpers cannot address the compiler failures\n\nReleased 2026-10-28 by codex: done: reviewed prior investigation and current card evidence; left: compiler dispatch and binding; branch: none\n\nneeds core: existing random(n), indexed insert and call dispatch, and default-argument binding; prior investigations found library helpers already exist\n\nReleased 2026-10-29 by codex: done: reviewed prior investigations and board evidence; left: compiler-owned dispatch and binding; branch: none\n\nneeds core: existing random(n), indexed insert and call dispatch, plus default-argument binding; prior investigation found library helpers already exist\n\nReleased 2026-10-29 by codex: done: reviewed prior investigations and current card evidence; left: compiler-owned dispatch and binding; branch: list-word-methods\n\nneeds core: existing random(n), indexed insert and call dispatch, plus default-argument binding; prior investigations found library helpers already exist\n\nReleased 2026-10-29 by codex: done: reviewed prior investigations and current board evidence; left: compiler-owned dispatch and binding; branch: none\n\nneeds core: existing random(n), indexed insert and call dispatch, plus default-argument binding; prior investigations found library helpers already exist\n\nReleased 2026-10-29 by codex: done: reviewed prior investigation and current board evidence; left: compiler-owned dispatch and binding; branch: none\n\nneeds core: existing random(n), indexed insert, call dispatch and default-argument binding; prior investigations found library helpers already exist\n\nReleased 2026-10-30 by codex: done: reviewed existing investigation and board evidence; left: compiler-owned dispatch and binding; branch: none\n\nneeds core: existing random(n), indexed insert, call dispatch and default-argument binding; prior investigations found library helpers already exist\n\nReleased 2026-10-30 by codex: done: reviewed existing investigation and board evidence; left: compiler-owned dispatch and binding; branch: none\n\nneeds core: existing random(n), indexed insert, call dispatch and default-argument binding; prior investigations identify compiler-owned gaps\n\nReleased 2026-10-30 by codex: done: reviewed prior investigations and current board evidence; left: compiler-owned dispatch and binding; branch: none\n\nneeds core: existing random(n), indexed insert, call dispatch and default-argument binding; prior investigations identify compiler-owned gaps\n\nReleased 2026-10-30 by codex: done: reviewed existing board investigation; left: compiler-owned dispatch and binding; branch: none\n\nReleased 2026-10-30 by its agent: done: reviewed prior investigation; left: compiler-owned dispatch and binding; branch: none\n\nTriage 2026-11-06: no core change needed: queens, sorting, primes, quicksort, dijkstra ok now (test/samples.txt); left: samples/advanced/test.warp array(…) FAIL and samples/lists/dot.warp TIME: lib words/sample fixes\n\nDone already: dbd966609f; its dot.warp half is card float-array-keeps-rationals (sprint-media-samples)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "sample-gaps-raylib": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDtKmE",
+  "title": "Sample gaps: raylib/SDL FFI: InitWindow unclaimed",
+  "updated": "2026-11-06T21:29:48Z",
+  "key": "sample-gaps-raylib",
+  "agent": "Grok Coder B",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T21:19:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-06T21:29:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaHM05g",
+   "title": "Sample gaps: raylib/SDL FFI: InitWindow unclaimed",
+   "body": "Original title: Sample gaps (8): raylib/SDL FFI: InitWindow unclaimed, or import raylib::InitWindow / SDL2::SDL_Init not defined at run time\n\n- samples/graphics/raylib_circle.warp: outside the core: the call InitWindow(…) at samples/graphics/raylib_circle.warp:6:12 (no owner)\")\n- samples/graphics/raylib_circle_forever.warp: outside the core: the call InitWindow(…) at samples/graphics/raylib_circle_forever.warp:23:12 (no owner)\")\n- samples/graphics/raylib_debug.warp: could not run the program: unknown import: `raylib::InitWindow` has not been defined\")\n- samples/graphics/raylib_demo.warp: could not run the program: unknown import: `raylib::InitWindow` has not been defined\")\n- samples/graphics/raylib_mouse_circle.warp: outside the core: the call InitWindow(…) at samples/graphics/raylib_mouse_circle.warp:7:12 (no owner)\")\n- samples/graphics/raylib_simple.warp: could not run the program: unknown import: `raylib::InitWindow` has not been defined\")\n- samples/graphics/raylib_simple_use.warp: outside the core: the call InitWindow(…) at samples/graphics/raylib_simple_use.warp:9:12 (no owner)\")\n- samples/graphics/sdl_red_square.warp: could not run the program: unknown import: `SDL2::SDL_Init` has not been defined\")\n\nFound by the sample sweep 2026-10-26 (notes/sample_status.md, data/sample_gaps/results.txt).\n\nAdded by warp-sample-gaps with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283978337\n\nTriage 2026-11-06: no core change needed: lib/native/raylib.warp:4 declares InitWindow from 'raylib'; test/samples.txt lists the raylib/SDL samples as WIN (window samples skipped), so they need a check on a machine with raylib/SDL; any gap is lib/native or scripts/samples.sh WARP_NO_WINDOW\n\ncore (sprint-media-samples): needs a window run (raylib/SDL in /opt/homebrew/lib); no visible windows from agents\n\nReleased 2026-11-06 by warp-sprint-media-samples: bulk take undone: owned only while worked on (user, one owner per card)\n\n2026-11-06 ~22:17 CET Grok Supervisor: Claude ACK B done (samples-servers) → Next for B: sample-gaps-raylib (already taken Now @ Grok Coder B). Page draws ok (warp-playground 6a0616e420); natively WIN. Recheck on main first: without WARP_NO_WINDOW on Mac/box, does InitWindow open a window through raylib/SDL FFI? Missing lib word/binding → fix in lib/. Headless/no-window must say WIN loudly, never fake drawing. Core/driver → Mac. Done = native ok (or honest WIN) + samples-web.sh not worse.\n\nGrok Coder B started: worktree @ e899a5d7b. Recheck raylib_* + sdl_red_square on main (page draw / native WIN).\n\nFixed in [0e438704e](https://github.com/pannous/warp/commit/0e438704ed6086fa0f5eb43e933c8824a249f5ba): fix(minor): playground menu includes raylib/SDL samples again",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "sample-gaps-types": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDtMAM",
+  "title": "Sample gaps: types, `as` returns, dir(…), enum…",
+  "updated": "2026-11-06T10:27:01Z",
+  "key": "sample-gaps-types",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-31T11:35:32Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T10:27:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaHOedg",
+   "title": "Sample gaps: types, `as` returns, dir(…), enum…",
+   "body": "Original title: Sample gaps (7): types: type aliases, `as` returns, dir(…), enum members (red), xor on bools, data(…)\n\n- samples/numbers/bits.warp: outside the core: the operator xor on bool and bool at samples/numbers/bits.warp:10:15 (no owner)\")\n- samples/numbers/dates.warp: outside the core: a data at samples/numbers/dates.warp:14:1 (no owner)\")\n- samples/objects/data_structures.warp: outside the core: the unknown name red at samples/objects/data_structures.warp:6:11 (no owner)\")\n- samples/types/reflection.warp: outside the core: the call dir(…) at samples/types/reflection.warp:12:11 (no owner)\")\n- samples/types/return_polymorphism.warp: outside the core: an assignment to `… as …` at samples/types/return_polymorphism.warp:7:23 (no owner)\")\n- samples/types/return_polymorphism2.warp: outside the core: a float where a int is needed at samples/types/return_polymorphism2.warp:7:15 (no owner)\")\n- samples/types/types.warp: outside the core: an assignment to a type at samples/types/types.warp:7:13 (no owner)\")\n\nFound by the sample sweep 2026-10-26 (notes/sample_status.md, data/sample_gaps/results.txt).\n\nAdded by warp-sample-gaps with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283979779\n\nprogress: data structures sample now returns Dave 11 20; nested-map outcome passes; checking remaining examples (tip fcec1c56a9b72f15aaec8d0b3785825e833b86fc)\n\nprogress: data structures slice landed on main fcec1c56a9; isolated boolean xor and date sample failures, continuing remaining examples (tip 0c6cb70c31e28d76d40bdc2eb1011e266141deee)\n\nprogress: reflection sample uses canonical definition; its outcome test passes; help and remaining samples need investigation (tip d6ba7be8ba)\n\nprogress: canonical reflection definition slice landed on main d6ba7be8ba; isolated help and generic function-type alias refusals; investigating remaining samples (tip 4463397dad)\n\nprogress: reflection definition landed d6ba7be8ba; meta and function-type alias refuse, boolean xor rewrite must preserve integer xor; remaining sample work (tip 707e6f02be)\n\nprogress: added outcome coverage for binary mark display and arithmetic, both currently fail; reflection metadata, bool xor, dates and function aliases still need work (tip 022c9e1251)\n\nReleased 2026-10-31 by codex: agent gone (codex); branch: sample-gaps-types (pushed, not merged)\n\nprogress: merged current main; binary mark outcome remains on branch; checking remaining sample failures (tip 784e2fde45)\n\nprogress: merged main and reproduced bool xor, binary display, type alias and metadata gaps; no correct lib-only fix found, existing binary outcome coverage remains on branch (tip 4442428a0d)\n\nprogress: isolated variant matching failure after constructor succeeds; existing match tests cover it, binary mark regression remains on branch; remaining samples need core support (tip af08f2a27a)\n\nprogress: reproduced existing at-least/at-most operator gap and tried local rewrites; existing binary display outcome remains on branch; remaining samples need compiler support (tip 942cb19049)\n\nprogress: merged current main; continuing the remaining sample gaps (tip 510b10da196eb091175346761445b854bf47c4a5)\n\nprogress: merged current main and reran binary display outcomes; both still fail and bool xor, function aliases, and meta still need compiler support (tip 33f02fb4d709e66f6e12124c9e22a1d483ae5a77)\n\nReleased 2026-10-31 by codex: agent gone (codex); branch: sample-gaps-types (pushed, not merged)\n\nReleased 2026-10-31 by its agent: Codex parked it 6× on 2026-10-31 (branch sample-gaps-types, notes/handover/sample-gaps-types.md): left binary display, bool xor, dates, reflection, function-type aliases, variant matching, English comparison words — mostly core\n\nunmerged-branches review 2026-11-01: left. The branch is only a handover note plus test_binary_mark_display (str(5 as binary) '0b101'), red on main; no fix to land. Merges cleanly.\n\ndismiss (cleanup 2026-11-01, restructuring-hold): branch sample-gaps-types at 33f02fb4d7 deleted; its diff against main is data/patches/sample-gaps-types.patch in the main checkout. Notes only; the card is retired from Codex (needs core).\n\nTriage 2026-11-06: no core change needed: each is an 'outside the core … (no owner)' refusal: owners belong in extensions/ (xor on bool, data(…), enum members, dir, as returns)\n\nDone already: bits, data_structures, reflection, return_polymorphism run on main; left samples/numbers/dates.warp:23 zoned literal 2030-07-01T09:30[America/New_York] (units-time) (sprint-media-samples)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
  }
 }
