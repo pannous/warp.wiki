@@ -52160,5 +52160,263 @@
    "type": "Issue"
   },
   "left_board": "2026-11-08"
+ },
+ "rebuild-fresh-worktree": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGtTEc",
+  "title": "scripts/rebuild.sh in a fresh worktree fails at…",
+  "updated": "2026-11-07T02:14:13Z",
+  "key": "rebuild-fresh-worktree",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-07T02:14:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdLlE_w",
+   "title": "scripts/rebuild.sh in a fresh worktree fails at…",
+   "body": "Original title: rebuild-fresh-tree-modules: scripts/rebuild.sh in a fresh worktree fails at step runtime, 'the program links warp/unicode, but there is no <tree>/lib/modules/unicode.wasm': the runtime step links a standard module before the modules step builds lib/modules (ignored, not cloned by cowtree); workaround cp -Rc the installed modules/\n\nAdded by warp-structure-item with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296569927\n\nalso runtime.wasm: 'the program links warp_runtime, but there is no <tree>/lib/runtime.wasm'; workaround cp -c the installed runtime.wasm/warp.wasm too\n\nFixed in [14c8d8f748](https://github.com/pannous/warp/commit/14c8d8f74831826e96fbfdef83592e4667996c7b): Merge origin/main into nfc-fresh-build (card rebuild-fresh-worktree): a brand-new worktree builds its compiler again — rebuild.sh starts a lib/ without runtime.wasm and modules from the installed warp's, since the runtime step's compiler compares texts by NFC (modules/unicode.wasm on runtime.wasm), which only that step and the next write; the NFC quick check asks the host only for code points NFC can change (combining marks that compose, NFC_QC No singletons, blocks not known free of them), so the compiler's own operator and glyph compares stay byte compares. Clean re-merge: main's new commits touch none of the branch's files",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "typed-refusal-position": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGtTwk",
+  "title": "a lambda's assignment refused by a captured…",
+  "updated": "2026-11-07T01:24:48Z",
+  "key": "typed-refusal-position",
+  "agent": "warp-sprint-spec",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T00:44:16Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T01:24:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdLl8Ew",
+   "title": "a lambda's assignment refused by a captured…",
+   "body": "Original title: a lambda's assignment refused by a captured variable's declared type points at the declaration (1:4), not at the assignment in the lambda\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296570633\n\nFixed in [9eaf0e00bd](https://github.com/pannous/warp/commit/9eaf0e00bd7b5fdd03bc1f2a8c3116a62a79e6f6): Merge typed-refusal-position: a value a captured typed variable refuses is reported where the lambda assigns it (x: int = 2; f = () => { x = 2.5 } at 1:25, the lambda's x), not at the declaration",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "playground-host-word": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGtcL4",
+  "title": "in the playground a host word's JS exception ends…",
+  "updated": "2026-11-07T02:47:41Z",
+  "key": "playground-host-word",
+  "agent": "warp-sprint-text-collections",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T02:40:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T02:47:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdLuaYA",
+   "title": "in the playground a host word's JS exception ends…",
+   "body": "Original title: page-host-errors-uncatchable: in the playground a host word's JS exception (read_bytes of a missing file) ends the run; warp's try never catches it. Host failures must come back as warp errors as they do natively (web/playground/host*.js)\n\nAdded by warp-sprint-runtime-cleanup with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296579262\n\nFixed in [5a4a3d1689](https://github.com/pannous/warp/commit/5a4a3d16897acaad38b3dc7ddd39355d15d16b24): fix(playground-host-word, page-host): every page host word through one wrapper, its failure the program's error a try catches as natively (read_bytes of a missing file); a host word's text argument of any length, read part by part through shown_from as the native driver does",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "second-print": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGtdDA",
+  "title": "on every 1 second { print \"x\" } alone fails",
+  "updated": "2026-11-07T03:13:48Z",
+  "key": "second-print",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T02:08:41Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T02:10:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdLvQBQ",
+   "title": "on every 1 second { print \"x\" } alone fails",
+   "body": "Original title: timers-every-second-owner: `on every 1 second { print \"x\" }` alone fails 'the call timer_every(…) (no owner)'; with `on every 300 ms` or beside `at 9:00 {…}` it runs (native, found on card native-timers)\n\nAdded by warp-sprint-types with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296580144\n\nFixed in [64b7087b55](https://github.com/pannous/warp/commit/64b7087b556aa088c4d6accd19fb05be77c03649): fix(native-timers): the merge's leftover conflict markers removed (timers slot beside the channel listeners)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbkGo9w",
+    "title": "parsing and braceless calls (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "scripts-samples": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGtxEE",
+  "title": "scripts/samples-web.sh compares only a sample's…",
+  "updated": "2026-11-07T03:14:03Z",
+  "key": "scripts-samples",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T01:41:54Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T01:58:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdME1WA",
+   "title": "scripts/samples-web.sh compares only a sample's…",
+   "body": "Original title: page-check-interactions: scripts/samples-web.sh compares only a sample's first render; where a sample declares interactions (page_elements' Greet click: document.title, who.focus()) the page check should exercise them and compare after (playground-presentable, for warp-playground)\n\nAdded by warp-structure-item with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296600641\n\nFixed in [3e08b7d371](https://github.com/pannous/warp/commit/3e08b7d371a6691a0772f1264d530aefa148ad5f): Merge scripts-samples into main (card scripts-samples): samples declare interactions as # check: <steps> → <text> (decision sample-checks); lib/markup.warp type_into and WARP_PAGE_STEPS; warp app check runs them natively in the hidden web view, scripts/samples.sh too; test_in_browser.py --samples clicks and types them in the page; checks on counter, keyed_counters (pass both ways) and page_elements (fails both ways, cards bare-name and who-focus)\n\nFixed in [7ba6a83cb4](https://github.com/pannous/warp/commit/7ba6a83cb4073670a1f7cab275d814aa6c4208c7): Merge scripts-samples into main (card scripts-samples): samples declare interactions as # check: <steps> → <text> (decision sample-checks); lib/markup.warp type_into and WARP_PAGE_STEPS; warp app check runs them natively in the hidden web view, scripts/samples.sh too; test_in_browser.py --samples clicks and types them in the page; checks on counter, keyed_counters (pass both ways) and page_elements (fails both ways, cards bare-name and who-focus)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdMEwUg",
+    "title": "page check exercises sample interactions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "page-host": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGt4Cc",
+  "title": "a page host word refuses an argument over 64 KB",
+  "updated": "2026-11-07T02:47:52Z",
+  "key": "page-host",
+  "agent": "warp-sprint-text-collections",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T02:47:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T02:47:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdMMx2A",
+   "title": "a page host word refuses an argument over 64 KB",
+   "body": "Original title: page-host-word-64kb: a page host word refuses an argument over 64 KB (a host word's argument is too long to show, the slim compiler shows at most SHOWN_PART): the page host must take any length\n\nAdded by warp-sprint-runtime-cleanup with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296607783\n\nFixed in [5a4a3d1689](https://github.com/pannous/warp/commit/5a4a3d16897acaad38b3dc7ddd39355d15d16b24): fix(playground-host-word, page-host): every page host word through one wrapper, its failure the program's error a try catches as natively (read_bytes of a missing file); a host word's text argument of any length, read part by part through shown_from as the native driver does",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "playground-use": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGt8VA",
+  "title": "playground use markup fails No such file",
+  "updated": "2026-11-07T02:08:08Z",
+  "key": "playground-use",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-07T02:08:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdMR2RQ",
+   "title": "playground use markup fails No such file",
+   "body": "Original title: playground page: `use markup` (explicit) fails with \"read <program folder>/markup.wasm failed: No such file or directory\" — test/web/test_markup_handlers 1 of 14 in the page on main 057bffab3e (ok on 11-06 06:40 abd57e508d); natively fine. The page looks for a used standard module beside the program instead of warp-lib/modules\n\nAdded by warp-markup-handler-spacing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296612176\n\nClosed as obsolete: duplicate of after-push-page-smoke-1107 (66750e7dc5 own_module_beside reads <program folder>/<module>.wasm; runtime-cleanup fixes it on page-own-module-read)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdKVokA",
+    "title": "style block selectors and rendering"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
  }
 }
