@@ -31952,5 +31952,1592 @@
    "type": "Issue"
   },
   "left_board": "2026-11-07"
+ },
+ "slices": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCZxII",
+  "title": "slices",
+  "updated": "2026-11-06T12:46:55Z",
+  "key": "slices",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T12:46:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY0NOWg",
+   "title": "slices",
+   "body": "later create a hint to beautify the excess and slices of lists and strings\n\nname[#no_field_prefix..]\nname from: #no_field_prefix\n\n\nlater hint:\nname[x]\nname at: x+1\n\nTriage 2026-11-06: no core change needed: a style hint (name[#prefix..] → name from: …), lint text that fits extensions/text_lints.warp; low value, could also be dropped\n\nClosed as obsolete: esoteric: a beautifier hint for name[#prefix..]; low value (sprint-spec)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "cli-edge-tests": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGPkCE",
+  "title": "lib/cli: edge tests for choices and subcommands",
+  "updated": "2026-11-07T09:59:31Z",
+  "key": "cli-edge-tests",
+  "agent": "Grok Coder B",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T14:39:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-06T14:41:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABctazEg",
+   "title": "lib/cli: edge tests for choices and subcommands",
+   "body": "2026-11-06 ~15:06 CET Supervisor: Claude queued after use-time-instant (lib/cli). Standing user prefer mainstream over edge-case tests — keep coverage important/mainstream if you work this. HOLD no main push.\n\n2026-11-06 ~15:16 CET Supervisor: #5 for B after hGgleE (lib/cli; prefer mainstream coverage). Then use-time-instant only after Duration on main. HOLD.\n\nFixed in [205f83c16](https://github.com/pannous/warp/commit/205f83c16e41a2672fbad024dc7aecdb9fd0201e): Merge hGgleE (9ef22bc9b): guide-matching Day example uses today's weekday\n\nClose note (Grok Coder B ~15:41 CET): no new tip — mainstream choices+subcommands already covered in test_cli_coverage / test_cli_commands / test_cli_commands_help. Audit: /workspace/handover/hGPkCE/progress.md. Six help-pad reds are core (char * at lib/cli.warp:156), out of scope. Linked Done sha is incidental (prior land); not a fix commit for this card.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "jsx": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCZ6Rg",
+  "title": "jsx",
+  "updated": "2026-11-06T15:21:28Z",
+  "key": "jsx",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T15:21:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY0Vvyg",
+   "title": "jsx",
+   "body": "later we should also support inline html / jsx / extensions like\n\n`\n\n{@body const [hue,setHue] = DIL.useState(0)}\n{@body const color = `hsl(${hue}, 100%, 50%)`}\n\n<box gap={3}>\n  <box background={color} height=\"130px\"\n       radius=\"xl\" align=\"center\" justify=\"center\">\n    <text\n      color={hue >= 45 && hue <= 190 ? \"#111111\" : \"#ffffff\"}\n      weight=\"medium\">\n      Hue: {hue}°\n    </text>\n  </box>\n\n  <slider min={0} max={360} step={1}\n          value={hue} onChange={setHue}/>\n\n  <row justify=\"between\" align=\"center\">\n    <text color=\"secondary\" size=\"xs\">\n      0° **Red**\n    </text>\n    <text weight=\"medium\" tabularNums>{color}</text>\n    <button size=\"sm\" color=\"secondary\" variant=\"outline\"\n            onClick={()=>GenUI.copy(color)}>\n      <icon name=\"copy\" size=\"xs\"/> Copy\n    </button>\n  </row>\n\n  <svg viewBox=\"0 0 360 18\" width=\"100%\" height=\"18px\">\n    <defs>\n      <linearGradient id=\"rainbowHue2\">\n        {#each [0,60,120,180,240,300,360] as h}\n          <stop offset={`${h/360*100}%`}\n                stopColor={`hsl(${h},100%,50%)`}/>\n        {/each}\n      </linearGradient>\n    </defs>\n    <rect x=\"0\" y=\"0\" width=\"360\" height=\"18\"\n          rx=\"6\" fill=\"url(#rainbowHue2)\"/>\n    <rect\n      x={Math.max(2,Math.min(352,hue-4))}\n      y=\"1\" width=\"8\" height=\"16\" rx=\"3\"\n      stroke=\"white\" strokeWidth=\"2\" fill={color}/>\n  </svg>\n</box>\n`\n\nTriage 2026-11-06: needs a user decision: inline JSX/HTML with {expr} holes is a large new syntax beside lib/markup.warp: does the user want it now, and as an extension or a markup library form?\n\nuser (rounds 15-17): now, as an extension; inline HTML warns that warp format converts it to markup (sprint-web)\n\nFixed in [5ecb23eab3](https://github.com/pannous/warp/commit/5ecb23eab3fe1ff6c73306a4fad96b563d1abe08): Merge sprint-web into main (card jsx): inline HTML where an expression starts reads as warp markup, with a warning that warp format writes it so; warp format does the rewrite",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "open-ended": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAPP7A",
+  "title": "Open-ended ticket. As we develop the language, we…",
+  "updated": "2026-11-06T09:18:43Z",
+  "key": "open-ended",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:18:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWsMmHQ",
+   "title": "Open-ended ticket. As we develop the language, we…",
+   "body": "Original title: Open-ended ticket. As we develop the language, we need to adjust the lean proofs.\n\nconcerning the Lean model proof, we need to check if new proofs are needed once a day.\n\ntriage 2026-10-30:\n\nClosed as obsolete: open-ended recurring chore, not a card: the Lean model (lean/WarpTypes) is checked by a routine, no work to close (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "bend-verdict": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg__Fag",
+  "title": "Bend --verdict pins Lean 4.34.0",
+  "updated": "2026-11-06T10:04:03Z",
+  "key": "bend-verdict",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T10:04:03Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLV5eQ",
+   "title": "Bend --verdict pins Lean 4.34.0",
+   "body": "Original title: Bend --verdict requires exact Lean 4.34.0 but current Lean is 4.34.1\nModify band to not pin it.\n\nTriage 2026-11-06: needs a user decision: no Bend --verdict tool in this repo (lean/WarpTypes/lean-toolchain already pins v4.34.1); which tool/repo does the card mean?\n\nClosed as obsolete: user, triage round 7-8 (decisions 599ff1241c, a353e29c08)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "how-did": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBGjNo",
+  "title": "How did it go so wrong? Why did no one catch it?",
+  "updated": "2026-11-06T09:16:39Z",
+  "key": "how-did",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:16:39Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLYy5Y",
+   "title": "How did it go so wrong? Why did no one catch it?",
+   "body": "Original title: 'the compiler replaces them with the browser's key name, \"Escape\". That only happens where something is compared with key or held_key  YIKES that's exactly the special edge case extra code bloat that we want to avoid. We want the functionality, but from first principles, beautifully, with types and so on. How did it go so wrong? Why did no one catch it? Give me a report and a suggestion how we can improve our pipeline to avoid this next time.\n\nDone already: no key-name special case left in core/ or extensions/ (no 'Escape'); lib/keys.warp:7 Key enum, typed 'held_key == Key.left' (triage 2026-11-06)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "export-laws": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_9gHk",
+  "title": "Export laws to LAWS.bend",
+  "updated": "2026-11-06T09:16:04Z",
+  "key": "export-laws",
+  "agent": "codex-root",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-06T09:16:04Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLVzwc",
+   "title": "Export laws to LAWS.bend",
+   "body": "Original title: laws: export pure annotated warp functions + laws to LAWS.bend for cross-checking with bend PROOF.bend --verdict (optional, notes/bend.md)\n\nUncommitted work (77 lines in src/law.rs, type_model.rs, main.rs …) saved as data/patches/export-laws-uncommitted.patch; branch merged\n\nClosed as obsolete: the work was Rust (src/law.rs, type_model.rs); the Rust compiler is gone (triage 2026-11-06)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "aot-shared": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg-sEU4",
+  "title": "Shared runtime module (parked)",
+  "updated": "2026-11-06T09:14:07Z",
+  "key": "aot-shared",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:14:07Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLSSm8",
+   "title": "Shared runtime module (parked)",
+   "body": "Original title: aot: one shared runtime module linked to every program (parked)\n\nMeasured 2026-10-05 (notes/aot.md): after dead-function elimination f(x):=x+1 compiles in 14.7 ms single-threaded (empty module 7 ms), cwasm 92 KB; a shared runtime would bring it to ~7 ms / ~55 KB, about -3 s of a 35 s cold suite, nothing with a warm module cache. Cost: memory, text_heap and exception tags imported from the runtime, identical GC rec groups, a runtime instance per store (run_main, tasks, guarded_call, run_block), host.js, standalone exe with two modules.\n\nClosed as obsolete: overtaken by zero-bake/load-time linking (decision 2026-11-05 L5): every program now links the prelude/runtime module, which is the shared runtime (triage 2026-11-06)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "code-golf": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_m7N4",
+  "title": "Try code golf problems in warp",
+  "updated": "2026-11-06T09:14:55Z",
+  "key": "code-golf",
+  "agent": "warp-keywords",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-06T09:14:55Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLU6fY",
+   "title": "Try code golf problems in warp",
+   "body": "Original title: code golf: find some code golf pages on the internet. Try to implement them in warp and compare with other results. Keep different solutions for comparison in a folder.\n\nDone already: samples/golf/ holds 58 files of code.golf problems with long and short solutions (e.g. 99-bottles-of-beer.warp/.short.warp) (triage 2026-11-06)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "write-hook": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_BX1o",
+  "title": "Write hook denies some contents",
+  "updated": "2026-11-06T15:02:02Z",
+  "key": "write-hook",
+  "agent": "warp-d2",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-06T15:02:02Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLTFRg",
+   "title": "Write hook denies some contents",
+   "body": "Original title: Write hook: .claude/hooks/claudeignore-hook.sh denies the Write tool with \"No stderr output\" for some contents (any path, also the scratchpad; run by hand with a small payload it exits 0); seen 2026-10-07 writing a Python file with regexes and f-strings; files had to be written with a quoted heredoc\n\nTriage 2026-11-06: no core change needed: .claude/hooks/claudeignore-hook.sh is a repo hook script, no core change\n\nFixed in [1efe8c8cbd](https://github.com/pannous/warp/commit/1efe8c8cbd58ad39faec11b843792b7c9cd27a87): Merge remote-tracking branch 'origin/main' into sprint-tooling",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "web-view": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhADFVQ",
+  "title": "Web view lacks exec/native words",
+  "updated": "2026-11-06T09:22:27Z",
+  "key": "web-view",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:22:27Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWGTI",
+   "title": "Web view lacks exec/native words",
+   "body": "Original title: warp app: a page whose program calls exec/native words hydrates in the web view without them (host.js has no os.exec); bridge std_io to the native host over wry IPC\n\nClosed as obsolete: the wry web view of warp app was Rust; the native warp (core/native) has no web view (triage 2026-11-06)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "webview-support": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhADFbQ",
+  "title": "Webview support on Linux and Windows",
+  "updated": "2026-11-06T09:22:27Z",
+  "key": "webview-support",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:22:27Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWGTM",
+   "title": "Webview support on Linux and Windows",
+   "body": "Original title: warp app web view on Linux (webkit2gtk dev packages on builders) and Windows (WebView2); macOS only now (src/webview.rs)\n\nClosed as obsolete: src/webview.rs was the Rust implementation, gone from main (triage 2026-11-06)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "dotted-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI4y0",
+  "title": "Dotted list() yields empty list",
+  "updated": "2026-11-06T13:56:25Z",
+  "key": "dotted-list",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T11:03:23Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLWYVM",
+   "title": "Dotted list() yields empty list",
+   "body": "Original title: x=[1,2]; x.list() gives [1 2].ø: the member list() after the dot becomes the empty list (not list_constructor_calls; also in the release build)\n\nUser 2026-10-12: x.list() is not a wanted feature, just x.f() = f(x) applied to the conversion; we have x as list. Fix = give list(x) (= x as list) or a welcoming error pointing to x as list, never the wrong ø.\n\nTriage 2026-11-06: no core change needed: give list(x) = x as list or a welcoming error in lib/list.warp (user 2026-10-12); no core change\n\nDone already: x=[1,2]; x.list() is [1, 2] on main (sprint-media-samples/misc)\n\nClosed as obsolete: already done: x.list() is [1, 2] on main (runtime-cleanup)",
+   "assignees": {
+    "nodes": []
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "self-showcase": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAK0nw",
+  "title": "warp parses itself: showcase sample",
+  "updated": "2026-11-06T12:41:02Z",
+  "key": "self-showcase",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T11:33:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWnnxOA",
+   "title": "warp parses itself: showcase sample",
+   "body": "The warp-written parser as a playground sample and a guide section. Step of notes/self_hosting.md.\n\nTriage 2026-11-06: no core change needed: no sample shows the warp-written parser yet; a samples/ program plus a guide section, no core change\n\nFixed in [97855b6150](https://github.com/pannous/warp/commit/97855b6150b17944a2f335f98e0f934f2e5c6a77): feature(minor)(self-showcase): samples/advanced/self_parser.warp and the guide's \"Warp reads itself\": parse runs the compiler's own warp parser, its tree walked as plain data, written as warp parse writes it ((sprint-runtime-cleanup))\n\nDone already: d188722: samples/functions/warp_reads_warp.warp (a calculator on parse's trees) and guide section Warp reads warp (guide.md, guide-expert.md) (cloud-01)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWJNYEQ",
+    "title": "self-hosted language (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "build-app-bundle": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhATE_A",
+  "title": "warp build --app: a macOS bundle page.app beside…",
+  "updated": "2026-11-06T12:41:38Z",
+  "key": "build-app-bundle",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T12:41:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWwIxdw",
+   "title": "warp build --app: a macOS bundle page.app beside…",
+   "body": "Original title: warp build --app: a macOS bundle page.app (double-click in Finder, Dock icon) of a page program, beside the executable warp build makes (card build-links)\n\nTriage 2026-11-06: no core change needed: no `--app` in core/native/warp.warp build; a scripts/ or lib/ bundler (Info.plist + executable) beside `warp build`; may need one flag in core/native/warp.warp\n\nFixed in [f115d9b706](https://github.com/pannous/warp/commit/f115d9b7060230489168e3a357c45d87f64a3068): fix(build-app-bundle): warp build app, the executable as a macOS .app bundle (`warp build app app.warp` (extensions/commands/build.warp build_app): app.app with Contents/MacOS/<exe> + libwarp_* + Info.plist, codesigned on macOS; smoked on Linux (rebuilt warp.wasm, hello, bundle runs from its own libwarp_wasmtime); no core change (a build word, not a flag) (cloud-07))",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwS6w",
+    "title": "agent tooling, gate and CLI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "amp-compose": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAcqqw",
+  "title": "& as inverse function composition gives 'square…",
+  "updated": "2026-11-06T12:41:04Z",
+  "key": "amp-compose",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T11:11:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5RmIQ",
+   "title": "& as inverse function composition gives 'square…",
+   "body": "Original title: & as inverse function composition (wiki/&.md): square & print 2 == print(square(2)) gives 'square needs 1 argument'; now that & of ints is bitwise (operator-shall), decide whether & between functions still composes (found by warp-docs-sync)\n\nDecided (implied by the user's unified-operator rule, Interviewer 2026-10-13): & of two functions composes, (square & print)(2) prints 4; square & print 2 parses as square & (print 2), an error with fix (square & print)(2); ∘ is an alias. Ints → bits, truth values → logical and stay.\n\nCorrection (Interviewer, from wiki/&.md, the user's spec): square & print 2 = print(square(2)), prints 4, and must work: function names joined by & compose before the trailing argument applies. No error.\n\nTriage 2026-11-06: no core change needed: decided (wiki/&.md): square & print 2 = print(square(2)); `|` composition exists in extensions/sugar/calls.warp:46, & between functions can be a rule beside it\n\nFixed in [927f248a5f](https://github.com/pannous/warp/commit/927f248a5fbacf6ed8f96744eb4cd3d624e99b4e): fix(amp-compose): & between two functions composes them in reading order ((sprint-spec))\n\nFixed in [927f248a5f](https://github.com/pannous/warp/commit/927f248a5fbacf6ed8f96744eb4cd3d624e99b4e): fix(amp-compose): & between two functions composes them in reading order (on main (& of two functions) + e735224: the applied forms square & print 2, inc & dbl(3), test_amp_compose.warp (cloud-01))",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "shell-symbolic-mode": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAc4Eg",
+  "title": "shell symbolic mode: in the repl, z = y*y before…",
+  "updated": "2026-11-06T12:41:17Z",
+  "key": "shell-symbolic-mode",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T12:41:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5e4CA",
+   "title": "shell symbolic mode: in the repl, z = y*y before…",
+   "body": "Original title: shell symbolic mode (wiki/shell.md): in the repl, z = y*y before y exists stays symbolic until asked, then prints y*y, (x+x)*(x+x), (3+3)*(3+3) (found by warp-docs-sync, wiki audit)\n\nTriage 2026-11-06: no core change needed: repl behavior lives in lib/repl.warp; no symbolic mode anywhere yet\n\nFixed in [84e0a961ae](https://github.com/pannous/warp/commit/84e0a961ae817c2466ae6aeb73d11dcede70bd0f): fix(shell-symbolic-mode): the shell's symbolic mode, lib/symbolic.warp and :symbolic in lib/repl.warp (lib/symbolic.warp + :symbolic/:direct in lib/repl.warp, wiki/shell.md example exact; test/modules/test_symbolic.pairs.warp (7 pass); repl flow checked with eval since the Linux driver lacks os.compile_wasm; wiki shell.md \"(planned)\" can go (cloud-05))",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "circumfix-operators": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAc4Lo",
+  "title": "custom circumfix operators on the unicode brackets",
+  "updated": "2026-11-06T09:14:53Z",
+  "key": "circumfix-operators",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:14:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5e_KQ",
+   "title": "custom circumfix operators on the unicode brackets",
+   "body": "Original title: custom circumfix operators on the unicode brackets (wiki/list.md: ﹛﹜ 〚〛 «» 《》 … act as groups, user overloads planned; also ‖…‖ norm, ⌊…⌋ floor, ⌈…⌉ ceiling) (found by warp-docs-sync, wiki audit)\n\nDone already: extensions/circumfixes.warp: `circumfix operator ⌊ ⌋ := floor`, ‖x‖ norm, user circumfix overloads on any pair (parser.warp:136 reader) (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "lisp-definition": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdG-o",
+  "title": "lispy definition notation reads like other…",
+  "updated": "2026-11-06T09:17:40Z",
+  "key": "lisp-definition",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:17:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5tWsw",
+   "title": "lispy definition notation reads like other…",
+   "body": "Original title: lispy definition notation (wiki/code.md: '(def square (number x) (times x x))' reads like the other definition forms): today it is undefined, square stays math's (found by warp-docs-sync, wiki audit)\n\nClosed as obsolete: esoteric syntax: (def square (number x) (times x x)) beside def/:= forms; word-arithmetic-infix (2026-11-01) undid `times` as an infix word (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "inner-outer-operators": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdLaQ",
+  "title": "inner and outer list operators",
+  "updated": "2026-11-06T13:40:11Z",
+  "key": "inner-outer-operators",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T13:40:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5xfrA",
+   "title": "inner and outer list operators",
+   "body": "Original title: inner and outer list operators (wiki/list.md): x \\+ x = (2 4) inner addition, x /+ x = (2 3; 3 4) outer addition; today '\\' is an unexpected character (.+ works) (found by warp-docs-sync, wiki audit)\n\nTriage 2026-11-06: no core change needed: no \\+ or /+ anywhere; can be declared operators in lib/list.warp through extensions/declared_operators.warp (the '\\' glyph may need an extension glyph owner)\n\nFixed in [6cc2d223ac](https://github.com/pannous/warp/commit/6cc2d223acd11578e7327fd852d4edc355ead16c): Merge origin/main into the landing of Merge cloud-03 (a61b23c547) into main: cloud sprin…",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "operator-word-aliases": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdM_M",
+  "title": "operator word aliases missing: et, subtract, mul…",
+  "updated": "2026-11-06T09:18:46Z",
+  "key": "operator-word-aliases",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:18:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5zJ_Q",
+   "title": "operator word aliases missing: et, subtract, mul…",
+   "body": "Original title: operator word aliases from wiki/operator.md missing: et, subtract, mul, multiply, equal, more, bigger, less, smaller, to-the; '2 to the power 3' (power needs 2 arguments), square_root without use math; ^| for xor is 'Unexpected character' (found by warp-docs-sync, wiki audit)\n\nClosed as obsolete: decision word-arithmetic-infix undone 2026-11-01 (aliases only, no infix words; word-arithmetic-parked); subtract/multiply/equal are the row names in lib/aliases.warp:18-37 (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "bool-xor": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdNHg",
+  "title": "xor of truth values gives 1/0, not yes/no",
+  "updated": "2026-11-06T09:14:35Z",
+  "key": "bool-xor",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:14:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5zSBg",
+   "title": "xor of truth values gives 1/0, not yes/no",
+   "body": "Original title: xor of truth values gives 1/0, not yes/no: 'yes xor no' is 1, 'yes ⊻ yes' is 0 (found by warp-docs-sync, wiki/operator.md)\n\nDone already: test/results.txt:12122-12125 'yes xor no' yes, 'yes xor yes' no (test/operators/test_bools_as_ints.pairs.warp) (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "mutation-phrases": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdNSQ",
+  "title": "mutation phrases from wiki/operator.md are…",
+  "updated": "2026-11-06T13:40:14Z",
+  "key": "mutation-phrases",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T13:40:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5zb6g",
+   "title": "mutation phrases from wiki/operator.md are…",
+   "body": "Original title: mutation phrases from wiki/operator.md: increase x, increase x by 2, reduce x, reduce x by 2, divide x by 2 are undefined (reduce x by 2 even reads as fold); reduce clashes with the fold word (found by warp-docs-sync, wiki audit)\n\nTriage 2026-11-06: no core change needed: increase x by 2, divide x by 2 are lib/ phrase rewrites (rewrite increase $x by $n => $x += $n); reduce clashes with fold, decide or drop that one\n\nFixed in [db3b5a2ce1](https://github.com/pannous/warp/commit/db3b5a2ce167371e78ca39518203fb72dfff877f): Merge origin/main into the landing of Merge cloud-04 (7e76e9c00f) into main: c…",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "meta-tagged-data": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdNuw",
+  "title": "meta keys on undeclared tagged data",
+  "updated": "2026-11-06T11:11:44Z",
+  "key": "meta-tagged-data",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T11:11:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5z2fQ",
+   "title": "meta keys on undeclared tagged data",
+   "body": "Original title: meta keys on undeclared tagged data: 'p = point{x:1 y:2 @source:\"gps\"}; p.@source' is 'key not found' (works with class point declared, and on plain maps) (found by warp-docs-sync, wiki/meta.md)\n\nTriage 2026-11-06: no core change needed: p.@source on undeclared tagged data: works on declared classes and plain maps, so the tagged-literal lowering (extensions/) should keep @ keys like a map\n\nFixed in [a0417afd60](https://github.com/pannous/warp/commit/a0417afd6059f11007360b0ac68c2b42f2879c7e): test(meta-tagged-data): p.@source of undeclared tagged data reads, already (already worked; test added (sprint-spec))",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "property-get": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdPSc",
+  "title": "getter field 'age:get{2026 - 1996}' gives the…",
+  "updated": "2026-11-06T09:19:44Z",
+  "key": "property-get",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:19:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW51S4Q",
+   "title": "getter field 'age:get{2026 - 1996}' gives the…",
+   "body": "Original title: getter field 'age:get{2026 - 1996}' (wiki/property.md: the same as age:{2026 - 1996}) gives the pair get:30 instead of 30 (found by warp-docs-sync, wiki audit)\n\nUser 2026-10-16 changed: accessors are assignment-shaped definitions: canvas.width := canvas_width; canvas.width = it := canvas(it, canvas_height); no setter = read-only (decisions.md property-accessors)\n\nRefined by user: plain overloads by arity: canvas.width := canvas_width (get), canvas.width(w) := canvas_width = w or canvas.width := canvas_width = it (set); canvas.width = 5 calls the setter\n\nProperty accessors as warp definitions landed with graphics-properties (ac5f5317b): o.p := getter, o.p(v) := setter. Class getter fields like age:get{…} were replaced by that decision (property-accessors).\n\nDone already: replaced by decision property-accessors (decisions.md:509): o.p := getter, o.p(v) := setter landed (ac5f5317b, extensions/property_accessors.warp); age:get{…} form dropped (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "with-do-block": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdiik",
+  "title": "with context do … end blocks",
+  "updated": "2026-11-06T13:25:45Z",
+  "key": "with-do-block",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T12:41:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6HtXA",
+   "title": "with context do … end blocks",
+   "body": "Original title: with context do … end blocks (wiki/with.md, beauty.md)\n\nTriage 2026-11-06: no core change needed: with context do … end as a sugar rule in extensions/sugar/ (or esoteric: drop?)\n\nuser (triage rounds 11-14): park; maybe a library with context: block, actions: block\n\nFixed in [e21ddbf377](https://github.com/pannous/warp/commit/e21ddbf37722b37489ee90f5030d82385cef9588): fix(with-do-block): `with object do … end` as sugar, extensions/sugar/with_blocks.warp (smoked on a cloud rebuild; extensions/sugar/with_blocks.warp (4 rules, no rebuild needed) + test/functions/test_with_blocks.pairs.warp (6 pass); multi-word method phrases (begin path) not read (cloud-05))\n\nDone already: user keeps it as built: cloud-05's 4 sugar rules + test_with_blocks (e21ddbf); a Python-style resource with may come later as a library form",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "alias-declaration": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdix4",
+  "title": "alias u32 => unsigned int declarations",
+  "updated": "2026-11-06T09:14:04Z",
+  "key": "alias-declaration",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:14:02Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6H9nQ",
+   "title": "alias u32 => unsigned int declarations",
+   "body": "Original title: alias u32 => unsigned int declarations (wiki/alias.md)\n\nDone already: `alias … => …` and `alias int = i32` declarations work in libraries: lib/matrix.warp:17, lib/compute_toys.warp:13 (extensions/alias_arrows.warp) (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "operator-precedence-declaration": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdi3o",
+  "title": "operator ++ has precedence above operator *",
+  "updated": "2026-11-06T09:18:45Z",
+  "key": "operator-precedence-declaration",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:18:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6IEBw",
+   "title": "operator ++ has precedence above operator *",
+   "body": "Original title: operator ++ has precedence above operator * (wiki/Features.md)\n\nDone already: `operator ⊕ has precedence above *` is read by extensions/declared_operators.warp:1 and used in lib/list.warp:80 (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "entity-names": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdjDs",
+  "title": "backslash entity names: \\alpha = α, \\{aleph}",
+  "updated": "2026-11-06T09:15:50Z",
+  "key": "entity-names",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:15:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6IRsA",
+   "title": "backslash entity names: \\alpha = α, \\{aleph}",
+   "body": "Original title: backslash entity names: \\alpha = α, \\{aleph} (wiki/Features.md)\n\nClosed as obsolete: decision uniscript (notes/decisions.md:284): entities are \\:name and bare \\alpha is an error; implemented in extensions/entities.warp (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "of-with-definitions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdjKA",
+  "title": "age of car with year = car.year and age of…",
+  "updated": "2026-11-06T09:18:41Z",
+  "key": "of-with-definitions",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:18:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6IaBg",
+   "title": "age of car with year = car.year and age of…",
+   "body": "Original title: age of car with year = car.year and age of car{year} definitions (wiki/optional.md, scheme.md)\n\nClosed as obsolete: esoteric definition syntax (age of car with year = car.year, age of car{year}); implicit-def-parameters was undone 2026-11-01 (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "print-list-dispatch": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdjX4",
+  "title": "print dispatching on a list vs a number",
+  "updated": "2026-11-06T09:19:40Z",
+  "key": "print-list-dispatch",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:19:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6IocQ",
+   "title": "print dispatching on a list vs a number",
+   "body": "Original title: print dispatching on a list vs a number: print numbers = …, printf (wiki/all.md)\n\nDone already: print dispatches on value kind today (lists print as [..], numbers as numbers via prelude overloads in lib/prelude.warp); wiki/all.md example only (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "shell-backtick-run": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdjjA",
+  "title": "run shell commands and delete files",
+  "updated": "2026-11-06T12:41:16Z",
+  "key": "shell-backtick-run",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T12:41:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6IyGg",
+   "title": "run shell commands and delete files",
+   "body": "Original title: run `rm $file.name` shell commands and delete files in ls / (wiki/all.md, map.md, iteration.md, inventions.md)\n\nTriage 2026-11-06: no core change needed: lib/shell.warp:27 already has rm \"file\"; rm of each file of ls is a lib/shell.warp word over iteration\n\nFixed in [0aa868139f](https://github.com/pannous/warp/commit/0aa868139fcd0f210d323aa9e1803a973045a2aa): fix(shell-backtick-run): rm removes each path of a list, `rm ls(\"old\")` (rm takes a list (rm ls(\"old\")); exec sh \"rm $f\" is the safe command line; unsmoked effect: the native driver has no file.remove host word (new card wanted) (cloud-05))",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "functor-definitions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdjy8",
+  "title": "map function on list and IF condition:block…",
+  "updated": "2026-11-06T09:16:25Z",
+  "key": "functor-definitions",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:16:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6JCFg",
+   "title": "map function on list and IF condition:block…",
+   "body": "Original title: map function on list := … and IF condition:block then:block definitions (wiki/functor.md)\n\nClosed as obsolete: esoteric wiki/functor.md heads ('IF condition:block then:block'); covered by card definition-head-phrases (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "add-word-positions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdj6E",
+  "title": "add 1 2, 1 add 2, 1 2 add all resolve to add(1,2)",
+  "updated": "2026-11-06T10:04:24Z",
+  "key": "add-word-positions",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T10:04:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6JH1Q",
+   "title": "add 1 2, 1 add 2, 1 2 add all resolve to add(1,2)",
+   "body": "Original title: add 1 2, 1 add 2, 1 2 add all resolve to add(1,2) (wiki/Features.md)\n\nTriage 2026-11-06: needs a user decision: `add 1 2` works (test/results.txt:3228); `1 add 2`/`1 2 add` conflict with decision word-arithmetic-infix (undone 2026-11-01): drop them?\n\nClosed as obsolete: user, triage round 7-8 (decisions 599ff1241c, a353e29c08)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "capital-to-phrase": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdkbY",
+  "title": "To assign a photo to a contact: fails",
+  "updated": "2026-11-06T09:14:40Z",
+  "key": "capital-to-phrase",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:14:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6JoIw",
+   "title": "To assign a photo to a contact: fails",
+   "body": "Original title: To assign a photo to a contact: (capital To, two typed nouns) fails (wiki/inventions.md)\n\nClosed as obsolete: esoteric phrase syntax from wiki/inventions.md (capital `To …:` definitions); no trace in code (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "map-pair-iteration": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdmFI",
+  "title": "for pair in m: print pair.key fails with no field…",
+  "updated": "2026-11-06T10:47:37Z",
+  "key": "map-pair-iteration",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T10:47:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6LWuA",
+   "title": "for pair in m: print pair.key fails with no field…",
+   "body": "Original title: for pair in m: print pair.key fails with no field key; for key in m and for key, value in m work (wiki/inventions.md)\n\nTriage 2026-11-06: no core change needed: `for key, value in m` works; giving the loop item of a map a key/value pair is a for-sugar in extensions/ (pair.key field)\n\nClosed as obsolete: user (triage rounds 11-14): replaced by loop-variable",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "fold-bare-arguments": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdnL8",
+  "title": "sum := fold +; sum 1 2 3 fails; sum [1 2 3] works",
+  "updated": "2026-11-06T13:40:10Z",
+  "key": "fold-bare-arguments",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T13:40:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6MZ_A",
+   "title": "sum := fold +; sum 1 2 3 fails; sum [1 2 3] works",
+   "body": "Original title: sum := fold +; sum 1 2 3 (bare arguments collected into the fold's list) fails; sum [1 2 3] works (wiki/examples.md)\n\nTriage 2026-11-06: no core change needed: test/results.txt test_several_arguments.pairs.warp:4 and test_function_values.pairs.warp:22 fail 'outside the core: a value after an assignment' (even sum [1 2 3]); lower 'sum := fold +' as partial application in extensions/sugar/functions.warp\n\nFixed in [6cc2d223ac](https://github.com/pannous/warp/commit/6cc2d223acd11578e7327fd852d4edc355ead16c): Merge origin/main into the landing of Merge cloud-03 (a61b23c547) into main: cloud sprin…",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "constant-define-operator": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdoL0",
+  "title": "x ::= 3 constant definition does not parse",
+  "updated": "2026-11-06T10:47:37Z",
+  "key": "constant-define-operator",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T10:47:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6NZXQ",
+   "title": "x ::= 3 constant definition does not parse",
+   "body": "Original title: x ::= 3 constant definition does not parse: Unexpected character '=' (wiki/Footguns.md)\n\nTriage 2026-11-06: no core change needed: no ::= anywhere in core/ extensions/ lib/; declare it as an operator row (lib/aliases.warp, decision operator-rows-stay) lowered by extensions/sugar/declarations.warp; core/parsing only if the tokenizer refuses '::'\n\nClosed as obsolete: user (triage rounds 11-14): drop ::=",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "scene-3d": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdpzA",
+  "title": "3d scenes: bag of union-typed objects picks…",
+  "updated": "2026-11-06T12:41:15Z",
+  "key": "scene-3d",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T12:41:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6O8pg",
+   "title": "3d scenes: bag of union-typed objects picks…",
+   "body": "Original title: 3d scenes from wiki/3d.md: a bag of union-typed objects picks random members, default camera and lighting, a webgpu/wgsl subset\n\nTriage 2026-11-06: no core change needed: 3d scenes (wiki/3d.md): a lib/ module over the gpu/webgpu libraries (samples/gpu), no core\n\nFixed in [a72a12421f](https://github.com/pannous/warp/commit/a72a12421fcb062e7ceb15968181faf452bc79ec): fix(scene-3d): lib/scene.warp, a 3d scene declared as the things in it (lib/scene.warp + samples/gpu/scene_3d.warp + test/modules/test_scene.pairs.warp (6 pass); GPU render unsmoked (no adapter in the cloud). Found: a program global `count = …` shadows count() inside a used module (lib/random choice) -> new card wanted (cloud-05))",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "alias-preferences": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdqGk",
+  "title": "alias warning menu stored in…",
+  "updated": "2026-11-06T09:14:06Z",
+  "key": "alias-preferences",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:14:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6PQlg",
+   "title": "alias warning menu stored in…",
+   "body": "Original title: alias warning menu (convert this/all, ignore) stored in alias-preferences.wasp (wiki/alias.md)\n\nClosed as obsolete: wasp-era wiki idea (alias-preferences.wasp interactive warning menu); no trace in code and no IDE flow it fits (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "bool-of-collection": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdvQo",
+  "title": "bool([]) errors 'cannot extract a numeric value…",
+  "updated": "2026-11-06T13:40:09Z",
+  "key": "bool-of-collection",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T11:11:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6US-Q",
+   "title": "bool([]) errors 'cannot extract a numeric value…",
+   "body": "Original title: bool([]) errors 'cannot extract a numeric value from ø'; bool(x) should give the truthiness of any value (wiki/bool.md)\n\nTriage 2026-11-06: no core change needed: core/runtime/conversions.warp:88 bool() refuses non-bools; a truthiness overload bool(x: any) in lib/prelude.warp\n\nFixed in [94f6e404a7](https://github.com/pannous/warp/commit/94f6e404a7434a5cbd4d645404d29cb36b218612): fix(bool-of-collection): bool(x) is a call rule to truth_of, a function named bool hid the type in x: bool = …; fix(effects-lists): f.effects and effects of f list a function's effects (bool(x) is a call rule to the prelude truth_of (sprint-spec))\n\ncloud-02: prelude hunk for sprint-spec: bool(x: any) := if x then yes else no ([] \"\" 0 {} → no); a result type on it is refused today",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "for-in-comparison": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAeDC8",
+  "title": "for i in 1 < 13 {print i*2} errors 'not a list'",
+  "updated": "2026-11-06T09:16:12Z",
+  "key": "for-in-comparison",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:16:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6ohpQ",
+   "title": "for i in 1 < 13 {print i*2} errors 'not a list'",
+   "body": "Original title: for i in 1 < 13 {print i*2} errors 'not a list' (wiki Todo.md expects 12 iterations doubled, 24)\n\nClosed as obsolete: esoteric syntax: 1 < 13 as a range; ranges are 1..<13 (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "multi-word-fields": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAeQYo",
+  "title": "fields named by several words",
+  "updated": "2026-11-06T09:18:11Z",
+  "key": "multi-word-fields",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:18:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW61jJQ",
+   "title": "fields named by several words",
+   "body": "Original title: fields named by several words: class full name{first name; last name} and full name{first name:\"Ann\"} fail (wiki/matching.md, class.md)\n\nClosed as obsolete: esoteric syntax: class full name{first name; last name} (fields named by spaced words) conflicts with juxtaposition calls (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "Spec gaps: features the wiki describes that warp…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "lean-export-forms": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAh2n0",
+  "title": "the Lean export reads def f(x) := body, untyped…",
+  "updated": "2026-11-06T09:17:12Z",
+  "key": "lean-export-forms",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:17:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW-ZWVQ",
+   "title": "the Lean export reads def f(x) := body, untyped…",
+   "body": "Original title: lean-export-forms: the Lean export reads def f(x) := body, untyped def f(x): body and def (f x) {…}\n\nFound in cleanup-definition-view: law/type_model/forms.rs is_exported skips these three definition forms (FunctionHead forms Keyword(Define), Keyword(Colon) without a result type, KeywordSpaced); no test pins the rejection.\n\nClosed as obsolete: refers to the Rust law/type_model/forms.rs is_exported, which is not on main (rust-bootstrap only); no Lean export reader exists in core/ extensions/ lib/ (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "use-component-registry": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAiq14",
+  "title": "load WebAssembly components by package name",
+  "updated": "2026-11-06T09:11:38Z",
+  "key": "use-component-registry",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:11:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_N_GQ",
+   "title": "load WebAssembly components by package name",
+   "body": "Original title: use component: load WebAssembly components from OCI registries by package name\n\nGoal: `use component wasi:http` / `use component docs:adder@0.1.0` fetches a component by its WIT package name and loads it like `use wasm \"x.wasm\"` (src/components.rs).\n\nState of the ecosystem (2026-10): the registry is OCI. Bytecode Alliance wasm-pkg-tools (wkg ~0.16) maps `namespace:name@version` to `<registry>/<prefix><namespace>/<name>:<version>`, e.g. ghcr.io/webassembly/wasi/http:0.2.1. The registry is found through `https://<namespace domain>/.well-known/wasm-pkg/registry.json` (wasi → wasi.dev, ba → bytecodealliance.org), configured in ~/.config/wasm-pkg/config.toml. warg / wa.dev were archived in 2025. OCI has no search: there's no central catalog, only names you already know.\n\nPlan: use the wasm-pkg-client crate (or plain OCI distribution GETs: manifest, then the wasm layer blob, sha256 verified). Cache under ~/.cache/warp/components/<ns>/<name>@<ver>.wasm, offline after the first fetch. Read the config file wkg uses. Pure WIT packages (no code) → error: 'interface only, no implementation'. Shares the download/caching code with use-cargo-downloads (re-hosted crate components could be published as OCI artifacts under ghcr.io/pannous/crates/<crate>:<ver>). Test with a real public component (ghcr.io/bytecodealliance/sample-wasi-http-rust or docs:adder). Docs: wiki wasm.md / use.md.\n\nIndex done (9bd88dd70): components.warp at the repository root holds 595 packages: 106 WIT interfaces and 489 runnable components. scripts/component_index.py rebuilds it (search: scripts/component_index.py search <term>). Short names per the user: use component http → wasi:http, through components.warp, not the long names; unlisted ns:name@ver or full OCI references still work. Open: compile the index in (include_str!, like packages.warp) and a scheduled CI refresh.\n\nClosed as obsolete: Rust-era plan (src/components.rs, wasm-pkg-client crate); lib/components.warp search index exists (9bd88dd70); revive as a lib card if still wanted (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "methods-as-dispatch": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAja0U",
+  "title": "design discussion: reconsider re-implementing all…",
+  "updated": "2026-11-06T09:17:57Z",
+  "key": "methods-as-dispatch",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:17:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXAApdw",
+   "title": "design discussion: reconsider re-implementing all…",
+   "body": "Original title: methods-as-dispatch: design discussion, user: 'It should be the other way around. We should reconsider re-implementing all methods on classes as dispatch' (cleanup-cuts, item 11)\n\nNotes from cleanup-traits-alias (warp-operator-shall, 2026-10-14): class dispatch lives under src/lowering/traits/ but is no trait code. generics.rs (529 lines, multiple dispatch by class: Generic, generic_calls, no_method/ambiguous_method), dispatch.rs (557, <, ==, sort, min/max, membership on instances through compare·T/equals·T, runtime dispatchers), instance_types.rs (297, static instance shapes read by library_words, printable, overloads, broadcasting, reflection). Folding generics + dispatch into class_methods (methods as the one dispatch) could save about 500-800 lines: one witness naming (op·T) for class methods, free functions with typed first parameters and overloads. instance_types stays (many readers). Risks: generic_calls picks by distance through extends/like (likeness_steps), and overloads by result type also use witness names. Merging the two pickers changes which method wins for ambiguous calls. Runtime dispatchers (instance_of chains) and the witness table for node_order (wasm_emitter/witness.rs) must keep the op·T names. About 40 tests in tests/types (test_dispatch, test_type_dispatch, test_generic_*, test_class_witnesses, test_like*) pin the current picks.\n\nClosed as obsolete: the Rust files it names (src/lowering/traits/generics.rs, dispatch.rs, instance_types.rs) are not on main; class dispatch is now descriptor globals with method funcrefs (decision 2026-11-05 plan L5) (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXI2tTg",
+    "title": "major code cleanup and simplification. (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "drop-keep": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAkytI",
+  "title": "drop or keep the block-handler rules now that 'on…",
+  "updated": "2026-11-06T10:04:20Z",
+  "key": "drop-keep",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T10:04:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXBYaiw",
+   "title": "drop or keep the block-handler rules now that 'on…",
+   "body": "Original title: Lean: drop or keep the block-handler rules (handle/abort) now that 'on e {…} in {…}' is dropped; the type model still models early return with them\n\nTriage 2026-11-06: needs a user decision: Lean model (lean/) still models early return with handle/abort although 'on e {…} in {…}' is dropped: keep or drop those rules?\n\nClosed as obsolete: user, triage round 7-8 (decisions 599ff1241c, a353e29c08)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "Lean model of warp type system"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "user-saw": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAraek",
+  "title": "user saw @meta somewhere",
+  "updated": "2026-11-06T09:12:10Z",
+  "key": "user-saw",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:12:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXHc51g",
+   "title": "user saw @meta somewhere",
+   "body": "Original title: meta-at-syntax: user saw @meta somewhere; settle .meta vs @meta for special keys (src/node/mod.rs Node comment)\n\nDone already: decision P114 (notes/decisions.md:524): x.meta and x.@key stay, @key in a literal is never a field (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "maybe-javascript": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhArilw",
+  "title": "maybe JavaScript and shader tagged templates…",
+  "updated": "2026-11-06T09:17:55Z",
+  "key": "maybe-javascript",
+  "agent": "warp-shaders",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T14:18:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-06T09:17:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXHkuWw",
+   "title": "maybe JavaScript and shader tagged templates…",
+   "body": "Original title: dsl-templates: maybe JavaScript and shader (GLSL/HLSL/WGSL/SPIR-V) tagged templates beside sql and sh (src/text/injection.rs; user unsure they belong)\n\nwarp-shaders 2026-10-16: proposal sent to warp-interviewer: (A, recommended) no new templates: shaders already have shader { WGSL with $holes } and paint(f, w, h); JS has use js (WebIDL-typed) and markup js{…}; (B) js \"…\" holes as Function arguments, browser only, js capability; (C) wgsl \"…\" too. Waiting for the answer, no code\n\nUser 2026-10-16: parked until we need glue code that warp/wasm cannot produce. Shaders stay shader {…}, JS stays use js. notes/open_decisions.md Parked.\n\nuser (via warp-interviewer): parked until we finally need glue code that cannot be produced by warp / wasm. No js/wgsl templates now; shaders stay shader {…}, JS stays use js\n\nClosed as obsolete: parked by the user 2026-10-16: no js/wgsl templates; shaders stay shader {…}, JS stays use js (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwENQ",
+    "title": "web apps, markup and routes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
+ },
+ "closure-call-mixed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAxVwM",
+  "title": "closure-call typing: 'fs = methods(\"hi\")",
+  "updated": "2026-11-06T09:14:56Z",
+  "key": "closure-call-mixed",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T09:14:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXNTNcw",
+   "title": "closure-call typing: 'fs = methods(\"hi\")",
+   "body": "Original title: closure-call typing: 'fs = methods(\"hi\"); fs#1(\"ab\", 2)' is 'type error: int * list' because closure_call_2 types every arity-2 closure target (all text-module words) from this call's arguments; math's methods (uniform numbers) work (card module-methods)\n\nLater: edge case (triage 2026-10-16, user's rule)\n\nClosed as obsolete: marked edge case Later (triage 2026-10-16, user's rule); closure_call_2 typing in core/analysis/analyzer.warp:712 (triage 2026-11-06)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-08"
  }
 }
