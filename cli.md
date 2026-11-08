@@ -7,6 +7,7 @@ gives "abc", not the `lower` command.
 ```sh
 warp app.warp              # run it
 warp build app.warp        # the executable app plus app.wasm, app.full.wasm and app.mod.wasm next to it
+warp build --site page.warp  # the page as a static site, site/ beside it (--site=<folder>), any static host serves it
 warp dev page.warp         # serve a page, reloaded when it changes
 warp serve app.warp        # serve its page and routes
 warp app page.warp         # show its page in a window of its own (macOS web view)
