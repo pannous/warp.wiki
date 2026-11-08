@@ -6,6 +6,14 @@
 
 `require` keyword is an alias for import
 
+## Library folders
+
+`use <name>` finds a standard module in `lib/<name>.warp`; a standard module's words also work without the `use`
+(naming `sha256` brings hash). `lib/extra/` holds non-standard modules, used only by path or an explicit `use`, never
+by their words. `lib/host/` holds the modules the native driver links itself (native_host: window, sound, platform):
+no program uses them, and their words (`width`, `held`) never bring them in, so a program's free `width` opens no
+window. Why, and how to add a module to each folder: [[standard library|standard-library]] "Library folders".
+
 ## your own function of the same name
 
 A function you define with the arguments of a used module's function replaces it in your program, with a warning:

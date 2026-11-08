@@ -4,6 +4,27 @@ Made by `warp help --markdown` from lib/*.warp: each module with its words, a wo
 
 Guides with example calls and their results: [[library reference|library-reference]].
 
+## Library folders
+
+Where a library file lies says who may use it and how it is found:
+
+| folder | what lives there | how a program gets it |
+|---|---|---|
+| `lib/<name>.warp` | the standard modules | `use <name>`, or no `use` at all: naming one of its words (`sha256(t)`) brings the module in by itself (implicit words) |
+| `lib/extra/` | non-standard modules, kept in warp's tree for now (netbase) | only by path or an explicit `use`; never brought in by their words |
+| `lib/host/` | modules the native driver links itself (native_host: the window, the sound, the platform) | never by a program: no `use`, and their words (`width`, `height`, `held`) never bring them in |
+
+Why lib/host/: a host module answers the native driver (window, mouse, audio). Its internal names are common words; in
+`lib/` a program naming `width` without defining it would implicitly link the window module and open an SDL window.
+In `lib/host/` the library word index skips it, and the driver still links its prebuilt `warp/<name>` as before.
+
+To add a module:
+- standard: write `lib/<name>.warp` and add the name to `std_module_names` (core/passes/rewrites.warp); `warp rebuild`
+  prebuilds it and indexes its words
+- non-standard: put it in `lib/extra/`
+- host: put `lib/host/<name>.warp` (its parts in `lib/host/<name>/`, used by relative path, `use "<name>/window.warp"`),
+  list it in `std_module_names` so it is prebuilt, and link it from the driver (core/native/driver.warp `lazily_linked`)
+
 ## prelude
 
 The prelude (notes/stdlib.md §8): words every program has without `use`; only those it calls come along. Each is `name(parameters) := body` (modules::prelude_word_arity reads the parameters); library_words maps other spellings and method forms onto them (`isdigit(c)`, `xs.first()`, `round(x, 2)` → round_to)
