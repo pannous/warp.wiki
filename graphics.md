@@ -37,6 +37,11 @@ wheel steps turned, up adding; `$wheel` works too) and `$frame` are there, any o
 let kept = max($previous(at.xy).rgb - vec3f(0.01), vec3f(0.0));
 ```
 
+A shader with a vertex stage of its own (`@vertex fn …`) draws `$instances` quads instead of the full image: each
+quad's 4 corners are `vertex_index` 0 to 3 (a triangle strip), `instance_index` counts the quads from 0, and each
+quad's colors are blended over the ones drawn before it by their alpha, so particles, sprites or Gaussian splats are
+drawn farthest first (samples/graphics/gaussian_splats.warp).
+
 A mistake in the WGSL is a warp error at its line and column in the program, underlined like any other
 (probes/gpu/shader_error.warp):
 
