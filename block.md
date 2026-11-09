@@ -28,7 +28,8 @@ square = { it * it }; square(4)           # 16: the call passes it
 x : 1 + 2; x()                            # 3
 ```
 `!` is not a way to run a block (`body!` is refused with the fix `body()`); it keeps its other meanings: in place
-`xs.sort!`, factorial `5!`, and unwrapping an [[optional]] `n!`.
+`xs.sort!` and unwrapping an [[optional]] `n!`; a program may overload it for its own types (a sample defines `5!`
+as factorial).
 
 A block runs with `!` (once) or `!!` (fully, including nested blocks); names inside it resolve where `!` is written.
 Control flow takes blocks: `if c {…}`, `while c {…}`, `for x in xs {…}`, `def f {…}` run their block when they decide
