@@ -42,3 +42,5 @@ to, see [[do]].
 A block used where a value is needed is a type error with the fix (`x()`, or `x = …` instead of `x : …`).
 A block has no declared parameters; one that uses [[it]] is a one-parameter [[closure]] (`map [1 2 3] {it*it}`).
 Unlike [[data]], a block is meant to run.
+
+\:i
