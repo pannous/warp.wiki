@@ -11,8 +11,7 @@ Where it stands comes from `index_of`, a position counted from 1: `[5 2].index_o
 `xs.has(x)` is the same test as `x in xs`.
 
 keyword for [[indexing]], deep [[property]] access and as [[function]] [[argument]]
-```text
-# not yet: print … in cyrillic (card print-in-script)
-print name in peter{name="James"}
-to print string in cyrillic: map string's chars to cyrillic
+```warp
+name = "James"
+print name in cyrillic   // Джамес: the text's letters in that script (lib/i18n.warp)
 ```
