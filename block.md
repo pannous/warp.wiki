@@ -6,8 +6,8 @@ Blocks are written
 * with the prefix `code` or `block`: `xs = [code a+1, code a*2]`
 * as the argument of a parameter declared `block`:
 ```warp
-unless(c, body: block) := if !c: body()
-unless 0>1 { print "ok" }  # ok
+if_not(c, body: block) := if !c: body()   # `unless` itself is built in
+if_not 0>1 { print "ok" }  # ok
 ```
 
 A block written after a call's arguments is its last argument, so your own functions read like control flow
