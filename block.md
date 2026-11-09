@@ -1,10 +1,16 @@
-A **block** is unevaluated code meant to run later: an uncharged expression (vocabulary and timing: [[charged]]).
+A **block** is unevaluated [[code]] meant to run later: 
 
 Blocks are written
 * as an uncharged binding: `x : a+b`
 * as statements in braces: `x = {print "hi"; 1+2}`
 * with the prefix `code` or `block`: `xs = [code a+1, code a*2]`
-* as the argument of a parameter declared `block`: `unless(c, body:block) := if !c: body!`
+* as the argument of a parameter declared `block`: 
+```unless(c, body:block) := if !c: body!
+unless 0>1 { print "ok" }  # ok
+```
+
+
+an uncharged expression (vocabulary and timing: [[charged]]).
 
 A block written after a call's arguments is its last argument, so your own functions read like control flow
 (samples/functions/block_arguments.warp):
