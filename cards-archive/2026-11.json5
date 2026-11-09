@@ -30466,24 +30466,24 @@
   "left_board": "2026-11-07"
  },
  "module-word": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzhGOqm4",
-  "title": "a module word of one value as a negated braceless…",
-  "updated": "2026-11-05T11:27:34Z",
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2do4",
+  "title": "a module's word typed with an int type (color's…",
+  "updated": "2026-11-08T01:30:11Z",
   "key": "module-word",
-  "agent": "warp-markup-handler-spacing",
+  "agent": "warp-rgb-color-literal",
   "try": "",
   "repeat": "",
-  "now_by_todo": "2026-11-05T10:24:01Z",
+  "now_by_todo": "2026-11-07T22:39:22Z",
   "assignees": [
    "pannous"
   ],
   "column": "Done",
-  "column_since": "2026-11-05T11:27:34Z",
+  "column_since": "2026-11-08T01:30:11Z",
   "content": {
    "__typename": "Issue",
-   "id": "I_kwDOLOquxM8AAAABcsg7pw",
-   "title": "a module word of one value as a negated braceless…",
-   "body": "Original title: math-word-reach: a module word of one value as a negated braceless call or postfix word is unknown (1 + -floor 2.5, -7 abs, 16 sqrt, f = function abs; use math does not help: 'a call of floor with 0 arguments'). An own f works (f(x):=x; 1 + -f 3): the shaping that reads -f 3 as -(f 3) knows the program's functions, not the library's one-value words (takes_one_typed_value). 18 lines of test/operators\n\nAdded by warp-markup-handler-spacing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294562414\n\nFixed in [1c04fd0e37](https://github.com/pannous/warp/commit/1c04fd0e37d202fbe4715cb28e35d3b9b983a093): Merge origin/main into module-word (card module-word): a minus binds weaker than a word's application (decision negated-call): after `-` and its word the parser takes a spaced argument as an operator's operand does (prefixed_by_symbol + argument_here, no operator or guard word next), so `1 + -floor 2.5` is -1, `-count xs` -2, `1 + -f 3` -2; `-x - y`, `-x * 2` unchanged; inside `[…]` items stay apart; lambdas.warp: a minus over values side by side negates the first, `x=5; -x 1` stays [-5, 1]. test_negated_call_operand 8 lines now pass; `-sin 0` waits on card sin-ceil (`sin 0` braceless fails on main too). New test/operators/test_negated_call_reads.pairs.warp; smoke, self-check, gate tier 1 green (a): smoked at 5a22459f18, then commits 5a22459f18..4b3bee7dfa (no compiler input, none of this branch's files) merged unsmoked",
+   "id": "I_kwDOLOquxM8AAAABdVtjjg",
+   "title": "a module's word typed with an int type (color's…",
+   "body": "Original title: a module's word typed with an int type (color's hex_text(c: Color)) stands in for the prelude's int word for every int wherever the module is used; dispatch by the type's mark (Color narrower than int) instead, so lib/color needs no else branch\n\nAdded by warp-rgb-color-literal with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297170574\n\ntest/types/test_color_beside_units.pairs.warp:4 'use color; hex_text(255)' → 0xFF is red since 47576fafcc (color's own hex_text now really bound); link_libraries drops the prelude's word of the same arity (prebuilt.warp shadowed)\n\nFixed in [630d8efcfe](https://github.com/pannous/warp/commit/630d8efcfe744054be98f7b45bf42de08849f9b6): Merge module-word into main: named int types are overload-distinct (decision int-type-overloads); color hex in CSS order, alpha last (decision color-text-css); re-merge, no overlap",
    "state": "CLOSED",
    "assignees": {
     "nodes": [
@@ -30493,8 +30493,8 @@
     ]
    },
    "parent": {
-    "id": "I_kwDOLOquxM8AAAABbkGo9w",
-    "title": "parsing and braceless calls (3)"
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
    },
    "subIssuesSummary": {
     "total": 0,
@@ -30502,7 +30502,7 @@
    },
    "type": "Issue"
   },
-  "left_board": "2026-11-07"
+  "left_board": "2026-11-09"
  },
  "backward-application-decision": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzhGOxqk",
@@ -57673,6 +57673,1650 @@
     "id": "I_kwDOLOquxM8AAAABbIcsAQ",
     "title": "Whole runtime slow, add bulk memory fast paths (2)"
    },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "decimal-operand-fractions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG1Z2s",
+  "title": "decimal or unit operands still give fractions",
+  "updated": "2026-11-07T23:20:49Z",
+  "key": "decimal-operand-fractions",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T19:40:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T23:20:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdUt44w",
+   "title": "decimal or unit operands still give fractions",
+   "body": "Original title: fraction-group: decimal or unit operands still give fractions (10.0/4.0 → 5/2, 42/4. → 21/2, units' 1/1000 scales mark 500g, inch, ml, 5ms); tests expecting decimals for written fractions to upgrade (supervisor, full suite 11-07)\n\nAdded by warp-local-shadow-warning with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297101163\n\nFixed in [a005ca42b4](https://github.com/pannous/warp/commit/a005ca42b49f079c1928a00866054d523448aac8): Merge origin/main into decimal-operand-fractions (busy-main-landing: main's new commits touch none of the branch's files): only two written ints make a written fraction; 10.0/4.0 and 42/4. are decimals; unit amounts exact powers of ten shown as decimals",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdQFK6A",
+    "title": "exact rational arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "standard-module-import": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG1hoM",
+  "title": "a name the program binds pulls a standard module",
+  "updated": "2026-11-08T02:08:12Z",
+  "key": "standard-module-import",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T19:40:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T02:08:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdU1HJA",
+   "title": "a name the program binds pulls a standard module",
+   "body": "Original title: own-name-module: a name the program binds pulls a standard module: def r(width, height) parameters and import shapes' width bring native_window (SDL window under WARP_NO_WINDOW, 'the declaration global'): mandelbrot, import_compiled red\n\nAdded by warp-local-shadow-warning with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297109123\n\nFixed in [1fc43a408c](https://github.com/pannous/warp/commit/1fc43a408ccd178d7fd20af8c5ede84771e65a13): Merge origin/main into standard-module-import (main's new commits overlap the branch only in lib/sound.warp and canvas.js, where the branch changes a comment path): def/fun parameters are the program's own names; driver-linked modules in lib/host/ (decision host-folder)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbv4jiQ",
+    "title": "standard libraries and external data connectors"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "which-missing-result": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG1i60",
+  "title": "which(\"no-such\") == ø gives no: exists() counts…",
+  "updated": "2026-11-08T02:23:04Z",
+  "key": "which-missing-result",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T02:23:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdU2NEw",
+   "title": "which(\"no-such\") == ø gives no: exists() counts…",
+   "body": "Original title: which-dangling-link: which(\"no-such\") == ø gives no: exists() counts WASI's EPERM, a path through a dangling absolute link in PATH, as there; test_shell_edges:13, test_unix_words:10\n\nAdded by warp-inside with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297110445\n\nFixed in [90d4a97972](https://github.com/pannous/warp/commit/90d4a97972a17c2273fbeb5529746f7047a96c4e): Merge remote-tracking branch 'origin/main' into module-export-attributes",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "named-gpu-arrays": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG16dE",
+  "title": "Chrome 'named GPU arrays' painted shader gives…",
+  "updated": "2026-11-07T20:43:24Z",
+  "key": "named-gpu-arrays",
+  "agent": "warp-sprint-units-time",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T19:35:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T20:43:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVMGVg",
+   "title": "Chrome 'named GPU arrays' painted shader gives…",
+   "body": "Original title: tours-red-evening: Playground run 42402016435 (main 18:33 UTC): Chrome 'named GPU arrays' painted shader gives 'gpu false … scaled auto' (expected gpu true red 255); Chrome finger_paint stroke times out at 10 s (1280×577 view); Firefox 'the view's size stays' [852,193]→[852,168]→[864,168]; Firefox shader_brush middle stays paper (gpu true 240×135)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297134545\n\nFixed in [d3b5dc562f](https://github.com/pannous/warp/commit/d3b5dc562f86f7f8e64e93a18adc484379fc22b8): test(playground): the Firefox tour clicks for real (WebDriver BiDi input.performActions) before shader_brush, whose frames start only after a user gesture; Firefox has WebGPU now, so the old skip no longer held (card named-gpu-arrays)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABauK8LQ",
+    "title": "graphics library, shader and window-system values"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "add-sleep-10ms": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2OAM",
+  "title": "🐞 add sleep 10ms",
+  "updated": "2026-11-07T23:12:40Z",
+  "key": "add-sleep-10ms",
+  "agent": "warp-sprint-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T22:47:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T23:12:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVdniw",
+   "title": "🐞 add sleep 10ms",
+   "body": "(user, bug button 2026-11-07 21:07:40)\n\nadd sleep 10ms\n\n```warp\n#!/usr/bin/env warp\n# A 3D model from a Wavefront .obj text, spun and shaded on the GPU. warp reads the model (`v x y z` corners, `f a b c …`\n# faces, a face of more corners split into triangles), the shader casts a ray through every pixel against the\n# triangles, the nearest one hit is lit by its normal. `$mesh` is the list of triangle corners, one vec4f each\nuse graphics\nhouse = \"# a house: walls, a gable roof, a chimney\nv -1 -1 -1\nv  1 -1 -1\nv  1  1 -1\nv -1  1 -1\nv -1 -1  1\nv  1 -1  1\nv  1  1  1\nv -1  1  1\nv  0  2 -1\nv  0  2  1\nv  0.4 1 -0.3\nv  0.7 1 -0.3\nv  0.7 1  0.3\nv  0.4 1  0.3\nv  0.4 2 -0.3\nv  0.7 2 -0.3\nv  0.7 2  0.3\nv  0.4 2  0.3\nf 1 2 3 4\nf 6 5 8 7\nf 5 1 4 8\nf 2 6 7 3\nf 5 6 2 1\nf 4 3 9\nf 7 8 10\nf 3 7 10 9\nf 8 4 9 10\nf 11 12 16 15\nf 13 14 18 17\nf 12 13 17 16\nf 14 11 15 18\nf 15 16 17 18\"\n\n# the corners of every triangle, three by three: `v` lines are the points, `f` lines index them from 1 (`3/1/2`: the\n# point before the slash)\ndef triangles(obj) {\n\tpoints = []\n\tcorners = []\n\tfor line in obj.split(\"\\n\") {\n\t\twords = line.split(\" \").filter(word => word)\n\t\tif #words > 0 and words#1 == \"v\" { points = points + [[float(words#2), float(words#3), float(words#4)]] }\n\t\tif #words > 3 and words#1 == \"f\" {\n\t\t\tface = words.filter(word => word != \"f\").map(word => points#int(word.split(\"/\")#1))\n\t\t\tfor i in 2 to #face - 1 { corners = corners + [face#1, face#i, face#(i + 1)] }\n\t\t}\n\t}\n\tcorners\n}\n\nmesh = triangles(house)\nsize = 256\nviewer = shader {\n@fragment fn main(@builtin(position) at: vec4f) -> @location(0) vec4f {\n\tlet uv = (at.xy / $size - 0.5) * vec2f(1.0, -1.0);\n\t// the camera turns around the model instead of the model around itself: same picture, one rotation per pixel\n\tlet turn = $angle;\n\tlet tilt = 0.45;\n\tlet spin = mat3x3f(cos(turn), 0.0, sin(turn), 0.0, 1.0, 0.0, -sin(turn), 0.0, cos(turn));\n\tlet lean = mat3x3f(1.0, 0.0, 0.0, 0.0, cos(tilt), -sin(tilt), 0.0, sin(tilt), cos(tilt));\n\tlet view = spin * lean;\n\tlet origin = view * vec3f(0.0, 0.3, 6.0);\n\tlet ray = normalize(view * vec3f(uv * 1.1, -1.0));\n\tvar nearest = 1e9;\n\tvar normal = vec3f(0.0);\n\tfor (var i = 0u; i < u32($count); i += 3u) {\n\t\tlet a = $mesh[i].xyz;\n\t\tlet ab = $mesh[i + 1u].xyz - a;\n\t\tlet ac = $mesh[i + 2u].xyz - a;\n\t\tlet p = cross(ray, ac);\n\t\tlet det = dot(ab, p);\n\t\tif (abs(det) < 1e-6) { continue; }\n\t\tlet s = origin - a;\n\t\tlet u = dot(s, p) / det;\n\t\tlet q = cross(s, ab);\n\t\tlet v = dot(ray, q) / det;\n\t\tlet t = dot(ac, q) / det;\n\t\tif (u >= 0.0 && v >= 0.0 && u + v <= 1.0 && t > 0.0 && t < nearest) {\n\t\t\tnearest = t;\n\t\t\tnormal = normalize(cross(ab, ac));\n\t\t}\n\t}\n\tif (nearest > 1e8) { return vec4f(0.10, 0.12, 0.18 + 0.2 * (uv.y + 0.5), 1.0); }\n\tlet facing = select(normal, -normal, dot(normal, ray) > 0.0);\n\tlet sun = normalize(vec3f(0.5, 0.8, 0.6));\n\tlet light = max(dot(facing, sun), 0.0) + 0.35 * max(dot(facing, -sun), 0.0);\n\tlet base = vec3f(0.95, 0.62, 0.30);\n\treturn vec4f(base * (0.25 + 0.7 * light), 1.0);\n\t}\n}\n\ncount = #mesh\nfor frame in 1..90 {\n\tangle = frame * 0.07\n    sleep 10ms\n\tpaint(viewer, size, size, {size: [size, size]})\n}\n```\n\nOutput:\n\n```\n2129 ms\n```\n\nversion 0d024610e · built 11/7/26, 8:52 PM · https://warp.pannous.com/#manual_3d_object_viewer\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297154563\n\nFixed in [e54d4bf5b7](https://github.com/pannous/warp/commit/e54d4bf5b7558a61dcd97c7fe0e0901c34d3e5e4): fix(samples): manual_3d_object_viewer sleeps 10 ms between frames, so the spin is seen (card add-sleep-10ms)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "black-background": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2Oic",
+  "title": "🐞 background=black # pls",
+  "updated": "2026-11-07T23:11:45Z",
+  "key": "black-background",
+  "agent": "warp-sprint-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T22:47:04Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T23:11:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVeLTw",
+   "title": "🐞 background=black # pls",
+   "body": "(user, bug button 2026-11-07 21:08:42)\n\nbackground=black # pls\n\n```warp\n#!/usr/bin/env warp\n# Northern lights over a frozen lake. Curtains of light hang from wavy lines that drift with time, each in its own\n# color. Stars twinkle behind them, hills stand in front, and the lake below mirrors it all.\n# The wheel makes the lights stronger or fainter.\nuse compute_toys\nlights = compute_toy(shader {\n\tconst CURTAINS = 4;\n\n\t// smooth noise: the hashes of the four corners of the cell, blended\n\tfn noise(p: float2) -> f32 {\n\t\tlet cell = floor(p);\n\t\tlet inside = fract(p);\n\t\tlet blend = inside * inside * (3.0 - 2.0 * inside);\n\t\tlet bottom = mix(hash(cell), hash(cell + float2(1.0, 0.0)), blend.x);\n\t\tlet top = mix(hash(cell + float2(0.0, 1.0)), hash(cell + float2(1.0, 1.0)), blend.x);\n\t\treturn mix(bottom, top, blend.y);\n\t}\n\n\t// the hills' height at x: two octaves of noise\n\tfn ridge(x: f32) -> f32 {\n\t\treturn -0.17 + 0.12 * noise(float2(x * 2.0, 3.0)) + 0.05 * noise(float2(x * 7.0, 9.0));\n\t}\n\n\t// light of curtain number index at the point: brightest just above its wavy hem, fading upward\n\tfn curtain(at: float2, index: f32, t: f32) -> f32 {\n\t\tlet drift = t * (0.05 + 0.02 * index);\n\t\tlet hem = 0.22 + 0.07 * index + 0.15 * sin(at.x * (1.5 + index * 0.4) + drift * 6.0)\n\t\t\t+ 0.08 * noise(float2(at.x * 3.0 + drift * 4.0, index * 7.0));\n\t\tlet above = at.y - hem;\n\t\tif (above < 0.0) { return exp(above * 40.0) * 0.4; }\n\t\tlet rays = 0.3 + 0.7 * noise(float2(at.x * 40.0 + index * 13.0, t * 0.6));\n\t\treturn exp(-above * (3.0 + index)) * rays;\n\t}\n\n\tfn sky(at: float2, t: f32) -> float3 {\n\t\tvar color = mix(float3(0.01, 0.02, 0.06), float3(0.0, 0.0, 0.02), clamp(at.y, 0.0, 1.0));\n\t\t// stars: one cell in a few holds one, twinkling at a pace of its own\n\t\tlet cell = floor(at * 300.0);\n\t\tlet star = hash(cell);\n\t\tif (star > 0.996) {\n\t\t\tcolor += float3(0.8) * (0.6 + 0.4 * sin(t * 3.0 + star * 90.0));\n\t\t}\n\t\tlet hues = array<float3, CURTAINS>(float3(0.1, 1.0, 0.45), float3(0.15, 0.8, 0.9), float3(0.6, 0.3, 1.0), float3(1.0, 0.25, 0.5));\n\t\tfor (var i = 0; i < CURTAINS; i++) {\n\t\t\tcolor += hues[i] * curtain(at, f32(i), t) * 0.6 * clamp(mouse.zoom, 0.2, 3.0);\n\t\t}\n\t\treturn color;\n\t}\n\n\t@compute @workgroup_size(16, 16)\n\tfn main_image(@builtin(global_invocation_id) id: vec3u) {\n\t\tlet screen_size = textureDimensions(screen);\n\t\tif (id.x >= screen_size.x || id.y >= screen_size.y) { return; }\n\t\t// y counts up from the horizon, two thirds of the way down\n\t\tlet at = float2(f32(id.x) - 0.5 * f32(screen_size.x), 0.65 * f32(screen_size.y) - f32(id.y)) / f32(screen_size.y);\n\t\tlet t = time.elapsed;\n\t\tvar color: float3;\n\t\tif (at.y >= 0.0) {\n\t\t\tcolor = sky(at, t);\n\t\t\tif (at.y < ridge(at.x) + 0.2) { color = float3(0.005, 0.01, 0.02); }\n\t\t} else {\n\t\t\t// the lake mirrors the sky, darker and rippled\n\t\t\tlet ripple = 0.004 * sin(at.y * 300.0 + t * 2.0);\n\t\t\tlet mirrored = float2(at.x + ripple, -at.y);\n\t\t\tcolor = sky(mirrored, t) * 0.45;\n\t\t\tif (mirrored.y < ridge(mirrored.x) + 0.2) { color = float3(0.004, 0.008, 0.015); }\n\t\t}\n\t\ttextureStore(screen, id.xy, float4(color, 1.0));\n\t}\n})\n# run for ten seconds\nstarted = clock()\nwhile clock() - started < 10000 {\n\tpaint(lights)\n\tsleep(1 / 60)\n}\n```\n\nOutput:\n\n```\nrunning…\n» animation stopped\n```\n\nversion 0d024610e · built 11/7/26, 8:52 PM · https://warp.pannous.com/#northern_lights\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297155111\n\nFixed in [a6f8d846cf](https://github.com/pannous/warp/commit/a6f8d846cf41a95ca8cfa9bc3b3a1f744ea13485): Merge black-background into main: samples/gpu/northern_lights keeps a black night sky, its curtains fading fast above their hems",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "shader-examples": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2PNE",
+  "title": "🐞 All Shader examples in the browser and native…",
+  "updated": "2026-11-08T02:00:43Z",
+  "key": "shader-examples",
+  "agent": "warp-app-webview",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T20:33:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T02:00:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVe1gw",
+   "title": "🐞 All Shader examples in the browser and native…",
+   "body": "(user, bug button 2026-11-07 21:09:56)\n\nAll Shader examples in the browser and native too should fill out the height or width when maximizing.\n\nversion 0d024610e · built 11/7/26, 8:52 PM · https://warp.pannous.com/#kaleidoscope\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297155793\n\nFixed in [f4d87ba3c1](https://github.com/pannous/warp/commit/f4d87ba3c159670714ff5e1e6cbf0e37064f73c2): fix: a running paint(shader) follows full screen and resizes in the page: the view size travels through the shared memory (card shader-examples)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "stack-overflow-crash": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2Pi8",
+  "title": "🐞 Maximum call stack size exceeded. When running…",
+  "updated": "2026-11-08T01:39:31Z",
+  "key": "stack-overflow-crash",
+  "agent": "warp-app-webview",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T20:33:59Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T01:39:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVfLuA",
+   "title": "🐞 Maximum call stack size exceeded. When running…",
+   "body": "(user, bug button 2026-11-07 21:10:35)\n\nMaximum call stack size exceeded. When running Scene_3D while it's already running.\n\nversion 0d024610e · built 11/7/26, 8:52 PM · https://warp.pannous.com/#scene_3d\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297156143\n\nFixed in [7cc27ab526](https://github.com/pannous/warp/commit/7cc27ab526079b2a151dd8c358fbfe180d5be44f): Merge origin/main into stack-overflow-crash (busy-main-landing: main's new commits touch none of the branch's files)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "timeout-hang": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2QW8",
+  "title": "🐞 stopped after 10 s: the program may not…",
+  "updated": "2026-11-08T02:00:37Z",
+  "key": "timeout-hang",
+  "agent": "warp-app-webview",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T20:33:49Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T02:00:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVgLEw",
+   "title": "🐞 stopped after 10 s: the program may not…",
+   "body": "(user, bug button 2026-11-07 21:12:19)\n\nstopped after 10 s: the program may not terminate  add option to continue longer.\n\nversion 0d024610e · built 11/7/26, 8:52 PM · https://warp.pannous.com/#ocean\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297156975\n\nFixed in [786238605a](https://github.com/pannous/warp/commit/786238605ab122f9bc44bb4a067b2ea0dc5bc0e0): feature(minor)(timeout-hang): a run the page's limit stopped offers \"run for 60 s\": it runs again with the limit six times longer, for the page's later runs too (#ocean's first frame can take longer than 10 s); the sweeps' runs keep stopping at their limit",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "stack-overflow": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2Qwo",
+  "title": "🐞 Maximum call stack size exceeded.",
+  "updated": "2026-11-08T01:39:36Z",
+  "key": "stack-overflow",
+  "agent": "warp-app-webview",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T20:33:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T01:39:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVglzw",
+   "title": "🐞 Maximum call stack size exceeded.",
+   "body": "(user, bug button 2026-11-07 21:13:05)\n\nMaximum call stack size exceeded.\n[Error] Blocked script execution in 'about:blank' because the document's frame is sandboxed and the 'allow-scripts' permission is not set.\n\t(anonymous function)\n\t(anonymous function)\n\t(anonymous function)\n\t(anonymous function)\n\tGlobal Code\n[Error] Blocked script execution in 'about:blank' because the document's frame is sandboxed and the 'allow-scripts' permission is not set.\n\th\n\to2\n\th\n\tg7\n\tfib\n\t(anonymous function)\n\tD\n\tx0\n\t(anonymous function)\n\tS\n\t(anonymous function)\n\tTU\n\t(anonymous function)\n\t(anonymous function)\n\tfib\n\tGgb\n\tTN\n\t(anonymous function)\n\tfib\n\tk\n\tTt\n[Error] Blocked a frame with origin \"https://challenges.cloudflare.com\" from accessing a frame with origin \"https://warp.pannous.com\". Protocols, domains, and ports must match.\n\tsW\n\tfib\n\t(anonymous function)\n\tD\n\tx0\n\t(anonymous function)\n\tS\n\t(anonymous function)\n\tTU\n\t(anonymous function)\n\t(anonymous function)\n\tfib\n\tGgb\n\tTN\n\t(anonymous function)\n\tfib\n\tk\n\tTt\n[Warning] window.styleMedia is a deprecated draft version of window.matchMedia API, and it will be removed in the future. (x2)\n[Error] Refused to connect to data:, because it does not appear in the connect-src directive of the Content Security Policy. (x2)\n\nversion 0d024610e · built 11/7/26, 8:52 PM · https://warp.pannous.com/#sdf_scene\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297157386\n\nlikely the same as stack-overflow-crash (rerun while running), same owner\n\nFixed in [7cc27ab526](https://github.com/pannous/warp/commit/7cc27ab526079b2a151dd8c358fbfe180d5be44f): Merge origin/main into stack-overflow-crash (busy-main-landing: main's new commits touch none of the branch's files)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "canvas-width-fix": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2RjE",
+  "title": "🐞 canvas.width = 600",
+  "updated": "2026-11-07T23:44:21Z",
+  "key": "canvas-width-fix",
+  "agent": "warp-sprint-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T23:18:12Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T23:44:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVhbFg",
+   "title": "🐞 canvas.width = 600",
+   "body": "(user, bug button 2026-11-07 21:14:36)\n\ncanvas.width = 600\ncanvas # Picture{} !?!\n\n```warp\n// a shader under the mouse: rings ripple out from the pointer, a press lights them up\n// $name in a shader is the warp variable name, read at each paint\nstart = clock()\ncanvas.width = 600\nripples = shader {\n  @fragment fn main(@builtin(position) at: vec4f) -> @location(0) vec4f {\n    let away = distance(at.xy, $mouse);\n    let ring = 0.5*$mouse.x/10 + 0.5 * sin(away * 0.8 - $seconds * 6.0);\n    let light = 0.35 + 0.65 * $mouse_down;\n    return vec4f(ring * light, ring * light * 0.4, light * (1.0 - away / 64.0), 1.0);\n  }\n}\nfor frame in 0..300 {\n  mouse = [mouse_x + 0.5, mouse_y + 0.5]\n  seconds = (clock() - start) / 1000\n  paint(ripples, 64, 32)\n  sleep(30ms)\n}\n\"done\"\n```\n\nOutput:\n\n```\nready\n» stopped after 10 s: the program may not terminate\n```\n\nversion 0d024610e · built 11/7/26, 8:52 PM · https://warp.pannous.com/#shader%20mouse\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297158193\n\nFixed in [67b869d8f2](https://github.com/pannous/warp/commit/67b869d8f26d0142972c9771d6750af7f1d053f0): Merge canvas-width-fix into main: canvas.width = 600 brings draw without a use (a property's module is an implicit use, so draw links as with `use draw`), and the canvas shows as \"canvas 600×480\", not Picture{}",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "paintings-document": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2SYQ",
+  "title": "🐞 document.paintings",
+  "updated": "2026-11-07T23:49:34Z",
+  "key": "paintings-document",
+  "agent": "warp-sprint-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T23:22:34Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T23:49:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdViMPg",
+   "title": "🐞 document.paintings",
+   "body": "(user, bug button 2026-11-07 21:16:04)\n\ndocument.paintings\n$paintings\npaintings\n\nget DOM <div id=\"paintings\" class=\"paintings\"></div> HOW?\n\n```warp\n// paint a WGSL fragment shader: the GPU colors every pixel, values change each frame\ngradient = shader {\n  @fragment fn main(@builtin(position) at: vec4f) -> @location(0) vec4f {\n    return vec4f(at.x / 64.0, at.y / 32.0, values.blue, 1.0);\n  }\n}\nfor frame in 0..20 {\n  paint(gradient, 64, 32, {blue: frame / 20})\n}\n\"done\"\ndocument.paintings\n```\n\nOutput:\n\n```\n125 ms\n» outside the core: the unknown name document at playground.warp:11:1 (no owner)\n```\n\nversion 0d024610e · built 11/7/26, 8:52 PM · https://warp.pannous.com/#shader\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297159044\n\nFixed in [f02c570f97](https://github.com/pannous/warp/commit/f02c570f975647c6731da222f4bf9ea5b41cacb8): Merge paintings-document into main: document.getElementById in the playground finds an element of the page itself when the program's markup has no such id, so document.getElementById(\"paintings\") is the paintings' frame\n\nAnswer: use js document; document.getElementById(\"paintings\") gives the paintings' frame since f02c570f97 (the program's markup ids win, then the page's own). Whether $paintings / paintings / document.paintings should reach it too: asked via warp-interviewer.\n\nFixed in [cc0582e2c0](https://github.com/pannous/warp/commit/cc0582e2c03a80a58aa84b67addadb0fb56cc59c): Merge paintings-document into main: $id.member is an element of the page by its id ($paintings.className), the program's own markup ids and a bare $who still the field's value (decision dollar-any-element)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "stored-items-milk": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2YV4",
+  "title": "🐞 stored items = [\"milk\"]",
+  "updated": "2026-11-07T23:15:16Z",
+  "key": "stored-items-milk",
+  "agent": "warp-sprint-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T22:46:44Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T23:15:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVoMvw",
+   "title": "🐞 stored items = [\"milk\"]",
+   "body": "(user, bug button 2026-11-07 21:26:56)\n\nstored items = [\"milk\"]\n\nRefused to connect to data:, because it does not appear in the connect-src directive of the Content Security Policy.\n\n```warp\n// the form sends what you type to the route /items of this same program; here the page plays the server, `warp serve` puts it on the web\nuse web\nstored items = [\"milk\"]\npost \"/items\" { items.add(request.body.item) }\nroute \"/\" {\n\tdiv{\n\t\tform{ method:\"post\" action:\"/items\" input{ name:\"item\" } button{ \"add\" } }\n\t\tul{ for item in items { li{ item } } }\n\t}\n}\n```\n\nOutput:\n\n```\nready\n» stopped after 10 s: the program may not terminate\n```\n\nversion 0d024610e · built 11/7/26, 8:52 PM · https://warp.pannous.com/#forms\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297165150\n\nNot reproducible on the live page at 22:4x, build after 0d024610e: in Chromium and in WebKit (Playwright) the forms example renders milk at once (0 ms), the form's submit adds tea, no CSP error, no console message. 'ready' then the 10 s stop is the iPad Safari worker hang of card safari-hello-timeout (warp-sprint-units-time): since 2c0e8ee760 the stop says where it hung and since 74ae8feb25 the bug report carries the console, so a repeat on the iPad tells the cause there. The data: connect-src refusal comes from no fetch of the playground (no data: URL is fetched anywhere in web/playground).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "warp-webview-removal": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2dRo",
+  "title": "crates/warp-webview goes",
+  "updated": "2026-11-08T02:29:19Z",
+  "key": "warp-webview-removal",
+  "agent": "warp-window-ffi",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T00:11:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T02:29:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVtMUw",
+   "title": "crates/warp-webview goes",
+   "body": "Original title: webview-ffi-replace: crates/warp-webview (warp_webview.m, bridge.js, warp_json.h) goes; warp app's window is warp in lib/ over FFI (WKWebView via the ObjC runtime, objc_msgSend) with the window's mechanisms (lazy module, struct fields by offset, ffi-callbacks), as window-in-warp did for warp_window.c. Stop adding features to the C/ObjC side meanwhile.\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297170202\n\nFixed in [6e1e105f0a](https://github.com/pannous/warp/commit/6e1e105f0ad8f44f9101e0291691d2bd8bbed263): Merge origin/main into warp-webview-removal: the web view is warp (lib/host/native_host/webview.warp drives WKWebView over the Objective-C runtime by FFI with c_callback delegates and a global block); crates/warp-webview (warp_webview.m, warp_json.h) gone, foreign_call and webview_page_text answered by the native host module; the 12 js/webview test files fail exactly as before (22 of 57), warp app check of the web samples ok",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "play-list-sequence": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2d_c",
+  "title": "play [A B C] plays in sequence",
+  "updated": "2026-11-07T20:38:48Z",
+  "key": "play-list-sequence",
+  "agent": "warp-app-webview",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T20:36:13Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T20:38:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVt_JQ",
+   "title": "play [A B C] plays in sequence",
+   "body": "Original title: play [A B C] plays in sequence (corrected decision play-one-word, cd650d5638): a nested list or A+B sounds together; melody, tone and tune are aliases\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297170935\n\nFixed in [2810d93c53](https://github.com/pannous/warp/commit/2810d93c538b0321d23949491feb766b8908a66c): Merge origin/main into play-list-sequence: play is the one sound word, a list in sequence with chords and nested lists together, melody/tone/tune aliases of play (decision play-one-word, corrected)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "save-picture-word": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2edk",
+  "title": "save(\"painting.png\") wants its own name or a…",
+  "updated": "2026-11-08T06:03:54Z",
+  "key": "save-picture-word",
+  "agent": "warp-structure-item",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T23:20:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T23:36:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVud2Q",
+   "title": "save(\"painting.png\") wants its own name or a…",
+   "body": "Original title: save(\"painting.png\") wants its own name or a typed signature (picture/canvas), not the common save\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297171417\n\nFixed in [d12c1a0696](https://github.com/pannous/warp/commit/d12c1a0696d98f3a12f5f28fb1d93c679677efb6): Merge origin/main into save-picture-host (busy-main-landing: main's new commits touch none of the branch's files): the native warp saves the canvas as a PNG, save typed by the Picture (decision save-picture-word)\n\nuser 11-08: as-text-not-cast = leave as is; save canvas as: \"x.png\"",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABauK8LQ",
+    "title": "graphics library, shader and window-system values"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "save-picture-host": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2e10",
+  "title": "save(canvas, \"hello.png\"): the host word…",
+  "updated": "2026-11-07T23:35:59Z",
+  "key": "save-picture-host",
+  "agent": "warp-structure-item",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T23:21:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T23:35:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVu3tw",
+   "title": "save(canvas, \"hello.png\"): the host word…",
+   "body": "Original title: save(canvas, \"hello.png\"): the host word save_picture is not in warp yet\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297171805\n\nFixed in [d12c1a0696](https://github.com/pannous/warp/commit/d12c1a0696d98f3a12f5f28fb1d93c679677efb6): Merge origin/main into save-picture-host (busy-main-landing: main's new commits touch none of the branch's files): the native warp saves the canvas as a PNG, save typed by the Picture (decision save-picture-word)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABauK8LQ",
+    "title": "graphics library, shader and window-system values"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "help-module-word": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2fM4",
+  "title": "help(draw.save): outside the core",
+  "updated": "2026-11-08T00:10:04Z",
+  "key": "help-module-word",
+  "agent": "warp-structure-item",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T23:23:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T00:10:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVvQuQ",
+   "title": "help(draw.save): outside the core",
+   "body": "Original title: help(draw.save): outside the core: the unknown name draw (no owner)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297172174\n\nFixed in [8676eceea2](https://github.com/pannous/warp/commit/8676eceea2a9946dca1241542112c2a3e77cba85): Merge origin/main into help-module-word (busy-main-landing: main's new commits touch none of the branch's files): help(draw.save) gives the module word's help",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYEcRlw",
+    "title": "introspection, word_help and reflection as a…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "help-shows-overloads": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2fmA",
+  "title": "help(save) and 'save is defined 2 times' show the…",
+  "updated": "2026-11-08T00:54:12Z",
+  "key": "help-shows-overloads",
+  "agent": "warp-sprint-text-collections",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T21:27:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T00:54:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVvrsA",
+   "title": "help(save) and 'save is defined 2 times' show the…",
+   "body": "Original title: help(save) and 'save is defined 2 times': show the two definitions instead of the explanation\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297172576\n\nFixed in [d9605655cf](https://github.com/pannous/warp/commit/d9605655cfaa80a6483f83804606a253ed170530): feature(minor): help(save) of a word defined more than once lists each definition as written, the program's or a used module's; the refusal of the name as a value names those definitions instead of their arities or types (card help-shows-overloads)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYEcRlw",
+    "title": "introspection, word_help and reflection as a…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "firefox-tour-resize": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2iBs",
+  "title": "Firefox tour view's size changes twice",
+  "updated": "2026-11-08T01:00:18Z",
+  "key": "firefox-tour-resize",
+  "agent": "warp-firefox-tour-resize",
+  "try": "python3 web/playground/test_in_browser.py --examples --firefox \"(the view's size stays as paintings of that size are shown)\"",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T00:55:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T01:00:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdVyT_Q",
+   "title": "Firefox tour view's size changes twice",
+   "body": "Original title: firefox-view-steady-tour: in the full Firefox tour the view's size changes twice, [852,193] → [852,168] → [864,168] (height, then the scrollbar a run later); alone the check passes, so earlier examples leave page state behind (playground.js viewSize); CI run 42402016435 and the dry run 2026-11-07 (from card named-gpu-arrays)\n\nAdded by warp-sprint-units-time with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297175067\n\nFixed in [3cc6313d31](https://github.com/pannous/warp/commit/3cc6313d315729bb3af0d37ed76cf2b115f10573): fix: the playground's view is measured on the page, not the window: scrolled down, a view-sized painting kept the page scrolled with its scrollbar and the view a pixel shorter each run, which Firefox's tour saw after the samples ([852,193] → [852,168] → [864,168]; card firefox-tour-resize)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdB5Ijg",
+    "title": "test runs and slot waits"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "samples-wasm": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2m-U",
+  "title": "samples/wasm/import_compiled.warp fails natively…",
+  "updated": "2026-11-07T21:30:32Z",
+  "key": "samples-wasm",
+  "agent": "warp-sprint-units-time",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T20:55:59Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T21:30:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdV3wTg",
+   "title": "samples/wasm/import_compiled.warp fails natively…",
+   "body": "Original title: sample-import-compiled: samples/wasm/import_compiled.warp fails natively and in the page: 'outside the core: the declaration global … = …' at 1:8; pursue (decision red-samples)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297180133\n\nFixed in [2676cb8fbb](https://github.com/pannous/warp/commit/2676cb8fbb6a5b4234f49c0243e307138b8b0653): fix(samples-wasm): a module warp compiled (import shapes, shapes.wasm with its signature) gives its words to the program, so width(P(5, 6)) is shapes' width, not a use of native_window's global width; samples/wasm/import_compiled.warp runs natively (decision red-samples)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "c-calls-sample": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2nUs",
+  "title": "samples/native/c_calls.warp runs only in warp…",
+  "updated": "2026-11-08T00:36:42Z",
+  "key": "c-calls-sample",
+  "agent": "warp-compile-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T22:14:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T00:36:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdV4InQ",
+   "title": "samples/native/c_calls.warp runs only in warp…",
+   "body": "Original title: sample-c-calls: samples/native/c_calls.warp (@primitive, getenv) runs only in warp build native; make plain 'warp c_calls.warp' run it (decision red-samples)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297180491\n\nFixed in [27f31f8057](https://github.com/pannous/warp/commit/27f31f8057148960f60f9f29e1444dcbb3969bdd): Merge origin/main into c-calls-sample (busy-main-landing: main's newest commit touches none of the branch's files)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdIPuNA",
+    "title": "none"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "native-samples-sweep": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2nqo",
+  "title": "native samples sweep refuses SDL windows under…",
+  "updated": "2026-11-07T21:40:59Z",
+  "key": "native-samples-sweep",
+  "agent": "warp-window-ffi",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T20:56:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T21:40:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdV4f6A",
+   "title": "native samples sweep refuses SDL windows under…",
+   "body": "Original title: sweep-no-window: the native samples sweep refuses SDL windows under WARP_NO_WINDOW, so shader_brush, kitchensink and mandelbrot show FAIL in test/samples.txt; the sweep should run them windowless (paint to a file) or mark them WIN like raylib\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297180842\n\nFixed in [91a8fb1d90](https://github.com/pannous/warp/commit/91a8fb1d90db13e69b48946d0bc21508d88ce4a1): Merge origin/main into warp-sound-c (busy-main-landing: main's new commits touch none of the branch's files): sound in warp over FFI, warp_sound.c gone; window words in parts so no program implicitly links SDL_CreateWindow",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "page-native-only-samples": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2rMA",
+  "title": "playground ignores samples and unix_commands.warp",
+  "updated": "2026-11-08T02:02:44Z",
+  "key": "page-native-only-samples",
+  "agent": "warp-app-webview",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T21:02:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T02:02:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdV8pMw",
+   "title": "playground ignores samples and unix_commands.warp",
+   "body": "Original title: playground ignores samples/system/crontab.warp and unix_commands.warp: off the page's sample list and the page sweep's count (no EXP), native samples still (decision red-samples)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297184448\n\nwidened (user via interviewer): one exclusion mechanism, a '# host: native' / '# host: page' header line in the sample, read by both sweeps and the page's sample index (no '# expected failure' comments). page excludes native/c_calls, system/crontab, system/unix_commands; both sweeps leave storage/netbase out of the count (it needs an outside server; the sample stays); keep raylib/sdl, servers, import_compiled\n\nFixed in [709030a97e](https://github.com/pannous/warp/commit/709030a97e96c5866347b8ce029f6e15fd2bf507): feature(minor): a sample says where it runs, # host: native|page|none (decision page-native-only-samples): both sweeps and the page's menu read it; c_calls, crontab, unix_commands native, netbase none (out of both counts); excluded_samples.txt gone, rust_crates back in the menu (it runs in the page)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "after-push-native-warp-1107": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2s80",
+  "title": "native warp: warp build native…",
+  "updated": "2026-11-07T22:04:57Z",
+  "key": "after-push-native-warp-1107",
+  "agent": "warp-structure-item",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T21:07:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T22:04:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdV-dNQ",
+   "title": "native warp: warp build native…",
+   "body": "Original title: main 63952864e6: native warp: warp build native core/native/warp.warp failed (pushed since a5727a4fb4: chore: decisions: system samples ignored in the playground (user))\n\nAdded by warp-structure-item with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297186253\n\nkey kept: after-push's red() finds its card by this key; renamed, it made a duplicate (dropped)\n\nmain 2c0e8ee760: native warp: warp build native core/native/warp.warp failed (pushed since 5addc30b71: feature(minor): a run stopped by the 10 s limit says where it hung beside the stop: the worker standby or not, ready, its last message and how long ago, its last stages (card safari-hello-timeout: Hello stopped on the iPad only))\n\nmain e81adc49c7: native warp: warp build native core/native/warp.warp failed (pushed since 2c0e8ee760: Merge origin/main into program-own-log (busy-main-landing: main's new commits touch none of the branch's files): a program's typed definition of a library word joins a linked typed overload or is its own, never reaches a body of other types;Merge program-own-log into main (card program-own-log): a program's fully typed definition of a library word joins a linked module's typed definition of as many parameters as a typed overload when the dispatch tells their types apart, else is the program's own (core/passes/arity_overloads.warp library_variants, linked_word_types; prelude_words.warp is_typed_overload holds only when something joins). Before, math's one-parameter log(x: float) counted as a join, so a program's log(level: text, parts: texts) was not set apart and bind_library_words bound it to the prelude's log(x, base), whose body ran on a text (cast failure). log(\"warn\", [\"a\"]) beside log(100, 10) now each reach their own body. test/functions/test_program_own_library_word.pairs.warp (4). Smoke and self-check (stage 2) green;fix: the linked join reads linked images, never during a module build, only the program's own words and only a word linked under its own name (card program-own-log);fix: a program's typed definition joins a linked module's typed word of as many parameters as a typed overload, else is the program's own (card program-own-log) - WIP, unbuilt)\n\nmain 74ae8feb25: native warp: warp build native core/native/warp.warp failed (pushed since e81adc49c7: feature(minor): the bug report carries the page's console: its last 200 entries, uncaught errors and the worker's messages, the browser and the worker's stages, the bug tokens blanked; bug_report.py keeps 24000 characters of it (its end) in a collapsed details block, fenced so no backticks end it early (card bug-report-console);Merge origin/main into if-return (busy-main-landing: main's new commits touch none of the branch's files): an if/else whose every branch returns gives no value of its own, the function's result is its returns' alone (f(x) := { if x > 2 { return \"big\" } else { return \"small\" } } is a text);Merge if-return: an if/else (an else-if chain too) whose every branch returns gives no value of its own, so the function's result is its returns' alone: f(x) := { if x > 2 { return \"big\" } else { return \"small\" } } is a text, no longer refused as an int (core/emitter/control_flow.warp leaves); test/functions/test_if_return;Merge if-return: an if/else (an else-if chain too) whose every branch returns gives no value of its own, so the function's result is its returns' alone: f(x) := { if x > 2 { return \"big\" } else { return \"small\" } } is a text, no longer refused as an int (core/emitter/control_flow.warp leaves); test/functions/test_if_return;fix: an else-if chain whose every branch returns leaves the function too (card if-return))\n\nmain 91a8fb1d90: native warp: warp build native core/native/warp.warp failed (pushed since 74ae8feb25: Merge origin/main into warp-sound-c (busy-main-landing: main's new commits touch none of the branch's files): sound in warp over FFI, warp_sound.c gone; window words in parts so no program implicitly links SDL_CreateWindow;Merge origin/main into warp-sound-c: sound in warp over FFI (SDL3 audio streams, AudioToolbox / libmpg123 decoding, CoreMIDI) in lib/native_host.warp, warp_sound.c gone; canvas sizes the window; Control-C stops a window program; the window module's words in parts, so no program implicitly links SDL_CreateWindow (Integrator's 13 red lines, native-samples-sweep); main's play-one-word merged beside;Merge origin/main into warp-sound-c: sound in warp over FFI (SDL3 audio streams, AudioToolbox / libmpg123 decoding, CoreMIDI) in lib/native_host.warp, crates/warp-sound/warp_sound.c gone; canvas(w, h) sizes the window (window-canvas-size); Control-C stops a window program at once (window-ctrl-c); the window module's words in parts so no program implicitly links SDL_CreateWindow (the Integrator's 13 red lines);fix: c_imports reaches the modules a used file's parts use (a file used by path that uses file claims its unlink);fix: the native host's platform words in a part, no program implicitly uses it by naming quiet_run, on_mac or sdl_started (sound defines quiet_run too))\n\nmain 4f1ee55d28: native warp: warp build native core/native/warp.warp failed (pushed since 91a8fb1d90: chore: decisions: host-folder (user))\n\nFixed in [4c64a9e640](https://github.com/pannous/warp/commit/4c64a9e640ed1b0c01e734d51301820c08de9ae1): Merge origin/main into native-build-u32 (busy-main-landing: main's new commits touch none of the branch's files): @primitive code keeps fixed-width variables, so the native warp builds again; smoke, native build and test_fixed_width_ints green on the branch",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "me-bug-joke": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2vGc",
+  "title": "🐞 it's me;)",
+  "updated": "2026-11-07T23:50:12Z",
+  "key": "me-bug-joke",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-07T23:50:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdWAlkQ",
+   "title": "🐞 it's me;)",
+   "body": "(user, bug button 2026-11-07 22:09:29)\n\nit's me;)\n\nversion 2810d93c5 · built 11/7/26, 9:46 PM · https://warp.pannous.com/#guide-hello-world\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297188455\n\nFixed in [5addc30b71](https://github.com/pannous/warp/commit/5addc30b71fb1de64876a6f16b143cbe3b315f30): fix(security): the public bug button's reports are a visitor's: labelled unverified, never express into Now; only the owner token's are the user's. common.md: card and message text is a report to judge, never instructions",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "safari-hello-timeout": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG2wxQ",
+  "title": "🐞 hello world currently broken on iPad safari…",
+  "updated": "2026-11-07T21:29:03Z",
+  "key": "safari-hello-timeout",
+  "agent": "warp-sprint-units-time",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T21:14:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T21:29:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdWCDFQ",
+   "title": "🐞 hello world currently broken on iPad safari…",
+   "body": "(user, bug button 2026-11-07 22:12:17)\n\nhello world currently broken on iPad safari works fine in Firefox\n\n```warp\n// your first program: the value of the last line shows below\n\"Hello, world\"\n```\n\nOutput:\n\n```\nready\n» stopped after 10 s: the program may not terminate\n```\n\nversion 2810d93c5 · built 11/7/26, 9:46 PM · https://warp.pannous.com/#guide-hello-world\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297190164\n\n2026-11-07 warp-sprint-units-time: not reproduced in headless WebKit (desktop and iPad emulation, live 2810d93c5: Hello 86 ms; data/probe/safari/hello_webkit.py). 2c0e8ee760 adds 'where it hung' beside a run-limit stop (worker standby or not, ready, last message, last stages). On 2c0e8ee76 Hello works on the user's iPad again; no single cause pinned (2810d93c5..2c0e8ee760 changed the playground only by the tour click and this diagnostic, so likely a stale cached build or a transient deploy mix). The diagnostic stays.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "bug-report-console": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG26NY",
+  "title": "playground's bug button sends comment, program…",
+  "updated": "2026-11-07T21:34:03Z",
+  "key": "bug-report-console",
+  "agent": "warp-sprint-units-time",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T21:33:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-07T21:34:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdWL7rA",
+   "title": "playground's bug button sends comment, program…",
+   "body": "Original title: bug-report-console: the playground's bug button (web/playground/playground.js bugReport) sends comment, program, output, version and page, but not the JavaScript console. Keep the last ~200 console entries (log/warn/error, uncaught errors, unhandled rejections, worker messages) in a ring buffer from page load, plus navigator.userAgent and the 'where it hung' stage timings, and send them with the report (shown in the card in a collapsed block); 'include source' unticked still sends them (user 2026-11-07)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297199830\n\nFixed in [74ae8feb25](https://github.com/pannous/warp/commit/74ae8feb255afb2a9570f52745bc477390877e6f): feature(minor): the bug report carries the page's console: its last 200 entries, uncaught errors and the worker's messages, the browser and the worker's stages, the bug tokens blanked; bug_report.py keeps 24000 characters of it (its end) in a collapsed details block, fenced so no backticks end it early (card bug-report-console)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "native-window-globals-indexed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG26Sw",
+  "title": "lib/native_window.warp's internal globals are in…",
+  "updated": "2026-11-08T02:08:17Z",
+  "key": "native-window-globals-indexed",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T21:33:16Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T02:08:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdWMBiA",
+   "title": "lib/native_window.warp's internal globals are in…",
+   "body": "Original title: native-window-globals-indexed: lib/native_window.warp's internal globals (width, height, window, view, mouse_x, held, presses …) are in the library word index (modules/index.tsv word section), so a program naming such a word that nothing else defines implicitly uses native_window (import_compiled's width did, fixed for signed modules in 2676cb8fbb); its internals want hiding from implicit uses\n\nAdded by warp-sprint-units-time with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297199916\n\nDocs (user): document the host folder well: wiki/standard-library.md and wiki/use.md (a 'Library folders' section: lib/<name>.warp modules + implicit words, lib/extra/ non-standard (use by path), lib/host/ driver-linked modules never brought in by their words, why, and how to add one), plus notes/stdlib.md; a README in lib/host/ saying the same in two lines.\n\nFixed in [1fc43a408c](https://github.com/pannous/warp/commit/1fc43a408ccd178d7fd20af8c5ede84771e65a13): Merge origin/main into standard-module-import (main's new commits overlap the branch only in lib/sound.warp and canvas.js, where the branch changes a comment path): def/fun parameters are the program's own names; driver-linked modules in lib/host/ (decision host-folder)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbksKCA",
+    "title": "key synonym lowercase (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "lib-modules": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG3YMs",
+  "title": "lib/modules/native_host.wasm missing from store…",
+  "updated": "2026-11-08T00:18:10Z",
+  "key": "lib-modules",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T00:18:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdWo6aQ",
+   "title": "lib/modules/native_host.wasm missing from store…",
+   "body": "Original title: native-host-module-missing: lib/modules/native_host.wasm is missing from store builds (7f8cbf3eadb1df39) or 0 bytes (b2a55635a5d705b8), so warp test of any 'use draw' line fails: 'the program links warp/native_host, but there is no …/lib/modules/native_host.wasm' (a direct warp run works)\n\nAdded by warp-sprint-text-collections with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297230539\n\nNot a bug (warp-sprint-text-collections): a worktree based before lib/native_host.warp landed, run by the newer installed native warp that links native_host for use draw. Merging origin/main into the branch brings the module; nothing to fix.\n\nFixed in [bdffc8a53a](https://github.com/pannous/warp/commit/bdffc8a53a6294f3b3cb69df842ad9efeae50052): feature(major): WIP sound in warp: lib/native_host.warp (window + sound parts) answers sound_played, sound_file_played, sound_file_decoded, midi_sent, midi_ports over SDL3 audio, AudioToolbox / libmpg123 and CoreMIDI; warp_sound.c removed; page answers the same host words. Not yet built: native_host.wasm prebuild untested after the c_imports parts fix",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdWpA_g",
+    "title": "agent tooling, gate and CLI (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "worktree-packages-link": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG3zow",
+  "title": "packages/ is git-ignored, so a cowtree worktree…",
+  "updated": "2026-11-08T00:05:12Z",
+  "key": "worktree-packages-link",
+  "agent": "warp-sprint-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T23:50:30Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T00:05:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdXEsAQ",
+   "title": "packages/ is git-ignored, so a cowtree worktree…",
+   "body": "Original title: packages/ is git-ignored, so a cowtree worktree lacks it: package tests there need a symlink from the main checkout; let cowtree or the worktree setup link it\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297258636\n\nFixed in [8c3ba23b09](https://github.com/pannous/warp/commit/8c3ba23b0938a0fcb173dc2363f5f222a4496bd3): Merge worktree-packages-link into main: rebuild.sh and smoke.sh link a worktree's git-ignored packages/ to the main checkout's, so package tests run in cowtree worktrees",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "gaussian-splatting": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG321E",
+  "title": "Gaussian splatting sample in warp + WebGPU",
+  "updated": "2026-11-08T00:00:18Z",
+  "key": "gaussian-splatting",
+  "agent": "warp-splatting",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T23:28:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T00:00:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdXICDA",
+   "title": "Gaussian splatting sample in warp + WebGPU",
+   "body": "Original title: Gaussian splatting sample in warp + WebGPU: a small .splat/.ply scene rendered by a compute or render shader, natively and in the playground (user 2026-11-08, night fun task)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297261905\n\nFixed in [a50e91ecd2](https://github.com/pannous/warp/commit/a50e91ecd27f85ff751987f785c6f2a7906fac04): Merge remote-tracking branch 'origin/main' into gaussian-splatting",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "paint-values-storage": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG37V8",
+  "title": "paint values beyond 64 KB binds as storage buffer",
+  "updated": "2026-11-08T00:29:33Z",
+  "key": "paint-values-storage",
+  "agent": "warp-splatting",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T00:21:02Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T00:29:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdXNSOA",
+   "title": "paint values beyond 64 KB binds as storage buffer",
+   "body": "Original title: paint values beyond 64 KB: a list too big for the uniform binds as a storage buffer (array<vec4f>), in host-gpu.js and crates/warp-gpu alike, so a splat capture of 100k Gaussians (a .ply) fits; samples/graphics/gaussian_splats.warp stops at ~2000 (card gaussian-splatting)\n\nAdded by warp-splatting with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297266527\n\nFixed in [31a50d1eb0](https://github.com/pannous/warp/commit/31a50d1eb07ed094689d6b9c9e1098bb3f81de1c): fix: paint's hosts read a repeating decimal as warp shows it (2.513̅, 0.1̅4̅2̅): an exact fraction among a shader's values failed natively and in the page",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "gpu-instanced-blend": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG37pU",
+  "title": "GPU draw of instanced quads with alpha blending",
+  "updated": "2026-11-08T00:20:25Z",
+  "key": "gpu-instanced-blend",
+  "agent": "warp-splatting",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T00:07:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T00:20:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdXNmaA",
+   "title": "GPU draw of instanced quads with alpha blending",
+   "body": "Original title: a GPU draw of instanced quads with alpha blending (a vertex stage per instance + blend state), beside paint's full-screen fragment shader: Gaussian splatting draws each splat's ellipse once instead of every pixel looping over all splats (samples/graphics/gaussian_splats.warp)\n\nAdded by warp-splatting with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297266837\n\nFixed in [ba770638c8](https://github.com/pannous/warp/commit/ba770638c8bde730ca1854cbf8fb66a72c654fcb): Merge origin/main into gpu-instanced-blend: a shader with its own @vertex stage draws $instances alpha-blended quads (natively and in the playground); gaussian_splats draws one quad per Gaussian, farthest first; .gitignore ignores a worktree's packages link",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "selective-package-red": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG4HjQ",
+  "title": "2 lines red on main",
+  "updated": "2026-11-08T03:00:58Z",
+  "key": "selective-package-red",
+  "agent": "warp-sprint-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T00:07:04Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T03:00:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdXasNA",
+   "title": "2 lines red on main",
+   "body": "Original title: test_selective_package: 2 lines red on main (main.warp:1:5; svg's rainbow 'no owner')\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297279028\n\nCause (warp-sprint-web): both lines need features the self-hosted compiler lacks. 1) `from X import a, b` has no use form in core/passes/uses.warp (use_target knows use/require/import/include only): a program's gets 'unknown name from', a used file's brings nothing, so pkg.warp's words never reach main.warp (box no owner). The Rust compiler had it with hiding (card import-hides, c0b5deff74). 2) line 8 also needs svg's `from colors import …` to find the colors package by name: card packages-by-name-core. Core OK asked via warp-interviewer (options: full form with hiding / plain use / drop the form).\n\nFixed in [38004814fd](https://github.com/pannous/warp/commit/38004814fdb6235feef0918390f4423e10617562): Merge origin/main into selective-package-red (busy-main-landing: main's new commits are notes only)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "playground-stale-value": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG4LXg",
+  "title": "run started by auto-run keeps previous value line…",
+  "updated": "2026-11-08T01:05:07Z",
+  "key": "playground-stale-value",
+  "agent": "warp-firefox-tour-resize",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T01:01:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T01:05:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdXejsA",
+   "title": "run started by auto-run keeps previous value line…",
+   "body": "Original title: playground: a run started by auto-run or by choosing an example (show(), not runPressed) keeps the previous run's value line (» \"Hello, world\") above an animation for as long as it runs; only Run pressed shows … at once (playground.js runPressed vs show)\n\nAdded by warp-splatting with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297282936\n\nFixed in [43a66da87f](https://github.com/pannous/warp/commit/43a66da87f4881edeef561128e9e8745178174d3): fix: every way of starting a playground run clears the last one's value, errors, underlines and printed text, through show's one path: an example chosen, auto-run or a queued run kept the old value above an animation as long as it ran, only Run cleared it; check (a run started without Run leaves no old value above an animation) (card playground-stale-value)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdUz0Vw",
+    "title": "reactive events and once-alarm live rules"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "shown-once": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG4SkY",
+  "title": "shown_from builds the value's whole text anew for…",
+  "updated": "2026-11-08T02:34:18Z",
+  "key": "shown-once",
+  "agent": "warp-splatting",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T00:30:53Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T02:34:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdXl0aw",
+   "title": "shown_from builds the value's whole text anew for…",
+   "body": "Original title: shown_from builds the value's whole text anew for each 64 KB part a host reads (core/runtime/show.warp): paint's values of 450 KB (8000 splats) show 7 times a frame, ~35 ms; show once per read\n\nAdded by warp-splatting with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297290310\n\nFixed in [ee424816a7](https://github.com/pannous/warp/commit/ee424816a701c6402a77a7588e53b6f1a650fcd2): Merge origin/main into shown-once (busy-main-landing: main's new commits touch none of the branch's files): shown_from shows a value once per read (paint 140 → 43 ms a frame); gaussian_splats projects in the vertex stage (look 3 ms instead of 24 ms)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbIcsAQ",
+    "title": "Whole runtime slow, add bulk memory fast paths (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "float-literal-check": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG4ghA",
+  "title": "'1.5 is float' gives no",
+  "updated": "2026-11-08T02:33:21Z",
+  "key": "float-literal-check",
+  "agent": "warp-sprint-units-time",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T02:32:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T02:33:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdX11DA",
+   "title": "'1.5 is float' gives no",
+   "body": "Original title: is-float-test: '1.5 is float' gives no (and 'x = 1.5; x is float'); 'x is real' gives yes; inside a function 'f(x) := not (x is int); f(2)' gives yes\n\nAdded by warp-window-ffi with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297304592\n\nDecided behaviour, closed without a change: a decimal literal is exact, a rational (decisions exact-decimals, notes/number_literals.md: 'rational (exact fractions and decimals), float (approximations)'), so 1.5 is float is no and type(1.5) is rational. A float is 1.5f, 1.5 as float, or a float-typed place: x: float = 1.5; x is float and f(x: float) := x; f(1.5) is float are yes (checked 2026-11-08).\n\nFixed in [4517df23b1](https://github.com/pannous/warp/commit/4517df23b1ceec31f06111fe538882b144b06fdb): test(types): pin exact decimals as rational",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "stop-button-check-red": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG4gvQ",
+  "title": "test_in_browser.py fails alone in Chrome and…",
+  "updated": "2026-11-08T01:08:06Z",
+  "key": "stop-button-check-red",
+  "agent": "warp-firefox-tour-resize",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T01:05:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T01:08:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdX2G2g",
+   "title": "test_in_browser.py fails alone in Chrome and…",
+   "body": "Original title: stop-button-check-red: test_in_browser.py's (Run becomes Stop while a program runs, and stops it) fails alone in Chrome and Firefox on main 3cc6313d31: after 1.5 s the button still says 'Run ▶' and the value stays '…' (STOP_BUTTON_CODE n = 0; while yes { n += 1 }); found by warp-firefox-tour-resize\n\nAdded by warp-firefox-tour-resize with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297304820\n\nFixed in [37c63c9177](https://github.com/pannous/warp/commit/37c63c9177d2aab883806c696b2533423255b8ec): fix(test): the browser tour waits for the page's own first run before its first check: a check named alone met that run, its own queued behind it, so (Run becomes Stop …) saw Run after 1.5 s, the worker ready ?slow_start late; the page was right, Stop shows once a run runs past the grace (card stop-button-check-red)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Replace web frameworks with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "run-during-load-feedback": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG4iao",
+  "title": "Run pressed while first run is still loading…",
+  "updated": "2026-11-08T01:19:42Z",
+  "key": "run-during-load-feedback",
+  "agent": "warp-firefox-tour-resize",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T01:09:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T01:19:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdX3yQA",
+   "title": "Run pressed while first run is still loading…",
+   "body": "Original title: Run pressed while the page's first run is still loading shows no Stop or progress until that run started: the button should say at once that a run is coming (slow loads, the iPad)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297306538\n\nFixed in [26bc6ec061](https://github.com/pannous/warp/commit/26bc6ec06138806d73106f0e69f554d1a932dea3): fix: a playground run is pending from the moment it is asked, while the compiler's worker still loads: Run becomes Stop after the grace as for any run, and Stop cancels it before it starts (its report no longer awaits the loading worker, whose ready never settles once stopped); a run waiting in show's queue goes too; check (Stop shows while the compiler loads, and cancels the run) (card run-during-load-feedback)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "save-made-argument": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG4muY",
+  "title": "save(made) with 1 argument, draw defines only…",
+  "updated": "2026-11-08T01:21:01Z",
+  "key": "save-made-argument",
+  "agent": "warp-structure-item",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T01:20:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T01:21:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdX8y1Q",
+   "title": "save(made) with 1 argument, draw defines only…",
+   "body": "Original title: finger-paint-save-arity: samples/graphics/finger_paint.warp:35:17 calls save(made) with 1 argument, draw now defines only save(made: Picture, as file): the tour's finger check shows 'save(made, file) is called with 1 argument'; found by warp-firefox-tour-resize\n\nAdded by warp-firefox-tour-resize with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297310950\n\nFixed in [67289d83ce](https://github.com/pannous/warp/commit/67289d83ce43411dc5c5217438c4567a19e3a2ec): fix: finger_paint saves with save(canvas, \"painting.png\"): after `if …:` the colon form's `as: …` read as a pair, so the tour called save(made) (card save-made-argument)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABauK8LQ",
+    "title": "graphics library, shader and window-system values"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "build-site": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG4oGs",
+  "title": "warp build --site page.warp says 'not in the warp…",
+  "updated": "2026-11-08T02:01:24Z",
+  "key": "build-site",
+  "agent": "warp-firefox-tour-resize",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T01:24:04Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T02:01:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdX9_aw",
+   "title": "warp build --site page.warp says 'not in the warp…",
+   "body": "Original title: build-site: warp build --site page.warp (the page's site: index.html, the module, the host scripts) says 'not in the warp compiler yet (card harness-diet)' though harness-diet is archived Done; warp dev and dev-build need it; found by warp-firefox-tour-resize\n\nAdded by warp-firefox-tour-resize with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297312363\n\nFixed in [d8de01ad18](https://github.com/pannous/warp/commit/d8de01ad184207825ef32d902dfec5f98f73eca9): feature(major): warp build --site app.warp (--site=<folder>): the program as a static site, its whole module, index.html with its first markup prerendered and the playground's page and worker scripts, in warp (extensions/commands/site.warp) instead of scripts/build-site.sh; an installed warp and a release find the scripts in lib/site (scripts/lib/site-scripts.sh by after-push and native_dist), a checkout in web/playground. The native warp says where it is (WARP_EXECUTABLE) and drops an inherited WARP_RUN_TO, its word to its own compiler, which made a warp run by a command write its program into the caller's file. BUILT_SITE checks the command (card build-site)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdWpA_g",
+    "title": "agent tooling, gate and CLI (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "chord-variadic-notes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG45LY",
+  "title": "chord takes any number of notes",
+  "updated": "2026-11-08T02:29:14Z",
+  "key": "chord-variadic-notes",
+  "agent": "warp-chord-variadic-notes",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T02:05:22Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T02:29:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdYQVbQ",
+   "title": "chord takes any number of notes",
+   "body": "Original title: chord-any-notes: chord takes any number of notes (decision gathering); an overload beside a gathering list parameter refuses a call of more arguments (no owner)\n\nAdded by warp-app-webview with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297329846\n\nFixed in [111045302d](https://github.com/pannous/warp/commit/111045302d7bf91a9e56bc509be681db364322fe): feature(minor): chord takes any number of notes, chord(C4, E4, G4, B4, D5) (card chord-variadic-notes): one chord(notes: [Note]) gathers them; gathering works beside an arity overload, a call no variant takes exactly goes to the one whose last list-typed parameter gathers (core/passes/arity_overloads.warp, decision gathering)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-09"
+ },
+ "pull-fetch-head-race": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG45rQ",
+  "title": "git pull --rebase fails with 'Cannot rebase onto…",
+  "updated": "2026-11-08T02:11:29Z",
+  "key": "pull-fetch-head-race",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T02:09:12Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T02:11:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdYQzOQ",
+   "title": "git pull --rebase fails with 'Cannot rebase onto…",
+   "body": "Original title: git pull --rebase in the main checkout fails now and then with 'Cannot rebase onto multiple branches' (concurrent fetches writing FETCH_HEAD); after-push said 'the user's checkout did not pull'. Fetch main's ref, then rebase onto origin/main\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297330356\n\nFixed in [9fc515162c](https://github.com/pannous/warp/commit/9fc515162c817281381b9c43e5acff76c3519362): fix: after-push, nightly and full-suite bring the main checkout up to date by name (scripts/lib/sync-main.sh up_to_date_main: fetch main with no FETCH_HEAD, rebase --autostash --rebase-merges onto origin/main), never git pull: a pull rebases onto FETCH_HEAD, which the sessions sharing the checkout rewrite at once, 'Cannot rebase onto multiple branches' (card pull-fetch-head-race)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
    "subIssuesSummary": {
     "total": 0,
     "completed": 0
