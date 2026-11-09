@@ -67,7 +67,7 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 | false | no, ⊥, ❌, ✗ | falsehood | `not ❌` → `yes` |
 | null | nil, ø, none, nothing, void, nul, nill, nix, nada | no value | `null` |
 | use | import, require | load a module | `use math; sqrt(16)` → `4` |
-| include | | insert a file's code, `#include` too | `include "helpers.warp"` |
+| include | | insert a file's code, `#include` too | `include ./helpers.warp` |
 | data | | quoted code, also as a pattern; no variable, parameter or loop variable may be named so | `x = data(n + 1); x == data(n + 1)` → `yes` |
 
 `f(x) := x * 2` defines a function without any keyword.

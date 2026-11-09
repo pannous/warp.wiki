@@ -68,7 +68,7 @@ in the native window as on the page (key names: [[html]]). samples/graphics/fing
 `save` writes the canvas as drawn so far as a PNG: natively that file, in the playground a download.
 
 ```warp
-save "painting.png"                // also: save canvas as: "painting.png", save(canvas, "painting.png")
+save canvas as: ./painting.png      // also: canvas.save(./painting.png), save(canvas, ./painting.png)
 ```
 
 ## On the GPU

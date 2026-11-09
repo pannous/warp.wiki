@@ -39,7 +39,7 @@ build instead (ten times the size and more), and the backtrace shows every call 
 A crate has no stable ABI of its own, so warp generates a small wrapper crate for it. The wrapper exports every public
 function whose types can cross into warp: texts, numbers, bools, bytes, lists, options, results, and structs the
 crate constructs. It is built once per machine into a WebAssembly component (`~/.cache/warp/crates`) and loaded like
-[[wasm]] components (`use wasm "lib.wasm"`). The generated interface lies next to it, as `<crate>@<version>.wit`.
+[[wasm]] components (`use wasm ./lib.wasm`). The generated interface lies next to it, as `<crate>@<version>.wit`.
 
 Common crates come prebuilt: the first `use` downloads the component (checked against its published SHA-256) and needs
 no Rust at all. Any other crate is built on the first `use`, which needs cargo and `rustup target add wasm32-wasip2`

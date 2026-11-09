@@ -13,11 +13,11 @@ melody [C4 E4] each: 100ms
 tone(220Hz, 300ms, "square")    // sine, square, triangle, sawtooth
 ```
 
-`play "song.mp3"` plays a music file, `stop_sound` stops everything, `wait_sound()` waits until all has played.
-`save sound as: "song.wav"` (or `save(sound, "song.wav")`) writes what played since the last save into a file; `save`
-writes any value by its type, `save "notes" as: "notes.txt"` a text with `use file`. samples/sound/music.warp.
+`play ./song.mp3` plays a music file, `stop_sound` stops everything, `wait_sound()` waits until all has played.
+`save sound as: ./song.wav` (or `save(sound, ./song.wav)`) writes what played since the last save into a file; `save`
+writes any value by its type, `save "notes" as: ./notes.txt` a text with `use file`. samples/sound/music.warp.
 
-`kick = sample("kick.wav")` reads an audio file as a sample (WAV; natively also mp3, ogg, flac, aiff, m4a): `play(kick)`
+`kick = sample(./kick.wav)` reads an audio file as a sample (WAV; natively also mp3, ogg, flac, aiff, m4a): `play(kick)`
 plays it as recorded, `play_sample(kick, 2)` twice as fast and an octave up, `sample_slice(kick, 0.1s, 0.3s)`,
 `sample_slices(kick, 4)` and `sample_looped(kick, 4s, 0.5s, 1s)` cut and loop it. samples/sound/sound_kick_samples.warp.
 
@@ -145,5 +145,5 @@ play(chord, 3s)
 
 They run as samples: `warp samples/sound/siren_sound.warp` and `warp samples/sound/stereo_sound.warp`.
 
-`play([left, right], 2s)` plays a pair of functions of the time in stereo. `save sound as: "song.wav"` writes what
+`play([left, right], 2s)` plays a pair of functions of the time in stereo. `save sound as: ./song.wav` writes what
 played into a WAV file, signals included.

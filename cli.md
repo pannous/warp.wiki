@@ -74,7 +74,7 @@ the flag:
 
 ```text
 exec sh "echo hi"          // os.exec needs the process capability, which warp --sandbox does not grant
-write("../x.txt", "a")     // writing ../x.txt through ..: … only inside the state folder
+write(../x.txt, "a")       // writing ../x.txt through ..: … only inside the state folder
 ```
 
 ## Proofs
