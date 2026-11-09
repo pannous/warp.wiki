@@ -18,19 +18,17 @@ A parameter named `block` is a block too: `repeats(n: int, block) := …` runs i
 block only when declared one: running an untyped parameter is refused with the fix `body: block`. The built-in form is
 `3 times { print "Hi" }`.
 
-### `body()` or `body!`
+### A block runs by a call: `body()`
 
-For a block parameter both run the block, each time they are reached. They differ only around blocks:
+A block is a function of no parameters, or of `it`, so it runs like one (decision blocks-run-by-call):
 ```warp
-twice(body: block) := { body(); body! }   # both run it
+twice(body: block) := { body(); body() }
 c = 0; twice { c += 1 }; c                # 2
-square = { it * it }; square(4)           # 16: () passes an argument, it
-n: int? = 3; n!                           # 3: ! also unwraps an optional
-n = 5; n!                                 # 5: ! of a plain value is the value
-n = 5; n()                                # error: not a function
+square = { it * it }; square(4)           # 16: the call passes it
+x : 1 + 2; x()                            # 3
 ```
-`()` is a call: it can pass `it`, and refuses what cannot be called. `!` is *force*, "the real value now": it runs a
-block, unwraps an [[optional]], and leaves a plain value as it is ([[charged]] section 5).
+`!` is not a way to run a block (`body!` is refused with the fix `body()`); it keeps its other meanings: in place
+`xs.sort!`, factorial `5!`, and unwrapping an [[optional]] `n!`.
 
 A block runs with `!` (once) or `!!` (fully, including nested blocks); names inside it resolve where `!` is written.
 Control flow takes blocks: `if c {…}`, `while c {…}`, `for x in xs {…}`, `def f {…}` run their block when they decide
