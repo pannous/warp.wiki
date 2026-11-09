@@ -5,6 +5,9 @@ x = y*y     # a value: evaluated now
 x := y*y    # charged: evaluated at every use (`x be y*y` is the same)
 x : y*y     # uncharged: the block y*y, evaluated by x!
 ```
+With a function on the right the two meet: `f := x => x*2` and `f := sum | sqrt` bind the function, as `=` does,
+but a bare name stays charged: `pwd := cwd` runs `cwd` at every use, while `h = square` names the function itself
+([[charged]]).
 # : := =
 Precedence:
 `:=` binds lowest a b := c d is equivalent to (a b) := (c d)

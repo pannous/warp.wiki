@@ -80,6 +80,11 @@ z              // 16: a getter reads the current y
 Not getters: `f := {…}` (a block), `f := x => …` and `f := it*2` (functions), and a name applied to arguments later
 (`sum := fold +; sum [1 2 3]`, a function value).
 
+A function value on the right of `:=` is bound as that function, as with `=`: `double := x => x*2` gives
+`double(3)` 6, and `rootSum := sum | sqrt` (a composition, `|` or `&`) gives `rootSum 1 3 5` 3. A bare name stays a
+getter: `pwd := cwd` calls `cwd` at every use and gives the folder, not the function. An alias of the function
+itself is `h = square` or `alias h => square`.
+
 ## 3. Charged bodies behave like Python functions
 
 * **Free variables are read at call time** (Python's late binding), but a free variable that **changes** after the
