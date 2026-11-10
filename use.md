@@ -95,3 +95,5 @@ A package used twice is loaded once; a second `use` asking for another version i
 ## script
 
 `use script` turns on script mode: the os, file, net and shell words and paths without quotes (`ls ~/`), see [[script]].
+
+`use math` is the module with readable names (`floor`, `sin`); raw C math is `use cmath`.
