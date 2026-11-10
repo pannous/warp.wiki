@@ -53,9 +53,9 @@ type Age < duration
 A list type too, a plural type word or a type phrase:
 
 ```warp
-type Code = list of int
+type Code = list of byte
 f(c: Code) := #c
-f([1, 2])       // 2
+f([0x00, 0x61, 0x73, 0x6D])       // 4
 ```
 
 The `alias` syntax of other aliases is planned too:
