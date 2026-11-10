@@ -12,7 +12,7 @@ show()
 ```
 
 Shapes: `dot`, `rect`, `circle`, `line`, `label(x, y, words, color, size)`; colors `red`, `rgb(…)`, `hsv(…)`,
-`with_alpha`. Without `canvas(…)`, `show()` takes a default size. Under `WARP_NO_WINDOW=1` the picture is written as a
+`with_alpha`. Without `canvas(…)`, `show()` takes a default size. Under `warp --no-window` the picture is written as a
 PNG instead of a window.
 
 `label` sets its words in the system's sans-serif font: Helvetica on a Mac, DejaVu Sans or Liberation Sans on Linux.

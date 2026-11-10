@@ -55,6 +55,13 @@ The options are words, not `--flags`: see the [[style guide|style-guide]].
 
 `--no-hints`, `--warnings=<level>` and `--strict[=<level>]` choose which warnings show and which fail: [[warning]].
 
+## Options
+
+`warp help options` lists them, each before the command or file: `--no-window` (no window: a painting is written as a
+PNG; or `WARP_WINDOW=0`), `--mute` (no sound, or `WARP_SOUND=0`), `--no-hints`, `--lib <folder>` (compile with that
+lib/), `--backtrace`, `--profile`; `warp fuel <steps> app.warp` counts steps. A CI machine runs with `--no-window
+--mute`. Everything else a program chooses is written in the program, never in an environment variable.
+
 ## Exit status
 
 A whole-number result is the program's exit status: a file ending in `42` exits with 42, so a script can tell the
