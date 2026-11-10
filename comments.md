@@ -9,3 +9,9 @@ A special kind of comments which are also ignored in code analysis are:
 These may be used in automatic documentation generation but MUST NOT INFLUENCE any code behaviour.
 
 Use [[annotation]]s for [[meta]] behaviour which may be effectful.
+`# text` is the preferred comment; `//` comments work, `warp format hash-comments` rewrites them, and the linter hints
+on them. A `#` glued to what follows is the count, not a comment: `s = "abc"; #s` is 3. `#!`, `##` and
+`#use`/`#include`/`#import` lines stay comments and directives. Because `//` always starts a comment, floor division is
+spelled `/!` (`7 /! 2` is 3), see [[operator]].
+
+Two statements on one line need a `;` between them: `print 1    print 2` is an error.
