@@ -104,3 +104,20 @@ c.rest()                  // d
 
 `skip_while(is_space)` reads blanks and gives how many, `at_end()` tells whether all is read, and `at` is the index of
 the next character.
+
+## Joining, repeating and showing texts
+
+`text + anything` joins the other value's text form: `"a" + 3` is "a3". `"3" + 3` is "33" with a warning that "3"
+spells a number (an error under `use strict`); a function is no text and joining one is an error. A text times a
+number repeats it, `"ab" * 2` is "abab"; text times text is a type error, and `3 times "ab"` is the explicit repeat.
+
+`upper` and `lower` know all of Unicode (`upper "straße"` is STRASSE), `reverse` reverses a text as it does a list,
+and `names.upper` is `upper names`. `letters of "a1 b!"` is ['a' 'b']: the Unicode letters; `characters` is another
+name for `chars`. A single emoji is one character, however many code points it takes.
+
+A text inside a container prints double-quoted (`print ["ab"]` shows ["ab"]), a text printed alone prints bare
+(`print "a"` writes a). After a print, `result` is the printed value.
+
+`«…»` quotes its content as unevaluated warp data: `«x + 1»` is the expression itself. Quoted code's `.json` is the
+operator-as-key form, `(data a * (b + 1)).json` gives `{"*":["a",{"+":["b",1]}]}`; what JSON cannot say (a function,
+∞, NaN) is an error, never `{}`.
