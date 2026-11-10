@@ -315,3 +315,8 @@ person{
 ### Representation
 
 In object space types are just references to [[Node]] of internal Type enum in Rust (NodeTypes.h class in C++).
+
+A variable's type joins every value written to it: a variable given kinds that do not mix (`x = [1]; x = 5`) is a
+compile error, while an int widening to a float is fine and a list without a declared type stays a list of any.
+`type(ø)` is `class empty`. A parameter typed `a or b` holds what the members share: `f(x: int or text)` takes
+"a" and refuses `[1]` at compile time.
