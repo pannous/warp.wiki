@@ -259,3 +259,18 @@ Speakable syntax for list initialization:
 ```
 
 `[]` stays a list: `print []` shows `[]`, `type([])` is list, and it still equals ø.
+
+## Growing, filtering, sharing
+
+- `size`, `count` and `#` count items (`len(x)` works, with the hint `#x`); bytes are `byte_size`.
+- A list does not grow past its end: `xs[5] = 2` on a one-item list throws a catchable `index out of range`.
+- `xs + item` and `xs += 3` append an item that is no list; a list on the right concatenates, `[1, 2] + [4]`.
+  `.+` adds element-wise; `3 times [1]` repeats (`[x] * n` is refused).
+- Spaced values are a list: `xs = 1 2 3` has three items.
+- `xs where it > 1` filters; `xs.pop()` gives the last item.
+- `xs.each.count` reads a field of every item: `sum(counters.each.count)`.
+- Lists and maps are shared like instances: after `n = m; n.a = 2`, m.a is 2; `x.copy()` copies.
+- `.x .y .z .w` and their combinations read a list of 2–4 numbers (`v.zyx`); its Euclidean length is `norm(v)`,
+  `length` stays the count.
+- A pair reads as two items: `p = (a: 1)` has `#p` 2, `p#1` a, `p#2` 1. A range holds only its ends; `1 to 4`
+  includes 4, `1..4` does not (see [[range]]).
