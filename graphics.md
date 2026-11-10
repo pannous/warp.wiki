@@ -92,6 +92,6 @@ save canvas as: ./painting.png      // also: canvas.save(./painting.png), save(c
 
 ## On the GPU
 
-Natively `use draw` draws on the GPU when a window is open (`WARP_DRAW=cpu` keeps the CPU path). Heavy maps of float
-lists move to the GPU on their own, in f32 with a one-time notice; `@cpu` on a map, block, function or program, or
-`WARP_GPU=off` for a run, keeps them exact in f64. samples/acceleration/gpu_map.warp.
+Natively `use draw` draws on the GPU when a window is open. Heavy maps of float lists move to the GPU on their own, in
+f32 with a one-time notice; `@cpu` on a map, block, function or program keeps them exact in f64.
+samples/acceleration/gpu_map.warp.

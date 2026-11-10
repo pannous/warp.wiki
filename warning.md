@@ -26,7 +26,7 @@ stop the program (see [[Error]]).
 Everything from hints up is shown by default. Raise the threshold on the command line:
 
 ```sh
-warp --no-hints app.warp          # from weak up (or WARP_HINTS=0)
+warp --no-hints app.warp          # from weak up
 warp --warnings=severe app.warp   # only severe ones; hint, weak, normal, severe
 ```
 
