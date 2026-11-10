@@ -99,7 +99,7 @@ html{
 		Counter(0)
 		Counter(10)
 		button{ on click { counters#1.count = 0 } "Reset the first" }
-		p{ "sum " + sum(counters.count) }
+		p{ "sum " + sum(counters.each.count) }
 	}
 }
 ```
