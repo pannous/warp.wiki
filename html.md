@@ -1,12 +1,13 @@
 # html
 
-A web page is warp data: tags are values, so a page is written like any other [[data]].
+A web page is markup written inside `html{…}`, or in a function typed html (`f(): html := b{"bold"}`); a tag-named
+key anywhere else is plain [[data]]: `x = {p: {c: 1}}; x` stays {p: {c: 1}}.
 
 ```warp
-div{ h1{"Fruit"} p{ "Fresh " b{"pears"} " today" } }
+html{ div{ h1{"Fruit"} p{ "Fresh " b{"pears"} " today" } } }
 ```
 
-Run as a file, a program ending in an element opens it in a window; `warp dev page.warp` serves it with reloads and
+Run as a file, a program ending in `html{…}` opens it in a window; `warp dev page.warp` serves it with reloads and
 `warp build page.warp` makes an app that shows it. Runnable examples: the playground tour and `samples/web/html*.warp`.
 
 ## Page facts
@@ -24,7 +25,7 @@ html{ lang: "en" title: "Shop" description: "Fresh fruit" meta: {author: "Ann"} 
 A list inside `select{}` gives one option per item; a map gives value and label:
 
 ```warp
-select{ aria-label: "fruit" ["a": "Apple", "p": "Pear"] }
+html{ select{ aria-label: "fruit" ["a": "Apple", "p": "Pear"] } }
 ```
 
 ## Keys
@@ -46,13 +47,15 @@ not reload (samples/web/form_submit.warp):
 
 ```warp
 guests = []
-div{
-	form{
-		on submit { guests += [event.fields.name] }
-		input{ name: "name" aria-label: "name" }
-		button{ "Add" }
+html{
+	div{
+		form{
+			on submit { guests += [event.fields.name] }
+			input{ name: "name" aria-label: "name" }
+			button{ "Add" }
+		}
+		ul{ for guest in guests { li{ guest } } }
 	}
-	ul{ for guest in guests { li{ guest } } }
 }
 ```
 
@@ -64,10 +67,12 @@ An id in the program's markup is a name: `who` is the element, `$who` its value 
 
 ```warp
 greeting = "Type a name"
-div{
-	input{ id: "who" }
-	button{ on click { greeting = "Hello " + $who; who.focus() } "Greet" }
-	p{ greeting }
+html{
+	div{
+		input{ id: "who" }
+		button{ on click { greeting = "Hello " + $who; who.focus() } "Greet" }
+		p{ greeting }
+	}
 }
 ```
 
@@ -85,15 +90,17 @@ code: markup text (`p{ "costs $5" }`) and single-quoted strings stay text. The o
 A component's lower-case plural is the list of its instances in page order, readable and writable from outside:
 
 ```warp
-def Counter(start) {
+def Counter(start): html {
 	count = start
 	div{ button{ on click { count += 1 } "+" } p{ "n " + count } }
 }
-div{
-	Counter(0)
-	Counter(10)
-	button{ on click { counters#1.count = 0 } "Reset the first" }
-	p{ "sum " + sum(counters.count) }
+html{
+	div{
+		Counter(0)
+		Counter(10)
+		button{ on click { counters#1.count = 0 } "Reset the first" }
+		p{ "sum " + sum(counters.count) }
+	}
 }
 ```
 
@@ -103,8 +110,10 @@ Keyframes are CSS's own, in the style sheet; `leave:` plays an animation before 
 (samples/web/keyframes.warp):
 
 ```warp
-style{ "@keyframes pop": { from: { opacity: 0 } to: { opacity: 1 } } }
-ul{ li{ animation: pop 400ms leave: pop 400ms reverse "item" } }
+html{
+	style{ "@keyframes pop": { from: { opacity: 0 } to: { opacity: 1 } } }
+	ul{ li{ animation: pop 400ms leave: pop 400ms reverse "item" } }
+}
 ```
 
 ## Warnings

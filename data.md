@@ -82,7 +82,7 @@ Inside the block of a tag, `name = value` is the entry `name: value`, as HTML wr
 
 ```warp
 cat{ x = 1 "t" }; cat.x        // 1
-a{ href = "/about" "About" }   // <a href="/about">About</a>
+html{ a{ href = "/about" "About" } }   // <html><a href="/about">About</a></html>
 ```
 
 A block that also holds a statement stays code: `kill{ hp = 0; print hp }` runs.
