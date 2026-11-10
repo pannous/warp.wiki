@@ -111,7 +111,7 @@ cdr(list)=rest of list=list…
 TODO currently not implemented according to the following [[symbolism]] spec:
 TODO brackets vs :=
 
-To make sure an object is evaluated, invoke it with `!` or `()`
+To make sure an object is evaluated, invoke it with `()` (`!` only unwraps an optional)
 a=7
 x:={a+1}
 print x  // {a+1}
@@ -159,10 +159,8 @@ square(x){x^2}
 blocks can be applied to objects from left or from right
 {a*a}(a=7) == 49
 
-blocks can be applied/evaluated via `!`
-a=6;{a*a}! #36
-
-blocks can be applied/evaluated via ()
+blocks run by a call (decision blocks-run-by-call; `!` only unwraps an optional)
+a=6;b={a*a};b() #36
 ATTENTION
 (){} has different semantics to {}()
 the first is a deferred list [group(),block()]  

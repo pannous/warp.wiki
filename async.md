@@ -19,7 +19,8 @@ html=await job
 (`url` must be a string with a scheme; a bare identifier is not a URI.)
 
 Here `await` makes sure the task is started (if it was paused) and waits for its value.
-(Decided 2026-10-03: `!` after a function mutates in place and `{…}!` evaluates, so `job!` is not await.)
+(`!` after a method mutates in place and `x!` unwraps an optional, so `job!` is not await; a block runs by a call,
+`x()`, decision blocks-run-by-call.)
 
 Real threads (warp, 2026-10-04, user decision; design in notes/threads.md): `go f(x)` runs f on its own thread, in a
 fresh instance of the program, so two tasks overlap:

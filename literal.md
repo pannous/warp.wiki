@@ -27,7 +27,7 @@ A more structured definition of `import` would be `import package:path`, where `
 such as `github:pannous/angle` (protocol `:` domain `/` resource).
 
 The **literal** parameter type also differs from the **block** parameter type: a literal argument is text, a [[block]]
-argument is code the function runs with `!` when it wants to (`if condition:block then:block else:block`).
+argument is code the function runs with a call, `body()`, when it wants to (`if condition:block then:block else:block`).
 
 The literal type keyword forces uninterpreted reading of each character when parsing, near identical to the contents
 of a double-quoted string. The difference between `import literal package = …` and `import string package = …` is

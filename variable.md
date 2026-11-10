@@ -72,7 +72,8 @@ In a lambda or a block argument, `=` to a name of the enclosing scope writes tha
 variable declared `global x` is written by a plain `x = …` in any function, no `global` inside the function needed;
 any other main-level variable a function changes asks for `global`.
 
-`x!` forces: a block runs, an optional unwraps (`x: int? = 5; x! * 2` is 10), a plain value is itself. After a method
+`x!` unwraps an optional (`x: int? = 5; x! * 2` is 10); a plain value is itself, and a block runs only by a call,
+`x()` (`x!` of a block is refused with that fix). After a method
 `!` changes the receiver in place: `xs.sort!`. `def f(n, i=2) = n + i` takes `i = 2` as a default parameter, and
 `p. b` reads as `p.b`. `twice` and `thrice` are prelude words over a block or a value: `twice "ab"` is "abab".
 

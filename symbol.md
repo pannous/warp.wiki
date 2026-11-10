@@ -35,11 +35,11 @@ All words on the left hand side of [[assignment]]s are treated as [[symbol]]s:
 * u is an unbound external symbol, evaluated on calling x(y=1)
 * ok if u is available only on invocation, as parameter `x(y=1,u=2)`
 * ok if u is available only on invocation, in the context `u=2; x(y=1)`
-* => error if u is still undefined or `y*y+u!`
+* => error if u is still undefined or `y*y+u()`
 
 ⚠️ the above context consumption of `u` may be enforced with [[global]] keyword if using [[strict]] mode.
 
-⚠️ on declaration the compiler emits an error if a symbol is not defined in invocations `x();x!`
+⚠️ on declaration the compiler emits an error if a symbol is not defined in invocations `x()`
 
 What is the point of providing arguments, when unbound external symbols are resolved
 

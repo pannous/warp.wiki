@@ -65,7 +65,7 @@ The result can be handled positively:
 ` if result failed { print "we have an error %s" % result.error }`  
 ` on error { print "we have an error %e" % error }`  
 
-Just like in swift [[optional]]s can be unwrapped with tailing `!` which throws if the variables value is missing or erroneous. The same `!` runs a [[block]]: both force the real value ([[charged]]).
+Just like in swift [[optional]]s can be unwrapped with tailing `!` which throws if the variables value is missing or erroneous. A [[block]] is not run by `!` but by a call, `x()` (decision blocks-run-by-call, [[charged]]).
 
 Note that `no result` is [[true]] both for missing and erroneous objects, which might be sufficient for most control flow, otherwise one can distinguish  with `result == 0` == `result null` `result missing` `result empty` and  `result failed`
 

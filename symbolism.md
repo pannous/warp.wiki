@@ -1,6 +1,6 @@
 # Angle symbolism specification
 
-⚠️ **Evaluation timing is specified in [[charged]].** Where this page disagrees with [[charged]] (especially §§4–6: `{}` data by default, `x!`, groups vs blocks), [[charged]] wins. Bracket roles, left/right application, and other design notes below are historical or aspirational unless they match [[charged]].
+⚠️ **Evaluation timing is specified in [[charged]].** Where this page disagrees with [[charged]] (especially §§4–6: `{}` data by default, a block run by `x()`, groups vs blocks), [[charged]] wins. Bracket roles, left/right application, and other design notes below are historical or aspirational unless they match [[charged]].
 
 Many details of the symbolism/data shape are in separate articles like [[data]], [[list]], [[block]] …
 
@@ -120,9 +120,9 @@ Authority: [[charged]] §§4–6 (and [[evaluation]], [[block]]). Spot-check aga
 
 `{}` is **data by default** in a program:
 
-* `key: value` — uncharged ([[block]] / literal / symbol); force with `o.key!` when it is a block
+* `key: value` — uncharged ([[block]] / literal / symbol); run with `o.key()` when it is a block
 * `key = value` and `key := value` — **values**, evaluated **now** where the object is written (`:=` inside an object is the same as `=`)
-* bare statements — a [[block]]: `x = {1+2}` is the block `1+2`; `x!` → 3
+* bare statements — a [[block]]: `x = {1+2}` is the block `1+2`; `x()` → 3
 * control flow already takes `block` parameters: `if c {…}`, `while c {…}`, `for x in xs {…}`, `def f {…}`
 
 ```wasp
@@ -137,13 +137,14 @@ print x!      // 9 — names resolve where ! is written
 **Groups vs braces** (not “everything in `{}` is deferred” / “everything in `()` evaluates blocks”):
 
 * `(a+1)` — group, evaluated on the spot → value
-* `{a+1}` — statements → block; run with `!` (not with a trailing bare `()`)
-* `{s: a+1}` — object; `s` uncharged; `s!` runs the block
+* `{a+1}` — statements → block; run by a call, `b = {a+1}; b()`
+* `{s: a+1}` — object; `s` uncharged; `s()` runs the block
 * `{s = a+1}` — object; `s` is the value evaluated now
 
 **Call arguments** are evaluated before the call unless the parameter is declared `block` ([[charged]] §5). Bracket shape alone does **not** defer: `print(x)` and `print x` both pass the value of `x`. `print{x}` is not “pass x deferred”; write a `block` parameter (or use control-flow forms) for unevaluated arguments.
 
-`x!` forces once (run a block / unwrap an optional / keep a plain value); `x!!` fully ([[full-evaluation]]).
+`x()` runs a block once, `interpret x` fully ([[full-evaluation]]); `x!` only unwraps an optional (decision
+blocks-run-by-call).
 
 ### Blocks
 
@@ -169,10 +170,8 @@ square(x){x^2}
 blocks can be applied to objects from left or from right
 {a*a}(a=7) == 49
 
-blocks can be applied/evaluated via `!`
-a=6;{a*a}! #36
-
-blocks can be applied/evaluated via ()
+blocks run by a call (decision blocks-run-by-call; `!` only unwraps an optional)
+a=6;b={a*a};b() #36
 ATTENTION
 (){} has different semantics to {}()
 the first is a deferred list [group(),block()]  

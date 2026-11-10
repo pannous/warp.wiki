@@ -16,14 +16,14 @@ Every page of this wiki uses these words in this sense:
 |---|---|
 | **value** | the result of an evaluation: `x = 1+2` binds the value 3 |
 | **charged** | carries code that fires at every use or call: `f := e`, `def f …`, a function |
-| **uncharged** | inert until `!` fires it: `x : e` |
+| **uncharged** | inert until a call fires it: `x : e`, run by `x()` |
 | **[[block]]** | unevaluated code meant to run (`x : e`, `{statements}`, `code e`, a `block` parameter); its type is `block` |
 | **[[data]]** | unevaluated content never meant to run: a data file, `data e`, plain words |
 | **[[code]]** | what a program consists of; `code e` is a synonym of `block e` |
 | **[[closure]]** | a function value (lambda) together with the variables it reads |
 | **group** | `( … )`: evaluated on the spot |
 | **[[symbol]]** | an unknown word on its own: `red` |
-| **`!` / `!!`** | force: run a block (once / fully, [[full-evaluation]]), unwrap an [[optional]], a plain value stays itself |
+| **`x()` / `interpret x`** | run a block (once / fully, [[full-evaluation]]); `x!` only unwraps an [[optional]] |
 | **[[literal]]** | text taken literally: strings, templates, literal arguments (`import graphics`) |
 
 ## 1. Default: programs are code, data files are data
@@ -54,10 +54,10 @@ One rule everywhere in code, brackets change nothing:
 | `x = expr` | **value** (neither charged nor uncharged) | **now**, once | the value's type `T` |
 | `f := expr`, `f x := expr`, `f be expr` | **charged** (expression form) | on **every use** | a function `() → T` / `X → T` |
 | `def f(x): …`, `def f {…}`, `to f x: …`, `fun f(x){…}` | **charged** definition (*def = deferred*) | on **every call** | a function |
-| `x : expr` | **uncharged** | **never**, until `x!` | `block` |
+| `x : expr` | **uncharged** | **never**, until `x()` | `block` |
 
 Charged means it carries code that fires later, at every use. Uncharged means an inert [[block]] that fires only when
-`!` charges it. A value has already fired.
+a call `x()` charges it. A value has already fired.
 
 `:=` and `def` share one timing: `:=` is the expression form, `def` the statement form. Both behave like Python's
 `def` (section 3). A `:=` without parameters is **always charged** : a *getter* that
@@ -134,7 +134,7 @@ can tell the difference, that is for every [[pure]] part whose inputs are known:
   exponential blow-up); the compiler decides alone, there is no syntax for it.
 * **Specialized paths:** a call with some constant arguments may get its own precompiled variant (partial
   evaluation), e.g. `power(x, 3)` → `x*x*x`.
-* **Never precomputed:** anything with effects (I/O, `now`, `random`, mutation, task operations, run-time `!`) and
+* **Never precomputed:** anything with effects (I/O, `now`, `random`, mutation, task operations, running a run-time block) and
   every read of a variable that is reassigned; these run at every call, in order.
 
 So `def` is Python's semantics with a compiler's speed: the observable behaviour is per call, the work is done as
@@ -145,9 +145,9 @@ early as purity allows. The same applies to `:=`.
 Two words for two intentions:
 
 * A **[[block]]** is code meant to run later: `x : expr`, or the prefix `code expr` / `block expr` (synonyms). Its
-  type is `block`; `x!` runs it.
-* **data** is never meant to run: the prefix `data expr` (`data [cube 3]`), and plain words (section 1). `!` on data
-  is allowed but gets a got-it warning ("running data as code").
+  type is `block`; `x()` runs it.
+* **data** is never meant to run: the prefix `data expr` (`data [cube 3]`), and plain words (section 1). Running data
+  (`interpret d`) is allowed but gets a got-it warning ("running data as code").
 
 Both are unevaluated Nodes; the difference is the intention, which decides the warnings. The word `quote` is not used ([[quote]] redirects here).
 
@@ -159,7 +159,7 @@ Both are unevaluated Nodes; the difference is the intention, which decides the w
 * `key = value` entries are values, evaluated now, once, where the object is written;
 * `key := value` entries are getters (P71, as in section 2): `o = {a: 1, s := clock()}` reads the clock at every
   `o.s`, and the body reads the object's other fields and the variables as they are at that read;
-* statements make a block: `x = {1+2}` is the block `1+2` (`x!` → 3), while the group `(1+2)` is evaluated on the
+* statements make a block: `x = {1+2}` is the block `1+2` (`x()` → 3), while the group `(1+2)` is evaluated on the
   spot (blocks are passed around lazily, groups get evaluated on the spot);
 * control flow takes blocks as `block` parameters (section 5): `if c {…}`, `while c {…}`, `for x in xs {…}` and
   `def f {…}` run their block when they decide to, so they need no special rule.
@@ -181,39 +181,39 @@ Footgun guards:
   not a plain word) gets a got-it warning where it is written: "s1 keeps the block a+b; write s1 = a+b for its
   value". Literals and words never warn, so JSON-shaped data stays silent.
 * **The type is visible:** using a `block` where a value is needed (`o.s1 + 1`) is a type error with the fix
-  (`o.s1!` or `s1 = …`), never an automatic evaluation.
+  (`o.s1()` or `s1 = …`), never an automatic evaluation.
 * **Not uncharged:** `:` keeps its other meanings, decided by position: a type after a field name declares a field
   (`person{name:text age:int}`), named call arguments are evaluated (`f(x: a+b)`, call arguments are strict), the
   colon of a definition or branch (`to square x: x*x`, `if c: x else y`) is syntax, and a data file is all data.
 
-## 5. Running blocks: `!`, and `block` parameters
+## 5. Running blocks: a call, and `block` parameters
 
-* `x!` **forces** x, "get the real value now": a block runs, an [[optional]] gives its value or the error
-  `unwrapped ø`, a plain value is itself. The kind decides, statically where it is known, else at run time.
-* `x!` runs a block **once**: one level is removed. `x!!` (or `interpret x`) evaluates fully, including nested
-  blocks ([[full-evaluation]]).
-* **Names inside a block resolve where `!` is written** (lisp's eval, not a closure). Because this is not hygienic,
-  when the block is a constant (known at compile time, the usual case) every name is resolved at compile time at the
-  `!` site and an unresolved one is an error there; a name that resolves to a *different* binding than one visible
-  where the block was written gets a got-it warning.
-* `help = {print: "there is help"}; help!` runs the object as code: each `key: value` becomes the call
+* A block runs by a call, `x()`, as a function of no parameters does (decision blocks-run-by-call): one level is
+  removed. `interpret x` evaluates fully, including nested blocks ([[full-evaluation]]).
+* `x!` runs nothing: it unwraps an [[optional]], its value or the error `unwrapped ø`, and is an overloadable postfix
+  operator. `body!` of a block is refused with the fix `body()`.
+* **Names inside a block resolve where the call is written** (lisp's eval, not a closure). Because this is not
+  hygienic, when the block is a constant (known at compile time, the usual case) every name is resolved at compile
+  time at the call site and an unresolved one is an error there; a name that resolves to a *different* binding than
+  one visible where the block was written gets a got-it warning.
+* `help = {print: "there is help"}; help()` runs the object as code: each `key: value` becomes the call
   `key(value)` (`print "there is help"`).
 * **Lisp macros without macros:** a parameter declared `block` (synonym `code`) receives its argument unevaluated,
-  and the body runs it with `!` when it wants to: `unless(c, body:block) := if !c: body!`. The laziness is visible in
-  the signature, so the call site looks normal and the IDE marks such arguments.
+  and the body runs it with a call when it wants to: `unless(c, body: block) := if !c: body()`. The laziness is
+  visible in the signature, so the call site looks normal and the IDE marks such arguments.
 
-### Run-time `!`
+### Run-time blocks
 
-A block known only at run time (built by the program, read from input) is compiled when `!` runs it: the program
+A block known only at run time (built by the program, read from input) is compiled when a call runs it: the program
 hands it to warp's compiler through a host import and runs the result in the same store, sharing its values:
 
 * **Rights:** a block that arrives at run time is pure by default: no I/O, files or FFI unless the program grants
-  them explicitly (`x! with io`); data read at run time is tainted (like `eval_untrusted`).
-* **Outside warp's runners:** `warp compile` of a program with run-time `!` gives a warning, and the module loads a
-  shared compiler lazily the first time `!` runs.
-* Run-time `!` is an effect: its function and every caller are not [[pure]] (no folding, no memoizing), and
-  everything visible at the `!` site stays in the module.
-* A run-time block reads the `!` site's local variables as they are when `!` runs and assigns only declared globals.
+  them explicitly (`x() with io`); data read at run time is tainted (like `eval_untrusted`).
+* **Outside warp's runners:** `warp compile` of a program running a run-time block gives a warning, and the module
+  loads a shared compiler lazily the first time the block runs.
+* Running a run-time block is an effect: its function and every caller are not [[pure]] (no folding, no memoizing),
+  and everything visible at the call site stays in the module.
+* A run-time block reads the call site's local variables as they are when it runs and assigns only declared globals.
 
 ## 6. Brackets in code
 

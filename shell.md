@@ -20,5 +20,5 @@ y*y
 ```
 
 In symbolic mode objects are printed in their symbolic form and then evaluated step by step until the final value is
-revealed; `z!` shows the final value directly. A *direct mode* omits the intermediate steps; which mode is the default
+revealed; `interpret z` shows the final value directly. A *direct mode* omits the intermediate steps; which mode is the default
 is configurable.
