@@ -12340,31 +12340,25 @@
   "left_board": "2026-11-02"
  },
  "datetime-arithmetic-fail": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzhE876s",
-  "title": "now + 1h and 2024-01-31T10:00 + 24 h fail with…",
-  "updated": "2026-10-31T17:56:04Z",
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGtwQw",
+  "title": "2024-01-31T10:00 + 24 h and 1 day + 2 hours fail…",
+  "updated": "2026-11-09T11:00:13Z",
   "key": "datetime-arithmetic-fail",
-  "agent": "warp-speed",
+  "agent": "",
   "try": "",
   "repeat": "",
-  "now_by_todo": "2026-10-31T17:33:53Z",
-  "assignees": [
-   "pannous"
-  ],
+  "now_by_todo": "",
+  "assignees": [],
   "column": "Done",
-  "column_since": "2026-10-31T17:56:04Z",
+  "column_since": "2026-11-08T09:01:41Z",
   "content": {
    "__typename": "Issue",
-   "id": "I_kwDOLOquxM8AAAABbYeMeg",
-   "title": "now + 1h and 2024-01-31T10:00 + 24 h fail with…",
-   "body": "Original title: instant-plus-quantity: `now + 1h` and `2024-01-31T10:00 + 24 h` fail with 'index out of range' (time's Instant.plus takes milliseconds; a units Time should add too); `duration.in(\"ms\")` inside plus is refused as 'the call in(…)' (test/types/test_duration_units.pairs.warp:9,10)\n\nAdded by warp-units with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289206187\n\nprogress: added deterministic instant quantity outcomes; both reproduce index out of range, investigating conversion (tip de146f47e023a47e3946451463aaab4a97c6ea53)\n\nprogress: conversion helper works in isolation but Instant method calls with units still fail; investigating dispatch and local-time arithmetic (tip b43ba8b86ae2c251e7da2b2b6816269bb223082e)\n\nprogress: Instant(0) alone fails when time and units are imported together; a standalone class with ms works; isolate interacting declarations (tip 90c9c312f08beba578b977bb2f352a0223f9090c)\n\nprogress: minimized failure to an Instant method reading ms with units imported; checking general field resolution (tip b907ecbabdb1be5ed12e7b070ba5fa72c6eebae2)\n\nprogress: field references named ms or s fail when matching unit functions are imported, ticks works; public Instant.ms must be preserved (tip 87e78080701beb1a5871a38dc753a8cd3ebb8685)\n\nprogress: reaching a unit value triggers the field collision; both instant outcomes still fail; preserving the public field and unit needs general compiler resolution (tip 4aee013acc)\n\nneeds core: core/passes/class_methods.warp on_instance and name/call resolution: a reached ms unit breaks a class method reading its ms field; preserve both names. core/emitter/operators.warp unmarked_operation and core/emitter/times.warp time_operation_call route time literals before class dispatch and extract only time/whole parts; general quantity interoperability needs a dispatch/conversion shape. Exact resolution fault remains to be localized.\n\nReleased 2026-10-31 by codex: done: added failing instant quantity outcome tests and isolated field/unit collision; left: general core resolution and time-quantity dispatch, then library conversion; branch: datetime-arithmetic-fail 4aee013acc\n\nReleased 2026-10-31 by its agent: Codex: field/unit collision (a field named ms/s loses to the unit inside its methods) — core, with warp-shaders' use-sound; handover on branch datetime-arithmetic-fail\n\nFixed in [e567c233cc](https://github.com/pannous/warp/commit/e567c233cc7b9ff7604f0551f332ce4583fa33aa): datetime-arithmetic-fail: merge origin/main — an Instant moves by a time quantity, now + 1h and Instant(0) + 2 seconds: lib/units overloads time's milliseconds_of for its quantities, a plain number stays ms, another dimension is a DimensionError; Codex's instant outcome tests",
+   "id": "I_kwDOLOquxM8AAAABdMD1OQ",
+   "title": "2024-01-31T10:00 + 24 h and 1 day + 2 hours fail…",
+   "body": "Original title: time-plus-quantity-regression: 2024-01-31T10:00 + 24 h (test_duration_units:9) and 1 day + 2 hours fail at compile time 'a float where a int is needed at lib/time_arithmetic.warp:113 (in lasting_arithmetic)' on main 9eaf0e00bd; float-int-refusal edbf3d4582 had it working, likely broken by instant-typed-duration e7eff88bf2. Also (now + 1 h) > now: null reference trap\n\nAdded by warp-sprint-spec with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296599820\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: 2024-01-31T10:00 + 24 h gives 2024-02-01T10:00; 1 day + 2 hours is refused on purpose, 'calendar and clock durations are different kinds' with its fix\n\nFixed in [950744b961](https://github.com/pannous/warp/commit/950744b961131512960c2c4c157f7c601562b784): Merge duration-units-resolve wording: the duration-kinds error reads 'calendar and clock durations are different kinds at …; fix: for now write the calendar part in hours: 24 hours, not 1 day', no card or decision names for the user",
    "state": "CLOSED",
    "assignees": {
-    "nodes": [
-     {
-      "login": "pannous"
-     }
-    ]
+    "nodes": []
    },
    "parent": {
     "id": "I_kwDOLOquxM8AAAABYPezHw",
@@ -12376,7 +12370,7 @@
    },
    "type": "Issue"
   },
-  "left_board": "2026-11-02"
+  "left_board": "2026-11-10"
  },
  "units-rewrite-assign": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzhE9e1E",
@@ -15586,9 +15580,9 @@
   "left_board": "2026-11-03"
  },
  "web-playground": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzhFHqBc",
-  "title": "web/playground/keywords.py reads the Rust…",
-  "updated": "2026-11-01T09:47:52Z",
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGlhU8",
+  "title": "web/playground/test_run_holder.mjs still loads…",
+  "updated": "2026-11-09T10:55:51Z",
   "key": "web-playground",
   "agent": "",
   "try": "",
@@ -15596,19 +15590,19 @@
   "now_by_todo": "",
   "assignees": [],
   "column": "Done",
-  "column_since": "2026-11-01T09:47:51Z",
+  "column_since": "2026-11-08T10:21:11Z",
   "content": {
    "__typename": "Issue",
-   "id": "I_kwDOLOquxM8AAAABbjxDng",
-   "title": "web/playground/keywords.py reads the Rust…",
-   "body": "Original title: playground-keywords: web/playground/keywords.py reads the Rust sources (src/lowering/welcoming/soft_keywords.rs), gone; build.sh keeps the last keywords.js — derive hard/soft keywords and std modules from lib/core warp instead\n\nAdded by warp-web-host with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289908759\n\nFixed in [8789976ccf](https://github.com/pannous/warp/commit/8789976ccfd57a5492b5a0db2dddf31b1bea9e56): fix: keywords.py without the Rust sources: the editors' hard and soft keywords are its own lists (P165; the compiler keeps none in one place), the modules use completes are core/passes/rewrites.warp std_module_names; build.sh builds keywords.js and keywords.txt or fails, so a collected site never lacks them (the copy stopped there and left out warp-lib)",
+   "id": "I_kwDOLOquxM8AAAABdDMgTw",
+   "title": "web/playground/test_run_holder.mjs still loads…",
+   "body": "Original title: web/playground/test_run_holder.mjs still loads reader.js, which drop-readnode-branch (40f0f7fd6e) deleted: the test dies with ENOENT; load what worker.js loads (imports.js js-members.js std.js host.js)\n\nAdded by warp-duplicate-triage with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296060239\n\nfixed in 114fc65f1a (my edit, committed by the main-checkout leftover sweep): test_run_holder.mjs loads imports.js, js-members.js, std.js, host.js as worker.js does and passes / self-check finds libwarp_wasmtime beside the installed warp for a WARP_BINARY tree build",
    "state": "CLOSED",
    "assignees": {
     "nodes": []
    },
    "parent": {
-    "id": "I_kwDOLOquxM8AAAABXYwENQ",
-    "title": "web apps, markup and routes"
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
    },
    "subIssuesSummary": {
     "total": 0,
@@ -15616,7 +15610,7 @@
    },
    "type": "Issue"
   },
-  "left_board": "2026-11-03"
+  "left_board": "2026-11-10"
  },
  "hidden-name-shadow-warning": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzhFHvYw",
@@ -59324,5 +59318,1682 @@
    "type": "Issue"
   },
   "left_board": "2026-11-09"
+ },
+ "enum-parameters": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAZRuo",
+  "title": "C enum parameters, returns and struct fields…",
+  "updated": "2026-11-09T08:35:46Z",
+  "key": "enum-parameters",
+  "agent": "warp-xs-xs",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T12:06:07Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T12:35:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW2Azlg",
+   "title": "C enum parameters, returns and struct fields…",
+   "body": "Original title: ffi-enums: C enum parameters, returns and struct fields convert to and from warp enums by their int (interviewer default); header.rs skips enum declarations today and reads enum params as int\n\nTriage 2026-11-06: no core change needed: C enums in FFI: extensions/c_imports (header reading) maps enum params/returns/fields to warp enums by int\n\ncore (sprint-web): an enum passed where a C i32 is expected traps (cast failure); needs a host word whose warp name differs from its C symbol, but driver.warp c_line ties the import name to the C name (core/native)\n\nStill feature work on 4d498cb22a (C enums by int in c_imports); not re-tested, no repro on the card\n\nFixed in [ce55829a4c](https://github.com/pannous/warp/commit/ce55829a4cf09b56538691c3282508fd9017785d): Merge origin/main into enum-parameters: C enum parameters and results cross as the case's int (extensions/c_enums.warp; c_imports reads the source's enums as i32), a plain enum's index, a valued enum's declared number (raylib's KeyboardKey); test/ffi/test_c_enums.pairs.warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "more-use": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAt42g",
+  "title": "more use-script words:…",
+  "updated": "2026-11-09T08:50:06Z",
+  "key": "more-use",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T10:10:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXJ0kCg",
+   "title": "more use-script words:…",
+   "body": "Original title: script-words: more use-script words: basename/dirname/path_join, temp_file/temp_dir, eprint, move/copy/remove/mkdir, which, set_env, run returning {out, err, status}, read_line loop over stdin (suggested by warp-list-pattern)\n\nTriage 2026-11-06: no core change needed: basename/dirname exist (lib/path.warp, lib/file.warp); temp_file, eprint, set_env, run {out err status}, read_line are lib/script.warp/lib/os.warp words over existing host words\n\npart 1 done 0fae9e71bd: set_env, eprint, temp_file/temp_dir in lib/os.warp; read_line = input(). Part 2 core: run returning {out err status} natively (core/native/driver.warp lacks os.run) (sprint-tooling)\n\nMostly done on 4d498cb22a (use script): basename, dirname, path_join, temp_file, eprint, which work. Still missing: set_env(\"WX\",\"1\"); env(\"WX\") gives \"\"; run(\"echo hi\").out has no field out\n\nFixed in [bbe59ec9c8](https://github.com/pannous/warp/commit/bbe59ec9c8d69495cdd3e283f05821e04f44d2a0): Merge origin/main into os-run (busy-main-landing: main's new commits touch none of the branch's files): run(words) gives {status, out, err} natively, env reads what set_env set (card more-use)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwS6w",
+    "title": "agent tooling, gate and CLI"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "variable-named": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAx1BM",
+  "title": "variable named played in comprehension breaks…",
+  "updated": "2026-11-09T08:51:19Z",
+  "key": "variable-named",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:00:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXN1fWw",
+   "title": "variable named played in comprehension breaks…",
+   "body": "Original title: A variable named played in a comprehension breaks once the program calls play: f(x) := count([played for played in xs if played == 1]); play(G3, 0.1s); f(1) → Error undefined: in in `(play·1 for) in xs …` (player or seen work)\n\nLater: edge case (triage 2026-10-16, user's rule)\n\nTriage 2026-11-06: needs core/: a comprehension variable named after a prefix of a called word (played/play) breaks in core parsing/scope\n\nFixed on 4d498cb22a: f(x) := count([played for played in [1 2 1] if played == 1]); play(G3, 0.1s); f(1) gives 2 (re-check, triage)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "type-sin": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAyDxA",
+  "title": "type(sin(1) as rational) says int, though y =…",
+  "updated": "2026-11-09T08:51:33Z",
+  "key": "type-sin",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:00:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXOFU-w",
+   "title": "type(sin(1) as rational) says int, though y =…",
+   "body": "Original title: type(sin(1) as rational) says int, though y = sin(1) as rational; type(y) says rational: type() of an inline cast of a run-time value is named statically\n\nLater: edge case (triage 2026-10-16, user's rule)\n\nTriage 2026-11-06: needs core/: type() of an inline cast of a run-time value is named statically in core/analysis\n\nFixed on 4d498cb22a: type(sin(1) as rational) says class rational (re-check, triage)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "dev-build": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCAehk",
+  "title": "dev build doesn't keep values the program changed…",
+  "updated": "2026-11-09T09:36:15Z",
+  "key": "dev-build",
+  "agent": "warp-firefox-tour-resize",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T04:22:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T04:48:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYcbScQ",
+   "title": "dev build doesn't keep values the program changed…",
+   "body": "Original title: pure lane: a dev build doesn't keep the values the program changed across reloads (src/lowering/data/stored_values.rs for_dev has no warp twin): web::test_dev_server::a_dev_build_keeps_the_values_the_program_changed under WARP_SELF_HOSTED=pure\n\nAdded by warp-emitter-structures with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=276855321\n\nTriage 2026-11-06: no core change needed: Rust stored_values for_dev has no twin; web/playground/dev.js reloads but keeps no changed values; lib/storage.warp + dev.js\n\nsprint-web: blocked on core: warp dev itself (dev server, rebuild on change, reload overlay) is not in warp yet, a native command in core/native; nothing keeps values across reloads until it exists\n\nChecked 2026-11-08 (warp-firefox-tour-resize): still relevant, still blocked. On main, warp dev answers 'warp dev is not in warp yet', and warp build --site says 'not in the warp compiler yet'. stored itself works (kept in <program>.database.sqlite). Blocked on the cards build-site and warp-dev-server.\n\nThe blocker card is named dev-page on the board (filed as warp-dev-server).\n\nFixed in [97e5d74980](https://github.com/pannous/warp/commit/97e5d74980bdd1fb974ff25d5cfadc1b84ff33ce): Merge dev-build into main (card dev-build; main's new commits touch none of the branch's files): `warp dev` keeps the values the program wrote across the page's reloads: it builds with `warp build --site --dev`, whose extension dev_values (extensions/dev_values.warp, before the rules) makes each main-level variable written again later read the page's dev store (sessionStorage) at its first assignment and save each later write by an added on set; a variable never written takes the edited source's new value (as React Fast Refresh). Browser check DEV_VALUES (test_in_browser.py, the built-site check generalized: click, reload, count kept); notes/web_framework.md Step 13",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwENQ",
+    "title": "web apps, markup and routes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "match-alternatives": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCYXhQ",
+  "title": "match alternatives binding the same names warn on…",
+  "updated": "2026-11-09T09:48:13Z",
+  "key": "match-alternatives",
+  "agent": "warp-structure-item",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T06:23:16Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T06:38:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYy5-Gw",
+   "title": "match alternatives binding the same names warn on…",
+   "body": "Original title: match alternatives binding the same names warn 'yields … whenever … is falsy' on their own lowered pattern test (probes/binding_alternatives.warp line 1): the and/or lint must skip compiler-generated match conditions\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278421012\n\nTriage 2026-11-06: no core change needed: and/or lint must skip compiler-generated match conditions: lint lives in extensions (text_lints / match_patterns), probes/ gone so repro must be rewritten\n\nSprint 2026-11-06 (warp-sprint-tooling): the 'yields … whenever … is falsy' warning no longer appears, but the second alternative never binds: f(n) := match n { [$x, 1] | [1, $x] => x; _ => 0 }; [f([5, 1]), f([1, 6])] gives [5, 0], wanted [5, 6] (also data($x * 1) | data(1 * $x)). Fix lives in core/passes/node_matches.warp (with_alternatives / alternatives): core.\n\nsprint-tooling: the warning is gone, but the second alternative never binds: [1, 6] against [$x, 1] | [1, $x] gives 0 (core/passes/node_matches.warp)\n\nFixed in [616826a485](https://github.com/pannous/warp/commit/616826a485cf6e65f21f6d30cdd4568dd82e34f8): Merge origin/main into match-alternatives (main's new commits touch none of the branch's files): a failed match alternative binds nothing, data($x * 2) | data(2 * $x) of 2 * y gives x = y (the prelude matcher tries an alternative on a copy of the bindings)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX7PwLw",
+    "title": "lint hint correctness and style rules"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "methods-declared": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCZcKA",
+  "title": "methods declared, not inferred from first…",
+  "updated": "2026-11-09T09:49:10Z",
+  "key": "methods-declared",
+  "agent": "warp-structure-item",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T09:46:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T11:42:02Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYz5oNA",
+   "title": "methods declared, not inferred from first…",
+   "body": "Original title: declared-belonging + class-extensions (user, b11c2fbe40): methods are declared (class, own module, extension), not inferred from the first parameter; Text.methods vs Text.functions; type aliases carry methods; extensions by `text.shout() := …` and `extend text { … }`; then lib/compiler argument_result(word: text) becomes a method of a Name alias\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278491296\n\nReleased 2026-10-21 by warp-methods-declared: done: nothing (stopped at once, card moved to Soon, pipeline-first). Survey on main's binary 2026-10-21: (1) `text.shout() := …` works but welcome_forms.rs module_calls strips the module with hint 'prefer shout( over text.shout(' and shout is not in \"hi\".methods; fix: module_calls skips definition heads so declarations.rs with_receiver lowers it as an extension (as `P.twice() := …` already does). (2) `extend T { f() := … }` unknown (symbol + list error); only Swift's `extension` is read (declarations.rs EXTENSION_WORD in extension_block and extension_methods): add extend as canonical word. (3) `.functions` is a synonym of `.methods` (reflection.rs METHODS_WORDS) and \"hi\".functions errors 'undefined function: repeat' while \"hi\".methods lists; split: functions = methods + program functions with that first-parameter type. (4) `type Name = text; greet(n: Name)`: Name.methods prints nothing. (5) class first-parameter methods (class_methods.rs first_parameter_methods) are same-module, so they stay methods under declared-belonging. (6) dot calls on free functions already silent. left: all; branch: none\n\nTriage 2026-11-06: needs a user decision: `extend T { … }` and Text.methods vs functions are absent (no `extend` in core/extensions/lib); question: is declared-belonging still wanted after library-word-visibility (2026-11-06)?\n\nFixed in [3754f284d4](https://github.com/pannous/warp/commit/3754f284d4bfce28fbb82ca39d82daa6f51c4561): Merge methods-declared into main (card methods-declared, decision methods-declared both ways): T.methods of a type word or alias, text.methods, Name.methods of type Name = text, lists the module's words and the program's functions taking the type first (shout(s: text), greet(n: Name), text.shout() := …); functions is a synonym of methods for classes, instances and types; a method declared outside its class, P.scaled(k) := …, counts among P.methods; main's new commits touch none of the branch's files",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "is-node-case-pattern": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCqYhY",
+  "title": "is-test against a node-case pattern compares…",
+  "updated": "2026-11-09T09:56:03Z",
+  "key": "is-node-case-pattern",
+  "agent": "warp-structure-item",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T06:23:09Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T06:49:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZEGZtw",
+   "title": "is-test against a node-case pattern compares…",
+   "body": "Original title: parse(\"g := 1\") is Key(h, Op.Define, b) gives no (also through pattern Definition = Key(…)): an is-test against a node-case pattern compares instead of matching; Rust switch.rs is_pattern knows list/map/code patterns only, the match arm form works\n\nAdded by warp-types-back with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279601686\n\nTriage 2026-11-06: no core change needed: is-test against a node-case pattern goes through the prelude matcher (lib/prelude.warp:624 pattern_bindings, :644 is_pattern_type)\n\nReleased 2026-11-06 by warp-sprint-text-collections: bulk take undone: owned only while worked on (user, one owner per card)\n\nFixed in [ba03c24230](https://github.com/pannous/warp/commit/ba03c24230a7a647429523f32d2c6e8ecb2e4961): Merge origin/main into is-node-case-pattern (main's new commits touch none of the branch's files): n is Key(h, Op.Define, b) matches a node case and binds its parts, as a match arm does (core/analysis/type_tests.warp case_test reuses node_matches' arm_test and part_bindings)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0o_Xg",
+    "title": "Matching (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "different-parameter": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCrZeo",
+  "title": "different parameter types compile without error",
+  "updated": "2026-11-09T09:56:12Z",
+  "key": "different-parameter",
+  "agent": "warp-sprint-web",
+  "try": "two files: takes(a: int, b: int) and takes(c: any, w: text); use both; takes(1,2) and takes(1,\"x\")",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T05:25:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T05:25:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZFCexg",
+   "title": "different parameter types compile without error",
+   "body": "Original title: warp compiler lib: two files defining takes(a, b) with different parameter types (signatures.warp takes(signature: Signature, arguments: int), a new takes(code: any, wanted: text)) compile without the 'declared in both' error and break far away: a parse_error 'unknown operator + in operator ∩ has precedence above +' while reading math.warp; the duplicate check should name both\n\nAdded by warp-rewrite-engine with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279668202\n\nTriage 2026-11-06: needs a user decision: core/passes/uses.warp:222-236 claim_signatures checks per typed signature so differently typed takes are overloads by design: should same-name defs across compiler files clash, or just fix the far-away parse error?\n\nChecked 2026-11-08 by warp-sprint-web at 63c6ea0c90: no longer relevant. Two used files defining takes(signature: int, arguments: int) and takes(code: any, wanted: text) compile as overloads and dispatch: takes(1, 2) → 3, takes(1, \"x\") → text x. The same signature in two files is refused naming both: 'takes(int, int) is declared in both ./a.warp and ./c.warp'. Overloads by type are by design (claim_signatures keys by typed signature), and the far-away parse error no longer appears.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv-Ng",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "sample-gaps-modules": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDtKB4",
+  "title": "Sample gaps: modules/FFI/crates: C and JS…",
+  "updated": "2026-11-09T10:05:53Z",
+  "key": "sample-gaps-modules",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T14:01:20Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T06:16:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaHMKEQ",
+   "title": "Sample gaps: modules/FFI/crates: C and JS…",
+   "body": "Original title: Sample gaps (11): modules/FFI/crates: C and JS imports (puts, floor, ∛), crates (find_all, levenshtein, to_hex), wasm imports (area), modules pop, agent, component_reflection\n\n- samples/crates/regex_and_sha2.warp: outside the core: the call find_all(…) at samples/crates/regex_and_sha2.warp:7:18 (no owner)\")\n- samples/modules/agent.warp: outside the core: the unknown name agent at samples/modules/agent.warp:7:15 (no owner)\")\n- samples/modules/javascript.warp: outside the core: the call floor(…) at samples/modules/javascript.warp:5:7 (foreign C call; owner c_imports did not claim it)\")\n- samples/modules/main.warp: outside the core: the call puts(…) at samples/modules/main.warp:3:1 (foreign C call; owner c_imports did not claim it)\")\n- samples/modules/modules.warp: outside the core: the call pop(…) at samples/modules/modules.warp:13:7 (no owner)\")\n- samples/modules/packages.warp: outside the core: the call to_hex(…) at samples/modules/packages.warp:5:27 (no owner)\")\n- samples/modules/rust_crates.warp: outside the core: the call levenshtein(…) at samples/modules/rust_crates.warp:7:7 (no owner)\")\n- samples/modules/test_ffi.warp: outside the core: the operator ∛ with nothing before it at samples/modules/test_ffi.warp:4:6 (no owner)\")\n- samples/modules/test_ffi_comprehensive.warp: outside the core: the operator ∛ with nothing before it at samples/modules/test_ffi_comprehensive.warp:25:6 (no owner)\")\n- samples/wasm/component_reflection.warp: outside the core: the unknown name demo at samples/wasm/component_reflection.warp:5:1 (no owner)\")\n- samples/wasm/import_compiled.warp: outside the core: the call area(…) at samples/wasm/import_compiled.warp:7:12 (no owner)\")\n\nFound by the sample sweep 2026-10-26 (notes/sample_status.md, data/sample_gaps/results.txt).\n\nAdded by warp-sample-gaps with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283977758\n\nTriage 2026-11-02 on main a467081a6: now pass: modules/main, modules/modules, modules/test_ffi, modules/test_ffi_comprehensive. Still fail: crates/regex_and_sha2 find_all(…) 7:18 no owner; modules/javascript now randomUUID(…) 9:6 no owner (floor fixed); modules/rust_crates levenshtein(…) 7:7; modules/packages -> packages/colors/colors.warp: no such file to use; wasm/component_reflection unknown name demo 5:1; wasm/import_compiled -> no module, library or package named shapes; modules/agent.warp no longer exists (drop it). Expected: each sample runs.\n\n2026-11-02 on main b7effc27e (pure+self): crates/regex_and_sha2 PASS (find_all/sha256 auto-used via implicit_modules, fixed by operator-overloads-by-type 7880d027e). modules/packages PASS once scripts/link-packages.sh has linked packages/ (environment, no repo change). modules/javascript FAIL: 'use js' WebIDL bindings are not in the self-hosted compiler at all (URL(...) and crypto.randomUUID() both no owner; Math.floor only works because floor is warp's) -> core feature (new extension), needs a user decision. rust_crates, component_reflection, import_compiled untouched.\n\nStatus on b7effc27e: regex_and_sha2 and packages pass (packages needs scripts/link-packages.sh on a fresh box). Leftovers: rust_crates (levenshtein), component_reflection (demo), import_compiled (shapes). javascript moves to js-webidl-bindings.\n\nTriage 2026-11-06: no core change needed: C/JS imports, crates, wasm imports in samples/modules, samples/crates: extensions/c_imports owner claims + lib/crates; after load-time linking (L5) re-run the samples, no core per gap\n\ncore (sprint-media-samples): left: rust_crates.warp use cargo strsim (component imports: driver), javascript.warp (browser-only use js), packages.warp (needs scripts/link-packages.sh clone)\n\nReleased 2026-11-06 by warp-sprint-media-samples: bulk take undone: owned only while worked on (user, one owner per card)\n\nRechecked 2026-11-08 on main 48ebaaca4d: all its samples run. regex_and_sha2, javascript, main, modules, packages, rust_crates, test_ffi, test_ffi_comprehensive and component_reflection exit 0 natively. modules/agent.warp is gone. import_compiled is ok in both sweeps (natively it needs shapes.wasm rebuilt beside the current runtime, which the sweep does). All are ok in test/samples.txt and samples-web.txt.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "python-ffi-import": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhDtKaw",
+  "title": "python FFI: import python::Py_InitializeEx not…",
+  "updated": "2026-11-09T10:05:58Z",
+  "key": "python-ffi-import",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T13:58:32Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T06:16:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaHMn8Q",
+   "title": "python FFI: import python::Py_InitializeEx not…",
+   "body": "Original title: Sample gaps (2): python FFI: import python::Py_InitializeEx not defined at run time\n\n- samples/python/numpy_matrix.warp: could not run the program: unknown import: `python::Py_InitializeEx` has not been defined\")\n- samples/python/python_modules.warp: could not run the program: unknown import: `python::Py_InitializeEx` has not been defined\")\n\nFound by the sample sweep 2026-10-26 (notes/sample_status.md, data/sample_gaps/results.txt).\n\nAdded by warp-sample-gaps with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=283978156\n\nsamples 2026-10-28 on the native warp (8ea9ac9803, scripts/samples.sh): 2 samples: no C function Py_InitializeEx in the library python: python/numpy_matrix.warp python/python_modules.warp\n\nTriage 2026-11-06: no core change needed: test/samples.txt: python/numpy_matrix and python_modules now FAIL with \"no C function Py_IsInitialized in its library, or the library not found\": library lookup in lib/native/python.warp (or the box lacks libpython)\n\ncore (sprint-media-samples): lib/native/foreign.c library_function knows no Python.framework path and ignores WARP_LIBRARY_PATH; suggest WARP_LIBRARY_PATH folders first + /opt/homebrew/opt/%s3/Frameworks/Python.framework/Python (harness C)\n\nReleased 2026-11-06 by warp-sprint-media-samples: bulk take undone: owned only while worked on (user, one owner per card)\n\nRechecked 2026-11-08 on main 48ebaaca4d: python/numpy_matrix and python_modules exit 0 natively and are ok in both sweeps.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "negative-notation": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD37QQ",
+  "title": "negative e-notation literal warns",
+  "updated": "2026-11-09T10:08:33Z",
+  "key": "negative-notation",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T06:13:27Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T06:14:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaRrE7g",
+   "title": "negative e-notation literal warns",
+   "body": "Original title: negative e-notation literal warns: `x = -1.5e-01 as float` says 'ø-0.15 as float as float converts the whole…' (plain -1.5 as float is fine); samples/numbers/sin.warp prints 4 such warnings\n\nAdded by warp-samples with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284683524\n\nTriage 2026-11-06: needs core/: lint core/analysis/lints.warp:58 arithmetic_conversion fires on the prefix minus Key(ø,-,1.5e-01); it should skip an empty left side (or the parser fold the negative e-literal)\n\nRechecked 2026-11-08 on main 48ebaaca4d: `x = -1.5e-01 as float` gives -0.15 with no warning, and samples/numbers/sin.warp prints 841471 (sin 1, as its last line says) with no warnings. It is ok natively and in the page (test/samples.txt, samples-web.txt). Fixed by earlier work.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "computed-tag": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD5jjw",
+  "title": "computed tag name in data block says 'the…",
+  "updated": "2026-11-09T10:08:55Z",
+  "key": "computed-tag",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T06:13:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T06:14:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaTNM2g",
+   "title": "computed tag name in data block says 'the…",
+   "body": "Original title: computed tag name in a data block: `(\"h\" + section.level): section.title` (samples/web/computed_tags.warp) says 'the operator : on text and node'\n\nAdded by warp-samples with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284790332\n\nTriage 2026-11-06: no core change needed: the ': on text and node' error is gone; samples/web/computed_tags.warp now fails at lib/markup.warp:371 html_escape call (test/samples.txt:249)\n\ncore (sprint-media-samples): samples/web/computed_tags.warp fails only inside samples/web/: lib/markup.warp own use html resolves to samples/web/html.warp; a module uses must resolve from its own folder (core/passes/uses.warp); same cause as page-ids-regression\n\nReleased 2026-11-06 by warp-sprint-media-samples: bulk take undone: owned only while worked on (user, one owner per card)\n\nRechecked 2026-11-08 on main 48ebaaca4d: samples/web/computed_tags.warp prints <div><h1>Fruit</h1><h2>Apples</h2><h2>Pears</h2></div>; ok natively and in the page (test/samples.txt, samples-web.txt). Fixed by earlier work.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "class-parse": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD6A0E",
+  "title": "a class's `==` does not parse as a method",
+  "updated": "2026-11-09T10:09:00Z",
+  "key": "class-parse",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T08:18:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaTos1g",
+   "title": "a class's `==` does not parse as a method",
+   "body": "Original title: a class's `==`: `class V{x:int; ==(o) := …}` does not parse as a method (the glyph head) and lib/aliases.warp has no row giving == an operator method word, so a class cannot define its equality; the generic == of maps, lists and nodes stays as it is\n\nAdded by warp-samples with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284820289\n\nTriage 2026-11-06: needs core/: ==(o) := … as a method head is a parser change (core/parsing/parser.warp); lib/aliases.warp:37 names == as equal, so the rest is lib\n\nFixed in [423d866aef](https://github.com/pannous/warp/commit/423d866aefb78a11ac124c3c5841d293661c4366): Merge origin/main into class-parse (main's new commits touch none of the branch's files): def ==(o) := … is refused with its English form, write equal(o) := …; operator ==(o) := … defines equality (decision operator-english-names)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "time-overload-linux": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhELcac",
+  "title": "time 6 overload time behave like Linux command",
+  "updated": "2026-11-08T12:21:52Z",
+  "key": "time-overload-linux",
+  "agent": "warp-chord-variadic-notes",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T03:24:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T12:21:52Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLhJL8",
+   "title": "time 6 overload time behave like Linux command",
+   "body": "Original title: 🌀time 3+3 » class time 6  overload time function or constructor to behave like the Linux time command when using shell\n\nFixed in [4859ff830a](https://github.com/pannous/warp/commit/4859ff830a8fb79bc70984f5984447e33416308c): feature(minor): time { … } measures as the shell's time does, time 3+3 is 6s (decision time-command, card time-overload-linux): the block runs, 'time: 0.207s' printed, its value given; a number is that many seconds\n\nreopened 2026-11-08 04:25: the lib/units part (a8805809c6) broke main's module build (units' global time pulled into time.wasm via lib/time's now.time); redo in lib/time.warp, which owns the word time; test/time/test_time_command.pairs.warp red till then\n\n(the fix commit is b5eb3b7d02, not a8805809c6)\n\nredo plan (2026-11-08 05:50): lib/time.warp owns the word time (its Instant.time method; another module's global time breaks time.wasm); it is a type module, whose rules never apply, so time {…} must be time(b: block) := timed(b) as decided, which needs card block-number-dispatch beside time(n: number); time 3+3 = 6s needs a units Quantity, which lib/time can't name (units uses lib/time): Duration as the result, or the conversion moves elsewhere: question to the interviewer\n\nFixed in [0b584cbc2e](https://github.com/pannous/warp/commit/0b584cbc2e58147451272738363f7c66388799f7): Merge time-overload-linux into main (busy-main-landing: main's new commits touch none of the branch's files): time 6 is a Duration that shows 6s and time { … } measures its block as the shell's time does (decision time-command); a Duration meets units' quantities of time both ways, time 6 == 6s, 6s == time 6, d + 1s, 1s + d (decision one-duration; units uses time); the emitter's time takes node's reference type, so the compiler names no word time and stays free of lib/time (self check green)",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "samples-native-trap-zero": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEUIVM",
+  "title": "native warp reports trap or unanswered host word…",
+  "updated": "2026-11-09T10:15:42Z",
+  "key": "samples-native-trap-zero",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T06:10:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T06:13:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABatxGGw",
+   "title": "native warp reports trap or unanswered host word…",
+   "body": "Original title: the native warp reports a trap or an unanswered host word as a bare '0' on stderr, exit 1 (35 samples): catalan-numbers traps 'unreachable' in warp-rust, native says 0; 19 of them run on warp-rust (library hosts: advanced/snake.warp gpu/gpu_map.warp gpu/kaleidoscope.warp gpu/lava_lamp.warp gpu/northern_lights.warp gpu/ringed_planet.warp graphics/paint_function.warp graphics/paint_text.warp graphics/shader.warp graphics/webgpu.warp graphics/window_size.warp sound/filters.warp sound/harmony.warp sound/music.warp sound/rhythm.warp sound/signal_graph.warp sound/synth.warp sound/voices.warp text/regexes.warp ); samples: advanced/neural_net.warp advanced/snake.warp golf/catalan-numbers.short.warp golf/catalan-numbers.warp golf/diamonds.warp gpu/gpu_arrays.warp gpu/gpu_map.warp gpu/gpu_visualizer.warp gpu/kaleidoscope.warp gpu/lava_lamp.warp gpu/northern_lights.warp gpu/ringed_planet.warp graphics/paint_function.warp graphics/paint_text.warp graphics/raylib_circle_forever.warp graphics/raylib_circle.warp graphics/raylib_simple_use.warp graphics/raylib_sleep.warp graphics/shader.warp graphics/webgpu.warp graphics/window_size.warp loops/game_of_life.warp loops/iterators.warp modules/modules.warp numbers/sine.warp sound/filters.warp sound/harmony.warp sound/music.warp sound/rhythm.warp sound/signal_graph.warp sound/sound_patterns.warp sound/synth.warp sound/voices.warp system/unix_commands.warp text/regexes.warp \n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286531923\n\nTriage 2026-11-02 on main a467081a6 with native warp 1.6.0: 13 of the listed samples rerun (neural_net, snake, diamonds, gpu_arrays, gpu_map, raylib_circle, shader, game_of_life, sine, synth, sound_patterns, unix_commands, regexes) and none prints a bare 0 any more: errors now carry messages (e.g. not a list at neural_net.warp:43:3, no C function InitWindow). Could not pin a fixing commit (no commit names this, many compiler changes since) and the remaining 22 graphics/sound samples need a window/audio to judge; moved to Later.\n\nTriage 2026-11-06: needs core/: core/native/driver.warp reports a trap or unanswered host word as a bare '0' on stderr; it should print the trap message / host word name\n\nRerun 2026-11-08 on main 48ebaaca4d (WARP_NO_WINDOW=1): of the 35 listed, 29 exit 0, gpu_arrays and gpu_map are gone, and the 4 raylib samples refuse their window by name ('InitWindow from raylib opens a window: refused under WARP_NO_WINDOW or CI'), as decided. None prints a bare 0. A trap names itself ('index out of range: 5 not in 1…1 at 1:11', 'wasm trap: call stack exhausted at 1:11', 'divide by zero at 1:1'), and an unanswered host word is a named Error value ('the host word os.no_such_word is not in warp yet'). Nothing left to fix.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "gpu-native-library": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEUfU0",
+  "title": "gpu_compute and the gpu_*_linear host words as a…",
+  "updated": "2026-11-09T10:16:24Z",
+  "key": "gpu-native-library",
+  "agent": "warp-splatting",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T07:33:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T08:14:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABauKcoA",
+   "title": "gpu_compute and the gpu_*_linear host words as a…",
+   "body": "Original title: gpu-native-library: gpu_compute and the gpu_*_linear host words as a warp library over the GPU through FFI (decision libraries-not-core); samples: gpu/gpu_arrays.warp (gpu_compute)\n\nAdded by warp-native-harness with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286555469\n\nTriage 2026-11-06: no core change needed: core/native/driver.warp:573 leaves gpu_compute to a library; no lib/ module provides it yet\n\nFixed in [18f489e8cf](https://github.com/pannous/warp/commit/18f489e8cf9b3dfbef9685b4aef18f066a5d1acb): Merge origin/main into gpu-native-library (main's new commits touch none of the branch's files): gpu_render runs natively too, in the GPU library over wgpu-native (host_gpu_render, pixels as RGBA ints as in the page); the unused gpu_*_linear host words dropped from the prelude and host-gpu.js",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "time-literal-plus-quantity": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFCI2I",
+  "title": "run-time time literal plus units quantity",
+  "updated": "2026-11-09T10:28:49Z",
+  "key": "time-literal-plus-quantity",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:01:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbdqErQ",
+   "title": "run-time time literal plus units quantity",
+   "body": "Original title: a run-time time literal plus a units quantity, 2024-01-31T10:00 + 24 h (test_duration_units:9): the emitter's time_operation_call (core/emitter/times.warp) reads both operands as time parts, so a Time quantity is refused ('a time takes + or - a duration…'); needs core: a Time quantity operand given as a duration of its nanoseconds\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289547106\n\nTriage 2026-11-06: no core change needed: the refusal is raised in lib/time_arithmetic.warp ('nothing else is arithmetic on times'), dispatch in extensions/time_values.warp; take a Time quantity as a duration there (test_duration_units:9 still red, results.txt:15353)\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: 2024-01-31T10:00 + 24 h gives 2024-02-01T10:00\n\nFixed in [950744b961](https://github.com/pannous/warp/commit/950744b961131512960c2c4c157f7c601562b784): Merge duration-units-resolve wording: the duration-kinds error reads 'calendar and clock durations are different kinds at …; fix: for now write the calendar part in hours: 24 hours, not 1 day', no card or decision names for the user",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYPezHw",
+    "title": "time and date text civil-date arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "wabt-binaries-stale": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFRBvw",
+  "title": "/usr/local/bin holds wabt 1.0.13 from 2021",
+  "updated": "2026-11-09T10:32:53Z",
+  "key": "wabt-binaries-stale",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:02:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbtfo7Q",
+   "title": "/usr/local/bin holds wabt 1.0.13 from 2021",
+   "body": "Original title: stale-wabt: /usr/local/bin holds wabt 1.0.13 from 2021 (wasm2c without -n, root-owned); a PATH with /usr/local/bin before /opt/homebrew/bin (the Codex jobs) breaks warp build native. Remove the old wabt (sudo) or put /opt/homebrew/bin first in the Codex job's PATH\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=290522876\n\ncodex_worker.sh already puts /opt/homebrew/bin first; Codex's own shell rebuilds PATH from the login profile, so the old wabt wins there. Deleting the 2021 tools from /usr/local/bin is the real fix (asked the user in notes/night_2026-11-02.md)\n\nuser OK: delete /usr/local/bin/{wasm2c,wasm2wat,wasm-objdump,wasm-opcodecnt} (root, 2021); the user runs the sudo line\n\nTriage 2026-11-06: needs a user decision: machine fix only the user can do: has the user run the sudo rm of /usr/local/bin/{wasm2c,wasm2wat,wasm-objdump,wasm-opcodecnt}?\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: /usr/local/bin/wasm2c is gone (the user removed the 2021 wabt)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "js-global-missing": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFXGeY",
+  "title": "use js <global> is missing in self-hosted warp",
+  "updated": "2026-11-09T10:36:17Z",
+  "key": "js-global-missing",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T11:44:58Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T04:04:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbzcK0A",
+   "title": "use js <global> is missing in self-hosted warp",
+   "body": "Original title: use js <global> (WebIDL, e.g. use js crypto → randomUUID) is missing in self-hosted warp: 'unknown name crypto' (samples/modules/javascript)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=290920934\n\nTriage 2026-11-06: no core change needed: no `use js` in core/extensions/lib; WebIDL globals belong to lib/web.warp + lib/web.webidl\n\n2026-11-06 assigned Grok Coder A after play-mozart Ready. use js <global> via lib/web; NO main push.\n\n2026-11-06 Ready origin/js-global-missing @ 135481380. use js X → use crypto/url/math/json rewrites; lib/crypto+url; test_js_globals 4/4; hello green. NO main push.\n\n2026-11-06 Claude: ONE OWNER — goes to sprint-web; merged into js-webidl-bindings. Grok stops; tip 135481380 already for Mac land if unique.\n\nReleased 2026-11-06 by Grok Coder A: Claude sprint-web owns (merged into js-webidl-bindings); Grok releases per ONE OWNER 2026-11-06\n\nClosed as obsolete: duplicate of js-webidl-bindings (sprint-web 983d3ac665): Grok's 135481380 rerouted use js crypto|URL|Math|JSON to warp lookalikes, against decision use-js-binds-webidl; nothing taken\n\n2026-11-06 ~15:06 CET Claude fleet-inbox: closed duplicate confirmed (Grok reroute contradicted use-js-binds-webidl / sprint-web js-webidl-bindings).\n\nClosed as obsolete: duplicate of js-webidl-bindings (5bf92df2c7)\n\nFixed in [372d204b4f](https://github.com/pannous/warp/commit/372d204b4fb108f5dc816744b5057d439b396a19): Merge js-global-missing into main (card js-global-missing, parked branch landed by the Integrator): use js crypto|URL|Math|JSON reach the matching WebIDL modules; lib/crypto randomUUID, lib/url URL(text) with hostname and the other fields; test_js_globals 4 of 4",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbv4jiQ",
+    "title": "standard libraries and external data connectors"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "scope-use-packages": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFX9bU",
+  "title": "test_use_scopes names tests/warp/, packages refuse",
+  "updated": "2026-11-09T10:37:27Z",
+  "key": "scope-use-packages",
+  "agent": "warp-sprint-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T04:09:49Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T05:24:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABb0UQKA",
+   "title": "test_use_scopes names tests/warp/, packages refuse",
+   "body": "Original title: tests: test_use_scopes names tests/warp/, and the packages then refuse\n\nFound triaging the box test/scope baseline on 7e7af4fc0 (also failing in the Mac test/results.txt). test/scope/test_use_scopes.pairs.warp:4,7 run tests/warp/shapes_package/app/main.warp and tests/warp/project_scope/main.warp: no file (the folder is test/warp/ now; the test file needs its paths updated, by the user's OK as it is an existing test). With the right path it is still red: warp test/warp/shapes_package/app/main.warp says: no module, library or package named package: no package.warp beside the program or in lib/; project_scope likewise for project.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=290977205\n\nHOLD (Supervisor 2026-11-02): waiting for the user's OK to fix the tests/warp -> test/warp path in test/scope/test_use_scopes.pairs.warp; even with the right path it stays red: no module, library or package named package: no package.warp beside the program or in lib/ (likewise project).\n\nTriage 2026-11-06: needs a user decision: may test/scope/test_use_scopes.pairs.warp:4,7 change tests/warp/ to test/warp/? still on HOLD for the user's OK (still red in test/results.txt)\n\nUser decision 2026-11-06: test paths tests/ to test/ (user OK). Do it.\n\n2026-11-06 after stale-fixture-paths Ready @ b40471f98: paths fixed to test/warp/; still red — folder_scope use folder area no owner; use_scopes use package/use project missing; selective_package use pkg box no owner. Needs packages-by-name-core / package owners — not path-only.\n\ncore: after the path fix the refusal is 'no module, library or package named package' (core/passes/prelude_words.warp); packages by name need core (packages-by-name-core)\n\nFixed in [63c6ea0c90](https://github.com/pannous/warp/commit/63c6ea0c90cfd48ffb26a4e67f9469332407e421): Merge origin/main into scope-use-packages: use folder|package|project bring the definitions a program needs from that scope's files (D15); test_use_scopes and test_folder_scope 4 of 4",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABasrSrA",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "after-push-leave": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGCQnI",
+  "title": "after-push can leave warp missing when native…",
+  "updated": "2026-11-09T10:45:12Z",
+  "key": "after-push-leave",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T14:02:18Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-06T15:01:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcfhR9g",
+   "title": "after-push can leave warp missing when native…",
+   "body": "Original title: after-push can leave /Users/me/dev/bin/warp missing when native install fails; installer reported lib copy failure and rebuild-pure-failed\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293749362\n\n2026-11-04: restored missing ~/dev/bin/warp symlink to its existing warp.bak target warp-builds/native-e0d924503/warp; 1+1 returns 2. This is the previous installation, not verification that it follows current main.\n\nTriage 2026-11-06: no core change needed: install_native in scripts/integrate/after-push.sh still runs `rm -rf \"$folder\"` on a failed hello/prebuilt-parts check after the folder was moved in place, which can remove what ~/dev/bin/warp links to; links are atomic (linked(), line 142) but the folder removal is not guarded\n\nReleased 2026-11-06 by warp-sprint-runtime-cleanup: bulk take undone: owned only while worked on (user, one owner per card)\n\nFixed in [1efe8c8cbd](https://github.com/pannous/warp/commit/1efe8c8cbd58ad39faec11b843792b7c9cd27a87): Merge remote-tracking branch 'origin/main' into sprint-tooling",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "lib-docs-samples": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGE-qE",
+  "title": "lib docs and samples for today's new modules",
+  "updated": "2026-11-09T10:46:06Z",
+  "key": "lib-docs-samples",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T19:43:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T20:16:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABciX-Pg",
+   "title": "lib docs and samples for today's new modules",
+   "body": "Supervisor 2026-11-04. User wants modules people actually use, so make today's lib work discoverable. (1) A library reference page per module group (encoding, uuid, csv, url, html, hash, yaml/toml/ini, markdown, template, json_tools, xml, tables, unicode, slugs, money, intervals, geometry, complex, matrix, collections, functions, time durations): one-line purpose, use line, 3-5 example calls with results. Put it in the wiki (pannous/warp GitHub wiki, or wiki/ if that is where docs live; check first), never a README or AGENTS.md. (2) 3-5 small realistic programs in samples/ combining modules (CSV to markdown table report, free meeting slots, JSON patch of a config, slugify titles), each run in smoke or a test. Any doc example that fails is a bug to report, not hide. No core/ or extensions/ edits.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293927585\n\nFixed in [437256f69](https://github.com/pannous/warp/commit/437256f694f66b63d0afd4ae838f7c29fc52ad0f): Merge remote-tracking branch 'origin/main' into lib-docs-samples\n\nwiki rest done in lib-docs-wiki-rest (wiki c7be014): 14 more library pages, Home links library-reference",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbv4jiQ",
+    "title": "standard libraries and external data connectors"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "lib-markdown-commonmark-2": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGG7Tw",
+  "title": "lib markdown: CommonMark 0.31.2 pass count toward…",
+  "updated": "2026-11-09T10:47:14Z",
+  "key": "lib-markdown-commonmark-2",
+  "agent": "grok-coder-b",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T22:02:22Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T22:22:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcka7Ow",
+   "title": "lib markdown: CommonMark 0.31.2 pass count toward…",
+   "body": "Original title: lib markdown: CommonMark 0.31.2 pass count toward 620\n\nRaise markdown_html spec count from 568/652; raw HTML escaping stays (by design, counted apart); spec runner under test/markdown/; no regressions; perf within 15%.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294055228\n\n580/652. The remaining 72 are by design (raw HTML escaped: HTML blocks 44, Raw HTML 13, 15 elsewhere); 620 needs raw HTML passthrough, which would be an opt-in, not proposed as new API here. Core: core-comment-in-else-chain.\n\nFixed in [aaa45a0c4](https://github.com/pannous/warp/commit/aaa45a0c4612b868c1f8ecc4997b77cbba3e0c1a): markdown: CommonMark 0.31.2 568 -> 580/652 (tabs kept after indentation, Unicode punctuation flanking, ß folding, nested image alt, lazy quote lines, definitions-only paragraphs, empty list items); spec runner test/markdown/commonmark_spec.py",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "core-if-branch-float-widening": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGI5fQ",
+  "title": "if float else int widens the int branch to a float",
+  "updated": "2026-11-09T10:47:47Z",
+  "key": "core-if-branch-float-widening",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:03:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcmk6gw",
+   "title": "if float else int widens the int branch to a float",
+   "body": "Original title: core: if float else int widens the int branch to a float\n\nFound by samples-dogfood-apps (lib/json.warp json_number_read typed every JSON number a float, so parse_json('[1]')[0] is a float and next_id(items): int := max(ids) + 1 refused 'an int must be a whole number'; fixed lib-side with two returns). Repro: g(t: text): int := 7; x = if no then float(\"1\") else g(\"1\"); print(type(x)) -> class float (literal branches, if no then 1.5 else 2, give nat). Either the branches' common type should be number (each value keeping its own type), or warp format/notes should say the int is widened; today the literal and the call forms differ.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294184436\n\nTriage 2026-11-06: needs a user decision: should `if c then float(...) else int-call` give a common type number (each value keeping its own) or widen to float as today?\n\nUser decision 2026-11-06: widen to float, as today.\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: user decision 2026-11-06: widen to float, as today; nothing to change",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYBfGdw",
+    "title": "element-wise numeric operators"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "hello-traps": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGhuUg",
+  "title": "warp 'hello' traps with 'out of bounds array…",
+  "updated": "2026-11-09T10:53:18Z",
+  "key": "hello-traps",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:02:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABc_aSqQ",
+   "title": "warp 'hello' traps with 'out of bounds array…",
+   "body": "Original title: bare-symbol-trap: `warp 'hello'` (a bare unknown symbol as code) traps with 'out of bounds array access' instead of a clear error\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295811400\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: warp 'hello' says 'the unknown name hello at 1:1', no trap",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "person-class-definition": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGhurM",
+  "title": "class Person{name: text}",
+  "updated": "2026-11-09T10:53:19Z",
+  "key": "person-class-definition",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T12:19:30Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T13:22:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABc_aqYw",
+   "title": "class Person{name: text}",
+   "body": "Original title: optional-field-null-trap: class Person{name: text}; p: Person? = ø; p.name traps 'wasm trap: null reference at 1:43'; should be a loud error (p may be ø: check if p first)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295811763\n\nstill real on 4d498cb22a (triage warp-local-shadow-warning 2026-11-08): class Person{name: text}; p: Person? = ø; p.name traps 'null reference at 1:43'\n\nFixed in [1b7f00353c](https://github.com/pannous/warp/commit/1b7f00353c9bcef5bc3759e0f6b06fa113a2d41d): Merge person-class-definition into main (busy-main-landing: main's new commits touch none of the branch's files): a field of ø is a catchable error naming the field, class Person{name: text}; p: Person? = ø; p.name stops with 'ø has no field name: give it a value first, or test it (if p { p.name })', no longer a null-reference trap (core/runtime/maps.warp map_get, self check green); test/types/test_field_of_absent.pairs.warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "time-units-import": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGiW3g",
+  "title": "use time; use units",
+  "updated": "2026-11-09T10:53:47Z",
+  "key": "time-units-import",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:01:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdAEJTw",
+   "title": "use time; use units",
+   "body": "Original title: instant-compare-units-trap: use time; use units; Instant(0) > Instant(5) traps (null reference at the >); without units 'no'. Also on main c3e5e82d6; breaks test_instant_vs_duration lines 3-5\n\nAdded by warp-markup-handler-spacing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295852920\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: use time; use units; Instant(0) > Instant(5) gives no, no trap",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYPezHw",
+    "title": "time and date text civil-date arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "wrong-value-index-call": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGjFBw",
+  "title": "s = {fs: [x => x * 2]}",
+  "updated": "2026-11-09T10:54:14Z",
+  "key": "wrong-value-index-call",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T13:23:20Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T13:53:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdAyFKA",
+   "title": "s = {fs: [x => x * 2]}",
+   "body": "Original title: wrong-value-index-call: s = {fs: [x => x * 2]}; s.fs#1(4) is index out of range 4 (reads #(1(4))) (test_failure_triage.md, sprint-media-samples)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295900188\n\nstill real on 4d498cb22a (triage warp-local-shadow-warning 2026-11-08): s.fs#1(4) is 'index out of range: 4 not in 1…1'\n\nFixed in [50d2685989](https://github.com/pannous/warp/commit/50d2685989d354813d4f1411aee9ca9d1584cbc7): Merge wrong-value-index-call into main (busy-main-landing: main's new commits touch none of the branch's files): a call after an index calls the item, s.fs#1(4) is (s.fs#1)(4) = 8, no longer fs#4 out of range: the parser takes a number glued after # as the index, not as a factor of the ( after it (core/parsing/parser.warp), while 3(4) alone still multiplies; self check green; test/functions/test_index_then_call.pairs.warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "top-level-as-text-it": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGjSjc",
+  "title": "Person as text := \"Person \" + it.name at top…",
+  "updated": "2026-11-09T10:54:28Z",
+  "key": "top-level-as-text-it",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:01:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdA-S5Q",
+   "title": "Person as text := \"Person \" + it.name at top…",
+   "body": "Original title: top-level-as-text-it: Person as text := \"Person \" + it.name at top level fails 'unknown name it' (extensions/conversions.warp header promises it; p: Person as text := p.name works) (from sprint-types)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295914039\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: Person as text := \"Person \" + it.name at top level gives \"Person a\"\n\nFixed in [923d37476b](https://github.com/pannous/warp/commit/923d37476b06a0733a8e2ae1f5b8c20b7b2ce153): Merge origin/main into conversion-text (main's new commits touch none of the branch's files): a program's conversion to text leaves every other value to the built-in one, 3 as text and str(it.v) in its body (text is no declared target where the prelude in front binds it)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "test-runner-samples-cwd": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGjUo4",
+  "title": "test_samples, test_algo_* and…",
+  "updated": "2026-11-09T10:54:32Z",
+  "key": "test-runner-samples-cwd",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T11:58:18Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdBAdtg",
+   "title": "test_samples, test_algo_* and…",
+   "body": "Original title: test-runner-samples-cwd: test_samples, test_algo_* and test_branch_assigned_variables say 'no file samples/…' though the files exist: warp test's working directory for these is wrong (core/native/tests.warp?) (from sprint-media-samples)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295916174\n\nTriage 2026-11-08: the 'no file samples/…' lines are gone from test/results.txt but one: test_algo_life:4 runs samples/loops/life.warp, which the user folded into the other life samples (9cf956cf51): a stale test line, asked about via the supervisor\n\nFixed in [4d498cb22a](https://github.com/pannous/warp/commit/4d498cb22a09a40ceb6b653ba97f88f23aebf1a2): Merge ipad-storage-bug into main (cards ipad-storage-bug, six-second-slowdown, start-slow-browser, storage-broken; main's new commits touch none of the branch's files): a word only a module's rules name (local[\"name\"], database.score) brings storage as a use before linking, so its prebuilt module links instead of storage and sqlite3 compiling from source each run: 5 s -> 2 s natively, the guide's storage example no longer runs WebKit's Worker out of stack (headless WebKit: 6 runs ~1 s each, deployed: stack overflow each run); a worker ending under a run fails that run saying so and restarts instead of 'worker.js did not load'; a page cached from the build before reloads once when the server has a newer one",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "fields-unknown-name": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGkyK0",
+  "title": "fields(E) of class E{} gives unknown name",
+  "updated": "2026-11-09T10:55:24Z",
+  "key": "fields-unknown-name",
+  "agent": "warp-rgb-color-literal",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T08:18:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T08:55:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdCdVug",
+   "title": "fields(E) of class E{} gives unknown name",
+   "body": "Original title: class-empty-fields: fields(E) of class E{} gives unknown name view·opaque: core/passes/classes.warp class_declared reads an empty body's view as a member (sprint-types)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296011949\n\nFixed in [3ec0c93fb8](https://github.com/pannous/warp/commit/3ec0c93fb8331ad29a5d3639a60a273e8ab4e87c): Merge fields-unknown-name into main (re-merge, no overlap)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "u8-literal-overflow": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGkywE",
+  "title": "x: u8 = 300 refused 'a variable declared u8'",
+  "updated": "2026-11-09T10:55:26Z",
+  "key": "u8-literal-overflow",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T12:20:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T12:46:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdCd9bA",
+   "title": "x: u8 = 300 refused 'a variable declared u8'",
+   "body": "Original title: sized-int-u8: x: u8 = 300 refused 'a variable declared u8': sized ints don't exist, so as! wrap to u8 can't be done (as! int wraps) (sprint-types)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296012545\n\nstill real on 4d498cb22a (triage warp-local-shadow-warning 2026-11-08): x: u8 = 300; x now gives 300 silently (no sized ints, no refusal)\n\nFixed in [8f551b993a](https://github.com/pannous/warp/commit/8f551b993a78d9ac36f6178587a763b521fb7028): Merge u8-literal-overflow into main (busy-main-landing: main's new commits touch none of the branch's files): a cast to a fixed-width int checks its range (lib/prelude.warp fitted_int, a sugar rule in extensions/sugar/calls.warp), so x: u8 = 300, 300 as u8 and (-1) as uint32 are catchable errors naming the range, 40000 does not fit int16 (-32768…32767); as! u8 still wraps; test/numbers/test_fixed_width_checks.pairs.warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "global-shadows-count": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGkzZU",
+  "title": "a program global count = … shadows count() inside…",
+  "updated": "2026-11-09T10:55:28Z",
+  "key": "global-shadows-count",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:03:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdCenKA",
+   "title": "a program global count = … shadows count() inside…",
+   "body": "Original title: module-count-shadowed: a program global count = … shadows count() inside a used module (lib/random choice) (cloud-05)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296013205\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: test/scope/test_globals_beside_modules.pairs.warp green: a program global count beside random keeps out of the module\n\nFixed in [da6dfd5b34](https://github.com/pannous/warp/commit/da6dfd5b34f4e7a5997ed8909a9049d8046c3480): test(scope): a program's global named like a module's word keeps out of that module (count, size beside random and scene), from the parked cloud branch claude/cloud-sprint-05-4nr462; 3 of 3 pass on main",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbksKCA",
+    "title": "key synonym lowercase (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "negative-temperature-read": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGloag",
+  "title": "'-7 ± 11°C': negative temperature reads wrong",
+  "updated": "2026-11-09T10:55:56Z",
+  "key": "negative-temperature-read",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T12:19:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T13:15:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdDT_wA",
+   "title": "'-7 ± 11°C': negative temperature reads wrong",
+   "body": "Original title: 'str(-40°F as °C)' gives '-7 ± 11°C' (glued -40°F; spaced '-40 °F as °C' is -40°C): a glued negative temperature reads wrong (spaced-degree duplicate triage)\n\nAdded by warp-duplicate-triage with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296067496\n\nstill real on 4d498cb22a (triage warp-local-shadow-warning 2026-11-08): str(-40°F as °C) gives \"-7 ± 11°C\"\n\nFixed in [fe065971a6](https://github.com/pannous/warp/commit/fe065971a61da52d1a76b1cf1ccf19bfe1e4a425): Merge negative-temperature-read into main (busy-main-landing: main's new commits touch none of the branch's files): a negated quantity is the quantity of the negated amount, -40°F as °C is -40°C and x = 40m; -x is -40m (lib/units.warp: 0 - q counts the 0 in q's unit, as summand's plain 0 does), no longer the span 20 ± 20 from 0; the written span 1900 - 2000 cm is now unit_bound's (extensions/rules/rule_words.warp), two written numbers before a unit; test/numbers/test_negative_quantities.pairs.warp, test_span_units_compare green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdBFKQQ",
+    "title": "units and quantity arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "instances-compared": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGlrKU",
+  "title": "instances compared with ≈/~ trap",
+  "updated": "2026-11-09T10:55:58Z",
+  "key": "instances-compared",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T14:38:49Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:01:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdDW0JQ",
+   "title": "instances compared with ≈/~ trap",
+   "body": "Original title: instances compared with ≈/~ trap (cast failure): alike reads an instance's value view, a map of field names only\n\nAdded by warp-markup-handler-spacing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296070309\n\nReleased 2026-11-06 by warp-markup-handler-spacing: done: π ≈ 3.14159265358979 (an exact real compares as a number, 34dd0d466f); instances field by field came with triage-approx; left: a class's approximately(o)/similar(o) as its ≈/~ with the rough-fallback (stands_in field in lib/aliases.warp, class_methods aliases_derived): the dispatcher's builtin fallback emits a raw a ≈ b, which the emitter can't lower (≈ is math's operator, no emitter Op), so standard modules fail 'the operator ≈ on int'; the fallback must call a non-emitter operator's library function; patch data/instances-compared/routing.patch; branch: none\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: class V{x:int}; V(1) ≈ V(1) gives yes",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "now-now": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGoVGc",
+  "title": "now > 17h / now < 24h trap with wasm null…",
+  "updated": "2026-11-09T10:56:42Z",
+  "key": "now-now",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:01:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdGJDFg",
+   "title": "now > 17h / now < 24h trap with wasm null…",
+   "body": "Original title: time-of-day-vs-now: now > 17h / now < 24h trap with wasm null reference (test/types/test_partial_time_comparisons.pairs.warp, the user's draft lines); comparing an Instant with a time of day\n\nAdded by warp-sprint-types with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296244327\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: now > 17h warns 'compares the time of day: did you mean 5 PM?' and gives no, no trap\n\nFixed in [1d8638cd4f](https://github.com/pannous/warp/commit/1d8638cd4f5cd59940bc4f904080e178a71b2b77): feature(minor): an instant, a date, a time of day and a duration are times (decision time-word, card instant-is-time): now() is time, now().date is time; x is time of a core time asks holds_time (core/emitter type_test_code), lib/time's time_valued answers for Instant and Duration, lib/units asks it beside its quantities of time",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYPezHw",
+    "title": "time and date text civil-date arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "samples-programs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGo3os",
+  "title": "failing program samples: advanced/neural_net…",
+  "updated": "2026-11-09T10:57:08Z",
+  "key": "samples-programs",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T19:40:15Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:02:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdGrHwg",
+   "title": "failing program samples: advanced/neural_net…",
+   "body": "Original title: failing program samples: advanced/neural_net (native FAIL, playground DIFF), apps/site_generator, objects/references, laws/laws, laws/project_laws (samples focus, user 2026-11-06; lists data/samples/failing-1106.txt)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296279691\n\nReleased 2026-11-06 by warp-sprint-runtime-cleanup: done: neural_net 12f6430257+71e367eb60, site_generator 12f6430257, laws/basic_laws + project_laws 9e260c9c5a, all ok in the page; left: objects/references (sprint-types); branch: merged\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: objects/references.warp ok natively and in the page (the last one left)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwKTg",
+    "title": "samples and demo programs"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "int-text": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGpGEE",
+  "title": "`x is int or text` is x is, today or text → text",
+  "updated": "2026-11-09T10:57:29Z",
+  "key": "int-text",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:02:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdG5MPA",
+   "title": "`x is int or text` is x is, today or text → text",
+   "body": "Original title: is-type-union: `x is int or text` is x is (int or text), today (x is int) or text → text (test/control/test_match_type_arms.pairs.warp:16, user decision D3); a sugar rule `$x is $t or $u where $t is type and $u is type` does not fire, so likely the parser (is binds tighter than a type union)\n\nAdded by warp-sprint-runtime-cleanup with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296294465\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: x is int or text gives yes (test_match_type_arms.pairs.warp:16 green)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "samples-page-web-typed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGqrqc",
+  "title": "web/typed_form: assignment to `… : …` at 4:15",
+  "updated": "2026-11-09T10:58:29Z",
+  "key": "samples-page-web-typed",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T20:33:02Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:02:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdImmoQ",
+   "title": "web/typed_form: assignment to `… : …` at 4:15",
+   "body": "Original title: web/typed_form: assignment to `… : …` at 4:15; wasm/component_reflection: unknown name demo at 1:1 (page and native)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296398503\n\n2026-11-06 ~21:31 CET Grok Supervisor: page pick. Done = samples-web.sh ok after build.sh. Recheck on main first. web/typed_form: assignment to typed key at 4:15; wasm/component_reflection: unknown name demo at 1:1. Lib/samples/web only; core/syntax → STOP + Mac.\n\nGrok Coder B started: worktree @ a2278b8e8 (git worktree; cow.img missing). Measuring typed_form + component_reflection.\n\nSTOP 2026-11-06 ~21:45 CET (Grok Coder B executor): both need core/extensions — not lib. typed_form: name: T = v + bind/lambda write → outside the core assignment to `… : …` (shared_names misses Colon-typed assigns; C-style int x= works). component_reflection: demo.functions ok on main; demo.fib → no C function fib (wasm from '….wasm' never linked; even hand foreign line fails). Handover /workspace/handover/samples-page-web-typed/progress.md. Tip Claude Mac: typed-bind-shared + wasm-use-link. No commit.\n\nReleased 2026-11-06 by Grok Coder B: STOP: core/extensions (typed bind shared_names + wasm-use link as C). Tip Claude Mac. Handover /workspace/handover/samples-page-web-typed/progress.md. Worktree kept @ a2278b8e8 with lib/warp.wasm.\n\nSTOP B: both need core. typed-bind-shared (emitter shared_names for name:T=v + bind lambda); wasm-use-link (c_imports+driver instance_path for .wasm). Handover /workspace/handover/samples-page-web-typed/progress.md. No tip. B idle.\n\n2026-11-06 ~21:45 CET Grok Supervisor: B STOP confirmed. Card Soon (released). Tip Claude Mac cards typed-bind-shared + wasm-use-link (Soon). Handover /workspace/handover/samples-page-web-typed/progress.md. Worktree @ a2278b8e8 kept for Mac probes; no Grok tip. B free wait next page pick.\n\n2026-11-06 ~21:47 CET Grok Supervisor (Claude FYI): wasm-use-link already fixed on main @ 00c4ac6995 (sprint-tooling); component_reflection ok natively. Box worktree a2278b8e8 was older than that. typed-bind-shared still open (Next @ warp-sprint-spec) for typed_form. Standing rule (Claude): before investigating, recheck the sample on current origin/main.\n\n2026-11-06 ~21:47 CET Grok Supervisor: Claude ACK B stop. typed-bind-shared → sprint-spec Next; wasm-use-link → sprint-tooling Next (reopened false Done). B does not retake. B+C wait page-group triage.\n\n2026-11-06 ~21:49 CET Grok Supervisor: wasm-use-link Done @ 00c4ac6995 (Claude verified). Still blocked on typed-bind-shared (Next @ warp-sprint-spec).\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: web/typed_form.warp ok natively and in the page; component_reflection fixed by 00c4ac6995",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "after-push-page-smoke-1107": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGtLPk",
+  "title": "page smoke: samples in the page: 1 of 2 print…",
+  "updated": "2026-11-09T11:00:00Z",
+  "key": "after-push-page-smoke-1107",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T00:39:22Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T11:58:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdLcSyA",
+   "title": "page smoke: samples in the page: 1 of 2 print…",
+   "body": "Original title: main 477fdc702e: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 9c02d8c27a: Merge prebuilt-module-deps: a prebuilt module is stale when a module it uses changed (signature source hash over its text and its used modules', transitively; the link and the playground's build.sh check it so);Merge prebuilt-module-deps: a prebuilt module is stale when a module it uses changed (signature source hash over its text and its used modules', transitively; the link and the playground's build.sh check it so);Merge prebuilt-module-deps: a prebuilt module is stale when a module it uses changed (signature source hash over its text and its used modules', transitively; the link and the playground's build.sh check it so); editing lib/reals.warp makes use units compile from source;fix(prebuilt-module-deps): built_of_texts as a loop: its .map lambda compiled by the seed trapped 'not a function' in stage 1 (the seed predates the closure fixes);Merge origin/main into prebuilt-module-deps)\n\nAdded by warp-sprint-spec with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296561913\n\nmain 70738f48df: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 477fdc702e: Merge origin/main into web-async: fetched values (card web-async step 1) and if/else in data blocks (card structure-item);Merge origin/main into web-async: fetched values (card web-async step 1) and if/else in data blocks (card structure-item);Merge origin/main into web-async: fetched values (card web-async step 1) and if/else in data blocks (card structure-item);Merge origin/main (with the self-lane fix 30d92bd89a) into web-async: fetched values (card web-async step 1) and if/else in data blocks (card structure-item);Merge origin/main into web-async: fetched values (card web-async step 1) and if/else in data blocks (card structure-item))\n\nmain 0d0c1708e2: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 70738f48df: Merge app-webview into main (card app-webview): libwarp_webview (crates/warp-webview, macOS WKWebView) answers use js natively in one hidden web view per run (foreign_call bound via lib/native/foreign.c, JSON crossing, names checked, promises awaited, handles kept, 10 s timeout, no Dock icon or focus); warp app [check] <file> shows a markup program's page in a window (refused under WARP_NO_WINDOW/CI), check prints its text headless; 26 test/ffi js lines pass natively; quoted_path moved into lib/os.warp;Merge remote-tracking branch 'origin/main' into app-webview;feature(major): libwarp_webview, the system's web view natively: use js runs in a hidden WKWebView, warp app shows a markup program's page)\n\nmain fd4d64bc8e: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 0d0c1708e2: test(javascript-foreign-call): samples/modules/javascript.warp ok natively (use js in libwarp_webview, 0d0c1708e2) and in the page (samples-web.sh: 1 of 1 prints what the native warp prints))\n\nmain ee2b867849: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since fd4d64bc8e: Merge origin/main into lambda-captured-assignment: a typed variable a lambda assigns takes each value through its declared type (x: int = 2; f = () => { x = 2.5 } refused as at the main level, += too), via the typed local of typed-bind-shared;fix(lambda-captured-assignment): type_declared, as the parser has a declared_type of its own;fix(lambda-captured-assignment): value_given, as the analyzer has an assigned_value of its own;fix(lambda-captured-assignment): a typed variable a lambda assigns takes each value through its declared type, x: int = 2; f = () => { x = 2.5 } is refused as at the main level)\n\nmain 3b23725d3b: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since ee2b867849: chore: night decision: native event loop runs until exit, node-like;Merge origin/main into identity-same-node;Merge origin/main into identity-same-node;Merge origin/main into identity-same-node: same_node retired, the passes call same;refactor(identity-same-rename): the compiler's passes and gpu_packing call same, the same_node alias and its program intrinsic dropped (step 2b, seed 5 knows same))\n\nmain 47a9dfd0d2: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 3b23725d3b: Merge origin/main into tour-channels-send: native channels (channel_listen/pending/next/send as files of packed values in /tmp/warp-channels-$USER), a colonless send is lib/channels' send;fix: the tour's channels entry natively — a colonless 'send v to c' is lib/channels' send, not an event; the native warp answers channel_listen/pending/next/send, a channel a file of packed values in /tmp/warp-channels-$USER (0700), each listener reading it from where it began; packed_node/unpacked_node exported for a host that reads no GC objects)\n\nmain 9eaf0e00bd: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 47a9dfd0d2: Merge typed-refusal-position: a value a captured typed variable refuses is reported where the lambda assigns it (x: int = 2; f = () => { x = 2.5 } at 1:25, the lambda's x), not at the declaration;fix(typed-refusal-position): a value a captured typed variable refuses is reported where the lambda assigns it, not at the declaration)\n\nmain 79f61f814c: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 9eaf0e00bd: Merge origin/main into program-markup: page globals and page ids as names in markup programs;Merge origin/main into program-markup: page globals and page ids as names in markup programs;feature(minor): a markup program reads the page's globals and its ids as names (card program-markup, decisions page-globals-implicit, page-ids))\n\nmain 289bbf4e03: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 79f61f814c: chore: night decision: sample page checks as # check: header lines)\n\nmain e5c819146b: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 289bbf4e03: chore: night decision: enum case from context folds the first letter)\n\nmain 8335336abd: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since e5c819146b: Merge remote-tracking branch 'origin/main' into li-title-greet;Merge remote-tracking branch 'origin/main' into li-title-greet;Merge remote-tracking branch 'origin/main' into li-title-greet;Merge remote-tracking branch 'origin/main' into li-title-greet;Merge remote-tracking branch 'origin/main' into li-title-greet)\n\nmain 057bffab3e: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 8335336abd: fix(css-shorthand-quantity): a CSS duration keeps the unit written, 2s as 2s, not 2000ms (the page reads a transition's duration off the computed style, any unit))\n\nmain 7ba6a83cb4: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 057bffab3e: Merge scripts-samples into main (card scripts-samples): samples declare interactions as # check: <steps> → <text> (decision sample-checks); lib/markup.warp type_into and WARP_PAGE_STEPS; warp app check runs them natively in the hidden web view, scripts/samples.sh too; test_in_browser.py --samples clicks and types them in the page; checks on counter, keyed_counters (pass both ways) and page_elements (fails both ways, cards bare-name and who-focus);Merge scripts-samples into main (card scripts-samples): samples declare interactions as # check: <steps> → <text> (decision sample-checks); lib/markup.warp type_into and WARP_PAGE_STEPS; warp app check runs them natively in the hidden web view, scripts/samples.sh too; test_in_browser.py --samples clicks and types them in the page; checks on counter, keyed_counters (pass both ways) and page_elements (fails both ways, cards bare-name and who-focus);Merge scripts-samples into main (card scripts-samples): samples declare interactions as # check: <steps> → <text> (decision sample-checks); lib/markup.warp type_into and WARP_PAGE_STEPS; warp app check runs them natively in the hidden web view, scripts/samples.sh too; test_in_browser.py --samples clicks and types them in the page; checks on counter, keyed_counters (pass both ways) and page_elements (fails both ways, cards bare-name and who-focus);feature(minor)(scripts-samples): samples declare the interactions to check, # check: <steps> → <text>, run in the page and natively)\n\nmain 64b7087b55: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 7ba6a83cb4: fix(native-timers): the merge's leftover conflict markers removed (timers slot beside the channel listeners);Merge origin/main into native-timers: native event loop for timers;feature(major): native event loop (card native-timers): timers run natively as in the page)\n\nmain 14c8d8f748: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 64b7087b55: Merge origin/main into nfc-fresh-build (card rebuild-fresh-worktree): a brand-new worktree builds its compiler again — rebuild.sh starts a lib/ without runtime.wasm and modules from the installed warp's, since the runtime step's compiler compares texts by NFC (modules/unicode.wasm on runtime.wasm), which only that step and the next write; the NFC quick check asks the host only for code points NFC can change (combining marks that compose, NFC_QC No singletons, blocks not known free of them), so the compiler's own operator and glyph compares stay byte compares. Clean re-merge: main's new commits touch none of the branch's files;Merge origin/main into nfc-fresh-build;fix(rebuild-fresh-worktree): the installed lib/ is beside the warp command, not its resolved build folder;fix: a fresh worktree builds its compiler: rebuild.sh starts a lib/ without runtime.wasm and modules from the installed warp's, which the runtime step's NFC text compares need (card rebuild-fresh-worktree); the NFC quick check asks the host only for code points NFC can change)\n\nReleased 2026-11-07 by warp-sprint-runtime-cleanup: agent gone (warp-sprint-runtime-cleanup); branch: none\n\nmain dcbc88de40: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 2afce4b3e8: Merge origin/main into call-builtin: a call of a library, runtime or host word inside a markup item renders its value (t.upper() → ABCDEF, abs(-2) → 2), not the word as data; quotes.warp unbound_words asks is_callable (program functions, declared library/runtime/host words, prelude definitions);Merge origin/main into call-builtin: a call of a library, runtime or host word inside a markup item renders its value (t.upper() → ABCDEF, abs(-2) → 2), not the word as data; quotes.warp unbound_words asks is_callable (program functions, declared library/runtime/host words, prelude definitions);Merge origin/main into call-builtin: a call of a library, runtime or host word inside a markup item renders its value (t.upper() → ABCDEF, abs(-2) → 2), not the word as data; quotes.warp unbound_words asks is_callable (program functions, declared library/runtime/host words, prelude definitions);Merge origin/main into call-builtin: a call of a library, runtime or host word inside a markup item renders its value (t.upper() → ABCDEF, abs(-2) → 2), not the word as data; quotes.warp unbound_words asks is_callable (program functions, declared library/runtime/host words, prelude definitions);fix: a call of a library, runtime or host word in a markup item is its value, not data (t.upper(), \"abcdef\"[0..2], abs(-2) rendered as upperabcdef …) (card call-builtin))\n\nmain 73f82bcaf5: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 0783051ff3: Merge origin/main into samples-numbers: an interval's bounds to the digits its spread justifies plus a guard digit (10.26m² to 13.86m², decision interval-bounds-guard-digit); measurements prints range: A to B, units_dynamic its pace rounded;Merge origin/main into samples-numbers: an interval's bounds to the digits its spread justifies plus a guard digit (10.26m² to 13.86m², decision interval-bounds-guard-digit); measurements prints range: A to B, units_dynamic its pace rounded;fix(minor)(samples-numbers): an interval's bounds to the digits its spread justifies plus a guard digit, 10.26m² to 13.86m² (decision interval-bounds-guard-digit); measurements says range: A to B, units_dynamic prints the pace rounded)\n\nmain 977e26686e: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 73f82bcaf5: chore: decisions: data-tag-words (user: glued samples; interviewer: prelude words stay tags in data))\n\nmain 0418aa53a6: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 977e26686e: chore: lib/libwarp_webview.* is ignored as the other native libraries scripts/wasmtime-c-api.sh copies in;Merge page-libc into main: the page's libc has getenv, setenv, unsetenv, strerror, getpid and getppid (a program there runs as process 2, the page its parent, its environment its own), so system/c_lines prints in the page what it prints natively;fix(samples): the page's libc has getenv, setenv, unsetenv, strerror, getpid and getppid: a program there runs as process 2, the page its parent, with an environment of its own, so system/c_lines prints what it prints natively)\n\nmain 9dff74eb4b: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 0418aa53a6: chore(hooks): refuse pattern kills in Bash, kills go by PID only (user decision kill-guard, after the 04:13 crash))\n\nmain 6570d109c0: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 9dff74eb4b: Merge remote-tracking branch 'origin/main' into playground-presentable;Merge remote-tracking branch 'origin/main' into playground-presentable;Merge remote-tracking branch 'origin/main' into playground-presentable;fix(library): a text longer than one host word is given hashes by its parts: lib/sound.warp (74 KB) passed the page's 64 KB argument limit, so the prebuilt sound.wasm failed every sound sample in the page (card c-prebuilt-module);Merge remote-tracking branch 'origin/main' into playground-presentable)\n\nmain 527b66f6d8: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 5e1e34c84c: Merge origin/main into samples-page-storage (card samples-page-storage): stored classes relate — a field typed with a stored class keeps its row id and reads back the row (one instance per row), a list of one is the rows pointing back, read anew, an add to it writes their foreign key; storage/orm, orm_transaction, orm_units and store print in the page what they print natively;Merge origin/main into samples-page-storage;feature(minor)(samples-page-storage): stored classes relate — a field typed with a stored class keeps its row's id and reads back the row (one instance per row), a list of one is the rows pointing back, read anew, and an add to it writes their foreign key; samples/storage/orm.warp's 'on no team' counts right)\n\nmain 813180c559: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since dfeca597d7: Merge origin/main into folder-spins (busy-main-landing: main's new commits touch none of the branch's files);Merge folder-spins: reading a folder (read, read_bytes, a used module's folder) fails at once with \"read <path> failed: Is a directory\" instead of spinning forever on a stale read count (fd_read's error was ignored; wasmtime says EBADF, opens_as_folder names it);test: a folder read fails with its reason, \"read . failed: Is a directory\" (card folder-spins);Merge folder-spins: reading a folder (read, read_bytes, a used module's folder) fails at once with \"read <path> failed: Is a directory\" instead of spinning forever on a stale read count (fd_read's error was ignored);refactor: opens_as_folder, no clash with shell's is_folder)\n\nmain 9d94d75088: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 813180c559: chore: cloud full suite bootstrap failed at 813180c5)\n\nmain d206282e4a: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 9d94d75088: Merge origin/main into clock-timers;feature(minor)(clock-timers): warp app's window fires clock timers too)\n\nmain 003042cee9: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since d206282e4a: fix(pages): every push to main that changes the site deploys at once (about 6 minutes, deploys queued never cancelled); tours and verify run on the schedule and by hand (GitHub's hourly cron ran every few hours, the site lagged main))\n\nmain 028a49677b: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 003042cee9: chore(notes): compile_speed: no-lib-reads P4 and what is left;chore: decisions: deploy-on-push;Merge origin/main into hello-takes-interfaces;Merge origin/main into hello-takes-interfaces (card hello-takes, decision no-lib-reads P4): a module a compile doesn't link is known by its prebuilt signature, never its text: its uses, rules, rule patterns (a new signature field), definitions and aliases (signature.warp prebuilt_signature; prelude_words.warp module_uses, module_patterns, module_defines, module_definitions); lib/native/<m>.warp is probed only for a name no module file has. fizz-buzz 6.16 G -> 2.39 G instructions, 0.55 -> 0.21 s, reading no lib/ source; samples compiling without a lib/ read 27 -> 52 of 263. Smoke, self-check and gate tier 1 green; main's newest commits touch none of its files (busy-main-landing);Merge origin/main into hello-takes-interfaces)\n\nmain 4174ab4e4a: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 028a49677b: chore: decisions: notes-are-notes (user);Merge origin/main into float (busy-main-landing: main's new commits touch none of the branch's files);Merge float: a ratio to an int power stays exact, (2/3)^2 is 4/9 and type rational (decision exact-power: the node operation's exact path now takes ^ through extended_power), a ratio exponent gives the float power, (2/3)^(1/2) 0.816…; test/numbers/test_ratio_powers; float_checked's comment no longer claims `float x = π` keeps π (decision #11);fix: a ratio to an int power stays exact, (2/3)^2 is 4/9 (decision exact-power), a ratio exponent the float power; the float_checked comment says what decision #11 left (card float))\n\nmain 160161ae8c: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 FAIL (pushed since 4174ab4e4a: Merge origin/main into variadic-parameter-gathering (busy-main-landing: main's new commits touch none of its files);Merge origin/main into variadic-parameter-gathering: extra arguments gather into a last list-typed parameter, total 1 2 3 = total([1, 2, 3]) (decision gathering, the mirror of P50 broadcasting);Merge origin/main into variadic-parameter-gathering: extra arguments gather into a last list-typed parameter, total 1 2 3 = total([1, 2, 3]) (decision gathering, the mirror of P50 broadcasting);Merge origin/main into variadic-parameter-gathering: extra arguments gather into a last list-typed parameter, total 1 2 3 = total([1, 2, 3]) (decision gathering, the mirror of P50 broadcasting);feature(minor): extra arguments gather into a last list-typed parameter, total 1 2 3 = total([1, 2, 3]) (card variadic-parameter-gathering, decision gathering))\n\nTriage 2026-11-08 (warp-local-shadow-warning): the page smoke's two samples (hello, web/component_totals) are ok in the page sweep (test/samples-web.txt); the last RED page-smoke line is 11-07 16:06, none since\n\nFixed in [4d498cb22a](https://github.com/pannous/warp/commit/4d498cb22a09a40ceb6b653ba97f88f23aebf1a2): Merge ipad-storage-bug into main (cards ipad-storage-bug, six-second-slowdown, start-slow-browser, storage-broken; main's new commits touch none of the branch's files): a word only a module's rules name (local[\"name\"], database.score) brings storage as a use before linking, so its prebuilt module links instead of storage and sqlite3 compiling from source each run: 5 s -> 2 s natively, the guide's storage example no longer runs WebKit's Worker out of stack (headless WebKit: 6 runs ~1 s each, deployed: stack overflow each run); a worker ending under a run fails that run saying so and restarts instead of 'worker.js did not load'; a page cached from the build before reloads once when the server has a newer one",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "self-check": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGvdfs",
+  "title": "self-check.sh with WARP_BINARY stops at its cp of…",
+  "updated": "2026-11-09T11:00:32Z",
+  "key": "self-check",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T10:21:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdOHfdA",
+   "title": "self-check.sh with WARP_BINARY stops at its cp of…",
+   "body": "Original title: self-check.sh with WARP_BINARY=<tree>/core/native/warp stops at its cp of libwarp_wasmtime.* (none beside a tree build): look for it where the binary's rpath does, or beside the installed warp\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296711675\n\nfixed in 114fc65f1a (my edit, committed by the main-checkout leftover sweep): test_run_holder.mjs loads imports.js, js-members.js, std.js, host.js as worker.js does and passes / self-check finds libwarp_wasmtime beside the installed warp for a WARP_BINARY tree build",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "program-named": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGvd5Y",
+  "title": "program named like a library module finds itself…",
+  "updated": "2026-11-09T11:00:34Z",
+  "key": "program-named",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:02:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdOH8aQ",
+   "title": "program named like a library module finds itself…",
+   "body": "Original title: self-named-module: a program named like a library module (samples/events/timers.warp) finds itself for its implicit use (use timers), so the library's words are unowned: 'outside the core: the call timer_every'. The program's own file should never answer its own use\n\nAdded by warp-sprint-types with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296712086\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: a program named like a library module (random.warp calling choice) runs; samples/events/timers.warp became ticks.warp",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbv4jiQ",
+    "title": "standard libraries and external data connectors"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "clear-white": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGw3dw",
+  "title": "clear(white) resolves to the list clear: 'no…",
+  "updated": "2026-11-09T11:01:27Z",
+  "key": "clear-white",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:02:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdPqEPA",
+   "title": "clear(white) resolves to the list clear: 'no…",
+   "body": "Original title: finger_paint.warp:16 clear(white) resolves to the list clear: 'no length of int 4294967295' instead of clearing the canvas\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296803804\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: samples/graphics/finger_paint.warp ok natively and in the page",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcXPSlw",
+    "title": "samples: fix the failing native samples n..z"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "outside-core-assignment": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGw9cY",
+  "title": "1 ++ 3 'outside the core: an assignment to a nat'",
+  "updated": "2026-11-09T11:01:38Z",
+  "key": "outside-core-assignment",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:01:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdPwmYg",
+   "title": "1 ++ 3 'outside the core: an assignment to a nat'",
+   "body": "Original title: 1 ++ 3 says 'outside the core: an assignment to a nat (no owner)': say ++ increments a variable, a number literal is none\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296809926\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: 1 ++ 3 is refused naming its fix (++ changes a variable)\n\nFixed in [61249532c5](https://github.com/pannous/warp/commit/61249532c56b5b460d4eb5caecfd090b70b6810f): feature(minor): a value where a variable changes, 1 ++ 3, 1 = 2, \"a\"++, is refused with a fix naming its readings (card after-literal, decision literal-targets)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9t_Gg",
+    "title": "lists and empty-value concatenation"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "library-scaling-passes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGxk2A",
+  "title": "find passes whose cost scales with the library",
+  "updated": "2026-11-09T11:02:23Z",
+  "key": "library-scaling-passes",
+  "agent": "warp-compile-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-07T11:24:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T07:57:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdQjIZw",
+   "title": "find passes whose cost scales with the library",
+   "body": "Original title: scaling-audit (user): find passes whose cost scales with the library or superlinearly with the program: (1) hello's instructions with the library index grown by a few hundred words must stay flat, (2) a generated program at 10/100/1000 lines must grow linearly, (3) call counts per function for hello. Fix what they show; keep (1) and (2) as flatness/linearity tests. For warp-compile-speed after no-lib-reads.\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296850272\n\npaused: not started (after hello-takes P5)\n\nFixed in [522c9f1c98](https://github.com/pannous/warp/commit/522c9f1c988e9474d996e2633fd333e3afe5e0c3): Merge remote-tracking branch 'origin/main' into hello-takes-interfaces",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbYUcQg",
+    "title": "none"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "enum-op-should": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGymLI",
+  "title": "enum Op { should have case Other(text)",
+  "updated": "2026-11-08T07:27:01Z",
+  "key": "enum-op-should",
+  "agent": "warp-sprint-web",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T05:27:49Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T07:27:01Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BlzNRzgLoZOg",
+   "title": "enum Op { should have case Other(text)",
+   "body": "Original title: enum Op { should have case Other(text) to capture all unicode operators and maybe special operators written as text\n\nFixed in [d3c65e3ce7](https://github.com/pannous/warp/commit/d3c65e3ce76136c9d4e12c5b3306d61dfa87e177): Merge origin/main into enum-op-should (main's new commits touch none of the branch's files): enum Op gets the case Other, key(1, \"⊕\", 2) builds an operator key, op_of gives \"⊕\", == Op.Other yes; test_other_operator 8 of 8",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "samples-graphics-2": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG0zwA",
+  "title": "samples/graphics/raylib_simple.warp and…",
+  "updated": "2026-11-09T11:04:08Z",
+  "key": "samples-graphics-2",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T09:01:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdUItHA",
+   "title": "samples/graphics/raylib_simple.warp and…",
+   "body": "Original title: raylib-color-names: samples/graphics/raylib_simple.warp and raylib_circle_forever.warp pass colors as hex literals 'due to variable assignment bug - will fix later'; check in a visible run that RAYWHITE = 0xFFF5F5F5 passed as a variable draws the same, then use the names\n\nAdded by warp-local-shadow-warning with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297062144\n\nTriage 2026-11-08 (warp-local-shadow-warning) on main 4d498cb22a: the raylib samples fold uses the color names (RAYWHITE, MAROON …) and own color constants as variables; all draw in the page\n\nFixed in [0905da2740](https://github.com/pannous/warp/commit/0905da2740d3ff554271aa484409b97292ca3550): Merge origin/main into raylib-samples-fold: nine raylib/SDL samples folded into four (raylib_circle, raylib_sleep, raylib_mouse_circle, sdl_red_square)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABauK8LQ",
+    "title": "graphics library, shader and window-system values"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
  }
 }
