@@ -150,3 +150,17 @@ See [[polymorphism]] and samples/types/dispatch.warp.
 - Parentheses in a definition head are optional: `square x := x*x`, `add a b := a + b`.
 - Minus binds weaker than a call: `-f x` is `-(f x)`, so `1 + -floor 2.5` is -1.
 - A phrase is a function called with named arguments: `give(v, to) := v + to; give 2 to: 40` is 42.
+- `f(): int := 3` reports its result as int; a C-style typed parameter `f(double x)` is warp, the preferred result form
+  is `f(type x) as type := …`.
+- A name with several definitions used as a value is its overload set: `[1, 2].map(quoted)` dispatches each call. A
+  bare name of an overloaded function with a nullary variant calls that variant (`f() := 3; f(x) := x; f + 1` is 4).
+- Named arguments are written `f b: 1 a: 5`.
+- A call with more arguments than parameters whose last parameter is a list gathers the rest into it:
+  `total(xs: numbers) := sum(xs); total 1 2 3`.
+- Beside `f(g: function)`, a function-type parameter `f(g: (int, int) -> any)` is more specific and wins.
+- An untyped call of a word overloaded only by result type, where no type is expected, is an error naming the variants
+  and the explicit form (`y: text = render "f"`).
+- Library code keeps its own words: after a program's `round(x) := 0`, the library's `round_to(2.345, 2)` is still
+  2.35. A program's own definition, C style included, shadows a library word for the program's calls.
+- `m.ms` reads the member, also when the program defines a nullary `ms()`.
+- `time { … }` measures a block; `time 6` stays the conversion to Time.

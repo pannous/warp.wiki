@@ -320,3 +320,10 @@ A variable's type joins every value written to it: a variable given kinds that d
 compile error, while an int widening to a float is fine and a list without a declared type stays a list of any.
 `type(ø)` is `class empty`. A parameter typed `a or b` holds what the members share: `f(x: int or text)` takes
 "a" and refuses `[1]` at compile time.
+
+## Foreign type names and generic letters
+
+Kotlin and Java type names (Int, Long, Double, Float, String, Boolean, Char) are aliases of int, float, text, bool and
+codepoint, with a hint naming the warp word; a program's own `class Int` shadows them. A declared alias wins over the
+one-letter generic reading: after `type T = int`, `f(x: T)` takes ints. `n is Key(h, Op.Define, b)` matches a node
+case and binds its parts.

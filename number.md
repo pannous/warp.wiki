@@ -113,3 +113,7 @@ numbers where nothing of that name is bound: `one plus two` is 3. `x ↑ n` is t
 `x ± r` is a worst-case interval (lib/uncertain.warp): `(5 ± 1) + (2 ± 1)` is 7.0 ± 2.0. It shows only the digits its
 spread justifies, two significant digits of the ± part: `(6.0m ± 0.3m) * (2.0m ± 0.2m)` is 12.0 ± 1.9m², never
 13.860000000000001. A comparison of two ± values answers only when it is certain.
+
+A glyph number `3½`, `2¾`, `½`, `-1¼` is one numeral shown as a decimal (3.5, 2.75, 0.5, -1.25). An exact quotient
+whose decimal never ends shows its period overlined, `real x = 2; x / 3` is 0.6̅; terminating quotients stay plain
+decimals.

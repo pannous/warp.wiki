@@ -150,3 +150,12 @@ played into a WAV file, signals included.
 
 Note names are frequencies (`C4 * 2` is about 523.26 Hz); `note(C4)` is a Note that prints "C4", `note(445Hz)`
 prints "A4+20c".
+A Note equals the text of its name, `note("C#4") == "C#4"`, and still shows unquoted.
+
+## Our own words, the platform's model
+
+warp keeps its own small vocabulary on top (units like `440Hz` and `-6dB`, notes and chords as values, `play … for:`
+phrases, `|>` pipes) over Web Audio's model underneath: one clock, a graph of sound nodes, parameters that ramp. One
+engine computes the same samples in the browser and natively, so rendering offline (tests) takes the same path as
+playing; only the last step, moving samples to the speaker, is the platform's. When heard, a voice queues at most
+half a second ahead of the speaker; offline (`WARP_NO_WINDOW`, CI) nothing waits.
