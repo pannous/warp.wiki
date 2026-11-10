@@ -74,3 +74,6 @@ When one case carries values, the enum is a tagged union, see [[variant]]: `enum
 
 On hold: written values, C's `enum Coin { Penny = 1, Dime = 10 }`. WebAssembly's WIT enums carry no values,
 so a case is known by its name and its place only; an FFI that needs C's numbers works around it.
+
+A plain case is its own value: `Coin.Dime as int` is its position (2), `2 as Coin` is Dime. A spelled case
+`enum W { A = "a·b", B }` reads `W.A as text` "a·b"; an unspelled case is spelled by its name (`W.B as text` "B").
