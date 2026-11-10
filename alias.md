@@ -27,14 +27,27 @@ internal keywords can have aliases too, similar to c's `#define`, but they need 
 
 # type aliases
 
-`type Age = int` names a type; `is` tests the type it names, enums too:
+`type Long = int` names a type, the same type under another name; `is` tests the type it names, enums too:
 
 ```warp
-type Age = int
+type Long = int
 x = 3
-x is Age        // yes
-"a" is Age      // no
-30 is Age       // yes
+x is Long       // yes
+"a" is Long     // no
+30 is Long      // yes
+```
+
+`type Color < int` declares a subtype: a Color is an int (every int word, operator and int parameter takes it), an
+int fills a Color place, and Color may add or override words, its own printing:
+
+```warp
+type Color < int
+format Color c as text := "color " + (c as int)
+"" + (5 as Color)   // "color 5"
+(5 as Color) + 1    // 6, a plain int
+3 is Color          // yes
+type Age < duration
+3 years is Age      // yes (planned: card age-type-duration)
 ```
 
 A list type too, a plural type word or a type phrase:
