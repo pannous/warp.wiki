@@ -76,3 +76,9 @@ In addition to the swift-like optionality operator '?'
 `cat{name:string}` in the sense that … <<todo>>
 
 null types / typed nulls can be represented via [[smart pointers]].
+
+ø is absence; an empty value is a value of its own kind. `[] == ø`, `"" == ø` and `{} == ø` are no, and `x is ø` asks
+only whether x is missing (`[] is ø` is no). Test emptiness loosely, with `is empty`, `if no x` or `if not x`, never by
+comparing with ø, `[]` or `""`; "has items" is a plain `if x`. `{}` written in code is an empty map and prints `{}`,
+never ø, and the keys of an empty map are the empty list: `{}.keys` is `[]`. `∅` is ø written another way (a got-it
+note says "I meant: ø").

@@ -32,3 +32,6 @@ ways of writing if expression is some special handling necessary.
 Search [testIf](https://github.com/pannous/wasp/search?q=testIf) function to see all variants.
 
 
+
+A non-empty list is truthy whatever it holds, `[ø]` too. `[].count` is 0, and so is the size of a missing value
+(`x = ø; x.size`). `is empty` covers `""`, `[]`, `{}` and ø alike.

@@ -24,3 +24,10 @@ bool("0")          // no
 ```
 
 A condition does not convert: `if` takes every non-empty text as yes, so `if "0" {1} else {2}` is 1.
+
+`type(yes)` is bool. Loose equality reads a bool as its number, strict equality compares the type too: `0 == false` is
+yes, `0 === false` is no. JSON's true and false read as yes and no, and a bool slot takes 1 and 0 besides yes and no.
+
+Predicates give bools, never 1 or 0: `is_even 4`, every `is_…` word, `starts_with`, `ends_with`, `contains` and `in`
+(`2 in [1, 2]` is yes, as `[1, 2].has(2)`; the position is `index_of`). A branch keeps its value's own kind, the bool
+mark included: `c = no; if c then 2 else true` is yes, not 1.
