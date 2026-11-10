@@ -92,3 +92,24 @@ Special user types such as `phone number` and `License plate number` should be o
 
 this would be hard to achieve and currently the easiest workaround is to drop the number word in those cases or hyphen it
 
+
+# Whole numbers, rounding and division
+
+A whole value shows its type as `nat` (`type(3)`), a declared int as `int`. Ints that outgrow 64 bits grow into big
+ints instead of trapping: `xs = [2^62]; xs#1 * 4` is 18446744073709551616. A power of exact numbers stays exact; the
+float power runs only for floats. `number` keeps an exact value, only `float` converts. A bool acts as its number in
+any operator (`yes * 3` is 3), and an element-wise operator applies to a plain number too (`3 .* 3` is 9).
+
+`round` rounds halves away from zero (`round(2.5)` is 3), `⌊x⌋` floors, `⌈x⌉` ceils and `x as int` truncates toward
+zero (`-2.7 as int` is -2). `x /= y` is exactly `x = x / y`, and an `x: int` keeps a whole number (`x: int = 7;
+x /= 2` gives 3). A fraction reaching a declared int result is an error: declare number, or truncate with `as int`.
+
+Exact numbers raise divide by zero, which `try` catches (`try 1 / 0 else 7` is 7); computed floats give ∞ and NaN as
+IEEE says. `10%` is 1/10 and `50 % of 200` is 100, while infix `%` stays the remainder. English number words are
+numbers where nothing of that name is bound: `one plus two` is 3. `x ↑ n` is the power and `x ↓ b` the log base b.
+
+# Uncertain values
+
+`x ± r` is a worst-case interval (lib/uncertain.warp): `(5 ± 1) + (2 ± 1)` is 7.0 ± 2.0. It shows only the digits its
+spread justifies, two significant digits of the ± part: `(6.0m ± 0.3m) * (2.0m ± 0.2m)` is 12.0 ± 1.9m², never
+13.860000000000001. A comparison of two ± values answers only when it is certain.

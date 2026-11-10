@@ -78,3 +78,16 @@ q.in("m")             # 5500
 ## Angles
 
 `°` is π/180, exact: `30° == π/6`, `sin(30°)` is 0.5, and `sin(x°)` takes a variable in degrees.
+
+## Sums, lists, values and conversions
+
+A sum of quantities shows in the finer unit, and `2h + 30min` is 2.5h. A unit after a list applies to each item:
+`[3, 4] cm` is [3cm, 4cm]. Quantity names are types: `3 cm is length` is yes; the time quantity is `duration`, and
+speed, area, volume and frequency are predefined. warp says quantity (length, speed), axis for width or height and rank
+for the number of axes; `dimension` is only another name for quantity. A glued unit beats a number suffix: `2L` is 2
+litres. A pixel is its own quantity: `3 cm as px` is a DimensionError; `3 cm * display.dpi` makes pixels.
+
+Units are values: lib/units.warp's Quantity, a unit a quantity of magnitude 1, so `5km` is `5 * km` and `90km/h` or
+`9.81m/s²` need no rule of their own. A parameter typed with a quantity finds the unit by name without `use units`
+(`sleep(3ms)`). `π/2` stays the exact π/2 (lib/reals.warp). One conversion mechanism serves units and classes alike:
+`A as B := body`, a program's own conversions first.
