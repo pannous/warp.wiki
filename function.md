@@ -128,3 +128,22 @@ definition warns about the double meaning.
 
 The standard functions of lists, maps and texts (`unique`, `take`, `merge`, `words`…) need no `use`, called either way.
 See [[polymorphism]] and samples/types/dispatch.warp.
+
+## Calling and passing functions
+
+- `def f(x) { x * 2 }` defines with a brace body; without `def` (or fun, fn, function) a brace after a call is a block
+  argument: `g(2) { 1 }` calls g.
+- A list word may follow its value: `[3, 1, 2] sorted` is `sorted([3, 1, 2])`.
+- `double all [1, 2]` maps (`[2, 4]`); `all xs are even` and `is any xs even` test every or some element.
+- A glued `(` calls a function value: `(x => x * 2)(5)` is 10, `adder(5)(1)`, `fs[0](3)`; between numbers it stays a
+  product, `(2)(3)` is 6.
+- `function add` and `&add` refer to a function without calling it; in a list or text it shows as its name, `f.name`
+  is its name, `type(sqrt)` its signature. `[1.7, 2.2].map(floor)` passes a builtin.
+- `sum := fold +` folds with an operator; `x | f | g` pipes (`2 | square | sqrt` is 2), while `|` and `&` of two whole
+  numbers combine bits (`5 | 3` is 7).
+- Named arguments may come in any order, `f(b: 1, a: 5)`; a preposition labelling an argument takes a colon,
+  `move 1 from: 2 to: 3`.
+- A declared scalar parameter broadcasts over a list: `f(x: float)` applied to `[1, 2]` gives a list.
+- With a function f, `f - x` is `f(-x)`.
+- `infix operator ⊕ := left + right` declares an operator (see [[operator]]).
+- `random` is a float in [0, 1); `random(a, b)` a whole number from a to b inclusive (see [[random]]).
