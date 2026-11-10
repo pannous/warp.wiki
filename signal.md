@@ -119,3 +119,16 @@ watch(person)
 birthday = 31        // age now 31
 person.age = 32      // age now 32
 ```
+
+## Signals from outside: time and the end of the run
+
+```warp
+on every day at 9:00 { print "good morning" }   // each day at 9 local time
+at 21:30 { print "once" }                      // once, at the next 21:30
+on frame { … }                                 // each frame while the paint window shows
+on exit { print "bye" }                        // once, as the run ends
+```
+
+A handler never runs in the middle of main: `n = 1; on every day at 9:00 { n = 2 }; n` is 1.
+`exit(code)` ends the run with that code, a bare `exit` is `exit(0)`; the run's value is then ø. `on exit {…}` runs
+once as the run ends, after main and its timers, never after a failure.

@@ -21,6 +21,23 @@ x = ./songs/a.wav
 `/` starts a path where no operand stands before it, after a function or after another path: `ls /tmp` lists,
 `cp /a/x /b` copies, while `width /height` with a variable `width` divides.
 
+A path written without quotes is a value of type `path`: a text marked as a path. Every text word takes it, and it
+is a text too:
+
+```warp
+type(./a.txt)        // path
+./a.txt is text      // yes
+"./a.txt" is path    // no: a path in quotes is a plain text
+"./a" as path        // marks any text as a path
+"dir: " + ./docs     // "dir: ./docs"
+```
+
+A path is narrower than a text, so beside `f(t: text)` a function `f(p: path)` takes the paths:
+`kind(p: path) := "path"; kind(t: text) := "text"; [kind(./a), kind("./a")]` is `["path", "text"]`.
+
+`~` is expanded to the home folder where the path is used, not where it is written, so a quoted `"~/notes.txt"` works
+in the file words too, and a built program expands it on the machine it runs on.
+
 ## The shell's words
 
 Each Unix command is a warp word with a warp result, a list or a text you can keep working with:

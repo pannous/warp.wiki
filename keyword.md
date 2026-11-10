@@ -116,6 +116,20 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 | yield | | call the block a function was given (Ruby blocks; generators were dropped) | `def twice; yield 1; yield 2; end; twice { \|x\| print x }` → prints 1 and 2 |
 | once | | run when a condition first becomes true | `x=0; hits=0; once x==5 {hits+=1}; for i in 1..10 { x = i }; hits` → `1` |
 
+#### Tests in a program
+
+```warp
+square(x) := x * x
+test square(3) == 9            // records pass or fail and goes on
+test "squares" {               // a named block: a failing check or any error fails only this block
+  check square(4) == 16
+}
+```
+
+A program that ends in `test` lines ends with the summary as its value, the words of `warp test`: `test 1 == 2` gives
+"1 of 1 failed", all passing "✓ 1 tests passed". A program ending in another value keeps it. Test blocks run only
+under `warp test`. A program that defines `test` itself keeps its word: `test(x) := x + 1; test 2` is 3.
+
 ### Declarations
 
 | word | aliases | meaning | example |

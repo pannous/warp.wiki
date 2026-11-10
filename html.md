@@ -10,6 +10,21 @@ html{ div{ h1{"Fruit"} p{ "Fresh " b{"pears"} " today" } } }
 Run as a file, a program ending in `html{…}` opens it in a window; `warp dev page.warp` serves it with reloads and
 `warp build page.warp` makes an app that shows it. Runnable examples: the playground tour and `samples/web/html*.warp`.
 
+## Inline HTML
+
+HTML written where an expression starts reads as the same markup, with `{expr}` holes; it gets a warning, and
+`warp format` rewrites it as warp markup:
+
+```warp
+use markup
+n = 2
+to_html(<b>n is {n}</b>)     // "<b>n is 2</b>"
+```
+
+It is read only at a `<` glued to a letter, at a line start or after `= ( [ { , : >`, `return`, `then` or `else`, and
+only when the element closes, so `a <b` stays a comparison. Fragments `<>…</>` and `{...spread}` are not read: write
+warp markup for them.
+
 ## Page facts
 
 Keys on `html` go into the page's head:

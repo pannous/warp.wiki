@@ -7,6 +7,19 @@ law square(-x) == square(x)
 
 A `law` states a property once. Its assurance rises without touching the source.
 
+A law can also have a name, with one `for` line per variable; it is the same law as the short form, and the name
+labels its reports:
+
+```warp
+twice(x) := x + x
+law twice_doubles:
+  for x: int
+  twice(x) == 2 * x
+twice(4)   // 8
+```
+
+samples/laws/project_laws.warp is the project's own contract, owned by people: agents check it, never edit it.
+
 | Level | What happens | Where |
 | --- | --- | --- |
 | stated | `law <expr>` is split from the program, bound to the first user function it calls, and free variables get the kinds of the parameters they feed (`x:float` → Float, otherwise Int) | `law::separate_laws` |

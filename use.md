@@ -15,6 +15,16 @@ by their words. After its `use`, a module's qualified words may be called bare: 
 no program uses them, and their words (`width`, `held`) never bring them in, so a program's free `width` opens no
 window. Why, and how to add a module to each folder: [[standard library|standard-library]] "Library folders".
 
+## Compiled in, not linked at run time
+
+A standard module is compiled together with the program, and only the definitions the program reaches come along;
+whatever the finished module never calls is dropped. So types flow across the whole program and a small program
+stays small. There is no shared std module: each program carries its own copy, which costs caching across apps but
+keeps whole-program types and the size budget.
+
+Bound at run time are only what is not known when the program is built: imported `.wasm` modules and components,
+foreign calls, a site's per-route modules, and code compiled while the program runs (`run_block`).
+
 ## your own function of the same name
 
 A function you define with the arguments of a used module's function replaces it in your program, with a warning:

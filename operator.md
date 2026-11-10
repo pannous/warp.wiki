@@ -38,6 +38,9 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
 * mod modulo %
 * equal equals ≟ == ≡ ﹦ 
 * approximately circa ≈ ⋍ : numbers within 1e-9 relative (`tolerance`) or 1e-12 absolute near zero (`sin(π) ≈ 0`), texts ignoring case and accents
+  A bool is ≈ anything of the same truthiness (`yes ≈ 2`, `no ≈ ""`). Lists, `{…}` objects and instances are ≈ when
+  they have the same shape and their entries are ≈ one by one, nested too, objects in any order:
+  `{x:1 y:2} ≈ {y:2.0000000001 x:1}`. Any other two values compare with `==`.
 * similar ~ ~~ : looser, numbers within 1% (`rough_tolerance`), texts also ignoring surrounding whitespace and punctuation: `"Hello!" ~ "hello"`.
   A class's `approximately` or `similar` method, if it defines only one, serves both
 * more bigger >

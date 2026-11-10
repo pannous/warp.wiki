@@ -36,6 +36,26 @@ fib := if it<2 : it else fib(it-1) + fib(it-2)
 fib 10   // 55
 ```
 
+### The rule
+
+A phrase head splits into parameters at its prepositions (`to of from with in into at by for on`). In each part the
+last word names the parameter and the words before it are its type:
+
+```warp
+to plus number a to number b: a+b
+plus(1.5, 2)   // 3.5
+```
+
+- Without a written type, the name is matched as a type: a known type (`int`, `number`, a plural, a declared class)
+  types it; an unknown noun is just an untyped name (`to measure a parcel: parcel+1`).
+- A name of several words is typed by its last word (`to call a phone number: number+1` takes a number), unless the
+  words name a declared class (`class full name {…}`).
+- A lone type word is also `it`: `foo of int = it + it; foo 3` is 6.
+- An article (`a an the`) followed by a type word is an article: `to square a number: …` names the parameter
+  `number`, not `a`. Standing alone it is a name: `to add a to b: a+b`.
+- Two definitions that differ only by unknown nouns are an error that asks for the classes: `to kill a person: 1;
+  to kill a dog: 2` says "kill is defined twice; declare class person and class dog to dispatch on them".
+
 A typical [[class]] [[record]] with [[optional]] fields can be expressed like this
 
 ```

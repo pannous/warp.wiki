@@ -11,6 +11,8 @@ Only a raised error (`raise`, `1/0`, an index out of range) propagates; a bare [
 ### In the ABI
 Today a raised error is a WebAssembly exception: runtime errors throw the tag `warp_error` while a `try` runs, which
 catches it with `try_table`, however deep it happened. The smart-pointer scheme below was the earlier plan.
+Only a thrown error can be caught: a trap of the engine itself (a failed cast, a null, running out of fuel) is no
+exception, so warp's run-time errors are functions that throw.
 
 Exceptions can be represented and handled in the [[ABI]] via [[smart pointer]]s.
 We do not need extensions to the WASM MVP in order for this to work:

@@ -15,6 +15,9 @@ Shapes: `dot`, `rect`, `circle`, `line`, `label(x, y, words, color, size)`; colo
 `with_alpha`. Without `canvas(…)`, `show()` takes a default size. Under `WARP_NO_WINDOW=1` the picture is written as a
 PNG instead of a window.
 
+`label` sets its words in the system's sans-serif font: Helvetica on a Mac, DejaVu Sans or Liberation Sans on Linux.
+`WARP_FONT` names another font file. When no font is found, label fails with an error saying so.
+
 ## Sizes
 
 Sizes are properties; writing one resizes it:
@@ -44,6 +47,22 @@ A shader with a vertex stage of its own (`@vertex fn …`) draws `$instances` qu
 quad's 4 corners are `vertex_index` 0 to 3 (a triangle strip), `instance_index` counts the quads from 0, and each
 quad's colors are blended over the ones drawn before it by their alpha, so particles, sprites or Gaussian splats are
 drawn farthest first (samples/graphics/gaussian_splats.warp).
+
+### Shaders written in warp
+
+`paint(f, width, height)` of a warp function `f(x, y)` giving a color `[r, g, b]` compiles f, and what it calls and
+reads, to a fragment shader, once, when the program runs. The same f runs on the CPU where there is no GPU.
+`shader_of(f)` is the WGSL it compiles to (samples/gpu/warp_compiled_wgsl_shader.warp):
+
+```warp
+f(x, y) := [x / 96, y / 54, 0.5]
+print shader_of(f)    // fn f(x: f32, y: f32) -> vec3f { … }
+```
+
+Inside f a list of 2 to 4 numbers is a vector (`p.x`, `p.xy` its parts), `.+ .- .* ./` work element by element, and
+the `use math` words (`mix`, `smoothstep`, `normalize` …), `if`/`else` and loops with `break` work. The program's
+values f reads are the shader's values. On the GPU every number is an f32. A painted function must give three
+numbers, and it may not call itself.
 
 A mistake in the WGSL is a warp error at its line and column in the program, underlined like any other
 (probes/gpu/shader_error.warp):

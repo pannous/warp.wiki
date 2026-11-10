@@ -71,3 +71,25 @@ Note that `no result` is [[true]] both for missing and erroneous objects, which 
 
 See [[monad]] for abstract extension and [[pipe]] for simple syntax.
 
+## Optional results
+
+A function that can answer ø declares it with `?`. A plain result type that can answer ø gets a warning, and its
+result is read as optional:
+
+```warp
+def half(x: int): int { if x < 0 { return ø }; x / 2 }
+// warning: half can answer ø; declare `: int?`   (the fix adds the ?)
+half(-1)   // ø
+```
+
+A body can answer ø through a bare `return`, a last value that is ø, an `if` without `else`, a loop, a branch of a
+choice that can, or a call of a function that can.
+
+Lists differ: ø reaching a place declared `list` (a result or a parameter) becomes `[]`, while `list?` keeps the ø.
+`[] == ø` stays no.
+
+```warp
+f(xs: list) := xs
+f(ø)        // []
+```
+

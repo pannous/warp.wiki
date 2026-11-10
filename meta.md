@@ -45,6 +45,21 @@ In data, `@` inside a word is just text: `mail: info@pannous.com` stays the word
 Fallback: `p.source` first looks for the field `source`, then for the meta key `@source`. When both exist the field
 wins and the compiler hints `p.@source`; when neither exists it is the error `no field source`.
 
+# Comments as meta
+
+A comment belongs to the statement after it. Under `use comments` a commented binding carries its comment:
+
+```wasp
+use comments
+// the answer
+x = 42
+x.@comment      // "the answer"
+x.meta          // {comment: "the answer"}
+```
+
+It is read at compile time; the value itself carries nothing at run time. Without `use comments`, reading it is an
+error naming the pragma. *Not yet:* comments on fields and on function definitions.
+
 # todo
 
 How to handle tools trying to use the same meta/annotation key?

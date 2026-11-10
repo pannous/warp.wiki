@@ -98,6 +98,21 @@ Sharing a tree between tasks: you don't, you hand it over (pass a copy, return p
 changes sent through a channel); only numbers are truly `shared`:
 [notes/sharing_between_tasks.md](https://github.com/pannous/warp/blob/main/notes/sharing_between_tasks.md).
 
+## Channels
+
+A channel hands values from one task to another:
+
+```warp
+ch = channel()
+go { for i in 1 to 3 { ch.send(i) }; ch.close() }
+total = 0
+for v in ch { total += v }     // 6: receives until the channel is closed and empty
+```
+
+`ch.send(v)` (also `send v to ch`) waits until a receiver took the value, `ch.receive()` waits for one, as Go's
+unbuffered channels do. Sending on a closed channel is an error, and so is waiting when no task is left to send.
+`channel()` lives in one run; `channel "chat"` is the machine-wide channel of that name, with the same words.
+
 How it is built and where it goes next (isolates on real threads, the native port's steps, and green threads in
 WebAssembly: stack switching, JSPI, Asyncify): [notes/threads.md](https://github.com/pannous/warp/blob/main/notes/threads.md).
 

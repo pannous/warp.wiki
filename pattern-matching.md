@@ -236,6 +236,9 @@ field = data(width)
 data(m.pop($(text(field))))                                     // data(m.pop("width"))
 ```
 
+So `x == data($a + 1)` tests the shape of x. To compare with a template instead, put it on the left or in a variable:
+`a = 3; data($a + 1) == data(3 + 1)` is yes.
+
 ## In parameters
 
 A parameter can be a pattern; its names take the parts of the argument:

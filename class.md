@@ -44,3 +44,12 @@ The spaced words name the class wherever it is used, also as a parameter type (`
 - A body definition without parentheses is a getter: `double := v * 2` is read as `box.double`.
 - `init` is the constructor; `class B extends A` inherits A's fields.
 - An object shows as its constructor form, `Point{x: 1, y: 2}`.
+
+## A class as a parameter or variable type
+
+A place typed by a class, a parameter `f(d: Length)` or a variable `d: Length = v`, takes:
+- a value of the class or of a class extending it: `class C extends A {}; f(a: A) := a.x; f(C(4))` is 4;
+- for a class extending none, also an instance or map with all its fields: `f({x: 3})`;
+- what a conversion to the class makes: with `use units`, `f(5)` for `f(d: Length)` is 5m.
+
+Anything else is refused: `f takes a Length, not 5s (a Time)`.

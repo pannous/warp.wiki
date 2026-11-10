@@ -33,6 +33,22 @@ For example a generic function `slice fruit with tool {...}` would live outside 
 
 One big disadvantage of the functional approach, besides discoverability, is lack of encapsulation and private access. This can be alleviated with modules (in case of Julia)
 
+### One lookup for every word
+
+`x.word`, `x.word()`, `word(x)`, `word x` and `word of x` are one call, found by one lookup. The most specific meaning
+wins:
+
+1. a variable or parameter in scope (bare words only): `random = 4; random`
+2. the receiver's own member: a field of its class, an entry of its map, its class's method (own class before a
+   parent): `{first: 1}.first`, `Deck(3).sort()`
+3. the program's own untyped definition, at the arities it takes
+4. a used module's word: `use json; parse t`
+5. the library word of the value's built-in type: `xs.first`, `x.round`
+6. otherwise the error that the word is undefined
+
+A program's definition shadows only its own number of arguments: `first(x) := x * 2; first([5,6,7], 2)` is still the
+library's `[5, 6]`.
+
 
 ### return type polymorphism
 

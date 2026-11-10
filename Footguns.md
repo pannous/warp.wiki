@@ -25,7 +25,7 @@ Every Warp answer below was produced by running the real compiler (`target/debug
 * `tests/probe_footguns.rs` pins the Solved entries as `is!` tests; its `#[ignore = "next"]` tests are the NOT YET entries with a clear intended answer
 
 Only entries whose Warp answer was verified are listed here; everything else is under ## Events, signals and channels
-Verified 2026-10-06 with `warp eval` ([[signal]], notes/signals.md, notes/system_signals.md).
+Verified 2026-10-06 with `warp eval` ([[signal]], notes/signals.md).
 
 ### Event emitted before its listener exists
 **Node**: `emit` in a constructor before the caller's `.on(…)`; **DOM**: `img.onload` set after `img.src` → *the event is missed*  
@@ -156,6 +156,18 @@ Warp: `on change b + c {…}` watches the expression as a `:=` value of its own:
 Warp: `on set` of a `shared` value runs once per write, also for writes a task made between two polls (each shared
 value counts its writes): `shared n = 0; count = 0; on set n { count += 1 }; job = go { for i in 1 to 5 { n += 1 } };
 await job; sleep(50 ms); count` → `5`. `on change` compares values and still sees the latest one.
+
+### Names HTML and LaTeX spell differently
+**HTML vs LaTeX**: `&circ;` is the letter ˆ, `\circ` the ring operator ∘; `&cdot;` is ċ, `\cdot` is ⋅  
+Warp ([[uniscript]]): the LaTeX reading wins, except for Latin letters with a diacritic, which take the HTML one; a
+Unicode name ranks above both:
+`"\:circ \:ocirc \:tilde \:cdot"` → `"∘ ô ~ ⋅"`.
+The table of names is lib/entities.tsv.
+(test/parser/test_entity_table.pairs.warp)
+
+### Tiny surprises
+Harmless, but newcomers notice them: `.0` is an exact number, not a float (`.0 is float` → `no`, `type(.0)` → nat),
+and a character is a text too (`'A' is codepoint` → `yes`, `'A' is text` → `yes`).
 
 # NOT YET.
 
@@ -323,7 +335,7 @@ while `[.1 .2]` stays a two-element list. `2em`, `1e`, `1_` are not numbers.
 ### Proof model matches unbounded integers
 **Lean/Coq/Dafny exports over a mismatched numeric type** can prove statements the runtime violates or reject statements it satisfies.
 Warp exports its unbounded Int as Lean `Int`: `law square(x) >= 0` is both true at runtime for `3037000500` and proved universally.
-Explicit `as i64` values still wrap and are not exported yet. Details in `notes/laws.md`.
+Explicit `as i64` values still wrap and are not exported yet. Details in [[laws]].
 (`test_proof_model_matches_unbounded_int`, `tests/test_law.rs`)
 
 ### Closures capturing loop variables
