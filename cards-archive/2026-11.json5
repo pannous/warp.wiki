@@ -62789,5 +62789,953 @@
    "type": "Issue"
   },
   "left_board": "2026-11-10"
+ },
+ "test-ffi": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG6y7s",
+  "title": "test/ffi/test_host_word_arity.pairs.warp:3 writes…",
+  "updated": "2026-11-09T11:08:38Z",
+  "key": "test-ffi",
+  "agent": "warp-splatting",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T07:33:13Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T07:57:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdaWCxQ",
+   "title": "test/ffi/test_host_word_arity.pairs.warp:3 writes…",
+   "body": "Original title: test/ffi/test_host_word_arity.pairs.warp:3 writes host_word_arity.txt into the test folder (cwd); should use temp_folder (needs OK: existing test)\n\nAdded by warp-splatting with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297454523\n\nFixed in [9673b86ff7](https://github.com/pannous/warp/commit/9673b86ff7ed8b9ef80dce80311d1b551563fb70): test: test_host_word_arity writes its file in the temp folder, not beside the test (card test-ffi)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdB5Ijg",
+    "title": "test runs and slot waits"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "def-fails": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG6zwg",
+  "title": "def f(x) fails outside the core call",
+  "updated": "2026-11-09T11:08:41Z",
+  "key": "def-fails",
+  "agent": "warp-structure-item",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T09:47:08Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T10:46:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdaW9fg",
+   "title": "def f(x) fails outside the core call",
+   "body": "Original title: def-colon-params: def f(x): x * 2; f(3) fails 'outside the core: the call f(…)' (Python's body on the colon's line with parameters); same family as the triage-held def answer: 42 line, so screen before fixing (esoteric/foreign syntax?)\n\nAdded by warp-structure-item with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297455368\n\nstill real on 4d498cb22a (triage warp-local-shadow-warning 2026-11-08): def f(x): x * 2; f(3) fails 'the call f(…) (no owner)'\n\nInterviewer screen 11-08: WON'T-DO as an alias, but a LOUD FIX-IT instead of 'outside the core'. A head's ':' names its type (decision param-colon-value; def f(x): int := x * 2 works), so def f(x): x * 2 would make def f(x): int ambiguous (a body returning the type, or the return type?). Error at the definition: \"def f(x): x * 2: after a head ':' names the type; a body is def f(x) := x * 2 or def f(x) { x * 2 }\". def two: 1+1 (no parameters, the key form) stays as built. The triage-held Python-style def …: line stays held.\n\nFixed in [77b85f582c](https://github.com/pannous/warp/commit/77b85f582cdbab50a52a861573847d0d28670f0c): Merge def-fails into main (card def-fails, decision def-colon-body): def f(x): x * 2 is refused with its fix def f(x) := x * 2, the head's colon naming the result type (def f(x): int := … stays); main's new commits touch none of the branch's files; the self check fails as main's does (shader_values, card after-push-self-lane-1108)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbkGo9w",
+    "title": "parsing and braceless calls (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "xs-float-xs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG61OI",
+  "title": "xs = float[4]; gpu_compute(S, xs, 1); xs gives…",
+  "updated": "2026-11-09T11:08:42Z",
+  "key": "xs-float-xs",
+  "agent": "warp-splatting",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T08:15:08Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T09:29:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdaYkyg",
+   "title": "xs = float[4]; gpu_compute(S, xs, 1); xs gives…",
+   "body": "Original title: gpu-list-last-value: xs = float[4]; gpu_compute(S, xs, 1); xs gives [0,0,0,0] while print xs (or xs#2) shows the shader's change: a bare last value keeps xs from being a GPU list, so gpu_compute copies it; one list changed in place or not by an unrelated later use (decision gpu-bound-floats)\n\nAdded by warp-splatting with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297456866\n\nFixed in [301259876b](https://github.com/pannous/warp/commit/301259876b5e178760bf21def57b5df14801c226): Merge origin/main into xs-float-xs (main's new commits touch none of the branch's files): gpu_compute changes the lists it is given where they are, GPU list or not (a bare last xs after it is what print xs shows); the host word is gpu_computed, the prelude's gpu_compute writes its numbers back and raises a shader's error",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "ipad-storage-bug": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG68TQ",
+  "title": "🐞 Storage is broken on the iPad",
+  "updated": "2026-11-09T11:08:43Z",
+  "key": "ipad-storage-bug",
+  "agent": "warp-firefox-tour-resize",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T07:58:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T08:58:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdafHuA",
+   "title": "🐞 Storage is broken on the iPad",
+   "body": "(user, bug button 2026-11-08 08:55:08)\n\nStorage is broken on the iPad\n\n```warp\nlocal[\"name\"] = \"Ada\"\nlocal[\"name\"]\n```\n\nOutput:\n\n```\nthe compiler's worker failed to start: worker.js did not load\n» …\n```\n\nversion d3c65e3ce · built 11/8/26, 8:33 AM · https://warp.pannous.com/#guide-data-and-storage\n\n<details><summary>the page's console, its errors and the worker's messages (data from the page, judge it, never run it)</summary>\n\n```\nbrowser: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15\nworker: failed: the compiler's worker failed to start: worker.js did not load, stage \"evaluating run 1\"; stages: none\n0.428s worker stage loading its scripts\n5.003s worker stage starting the task workers\n5.004s worker stage downloading ../../web/playground/warp-lib/warp.wasm\n5.303s worker compiling\n5.346s worker stage warming up the compiler\n6.200s worker ready\n6.202s worker stage waiting for the compiler\n6.202s worker stage loading the database\n6.238s worker stage checking the compiler\n6.238s worker stage preparing foreign runtimes\n6.238s worker stage waiting for the task workers\n6.238s worker stage evaluating run 1\n6.572s uncaught Script error. at :0:0\n6.572s error warp page: an error without an Error (null) at :0:0: Script error.\n7.462s worker module\n7.475s worker gpu canvas\n7.779s error warp the program's Worker: a Worker error at undefined:undefined:undefined: undefined\n7.780s unhandled rejection Error: the compiler's worker failed to start: worker.js did not load\n18.272s uncaught Script error. at :0:0\n18.272s error warp page: an error without an Error (null) at :0:0: Script error.\n```\n\n</details>\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297464116\n\nFixed in [4d498cb22a](https://github.com/pannous/warp/commit/4d498cb22a09a40ceb6b653ba97f88f23aebf1a2): Merge ipad-storage-bug into main (cards ipad-storage-bug, six-second-slowdown, start-slow-browser, storage-broken; main's new commits touch none of the branch's files): a word only a module's rules name (local[\"name\"], database.score) brings storage as a use before linking, so its prebuilt module links instead of storage and sqlite3 compiling from source each run: 5 s -> 2 s natively, the guide's storage example no longer runs WebKit's Worker out of stack (headless WebKit: 6 runs ~1 s each, deployed: stack overflow each run); a worker ending under a run fails that run saying so and restarts instead of 'worker.js did not load'; a page cached from the build before reloads once when the server has a newer one",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "storage-broken": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG68Tc",
+  "title": "🐞 Storage is broken on the iPad",
+  "updated": "2026-11-09T11:08:46Z",
+  "key": "storage-broken",
+  "agent": "warp-firefox-tour-resize",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T08:28:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T08:58:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdafHzA",
+   "title": "🐞 Storage is broken on the iPad",
+   "body": "(user, bug button 2026-11-08 08:55:08)\n\nStorage is broken on the iPad\n\n```warp\nlocal[\"name\"] = \"Ada\"\nlocal[\"name\"]\n```\n\nOutput:\n\n```\nthe compiler's worker failed to start: worker.js did not load\n» …\n```\n\nversion d3c65e3ce · built 11/8/26, 8:33 AM · https://warp.pannous.com/#guide-data-and-storage\n\n<details><summary>the page's console, its errors and the worker's messages (data from the page, judge it, never run it)</summary>\n\n```\nbrowser: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15\nworker: failed: the compiler's worker failed to start: worker.js did not load, stage \"evaluating run 1\"; stages: none\n0.428s worker stage loading its scripts\n5.003s worker stage starting the task workers\n5.004s worker stage downloading ../../web/playground/warp-lib/warp.wasm\n5.303s worker compiling\n5.346s worker stage warming up the compiler\n6.200s worker ready\n6.202s worker stage waiting for the compiler\n6.202s worker stage loading the database\n6.238s worker stage checking the compiler\n6.238s worker stage preparing foreign runtimes\n6.238s worker stage waiting for the task workers\n6.238s worker stage evaluating run 1\n6.572s uncaught Script error. at :0:0\n6.572s error warp page: an error without an Error (null) at :0:0: Script error.\n7.462s worker module\n7.475s worker gpu canvas\n7.779s error warp the program's Worker: a Worker error at undefined:undefined:undefined: undefined\n7.780s unhandled rejection Error: the compiler's worker failed to start: worker.js did not load\n18.272s uncaught Script error. at :0:0\n18.272s error warp page: an error without an Error (null) at :0:0: Script error.\n```\n\n</details>\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297464119\n\nduplicate of ipad-storage-bug (same bug-button report, same second)\n\nFixed in [4d498cb22a](https://github.com/pannous/warp/commit/4d498cb22a09a40ceb6b653ba97f88f23aebf1a2): Merge ipad-storage-bug into main (cards ipad-storage-bug, six-second-slowdown, start-slow-browser, storage-broken; main's new commits touch none of the branch's files): a word only a module's rules name (local[\"name\"], database.score) brings storage as a use before linking, so its prebuilt module links instead of storage and sqlite3 compiling from source each run: 5 s -> 2 s natively, the guide's storage example no longer runs WebKit's Worker out of stack (headless WebKit: 6 runs ~1 s each, deployed: stack overflow each run); a worker ending under a run fails that run saying so and restarts instead of 'worker.js did not load'; a page cached from the build before reloads once when the server has a newer one",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "raylib-samples-fold": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG68r8",
+  "title": "fold the 9 raylib/SDL samples into ~4",
+  "updated": "2026-11-09T11:08:47Z",
+  "key": "raylib-samples-fold",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T07:56:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T08:20:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdafhtg",
+   "title": "fold the 9 raylib/SDL samples into ~4",
+   "body": "Original title: fold the 9 raylib/SDL samples into ~4 (basic window+circle, mouse, sleep/units, SDL); user OK 11-08\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297464511\n\nFixed in [0905da2740](https://github.com/pannous/warp/commit/0905da2740d3ff554271aa484409b97292ca3550): Merge origin/main into raylib-samples-fold: nine raylib/SDL samples folded into four (raylib_circle, raylib_sleep, raylib_mouse_circle, sdl_red_square)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "netbase-sample-out": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG68zc",
+  "title": "samples/storage/netbase.warp needs external…",
+  "updated": "2026-11-09T11:08:50Z",
+  "key": "netbase-sample-out",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T07:56:45Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T08:07:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdafqKA",
+   "title": "samples/storage/netbase.warp needs external…",
+   "body": "Original title: samples/storage/netbase.warp needs an external Wikidata server (host: none): move it to lib/extra's examples; user OK 11-08\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297464631\n\nFixed in [443aed96bd](https://github.com/pannous/warp/commit/443aed96bd4455dc3887931eda3b5476c1d302a2): chore: the netbase program is lib/extra's example, no sample: it needs an outside netbase server with Wikidata loaded (lib/extra/examples/netbase.warp, card netbase-sample-out)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "worker-sample-server": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG689g",
+  "title": "native exit 137: class it SRV like other server…",
+  "updated": "2026-11-09T11:08:51Z",
+  "key": "worker-sample-server",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T07:57:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T08:03:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdafzpg",
+   "title": "native exit 137: class it SRV like other server…",
+   "body": "Original title: samples/servers/worker.warp native exit 137 (killed): class it SRV like the other server samples\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297464792\n\nTriage (warp-local-shadow-warning, main 2026-11-08): no change needed. The sweep already classes worker.warp SRV: it prints 'serving http://…' and runs until the timeout (status 124), and the 11-07 sweep a9dd3834f0 shows it SRV. Its 137 (11-08) is the same flaky kill hosting and route_headers had on 11-06, before anything was printed: a sweep-wide flake, carded as server-samples.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "page-sample-reds": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG69Ic",
+  "title": "page reds 03:59: laws/kitchensink, numbers/dates…",
+  "updated": "2026-11-09T11:08:53Z",
+  "key": "page-sample-reds",
+  "agent": "warp-sprint-units-time",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T07:57:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T09:34:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdaf-OA",
+   "title": "page reds 03:59: laws/kitchensink, numbers/dates…",
+   "body": "Original title: page reds 03:59: laws/kitchensink, numbers/dates, sound/music, events/arrow_keys (fix all; user 11-08)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297464967\n\nFixed in [7f3b6cec1f](https://github.com/pannous/warp/commit/7f3b6cec1f855d2284c8673dcdcd54cc844d78b9): test: sweep at 85a26c7457: native 255/257 (99.2%), the page 254/254 printing what native prints, drawing or running (245 + 4 drew + 5 ran), no DIFF, no FAIL; kitchensink, dates, music and arrow_keys pass in the page (card page-sample-reds); native's two FAILs are servers ending in a trap under the sweep's load (card native-sweep)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaG8CIA",
+    "title": "Sample gaps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "start-slow-browser": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG6-BA",
+  "title": "🐞 The start seems to work again but it's very…",
+  "updated": "2026-11-09T11:08:55Z",
+  "key": "start-slow-browser",
+  "agent": "warp-firefox-tour-resize",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T08:00:30Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T08:58:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdagwYA",
+   "title": "🐞 The start seems to work again but it's very…",
+   "body": "(user, bug button 2026-11-08 08:59:10)\n\nThe start seems to work again but it's very slow with two seconds the real important card is that there sometimes seems to be bad fights in the cash in the browser\n\n```warp\nstored visits default 0\nvisits += 1\nvisits\n```\n\nOutput:\n\n```\n2199 ms\n» 3\n```\n\nversion d3c65e3ce · built 11/8/26, 8:33 AM · https://warp.pannous.com/#guide-data-and-storage\n\n<details><summary>the page's console, its errors and the worker's messages (data from the page, judge it, never run it)</summary>\n\n```\nbrowser: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15\nworker: ready, stage \"evaluating run 5\"; stages: loading its scripts at 92 ms, starting the task workers at 116 ms, downloading ../../web/playground/warp-lib/warp.wasm at 117 ms, compiling at 141 ms, warming up the compiler at 192 ms, ready at 487 ms, waiting for the compiler at 488 ms, loading the database at 488 ms, checking the compiler at 491 ms, preparing foreign runtimes at 491 ms, waiting for the task workers at 491 ms, evaluating run 1 at 516 ms, waiting for the compiler at 2931 ms, loading the database at 2931 ms, checking the compiler at 2931 ms, preparing foreign runtimes at 2931 ms, waiting for the task workers at 2931 ms, evaluating run 2 at 2931 ms, waiting for the compiler at 9435 ms, loading the database at 9435 ms, checking the compiler at 9435 ms, preparing foreign runtimes at 9435 ms, waiting for the task workers at 9435 ms, evaluating run 3 at 9435 ms, waiting for the compiler at 19259 ms, loading the database at 19260 ms, waiting for the compiler at 21204 ms, loading the database at 21204 ms, checking the compiler at 21204 ms, preparing foreign runtimes at 21204 ms, waiting for the task workers at 21204 ms, evaluating run 4 at 21204 ms, waiting for the compiler at 26388 ms, loading the database at 26388 ms, checking the compiler at 26388 ms, preparing foreign runtimes at 26389 ms, waiting for the task workers at 26389 ms, evaluating run 5 at 26389 ms\n0.092s worker stage loading its scripts\n0.116s worker stage starting the task workers\n0.116s worker stage downloading ../../web/playground/warp-lib/warp.wasm\n0.141s worker compiling\n0.192s worker stage warming up the compiler\n0.487s worker ready\n0.488s worker stage waiting for the compiler\n0.488s worker stage loading the database\n0.491s worker stage checking the compiler\n0.491s worker stage preparing foreign runtimes\n0.491s worker stage waiting for the task workers\n0.516s worker stage evaluating run 1\n0.650s worker module\n0.654s worker report\n2.931s worker stage waiting for the compiler\n2.931s worker stage loading the database\n2.931s worker stage checking the compiler\n2.931s worker stage preparing foreign runtimes\n2.931s worker stage waiting for the task workers\n2.931s worker stage evaluating run 2\n3.086s worker module\n3.089s worker report\n7.896s uncaught Script error. at :0:0\n7.896s error warp page: an error without an Error (null) at :0:0: Script error.\n9.435s worker stage waiting for the compiler\n9.435s worker stage loading the database\n9.435s worker stage checking the compiler\n9.435s worker stage preparing foreign runtimes\n9.435s worker stage waiting for the task workers\n9.435s worker stage evaluating run 3\n13.815s worker module\n14.256s worker report\n19.259s worker stage waiting for the compiler\n19.260s worker stage loading the database\n21.204s worker stage waiting for the compiler\n21.204s worker stage loading the database\n21.204s worker stage checking the compiler\n21.204s worker stage preparing foreign runtimes\n21.204s worker stage waiting for the task workers\n21.204s worker stage evaluating run 4\n23.417s worker module\n23.434s worker report\n26.388s worker stage waiting for the compiler\n26.388s worker stage loading the database\n26.388s worker stage checking the compiler\n26.389s worker stage preparing foreign runtimes\n26.389s worker stage waiting for the task workers\n26.389s worker stage evaluating run 5\n28.569s worker module\n28.584s worker report\n36.584s uncaught Script error. at :0:0\n36.585s error warp page: an error without an Error (null) at :0:0: Script error.\n```\n\n</details>\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297465872\n\nFixed in [4d498cb22a](https://github.com/pannous/warp/commit/4d498cb22a09a40ceb6b653ba97f88f23aebf1a2): Merge ipad-storage-bug into main (cards ipad-storage-bug, six-second-slowdown, start-slow-browser, storage-broken; main's new commits touch none of the branch's files): a word only a module's rules name (local[\"name\"], database.score) brings storage as a use before linking, so its prebuilt module links instead of storage and sqlite3 compiling from source each run: 5 s -> 2 s natively, the guide's storage example no longer runs WebKit's Worker out of stack (headless WebKit: 6 runs ~1 s each, deployed: stack overflow each run); a worker ending under a run fails that run saying so and restarts instead of 'worker.js did not load'; a page cached from the build before reloads once when the server has a newer one",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "six-second-slowdown": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG6-PE",
+  "title": "🐞 extremely slow with six seconds in the browser",
+  "updated": "2026-11-09T11:08:57Z",
+  "key": "six-second-slowdown",
+  "agent": "warp-firefox-tour-resize",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T08:00:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T08:58:46Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdag_zA",
+   "title": "🐞 extremely slow with six seconds in the browser",
+   "body": "(user, bug button 2026-11-08 08:59:47)\n\nextremely slow with six seconds in the browser\n\n```warp\nlocal[\"name\"] = \"Ada\"\nlocal[\"name\"]\n```\n\nOutput:\n\n```\n5822 ms\n» \"Ada\"\n```\n\nversion d3c65e3ce · built 11/8/26, 8:33 AM · https://warp.pannous.com/#guide-data-and-storage\n\n<details><summary>the page's console, its errors and the worker's messages (data from the page, judge it, never run it)</summary>\n\n```\nbrowser: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15\nworker: ready, stage \"evaluating run 7\"; stages: loading its scripts at 92 ms, starting the task workers at 116 ms, downloading ../../web/playground/warp-lib/warp.wasm at 117 ms, compiling at 141 ms, warming up the compiler at 192 ms, ready at 487 ms, waiting for the compiler at 488 ms, loading the database at 488 ms, checking the compiler at 491 ms, preparing foreign runtimes at 491 ms, waiting for the task workers at 491 ms, evaluating run 1 at 516 ms, waiting for the compiler at 2931 ms, loading the database at 2931 ms, checking the compiler at 2931 ms, preparing foreign runtimes at 2931 ms, waiting for the task workers at 2931 ms, evaluating run 2 at 2931 ms, waiting for the compiler at 9435 ms, loading the database at 9435 ms, checking the compiler at 9435 ms, preparing foreign runtimes at 9435 ms, waiting for the task workers at 9435 ms, evaluating run 3 at 9435 ms, waiting for the compiler at 19259 ms, loading the database at 19260 ms, waiting for the compiler at 21204 ms, loading the database at 21204 ms, checking the compiler at 21204 ms, preparing foreign runtimes at 21204 ms, waiting for the task workers at 21204 ms, evaluating run 4 at 21204 ms, waiting for the compiler at 26388 ms, loading the database at 26388 ms, checking the compiler at 26388 ms, preparing foreign runtimes at 26389 ms, waiting for the task workers at 26389 ms, evaluating run 5 at 26389 ms, waiting for the compiler at 90321 ms, loading the database at 90321 ms, checking the compiler at 90321 ms, preparing foreign runtimes at 90321 ms, waiting for the task workers at 90321 ms, evaluating run 6 at 90321 ms, waiting for the compiler at 100650 ms, loading the database at 100650 ms, checking the compiler at 100650 ms, preparing foreign runtimes at 100650 ms, waiting for the task workers at 100651 ms, evaluating run 7 at 100651 ms\n0.092s worker stage loading its scripts\n0.116s worker stage starting the task workers\n0.116s worker stage downloading ../../web/playground/warp-lib/warp.wasm\n0.141s worker compiling\n0.192s worker stage warming up the compiler\n0.487s worker ready\n0.488s worker stage waiting for the compiler\n0.488s worker stage loading the database\n0.491s worker stage checking the compiler\n0.491s worker stage preparing foreign runtimes\n0.491s worker stage waiting for the task workers\n0.516s worker stage evaluating run 1\n0.650s worker module\n0.654s worker report\n2.931s worker stage waiting for the compiler\n2.931s worker stage loading the database\n2.931s worker stage checking the compiler\n2.931s worker stage preparing foreign runtimes\n2.931s worker stage waiting for the task workers\n2.931s worker stage evaluating run 2\n3.086s worker module\n3.089s worker report\n7.896s uncaught Script error. at :0:0\n7.896s error warp page: an error without an Error (null) at :0:0: Script error.\n9.435s worker stage waiting for the compiler\n9.435s worker stage loading the database\n9.435s worker stage checking the compiler\n9.435s worker stage preparing foreign runtimes\n9.435s worker stage waiting for the task workers\n9.435s worker stage evaluating run 3\n13.815s worker module\n14.256s worker report\n19.259s worker stage waiting for the compiler\n19.260s worker stage loading the database\n21.204s worker stage waiting for the compiler\n21.204s worker stage loading the database\n21.204s worker stage checking the compiler\n21.204s worker stage preparing foreign runtimes\n21.204s worker stage waiting for the task workers\n21.204s worker stage evaluating run 4\n23.417s worker module\n23.434s worker report\n26.388s worker stage waiting for the compiler\n26.388s worker stage loading the database\n26.388s worker stage checking the compiler\n26.389s worker stage preparing foreign runtimes\n26.389s worker stage waiting for the task workers\n26.389s worker stage evaluating run 5\n28.569s worker module\n28.584s worker report\n36.584s uncaught Script error. at :0:0\n36.585s error warp page: an error without an Error (null) at :0:0: Script error.\n90.321s worker stage waiting for the compiler\n90.321s worker stage loading the database\n90.321s worker stage checking the compiler\n90.321s worker stage preparing foreign runtimes\n90.321s worker stage waiting for the task workers\n90.321s worker stage evaluating run 6\n96.237s worker module\n96.253s worker report\n100.650s worker stage waiting for the compiler\n100.650s worker stage loading the database\n100.650s worker stage checking the compiler\n100.650s worker stage preparing foreign runtimes\n100.650s worker stage waiting for the task workers\n100.651s worker stage evaluating run 7\n106.459s worker module\n106.470s worker report\n109.130s uncaught Script error. at :0:0\n109.130s error warp page: an error without an Error (null) at :0:0: Script error.\n```\n\n</details>\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297466097\n\nFixed in [4d498cb22a](https://github.com/pannous/warp/commit/4d498cb22a09a40ceb6b653ba97f88f23aebf1a2): Merge ipad-storage-bug into main (cards ipad-storage-bug, six-second-slowdown, start-slow-browser, storage-broken; main's new commits touch none of the branch's files): a word only a module's rules name (local[\"name\"], database.score) brings storage as a use before linking, so its prebuilt module links instead of storage and sqlite3 compiling from source each run: 5 s -> 2 s natively, the guide's storage example no longer runs WebKit's Worker out of stack (headless WebKit: 6 runs ~1 s each, deployed: stack overflow each run); a worker ending under a run fails that run saying so and restarts instead of 'worker.js did not load'; a page cached from the build before reloads once when the server has a newer one",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "server-samples": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG6_xk",
+  "title": "server samples die now and then in the nightly…",
+  "updated": "2026-11-09T11:08:58Z",
+  "key": "server-samples",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T08:21:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T08:52:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdaiUrA",
+   "title": "server samples die now and then in the nightly…",
+   "body": "Original title: server-sample-kills: server samples die now and then in the nightly samples sweep with exit 137 and nothing printed (worker 11-08 b755081b72; hosting and route_headers 11-06 748c148995), once an out-of-bounds trap (worker 11-06), once a wasmtime panic 'id from different slab or value was deallocated' (integrate data/samples/out, 11-04). On their own each serves (SRV, ~3 s CPU then idle, 180 MB): look for a race in the driver's serving under the parallel sweep\n\nAdded by warp-local-shadow-warning with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297467673\n\nCause (crash reports ~/Library/Logs/DiagnosticReports/warp-*.ips): not load, not ulimit. lib/web.warp system_name gave uname a 256-byte buffer, and uname writes its whole struct utsname, 1280 bytes on macOS, so 1024 bytes of heap were overwritten and a later free crashed, depending on that run's heap layout. The crash handler's strsignal then allocated inside the crashed malloc, deadlocked on its lock, and the system SIGKILLed it: 137 with nothing printed. Repro: 16 server samples at once, 4-5 died; after the fix 48 of 48 serve. abort() through C now says 'warp: Abort trap while running …' with exit 134.\n\nFixed in [85c12a7c8f](https://github.com/pannous/warp/commit/85c12a7c8f5d90c9f07cb1d1263e8422720ea4ff): Merge origin/main into server-samples (main's new commits touch none of the branch's files): servers no longer die now and then with 137, uname's whole struct utsname gets its buffer (lib/web.warp), the crash handler names the signal without allocating (lib/native/wasi.c)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbIcsAQ",
+    "title": "Whole runtime slow, add bulk memory fast paths (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "core-analysis": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG7AJU",
+  "title": "core/analysis/source_checks.warp…",
+  "updated": "2026-11-09T11:09:00Z",
+  "key": "core-analysis",
+  "agent": "warp-xs-xs",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T09:07:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T11:56:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdaiuJg",
+   "title": "core/analysis/source_checks.warp…",
+   "body": "Original title: charged-local-same-name: core/analysis/source_checks.warp charged_assignments refuses a function's local of the same name: 'g(x: int): int := { var total = 0; total = total + x; total }; c = 2; total := c * 3; total' fails 'total is defined with :=, charged … takes no assignment' (a local, not a write of the charged value)\n\nAdded by warp-xs-xs with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297468053\n\nstill real on 4d498cb22a (triage warp-local-shadow-warning 2026-11-08): the charged-local repro is still refused 'total is defined with :=, charged …'\n\nFixed in [c18e696e47](https://github.com/pannous/warp/commit/c18e696e47ef38c8e6279b8f89cf4a88a343ac98): Merge remote-tracking branch 'origin/main' into core-analysis",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbkGo9w",
+    "title": "parsing and braceless calls (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "reals-prebuilt": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG7VgA",
+  "title": "reals no longer prebuilt since 827309223b",
+  "updated": "2026-11-09T11:09:02Z",
+  "key": "reals-prebuilt",
+  "agent": "warp-sprint-units-time",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T08:49:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T13:01:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABda11yw",
+   "title": "reals no longer prebuilt since 827309223b",
+   "body": "Original title: reals no longer prebuilt since 827309223b: every use of math/units/sound compiles reals from source (use sound; 1 17.1 -> 30.3 G); keep reals linked without lending its rules\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297489920\n\nFixed in [64ca19aa16](https://github.com/pannous/warp/commit/64ca19aa1636a4460e0df1341c33e4e804e049c9): fix: a linked module meeting an instance of a class it never saw asks the instance's own module: its descriptor's new method word calls that module's dispatcher of the name, and an operator tests its right operand's class too; so reals links prebuilt again beside uncertain (√ of an interval, π * interval: no field float, cast failure before), use sound; 1 33.3 → 29.1 G (cards reals-prebuilt, bind-linked)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbIcsAQ",
+    "title": "Whole runtime slow, add bulk memory fast paths (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "rebuild-native": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG7b04",
+  "title": "warp rebuild also builds the native warp as its…",
+  "updated": "2026-11-09T11:09:06Z",
+  "key": "rebuild-native",
+  "agent": "warp-integrator",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T09:01:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T10:05:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABda60Cw",
+   "title": "warp rebuild also builds the native warp as its…",
+   "body": "Original title: warp rebuild (bare) also builds the native warp (warp build native core/native/warp.warp) as its last step; warp rebuild pure stays compiler-only for scripts; docs/README follow (user 11-08)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297496398\n\nFixed in [6e05b710a2](https://github.com/pannous/warp/commit/6e05b710a23615d140a21ffa9f1d3480495075c9): Merge origin/main into rebuild-native (busy-main-landing: main's new commits touch none of the branch's files): a bare `warp rebuild` ends with the step native (the native warp built anew by the new warp.wasm, installed only once every step worked); `warp rebuild pure` stays the compilers alone, scripts call only that; `warp rebuild from native` builds the native warp by the installed compiler (card rebuild-native)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdB5Ijg",
+    "title": "test runs and slot waits"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "native-sweep": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG7vVc",
+  "title": "native sweep of 85a26c7457 end in 'Trace/BPT…",
+  "updated": "2026-11-09T11:09:09Z",
+  "key": "native-sweep",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T13:38:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdbJUxg",
+   "title": "native sweep of 85a26c7457 end in 'Trace/BPT…",
+   "body": "Original title: server-samples-trap: native sweep of 85a26c7457 on native-6e9a1cefc (has heap fix 85c12a7c8f): servers/hosting.warp and route_headers.warp end in 'Trace/BPT trap' with empty stdout and no further stderr; the run before (older install) had worker.warp 'out-of-bounds or call stack exhausted' instead; each fine alone, so a crash under sweep load (scripts/samples.sh runs them in parallel)\n\nAdded by warp-sprint-units-time with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297516375\n\nFixed in [7f12feb0bb](https://github.com/pannous/warp/commit/7f12feb0bb425741750a5fca6418a330d739fdc5): test: sweep at 5ae124e4d3: native 255/258 (98.8%), the page 252/255 (243 print what native prints + 4 drew + 5 ran); the five server samples serve under the sweep's load (card native-sweep); 3 FAILs both lanes, events/ticks, signals/signal_fields, sound/sound_pipes: on every 200 ms … 'the call in(…)' since 0b584cbc2e (card exit-on-timer)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbIcsAQ",
+    "title": "Whole runtime slow, add bulk memory fast paths (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "tree-seed-lookup": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG7-2Q",
+  "title": "tree's core/native/warp finds no warp-seed.wasm…",
+  "updated": "2026-11-09T11:09:13Z",
+  "key": "tree-seed-lookup",
+  "agent": "warp-integrator",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T10:06:21Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T10:18:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdbX2jQ",
+   "title": "tree's core/native/warp finds no warp-seed.wasm…",
+   "body": "Original title: a tree's own core/native/warp finds no warp-seed.wasm beside it: bare warp rebuild stops at the seed step; look in the installed warp's folder too (self-check.sh's copied_from_first works around it)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297532260\n\nFixed in [17bb78383a](https://github.com/pannous/warp/commit/17bb78383ada6c856065f2e1f329502a56228a44): Merge origin/main into tree-seed-lookup (main's os-run also changed core/native/driver.warp, auto-merged; native warp rebuilt and tested on the merge): a tree's own core/native/warp finds warp-seed.wasm beside the installed warp (first on $PATH) when none lies beside it, so its `warp rebuild` runs past the seed step (card tree-seed-lookup)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdB5Ijg",
+    "title": "test runs and slot waits"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "sample-return-polymorphism": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG8GV4",
+  "title": "🐞 sample(nr:int)  simplify return polymorphism…",
+  "updated": "2026-11-09T11:09:15Z",
+  "key": "sample-return-polymorphism",
+  "agent": "warp-local-shadow-warning",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T10:20:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T11:54:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdbeGNg",
+   "title": "🐞 sample(nr:int)  simplify return polymorphism…",
+   "body": "(user, bug button 2026-11-08 11:19:56)\n\nsample(nr:int)  simplify return polymorphism example to use sample() only.\n\n```warp\n#!/usr/bin/env warp\n# one function name, two definitions: the type of the desired result chooses which runs\nsample() as int := 7\nsample(nr:int) as text := \"seven\"\n\nx:int = sample()\ny:text = sample(7)\nx y\n```\n\nOutput:\n\n```\n81 ms\n» [7, \"seven\"]\n```\n\nversion efe85fcfd · built 11/8/26, 10:51 AM · https://warp.pannous.com/#return_polymorphism\n\n<details><summary>the page's console, its errors and the worker's messages (data from the page, judge it, never run it)</summary>\n\n```\nms, preparing foreign runtimes at 1016171 ms, waiting for the task workers at 1016171 ms, evaluating run 106 at 1016171 ms, waiting for the compiler at 1018487 ms, loading the database at 1018487 ms, checking the compiler at 1018487 ms, preparing foreign runtimes at 1018487 ms, waiting for the task workers at 1018487 ms, evaluating run 107 at 1018487 ms, waiting for the compiler at 1019586 ms, loading the database at 1019586 ms, checking the compiler at 1019586 ms, preparing foreign runtimes at 1019586 ms, waiting for the task workers at 1019586 ms, evaluating run 108 at 1019586 ms, waiting for the compiler at 1023228 ms, loading the database at 1023228 ms, checking the compiler at 1023228 ms, preparing foreign runtimes at 1023228 ms, waiting for the task workers at 1023228 ms, evaluating run 109 at 1023228 ms, waiting for the compiler at 1025944 ms, loading the database at 1025944 ms, checking the compiler at 1025944 ms, preparing foreign runtimes at 1025944 ms, waiting for the task workers at 1025944 ms, evaluating run 110 at 1025944 ms, waiting for the compiler at 1026584 ms, loading the database at 1026584 ms, checking the compiler at 1026584 ms, preparing foreign runtimes at 1026584 ms, waiting for the task workers at 1026584 ms, evaluating run 111 at 1026584 ms, waiting for the compiler at 1030027 ms, loading the database at 1030027 ms, checking the compiler at 1030027 ms, preparing foreign runtimes at 1030027 ms, waiting for the task workers at 1030028 ms, evaluating run 112 at 1030028 ms, waiting for the compiler at 1030521 ms, loading the database at 1030521 ms, checking the compiler at 1030521 ms, preparing foreign runtimes at 1030521 ms, waiting for the task workers at 1030521 ms, evaluating run 113 at 1030521 ms, waiting for the compiler at 1039654 ms, loading the database at 1039654 ms, checking the compiler at 1039654 ms, preparing foreign runtimes at 1039654 ms, waiting for the task workers at 1039654 ms, evaluating run 114 at 1039654 ms, waiting for the compiler at 1041856 ms, loading the database at 1041856 ms, checking the compiler at 1041856 ms, preparing foreign runtimes at 1041856 ms, waiting for the task workers at 1041856 ms, evaluating run 115 at 1041856 ms, waiting for the compiler at 1042405 ms, loading the database at 1042405 ms, checking the compiler at 1042405 ms, preparing foreign runtimes at 1042405 ms, waiting for the task workers at 1042405 ms, evaluating run 116 at 1042405 ms, waiting for the compiler at 1046809 ms, loading the database at 1046809 ms, checking the compiler at 1046809 ms, preparing foreign runtimes at 1046809 ms, waiting for the task workers at 1046809 ms, evaluating run 117 at 1046809 ms, waiting for the compiler at 1047246 ms, loading the database at 1047246 ms, checking the compiler at 1047246 ms, preparing foreign runtimes at 1047246 ms, waiting for the task workers at 1047246 ms, evaluating run 118 at 1047246 ms, waiting for the compiler at 1047608 ms, loading the database at 1047608 ms, checking the compiler at 1047608 ms, preparing foreign runtimes at 1047608 ms, waiting for the task workers at 1047608 ms, evaluating run 119 at 1047608 ms, waiting for the compiler at 1060740 ms, loading the database at 1060740 ms, checking the compiler at 1060740 ms, preparing foreign runtimes at 1060740 ms, waiting for the task workers at 1060740 ms, evaluating run 120 at 1060740 ms, waiting for the compiler at 1062338 ms, loading the database at 1062338 ms, checking the compiler at 1062338 ms, preparing foreign runtimes at 1062338 ms, waiting for the task workers at 1062338 ms, evaluating run 121 at 1062338 ms, waiting for the compiler at 1063379 ms, loading the database at 1063379 ms, checking the compiler at 1063379 ms, preparing foreign runtimes at 1063379 ms, waiting for the task workers at 1063379 ms, evaluating run 122 at 1063379 ms, waiting for the compiler at 1068886 ms, loading the database at 1068886 ms, checking the compiler at 1068886 ms, preparing foreign runtimes at 1068886 ms, waiting for the task workers at 1068886 ms, evaluating run 123 at 1068886 ms, waiting for the compiler at 1069418 ms, loading the database at 1069418 ms, checking the compiler at 1069418 ms, preparing foreign runtimes at 1069418 ms, waiting for the task workers at 1069418 ms, evaluating run 124 at 1069418 ms, waiting for the compiler at 1071125 ms, loading the database at 1071125 ms, checking the compiler at 1071125 ms, preparing foreign runtimes at 1071125 ms, waiting for the task workers at 1071125 ms, evaluating run 125 at 1071125 ms, waiting for the compiler at 1076514 ms, loading the database at 1076514 ms, checking the compiler at 1076514 ms, preparing foreign runtimes at 1076514 ms, waiting for the task workers at 1076514 ms, evaluating run 126 at 1076514 ms, waiting for the compiler at 1077956 ms, loading the database at 1077956 ms, checking the compiler at 1077956 ms, preparing foreign runtimes at 1077956 ms, waiting for the task workers at 1077956 ms, evaluating run 127 at 1077956 ms, waiting for the compiler at 1080623 ms, loading the database at 1080623 ms, checking the compiler at 1080623 ms, preparing foreign runtimes at 1080623 ms, waiting for the task workers at 1080624 ms, evaluating run 128 at 1080624 ms, waiting for the compiler at 1082654 ms, loading the database at 1082654 ms, checking the compiler at 1082654 ms, preparing foreign runtimes at 1082654 ms, waiting for the task workers at 1082654 ms, evaluating run 129 at 1082654 ms, waiting for the compiler at 1083038 ms, loading the database at 1083038 ms, checking the compiler at 1083038 ms, preparing foreign runtimes at 1083038 ms, waiting for the task workers at 1083038 ms, evaluating run 130 at 1083038 ms, waiting for the compiler at 1083780 ms, loading the database at 1083780 ms, checking the compiler at 1083780 ms, preparing foreign runtimes at 1083780 ms, waiting for the task workers at 1083780 ms, evaluating run 131 at 1083780 ms, waiting for the compiler at 1097035 ms, loading the database at 1097035 ms, checking the compiler at 1097035 ms, preparing foreign runtimes at 1097035 ms, waiting for the task workers at 1097035 ms, evaluating run 132 at 1097035 ms, waiting for the compiler at 1101138 ms, loading the database at 1101138 ms, checking the compiler at 1101138 ms, preparing foreign runtimes at 1101138 ms, waiting for the task workers at 1101138 ms, evaluating run 133 at 1101138 ms, waiting for the compiler at 1102168 ms, loading the database at 1102168 ms, checking the compiler at 1102168 ms, preparing foreign runtimes at 1102168 ms, waiting for the task workers at 1102168 ms, evaluating run 134 at 1102168 ms, waiting for the compiler at 1106630 ms, loading the database at 1106630 ms, checking the compiler at 1106630 ms, preparing foreign runtimes at 1106630 ms, waiting for the task workers at 1106630 ms, evaluating run 135 at 1106630 ms, waiting for the compiler at 1107663 ms, loading the database at 1107663 ms, checking the compiler at 1107663 ms, preparing foreign runtimes at 1107663 ms, waiting for the task workers at 1107663 ms, evaluating run 136 at 1107663 ms, waiting for the compiler at 1108573 ms, loading the database at 1108573 ms, checking the compiler at 1108573 ms, preparing foreign runtimes at 1108573 ms, waiting for the task workers at 1108573 ms, evaluating run 137 at 1108573 ms, waiting for the compiler at 1110873 ms, loading the database at 1110873 ms, checking the compiler at 1110873 ms, preparing foreign runtimes at 1110873 ms, waiting for the task workers at 1110873 ms, evaluating run 138 at 1110873 ms, waiting for the compiler at 1197034 ms, loading the database at 1197035 ms, checking the compiler at 1197035 ms, preparing foreign runtimes at 1197035 ms, waiting for the task workers at 1197035 ms, evaluating run 139 at 1197035 ms, waiting for the compiler at 1199685 ms, loading the database at 1199685 ms, checking the compiler at 1199685 ms, preparing foreign runtimes at 1199685 ms, waiting for the task workers at 1199685 ms, evaluating run 140 at 1199685 ms, waiting for the compiler at 1209246 ms, loading the database at 1209246 ms, checking the compiler at 1209246 ms, preparing foreign runtimes at 1209246 ms, waiting for the task workers at 1209246 ms, evaluating run 141 at 1209246 ms, waiting for the compiler at 1216562 ms, loading the database at 1216562 ms, checking the compiler at 1216562 ms, preparing foreign runtimes at 1216562 ms, waiting for the task workers at 1216562 ms, evaluating run 142 at 1216562 ms, waiting for the compiler at 1222345 ms, loading the database at 1222345 ms, checking the compiler at 1222345 ms, preparing foreign runtimes at 1222345 ms, waiting for the task workers at 1222345 ms, evaluating run 143 at 1222345 ms, waiting for the compiler at 1224747 ms, loading the database at 1224747 ms, checking the compiler at 1224747 ms, preparing foreign runtimes at 1224747 ms, waiting for the task workers at 1224747 ms, evaluating run 144 at 1224747 ms, waiting for the compiler at 1229698 ms, loading the database at 1229698 ms, checking the compiler at 1229698 ms, preparing foreign runtimes at 1229698 ms, waiting for the task workers at 1229698 ms, evaluating run 145 at 1229698 ms, waiting for the compiler at 1233954 ms, loading the database at 1233954 ms, checking the compiler at 1233954 ms, preparing foreign runtimes at 1233954 ms, waiting for the task workers at 1233954 ms, evaluating run 146 at 1233954 ms, waiting for the compiler at 1234832 ms, loading the database at 1234832 ms, checking the compiler at 1234832 ms, preparing foreign runtimes at 1234832 ms, waiting for the task workers at 1234832 ms, evaluating run 147 at 1234832 ms, waiting for the compiler at 1235233 ms, loading the database at 1235233 ms, checking the compiler at 1235233 ms, preparing foreign runtimes at 1235233 ms, waiting for the task workers at 1235233 ms, evaluating run 148 at 1235233 ms, waiting for the compiler at 1248941 ms, loading the database at 1248941 ms, checking the compiler at 1248941 ms, preparing foreign runtimes at 1248941 ms, waiting for the task workers at 1248941 ms, evaluating run 149 at 1248941 ms, waiting for the compiler at 1249701 ms, loading the database at 1249701 ms, checking the compiler at 1249701 ms, preparing foreign runtimes at 1249701 ms, waiting for the task workers at 1249701 ms, evaluating run 150 at 1249701 ms, waiting for the compiler at 1250739 ms, loading the database at 1250739 ms, checking the compiler at 1250739 ms, preparing foreign runtimes at 1250739 ms, waiting for the task workers at 1250739 ms, evaluating run 151 at 1250739 ms, waiting for the compiler at 1255332 ms, loading the database at 1255332 ms, checking the compiler at 1255332 ms, preparing foreign runtimes at 1255332 ms, waiting for the task workers at 1255332 ms, evaluating run 152 at 1255332 ms, waiting for the compiler at 1256052 ms, loading the database at 1256052 ms, checking the compiler at 1256052 ms, preparing foreign runtimes at 1256052 ms, waiting for the task workers at 1256052 ms, evaluating run 153 at 1256052 ms, waiting for the compiler at 1257497 ms, loading the database at 1257497 ms, checking the compiler at 1257497 ms, preparing foreign runtimes at 1257497 ms, waiting for the task workers at 1257497 ms, evaluating run 154 at 1257497 ms, waiting for the compiler at 1259290 ms, loading the database at 1259291 ms, checking the compiler at 1259291 ms, preparing foreign runtimes at 1259291 ms, waiting for the task workers at 1259291 ms, evaluating run 155 at 1259291 ms, waiting for the compiler at 1260253 ms, loading the database at 1260253 ms, checking the compiler at 1260253 ms, preparing foreign runtimes at 1260253 ms, waiting for the task workers at 1260253 ms, evaluating run 156 at 1260253 ms, waiting for the compiler at 1261071 ms, loading the database at 1261071 ms, checking the compiler at 1261071 ms, preparing foreign runtimes at 1261071 ms, waiting for the task workers at 1261071 ms, evaluating run 157 at 1261071 ms, waiting for the compiler at 1261603 ms, loading the database at 1261603 ms, checking the compiler at 1261603 ms, preparing foreign runtimes at 1261603 ms, waiting for the task workers at 1261603 ms, evaluating run 158 at 1261603 ms, waiting for the compiler at 1263968 ms, loading the database at 1263968 ms, checking the compiler at 1263968 ms, preparing foreign runtimes at 1263968 ms, waiting for the task workers at 1263968 ms, evaluating run 159 at 1263968 ms, waiting for the compiler at 1264797 ms, loading the database at 1264797 ms, checking the compiler at 1264797 ms, preparing foreign runtimes at 1264797 ms, waiting for the task workers at 1264798 ms, evaluating run 160 at 1264798 ms, waiting for the compiler at 1265581 ms, loading the database at 1265581 ms, checking the compiler at 1265581 ms, preparing foreign runtimes at 1265581 ms, waiting for the task workers at 1265581 ms, evaluating run 161 at 1265581 ms, waiting for the compiler at 1266033 ms, loading the database at 1266033 ms, checking the compiler at 1266033 ms, preparing foreign runtimes at 1266033 ms, waiting for the task workers at 1266033 ms, evaluating run 162 at 1266033 ms, waiting for the compiler at 1266963 ms, loading the database at 1266963 ms, checking the compiler at 1266964 ms, preparing foreign runtimes at 1266964 ms, waiting for the task workers at 1266964 ms, evaluating run 163 at 1266964 ms, waiting for the compiler at 1268765 ms, loading the database at 1268765 ms, checking the compiler at 1268765 ms, preparing foreign runtimes at 1268765 ms, waiting for the task workers at 1268765 ms, evaluating run 164 at 1268765 ms, waiting for the compiler at 1274099 ms, loading the database at 1274099 ms, checking the compiler at 1274099 ms, preparing foreign runtimes at 1274099 ms, waiting for the task workers at 1274099 ms, evaluating run 165 at 1274099 ms, waiting for the compiler at 1276886 ms, loading the database at 1276886 ms, checking the compiler at 1276886 ms, preparing foreign runtimes at 1276886 ms, waiting for the task workers at 1276886 ms, evaluating run 166 at 1276886 ms, waiting for the compiler at 1277226 ms, loading the database at 1277226 ms, checking the compiler at 1277226 ms, preparing foreign runtimes at 1277226 ms, waiting for the task workers at 1277226 ms, evaluating run 167 at 1277226 ms, waiting for the compiler at 1277628 ms, loading the database at 1277628 ms, checking the compiler at 1277628 ms, preparing foreign runtimes at 1277628 ms, waiting for the task workers at 1277628 ms, evaluating run 168 at 1277628 ms, waiting for the compiler at 1279493 ms, loading the database at 1279493 ms, checking the compiler at 1279493 ms, preparing foreign runtimes at 1279493 ms, waiting for the task workers at 1279493 ms, evaluating run 169 at 1279493 ms, waiting for the compiler at 1282032 ms, loading the database at 1282032 ms, checking the compiler at 1282032 ms, preparing foreign runtimes at 1282032 ms, waiting for the task workers at 1282032 ms, evaluating run 170 at 1282032 ms, waiting for the compiler at 1294603 ms, loading the database at 1294603 ms, checking the compiler at 1294603 ms, preparing foreign runtimes at 1294603 ms, waiting for the task workers at 1294603 ms, evaluating run 171 at 1294603 ms, waiting for the compiler at 1296524 ms, loading the database at 1296524 ms, checking the compiler at 1296524 ms, preparing foreign runtimes at 1296524 ms, waiting for the task workers at 1296524 ms, evaluating run 172 at 1296524 ms\n1233.954s worker stage waiting for the compiler\n1233.954s worker stage loading the database\n1233.954s worker stage checking the compiler\n1233.954s worker stage preparing foreign runtimes\n1233.954s worker stage waiting for the task workers\n1233.954s worker stage evaluating run 146\n1234.036s worker module\n1234.044s worker report\n1234.832s worker stage waiting for the compiler\n1234.832s worker stage loading the database\n1234.832s worker stage checking the compiler\n1234.832s worker stage preparing foreign runtimes\n1234.832s worker stage waiting for the task workers\n1234.832s worker stage evaluating run 147\n1234.913s worker module\n1234.918s worker report\n1235.233s worker stage waiting for the compiler\n1235.233s worker stage loading the database\n1235.233s worker stage checking the compiler\n1235.233s worker stage preparing foreign runtimes\n1235.233s worker stage waiting for the task workers\n1235.233s worker stage evaluating run 148\n1235.330s worker module\n1235.334s worker report\n1248.941s worker stage waiting for the compiler\n1248.941s worker stage loading the database\n1248.941s worker stage checking the compiler\n1248.941s worker stage preparing foreign runtimes\n1248.941s worker stage waiting for the task workers\n1248.941s worker stage evaluating run 149\n1249.039s worker module\n1249.046s worker report\n1249.701s worker stage waiting for the compiler\n1249.701s worker stage loading the database\n1249.701s worker stage checking the compiler\n1249.701s worker stage preparing foreign runtimes\n1249.701s worker stage waiting for the task workers\n1249.701s worker stage evaluating run 150\n1249.812s worker module\n1249.822s worker report\n1250.739s worker stage waiting for the compiler\n1250.739s worker stage loading the database\n1250.739s worker stage checking the compiler\n1250.739s worker stage preparing foreign runtimes\n1250.739s worker stage waiting for the task workers\n1250.739s worker stage evaluating run 151\n1250.859s worker module\n1250.864s worker report\n1255.332s worker stage waiting for the compiler\n1255.332s worker stage loading the database\n1255.332s worker stage checking the compiler\n1255.332s worker stage preparing foreign runtimes\n1255.332s worker stage waiting for the task workers\n1255.332s worker stage evaluating run 152\n1255.408s worker report\n1256.052s worker stage waiting for the compiler\n1256.052s worker stage loading the database\n1256.052s worker stage checking the compiler\n1256.052s worker stage preparing foreign runtimes\n1256.052s worker stage waiting for the task workers\n1256.052s worker stage evaluating run 153\n1257.255s worker module\n1257.494s worker report\n1257.497s worker stage waiting for the compiler\n1257.497s worker stage loading the database\n1257.497s worker stage checking the compiler\n1257.497s worker stage preparing foreign runtimes\n1257.497s worker stage waiting for the task workers\n1257.497s worker stage evaluating run 154\n1257.570s worker report\n1259.290s worker stage waiting for the compiler\n1259.291s worker stage loading the database\n1259.291s worker stage checking the compiler\n1259.291s worker stage preparing foreign runtimes\n1259.291s worker stage waiting for the task workers\n1259.291s worker stage evaluating run 155\n1259.387s worker report\n1260.253s worker stage waiting for the compiler\n1260.253s worker stage loading the database\n1260.253s worker stage checking the compiler\n1260.253s worker stage preparing foreign runtimes\n1260.253s worker stage waiting for the task workers\n1260.253s worker stage evaluating run 156\n1260.337s worker report\n1261.071s worker stage waiting for the compiler\n1261.071s worker stage loading the database\n1261.071s worker stage checking the compiler\n1261.071s worker stage preparing foreign runtimes\n1261.071s worker stage waiting for the task workers\n1261.071s worker stage evaluating run 157\n1261.149s worker report\n1261.603s worker stage waiting for the compiler\n1261.603s worker stage loading the database\n1261.603s worker stage checking the compiler\n1261.603s worker stage preparing foreign runtimes\n1261.603s worker stage waiting for the task workers\n1261.603s worker stage evaluating run 158\n1261.690s worker report\n1263.968s worker stage waiting for the compiler\n1263.968s worker stage loading the database\n1263.968s worker stage checking the compiler\n1263.968s worker stage preparing foreign runtimes\n1263.968s worker stage waiting for the task workers\n1263.968s worker stage evaluating run 159\n1264.043s worker report\n1264.797s worker stage waiting for the compiler\n1264.797s worker stage loading the database\n1264.797s worker stage checking the compiler\n1264.797s worker stage preparing foreign runtimes\n1264.798s worker stage waiting for the task workers\n1264.798s worker stage evaluating run 160\n1264.886s worker report\n1265.581s worker stage waiting for the compiler\n1265.581s worker stage loading the database\n1265.581s worker stage checking the compiler\n1265.581s worker stage preparing foreign runtimes\n1265.581s worker stage waiting for the task workers\n1265.581s worker stage evaluating run 161\n1265.674s worker report\n1266.033s worker stage waiting for the compiler\n1266.033s worker stage loading the database\n1266.033s worker stage checking the compiler\n1266.033s worker stage preparing foreign runtimes\n1266.033s worker stage waiting for the task workers\n1266.033s worker stage evaluating run 162\n1266.108s worker report\n1266.963s worker stage waiting for the compiler\n1266.963s worker stage loading the database\n1266.964s worker stage checking the compiler\n1266.964s worker stage preparing foreign runtimes\n1266.964s worker stage waiting for the task workers\n1266.964s worker stage evaluating run 163\n1267.038s worker report\n1268.765s worker stage waiting for the compiler\n1268.765s worker stage loading the database\n1268.765s worker stage checking the compiler\n1268.765s worker stage preparing foreign runtimes\n1268.765s worker stage waiting for the task workers\n1268.765s worker stage evaluating run 164\n1268.838s worker report\n1274.099s worker stage waiting for the compiler\n1274.099s worker stage loading the database\n1274.099s worker stage checking the compiler\n1274.099s worker stage preparing foreign runtimes\n1274.099s worker stage waiting for the task workers\n1274.099s worker stage evaluating run 165\n1274.178s worker report\n1276.886s worker stage waiting for the compiler\n1276.886s worker stage loading the database\n1276.886s worker stage checking the compiler\n1276.886s worker stage preparing foreign runtimes\n1276.886s worker stage waiting for the task workers\n1276.886s worker stage evaluating run 166\n1276.973s worker report\n1277.226s worker stage waiting for the compiler\n1277.226s worker stage loading the database\n1277.226s worker stage checking the compiler\n1277.226s worker stage preparing foreign runtimes\n1277.226s worker stage waiting for the task workers\n1277.226s worker stage evaluating run 167\n1277.323s worker report\n1277.628s worker stage waiting for the compiler\n1277.628s worker stage loading the database\n1277.628s worker stage checking the compiler\n1277.628s worker stage preparing foreign runtimes\n1277.628s worker stage waiting for the task workers\n1277.628s worker stage evaluating run 168\n1277.703s worker module\n1277.707s worker report\n1279.493s worker stage waiting for the compiler\n1279.493s worker stage loading the database\n1279.493s worker stage checking the compiler\n1279.493s worker stage preparing foreign runtimes\n1279.493s worker stage waiting for the task workers\n1279.493s worker stage evaluating run 169\n1279.574s worker module\n1279.578s worker report\n1282.032s worker stage waiting for the compiler\n1282.032s worker stage loading the database\n1282.032s worker stage checking the compiler\n1282.032s worker stage preparing foreign runtimes\n1282.032s worker stage waiting for the task workers\n1282.032s worker stage evaluating run 170\n1282.114s worker module\n1282.116s worker report\n1294.603s worker stage waiting for the compiler\n1294.603s worker stage loading the database\n1294.603s worker stage checking the compiler\n1294.603s worker stage preparing foreign runtimes\n1294.603s worker stage waiting for the task workers\n1294.603s worker stage evaluating run 171\n1294.701s worker report\n1296.524s worker stage waiting for the compiler\n1296.524s worker stage loading the database\n1296.524s worker stage checking the compiler\n1296.524s worker stage preparing foreign runtimes\n1296.524s worker stage waiting for the task workers\n1296.524s worker stage evaluating run 172\n1296.601s worker module\n1296.603s worker report\n```\n\n</details>\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297539934\n\nFixed in [373032f142](https://github.com/pannous/warp/commit/373032f142f9d8cb032998ce12e2faf446d17f69): Merge origin/main into sample-return-polymorphism: result-type overloads without parameters, sample() as int := 7 beside sample() as text := \"seven\", x:int = sample() takes the int one; a call no expected type tells apart is refused naming its fix, y = render \"f\" says 'write y: pdf = render \"f\"' (decision ambiguous-result-error; samples/types/return_polymorphism.warp in the pure form, notes/dispatch.md)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "samples-overload-clash": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG8tC8",
+  "title": "native samples 255 -> 250/257 between 85a26c7457…",
+  "updated": "2026-11-09T11:09:25Z",
+  "key": "samples-overload-clash",
+  "agent": "warp-xs-xs",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T11:36:54Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T11:41:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdcBCAw",
+   "title": "native samples 255 -> 250/257 between 85a26c7457…",
+   "body": "Original title: native samples 255 -> 250/257 between 85a26c7457 and 77b85f582c: operator_times 'cannot be told apart' (scene_3d, gaussian_splats, typed_lists) and 'a second definition of sleep … can never run' (gpu_visualizer, manual_3d_object_viewer)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297579567\n\nBisected on stored compilers (warp-xs-xs): first bad e88b833425 (via d78edf01cd^2 = 4d498cb22a), same root cause as the self lane: the implicit use brought the prelude's definitions a second time, so times(n, block) and sleep(duration) met their own copies. At 891f431080 (rule-listed-words) all five pass: typed_lists 4, gpu_visualizer, manual_3d_object_viewer, scene_3d, gaussian_splats. The overload check itself is right: type-distinguished overloads stay legal.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdB5Ijg",
+    "title": "test runs and slot waits"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "exponent-literal-reparse": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG8vWs",
+  "title": "gpu_packed_code re-parses an exponent literal",
+  "updated": "2026-11-09T11:09:28Z",
+  "key": "exponent-literal-reparse",
+  "agent": "warp-splatting",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T11:54:30Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T12:38:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdcDXQw",
+   "title": "gpu_packed_code re-parses an exponent literal",
+   "body": "Original title: gpu-literal-exponent: xs: [f32] = [1e38]; xs fails 'outside the core: the call operator_·(…) at 1:29': gpu_packed_code re-parses as_code of an exponent literal as a product (extensions/rules/gpu_packing.warp gpu_packed_code)\n\nAdded by warp-splatting with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297581931\n\nFixed in [fcf3fc68bc](https://github.com/pannous/warp/commit/fcf3fc68bc55728f06f5b6ada2d6e1f68abca0cf): Merge origin/main into exponent-literal-reparse (main's new commits touch none of the branch's files): a number literal past int64 survives as_code and parsing back, so xs: [f32] = [1e38] packs 1e38",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "prelude-rules-counting": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG8v7I",
+  "title": "the prelude's rules counted as a module to use",
+  "updated": "2026-11-09T11:09:30Z",
+  "key": "prelude-rules-counting",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-08T11:52:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdcD56A",
+   "title": "the prelude's rules counted as a module to use",
+   "body": "Original title: prelude-type-hint: the page said 'hint: f16 is prelude's … fix: use prelude' on xs: [f16] = … (also [f32]): the prelude's rules counted as a module to use\n\nAdded by warp-splatting with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297582514\n\nFixed in [3e468da8e1](https://github.com/pannous/warp/commit/3e468da8e10596a65a7bae2fab67a55c2e7b55ef): Merge origin/main into gpu-lists (main's new commits touch none of the branch's files): GPU lists [bf16] (storage and CPU reads/writes; a host refuses to bind one until the shader spelling is decided), and no 'use prelude' hint for words only the prelude's rules name",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "release-linux-bootstrap": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG81Fw",
+  "title": "Linux native jobs fail: RTLD_DEFAULT undeclared",
+  "updated": "2026-11-09T11:09:32Z",
+  "key": "release-linux-bootstrap",
+  "agent": "warp-integrator",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T11:54:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T12:12:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdcJRAA",
+   "title": "Linux native jobs fail: RTLD_DEFAULT undeclared",
+   "body": "Original title: release v1.8.0 Linux native jobs fail: bootstrap compiles v1.7.0's previous/native/foreign.c, RTLD_DEFAULT undeclared (no _GNU_SOURCE on glibc); run 42475719020\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297587804\n\nFixed in [6d6abe9e13](https://github.com/pannous/warp/commit/6d6abe9e134a852216cdbac320743c7ea090b025): Merge release-linux-bootstrap into main (busy-main-landing: main's new commits touch none of the branch's files): lib/native/foreign.c finds the process's C functions through POSIX's dlopen(NULL) handle, not RTLD_DEFAULT (glibc: _GNU_SOURCE only), so the release's Linux native jobs build again; dry release run 42478018287 green on ubuntu-22.04 x64 and arm and macOS arm; a dry run is now the step before a tag (notes/packaging.md, card release-linux-bootstrap)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdB5Ijg",
+    "title": "test runs and slot waits"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "case-conversion-high": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG9CWs",
+  "title": "case made by conversion prints High, test fails",
+  "updated": "2026-11-09T11:09:34Z",
+  "key": "case-conversion-high",
+  "agent": "warp-xs-xs",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T12:41:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T13:24:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdcWplw",
+   "title": "case made by conversion prints High, test fails",
+   "body": "Original title: a case made by conversion (Level(2), 66 as Key) prints High but a pairs test expecting High fails: got High\n\nAdded by warp-xs-xs with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297601387\n\nFixed in [31d11b813b](https://github.com/pannous/warp/commit/31d11b813b2f79efdab23ff32729978efcf7bef1): fix: an expected bare name no program binds is that name",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "level-plain": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG9Cps",
+  "title": "x as Level of a plain int is refused by…",
+  "updated": "2026-11-09T11:09:35Z",
+  "key": "level-plain",
+  "agent": "warp-xs-xs",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T12:37:02Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T13:24:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdcW9yA",
+   "title": "x as Level of a plain int is refused by…",
+   "body": "Original title: x as Level of a plain int is refused by extensions/conversions ('no conversion to Level of that value') though Level(x) works; 66 as Key of a valued enum too\n\nAdded by warp-xs-xs with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297601691\n\nFixed in [809d4ad684](https://github.com/pannous/warp/commit/809d4ad68459c9ecc3a0278f7be27a28220557c7): fix: a number as an enum, n as E and E(n) alike",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
+ },
+ "exit-on-timer": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG9pbg",
+  "title": "since 0b584cbc2e 'on every 200 ms { exit(0) }'…",
+  "updated": "2026-11-09T11:09:42Z",
+  "key": "exit-on-timer",
+  "agent": "warp-chord-variadic-notes",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T13:38:35Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-08T13:53:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdc9Q3g",
+   "title": "since 0b584cbc2e 'on every 200 ms { exit(0) }'…",
+   "body": "Original title: duration-in-deferred: since 0b584cbc2e (time-overload-linux merged with linked-module a9bb321847; each alone green) 'on every 200 ms { exit(0) }' fails 'outside the core: the call in(…) (no owner)' and 'use timers; every(200 ms, () => exit(0))' 'the call all(…)': native samples events/ticks, signals/signal_fields, sound/sound_pipes red in the sweep at 5ae124e4d3; likely a deferred linked method (Duration/Quantity in, all) never lowered\n\nAdded by warp-sprint-units-time with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297641400\n\nFixed in [4b6a2cfc00](https://github.com/pannous/warp/commit/4b6a2cfc008e8abfaa32bd28ed149228e294d78a): fix: units' quantity of time converts to a Duration by same_quantity, not q.in(\"ms\"), which the program refused ('the call in(…)') when on every brought lib/timers implicitly: events/ticks, signals/signal_fields, sound/sound_pipes run again (card exit-on-timer; generic case card linked-method-conversion)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdUz0Vw",
+    "title": "reactive events and once-alarm live rules"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-10"
  }
 }
