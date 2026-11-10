@@ -15,3 +15,6 @@ Related keywords: [[result]] (the last value), [[it]] (the implicit argument).
 ### calling a function value
 A [[closure]] is called by giving it a group on the right: `((x -> x * 2) 7)` is 14. Since a group of one
 element is the element itself, `(x) == x`, there is an [[ambiguity]] if the parentheses are omitted.
+
+`eval` runs its text as a separate program; values go in explicitly, `eval("x*2", with: {x: 5})` is 10, while a bare
+`eval("x*2")` refuses x as unknown: it never sees the caller's scope.
