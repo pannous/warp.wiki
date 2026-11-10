@@ -37,3 +37,5 @@ name age, source := "Crystal, 123, GitHub".split(", ")
 The [[operator]] `=` acts as [[variable]] [[assignment]], [[function]] [[declaration]] (`square x = x*x`), and inside
 an `if`/`while` condition as [[equality]] [[comparison]] ([[Footguns]]). The
 keyword `is` is always a comparison; a definition is written `x be value` ([[be]]).
+
+R's `x <- 3` assigns, with a note; glued `x<-3` is an error naming both readings (`x < -3`).
