@@ -65,3 +65,13 @@ Here `colors.red` can be understood
 `let person be...` variables cannot be reassigned
 `the person` reference to previous declaration
 `a person` declaration or reference
+## Writing through, forcing and defaults
+
+In a lambda or a block argument, `=` to a name of the enclosing scope writes that name: `seen = 0; f = () => { seen =
+3 }; f(); seen` is 3. `let x = …` makes a new local instead, and a definition's body keeps its own locals. A top-level
+variable declared `global x` is written by a plain `x = …` in any function, no `global` inside the function needed;
+any other main-level variable a function changes asks for `global`.
+
+`x!` forces: a block runs, an optional unwraps (`x: int? = 5; x! * 2` is 10), a plain value is itself. After a method
+`!` changes the receiver in place: `xs.sort!`. `def f(n, i=2) = n + i` takes `i = 2` as a default parameter, and
+`p. b` reads as `p.b`. `twice` and `thrice` are prelude words over a block or a value: `twice "ab"` is "abab".
