@@ -53,10 +53,13 @@ type Age < duration
 A list type too, a plural type word or a type phrase:
 
 ```warp
-type Code = list of byte
-f(c: Code) := #c
+type Bytes = list of byte
+f(b: Bytes) := #b
 f([0x00, 0x61, 0x73, 0x6D])       // 4
 ```
+
+An alias is only another name. When the values are something of their own, say wasm code that prints and checks
+itself, declare a subtype: `type Code < list of byte` (planned: card subtype-of-phrase).
 
 The `alias` syntax of other aliases is planned too:
 
