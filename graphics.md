@@ -16,7 +16,7 @@ Shapes: `dot`, `rect`, `circle`, `line`, `label(x, y, words, color, size)`; colo
 PNG instead of a window.
 
 `label` sets its words in the system's sans-serif font: Helvetica on a Mac, DejaVu Sans or Liberation Sans on Linux.
-`WARP_FONT` names another font file. When no font is found, label fails with an error saying so.
+`label(…, font: ./my.ttf)` names another font file (natively). When no font is found, label fails with an error saying so.
 
 ## Sizes
 
