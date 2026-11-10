@@ -1,5 +1,7 @@
 # Laws: progressive verification
 
+Planned: `law` parses but is not checked yet.
+
 ```warp
 square(x) := x*x
 law square(-x) == square(x)

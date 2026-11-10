@@ -111,7 +111,7 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 | raise | throw, fail, panic | make an error | `throw 'bad'` → `Error("bad")` |
 | warning | warn | report a problem and continue (an error under `use strict`; levels: [[warning]]) | `warn "careful"; 1` → `warning: careful`, then `1` |
 | assert | check | stop when false | `assert 1 + 1 == 2` → `1` |
-| test | | a soft check: only `warp test` runs it, counts it and goes on | `test 1 + 1 == 2` → under `warp test`: `✓ 1 test passed` |
+| test | | a soft check: every run checks it, counts it and goes on; the run ends with the summary | `test 1 + 1 == 2` → `✓ 1 test passed` |
 | expect | | `expect V C` is `test C == V` | `expect 30 10+20` → under `warp test`: `✓ 1 test passed` |
 | yield | | call the block a function was given (Ruby blocks; generators were dropped) | `def twice; yield 1; yield 2; end; twice { \|x\| print x }` → prints 1 and 2 |
 | once | | run when a condition first becomes true | `x=0; hits=0; once x==5 {hits+=1}; for i in 1..10 { x = i }; hits` → `1` |

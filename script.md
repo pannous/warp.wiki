@@ -19,7 +19,8 @@ x = ./songs/a.wav
 ```
 
 `/` starts a path where no operand stands before it, after a function or after another path: `ls /tmp` lists,
-`cp /a/x /b` copies, while `width /height` with a variable `width` divides.
+`cp /a/x /b` copies, while `width /height` is refused as ambiguous: write `width / height`
+to divide.
 
 A path written without quotes is a value of type `path`: a text marked as a path. Every text word takes it, and it
 is a text too:
