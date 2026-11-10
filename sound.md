@@ -147,3 +147,6 @@ They run as samples: `warp samples/sound/siren_sound.warp` and `warp samples/sou
 
 `play([left, right], 2s)` plays a pair of functions of the time in stereo. `save sound as: ./song.wav` writes what
 played into a WAV file, signals included.
+
+Note names are frequencies (`C4 * 2` is about 523.26 Hz); `note(C4)` is a Note that prints "C4", `note(445Hz)`
+prints "A4+20c".

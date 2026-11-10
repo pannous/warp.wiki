@@ -136,3 +136,5 @@ get "/teapot" {
 ```
 
 `warp serve` serves the routes, `warp deploy` makes them a Cloudflare Worker.
+
+A handler inside a tag may follow a comma: `button{ "+1", on click { count += 1 } }`.
