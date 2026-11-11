@@ -146,7 +146,7 @@ See [[polymorphism]] and samples/types/dispatch.warp.
 - A declared scalar parameter broadcasts over a list: `f(x: float)` applied to `[1, 2]` gives a list.
 - With a function f, `f - x` is `f(-x)`.
 - `infix operator ⊕ := left + right` declares an operator (see [[operator]]).
-- `random` is a float in [0, 1); `random(a, b)` a whole number from a to b inclusive (see [[random]]).
+- `random` is a float in [0, 1); `random(a, b)` a number between a and b (see [[random]]).
 - Parentheses in a definition head are optional: `square x := x*x`, `add a b := a + b`.
 - Minus binds weaker than a call: `-f x` is `-(f x)`, so `1 + -floor 2.5` is -1.
 - A phrase is a function called with named arguments: `give(v, to) := v + to; give 2 to: 40` is 42.
