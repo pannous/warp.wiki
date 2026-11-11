@@ -69141,5 +69141,314 @@
    "type": "Issue"
   },
   "left_board": "2026-11-11"
+ },
+ "html-markup-scoping": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHV22g",
+  "title": "markup only inside html{…} or an html-typed…",
+  "updated": "2026-11-10T03:02:27Z",
+  "key": "html-markup-scoping",
+  "agent": "warp-types-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T01:19:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T03:02:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd0wCPg",
+   "title": "markup only inside html{…} or an html-typed…",
+   "body": "Original title: markup-needs-html: markup only inside html{…} or an html-typed function (decision markup-needs-html, notes/decisions.md:423); a tag-named key or tag form elsewhere is data (x = {p: {c: 1}}; x → {p: {c: 1}}). Extensions: implicit_uses is_tag/markup use only from html{ or an html-typed function; js_globals/fetch_signals is_markup_element likewise; tests and samples with bare markup get html{…} (user-approved). Try lines: x = {p: {c: 1}}; x | html{ b{\"bold\"} } | f(): html := b{\"bold\"}; f()\n\nAdded by warp-types-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299228008\n\nFixed in [d4356f9a50](https://github.com/pannous/warp/commit/d4356f9a502fad5c0198593568646214acf716e4): Merge html-markup-scoping (decision markup-needs-html): only html stays a global tag (lib/markup, type html = any); other tags are markup only inside an html{…} or an html-typed function (extensions/fetch_signals markup_scopes), so {p: {c: 1}} and m[\"i\"] = 2 stay data; 4 test lines and 12 samples/web pages wrap their HTML in html{…} (interviewer option a)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdKVokA",
+    "title": "style block selectors and rendering"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-11"
+ },
+ "clock-now": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHV73s",
+  "title": "clock := now; zoned(clock, \"UTC\") gives \"time of…",
+  "updated": "2026-11-10T00:25:00Z",
+  "key": "clock-now",
+  "agent": "warp-parsing-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-09T23:45:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T00:25:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd01UhA",
+   "title": "clock := now; zoned(clock, \"UTC\") gives \"time of…",
+   "body": "Original title: zoned-getter-instant: clock := now; zoned(clock, \"UTC\") gives \"time of node\" (test_now_utc:5/6), since zoned(t: time) refuses an Instant held as a node. Every zoned signature that takes an Instant (t: any, t: time or Instant, with a helper wall_zoned for the time path) fixes 5/6 but breaks test_time_now:12/13 (now.time.minute → \"no field minute\", now.date.year → \"no field ms\") once lib/time is prebuilt as a module; the same signatures in user code break nothing. Root cause in how the module compiles Instant methods beside a free zoned taking an Instant (class_methods / arity_overloads?). Also: reading t.ms in a place typed time or Instant reads a core time field. Card since-time found it.\n\nAdded by warp-parsing-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299233147\n\nRoot cause (warp-parsing-finish 2026-11-09): a free library function gets no caller-side argument conversion: extensions/conversions.warp typed_parameters reads only the program's own definitions, so zoned(t: time) of lib/time refuses any Instant: zoned(now, \"UTC\") fails on main too (\"time of node\"), only now.zoned(\"UTC\") works. A conversion `i: Instant as time` in lib/time works for `Instant(0) as time` and for a program's own f(t: time), not for zoned. Every zoned signature taking an Instant (any, time or Instant) breaks now.time.minute / now.date.year once lib/time is prebuilt (a second bug, in how the module compiles Instant methods beside a free zoned taking an Instant). Fix options: (1) typed_parameters also over the library's typed signatures (lines_of(typed_lines…)) for a called word the program does not define: generic, medium, broad effect on every library call; (2) find the module bug and let zoned take time or Instant. Edge case (function form of zoned on an Instant; the method form works): parked in Later.\n\nFixed in [9468611705](https://github.com/pannous/warp/commit/946861170553d0109ae581ea6e52717f33370b0a): fix(clock-now): zoned(x, …) of a value known only at run time goes through the method's dispatcher, as x.zoned(…) does: zoned(now, \"UTC\") with lib/time linked and a getter clock := now no longer reach the free zoned(t: time) ('time of node'); a definition's head is no call to route",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYPezHw",
+    "title": "time and date text civil-date arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-11"
+ },
+ "subtype-declaration": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHV-t4",
+  "title": "type A < T declares a subtype",
+  "updated": "2026-11-10T02:43:17Z",
+  "key": "subtype-declaration",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-09T23:12:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T02:43:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd04qnw",
+   "title": "type A < T declares a subtype",
+   "body": "Original title: subtype-less-than: `type A < T` declares a subtype (inherits is-tests, T-typed parameters, A(value), operators; may override methods like Color's format), one parser/analyzer rule reusing the named-int cheap-class path (core, user OK); `type A = T` is a pure alias (decision subtype-less-than)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299236062\n\nIs-a, not has-a (user via Supervisor): every int word, operator and int-typed parameter takes a Color directly, no c as int; red + 1 → a plain int; Color + Color keeps its light adding. Storage may stay the wrapper.\n\nuser 11-09: overriding operators stays essential: a subtype may define its own +, -, *, ==, <, format … (Color keeps its own +). Its own overload wins over T's (narrowest type first, int-type-overloads); only what it doesn't define falls through to T.\n\nuser 11-09: once subtypes land, double-check whether lib/units gets simpler with them (e.g. a quantity or unit kind as `type Length < Quantity` / `type Meters < float` with its own operators and format instead of hand-written dispatch and conversions). If it does, file a new card for that simplification (todo add, topic units) and tell warp-supervisor.\n\nunits design (supervisor + user 11-09): lib/units already has the right shape: dimensions are subtypes (class Length extends Quantity), and units are pure aliases of their dimension (type m = Length, type km = Length), so 3km + 500m needs no conversion between unit types. Keep units as `=` aliases, not `type Meters < Unit`. Quantity should not be a subtype of number, or dimension checks are lost (3m + 2). Open for the interviewer: `class Length extends Quantity` and `type A < T` are two spellings of a subtype; should `class Length < Quantity` be one form?\n\ncorrection: the units note above is the supervisor's view only, not a user decision. The user only asked `type Unit < Number; type Meters < Unit?` as a question. Nothing about units is decided; the interviewer asks the user if it matters.\n\nCorrection: red + 1 → #FF0001, not a plain int. The subtype's own operators win; only what it doesn't define falls through to T (test_marked_numbers pins it).\n\nFixed in [981bd4ae66](https://github.com/pannous/warp/commit/981bd4ae66883e000a2964466efa79df6888ea14): Merge subtype-declaration (decision subtype-less-than, core OK from the user): type A < T declares a subtype, read by the parser as an alias of T whose name extends T; extensions/int_types makes it a cheap class (a float subtype a marked float), an int fills its place and 3 is A holds, a subtype of int passes to an int parameter; type A = T is a pure alias; lib/color declares type Color < int, lib/units type Angle < float; tests per the decision. Smoke + self-check green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd041RQ",
+    "title": "type system and classes (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-11"
+ },
+ "type-alias-sort": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHV_OY",
+  "title": "sort the ~195 `type X = …` in lib/, test/…",
+  "updated": "2026-11-10T02:43:34Z",
+  "key": "type-alias-sort",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T02:28:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T02:43:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd05Scg",
+   "title": "sort the ~195 `type X = …` in lib/, test/…",
+   "body": "Original title: subtype-sweep: sort the ~195 `type X = …` in lib/, test/, samples/, wiki: subtypes (Color, Age, marks) to `<`, true aliases stay `=`; test edits user-approved incl. test_type_alias_fields.warp:35; after card subtype-less-than (decision subtype-less-than)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299236582\n\nFixed in [65e0ce0ab8](https://github.com/pannous/warp/commit/65e0ce0ab874e294bd8b64c6205af674e240d0d4): Merge type-alias-sort: test_type_alias_fields says type Age < int where a subtype is meant (the user-approved sweep of decision subtype-less-than); 23, 27, 35 stay red as before (35 is card age-type-duration). Smoke green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd041RQ",
+    "title": "type system and classes (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-11"
+ },
+ "smoke-prebuild-body": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHWPgs",
+  "title": "scripts/smoke.sh prebuilds a lib module only when…",
+  "updated": "2026-11-09T23:43:58Z",
+  "key": "smoke-prebuild-body",
+  "agent": "warp-quick-fix",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-09T23:35:31Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-09T23:43:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd1LCrw",
+   "title": "scripts/smoke.sh prebuilds a lib module only when…",
+   "body": "Original title: smoke-prebuild-body: scripts/smoke.sh prebuilds a lib module only when its top-level words change; a body-only edit to lib/time stays invisible to probes, which run the stale lib/modules/time.wasm (cost warp-parsing-finish three build rounds on since-time). Prebuild on any change to the module's source\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299253259\n\nFixed in [2b137be6b9](https://github.com/pannous/warp/commit/2b137be6b9f7498ce9f6af540dea809c2cf54ffa): Merge smoke-prebuild-body: scripts/smoke.sh prebuilds the lib modules for any edit of a lib module, a body-only edit too (the stale prebuilt module ran in place of the edited source). Verified: a body-only edit prebuilds, Hello green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdWpA_g",
+    "title": "agent tooling, gate and CLI (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-11"
+ },
+ "complex-number-printing": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHW20g",
+  "title": "use math; use complex; print Complex(1, 2) fails…",
+  "updated": "2026-11-10T02:14:52Z",
+  "key": "complex-number-printing",
+  "agent": "warp-parsing-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T00:34:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T02:14:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd10cKQ",
+   "title": "use math; use complex; print Complex(1, 2) fails…",
+   "body": "Original title: complex-math-inline: `use math; use complex; print Complex(1, 2)` fails to compile when the modules are compiled with the program (warp build, and the playground page): \"outside the core: a list where a int is needed at reals.warp:251 (in half_turns_sine)\". Natively linked it runs. use math alone, use complex alone, use math + use reals all build. Pre-existing (native-0717e2775, native-2b137be6b fail alike). Breaks samples/gpu/julia.warp in the page (#julia, card possible-2); samples/gpu/ocean.warp fails in the page too, differently: \"alike(a, b, tolerance, rough) is called with 2 arguments at reals.warp:79 (in alike_terms)\". The lowered half_turns_sine is identical in a passing and a failing program, so the emitter (core/emitter/emitter.warp converted) sees a different kind there.\n\nAdded by warp-parsing-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299293512\n\nNarrowed (warp-parsing-finish, 11-10): not printing. Any use of Complex (as_complex(1.0) is enough) with lib/reals linked, compiled with the program (warp build / page), fails. Trigger: a class in a linked module with an operator method (plus, times or power) whose body reaches cos/sin, which reaches reals' sin(x: real) → half_turns_sine. Minimal: lib module 'class Cq { re: float; plus(o: any): float := cos(re) }' + 'use reals; use cprobe; c = Cq(1.0); print 1'. Inside half_turns_sine only the index matters: [0,1,0,2][n] and [..][n + 4] and [..][(n + 4) % 4] build; [..][(n) + 4], [..][(n % 4) + 4], [..][n % 4 + 4] and { i = (n) + 4; xs[i] } refuse 'a list where a int is needed'. The same code inlined in one program builds, and so does an own module without reals. Debug builds showed: no non-literal expression in half_turns_sine emits a List (instrumented expression_code), the operator dispatcher +·operator does not give one, and passed() does not refuse it, so the refusal comes from another converted() caller, maybe in a retry from module sources (emitter.warp:344, link refusal retried). Next: find that converted caller (each probe is a 7 min rebuild.sh pure).\n\nFixed in [22e6cb1ce2](https://github.com/pannous/warp/commit/22e6cb1ce2c5384eba38a3e17a614081652c9ed2): Merge remote-tracking branch 'origin/main' into complex-number-printing",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdQFK6A",
+    "title": "exact rational arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-11"
+ },
+ "units-build-failure": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHYDGo",
+  "title": "warp build of a program using lib/units fails…",
+  "updated": "2026-11-10T03:02:22Z",
+  "key": "units-build-failure",
+  "agent": "warp-parsing-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T02:15:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T03:02:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd3BsuA",
+   "title": "warp build of a program using lib/units fails…",
+   "body": "Original title: units-minute-twice: warp build of a program using lib/units (samples/gpu/ocean.warp) fails 'minute is declared 2 times, at lib/units.warp:223 and :331' (minute = Unit(\"min\") and type minute = Time); the page runs it\n\nAdded by warp-parsing-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299371626\n\nFixed in [103f1b739b](https://github.com/pannous/warp/commit/103f1b739b577a858752ce34a89f4e2ed3eb3fcb): Merge units-build-failure: a class method named like a variable the top level assigns is routed (lifted as m·Class with a dispatcher), no plain function of that name: lib/time's Instant.minute() beside lib/units' minute = Unit(\"min\") no longer refuses warp build of every program using now with units (samples/gpu/ocean.warp); helper variables_assigned",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdBFKQQ",
+    "title": "units and quantity arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-11"
+ },
+ "wiki-markup-sweep": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHYmKU",
+  "title": "wiki examples writing bare markup get the html{…}…",
+  "updated": "2026-11-10T03:07:35Z",
+  "key": "wiki-markup-sweep",
+  "agent": "warp-types-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T03:03:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T03:07:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd3hn7w",
+   "title": "wiki examples writing bare markup get the html{…}…",
+   "body": "Original title: wiki-markup-sweep: wiki examples writing bare markup get the html{…} wrapper (decision markup-needs-html)\n\nAdded by warp-types-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299407525\n\nwiki 68b1823 (pushed to master): html.md and data.md examples wrapped in html{…}, Counter typed html. Data examples with tag-named keys (map.md, variable.md, sigil.md, reference.md, SPECIFICATION/symbolism cat{form{…}}) and the text-format comparisons (syntax.md, notes.md) stay as written. Every changed example renders, except Components (the plural counters was never built, card component-plural) and select's map (\"a\": … renders as <a>, card html-anywhere).\n\ncommit 68b1823341cda24871eb32ef558ecf5a2731728d (repo pannous/warp.wiki, branch master)\n\nFixed in https://github.com/pannous/warp.wiki/commit/68b1823341cda24871eb32ef558ecf5a2731728d",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-11"
  }
 }
