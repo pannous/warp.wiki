@@ -254,7 +254,7 @@ The standard library module text (notes/stdlib.md): standard functions of every 
 The standard library module random (notes/stdlib.md): `use random`, over the host words random and random_below
 
 - `choice(xs)`
-- `shuffle(xs)`
+- `shuffle(xs)`: a new list in random order; xs keeps its order
 - `sample(xs, k)`
 - `seed(n)`: the same numbers after the same seed: seed(42); [random_below(100), random()]
 
@@ -315,6 +315,15 @@ The standard library matrix module (notes/stdlib.md): `use matrix`. A matrix is 
 - `map_matrix(m, f)`
 - `dot(u, v)`
 - `matmul(a, b)`
+
+## clustering
+
+The library module clustering (notes/emeans.md): `use clustering`, k-means over points, each a list of numbers
+
+- `kmeans(points, k)`: Lloyd's k-means, a Clustering: `centroids`, `labels` (each point's cluster, 1 to k), `error` (the mean squared distance of a point to its centroid)
+- `emeans(points, k)`: e-means (arXiv 2611.09501, 2026): mini-batch k-means with moving-average centroids, a cosine-annealed step, dead clusters revived by splitting a donor, batch size and step from the paper's scaling laws; at equal epochs its error is lower than Lloyd's
+- `kmeans_steps(points, k, iterations)`, `emeans_steps(points, k, epochs)`: the centroids after each step, for animations
+- seed(n) of random first makes a run repeat
 
 ## draw
 
