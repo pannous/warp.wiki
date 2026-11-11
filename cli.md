@@ -6,17 +6,17 @@ gives "abc", not the `lower` command.
 
 ```sh
 warp app.warp              # run it
-warp build app.warp        # the executable app plus app.wasm, app.full.wasm and app.mod.wasm next to it
+warp build app.warp        # the executable app, with the runtime.wasm and modules/ it loads beside it
 warp build --site page.warp  # the page as a static site, site/ beside it (--site=<folder>), any static host serves it
 warp dev page.warp         # serve a page, reloaded when it changes
 warp serve app.warp        # serve its page and routes
 warp app page.warp         # show its page in a window of its own (macOS web view)
 ```
 
-`warp build` makes a standalone executable (no warp needed to run it) and writes the WebAssembly modules beside it;
-`--wasm` makes only the modules, `--exe` only the executable. Later (decision build-kinds-detected): `warp build` detects the kind of program, so a page program builds into an app
+`warp build` makes a standalone executable (no warp needed to run it), with the modules it loads at run time beside it;
+`--wasm` makes the WebAssembly modules instead (app.wasm, app.full.wasm, app.mod.wasm). Later (decision build-kinds-detected): `warp build` detects the kind of program, so a page program builds into an app
 that shows its page, and a program with routes builds a server; no option word.
-One compile gives three modules:
+`--wasm`'s compile gives three modules:
 - `app.full.wasm`: the program with warp's whole runtime copied in front of it, as compiled
 - `app.wasm`: that one trimmed: what the program never reaches of the runtime is dropped and the rest optimized, by
   Binaryen's `wasm-opt` (`brew install binaryen`). `--trim=unused` only drops, `--trim=none` keeps it as compiled
