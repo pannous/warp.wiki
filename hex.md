@@ -1,6 +1,6 @@
 a hex is half a byte, 4 bits, 16 values 0...15 or 0... 9 A B C D E F (F=15)
 
-`hex x` is the hex constructor, the same as `hex(x)` and `x as hex`: the number x, shown in hex (`hex 255` is 0xFF).
+`hex x`, `hex(x)` and `x as hex` show the number x in lowercase hex (`hex 255` is 0xff); it equals x.
 Hex [[literal]]s are written with the 0x prefix: 0x1010 = 2^12 + 2^4 = 4112
 
 Binary works the same way: `5 as binary` (or `bin`) shows 0b101, and the literal `0b101` reads as 5. Arithmetic on a
