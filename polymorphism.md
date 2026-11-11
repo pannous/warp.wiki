@@ -63,9 +63,9 @@ render(text t) as docx := docx("<w:t>" + t)
 x = (render "hello") as pdf
 docx example = render "hello MS"
 ```
-`as pdf`, a declared variable type or a parameter's type is the expected type. Without one, warp takes the first
-variant and warns: "render has variants returning pdf, docx: which does `render "hi"` mean? (taking pdf); fix: (render
-"hi") as pdf".
+`as pdf`, a declared variable type, a parameter's type or a declared result is the expected type. Without one, warp
+takes the variant that declares no result, if there is one; else the call is refused: "render has several results (pdf,
+docx): write (render "hi") as pdf".
 
 The English definition form names the result type after `as`:
 ```warp

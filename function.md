@@ -158,8 +158,11 @@ See [[polymorphism]] and samples/types/dispatch.warp.
 - A call with more arguments than parameters whose last parameter is a list gathers the rest into it:
   `total(xs: numbers) := sum(xs); total 1 2 3`.
 - Beside `f(g: function)`, a function-type parameter `f(g: (int, int) -> any)` is more specific and wins.
-- An untyped call of a word overloaded only by result type, where no type is expected, is an error naming the variants
-  and the explicit form (`y: text = render "f"`).
+- Among variants told apart only by result type, the one declaring no result is the default: a call no type is expected
+  of takes it (`half(x) := x /! 2; half(x): float := x / 2; half 7` is 3, `y: float = half 7` is 3.5). An expected type
+  comes only from a declared variable, a typed parameter, a declared result or `as`; arithmetic gives none (`half 7 * 1.0`
+  is 3). Without a default, an untold call is an error naming the variants and the explicit form (`y: text = render "f"`).
+  Two defaults, or a default whose result a typed variant declares, are refused.
 - Library code keeps its own words: after a program's `round(x) := 0`, the library's `round_to(2.345, 2)` is still
   2.35. A program's own definition, C style included, shadows a library word for the program's calls.
 - `m.ms` reads the member, also when the program defines a nullary `ms()`.
