@@ -106,7 +106,7 @@ x /= 2` gives 3). A fraction reaching a declared int result is an error: declare
 
 Exact numbers raise divide by zero, which `try` catches (`try 1 / 0 else 7` is 7); computed floats give ∞ and NaN as
 IEEE says. `10%` is 1/10 and `50 % of 200` is 100, while infix `%` stays the remainder. English number words are
-numbers where nothing of that name is bound: `one plus two` is 3. `x ↑ n` is the power and `x ↓ b` the log base b.
+numbers where nothing of that name is bound: `one plus two` is 3. `x ↑ n` is the power of a whole n and `x ↓ b` the log base b.
 
 # Uncertain values
 

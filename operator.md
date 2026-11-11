@@ -45,7 +45,7 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
   A class's `approximately` or `similar` method, if it defines only one, serves both
 * more bigger >
 * less smaller <
-* exp / to the power ^ ↑ : `2↑3` is 8
+* exp / to the power ^ ↑ : `2↑3` is 8; ↑ takes a whole exponent (`2↑0.5` is refused, naming ^)
 * log to a base ↓ ⌟ : `8↓2` is 3, log base 2 of 8; `b⌞x` puts the base first.
   `log(1000, 10)` is exactly 3 (bases 10 and 2 use log10 and log2); `log([1 100], 10)` is `[0 2]`
   ↑ and ↓ are typed infix operators of numbers (lib/prelude.warp); another type overloads them beside the numbers:
