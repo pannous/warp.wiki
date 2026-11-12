@@ -153,3 +153,5 @@ get "/teapot" {
 `warp serve` serves the routes, `warp deploy` makes them a Cloudflare Worker.
 
 A handler inside a tag may follow a comma: `button{ "+1", on click { count += 1 } }`.
+
+A key pressed inside an element is its event of the key's name: `input{ on enter { greeting = "Hello " + $who } id: "who" }` runs when Enter is pressed in the field, `on escape {…}` on Escape.
