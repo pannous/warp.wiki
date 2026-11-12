@@ -502,7 +502,7 @@ The standard library module sound (card basic-sound): `play(440Hz, 0.5s)`, `play
 - `beep()`
 - `pitches_of(x)`: a frequency, or a list of them sounding together (a chord)
 - `play_file(path)`: a music file in the background (wav, mp3, ogg, flac, aiff, m4a): play "song.mp3"; stop_sound stops it
-- `stop_sound(handle = 0)`: play gives the sound's handle: h = play(C4, 2s); stop_sound(h) stops that one alone, stop_sound (handle 0) all
+- `stop_sound(handle = 0)`: play gives the sound's handle, a Sound shown as ♪ 2 s: h = play(C4, 2s); stop_sound(h) stops that one alone, stop_sound (handle 0) all
 - `fade_sound(handle, gain, seconds = 0.05)`: a playing sound's gain ramps to gain (1 as played, 0 silent) over the seconds, sample by sample: h = play(C4, 4s); fade_sound(h, 0, 2) fades it out over 2 seconds; handle 0 fades all. render_sound writes the fade too
 - `play_signal(signal, seconds)`: a signal computed while it plays (card real-time): hum(t) := 0.3 * sin(2 * pi * 220 * t); play(hum, 2s) (or play_signal(hum, 2s); play([left, right], 2s) in stereo) calls hum for every sample, t its time in seconds, a block ahead of the speaker; returns the handle when the last is queued
 - `sound_queued()`: play returns at once, its sound queued behind those before it: sound_queued() is how many seconds its voice still sounds, wait_sound waits for them (a program's end does too)
