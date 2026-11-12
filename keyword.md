@@ -86,8 +86,8 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 | listeners | | the handlers of an event | `on alarm {1}; on alarm {2}; count alarm.listeners` → `2` |
 | stored | | a variable kept across runs | `stored visits default 0; visits += 1` → 1, then 2 on the next run |
 | stored … : [Class] | | a database table of a class's instances, named after the variable, or the table given with `in` | `stored people: [Person]`, `stored people: [Person] in "people_v2"` |
-| undo | | the variable's previous value | `x = 1; x = 2; undo x; x` → `1` |
-| redo | | take back an undo | `x = 1; x = 2; undo x; redo x; x` → `2` |
+| undo | | the variable's previous value (planned) | `x = 1; x = 2; undo x; x` → `1` |
+| redo | | take back an undo (planned) | `x = 1; x = 2; undo x; redo x; x` → `2` |
 
 ## Contextual words
 
