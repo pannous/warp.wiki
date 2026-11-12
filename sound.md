@@ -1,5 +1,6 @@
 `play` and `beep` work anywhere; the other sound words (melody, tone, pattern, live_loop, the MIDI words) come with
 `use sound`. Without it, `melody([…])` says "melody is in the standard module sound: write `use sound`".
+`use music` and `use audio` are other names of `use sound`.
 
 ```warp
 use sound
