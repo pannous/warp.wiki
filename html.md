@@ -45,11 +45,13 @@ html{ select{ aria-label: "fruit" ["a": "Apple", "p": "Pear"] } }
 
 ## Keys
 
-Inside `on key { … }` the bare word `key` is the key pressed, and key names compare as words:
+`on ESC { … }` runs once as that key goes down:
 
 ```warp
-on key { if key == ESC { exit } }
+on ESC { exit }
 ```
+
+Inside `on key { … }` the bare word `key` is the key pressed, for a handler that branches on more than one key, and key names compare as words.
 
 Named keys: ESC, ENTER (RETURN), TAB, SPACE, BACKSPACE, UP, DOWN, LEFT, RIGHT, F1 … F12; letters stay texts
 (`key == "a"`). `held_key` is the key held now ("" for none), for drawing loops: `if held_key == LEFT { x -= 1 }`.
