@@ -95,3 +95,26 @@ save canvas as: ./painting.png      // also: canvas.save(./painting.png), save(c
 Natively `use draw` draws on the GPU when a window is open. Heavy maps of float lists move to the GPU on their own, in
 f32 with a one-time notice; `@cpu` on a map, block, function or program keeps them exact in f64.
 samples/acceleration/gpu_map.warp.
+
+### Fields and passes
+
+Data that stays on the GPU is a **field**: a grid or a list with a shape and an element type. Warp decides whether a
+field lives in a buffer or a texture from how shaders use it. A field that is sampled or drawn into becomes a
+texture; one updated by atomics or scattered writes becomes a buffer. Where the uses conflict, warp refuses and says
+why, and does not guess.
+
+A list of shaders is a pipeline, run in the order written, as a list of notes plays as a melody:
+
+```warp
+paint([advect, pressure, show])
+```
+
+A shader reads a field by its name. It sees the latest value written earlier in the frame, or else last frame's
+value. A shader that reads and writes the same field therefore steps it forward: warp keeps two copies and swaps
+them each frame, so `$previous` is just a field read before anyone writes it. A read that nothing ever writes is
+refused, with a fix-it naming the shader that should come first.
+
+Computing on the GPU uses the same words as on the CPU: `xs.map(f)`, `xs.reduce(f)`, `xs.scan(f)`, each one a GPU
+kernel translated from the warp function `f`. Reading a field back on the CPU copies it from the GPU.
+
+This follows Shadertoy's buffers, ISF's persistent passes, Taichi's fields and Futhark's map, reduce and scan.
