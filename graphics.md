@@ -6,10 +6,14 @@ its canvas:
 ```warp
 use draw
 canvas(320, 200)
-clear(white)
+clear(paper)
 circle(160, 100, 40, red)
 show()
 ```
+
+The canvas follows the system's theme as the program starts (`dark_mode`: the browser's in the playground, the
+system's appearance natively): `paper` is its blank color, light or dark, and `ink` the color that stands out on it,
+so `clear(paper)` and `label(10, 20, "hi", ink)` read well in both. A named color like `white` stays that color.
 
 Shapes: `dot`, `rect`, `circle`, `line`, `label(x, y, words, color, size)`; colors `red`, `rgb(…)`, `hsv(…)`,
 `with_alpha`. Without `canvas(…)`, `show()` takes a default size. Under `warp --no-window` the picture is written as a
