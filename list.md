@@ -193,7 +193,7 @@ xs = [1 2]
 `a = []` and `b = {}` start empty, and Python's list and dict words work as aliases: `xs.pop(i)`, `xs.clear()`,
 `xs.extend(ys)`, `reversed(xs)`, `tuple(xs)`, `m.pop(k)`, `m.items()`, `m.update(n)`, `m.setdefault(k, d)`,
 `dict.fromkeys(ks, v)`. `xs.index(x)` counts from 0 as in Python; warp's own `xs.index_of(x)` is the position, from 1.
-Built-in types convert as calls: `hex(255)` is 0xFF, `byte(65)` 0x41, `decimal(1/6)` 0.16̅.
+Built-in types convert as calls: `hex(255)` is 0xff, `byte(65)` 0x41, `decimal(1/6)` 0.16̅.
 
 # Typed lists
 Lists of objects are denoted by semantic plural 's':
