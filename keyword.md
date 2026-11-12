@@ -106,6 +106,7 @@ scripts/update_words.py fails when a keyword of warp's sources is missing here).
 | case | | a variant of an enum (Swift) | `enum Shape { case circle(radius: int); case square(side: int) }; s = Shape::square(4); s.side` → `4` |
 | default | `_`, other, else | the switch branch for every other value | `x = 7; match x { 1: 'one' _: 'many' }` → `"many"` |
 | try | | catch an error; a bare `try` keeps it as the value | `try { 1/0 } catch { 'caught' }` → `"caught"`, `r = try 10/0; r failed` → `yes` |
+| default | otherwise, failing, except, rescue | `x default y`: y when x raises or is ø (`??` replaces only ø) | `m = {}; m["a"] default 0` → `0` |
 | catch | except | handle the error of `try` | `try { raise 'oops' } catch e { e }` → `Error("oops")` |
 | finally | | runs after try either way | |
 | raise | throw, fail, panic | make an error | `throw 'bad'` → `Error("bad")` |

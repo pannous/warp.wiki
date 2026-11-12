@@ -76,6 +76,18 @@ try { raise "boom" } catch e { e.message }   # "boom"
 ```
 Python's `try: … except: …` works too.
 
+`X default Y` is the one-line fallback: Y when X raises or is ø, else X, a falsy X kept. `otherwise`, `failing`,
+`except` and `rescue` spell it too, and so does `try X except Y`. `X ?? Y` replaces only ø, as in C#, JavaScript and
+Swift: a raise in X stays a raise. `X or Y` replaces every falsy X.
+```wasp
+m = {}
+m["a"] default 0   # 0
+m["a"] ?? 0        # error: no field a
+x = ø; x ?? 5      # 5
+0 default 10       # 0
+0 or 10            # 10
+```
+
 `finally` runs whatever happens; the value of `try`, or its Error, stays the result:
 ```wasp
 n = 0
