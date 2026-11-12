@@ -135,11 +135,10 @@ The standard library module list (notes/stdlib.md): standard functions of every 
 - `partition(xs, f)`: [kept, rest]: the elements f holds for, and the others
 - `max_by(xs, f)`
 - `min_by(xs, f)`
-- `group_by(xs, f)`: {key: [elements]}: the elements by the text of f's value
+- `group(xs, by)`: {key: [elements]}: the elements by the text of the value `by` gives each: group(words, by: w => w[0])
 - `tally(xs)`: {element: how often}
 - `zip_with(a, b, f)`
 - `sum_by(xs, f)`
-- `count_by(xs, f)`
 - `rotate(xs, n)`: the elements moved n places to the left
 - `interleave(a, b)`
 - `dedupe(xs)`: without runs of equal neighbours
@@ -149,7 +148,7 @@ The standard library module list (notes/stdlib.md): standard functions of every 
 - `argmax(xs)`: the index (from 0, like xs[i]) of the greatest element, the first of equal ones
 - `argmin(xs)`
 - `pairwise(xs)`: the neighbours: pairwise([1, 2, 3]) is [[1 2] [2 3]]
-- `split_at(xs, n)`: [the first n, the rest]
+- `split(xs, at)`: [the first n, the rest]
 - `cartesian(a, b)`: every pair of an element of a and one of b
 - `mode(xs)`: the most frequent element, the first of equally frequent ones
 - `variance(xs)`: the population variance and standard deviation
@@ -238,7 +237,6 @@ The standard library module text (notes/stdlib.md): standard functions of every 
 - `is_lower(t)`
 - `remove_prefix(t, prefix)`
 - `remove_suffix(t, suffix)`
-- `count_of(t, part)`: how often part occurs, not overlapping: count_of("banana", "an") is 2
 - `is_palindrome(t)`
 - `word_count(t)`
 - `snake_case(t)`: "helloWorld", "Hello World", "hello-world" → "hello_world"

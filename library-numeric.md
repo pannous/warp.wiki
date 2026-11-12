@@ -9,7 +9,7 @@ use numeric
 ## Examples
 
 ```warp
-find_root(x => x * x - 2, 0, 2)
+root(x => x * x - 2, 0, 2)
 ```
 → `1.4142135623724243`
 

@@ -217,7 +217,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | word | aliases | meaning | example |
 |---|---|---|---|
 | where | | filter | `[1, 2, 3, 4] where it > 2` → `[3 4]` |
-| sort_by | | sort by a key function | `["bbb", "a", "cc"].sort_by(it => it.length)` → `['a' "cc" "bbb"]` |
+| sort … by: | | sort by a key function | `["bbb", "a", "cc"].sort(by: it => it.length)` → `['a' "cc" "bbb"]` |
 | slice | | a 0-based, end-exclusive slice | `[1, 2, 3, 4].slice(0, 2)` → `[1 2]` |
 | add … to | | append | `xs = [1, 2]; add 3 to xs; xs` → `[1 2 3]` |
 | all | | apply to every item | `add(a, b) := a + b; add(all [1, 2], 10)` → `[11 12]` |
