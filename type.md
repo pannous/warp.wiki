@@ -45,7 +45,7 @@ friends = 3 * person
 [[argument]]s have an additional syntax in which the type and the variable name conincides 
 
 ```
-fibonacci number = if number<2 : 0 else fibonacci(number - 1) + fibonacci it - 2
+fibonacci number = if number<2 : number else fibonacci(number - 1) + fibonacci it - 2
 ```
 
 Types can have [[alias]]es and [[cast]] operators to keep the forest of types clean.
@@ -56,7 +56,7 @@ This is called [[matching]] by type name.
 When scripting or writing small projects, developers may chose to omit types thanks to [[type-inference]].
 Otherwise adding types is encouraged, though never obligatory:
 ```
-fib of int = if it<2 : 0 else fib(it - 1) + fib it - 2
+fib of int = if it<2 : it else fib(it - 1) + fib it - 2
 ```
 
 An omitted type and `any` are not the same: `f(x)` asks the compiler to infer the type and build a fitting version,
