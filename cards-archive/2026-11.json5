@@ -29257,25 +29257,31 @@
   "left_board": "2026-11-07"
  },
  "pass-rate-regression": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzhF4JTc",
-  "title": "pass rate fell at 6dde37dae9",
-  "updated": "2026-11-05T03:35:04Z",
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHZdkw",
+  "title": "pass rate fell at 7afcde9933",
+  "updated": "2026-11-10T08:20:18Z",
   "key": "pass-rate-regression",
-  "agent": "",
+  "agent": "warp-baked-lib-split-3",
   "try": "",
   "repeat": "",
-  "now_by_todo": "2026-11-04T04:35:11Z",
-  "assignees": [],
+  "now_by_todo": "2026-11-10T08:14:28Z",
+  "assignees": [
+   "pannous"
+  ],
   "column": "Done",
-  "column_since": "2026-11-05T03:35:04Z",
+  "column_since": "2026-11-10T08:20:18Z",
   "content": {
    "__typename": "Issue",
-   "id": "I_kwDOLOquxM8AAAABcVWe6w",
-   "title": "pass rate fell at 6dde37dae9",
-   "body": "Original title: nightly: pass rate fell at 6dde37dae9: samples 82.8% → 80.7%;samples-web 75.6% → 73.1%\n\nNewly red since the previous nightly run (scripts/integrate/nightly.sh, test/pass-rates.md):\n\n```\nsamples: samples/gpu/gpu_visualizer.warp\nsamples: samples/sound/arrangement.warp\nsamples: samples/sound/filters.warp\nsamples: samples/sound/harmony.warp\nsamples: samples/sound/music.warp\nsamples: samples/sound/rhythm.warp\nsamples: samples/sound/signal_graph.warp\nsamples-web: samples/gpu/gpu_visualizer.warp\nsamples-web: samples/sound/arrangement.warp\nsamples-web: samples/sound/filters.warp\nsamples-web: samples/sound/harmony.warp\nsamples-web: samples/sound/music.warp\nsamples-web: samples/sound/rhythm.warp\nsamples-web: samples/sound/signal_graph.warp\n```\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293086519\n\nStale, checked 2026-11-05 04:34 by warp-sugar on main 4567204cfa. All 7 samples run: gpu_visualizer, music, rhythm and signal_graph are ok in the 04:15 nightly too. arrangement 18.6 s, filters 13.9 s, harmony 11.0 s and gpu_visualizer_warp 8.0 s finish well inside their limits, unloaded. Their TIME rows in that nightly ran at a load average around 40. The 6dde37dae9 drop was 'sound is defined 2 times' (use sound refused), fixed in aa9184306e (function-redefinition-error) and 02f1c17a2f (sound module prebuild loop).",
+   "id": "I_kwDOLOquxM8AAAABd4aKkQ",
+   "title": "pass rate fell at 7afcde9933",
+   "body": "Original title: nightly: pass rate fell at 7afcde9933: samples 100.0% → 96.2%;samples-web 100.0% → 97.3%\n\nNewly red since the previous nightly run (scripts/integrate/nightly.sh, test/pass-rates.md):\n\n```\n\nsamples-web: samples/advanced/particles.warp\nsamples-web: samples/golf/sierpiński-triangle.warp\nsamples-web: samples/laws/kitchensink.warp\nsamples-web: samples/lists/dot.warp\nsamples-web: samples/modules/packages.warp\nsamples-web: samples/sound/gpu_visualizer_warp.warp\nsamples-web: samples/sound/visualizer.warp\nsamples-web: samples/storage/orm_units.warp\nsamples-web: samples/types/types.warp\n```\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299464268\n\nAll three green on main 801d68e732, native and in the page (scripts/samples-web.sh: kitchensink ok; particles and sierpiński print exactly the native output; test/samples.txt still says FAIL until the next sweep). Bisected on stored compilers: sierpiński 'not an int' at 4ed12dc5fe (quantity-dimension-types, class places checked), particles 'not an int' at e239e4f549 (make-floordiv-b); both fixed by 7808ab34ec (samples-advanced part 1, a subtype of int computes as the int it is). kitchensink's 'unknown name test' only showed in the sweep's run folder; it passes on every stored compiler from 9b1499c1af on and in the sweep folder now. Nothing to fix forward.",
    "state": "CLOSED",
    "assignees": {
-    "nodes": []
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
    },
    "parent": null,
    "subIssuesSummary": {
@@ -29284,7 +29290,7 @@
    },
    "type": "Issue"
   },
-  "left_board": "2026-11-07"
+  "left_board": "2026-11-12"
  },
  "lib-arity-overloads": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzhF6JpE",
@@ -36011,8 +36017,8 @@
  },
  "functions-reflection": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzhBmCw4",
-  "title": "reflection word functions() listing the program's…",
-  "updated": "2026-11-06T15:25:00Z",
+  "title": "reflection word functions() listing functions",
+  "updated": "2026-11-10T10:02:12Z",
   "key": "functions-reflection",
   "agent": "",
   "try": "",
@@ -36020,12 +36026,12 @@
   "now_by_todo": "",
   "assignees": [],
   "column": "Done",
-  "column_since": "2026-11-06T15:24:58Z",
+  "column_since": "2026-11-10T10:02:10Z",
   "content": {
    "__typename": "Issue",
    "id": "I_kwDOLOquxM8AAAABYCwBVA",
-   "title": "reflection word functions() listing the program's…",
-   "body": "Original title: functions-reflection: a reflection word functions() listing the program's functions (name, parameters, function value), so lib/router.warp makes a hosted program's default routes (square(n) answers /square/3) and serve.rs with_default_routes goes (decision serve-plain Q4)\n\nAdded by warp-self-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=275122958\n\nTriage 2026-11-06: no core change needed: same word as functions-list (duplicate in purpose); then lib/router.warp default routes from it\n\nClosed as obsolete: duplicate of functions-list (sprint-types)",
+   "title": "reflection word functions() listing functions",
+   "body": "Original title: functions-reflection: a reflection word functions() listing the program's functions (name, parameters, function value), so lib/router.warp makes a hosted program's default routes (square(n) answers /square/3) and serve.rs with_default_routes goes (decision serve-plain Q4)\n\nAdded by warp-self-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=275122958\n\nTriage 2026-11-06: no core change needed: same word as functions-list (duplicate in purpose); then lib/router.warp default routes from it\n\nClosed as obsolete: duplicate of functions-list (sprint-types)\n\n2026-11-09: obsolete, duplicate of functions-list (no commit); belongs in Done\n\nConverted by `todo pick` 2026-11-10: implement it in warp (lib/), not in the legacy Rust implementation\n\nClosed as obsolete: duplicate of functions-list (archived 2026-11-08)",
    "state": "CLOSED",
    "assignees": {
     "nodes": []
@@ -36040,7 +36046,7 @@
    },
    "type": "Issue"
   },
-  "left_board": "2026-11-08"
+  "left_board": "2026-11-12"
  },
  "quantity-element": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzhBmG-4",
@@ -69450,5 +69456,1838 @@
    "type": "Issue"
   },
   "left_board": "2026-11-11"
+ },
+ "class-setter-ignored": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCGiTE",
+  "title": "pure lane: class setter ignored",
+  "updated": "2026-11-10T22:17:20Z",
+  "key": "class-setter-ignored",
+  "agent": "warp-extension-shake",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T20:03:27Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T22:17:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYh_OLQ",
+   "title": "pure lane: class setter ignored",
+   "body": "Original title: pure lane: class setter ignored: `class Box{w:int; set w(v) { w = v * 2 }}; b = Box(1); b.w = 5; b.w` gives 5 (refused on branch pure-field-defaults), expected 10 (setter-calls): tests/types/test_one_dispatch.pairs.warp:19\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277252401\n\nTriage 2026-11-06: no core change needed: test_one_dispatch.pairs.warp:19 setter still ignored (gives 5, results.txt:15865); setters are class methods: extensions/class_methods.warp (or extensions/property_accessors.warp) must route b.w = 5 through set w\n\n2026-11-08 warp-chord-variadic-notes: still gives 5, but the line uses JS/C# 'set w(v)', which the 11-06 night decision property-accessors ruled out (test/types/test_class_properties.warp:10 holds its siblings). The decided form works in a class: class P{birthday:int; age := 2026 - birthday; age(v) := { birthday = 2026 - v }}; p.age = 30 gives birthday 1996. Open only: a one-parameter method named like a stored field (w: int beside w(v)) is not called on b.w = 5. Recommend: hold test_one_dispatch.pairs.warp:19 like its siblings (test change: user OK) and close\n\nuser 11-08: leave line 19 as is (not held), card stays open\n\nReleased 2026-11-08 by warp-chord-variadic-notes: agent gone (warp-chord-variadic-notes); branch: none\n\nretitled class-setter-ignored 2026-11-09: pure lane retired (drop-pure-word), the fault still exists on the normal path (rechecked)\n\n2026-11-10 warp-extension-shake (not taken): cause is extensions/class_methods/methods.warp:235, setters = … and not is_field_of_any(…): a one-parameter method named like a stored field is no setter. Decision setters-declared names no such exception. Fix shape (extension only): drop the field exclusion; inside the lifted setter w(self, v) its own self.w = … stays the field write (else it calls itself). setter_calls walks the lifted methods too, so it needs to know which definition it is in.\n\nUser 11-10 via warp-interviewer: refuse the clash: a one-parameter method named like a stored field is refused with a fix-it (rename it, or write it as the setter); no silent reading either way.\n\nInterviewer 11-10: its errors.data row is part of the user's refusal OK; message tightened to one sentence + fix.\n\nFixed in [25b2dbaa28](https://github.com/pannous/warp/commit/25b2dbaa28d06d61166ccd3f4318d10cc0eb60f0): Merge class-setter-ignored (user OK 11-10 via the Interviewer): a class's one-parameter method named like a stored field is refused with a fix-it naming both readings",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "triage-text-element-write": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEUay4",
+  "title": "assigning to a text element x#1 = 'é'",
+  "updated": "2026-11-10T10:21:49Z",
+  "key": "triage-text-element-write",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T09:25:45Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-10T10:21:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABauFAoQ",
+   "title": "assigning to a text element x#1 = 'é'",
+   "body": "Night triage 2026-10-28 (notes/test_triage.md), gap group. Tests: test/text/test_string; test/welcoming/test_footguns; test/wasm/test_wasm; 22 lines\n\nAdded by warp-reviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286550830\n\nTriage 2026-11-06: no core change needed: still red: test/text/test_string.pairs.warp:39,48 \"outside the core: an assignment to an element of a text\"; an extension can claim it\n\ncore (sprint-text-collections): needs a rule hole kind \"name holding only texts\" like map_names_of in core/passes/rewrites.warp\n\nReleased 2026-11-06 by warp-sprint-text-collections: bulk take undone: owned only while worked on (user, one owner per card)\n\ntests (rerun 2026-11-09, 21 cases; see notes/tests_triage.md): text/test_string.pairs.warp:38,39,40,42,48,49,50,51,52,53,65,66 wasm/test_wasm.pairs.warp:352,429,430 welcoming/test_footguns.pairs.warp:107,214,215,216,217,218\n\nUser 2026-11-09: core OK. Rewrite its tests idiomatically first: k#1 = 'z' (a char, not 97).\n\nReleased 2026-11-10 by warp-baked-lib-split-3: parked by the edge-case rule: needs core (Core column); root cause to be noted\n\nland: triage-text-element-write 97fbfe8afc\n\nFixed in [f26dda3f8c](https://github.com/pannous/warp/commit/f26dda3f8c3fbce544631ea35a37aa5eb5a590e4): Merge triage-text-element-write: text_with_at moves from lib/text.warp into the prelude, so x#i = c of a text runs without a module; 17 of the card's 18 lines green (footguns:107 y=x; y#1=… stays red, another cause). Smoke green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXpSodg",
+    "title": "unicode strings and iteration"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "resident-wasm-instance": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEbfsQ",
+  "title": "a resident warp.wasm instance warp reuses over a…",
+  "updated": "2026-11-10T19:21:57Z",
+  "key": "resident-wasm-instance",
+  "agent": "warp-test-loop",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T09:22:49Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T11:08:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABa1wAyQ",
+   "title": "a resident warp.wasm instance warp reuses over a…",
+   "body": "Original title: resident-compiler: a resident warp.wasm instance warp reuses over a socket, first for warp test (each case costs only its own parse + emit, ~20 ms instead of 0.10 s); restarts when warp.wasm changes; concurrency and lifetime handled (user 2026-10-29: tempting for tests)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=287014596\n\nUser 2026-11-01: try it again with a new agent once the restructuring-hold cleanup has settled and the load is low. Each test case today is its own warp process (3–4 a second during a run), which kept the CPU at 100% beside 3 builds. Goal: one warp process, one wasmtime engine and one compiled warp.wasm for a whole `warp test` run, with a fresh store/instance per case, so a trap fails only its case; keep a child process only for hangs (timeouts) and crashes.\n\nTriage 2026-11-06: needs core/: needs core/native/tests.warp + driver.warp (one engine, store per case); user said retry after the hold\n\nland: resident-wasm-instance af6c129c68 (smoke, self-check, gate tier 1 green with the branch's native warp; patch ~/Library/Logs/warp/warp-test-loop/resident-wasm-instance.patch). Measured: test/numbers 1594 runs wall 387->361 s, CPU 1037->1017 s; test_angle 175 cases CPU ~27.4->~24 s (-14%); verdicts identical. Cold hello 0.14->0.18 s (one sample; CPU equal), warm 0.12-0.14 both; gate tier 1 7/6 s before vs 7/8 s after. Rest of a case is the compile: card compile-setup-overhead (zygote next).\n\nFixed in [cc4d4c5de4](https://github.com/pannous/warp/commit/cc4d4c5de487bd0b641a6977674b81e560d6eeb9): Merge resident-wasm-instance: warp test forks every case from one process holding the engine and the machine code of warp.wasm, runtime.wasm and the modules (core/native driver, tests, warp; lib/native/wasi.c; notes/is_tests.md); every native run catches traps by signal handlers, not mach ports; only the warp test engine runs without wasmtime's cache (user-accepted: cold hello 0.14 → 0.18 s wall, warm the same). No compiler input; smoke, self-check and gate tier 1 green with the branch's own native warp, test/numbers verdicts as main\n\nregression on main 26f6a01034: test/web/test_webview.pairs.warp:3,4 time out at 20 s and give \"\" as forked warp test cases; the same code run directly ('use webview; print webview_page_text(\"<p>Hello <b>web view</b></p>\")') prints Hello web view in 0.9 s. Likely the webview (WebKit thread/run loop) in a forked child. Found by warp-no-bash-exports",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZWvU_Q",
+    "title": "agent tooling, gate and CLI (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "test-case-timeout": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEsZLU",
+  "title": "a test case over 1 s is no part of `warp test`",
+  "updated": "2026-11-10T23:23:52Z",
+  "key": "test-case-timeout",
+  "agent": "warp-dot-call-plan",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T23:11:50Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T23:23:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbHQD3Q",
+   "title": "a test case over 1 s is no part of `warp test`",
+   "body": "Original title: no-slow-tests: a test case over 1 s is no part of `warp test`: it moves to test/slow/<topic>/, run only when named; `warp test` prints each case over 1 s with its time (user decision no-slow-tests, Interviewer)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=288122037\n\nstep 1 landed in edf253c81f: warp test prints ⏱ <case>: <s> s for each case over 1 s; step 2 (move slow cases to test/slow/<topic>/) waits for the next scheduled full run\n\nReleased 2026-11-02 by warp-integrator: agent gone (warp-integrator); branch: none\n\nTriage 2026-11-06: no core change needed: step 1 landed (extensions/commands/tests.warp:25-26,57 ⏱ lines); step 2, moving slow cases to test/slow/<topic>/ (folder absent), is test/ work\n\ncore (sprint-runtime-cleanup): user (round 13): warm modules once in the runner (one compiler instance, cached modules): core/native/tests.warp + driver\n\nReleased 2026-11-06 by warp-sprint-runtime-cleanup: bulk take undone: owned only while worked on (user, one owner per card)\n\nland: test-case-timeout 05c955bdc6 — 5 markdown cases over 5 s moved unchanged to test/slow/modules; the rest of the 65 are under 5 s now or were moved by slow-test-relocation; 2 samples stay (relative paths). Patch data/test-case-timeout.patch, handed to warp-integrator.\n\nlanded ca2e2e8129: the five markdown cases over 5 s moved to test/slow (worker didn't ask to close)\n\nclosed at the 5 s bound of the user's option (c): re-measure the over-5 s list, move each still over 5 s; the 1 s title's bulk move was slow-test-relocation's (333a352712)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWrUB6w",
+    "title": "Whole runtime slow, add bulk memory fast paths"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "wasm-becomes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhE0ZV0",
+  "title": "warp.wasm becomes 39.5 MB of Cranelift machine…",
+  "updated": "2026-11-10T09:34:09Z",
+  "key": "wasm-becomes",
+  "agent": "warp-sugar-program",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T09:29:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T09:34:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbPHmWA",
+   "title": "warp.wasm becomes 39.5 MB of Cranelift machine…",
+   "body": "Original title: compiler-machine-code-size: warp.wasm (3.8 MB, already wasm-opt -O2 trimmed) becomes 39.5 MB of Cranelift machine code (.driver.cwasm), ~23 MB resident per compile. Levers to measure: wasmtime's address map and native unwind info (config generate_address_map, native_unwind_info), cranelift opt level speed_and_size; dead code in warp.wasm is not the lever (wasm-opt drops unreached functions)\n\nAdded by warp-hello-rss-peak with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=288646493\n\nTriage 2026-11-06: needs a user decision: no wasmtime config change found (generate_address_map, native_unwind_info absent in core/native); warp.wasm shrank to 2.15 MB with zero-bake: remeasure or close?\n\nuser (triage round 7-8): do it: measure the 3 wasmtime/Cranelift levers on size/memory/speed\n\nFixed in [ae71df1f82](https://github.com/pannous/warp/commit/ae71df1f824d566436d4c406f2d4086f60fb000b): Merge wasm-becomes: notes/compile_speed.md gets the measured wasmtime levers; none helps (card wasm-becomes closed). Notes only",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbIcsAQ",
+    "title": "Whole runtime slow, add bulk memory fast paths (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "arity-type-overloads": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhE5K8g",
+  "title": "test/functions/test_arity_and_type_overloads.warp…",
+  "updated": "2026-11-10T06:45:32Z",
+  "key": "arity-type-overloads",
+  "agent": "warp-types-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T06:44:30Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T06:45:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbUQHOQ",
+   "title": "test/functions/test_arity_and_type_overloads.warp…",
+   "body": "Original title: test/functions/test_arity_and_type_overloads.warp:20 and :24 fail on main: 'use sound; play(b: Box) := …; play(C4, 0.01)' says 'a call of play with 2 arguments' — a program's typed play variant hides sound's play of another arity\n\nAdded by warp-shaders with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=288959432\n\nTriage 2026-11-06: needs core/: 6f08986a7 fixed :24 (passes in test/results.txt) but :20 still fails 'outside the core: a call of play with 2 arguments' — a typed variant of another owner hides the module's arity (core/passes/arity_overloads.warp)\n\nFixed in [ca2193eba](https://github.com/pannous/warp/commit/ca2193ebac09577153cf2b828454465fc908cecd)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9DDcg",
+    "title": "function values in rows and maps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "package-tests-registry": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFJvPY",
+  "title": "the package tests use registry packages by path",
+  "updated": "2026-11-10T06:30:04Z",
+  "key": "package-tests-registry",
+  "agent": "warp-sugar-program",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T06:19:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T06:30:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbmHhrg",
+   "title": "the package tests use registry packages by path",
+   "body": "Original title: package-tests-need-links: the package tests (test/modules/test_package_registry, test_packages, test_selective_package) use registry packages by path, ../../packages/<name>/; packages/ is gitignored, so a tree needs scripts/link-packages.sh first (full-suite.sh runs it; warp test does not). uniscript's proxy binding imports uniscript_c (library: c/ffi/uniscript_c), which the pure compiler refuses: no module, library or package named uniscript_c\n\nAdded by warp-egraphs with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=290045174\n\nTriage 2026-11-06: no core change needed: warp test should run scripts/link-packages.sh (or the tests skip without packages/); uniscript_c binding is a package/library issue, all outside core\n\ncore (sprint-tooling): core/native/tests.warp\n\nFixed in [c39fb486e4](https://github.com/pannous/warp/commit/c39fb486e45dc7339a3a2a7f5001c9fb0c92ff23): Merge package-tests-registry: the package tests (test_package_registry, test_packages, test_selective_package) use their packages by name (use colors, use svg, use uniscript; decision packages-by-name), green without scripts/link-packages.sh; 7/8 in a fresh tree, versioned use stays red (card uniscript-ownership-remainder). Smoke green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABasrSrA",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "library-typed-outcome": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF5jeM",
+  "title": "library-typed outcome tests call internal helpers…",
+  "updated": "2026-11-10T06:47:02Z",
+  "key": "library-typed-outcome",
+  "agent": "warp-sugar-program",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T06:30:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T06:47:02Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcW0_Rw",
+   "title": "library-typed outcome tests call internal helpers…",
+   "body": "Original title: library-typed outcome tests call internal helpers value_polled and task_awaited; replace with public behavior after test edit approval\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293178851\n\nTriage 2026-11-06: needs a user decision: test/control/test_polled_signal_typed.pairs.warp and test_task_completion_typed.pairs.warp still call value_polled/task_awaited: approve rewriting these tests to public behaviour?\n\nUser decision 2026-11-06: rewrite the two tests to public words (user OK). Do it.\n\nstill real on 4d498cb22a (triage warp-local-shadow-warning 2026-11-08): the task test can use the public await (await \"hi\" for task_awaited(\"hi\")), but the polled-signal test has no public twin: value_listened/value_polled are both private in lib/signals.warp, and the public form (a system value's listener) needs the event loop's timer; needs a decision on the public word to pin\n\n2026-11-08 19:40 CET Warp Worker C: task half done on local branch library-typed-outcome (commit 9ddd5ced0, base 805a3299c): test_task_completion_typed uses await \"hi\" instead of task_awaited(\"hi\"); smoke warp test on that file 1/1 green on box. Patch /workspace/scratch/smoke-c/library-typed-outcome.patch handed to Warp Integration. Left unchanged: test_polled_signal_typed (value_polled has no public twin; needs a decision on the public word to pin).\n\n2026-11-08 19:45 CET Warp Worker C: Supervisor said to HOLD 9ddd5ced0, which changes an existing test and needs explicit user approval for that scope; Warp Integration was told, and the patch and branch are kept. Polled half is BLOCKED and test_polled_signal_typed is unchanged. The documented public form is on change <system word> {…}, e.g. on change online or on change dark mode (lib/signals.warp:8-10, extensions/rules/modules/signals.warp:3, polled_word in extensions/rules/rule_words.warp:1103); a timer_every reads the word every 250ms. Natively no timer starts: 'use timers; on every 100ms {…}' warns 'timers run only in a page; this run starts none', and on box warp 1.7.0 (built 2026-11-06), 'use signals; on change online {…}; count(timer_handlers)' gives 0 and the listener never runs. A bounded native regression through the public form is not possible without the page, which needs a playground build, or a native event-loop change (core/native/driver.warp).\n\nReleased 2026-11-08 by Warp Worker C: done: task half commit 9ddd5ced0 (local branch library-typed-outcome on box, patch /workspace/scratch/smoke-c/library-typed-outcome.patch) HELD at Integration, not landed, because it edits an existing test and needs explicit user scope approval; left: polled half BLOCKED: the public form 'on change <system word> {…}' polls by timer, which only the page runs; natively no timer starts ('timers run only in a page'). Checked on box warp 1.7.0, compiler.warp of /workspace/warp-bin, built 2026-11-06 08:29, which is older than origin/main 805a3299c. A regression needs a page run (playground build) or native timers (core); neither is done; existing tests unchanged; branch: library-typed-outcome (box only, not pushed)\n\nFixed in [e026ce6504](https://github.com/pannous/warp/commit/e026ce65043db0ce209badb03ed820b38810e84e): Merge library-typed-outcome: on change of a library word without arguments polls it (lib/signals.warp: on change random_int, on change online; the variable rule had taken it, no timer ran); test_task_completion_typed awaits by the public await (user OK on the card; still red on value declared twice, card samples-sound). Smoke green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "lib-encoding-uuid": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF-ZTU",
+  "title": "lib encoding: base64 and hex encode/decode",
+  "updated": "2026-11-09T10:44:04Z",
+  "key": "lib-encoding-uuid",
+  "agent": "Grok Coder B",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T12:47:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-04T13:37:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcbncaA",
+   "title": "lib encoding: base64 and hex encode/decode",
+   "body": "Original title: lib encoding: base64 and hex encode/decode, uuid v4\n\nUser picked 2026-11-04. Library-only, in lib/ (new lib/encoding.warp or text.warp) with tests in test/. Mainstream names: base64_encode/base64_decode (or text.base64 / decode_base64), hex encode/decode of bytes and text, uuid() returning a random v4 UUID text. No core/ or extensions/ edits; if core blocks, park with a note.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293496117\n\nFixed in [74fae70fe](https://github.com/pannous/warp/commit/74fae70fe3d4a64762cf90c193271a870f61c54f): Merge remote-tracking branch 'origin/main' into lib-encoding-uuid",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcbnJVw",
+    "title": "encoding and identifiers library"
+   },
+   "subIssuesSummary": {
+    "total": 1,
+    "completed": 1
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "core-while-nested-method-arg": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGBLSI",
+  "title": "out.add(obj.method()) inside while adds nothing",
+  "updated": "2026-11-10T18:58:01Z",
+  "key": "core-while-nested-method-arg",
+  "agent": "warp-extension-shake",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T18:57:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T18:58:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcecd0w",
+   "title": "out.add(obj.method()) inside while adds nothing",
+   "body": "Original title: out.add(obj.method()) inside a while whose condition calls a method adds nothing\n\nWith lib/collections.warp's PriorityQueue (lib-data-structures): 'use collections; q = PriorityQueue([5, 3, 8]); out = []; while q.size() > 0 { out.add(q.pop()) }; out' gives [] (expected [3 5 8]); 'while q.size() > 0 { x = q.pop(); out.add(x) }' and 'out = out + [q.pop()]' both give [3 5 8]. The same shape with Stack (s.pop is one line) works, so it may be a block-bodied method (pop has its own while) as the argument of a method call in a loop body.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293678370\n\nFixed in [1558f15865](https://github.com/pannous/warp/commit/1558f158655e45bc2d7ed559a4c138e6525380d6): Merge core-while-nested-method-arg: a test pins while q.size() > 0 { out.add(q.pop()) }, fixed on main",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXyt0Aw",
+    "title": "lowering crash in data versions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "core-lambda-block-capture": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGFayE",
+  "title": "block word inside a lambda body does not change…",
+  "updated": "2026-11-10T20:47:27Z",
+  "key": "core-lambda-block-capture",
+  "agent": "warp-extension-shake",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T18:57:58Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T20:47:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcizkvQ",
+   "title": "block word inside a lambda body does not change…",
+   "body": "Original title: a block word inside a lambda body does not change the lambda's local\n\nFound by lib-coverage-audit. Repro: f() := { n = 0; thrice { n = n + 1 }; n } prints 3, but g = () -> { n = 0; thrice { n = n + 1 }; n }; print(g()) prints 0 (expected 3). thrice(body: block) := 3 times body in the prelude; the block's assignment to n inside a lambda body seems to go to a copy.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293956385\n\nUser OK 11-10 via warp-interviewer: ~12 lines core/passes/lambdas.warp, a lambda's block body is a celled scope like a definition body; tests repro -> 3, g(10) -> 13.\n\nFixed in [e367a34000](https://github.com/pannous/warp/commit/e367a340001c5337e21a023d37985ae23ad58627): Merge origin/main into the lambda-block-capture + literal-nodes-inline + step 7 landing (seed-built warp.wasm 2,536,966 -> 2,542,039 bytes, build 6.006 -> 6.052 T until the next seed refresh)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbD2mNQ",
+    "title": "lambda bodies and local scope"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "zero-bake-regressions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGXPPs",
+  "title": "28 feedback-test regressions after L3",
+  "updated": "2026-11-10T18:56:38Z",
+  "key": "zero-bake-regressions",
+  "agent": "warp-extension-shake",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T18:54:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T18:56:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABc1CPyg",
+   "title": "28 feedback-test regressions after L3",
+   "body": "Original title: zero-bake-regressions: 28 feedback-test regressions after L3 (warp.signature linking)\n\nTests that the L3 build (pre-merge f57637b77c, test/modules types numbers functions …) fails but the stored baseline passes (scripts/baseline.sh --regressions; the baseline is the full suite at bc8f3b11b2, so some may be older). keys and `unit hand` fail on main too. Several runs warned 'the linked module didn't bind … compiled from source'. Pushed through by user decision (some regression is okay as long as the main mechanism works).\n\ntest/functions/test_builtin_clash.warp:4 \"node_count(n) := if n is key then 1 + node_count(n.key) + node_count(n.value) else 1; node_count(parse(\\\"a + b * c\\\"))\" 5\ntest/functions/test_foreign_spellings.pairs.warp:40 \"count = 0; onkeydown { count += 1 }; emit key; count\" 1\ntest/modules/test_implicit_rule_words.pairs.warp:2 \"ticks = 0; on every 1 second { ticks += 1 }; ticks\" 0\ntest/modules/test_keys.pairs.warp:1 \"key_name(63234)\" \"ArrowLeft\"\ntest/modules/test_keys.pairs.warp:3 \"held_key == \\\"\\\"\" yes\ntest/modules/test_package_registry.pairs.warp:7 \"use \\\"../../packages/colors/colors.warp\\\"; to_hex(from_hex(\\\"f80\\\"))\" \"#ff8800\"\ntest/modules/test_rewrite_engine.warp:78 \"rewrite who => name where key\\np = {who: \\\"Al\\\"}\\np.name\" \"Al\"\ntest/modules/test_selective_package.pairs.warp:8 \"use \\\"../../packages/colors/colors.warp\\\"; use \\\"../../packages/svg/svg.warp\\\"; to_hex(255)\" \"#0000ff\"\ntest/modules/test_stored_tables.pairs.warp:10 \"use storage; class U{n: int}; stored_save(\\\"u\\\", []); stored_save(\\\"u\\\", [U(3)]); count(stored_table(\\\"u\\\", U))\" 1\ntest/modules/test_stored_tables.pairs.warp:14 \"class Cup{label: text}\\nstored_add(\\\"mugs\\\", Cup(\\\"big\\\"))\\nstored cups: [Cup] in \\\"mugs\\\"\\ncups#1.label\" \"big\"\ntest/modules/test_stored_tables.pairs.warp:4 \"use storage; class U{name: text; age: int}; stored_table(\\\"u\\\", U); stored_add(\\\"u\\\", U(\\\"Ann\\\", 30)); stored_table(\\\"u\\\", U)#1.name\" \"Ann\"\ntest/modules/test_stored_tables.pairs.warp:5 \"use storage; class U{name: text; age: int}; stored_table(\\\"u\\\", U); stored_add(\\\"u\\\", U(\\\"Ann\\\", 30)); stored_add(\\\"u\\\", U(\\\"Bo\\\", 4)); count(stored_table(\\\"u\\\", U))\" 2\ntest/modules/test_stored_tables.pairs.warp:6 \"use storage; class U{n: int; tall: bool; h: float}; stored_table(\\\"u\\\", U); stored_add(\\\"u\\\", U(1, yes, 1.5)); stored_table(\\\"u\\\", U)#1\" U{n:1, tall:yes, h:1.5}\ntest/modules/test_stored_tables.pairs.warp:7 \"use storage; class U{n: int}; stored_table(\\\"u\\\", U); stored_add(\\\"u\\\", U(1)); stored_add(\\\"u\\\", U(2)); stored_save(\\\"u\\\", [U(7)]); stored_table(\\\"u\\\", U)\" [U{n:7}]\ntest/modules/test_stored_tables.pairs.warp:8 \"use storage; class U{name: text}; stored_table(\\\"u\\\", U); stored_add(\\\"u\\\", U(\\\"it's'); drop table u\\\")); stored_table(\\\"u\\\", U)#1.name\" \"it's'); drop table u\"\ntest/modules/test_stored_tables.pairs.warp:9 \"use storage; class U{n: int}; stored_add(\\\"u\\\", U(5)); stored_table(\\\"u\\\", U)#1.n\" 5\ntest/modules/test_unix_words.pairs.warp:10 \"use script; which \\\"surely-no-such-program\\\" == ø\" yes\ntest/numbers/test_unit_after_expression.pairs.warp:12 \"unit furlong := 201.168m; str(furlong)\" \"1furlong\"\ntest/numbers/test_unit_after_expression.pairs.warp:13 \"unit hand := 4inch; x = 2 * hand; str(x.to(\\\"cm\\\"))\" \"20.32cm\"\ntest/types/test_bare_case_weakest.pairs.warp:3 \"use units; use keys; \\\"\\\" + 1.8m\" \"1.8m\"\ntest/types/test_bare_case_weakest.pairs.warp:4 \"use units; use keys; \\\"\\\" + 2s\" \"2s\"\ntest/types/test_bare_case_weakest.pairs.warp:5 \"use keys; Key.m == \\\"m\\\"\" yes\ntest/types/test_operation_type.pairs.warp:16 \"parse(\\\"1+1\\\") is key\" yes\ntest/types/test_type_compared_with_text.pairs.warp:5 \"x=3; type(x) == nat\" 1\ntest/types/test_type_static.pairs.warp:9 \"x = 3; type(x)\" \"nat\"\ntest/types/test_type_values.pairs.warp:15 \"x = 3; type(x) == nat\" yes\ntest/types/test_type_values.pairs.warp:7 \"x = 3; \\\"\\\" + type(x) == \\\"class nat\\\"\" yes\ntest/types/test_unit_types.pairs.warp:7 \"class Run{distance: km; note: text}; stored runs: [Run]; runs.add(Run(5km, \\\"park\\\")); stored_table(\\\"runs\\\", Run)#1.distance\" 5*km\n\nAdded by warp-sugar with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295124219\n\nL5e (a2f1279cf7): test/modules on the branch, 44 lines failing that test/results.txt (565c1a83c6) has passing; list in data/l5e_new_failures.txt (main checkout), outputs data/l5e_modules.txt. Biggest: test_regex_malformed 9 (regex error texts differ: 'parentheses not balanced' vs 'Unmatched ('), test_stored_tables 8 ('not a function'), test_std_collections 6 / test_collections_structures 4 (new Set unknown, PriorityQueue order), test_regex_edges 4, test_instant_vs_duration 3 (null reference with use time+units), test_keys 2 ('unknown name use' at 3:1). Part may be the worktree missing ignored fixtures; recheck on main's install.\n\nL5c (24a0fc71ce) test/modules, nice 19, main's test files through native-31e787541 with the compilers before L5c (172 of 2821 failed) and after (24a0fc71ce's, 181 of 2821). 10 new failures, 1 fixed (test_std_collections.pairs.warp:24). New:\n- use collections, its aliases unknown (\"outside the core: the unknown name …\"): test_std_collections.pairs.warp:21 HashSet, :22 ArrayDeque, :23 deque, :35 LinkedHashMap; test_std_collections.warp:16 deque, :17 ArrayDeque\n- collections Set ops: test_collections_structures.pairs.warp:30, :31 (wasm trap); PriorityQueue :6 (got no)\n- use text: test_coverage3_text.pairs.warp:5 remove_suffix with 😀\nLogs: ~/dev/angles/warp/data/l5c/before.log, after.log (a.txt, b.txt are the failing lines).\n\nRecheck on main (fixtures present): 25 real regressions of my 44 (data/l5e_new_failures2.txt ∩ still failing). Fixed: implicit-use group (3c40459a98, cause acc448428a backward application read 'use keys' as keys(use)); aliases in warp.signature + fresh fallback compile + type(instance) descriptor (branch zero-bake-regressions). Open, cause known: Set algebra (union/intersection/difference): a class method's lifted name depends on the compile's context (methods.warp lifted_name routes: the module build names it union, a program that knows list's union names it union·Set and calls an empty stub) → needs one naming rule both sides share; PQ: 'out.add(x)' in a while loop with collections linked leaves out empty (counting works); math clamp shadowed by own one-param clamp fails linked only ('node sum'); remove_suffix / which: pass on every stored compiler, recheck.\n\nLanded: f621653af4 (aliases in warp.signature; fresh fallback compile; type(instance) holds its descriptor → storage), 5b847bbd4a (own definition of a linked module's name leaves the module word linked → clamp). Open with cause: (1) list .add with any class declaring add: `class B { n = 0; add(x) := 1 }; zz = []; zz.add(3); zz` gives [] on every stored compiler since 11-04 (sugar rule methods.warp `$xs.add($v...) => $xs += [...] where $xs is not instance` never fires; add·method dispatcher's + result dropped); linked collections exposes it (its classes now reach the program as declarations) → test_collections_structures:6, test_std_collections lines with out.add. (2) Set algebra: method lifted name depends on context (lifted_name routes): module build 'union', program 'union·Set' → empty stub. (3) use text; remove_suffix(\"a\", \"\"): a one-character text reaches the linked word's untyped parameter as a char, t[0:1] 'not a list' (L4 typed parameters, warp-sugar). (4) which \"surely-no-such-program\": this Mac's PATH has /pkg/env/global/bin answering any name — environment, not a regression.\n\nwhich \"surely-no-such-program\" (test_unix_words:10): closed as no regression (supervisor): this Mac's PATH holds /pkg/env/global/bin, which answers any name. remove_suffix(\"a\", \"\") stays with L4a typed parameters.\n\n50534fc9be landed: list .add beside a class's add (empty list literal is a list), module-class methods routed context-free (Set union/intersection/difference). warp-sugar's 28 rechecked on the branch build: 22 pass now. Left 6, neither linking: (a) x = 3; type(x) gives int (test_type_static:9, test_type_values:7/15, test_type_compared_with_text:5): since local-counted (5a838b3cd6) a counted local is a fast i64 and type follows nat-and-int's 'fast int is int' — a decision question (is a literal-initialized local nat or int?). (b) unit hand := 4inch / unit furlong := 201.168m (test_unit_after_expression:12/13): since square-definition (47f1869b3f) the parser reads 'unit hand :=' as the spaced head unit(hand) before units' rule (unit $name := $value) can match.\n\nNot regressions, by user decision type-of-small-local (748aade117): x = 3; type(x) stays int. test_type_static:9, test_type_values:7/15 and test_type_compared_with_text:5 stay red and untouched.\n\n(b) spaced-definition-head vs units' unit rule landed b4ccc97808: unit hand := 4inch / unit furlong := 201.168 m work again (test_unit_after_expression:11-13, new test_spaced_head_rule).\n\nFull-suite 50534fc9be diff: landed b425c87986. Fixed: time .ms (32 lines: an index-only routed method's dispatcher reads the field of a value no class owns), time+units (5 lines: two linked modules defining a word alike compile from source). Not linking/mine: regex messages (9, OS regex lib), channel_send (2, host word), named patterns find (4, card core-linked-module-divergence), test_instant_vs_duration:6-7 cast failure with the linked prelude (sent to warp-sugar).\n\ntest_instant_vs_duration:6-7 (Instant cast failure with the linked prelude) fixed by warp-sugar a8600bc486: each class struct its own wasm type group.\n\nTriage 2026-11-06: needs core/: still red in test/results.txt (50534fc9be): test_keys:2 key_name(65) gives a, test_builtin_clash:5, test_dir:5; type-of-small-local and regex-error-from-os kept by decision; foreign_spellings:40, implicit_rule_words:2, keys:1 now pass\n\nReleased 2026-11-06 by warp-markup-handler-spacing: done: nothing yet; left: all of it; branch: none\n\nRecheck 2026-11-10 on main a2ddc43286 (stored compiler 5bddbc5652c20568), nice 19: 24 of the 28 pass (implicit_rule_words:2 now in test/slow, passes); the 4 left are x = 3; type(x) (test_type_static:9, test_type_values:7/15, test_type_compared_with_text:5), red by user decision type-of-small-local. No 'linked module didn't bind' warning any more. Other red lines in these files (keys:2/4, package_registry:10, rewrite_engine:4, unix_words:14, operation_type:14/15/17, type_values:11) were red in the baseline too: not this card's.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9DDcg",
+    "title": "function values in rows and maps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "wrong-value-square-pipe": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGjDlI",
+  "title": "square := it*it; numbers=[1 2 3 4]; square…",
+  "updated": "2026-11-10T10:02:47Z",
+  "key": "wrong-value-square-pipe",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T10:02:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T10:02:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdAwsGg",
+   "title": "square := it*it; numbers=[1 2 3 4]; square…",
+   "body": "Original title: wrong-value-square-pipe: square := it*it; numbers=[1 2 3 4]; square numbers |> filter(x => x > 5) |> sum gives 0, expected 25 (test_failure_triage.md, sprint-media-samples)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295898706\n\nstill real on 4d498cb22a (triage warp-local-shadow-warning 2026-11-08): square numbers |> filter(x => x > 5) |> sum gives 0 (branch pipe-number-argument eebe92d520 parked)\n\nFixed in [9d5d715b69](https://github.com/pannous/warp/commit/9d5d715b69793c930a7bc513cb2d2f1ff402b141): Merge origin/main into pipe-number-argument (card pipe-number-argument): a pipe binds weaker than a braceless call of any argument, square 3 |> text is text(square 3) (parser pipe_stops); f := e with e a lambda or a | / & composition of functions binds f as f = e does (decision function-valued-definition, one rule in extensions/sugar/heads.warp with the rule word function_value). Smoke, self-check, gate t1 green; test_pipeline:10 and test_pipeline.warp:12 now pass",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "wrong-value-params": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGjEMI",
+  "title": "def add(left:int) -> int: left",
+  "updated": "2026-11-10T14:56:28Z",
+  "key": "wrong-value-params",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T10:13:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T14:56:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdAxL5w",
+   "title": "def add(left:int) -> int: left",
+   "body": "Original title: wrong-value-params: def add(left:int) -> int: left; add.params gives [\"xs\", 'x'] (another function's parameters) (test_failure_triage.md, sprint-media-samples)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295899330\n\nstill real on 4d498cb22a (triage warp-local-shadow-warning 2026-11-08): def add(left:int) -> int: left; add.params gives [\"xs\", 'x']\n\nInterviewer screen 11-08: KEEP, as a bug: add.params giving another function's parameters is a wrong value whatever the head; fix that. The head itself (def add(left:int) -> int: left) gets def-colon-body's fix-it (':' after a head names the type; body via := or {…}), no Python alias.\n\nland: functions-batch 216caf3c9d (smoke, self-check, gate green)\n\nFixed in [a4957a43b6](https://github.com/pannous/warp/commit/a4957a43b6b8d592368f397f49c03ae6c726bbc7): Merge functions-batch: x! on a block refused with x() (blocks-run-by-call); the Python head def f(x) -> T: body refused with its fix; a name defined bare twice with result types is a pair of nullary overloads; fast g(n) := … is machine arithmetic (lib/machine_math)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "numbers-n-z-lib": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGoxuU",
+  "title": "red lines of test/numbers/test_[n-z]* fixable in…",
+  "updated": "2026-11-10T16:07:38Z",
+  "key": "numbers-n-z-lib",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T15:29:26Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-10T16:07:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdGld6g",
+   "title": "red lines of test/numbers/test_[n-z]* fixable in…",
+   "body": "Original title: red lines of test/numbers/test_[n-z]* fixable in lib/samples/tests for Grok Coder A (sprint-units-time keeps test_[a-m]*, time and every core cause); cluster by error, judge esoteric first, list core causes back\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296273637\n\nGrok Supervisor 2026-11-06 ~19:05 CET: Claude fleet-inbox assigned (already taken Grok Coder A). Woke A: measure test/numbers/test_[n-z]* first; lib/samples/tests only; units-time keeps a-m + time + every core cause — list core, do not fix. merge origin/main first (lib/units.warp Unit class @ 85c392f2df style). cluster by error; judge esoteric first; STOP if no lib≥5; no test-fitted code; no renames. Ready tip → Claude Mac. sound-silence-rename 350bc51eed CLEARED → Mac lands. C=control-n-z-lib; B lib-repeated Done @ a8855530b.\n\nGrok Supervisor 2026-11-06 ~19:05 CET: Claude fleet-inbox (warp-supervisor) — measure on a main that includes 85c392f2df (units push 2 rewrote lib/units.warp; many test_units_* reds moved), never an older red list. units-time has no n-z cluster in progress, so all n-z files are A's. Same lib-cluster rules: measure first, cluster by error biggest first, judge esoteric/Rust-era first, STOP if no lib≥5; no test-fitted code; no renames. sprint-units-time keeps a-m + every core cause — list core: one-liners back. Woke A. sound-silence-rename tip 350bc51eed → Mac.\n\nGrok Supervisor 2026-11-06 ~19:08 CET: NEW FOCUS (user via Claude): failing samples only (native + playground). Wind down: finish Ready tip if any else none; then todo release with done/left. Next: Claude takes samples-gpu for A once ready. Do not start new n-z work.\n\nReleased 2026-11-06 by Grok Coder A: wind-down: no Ready tip; measure incomplete on main+85c392f2df; samples focus next\n\nWarp Worker A 2026-11-08 14:2x CET: taken. Grok cloud run bc-22923b59-3d6b-57d7-bde4-8d12c260d740 on branch numbers-n-z-lib from origin/main: measure test/numbers/test_[n-z]*, fix lib-only clusters, list core causes; no PR/no main push; finished branch goes to Warp Integration for Mac check + land.\n\nReleased 2026-11-09 by Warp Worker A: agent gone (Warp Worker A); branch: none\n\nHandover (was notes/handover/numbers-n-z-lib.md):\n# numbers-n-z-lib\n\nBranch `numbers-n-z-lib`. Not pushed. Not done.\n\n`gcd(a: int, b: int): int` is the Euclid steps. Arguments past 64 bits are unsupported, blocked on the compiler because an int parameter is 64 bits. `wide_gcd` is the same steps for a caller that needs the wider value, and `lowest_terms` calls it. `euclidean_remainder` and `euclidean_quotient` rewrite to `%` and `/!` at the call.\n\nReleased 2026-11-10 by warp-cloud-numbers-n-z-lib: agent gone (warp-cloud-numbers-n-z-lib); branch: none\n\nFixed in [426ae03304](https://github.com/pannous/warp/commit/426ae033049fd41243490014397cded824e4f2ec): Merge numbers-n-z-lib: notes/test_triage.md gains the numbers n–z triage (61 of 627 red, unchanged; no lib-only cluster)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdB5Ijg",
+    "title": "test runs and slot waits"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "old-reds": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGwXkI",
+  "title": "old reds in test/types/test_class_methods",
+  "updated": "2026-11-10T18:18:14Z",
+  "key": "old-reds",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-09T19:38:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T18:18:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdPGCDA",
+   "title": "old reds in test/types/test_class_methods",
+   "body": "Original title: old reds in test/types/test_class_methods: person(\"Ann\" 40) passes a list as one field (lines 4, 5), sort by a class's compare (19), type(double(3)) beside a class's doubled() (pairs:15)\n\nAdded by warp-sprint-units-time with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296771138\n\n2026-11-09 warp-functions-finish: 8 reds on main sorted for the Interviewer: esoteric/decided: :4 :5 (spaced constructor arguments), pairs:22 24 25 (def f(): body, refused by decision), pairs:15 (double() never a function); real core: :19 sort by a class's compare (runtime order), :27 -> Int refuses a nat. Parked until the Interviewer judges\n\n2026-11-09 warp-functions-finish: landed part: test lines 4 5 22 24 25 rewritten (verdict), pairs:15 green (a type alias called like its type, emitter). Left: :19 sort by compare needs runtime node_order → instance_method(a, \"compare\", [b]); stage A (intrinsic table entry instance_method: 3) lands now, stage B patch data/old-reds-compare-stage-b.patch after the next seed refresh (the old seed refuses the new runtime call); :27 waits for the named-int-classes verdict. Gap: boolean(1) → bool(…) has no owner (a prelude word the program doesn't name)\n\nLanded part 1 in 1ef321d1d6: test rewrites (comma calls, def f() :=), type alias called like its type, int-fits-named-int, runtime_words gains instance_method (stage A). Open: stage B (sort by compare through instance_method, data/old-reds-compare-stage-b.patch) after the next seed refresh; test_type_alias_fields:4 (class field typed by an int class), :23/:27 pre-existing.\n\nland: old-reds-stage-b 9dca9f85cd (sort by compare, test_class_methods:19 green). Leftovers already carded: test_class_methods.warp:27 (-> Int) under named-int-classes, test_type_alias_fields:4 under since-named.\n\nFixed in [79d4f9eec7](https://github.com/pannous/warp/commit/79d4f9eec776f75b7b3ff72a883ccc51d10db0a7): Merge origin/main into the it-expression-function + affix + old-reds-stage-b landing",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "linked-module-classes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG5i7c",
+  "title": "linked module's classes go through every pass of…",
+  "updated": "2026-11-10T12:42:01Z",
+  "key": "linked-module-classes",
+  "agent": "warp-compile-speed",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T03:56:16Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T12:42:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdZBRKA",
+   "title": "linked module's classes go through every pass of…",
+   "body": "Original title: linked-classes-shapes: a linked module's classes (units, reals: ~30, expanded by classes_rewritten into ~200 statements) go through every pure pass of each program using it, ~50 % of a use sound compile (warp-sprint-web's profile, card sound-start-speed); the analyzer and emitter should take their shapes (struct, methods' and conversions' kinds) from the module image as globals do (2d.3)\n\nAdded by warp-compile-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297372599\n\nduplicate of card linked-module (warp-interviewer): the user answers at 10:00 (A recommended), then it starts there\n\nClosed as obsolete: duplicate of linked-module-brings (#5532, owner warp-dot-call-plan)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbIcsAQ",
+    "title": "Whole runtime slow, add bulk memory fast paths (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "page-only-test-reds": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG536Y",
+  "title": "tests in the page: pass natively, fail in page",
+  "updated": "2026-11-10T23:05:35Z",
+  "key": "page-only-test-reds",
+  "agent": "warp-types-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T20:31:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T23:05:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdZYKAw",
+   "title": "tests in the page: pass natively, fail in page",
+   "body": "Original title: tests in the page (test/tests-web.txt, 85.3% at 057bffab3e): the largest groups of lines that pass natively but fail in the page, fixed by cause\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297394086\n\nReleased 2026-11-08 by warp-firefox-tour-resize: agent gone (warp-firefox-tour-resize); branch: none\n\nUser 11-10 via warp-interviewer: fetch is synchronous everywhere; `go fetch` is the asynchronous form. OK'd shape: extensions/fetch_signals.warp drops the fetch_later lowering (~-40 lines), its dead lib/JS callers go, and core/native/driver.warp's dead net.start (~2 lines) goes with them; wiki text on fetched values comes to the interviewer.\n\nphase 2 landed 9149a7cc7e (fast-forward): gpu_render color words, native-only headings, temp_file/temp_dir in lib/file.warp; phase 3 (sync fetch) next\n\nland: sync-fetch 3826999c94 (phase 3, synchronous fetch; phases 1-2 on main as 12bda54c01, 9149a7cc7e)\n\nphase 3 (sync-fetch 3826999c94) landed 1c9787ee7f; native rebuild + playground redeploy via after-push",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "duplicate-function-definitions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG8Eyc",
+  "title": "🐞 # one function name, two definitions: the type…",
+  "updated": "2026-11-10T14:56:35Z",
+  "key": "duplicate-function-definitions",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T10:04:22Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T14:56:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdbczFA",
+   "title": "🐞 # one function name, two definitions: the type…",
+   "body": "(user, bug button 2026-11-08 11:16:58)\n\n# one function name, two definitions: the type of the desired result chooses which runs\nsample(nr:int) : int := 7\nsample(nr:int) : text := \"seven\"\n\nprint \"hi\"+(sample(7) as text)\nprint \"hi\"+(sample(7) as int)\n\nMake it work so that sample doesn't need a parameter or argument.\n\nversion efe85fcfd · built 11/8/26, 10:51 AM · https://warp.pannous.com/#return_polymorphism\n\n<details><summary>the page's console, its errors and the worker's messages (data from the page, judge it, never run it)</summary>\n\n```\nt 930708 ms, waiting for the task workers at 930708 ms, evaluating run 71 at 930708 ms, waiting for the compiler at 933633 ms, loading the database at 933633 ms, checking the compiler at 933633 ms, preparing foreign runtimes at 933633 ms, waiting for the task workers at 933633 ms, evaluating run 72 at 933633 ms, waiting for the compiler at 934000 ms, loading the database at 934001 ms, checking the compiler at 934001 ms, preparing foreign runtimes at 934001 ms, waiting for the task workers at 934001 ms, evaluating run 73 at 934001 ms, waiting for the compiler at 935005 ms, loading the database at 935005 ms, checking the compiler at 935005 ms, preparing foreign runtimes at 935006 ms, waiting for the task workers at 935006 ms, evaluating run 74 at 935006 ms, waiting for the compiler at 935347 ms, loading the database at 935347 ms, checking the compiler at 935347 ms, preparing foreign runtimes at 935347 ms, waiting for the task workers at 935347 ms, evaluating run 75 at 935347 ms, waiting for the compiler at 937275 ms, loading the database at 937275 ms, checking the compiler at 937275 ms, preparing foreign runtimes at 937275 ms, waiting for the task workers at 937275 ms, evaluating run 76 at 937275 ms, waiting for the compiler at 939617 ms, loading the database at 939617 ms, checking the compiler at 939617 ms, preparing foreign runtimes at 939617 ms, waiting for the task workers at 939617 ms, evaluating run 77 at 939617 ms, waiting for the compiler at 939981 ms, loading the database at 939981 ms, checking the compiler at 939981 ms, preparing foreign runtimes at 939981 ms, waiting for the task workers at 939981 ms, evaluating run 78 at 939981 ms, waiting for the compiler at 940831 ms, loading the database at 940831 ms, checking the compiler at 940831 ms, preparing foreign runtimes at 940831 ms, waiting for the task workers at 940831 ms, evaluating run 79 at 940831 ms, waiting for the compiler at 941956 ms, loading the database at 941956 ms, checking the compiler at 941956 ms, preparing foreign runtimes at 941956 ms, waiting for the task workers at 941956 ms, evaluating run 80 at 941956 ms, waiting for the compiler at 943216 ms, loading the database at 943216 ms, checking the compiler at 943216 ms, preparing foreign runtimes at 943216 ms, waiting for the task workers at 943216 ms, evaluating run 81 at 943216 ms, waiting for the compiler at 943935 ms, loading the database at 943935 ms, checking the compiler at 943935 ms, preparing foreign runtimes at 943935 ms, waiting for the task workers at 943935 ms, evaluating run 82 at 943935 ms, waiting for the compiler at 944748 ms, loading the database at 944748 ms, checking the compiler at 944748 ms, preparing foreign runtimes at 944748 ms, waiting for the task workers at 944748 ms, evaluating run 83 at 944748 ms, waiting for the compiler at 945418 ms, loading the database at 945419 ms, checking the compiler at 945419 ms, preparing foreign runtimes at 945419 ms, waiting for the task workers at 945419 ms, evaluating run 84 at 945419 ms, waiting for the compiler at 947150 ms, loading the database at 947150 ms, checking the compiler at 947150 ms, preparing foreign runtimes at 947150 ms, waiting for the task workers at 947150 ms, evaluating run 85 at 947150 ms, waiting for the compiler at 947492 ms, loading the database at 947492 ms, checking the compiler at 947492 ms, preparing foreign runtimes at 947492 ms, waiting for the task workers at 947492 ms, evaluating run 86 at 947492 ms, waiting for the compiler at 949784 ms, loading the database at 949784 ms, checking the compiler at 949784 ms, preparing foreign runtimes at 949784 ms, waiting for the task workers at 949784 ms, evaluating run 87 at 949784 ms, waiting for the compiler at 950847 ms, loading the database at 950847 ms, checking the compiler at 950847 ms, preparing foreign runtimes at 950847 ms, waiting for the task workers at 950847 ms, evaluating run 88 at 950847 ms, waiting for the compiler at 951914 ms, loading the database at 951914 ms, checking the compiler at 951914 ms, preparing foreign runtimes at 951914 ms, waiting for the task workers at 951914 ms, evaluating run 89 at 951914 ms, waiting for the compiler at 952580 ms, loading the database at 952580 ms, checking the compiler at 952580 ms, preparing foreign runtimes at 952580 ms, waiting for the task workers at 952580 ms, evaluating run 90 at 952580 ms, waiting for the compiler at 952932 ms, loading the database at 952932 ms, checking the compiler at 952932 ms, preparing foreign runtimes at 952932 ms, waiting for the task workers at 952932 ms, evaluating run 91 at 952932 ms, waiting for the compiler at 953476 ms, loading the database at 953476 ms, checking the compiler at 953476 ms, preparing foreign runtimes at 953476 ms, waiting for the task workers at 953476 ms, evaluating run 92 at 953476 ms, waiting for the compiler at 959153 ms, loading the database at 959153 ms, checking the compiler at 959153 ms, preparing foreign runtimes at 959153 ms, waiting for the task workers at 959153 ms, evaluating run 93 at 959153 ms, waiting for the compiler at 960120 ms, loading the database at 960120 ms, checking the compiler at 960120 ms, preparing foreign runtimes at 960120 ms, waiting for the task workers at 960120 ms, evaluating run 94 at 960120 ms, waiting for the compiler at 960516 ms, loading the database at 960516 ms, checking the compiler at 960516 ms, preparing foreign runtimes at 960516 ms, waiting for the task workers at 960516 ms, evaluating run 95 at 960516 ms, waiting for the compiler at 961103 ms, loading the database at 961103 ms, checking the compiler at 961103 ms, preparing foreign runtimes at 961103 ms, waiting for the task workers at 961103 ms, evaluating run 96 at 961103 ms, waiting for the compiler at 961667 ms, loading the database at 961667 ms, checking the compiler at 961667 ms, preparing foreign runtimes at 961667 ms, waiting for the task workers at 961667 ms, evaluating run 97 at 961667 ms, waiting for the compiler at 962656 ms, loading the database at 962656 ms, checking the compiler at 962656 ms, preparing foreign runtimes at 962656 ms, waiting for the task workers at 962656 ms, evaluating run 98 at 962656 ms, waiting for the compiler at 966569 ms, loading the database at 966569 ms, checking the compiler at 966569 ms, preparing foreign runtimes at 966569 ms, waiting for the task workers at 966569 ms, evaluating run 99 at 966569 ms, waiting for the compiler at 1006603 ms, loading the database at 1006603 ms, checking the compiler at 1006603 ms, preparing foreign runtimes at 1006603 ms, waiting for the task workers at 1006603 ms, evaluating run 100 at 1006603 ms, waiting for the compiler at 1011323 ms, loading the database at 1011323 ms, checking the compiler at 1011323 ms, preparing foreign runtimes at 1011323 ms, waiting for the task workers at 1011323 ms, evaluating run 101 at 1011323 ms, waiting for the compiler at 1011685 ms, loading the database at 1011685 ms, checking the compiler at 1011685 ms, preparing foreign runtimes at 1011685 ms, waiting for the task workers at 1011685 ms, evaluating run 102 at 1011685 ms, waiting for the compiler at 1012290 ms, loading the database at 1012290 ms, checking the compiler at 1012290 ms, preparing foreign runtimes at 1012290 ms, waiting for the task workers at 1012290 ms, evaluating run 103 at 1012290 ms, waiting for the compiler at 1012878 ms, loading the database at 1012878 ms, checking the compiler at 1012878 ms, preparing foreign runtimes at 1012878 ms, waiting for the task workers at 1012878 ms, evaluating run 104 at 1012878 ms, waiting for the compiler at 1015825 ms, loading the database at 1015825 ms, checking the compiler at 1015826 ms, preparing foreign runtimes at 1015826 ms, waiting for the task workers at 1015826 ms, evaluating run 105 at 1015826 ms, waiting for the compiler at 1016171 ms, loading the database at 1016171 ms, checking the compiler at 1016171 ms, preparing foreign runtimes at 1016171 ms, waiting for the task workers at 1016171 ms, evaluating run 106 at 1016171 ms, waiting for the compiler at 1018487 ms, loading the database at 1018487 ms, checking the compiler at 1018487 ms, preparing foreign runtimes at 1018487 ms, waiting for the task workers at 1018487 ms, evaluating run 107 at 1018487 ms, waiting for the compiler at 1019586 ms, loading the database at 1019586 ms, checking the compiler at 1019586 ms, preparing foreign runtimes at 1019586 ms, waiting for the task workers at 1019586 ms, evaluating run 108 at 1019586 ms, waiting for the compiler at 1023228 ms, loading the database at 1023228 ms, checking the compiler at 1023228 ms, preparing foreign runtimes at 1023228 ms, waiting for the task workers at 1023228 ms, evaluating run 109 at 1023228 ms, waiting for the compiler at 1025944 ms, loading the database at 1025944 ms, checking the compiler at 1025944 ms, preparing foreign runtimes at 1025944 ms, waiting for the task workers at 1025944 ms, evaluating run 110 at 1025944 ms, waiting for the compiler at 1026584 ms, loading the database at 1026584 ms, checking the compiler at 1026584 ms, preparing foreign runtimes at 1026584 ms, waiting for the task workers at 1026584 ms, evaluating run 111 at 1026584 ms, waiting for the compiler at 1030027 ms, loading the database at 1030027 ms, checking the compiler at 1030027 ms, preparing foreign runtimes at 1030027 ms, waiting for the task workers at 1030028 ms, evaluating run 112 at 1030028 ms, waiting for the compiler at 1030521 ms, loading the database at 1030521 ms, checking the compiler at 1030521 ms, preparing foreign runtimes at 1030521 ms, waiting for the task workers at 1030521 ms, evaluating run 113 at 1030521 ms, waiting for the compiler at 1039654 ms, loading the database at 1039654 ms, checking the compiler at 1039654 ms, preparing foreign runtimes at 1039654 ms, waiting for the task workers at 1039654 ms, evaluating run 114 at 1039654 ms, waiting for the compiler at 1041856 ms, loading the database at 1041856 ms, checking the compiler at 1041856 ms, preparing foreign runtimes at 1041856 ms, waiting for the task workers at 1041856 ms, evaluating run 115 at 1041856 ms, waiting for the compiler at 1042405 ms, loading the database at 1042405 ms, checking the compiler at 1042405 ms, preparing foreign runtimes at 1042405 ms, waiting for the task workers at 1042405 ms, evaluating run 116 at 1042405 ms, waiting for the compiler at 1046809 ms, loading the database at 1046809 ms, checking the compiler at 1046809 ms, preparing foreign runtimes at 1046809 ms, waiting for the task workers at 1046809 ms, evaluating run 117 at 1046809 ms, waiting for the compiler at 1047246 ms, loading the database at 1047246 ms, checking the compiler at 1047246 ms, preparing foreign runtimes at 1047246 ms, waiting for the task workers at 1047246 ms, evaluating run 118 at 1047246 ms, waiting for the compiler at 1047608 ms, loading the database at 1047608 ms, checking the compiler at 1047608 ms, preparing foreign runtimes at 1047608 ms, waiting for the task workers at 1047608 ms, evaluating run 119 at 1047608 ms, waiting for the compiler at 1060740 ms, loading the database at 1060740 ms, checking the compiler at 1060740 ms, preparing foreign runtimes at 1060740 ms, waiting for the task workers at 1060740 ms, evaluating run 120 at 1060740 ms, waiting for the compiler at 1062338 ms, loading the database at 1062338 ms, checking the compiler at 1062338 ms, preparing foreign runtimes at 1062338 ms, waiting for the task workers at 1062338 ms, evaluating run 121 at 1062338 ms, waiting for the compiler at 1063379 ms, loading the database at 1063379 ms, checking the compiler at 1063379 ms, preparing foreign runtimes at 1063379 ms, waiting for the task workers at 1063379 ms, evaluating run 122 at 1063379 ms, waiting for the compiler at 1068886 ms, loading the database at 1068886 ms, checking the compiler at 1068886 ms, preparing foreign runtimes at 1068886 ms, waiting for the task workers at 1068886 ms, evaluating run 123 at 1068886 ms, waiting for the compiler at 1069418 ms, loading the database at 1069418 ms, checking the compiler at 1069418 ms, preparing foreign runtimes at 1069418 ms, waiting for the task workers at 1069418 ms, evaluating run 124 at 1069418 ms, waiting for the compiler at 1071125 ms, loading the database at 1071125 ms, checking the compiler at 1071125 ms, preparing foreign runtimes at 1071125 ms, waiting for the task workers at 1071125 ms, evaluating run 125 at 1071125 ms, waiting for the compiler at 1076514 ms, loading the database at 1076514 ms, checking the compiler at 1076514 ms, preparing foreign runtimes at 1076514 ms, waiting for the task workers at 1076514 ms, evaluating run 126 at 1076514 ms, waiting for the compiler at 1077956 ms, loading the database at 1077956 ms, checking the compiler at 1077956 ms, preparing foreign runtimes at 1077956 ms, waiting for the task workers at 1077956 ms, evaluating run 127 at 1077956 ms, waiting for the compiler at 1080623 ms, loading the database at 1080623 ms, checking the compiler at 1080623 ms, preparing foreign runtimes at 1080623 ms, waiting for the task workers at 1080624 ms, evaluating run 128 at 1080624 ms, waiting for the compiler at 1082654 ms, loading the database at 1082654 ms, checking the compiler at 1082654 ms, preparing foreign runtimes at 1082654 ms, waiting for the task workers at 1082654 ms, evaluating run 129 at 1082654 ms, waiting for the compiler at 1083038 ms, loading the database at 1083038 ms, checking the compiler at 1083038 ms, preparing foreign runtimes at 1083038 ms, waiting for the task workers at 1083038 ms, evaluating run 130 at 1083038 ms, waiting for the compiler at 1083780 ms, loading the database at 1083780 ms, checking the compiler at 1083780 ms, preparing foreign runtimes at 1083780 ms, waiting for the task workers at 1083780 ms, evaluating run 131 at 1083780 ms, waiting for the compiler at 1097035 ms, loading the database at 1097035 ms, checking the compiler at 1097035 ms, preparing foreign runtimes at 1097035 ms, waiting for the task workers at 1097035 ms, evaluating run 132 at 1097035 ms, waiting for the compiler at 1101138 ms, loading the database at 1101138 ms, checking the compiler at 1101138 ms, preparing foreign runtimes at 1101138 ms, waiting for the task workers at 1101138 ms, evaluating run 133 at 1101138 ms, waiting for the compiler at 1102168 ms, loading the database at 1102168 ms, checking the compiler at 1102168 ms, preparing foreign runtimes at 1102168 ms, waiting for the task workers at 1102168 ms, evaluating run 134 at 1102168 ms, waiting for the compiler at 1106630 ms, loading the database at 1106630 ms, checking the compiler at 1106630 ms, preparing foreign runtimes at 1106630 ms, waiting for the task workers at 1106630 ms, evaluating run 135 at 1106630 ms, waiting for the compiler at 1107663 ms, loading the database at 1107663 ms, checking the compiler at 1107663 ms, preparing foreign runtimes at 1107663 ms, waiting for the task workers at 1107663 ms, evaluating run 136 at 1107663 ms, waiting for the compiler at 1108573 ms, loading the database at 1108573 ms, checking the compiler at 1108573 ms, preparing foreign runtimes at 1108573 ms, waiting for the task workers at 1108573 ms, evaluating run 137 at 1108573 ms, waiting for the compiler at 1110873 ms, loading the database at 1110873 ms, checking the compiler at 1110873 ms, preparing foreign runtimes at 1110873 ms, waiting for the task workers at 1110873 ms, evaluating run 138 at 1110873 ms\n1026.660s worker report\n1030.027s worker stage waiting for the compiler\n1030.027s worker stage loading the database\n1030.027s worker stage checking the compiler\n1030.027s worker stage preparing foreign runtimes\n1030.027s worker stage waiting for the task workers\n1030.028s worker stage evaluating run 112\n1030.072s worker report\n1030.521s worker stage waiting for the compiler\n1030.521s worker stage loading the database\n1030.521s worker stage checking the compiler\n1030.521s worker stage preparing foreign runtimes\n1030.521s worker stage waiting for the task workers\n1030.521s worker stage evaluating run 113\n1032.050s worker report\n1039.654s worker stage waiting for the compiler\n1039.654s worker stage loading the database\n1039.654s worker stage checking the compiler\n1039.654s worker stage preparing foreign runtimes\n1039.654s worker stage waiting for the task workers\n1039.654s worker stage evaluating run 114\n1041.129s worker report\n1041.856s worker stage waiting for the compiler\n1041.856s worker stage loading the database\n1041.856s worker stage checking the compiler\n1041.856s worker stage preparing foreign runtimes\n1041.856s worker stage waiting for the task workers\n1041.856s worker stage evaluating run 115\n1041.880s worker report\n1042.405s worker stage waiting for the compiler\n1042.405s worker stage loading the database\n1042.405s worker stage checking the compiler\n1042.405s worker stage preparing foreign runtimes\n1042.405s worker stage waiting for the task workers\n1042.405s worker stage evaluating run 116\n1043.756s worker report\n1046.809s worker stage waiting for the compiler\n1046.809s worker stage loading the database\n1046.809s worker stage checking the compiler\n1046.809s worker stage preparing foreign runtimes\n1046.809s worker stage waiting for the task workers\n1046.809s worker stage evaluating run 117\n1046.923s worker report\n1047.246s worker stage waiting for the compiler\n1047.246s worker stage loading the database\n1047.246s worker stage checking the compiler\n1047.246s worker stage preparing foreign runtimes\n1047.246s worker stage waiting for the task workers\n1047.246s worker stage evaluating run 118\n1047.367s worker report\n1047.608s worker stage waiting for the compiler\n1047.608s worker stage loading the database\n1047.608s worker stage checking the compiler\n1047.608s worker stage preparing foreign runtimes\n1047.608s worker stage waiting for the task workers\n1047.608s worker stage evaluating run 119\n1049.150s worker report\n1060.740s worker stage waiting for the compiler\n1060.740s worker stage loading the database\n1060.740s worker stage checking the compiler\n1060.740s worker stage preparing foreign runtimes\n1060.740s worker stage waiting for the task workers\n1060.740s worker stage evaluating run 120\n1062.321s worker report\n1062.338s worker stage waiting for the compiler\n1062.338s worker stage loading the database\n1062.338s worker stage checking the compiler\n1062.338s worker stage preparing foreign runtimes\n1062.338s worker stage waiting for the task workers\n1062.338s worker stage evaluating run 121\n1062.425s worker report\n1063.379s worker stage waiting for the compiler\n1063.379s worker stage loading the database\n1063.379s worker stage checking the compiler\n1063.379s worker stage preparing foreign runtimes\n1063.379s worker stage waiting for the task workers\n1063.379s worker stage evaluating run 122\n1063.451s worker report\n1068.886s worker stage waiting for the compiler\n1068.886s worker stage loading the database\n1068.886s worker stage checking the compiler\n1068.886s worker stage preparing foreign runtimes\n1068.886s worker stage waiting for the task workers\n1068.886s worker stage evaluating run 123\n1068.967s worker report\n1069.418s worker stage waiting for the compiler\n1069.418s worker stage loading the database\n1069.418s worker stage checking the compiler\n1069.418s worker stage preparing foreign runtimes\n1069.418s worker stage waiting for the task workers\n1069.418s worker stage evaluating run 124\n1069.516s worker report\n1071.125s worker stage waiting for the compiler\n1071.125s worker stage loading the database\n1071.125s worker stage checking the compiler\n1071.125s worker stage preparing foreign runtimes\n1071.125s worker stage waiting for the task workers\n1071.125s worker stage evaluating run 125\n1071.252s worker module\n1071.257s worker report\n1076.514s worker stage waiting for the compiler\n1076.514s worker stage loading the database\n1076.514s worker stage checking the compiler\n1076.514s worker stage preparing foreign runtimes\n1076.514s worker stage waiting for the task workers\n1076.514s worker stage evaluating run 126\n1076.635s worker module\n1076.643s worker report\n1077.956s worker stage waiting for the compiler\n1077.956s worker stage loading the database\n1077.956s worker stage checking the compiler\n1077.956s worker stage preparing foreign runtimes\n1077.956s worker stage waiting for the task workers\n1077.956s worker stage evaluating run 127\n1078.069s worker report\n1080.623s worker stage waiting for the compiler\n1080.623s worker stage loading the database\n1080.623s worker stage checking the compiler\n1080.623s worker stage preparing foreign runtimes\n1080.624s worker stage waiting for the task workers\n1080.624s worker stage evaluating run 128\n1080.708s worker report\n1082.654s worker stage waiting for the compiler\n1082.654s worker stage loading the database\n1082.654s worker stage checking the compiler\n1082.654s worker stage preparing foreign runtimes\n1082.654s worker stage waiting for the task workers\n1082.654s worker stage evaluating run 129\n1082.751s worker report\n1083.038s worker stage waiting for the compiler\n1083.038s worker stage loading the database\n1083.038s worker stage checking the compiler\n1083.038s worker stage preparing foreign runtimes\n1083.038s worker stage waiting for the task workers\n1083.038s worker stage evaluating run 130\n1083.116s worker module\n1083.124s worker report\n1083.780s worker stage waiting for the compiler\n1083.780s worker stage loading the database\n1083.780s worker stage checking the compiler\n1083.780s worker stage preparing foreign runtimes\n1083.780s worker stage waiting for the task workers\n1083.780s worker stage evaluating run 131\n1083.885s worker module\n1083.892s worker report\n1097.035s worker stage waiting for the compiler\n1097.035s worker stage loading the database\n1097.035s worker stage checking the compiler\n1097.035s worker stage preparing foreign runtimes\n1097.035s worker stage waiting for the task workers\n1097.035s worker stage evaluating run 132\n1097.172s worker module\n1097.179s worker report\n1101.138s worker stage waiting for the compiler\n1101.138s worker stage loading the database\n1101.138s worker stage checking the compiler\n1101.138s worker stage preparing foreign runtimes\n1101.138s worker stage waiting for the task workers\n1101.138s worker stage evaluating run 133\n1101.244s worker report\n1102.168s worker stage waiting for the compiler\n1102.168s worker stage loading the database\n1102.168s worker stage checking the compiler\n1102.168s worker stage preparing foreign runtimes\n1102.168s worker stage waiting for the task workers\n1102.168s worker stage evaluating run 134\n1102.273s worker module\n1102.281s worker report\n1106.630s worker stage waiting for the compiler\n1106.630s worker stage loading the database\n1106.630s worker stage checking the compiler\n1106.630s worker stage preparing foreign runtimes\n1106.630s worker stage waiting for the task workers\n1106.630s worker stage evaluating run 135\n1106.725s worker module\n1106.734s worker report\n1107.663s worker stage waiting for the compiler\n1107.663s worker stage loading the database\n1107.663s worker stage checking the compiler\n1107.663s worker stage preparing foreign runtimes\n1107.663s worker stage waiting for the task workers\n1107.663s worker stage evaluating run 136\n1107.751s worker module\n1107.757s worker report\n1108.573s worker stage waiting for the compiler\n1108.573s worker stage loading the database\n1108.573s worker stage checking the compiler\n1108.573s worker stage preparing foreign runtimes\n1108.573s worker stage waiting for the task workers\n1108.573s worker stage evaluating run 137\n1108.681s worker module\n1108.684s worker report\n1110.873s worker stage waiting for the compiler\n1110.873s worker stage loading the database\n1110.873s worker stage checking the compiler\n1110.873s worker stage preparing foreign runtimes\n1110.873s worker stage waiting for the task workers\n1110.873s worker stage evaluating run 138\n1110.968s worker module\n1110.989s worker report\n```\n\n</details>\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297538343\n\nland: functions-batch 216caf3c9d (smoke, self-check, gate green)\n\nFixed in [a4957a43b6](https://github.com/pannous/warp/commit/a4957a43b6b8d592368f397f49c03ae6c726bbc7): Merge functions-batch: x! on a block refused with x() (blocks-run-by-call); the Python head def f(x) -> T: body refused with its fix; a name defined bare twice with result types is a pair of nullary overloads; fast g(n) := … is machine arithmetic (lib/machine_math)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "fails-outside": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG8Phg",
+  "title": "x = {1+2}; x! fails 'outside the core: running a…",
+  "updated": "2026-11-10T14:56:23Z",
+  "key": "fails-outside",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T10:13:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T14:56:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdblX5Q",
+   "title": "x = {1+2}; x! fails 'outside the core: running a…",
+   "body": "Original title: block-var-bang: x = {1+2}; x! fails 'outside the core: running a node as code' though wiki/charged.md says x! → 3 (a block bound to a variable should run like a block parameter's body!, card untyped-block-parameter)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297549336\n\ntests (rerun 2026-11-09, 20 cases; see notes/tests_triage.md): control/test_object_blocks.pairs.warp:4,9 control/test_run_time_block_cache.warp:4,7,8,11 control/test_run_time_blocks.pairs.warp:4,5,6,12,15,21,22,23,24,27,28,35,36,37\n\nx-bang-sweep (2026-11-10): the tests now say x() / interpret x (decision blocks-run-by-call); what stays here is the refusal's wording: a block's x! should be refused with the fix x() (wiki/block.md), today 'outside the core: running a node as code (x!)'. Compiler change: Later per the edge-case rule.\n\nland: functions-batch 216caf3c9d (smoke, self-check, gate green)\n\nFixed in [a4957a43b6](https://github.com/pannous/warp/commit/a4957a43b6b8d592368f397f49c03ae6c726bbc7): Merge functions-batch: x! on a block refused with x() (blocks-run-by-call); the Python head def f(x) -> T: body refused with its fix; a name defined bare twice with result types is a pair of nullary overloads; fast g(n) := … is machine arithmetic (lib/machine_math)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbkGo9w",
+    "title": "parsing and braceless calls (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "gcd-overflow-zero": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHJdjg",
+  "title": "gcd past 64 bits gives 0",
+  "updated": "2026-11-10T22:17:09Z",
+  "key": "gcd-overflow-zero",
+  "agent": "warp-parsing-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T20:16:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T22:17:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdote0Q",
+   "title": "gcd past 64 bits gives 0",
+   "body": "Original title: gcd past 64 bits gives 0: gcd(2^70, 2^65) is 0, expected 2^65 or a refusal (a wrong value, not 'unsupported')\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=298415672\n\nReleased 2026-11-09 by warp-gcd-overflow-zero: finding for baked-lib-split: gcd(a: int, b: int) truncates bignums (int param is 64 bits); an untyped gcd (the same Euclid steps as wide_gcd, lib/math.warp) fixes gcd(2^70, 2^65) == 2^65 (test_library_signatures:25, red) but breaks the pinned signature tests gcd.signature '(a: int, b: int) -> int' (test_library_signatures:23, test_function_objects:46, test_function_words:16): needs the user's OK to change those or an int param that takes bignums\n\nUser OK 11-10 via warp-interviewer: core/integers.warp gcd parameters untyped (one gcd for int and big int), lib/math wide_gcd removed; measure the build.\n\nland: wrong-values-10-12 830615f6af\n\nFixed in [25b2dbaa28](https://github.com/pannous/warp/commit/25b2dbaa28d06d61166ccd3f4318d10cc0eb60f0): Merge class-setter-ignored (user OK 11-10 via the Interviewer): a class's one-parameter method named like a stored field is refused with a fix-it naming both readings",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdQFK6A",
+    "title": "exact rational arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "after-push-tiers-1-2-1109": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHJf2Y",
+  "title": "tiers 1-2: tier 2 failed in 32 files",
+  "updated": "2026-11-10T08:36:41Z",
+  "key": "after-push-tiers-1-2-1109",
+  "agent": "warp-extension-shake",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T08:20:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T08:36:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdovegQ",
+   "title": "tiers 1-2: tier 2 failed in 32 files",
+   "body": "Original title: main cc173dc87b: tiers 1-2: tier 2 (pure warp test of 32 changed test files): RED 510s: 14 of 214 failed in 32 files (pushed since 805a3299c0: fix: samples run in data/samples/cwd and test_page_host_words writes big.txt in temp_folder(), so no run leaves files in the tree; drop greeting.txt, test/web/big.txt and task.txt, run outputs committed as pending files in c6bec7507b that blocked after-push's checkout;Merge quantity-dimension-types into main (card quantity-dimension-types, decisions class-types-checked + bare-number-to-unit): one check for every class place in extensions/conversions.warp, no core: a parameter or variable typed by a class takes it or a subclass by name (f(5s) for a Length refused 'f takes a Length, not 5s (a Time)'), a class extending none a value with all its fields (a: A = B(1) refused when B lacks A's), f(5) for a Length is 5m; values known at compile time (a parameter of that class, a constructor call, a call a typed place picks the result of) pass unchecked, a type variable (K of map of K) stays any, a dispatched method tests by its dispatch; the unit-literal path dropped; with_article moves to the prelude. Smoke + self-check green; test/types + test/functions no regressions vs main;merge origin/main;fix(quantity-dimension-types): functions of several results found by their written heads;fix(quantity-dimension-types): a type variable of the signature stays any, a call of several results is the type its place picks, a dispatched method's parameter tests by its dispatch)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=298418022\n\nmain 57a1fc9d59: tiers 1-2: tier 2 (pure warp test of 47 changed test files): RED 110s: 44 of 317 failed in 47 files (pushed since 3ab9bff44b: Merge include-source into main: the playground's GitHub report issue carries the page's address naming the example shown (#loops), as the bug report does; one reportedRun for both (web only; REPORT_PAGE check green);Merge typed-parameter-sweep into main (decision declared-block-parameters): 86 test lines in 47 files type the parameters they call or force (f: function, c: function), expected values unchanged; test_run_time_blocks:33-34 the block-value form and the refusal. Tests only.)\n\nmain 02dc096fd5: tiers 1-2: tier 2 (pure warp test of 1 changed test files): RED 128s: 8 of 24 failed in 1 files (pushed since e98e0d4a82: test: a function's whole definition is f.definition, not f.dump (decision reflection-definition; card reflection-words))\n\nmain e88772d8c3: tiers 1-2: tier 2 (pure warp test of 10 changed test files): RED 348s: 49 of 108 failed in 10 files (pushed since 74881a2b31: chore(notes): rounding-text-overload dropped;chore(test): track the wasm fixture binaries (counter, fourty_two, greeter, libc_text, shout, xxhash; 40 KB) that need clang, wasi-libc or wasm-tools to build, so a fresh clone or worktree runs their tests; the stale warp-compiled shapes.wasm stays out (card wasm-fixtures-ignored);Merge lib-wasm-modules (partial, card stays open): C headers beside a C wasm module type its functions (char * and const pointers as text, pointer+count as bytes with the length left out, T ** out-pointers), import x.wat takes x.wasm beside it, and 60 test lines name fixtures •/test/fixtures/… (decision wasm-fixture-paths); smoke green;Merge origin/main into unicode-emoji-favicon;feature(minor): the 🌀 favicon as a PNG too, so Safari on the iPad shows it in its tabs and on the home screen (card unicode-emoji-favicon))\n\nmain 100da7ed38: tiers 1-2: tier 2 (pure warp test of 2 changed test files): RED 385s: 21 of 254 failed in 2 files, 13 skipped (pushed since e88772d8c3: Merge argument-cast-overload: `as` binds as tight as a braceless argument (lib/aliases.warp), so o = f 2.2 as int casts the argument as the statement does; number texts are read between spaces, int(\" -12 \") -12, a fraction text as int raises a_fraction_is_no_int with a fix (decision text-to-int-trim, two test lines now expect an error). Smoke + self-check + gate tier 1 green;fix(argument-cast-overload): no text overloads of floor, ceil and round: beside the runtime and libm variants they make number arguments ambiguous (user limit: three lib lines or none);fix(argument-cast-overload): a number text is read between spaces, int(\" -12 \") is -12; a fraction text as int raises a_fraction_is_no_int with its fix int(number(t)) or round(number(t)); floor, ceil and round of a text read it as a number (decision text-to-int-trim; the two test lines expecting 2 now expect an error, approved under it);fix(argument-cast-overload): `as` binds as tight as a braceless argument, so o = f 2.2 as int, g() := f 2.2 as int, x: f 2.2 as int and then-branches cast the argument as the statement does)\n\nmain fdba72775c: tiers 1-2: tier 2 (pure warp test of 5 changed test files): RED 10s: 8 of 31 failed in 5 files (pushed since db17a71d6d: Merge cargo-semver-version: use cargo of a crate no module was built for is refused, naming how to build it (was silently ignored); smoke green;Merge charged-field-values: the charged-field lines use the class form (class O { a: int; s := 2+3 }; O(1).s, user OK); on error of f {…} is a whole-program rule (extensions/rules/rule_words.warp errors_handled, extensions/sugar/events.warp); reflection lines moved to card fields-are-functions. Smoke green, self-check green on the branch;chore: samples  at 100da7ed38)\n\nmain 9c3164cd55: tiers 1-2: tier 2 (pure warp test of 2 changed test files): RED 4s: 16 of 24 failed in 2 files (pushed since 9b4915fb85: Merge bang-overload: a declared postfix ! overloads unwrap, the word the parser reads x! as (extensions/declared_operators.warp suffix_word_overload; decision bang-overloadable), so postfix operator !(n: int) := factorial(n); 5! is 120 and 5! alone stays 5; lib/math drops its unwrap→factorial rewrite. Smoke green)\n\nmain 4d6b36a806: tiers 1-2: tier 2 (pure warp test of 2 changed test files): RED 35s: 1 of 24 failed in 2 files (pushed since 46c87f3f66: Merge sin-double-impl: library_variants compares parameter types in one spelling (double, f64 → float), so a program's sin(x: double) is its own word, not a second variant of math's sin that made sin(3) ambiguous (core/passes/arity_overloads.warp). Smoke + self-check green;Merge signature-sample-mismatch: f.signatures lists each definition's signature, the typed variants of an overloaded word (f·int, f·text); f.signature joins them with | (the user's return_polymorphism sample). Smoke green;chore: full suite 1422 of 15481 failed in 2438 files, 18 skipped, 1 hit a time limit at 99d8f7f7a1)\n\nmain b78c34d7b8: tiers 1-2: tier 2 (pure warp test of 10 changed test files): RED 6s: 21 of 52 failed in 10 files (pushed since 4d6b36a806: Merge cast-failure-traps + blocks-run-by-call batch;Merge on-alarm-keys: on alarm {…} is a phrase, no call of keys' on(key, body), so an event program no longer compiles keys' 120-case enum (extensions/implicit_uses.warp only_phrases_lead). Smoke green;chore(notes): setters-declared; dot-call step 8 parked, step 5 dropped)\n\nmain c9fba256fa: tiers 1-2: tier 2 (pure warp test of 7 changed test files): RED 175s: 4 of 61 failed in 7 files (pushed since 0646f397cb: Merge origin/main into the core-shake-small + named-int landing;Merge named-int: type Color = int is a cheap class, x as Color keeps or makes one (decisions int-types-are-classes, color-light-adding; extensions/int_types/classes.warp); +(a: C, b: C): C := … defines an infix operator (extensions/declared_operators.warp read_glyph_definition; the parser reads an operator head's result type); lib/color adds light, - floors at 0, * scales; lib/draw hands the host numbers. Smoke + self-check green;Merge core-shake-small: 6 dead definitions gone; number words (extensions/number_words.warp, a definitions pass) and foreign declarations (extensions/foreign_declarations.warp keyword readers, Kotlin enum class in sum_types) leave the core parser; core shrinks. Smoke + self-check green)\n\nmain ca536526e8: tiers 1-2: tier 2 (pure warp test of 1 changed test files): RED 8s: 2 of 13 failed in 1 files (pushed since e239e4f549: chore(notes): decision engine-wording-unpinned;Merge remote-tracking branch 'origin/main' into run-installed;fix(native): a module a run links keeps its machine code for that run's GC heap, so a builder's 1 GB run (warp rebuild) no longer overwrites runtime/prelude/unicode .driver.cwasm that every program run then compiled anew (0.47 s instead of 0.12 s for hello, first run after each rebuild) (card run-installed))\n\nmain 94a430881e: tiers 1-2: tier 2 (pure warp test of 2 changed test files): RED 3s: 2 of 4 failed in 2 files (pushed since 604c8c7cf8: Merge origin/main into the alias-follows-redefinition landing;Merge alias-follows-redefinition: an alias or suffix synonym the program calls means its own definition of the word where that takes the call, square(x):=x*x*10; 3 squared is 90, no longer the library's 9 (core/passes/prelude_words.warp aliased_call, rewrites.warp synonym_word; Interviewer OK as small). Smoke + self-check green)\n\nmain b574e5d7d2: tiers 1-2: tier 2 (pure warp test of 1 changed test files): RED 28s: 1 of 20 failed in 1 files (pushed since 3c33166962: Merge origin/main into the time-arithmetic-move landing;Merge time-arithmetic-move: lib/time_arithmetic.warp's body moves into lib/time.warp (the user's TODO), the file is gone; walk.warp drops time_arithmetic_module, prelude_words emitted_modules brings time for a time's + - * and is time. Smoke + self-check green)\n\nmain 1ef321d1d6: tiers 1-2: tier 2 (pure warp test of 3 changed test files): RED 3s: 1 of 40 failed in 3 files (pushed since c5bce675ff: Merge time-arithmetic-move fix forward: lib/time's Span and Moment are cases of one enum TimeOperand (AtTime, Lasting, Whole) with free functions, so the module declares no new classes and a program's own class Span/Moment stays the program's (test_end_key:3, test_member_beside_nullary:3, test_dir_views:3). Smoke green; footguns:263/335 stay with conversions' argument_conversion;Merge old-reds: a type alias is called as its type (double(3), Age(3); emitter calls_a_type_alias), int-fits-named-int (a plain int fills a named int's place, 5 is Color, the prelude's Int/Long stay plain), the sort-by-compare stage A (runtime word instance_method; stage B waits for a seed), tests per decision old-reds-class-methods (comma calls, def f() :=). Smoke + self-check green)\n\nFixed in [0c178be584](https://github.com/pannous/warp/commit/0c178be584c753b38630016c6dee05f0cc0a652c): Merge after-push-page-smoke-1110: after-push's page smoke runs the native side of its samples anew right before comparing (scripts/samples.sh <tree> <samples…> runs only those, output into data/samples/out, no results file): the main checkout's stored outputs were days old (component_totals before its html sweep showed DIFF from 1f11efe450 on); no page bug. Scripts only; smoke green, 2 of 2 print what the native warp prints",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "fast-declaration": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHLXuM",
+  "title": "`fast g(n) := n * n; g(10^10)` fails 'outside the…",
+  "updated": "2026-11-10T14:56:40Z",
+  "key": "fast-declaration",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T10:13:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T14:56:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdqgkuw",
+   "title": "`fast g(n) := n * n; g(10^10)` fails 'outside the…",
+   "body": "Original title: `fast g(n) := n * n; g(10^10)` fails 'outside the core: a variable declared fast' (wraps to i64 expected)\n\ntests (rerun 2026-11-09, 7 cases; see notes/tests_triage.md): numbers/test_fast_scope.pairs.warp:4,5,6,7,10,11,17 \n\nAdded by warp-card-consolidate with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=298540771\n\nUser 2026-11-09: keep fast; fix the 7 tests (fast-scope).\n\nland: functions-batch 216caf3c9d (smoke, self-check, gate green)\n\nFixed in [a4957a43b6](https://github.com/pannous/warp/commit/a4957a43b6b8d592368f397f49c03ae6c726bbc7): Merge functions-batch: x! on a block refused with x() (blocks-run-by-call); the Python head def f(x) -> T: body refused with its fix; a name defined bare twice with result types is a pair of nullary overloads; fast g(n) := … is machine arithmetic (lib/machine_math)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "cast-failure-traps": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHLajE",
+  "title": "wasm trap 'cast failure': nearest(sqrt(2)…",
+  "updated": "2026-11-10T11:32:08Z",
+  "key": "cast-failure-traps",
+  "agent": "warp-baked-lib-split-3",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T09:28:25Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T11:32:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdqjDDw",
+   "title": "wasm trap 'cast failure': nearest(sqrt(2)…",
+   "body": "Original title: wasm trap 'cast failure': nearest(sqrt(2), rational) (12), sound_spectrum (4), parsed_node_walks, more\n\ntests (rerun 2026-11-09, 21 cases; see notes/tests_triage.md): node/test_parsed_node_walks.pairs.warp:40 numbers/test_nearest.pairs.warp:4,5,6,7,13,19,20,21,22,25,28,29 programs/test_sound_spectrum.warp:4,7,10,16 types/test_array_types.pairs.warp:11 types/test_partial_time_comparisons.pairs.warp:13 wasm/test_wasm.pairs.warp:468 welcoming/test_footguns.pairs.warp:428 \n\nAdded by warp-card-consolidate with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=298543665\n\nPart 1 (6a0bab3cf0): float_of_node of a non-number fails 'not a number' (catchable), real_sum promotion for number op sum. Left (19 traps): nearest(sqrt(2), rational) traps in lib/reals real.compare (reals.warp:22) when prelude's nearest, compiled in the prelude module, compares a real: a number reaches real's method as self (foreign dispatch across modules); also channels, charged-field clock(), node api, sound_spectrum. Root cause of nearest is cross-module class dispatch, likely medium core: ask the Interviewer before starting.\n\npart 1 landed b78c34d7b8 (merges adc0c16f64/77711c0443)\n\nland: cast-failure-traps 12585f392a\n\nFixed in [74f6e9ae9b](https://github.com/pannous/warp/commit/74f6e9ae9bf16175697bb7f7c94c563b975dbfa1): Merge cast-failure-traps (user OK via the Interviewer): node_floor of a class instance goes through its float() (nearest(sqrt(2), rational, 1000) gives 1393/985, no cast-failure trap), key_of of a node that is no key gives ø; two core runtime lines. Smoke, self-check, gate tier 1 green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "builtins-seed-transition": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHP3KU",
+  "title": "after the next seed refresh: delete the…",
+  "updated": "2026-11-10T07:13:22Z",
+  "key": "builtins-seed-transition",
+  "agent": "warp-baked-lib-split-3",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-09T20:04:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T07:13:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABduwgkA",
+   "title": "after the next seed refresh: delete the…",
+   "body": "Original title: after the next seed refresh: delete the transitional typed builtin lines (from warp/emitter/'m') from lib/prelude.warp and lib/math.warp; core/analysis/builtins.warp and math_builtins.warp hold them (the seed reads them off lib/, branch baked-lib-split)\n\nAdded by warp-baked-lib-split with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=298835109\n\nunblocked: seed-2026-11-09-a77a792f (built from 51992cd2e8, includes baked-lib-split part 2) is published; the typed lines duplicated in lib/prelude.warp and lib/math.warp can go\n\nland: builtins-seed-transition 92c7ef767a (merge of origin/main with seed 5b69b6aa): typed builtin lines out of lib/prelude.warp + lib/math.warp, the 12 alias copies out of lib/prelude.warp, compiler.warp no longer includes core/prelude_core.warp. Smoke, self-check, gate tier 1 green (hash e193cf98b3f7e5bf); probes sorted/index_of/size/keys/len/has/{keys:3}.keys right. Patch ~/Library/Logs/warp/builtins-seed-transition/transition.patch\n\nFixed in [9d72a9b5a8](https://github.com/pannous/warp/commit/9d72a9b5a8a0c52681fdadea86cc1ce34c22ad24): Merge builtins-seed-transition: with seed 5b69b6aa (built from 058e70444c, holding baked-lib-split P3) the transition copies go: the typed builtin lines leave lib/prelude.warp and lib/math.warp, prelude.warp's copies of the 12 core-part aliases go, compiler.warp no longer uses prelude_core.warp; comments and notes follow. Smoke, self-check, gate tier 1 green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "three-gcds-generic": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHQ3lY",
+  "title": "three gcds → one generic gcd",
+  "updated": "2026-11-10T22:17:14Z",
+  "key": "three-gcds-generic",
+  "agent": "warp-parsing-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T20:16:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T22:17:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdvvEYw",
+   "title": "three gcds → one generic gcd",
+   "body": "Original title: gcds-one: three gcds (lib/math.warp wide_gcd, extensions/big_numbers/exact.warp int_gcd, core/integers.warp gcd) → one generic gcd, the others built on it\n\nAdded by warp-baked-lib-split with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=298901078\n\nland: wrong-values-10-12 830615f6af\n\nFixed in [25b2dbaa28](https://github.com/pannous/warp/commit/25b2dbaa28d06d61166ccd3f4318d10cc0eb60f0): Merge class-setter-ignored (user OK 11-10 via the Interviewer): a class's one-parameter method named like a stored field is refused with a fix-it naming both readings",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "timer-overhead-cost": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHToHo",
+  "title": "use timers costs ~1.3 s per program though…",
+  "updated": "2026-11-10T15:27:37Z",
+  "key": "timer-overhead-cost",
+  "agent": "warp-dot-call-plan",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-09T20:21:58Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T15:27:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdyblXQ",
+   "title": "use timers costs ~1.3 s per program though…",
+   "body": "Original title: module-load-time: use timers costs ~1.3 s per program (0.14 s for 3+3) though modules are prebuilt (lib-wasm-modules); find where the time goes and make loading fast\n\nAdded by warp-dot-call-plan with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299081850\n\n2026-11-09 warp-dot-call-plan root causes (core, OK asked at the interviewer): A) a module added during the passes (with_type_module_uses, units for °C) is never linked: compiled from source, str(20°C) 6.9 s vs use units; str(20°C) 1.25 s; fix: link lazily in used_module_sources. B) a linked module brings all its and its dependencies' classes (linked_needs, prebuilt.warp:417): use units; 1 reaches 67 slices (37 classes, conversions, unit globals) through every pass, 1.2 s vs 0.1 s; fix: class groups from the signature bytes\n\nFixed in [b74dcde071](https://github.com/pannous/warp/commit/b74dcde0716e8c813368df70ac93d593922e0aa4): Merge origin/main into the module-load-time landing",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbIcsAQ",
+    "title": "Whole runtime slow, add bulk memory fast paths (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "age-type-duration": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHV5LE",
+  "title": "type Age = duration; 3 years is Age gives…",
+  "updated": "2026-11-10T03:47:01Z",
+  "key": "age-type-duration",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T02:32:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T03:47:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd0yc6w",
+   "title": "type Age = duration; 3 years is Age gives…",
+   "body": "Original title: age-duration: type Age = duration; 3 years is Age gives 'outside the core: a test of the type duration' (an alias of duration, the user's test line in test/types/test_type_alias_fields.warp)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299230385\n\nuser 2026-11-09: the fix must be fully general, nothing specific to Age or duration: an alias `type A = T` behaves exactly like T for every T (int, text, a class, a library or kind type like duration, a union): `x is A`, a parameter of type A, `A(value)` as T's conversion. One rule in the alias resolution, no per-type cases. The test line is only one instance. (Commit 68a7f25cd5 calls this card age-duration.)\n\nuser correction: not 'exactly like T': A is a subtype of T. It inherits everything T has (is-tests, parameters, conversion A(value), operators), and it may add or override its own methods, e.g. a custom format for a marked type like a hex int, so a value made as A keeps A's methods. Still one general rule, nothing per type.\n\nBuilds on subtype-less-than: type Age < duration; 3 years is Age → yes (decision subtype-less-than).\n\nFixed in [075086eb20](https://github.com/pannous/warp/commit/075086eb20400b91b1a8b3462cd74623081e21f0): Merge origin/main into the age-type-duration landing",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "leading-dot-imaginary": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHWS7Q",
+  "title": "leading-dot decimal glued to ⅈ isn't multiplied",
+  "updated": "2026-11-10T13:39:58Z",
+  "key": "leading-dot-imaginary",
+  "agent": "warp-parsing-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T11:33:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T13:39:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd1Om0w",
+   "title": "leading-dot decimal glued to ⅈ isn't multiplied",
+   "body": "Original title: leading-dot-imaginary: a leading-dot decimal glued to ⅈ isn't multiplied: .16ⅈ → '0.16 Complex{re: 0, im: 1}' (two values), 2 + .5ⅈ → '2.5 Complex…', while 0.16ⅈ works and .5m → 0.5m. Also -.8 + .16 → -0.64 (should be -0.64? yes, correct). Juxtaposition of a .5-style number with ⅈ should multiply as 0.5ⅈ does. (#5551)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299256756\n\nIgnore the -.8 + .16 remark: -0.64 is right. Only the ⅈ glue after a leading-dot number is wrong; .5 alone, .5m and [.1, .2] already work.\n\nuser 2026-11-10: express, top priority; user's request counts as the core OK for the smallest fix\n\nFixed in [0d76aad7e7](https://github.com/pannous/warp/commit/0d76aad7e76d09a8227fdec0044e9f6c21d39138): Merge leading-dot-imaginary: a leading-dot number glues to a following name as 0.16 does (core/parsing/parser.warp dot_atom through with_glued_factor): -.8 + .16ⅈ is one Complex, .5x is 0.5·x",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdQFK6A",
+    "title": "exact rational arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "class-field-takes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHYOeI",
+  "title": "a class field takes a value through the program's…",
+  "updated": "2026-11-10T03:57:49Z",
+  "key": "class-field-takes",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T02:50:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T03:57:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd3L4OA",
+   "title": "a class field takes a value through the program's…",
+   "body": "Original title: field-conversion: a class field takes a value through the program's conversion as a typed parameter does: class Q { v: int }; n: int as Q := Q(n); class P { q: Q }; P(3).q.v says 'a int for a typed field of P' (f(q: Q) converts). Blocks type Age < int as a field (test_type_alias_fields:4, samples/types/types.warp stay =)\n\nAdded by warp-functions-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299383266\n\nFixed in [f4988a64f6](https://github.com/pannous/warp/commit/f4988a64f6aad725299ab8d72ddcfbe4716c058a): Merge class-field-takes: a class field takes a value through the program's conversion to its type as a typed parameter does (P(3), P(q: 3), P { q: 3 } of class P { q: Q } with n: int as Q), a subtype field a plain value (class P { age: Age } of type Age < int takes P(3)); fields' types read as the emitter reads them (extensions/conversions.warp); test_class_field_conversion 4/4, types.warp and test_type_alias_fields:4 say type Age < int. Smoke green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd041RQ",
+    "title": "type system and classes (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "newtype-cheap-class": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHYO7s",
+  "title": "type Name < text makes a cheap class whose value…",
+  "updated": "2026-11-10T05:38:43Z",
+  "key": "newtype-cheap-class",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T03:24:09Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T05:38:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd3MWHQ",
+   "title": "type Name < text makes a cheap class whose value…",
+   "body": "Original title: text-subtype: type Name < text makes a cheap class whose value prints as Name{value: \"Al\"}: \"hi \" + n, a typed field P{name: \"Al\"} refused; a subtype of text should be a text as an int subtype is an int (decision subtype-less-than). Name/Email/Label/pdf stay = until then\n\nAdded by warp-functions-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299383739\n\nFixed in [058e70444c](https://github.com/pannous/warp/commit/058e70444c883fddc1b8ecb680c27443616915d6): Merge newtype-cheap-class: a text subtype is a marked text as a float's is a marked float (type Name < text prints, joins and takes text words as a text, \"a\" is a Name holds, its format Name n as text gives its shown text; core shown_text shows a marked text through its format, n as text of a marked text is the text itself); every subtype's is-test widens before the rewrite rules; a class subtype with no format shows as its value (P(3).age prints 3); tests test_text_subtype, test_subtype_shows, Name/Email/Label as < per the user-approved sweep; fixes samples/types/types.warp in the page (card samples-types). Smoke + self-check green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd041RQ",
+    "title": "type system and classes (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "type-code-alias": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHYPbc",
+  "title": "type Code = list of int",
+  "updated": "2026-11-10T04:20:10Z",
+  "key": "type-code-alias",
+  "agent": "warp-parsing-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T02:51:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T04:20:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd3MvUA",
+   "title": "type Code = list of int",
+   "body": "Original title: list-type-alias: type Code = list of int; f(c: Code) := #c; f([1, 2]) says unknown type Code (wiki/alias.md example, main too)\n\nAdded by warp-functions-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299384247\n\nFixed in [712817f718](https://github.com/pannous/warp/commit/712817f718a0a653945eedb6aafd8d2f6cee0397): Merge type-code-alias: type Code = list of int is a type (it said unknown type Code): no rewrite rule rewrites a type alias (core/passes/rewrites.warp rule_applied, is_type_alias; the empty-typed-list sugar $x = list of int had made it Code = zero_fill(0, 0)), and aliased_spelling takes a type phrase list of int / list of list of int as a parameter spells it (core/emitter/instances.warp); test_phrase_aliases. Smoke + self-check green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd041RQ",
+    "title": "type system and classes (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "html-anywhere": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHYmSs",
+  "title": "with html{…} anywhere in a program, a separate…",
+  "updated": "2026-11-10T07:13:27Z",
+  "key": "html-anywhere",
+  "agent": "warp-types-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T03:07:38Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T07:13:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd3hxQA",
+   "title": "with html{…} anywhere in a program, a separate…",
+   "body": "Original title: markup-by-name-leak: with html{…} anywhere in a program, a separate data map {p: {c: 1}} still prints as markup, because rendering is decided by element name at run time; markup-needs-html says only html{…} or an html-typed function's result is markup\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299407659\n\nSecond symptom (wiki html.md): html{ select{ [\"a\": \"Apple\"] } } renders <select><a>Apple</a></select>: even a quoted map key named a, p … renders as an element by its name; [\"x\": \"Apple\"] gives the option. A value marked as markup fixes both.\n\nFixed in [42364df841](https://github.com/pannous/warp/commit/42364df84128a9e4478109c884932b2b5c179a15): Merge html-anywhere (decisions markup-needs-html, html-value): markup is what a markup scope writes, an Html value: new extensions/markup_values.warp, html{…}, a place typed html (result, variable, parameter), an argument for a parameter typed html and literal <div>…</div> make their elements Html (lib/markup.warp class Html, rendered through its format); any other pair is data, a key named like an element too (x = {p: {c: 1}} stays a map); fetch_signals, js_globals and components read scopes through it; style() returns an Html; test_markup_values 6/6; the places holding markup typed : html in test/web and 3 samples (user-approved sweep). Smoke + self-check green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdKVokA",
+    "title": "style block selectors and rendering"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "component-plural": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHYoyw",
+  "title": "component's lower-case plural is not built: only…",
+  "updated": "2026-11-10T05:47:28Z",
+  "key": "component-plural",
+  "agent": "warp-parsing-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T05:00:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T05:47:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd3kKPQ",
+   "title": "component's lower-case plural is not built: only…",
+   "body": "Original title: component-plural: a component's lower-case plural (wiki html.md Components: counters#1.count, sum(counters.count)) is documented and named in extensions/components.warp's comment but not built: only Counter.instances works; counters is an unknown name\n\nAdded by warp-types-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299410220\n\nFixed in [07022fc72c](https://github.com/pannous/warp/commit/07022fc72c4570899858f340f9952e592556bf1f): Merge component-plural: a component's lower-case plural (Counter → counters, Box → boxes, Match → matches) is the page's list of its instances, as Counter.instances is, for every component (extensions/components.warp; the wiki's html.md Components); a name the program binds itself stays its own; test_components 5/5. Smoke green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "code-type-alias": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHY3hU",
+  "title": "type Code = int[] says unknown type Code where…",
+  "updated": "2026-11-10T05:00:47Z",
+  "key": "code-type-alias",
+  "agent": "warp-parsing-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T03:55:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T05:00:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd3zLbw",
+   "title": "type Code = int[] says unknown type Code where…",
+   "body": "Original title: type-int-array-alias: type Code = int[] (or [int]) says unknown type Code where f(c: int[]) works; type Code = list of int works since type-code-alias\n\nAdded by warp-parsing-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299425301\n\nFixed in [9251b7db82](https://github.com/pannous/warp/commit/9251b7db82ac7c6ab6aeaa3a0f0d3ea786a1d8d8): Merge code-type-alias: type Code = int[] / [int] is a type (it said unknown type Code): core/passes/data_items.warp leaves type X = … alone (it had wrapped [int] as a list item), core/emitter/instances.warp aliased_spelling spells [T] as list of T; xs = [int] as a value unchanged; 3 lines in test_phrase_aliases. Smoke + self-check green, test/types alias files 28/28",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd041RQ",
+    "title": "type system and classes (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "duration-hours": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHZDss",
+  "title": "f(n: duration) := n; f(2 hours) says 'time of…",
+  "updated": "2026-11-10T06:05:52Z",
+  "key": "duration-hours",
+  "agent": "warp-parsing-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T05:10:59Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T06:05:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd3_ngg",
+   "title": "f(n: duration) := n; f(2 hours) says 'time of…",
+   "body": "Original title: duration-param-quantity: f(n: duration) := n; f(2 hours) says 'time of node': a lib/units time quantity (2 hours) reaching a parameter typed by a time word (held as the time kind since age-type-duration) is no core duration; it should pass as the duration it lasts (units quantity_lasting), as 3 years does\n\nAdded by warp-functions-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299437771\n\nFixed in [6e29a5d6fe](https://github.com/pannous/warp/commit/6e29a5d6fe63eda55412076ddd2b48e4ac45d925): Merge duration-hours: a place typed by a time word takes a lib/units quantity of time as the duration it lasts (f(n: duration) := n; f(2 hours) gives 2 hours, it said time of node): one helper lasting in core/emitter/emitter.warp converted, reused by extensions/time_values for time arithmetic; prelude_words keeps quantity_lasting for any time-typed place; 3 lines in test_instant_duration. Smoke + self-check green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdBFKQQ",
+    "title": "units and quantity arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "samples-types": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHZpXI",
+  "title": "samples/types/types.warp fails only in the page",
+  "updated": "2026-11-10T05:38:54Z",
+  "key": "samples-types",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T04:46:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T05:38:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd4lq8Q",
+   "title": "samples/types/types.warp fails only in the page",
+   "body": "Original title: page-subtype-age: samples/types/types.warp fails only in the page (scripts/samples-web.sh at 712817f718): 'unknown type Age at 36:7' of type Age < int (since class-field-takes' sweep 095a4dd49e); the native run prints it\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299476338\n\nFixed in [058e70444c](https://github.com/pannous/warp/commit/058e70444c883fddc1b8ecb680c27443616915d6): Merge newtype-cheap-class: a text subtype is a marked text as a float's is a marked float (type Name < text prints, joins and takes text words as a text, \"a\" is a Name holds, its format Name n as text gives its shown text; core shown_text shows a marked text through its format, n as text of a marked text is the text itself); every subtype's is-test widens before the rewrite rules; a class subtype with no format shows as its value (P(3).age prints 3); tests test_text_subtype, test_subtype_shows, Name/Email/Label as < per the user-approved sweep; fixes samples/types/types.warp in the page (card samples-types). Smoke + self-check green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd041RQ",
+    "title": "type system and classes (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "samples-advanced": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHZ2b8",
+  "title": "samples/advanced/particles.warp:26:3 and…",
+  "updated": "2026-11-10T08:09:28Z",
+  "key": "samples-advanced",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T05:06:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T08:09:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd4yhng",
+   "title": "samples/advanced/particles.warp:26:3 and…",
+   "body": "Original title: samples-named-int: samples/advanced/particles.warp:26:3 and samples/golf/sierpiński-triangle.warp:33:116 'not an int', samples/modules/packages.warp:1:61 'int of node' (native and page, still on main 9251b7db82); bisected to named-int fadfd54f5c (log ~/Library/Logs/warp/integrator/bisect-samples.log)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299489727\n\nFixed in [2f6fce18bf](https://github.com/pannous/warp/commit/2f6fce18bfdbcd13547a6f6aa380d26a8180c0e9): Merge samples-advanced part 2: rules number their names with the passes' fresh_number, the second counter (rewrites.warp fresh_names) gone: for 2 {…}'s rule-made item·1 and an inlined map's item·1 collided (samples/golf/sierpiński-triangle.warp not an int at 33:116); test_loop_inlined_map. Smoke + self-check green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwKTg",
+    "title": "samples and demo programs"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "unknown-name-test": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHZ2wY",
+  "title": "unknown name test",
+  "updated": "2026-11-10T06:15:49Z",
+  "key": "unknown-name-test",
+  "agent": "warp-sugar-program",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T05:06:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T06:15:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd4y53g",
+   "title": "unknown name test",
+   "body": "Original title: samples-sugar-program: samples/laws/kitchensink.warp:114 'unknown name test', samples/sound/visualizer.warp 'shown is declared twice', samples/storage/orm_units.warp:1 'unknown type kg' (native and page, still on main 9251b7db82); bisected to 127c74003e sugar program rules or a commit just before it without a stored compiler (log ~/Library/Logs/warp/integrator/bisect-samples.log)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299490054\n\nFixed in [9b1499c1af](https://github.com/pannous/warp/commit/9b1499c1af1679c2309375490cb2630553493b96): Merge origin/main into the unknown-name-test landing",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdprHaA",
+    "title": "sugar rewrite rules and macro expansion"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "duration-literal-fix": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHaCv4",
+  "title": "g(): duration := 2 hours",
+  "updated": "2026-11-10T07:54:24Z",
+  "key": "duration-literal-fix",
+  "agent": "warp-parsing-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T05:39:25Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T07:54:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd5ANgA",
+   "title": "g(): duration := 2 hours",
+   "body": "Original title: duration-result: g(): duration := 2 hours; str(g()) prints \"2h\" (the lib/units quantity), while a parameter typed duration now gives \"2 hours\" (card duration-hours): a function's declared time-word result should convert its value like a parameter does (emitter.warp lasting); arithmetic on it already works\n\nAdded by warp-parsing-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299502334\n\nWorks as designed: every units quantity of time prints 2h (2 hours, x = 2 hours; x), so a typed result printing 2h is consistent. Converting results/variables to the core duration (patch data/patches/duration-literal-fix.patch) printed 2 hours but broke test_optional_type_words:7 (x: duration? = 2 hours; x > 1 hour): a core duration does not compare with a units quantity. That gap is card duration-units-compare.\n\nFixed in [6e29a5d6fe](https://github.com/pannous/warp/commit/6e29a5d6fe63eda55412076ddd2b48e4ac45d925): Merge duration-hours: a place typed by a time word takes a lib/units quantity of time as the duration it lasts (f(n: duration) := n; f(2 hours) gives 2 hours, it said time of node): one helper lasting in core/emitter/emitter.warp converted, reused by extensions/time_values for time arithmetic; prelude_words keeps quantity_lasting for any time-typed place; 3 lines in test_instant_duration. Smoke + self-check green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYPezHw",
+    "title": "time and date text civil-date arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "release-1-10": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHaNK4",
+  "title": "a new seed is published from main 48c5a617e9",
+  "updated": "2026-11-10T06:40:50Z",
+  "key": "release-1-10",
+  "agent": "warp-supervisor",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T05:42:36Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T06:40:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd5KwgA",
+   "title": "a new seed is published from main 48c5a617e9",
+   "body": "Original title: release: a new seed is published from main 48c5a617e9; cut the next minor release on that commit (notes/releases)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299513006\n\nFixed in [0929321837](https://github.com/pannous/warp/commit/092932183796478f44950a6af64b49de595886b5): chore(release): v1.10.0 notes and VERSION 1.10.0, on seed commit 48c5a617e9",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlxN4A",
+    "title": "Hosting warp programs (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "orm-units-kg": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHaY54",
+  "title": "samples/storage/orm_units.warp:1 'unknown type kg'",
+  "updated": "2026-11-10T08:26:17Z",
+  "key": "orm-units-kg",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T06:01:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T08:26:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd5XQIw",
+   "title": "samples/storage/orm_units.warp:1 'unknown type kg'",
+   "body": "Original title: orm-units-kg: samples/storage/orm_units.warp:1 'unknown type kg'; reduced: class Run{distance: km}; Run(5km).distance fails (a class field typed by a lib/units unit); not from 127c74003e (warp-sugar-program checked with program rules off)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299525022\n\nFixed in [245a462cd5](https://github.com/pannous/warp/commit/245a462cd5c46efc299a602aeafef0fd11017539): Merge orm-units-kg (card unknown-unit-kg): only a method's bound names are a class's own, a field binds its name only (core/passes/prelude_words.warp class_words): a field d: km, sugared to a type view, had counted as binding km, so lib/units' type km = Length was never brought (samples/storage/orm_units.warp unknown type kg; since 0802c422fb met class-method's class_words). test_unit_types 2, 3, 7 green, orm_units prints 12km/h 6km/h 3.5kg 1.5km. Smoke + self-check green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdBFKQQ",
+    "title": "units and quantity arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "visualizer-shown-twice": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHaZOs",
+  "title": "samples/sound/visualizer.warp 'shown is declared…",
+  "updated": "2026-11-10T07:21:43Z",
+  "key": "visualizer-shown-twice",
+  "agent": "warp-parsing-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T06:42:44Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T07:21:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd5XqAA",
+   "title": "samples/sound/visualizer.warp 'shown is declared…",
+   "body": "Original title: visualizer-shown-twice: samples/sound/visualizer.warp 'shown is declared twice: a variable and a function share the name'; likely lib/units.warp:47 Quantity method shown() counted as a program function by lambdas.warp refuse_variables_named_as_functions (556a208781?); not from 127c74003e\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299525355\n\nReleased 2026-11-10 by warp-parsing-finish: also: test/control/test_task_completion_typed:2 'value = await t' fails 'value is declared twice' for the same cause: lib/units.warp:55 Quantity method value() counted as a program function (warp-sugar-program)\n\nsame root also breaks test/control/test_task_completion_typed ('value is declared twice', lib/units Quantity.value()); with v instead of value it passes (warp-sugar-program)\n\nFixed in [9c3ed508d7](https://github.com/pannous/warp/commit/9c3ed508d70824ead0b292bded310da61e064baf): Merge visualizer-shown-twice: a linked module's method named as a variable the program assigns is routed, no function of the program's (extensions/class_methods/methods.warp: method in variables precedes module_routing): lib/units' Quantity.shown() beside shown = [] (samples/sound/visualizer.warp shown is declared twice) and Quantity.value() beside value = await t (test_task_completion_typed:2). Smoke green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdRWoSQ",
+    "title": "errors and failure effects (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "inline-div-format": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHaiCE",
+  "title": "warp format writes inline div as bare div{…}…",
+  "updated": "2026-11-10T08:09:35Z",
+  "key": "inline-div-format",
+  "agent": "warp-types-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T06:45:55Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T08:09:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd5g7Dg",
+   "title": "warp format writes inline div as bare div{…}…",
+   "body": "Original title: format-inline-html-markup: warp format (lib/fix, markup_of_inline_html unmarked) writes inline <div>…</div> as bare div{…}, which outside a markup scope is now data (decision html-value, card html-anywhere): wrap it in html{…} or keep it where a scope types it\n\nAdded by warp-types-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299534369\n\nFixed in [784687f95b](https://github.com/pannous/warp/commit/784687f95bb0929411de374a3985e362af51601d): Merge inline-div-format (decision html-value, user choice A): warp format keeps inline HTML markup: an element that is a place's whole value types the place html (p = <p>…</p> → p: html = p{…}, f() := <div/> → f(): html := div{}), any other element stays as written (show(<p>a</p>), [<li>a</li>]); extensions/inline_html/markup.warp markup_of_inline_html takes each element's writer; test_inline_html 8/8, lib/fix 42/42. Smoke green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdKVokA",
+    "title": "style block selectors and rendering"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "webidl-on-demand": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHa4Ts",
+  "title": "extensions/js_globals/web.webidl moves to lib/…",
+  "updated": "2026-11-10T07:48:27Z",
+  "key": "webidl-on-demand",
+  "agent": "warp-baked-lib-split-3",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T06:47:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T07:48:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd54SYw",
+   "title": "extensions/js_globals/web.webidl moves to lib/…",
+   "body": "Original title: webidl-on-demand: extensions/js_globals/web.webidl (3503 lines) moves to lib/ and is read only when a program says use js, no longer built into the compiler by module_source (user 2026-11-10)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299557179\n\nland: webidl-on-demand 95642def5a (both cards, one branch): lib/web.webidl and lib/entities.tsv read via library_data on first use. warp.wasm 2,707,575 → 2,488,970 bytes (−213 KB), hello 0.16 → 0.13 s. Smoke + self-check green on merge with origin/main (147dca5f26b8cef5); test/ffi + test/parser same 91 failures as main. Patch ~/Library/Logs/warp/webidl-on-demand/on-demand.patch\n\nFixed in [fb36af6b5d](https://github.com/pannous/warp/commit/fb36af6b5dc7b93d74dbda7a01d3a59228c1671b): Merge webidl-on-demand (cards webidl-on-demand, entities-on-demand): web.webidl and entities.tsv move to lib/ and are read through core/passes/library.warp library_data (one line, loud when missing) the first time a program reaches the page's js or writes an entity; extensions entities and js_globals read them so; path comments in lib/crypto, url, web; web/playground/build.sh copies lib/entities.tsv. Smoke + self-check green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZUo6Pg",
+    "title": "lib/ as precompiled wasm modules loaded on demand"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "entities-on-demand": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHa4xw",
+  "title": "extensions/entities.tsv moves to lib/",
+  "updated": "2026-11-10T07:48:33Z",
+  "key": "entities-on-demand",
+  "agent": "warp-baked-lib-split-3",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T06:47:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T07:48:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd54qAQ",
+   "title": "extensions/entities.tsv moves to lib/",
+   "body": "Original title: entities-on-demand: extensions/entities.tsv (7129 lines) moves to lib/; the entities extension keeps only the detection of \\:name and loads the table the first time a program writes one, no longer built into the compiler (user 2026-11-10, load on demand)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299557660\n\nland: webidl-on-demand 95642def5a (both cards, one branch): lib/web.webidl and lib/entities.tsv read via library_data on first use. warp.wasm 2,707,575 → 2,488,970 bytes (−213 KB), hello 0.16 → 0.13 s. Smoke + self-check green on merge with origin/main (147dca5f26b8cef5); test/ffi + test/parser same 91 failures as main. Patch ~/Library/Logs/warp/webidl-on-demand/on-demand.patch\n\nFixed in [fb36af6b5d](https://github.com/pannous/warp/commit/fb36af6b5dc7b93d74dbda7a01d3a59228c1671b): Merge webidl-on-demand (cards webidl-on-demand, entities-on-demand): web.webidl and entities.tsv move to lib/ and are read through core/passes/library.warp library_data (one line, loud when missing) the first time a program reaches the page's js or writes an entity; extensions entities and js_globals read them so; path comments in lib/crypto, url, web; web/playground/build.sh copies lib/entities.tsv. Smoke + self-check green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcDz8QQ",
+    "title": "roadmap to 30% core / 70% extensions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "dead-extension-runtime-words": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHbCnI",
+  "title": "extension shake: delete the unused runtime words…",
+  "updated": "2026-11-10T07:21:37Z",
+  "key": "dead-extension-runtime-words",
+  "agent": "extension-shake",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T06:58:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T07:21:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd6AI_g",
+   "title": "extension shake: delete the unused runtime words…",
+   "body": "Original title: extension shake: delete the unused runtime words in times/runtime and big_numbers (notes/extension_shake.md class E)\n\nAdded by warp-extension-shake with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299567730\n\nland: dead-extension-runtime-words 8b8b1e4792 (smoke green with full build; time/ratio probe output identical to main)\n\nFixed in [24a3c6642b](https://github.com/pannous/warp/commit/24a3c6642be5efc580ed03750f627ad555e94d5f): Merge dead-extension-runtime-words: about 40 lines of runtime words nothing calls go from extensions/times/ and extensions/big_numbers/ (times, ratios, big ints and float ^ print what main prints). Smoke green",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
+ },
+ "after-push-page-smoke-1110": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHbTqI",
+  "title": "page smoke: samples in the page: 1 of 2 print…",
+  "updated": "2026-11-10T08:29:20Z",
+  "key": "after-push-page-smoke-1110",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T08:26:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-10T08:29:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd6QO3A",
+   "title": "page smoke: samples in the page: 1 of 2 print…",
+   "body": "Original title: main 1f11efe450: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since c49f9328d5: Merge origin/main into the builtins-seed-transition + html-anywhere landing;Merge html-anywhere (decisions markup-needs-html, html-value): markup is what a markup scope writes, an Html value: new extensions/markup_values.warp, html{…}, a place typed html (result, variable, parameter), an argument for a parameter typed html and literal <div>…</div> make their elements Html (lib/markup.warp class Html, rendered through its format); any other pair is data, a key named like an element too (x = {p: {c: 1}} stays a map); fetch_signals, js_globals and components read scopes through it; style() returns an Html; test_markup_values 6/6; the places holding markup typed : html in test/web and 3 samples (user-approved sweep). Smoke + self-check green;Merge builtins-seed-transition: with seed 5b69b6aa (built from 058e70444c, holding baked-lib-split P3) the transition copies go: the typed builtin lines leave lib/prelude.warp and lib/math.warp, prelude.warp's copies of the 12 core-part aliases go, compiler.warp no longer uses prelude_core.warp; comments and notes follow. Smoke, self-check, gate tier 1 green)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299585186\n\nmain f5563fd5d5: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 1f11efe450: docs(agents): the codebase is yours: own it as its long-term maintainer within the user's decisions, principles and layers (user 2026-11-10))\n\nmain b1a609a317: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since f5563fd5d5: Merge origin/main into the dead-extension-runtime-words + visualizer-shown-twice landing;Merge visualizer-shown-twice: a linked module's method named as a variable the program assigns is routed, no function of the program's (extensions/class_methods/methods.warp: method in variables precedes module_routing): lib/units' Quantity.shown() beside shown = [] (samples/sound/visualizer.warp shown is declared twice) and Quantity.value() beside value = await t (test_task_completion_typed:2). Smoke green;Merge dead-extension-runtime-words: about 40 lines of runtime words nothing calls go from extensions/times/ and extensions/big_numbers/ (times, ratios, big ints and float ^ print what main prints). Smoke green)\n\nmain 59796aeb6b: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since b1a609a317: docs(decisions): decisions.md is an inbox: each decision is absorbed into its home (wiki + test, common.md, or the card) and deleted; the wiki and tests are the spec; AGENTS.md points there instead of to decisions.md (user 2026-11-10))\n\nmain 0b05dcd610: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 59796aeb6b: docs(decisions-prune): absorb the Process section's process rules: folded into notes/agents/common.md, handbook.md (self-source-minimal, quick-answer-first, restructuring-regressions, topic-priority, test-consolidation, compiler-typed) or pointed at their homes; Rust-era and one-moment rulings deleted; old-id index updated)\n\nmain aa350f1fd0: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 0b05dcd610: chore(user): common.md: old failing tests are evidence, not spec; esoteric ones go to notes/test_triage.md;chore(notes): decision format-types-inline-html)\n\nmain a017ceb3e4: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since aa350f1fd0: docs(decisions-prune): absorb the continued process section and the compiler internals: process rules into common.md, handbook.md, supervisor.md; internals point at the code or notes holding them; one-moment rulings deleted)\n\nmain 311c0878a5: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since a017ceb3e4: docs(agents): explore rule names warp's own sources: spec, history, live work, evidence (user 2026-11-10);docs(agents): one rule book: the fleet process moves from AGENTS.md into notes/agents/common.md (plans, quick-card order, TODO marker, test tiers, worktree removal, commit-often, clean status); AGENTS.md keeps the project and points there; new rule: explore broadly before the first edit of a card, a bug report or a why question (user 2026-11-10))\n\nmain 8b10a00e83: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 311c0878a5: docs(decisions-prune): Bool and truthiness: yes/no, emptiness and missing values said by wiki bool, truthiness, null; pinned by test/types/test_bool_and_emptiness)\n\nmain 0da121a550: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 8b10a00e83: docs(agents): AGENTS.md is the one rule book: notes/agents/common.md merged in as \"Rules for every warp session\" (same section names), duplicates dropped (elegance line, outcome tests, worktree removal), stale Rust-harness lines gone; role files, start scripts and handbook point at AGENTS.md; common.md is a pointer (user 2026-11-10))\n\nmain 767682523f: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 0da121a550: chore(user): drop the \" (user)\" tag from rules and notes: user and fleet are one; the quoted \"(user)\" commit/draft marker stays;docs(decisions-prune): Comments and lexing: hash comments, statement ends, soft keywords, operator glyphs said by wiki comments, keyword, operator; pinned by test/parser/test_comments_and_keywords)\n\nmain 38800f6433: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 767682523f: docs: no \"baked lib files\": lib/ is never part of the compiler; core/ and extensions/ are its code (AGENTS.md, smoke.sh, geometry comment))\n\nmain 386f77c6d0: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 38800f6433: docs(decisions-prune): Text: joining, repeating, showing and reading texts said by wiki string, use, uniscript; pinned by test/text/test_text_rules; 4 contradicted entries kept for the batch)\n\nmain f94bf95bcf: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 386f77c6d0: docs(agents): the Interviewer works through notes/test_triage.md as a standing task)\n\nmain 56ca5f5cbd: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since f94bf95bcf: chore(notes): test triage held section: Interviewer verdicts (delete esoteric and internal-API lines, restore exact-roots and complex gaps, law to the user))\n\nmain 9d2a197c97: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 56ca5f5cbd: Merge origin/main into the webidl-on-demand landing;Merge webidl-on-demand (cards webidl-on-demand, entities-on-demand): web.webidl and entities.tsv move to lib/ and are read through core/passes/library.warp library_data (one line, loud when missing) the first time a program reaches the page's js or writes an entity; extensions entities and js_globals read them so; path comments in lib/crypto, url, web; web/playground/build.sh copies lib/entities.tsv. Smoke + self-check green)\n\nmain fad3907c90: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 9d2a197c97: Merge origin/main into the dated-forms removal (notes/test_triage.md: main's version, the Interviewer owns it);chore: drop dated provenance tags (\"(user 2026-…)\", \"(2026-…: reason)\", \"since 2026-…\") from notes, rules, test and lib comments: history lives in git, not in the text; history files, READMEs, decisions.md and core/ comments left for their owners;docs(decisions-prune): Types: type values, unions, optional results, protocol pointers said by wiki type, class, trait; pinned by test/types/test_type_rules; 15 contradicted entries kept for the batch;docs(decisions-prune): Numbers and units: exact numbers, rounding, division, quantities said by wiki number, unit; pinned by test/numbers/test_number_and_unit_rules; contradicted entries kept for the batch)\n\nmain 7a2fced70d: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since fad3907c90: docs(decisions-prune): Control flow: switch values, match alternatives, else, loop values, instance iteration, rule sets said by wiki switch; pinned by test/control/test_control_rules; contradicted entries kept for the batch;Merge origin/main;docs(decisions-prune): Lists and maps: counting, growth, appending, spaced lists, sharing, swizzles, pairs and ranges said by wiki list; pinned by test/lists/test_list_rules; contradicted entries kept for the batch;Merge origin/main;docs(decisions-prune): Functions and calls: brace bodies, function values, references, folds, named and labelled arguments, operators said by wiki function; pinned by test/functions/test_function_rules; contradicted entries kept for the batch)\n\nmain 2ea99429dd: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 7a2fced70d: Merge apply-verdicts (test triage batch 1, user-approved via the Interviewer, notes/test_triage.md Held): held esoteric lines deleted (count x in y, function equality by algebra, calendar eras as units, MATLAB @(x), Swift $0, test_kind_marks.pairs.warp whole), exact-roots and Euler's identity lines restored, ! Pure written @pure (decision effect-annotations). Smoke green;Merge compiler-inputs-rename: scripts/compiler-inputs.sh --baked-files is --code-files, --baked is --code (no lib file is baked any more), with its callers, variables, comments, AGENTS.md and notes; inputs.txt's key baked is code (publish-build reads both); hashes identical to main's. Smoke green;docs(decisions-prune): Classes and enums: field defaults, receivers, getters, init, inheritance, shown form, enum cases and spellings said by wiki class, enum; pinned by test/types/test_class_rules; contradicted entries kept for the batch)\n\nmain 09991c5bf3: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 2ea99429dd: Merge seven-cleanups-order steps 2+3: handovers of closed cards, night logs, notes/sprint/ (README included, approved), fixer_log go; the unrun role files (boss, planner, implementer, refactorer, reviewer, grok, codex_*, common stub) go, the handbook deduped against AGENTS.md. Notes only, no compiler input; smoke green;docs(decisions-prune): Modules: implicit operator modules, held errors, use math and cmath, foreign signatures said by wiki use, Error; pinned by test/modules/test_module_rules;Merge origin/main;docs(decisions-prune): Tasks and signals: finish, cancel, end, awaiting into a value place, eval with values, emit said by wiki async, evaluation; pinned by test/control/test_task_rules)\n\nmain d2bbbad891: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 09991c5bf3: Merge origin/main;docs(decisions-prune): Web, markup and sound: handler commas, note values; domain entries pointed to their wiki pages and tests; pinned by test/web/test_markup_and_note_rules)\n\nmain e1c6e5d454: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since d2bbbad891: docs(decisions-prune): Tooling and welcoming: CLI rulings to wiki cli, welcoming to notes/welcoming; newcomer forms said by wiki function, assignment; pinned by test/welcoming/test_newcomer_rules; contradicted entries kept for the batch)\n\nmain 37527b0a20: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since e1c6e5d454: Merge origin/main into the samples-advanced part 2 + inline-div-format landing;Merge inline-div-format (decision html-value, user choice A): warp format keeps inline HTML markup: an element that is a place's whole value types the place html (p = <p>…</p> → p: html = p{…}, f() := <div/> → f(): html := div{}), any other element stays as written (show(<p>a</p>), [<li>a</li>]); extensions/inline_html/markup.warp markup_of_inline_html takes each element's writer; test_inline_html 8/8, lib/fix 42/42. Smoke green;Merge samples-advanced part 2: rules number their names with the passes' fresh_number, the second counter (rewrites.warp fresh_names) gone: for 2 {…}'s rule-made item·1 and an inlined map's item·1 collided (samples/golf/sierpiński-triangle.warp not an int at 33:116); test_loop_inlined_map. Smoke + self-check green)\n\nmain 801d68e732: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 37527b0a20: Merge apply-verdicts-2 (test triage batch 2, verdicts from the Interviewer, notes/test_triage.md Batch 2): held lines of desk-invented forms with no wiki or board source deleted, unknown names as symbols (lib-oddities) and xs.name broadcast (each-field-broadcast) deleted, 5 emptied test files removed; the === identity lines restored (green) and √π², √3^2 (red, card sqrt-pi-squared). Tests and notes only; smoke green;Merge origin/main;docs(decisions-prune): Later rounds, process and one-moment rulings: folded into AGENTS.md, handbook (slow tests), supervisor (milestone reports), taste (giants, Julia); technical ones point to core, lib, cards; the rest is git history)\n\nmain eb58a18671: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 801d68e732: Merge origin/main;docs(decisions-prune): Later rounds, language rulings: agreeing ones point to their wiki pages and tests; new wiki passages (function, variable, list, type, number, sound) and three rule tests (lists, numbers, definitions); contradicted entries kept for the batch)\n\nmain 76b267a4f8: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since eb58a18671: docs(decisions-prune): Process, continued and internals: language entries left there point to their wiki pages and tests (call-takes-right, glued-negative, of-binds-tighter pinned in test/functions/test_definition_rules); technical ones to core, lib and notes)\n\nmain 8702138172: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 76b267a4f8: docs(decisions-prune): drop the dated provenance forms; retired files in the old-id index named as retired)\n\nmain 53a3abb6c3: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 8702138172: Merge test-triage batch 3 (the Interviewer's verdicts, notes/test_triage.md): !== restored (green), x be, circa and ⅓x restored (red, carded); (1;2;3) is 3, e: error? = error(…) (errors-one-rule); held forms against a decision or without a source deleted, test_symbolism_object.pairs.warp emptied and removed. Tests and notes only; smoke green)\n\nmain 8f8c98ade1: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 53a3abb6c3: chore(notes): inbox: synonyms-are-aliases, definition-by-space, typed-array-declaration, result-type-as)\n\nmain 245a462cd5: page smoke: samples in the page: 1 of 2 print what the native warp prints; 1 DIFF (pushed since 8f8c98ade1: Merge orm-units-kg (card unknown-unit-kg): only a method's bound names are a class's own, a field binds its name only (core/passes/prelude_words.warp class_words): a field d: km, sugared to a type view, had counted as binding km, so lib/units' type km = Length was never brought (samples/storage/orm_units.warp unknown type kg; since 0802c422fb met class-method's class_words). test_unit_types 2, 3, 7 green, orm_units prints 12km/h 6km/h 3.5kg 1.5km. Smoke + self-check green)\n\nFixed in [0c178be584](https://github.com/pannous/warp/commit/0c178be584c753b38630016c6dee05f0cc0a652c): Merge after-push-page-smoke-1110: after-push's page smoke runs the native side of its samples anew right before comparing (scripts/samples.sh <tree> <samples…> runs only those, output into data/samples/out, no results file): the main checkout's stored outputs were days old (component_totals before its html sweep showed DIFF from 1f11efe450 on); no page bug. Scripts only; smoke green, 2 of 2 print what the native warp prints",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcXPSlw",
+    "title": "samples: fix the failing native samples n..z"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-12"
  }
 }
