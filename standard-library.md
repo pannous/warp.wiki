@@ -169,7 +169,7 @@ The standard library module math (notes/stdlib.md): `use math`, together with th
 - `lcm(a, b)`
 - `clamp(x, low, high)`
 - `sign(x)`
-- `round_to(x, digits)`: x rounded to the given number of decimal places: round_to(3.14159, 2) is 3.14
+- `round(x, decimals: n)`: x rounded to n decimal places, `round(x, n)` too: round(3.14159, 2) is 3.14
 - `factorial(n)`
 - `is_prime(n)`
 - `lerp(a, b, t)`: the value a fraction t of the way from a to b
