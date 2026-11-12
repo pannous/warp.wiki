@@ -7,7 +7,7 @@ beep
 play(440Hz, 0.5s)
 play 440Hz for: 0.5s            // the same: the label `for:` names the duration
 play(C4)                        // a note by name: C4, F#4, Bb3, C♯5
-play([C4 E4 G4], 1s)            // a chord: together
+play([[C4 E4 G4]], 1s)          // a chord: a list inside the list
 melody([C4 D4 E4], 200ms)        // one after another
 melody [C4 E4] each: 100ms
 tone(220Hz, 300ms, "square")    // sine, square, triangle, sawtooth

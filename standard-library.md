@@ -459,7 +459,7 @@ The standard library module agent (card g_X_F0): `agent "summarize this text"` s
 
 ## sound
 
-The standard library module sound (card basic-sound): `play(440Hz, 0.5s)`, `play(C4)`, `play([C4 E4 G4])` (a chord, as in Sonic Pi), `play(note("C#4"))`, `melody([C4 E4 G4])` (one note after another), `beep`, `tone(frequency, seconds, "square")`. Frequencies and durations are numbers or quantities (440Hz, 0.5s, 250ms), read by si_amount as plain numbers (src/units/static_units.rs). The samples are made here and played by the host word sound_samples: natively a WAV file in the temporary folder (warp-sound/sound.wav), played only when warp may reach the user, and in the browser WebAudio. Loaded when a program calls one of its words (src/modules.rs SOUND_WORDS)
+The standard library module sound (card basic-sound): `play(440Hz, 0.5s)`, `play(C4)`, `play([[C4 E4 G4]])` (a chord: a list inside the list; `play([C4 E4 G4])` plays one note after another), `play(note("C#4"))`, `melody([C4 E4 G4])` (one note after another), `beep`, `tone(frequency, seconds, "square")`. Frequencies and durations are numbers or quantities (440Hz, 0.5s, 250ms), read by si_amount as plain numbers (src/units/static_units.rs). The samples are made here and played by the host word sound_samples: natively a WAV file in the temporary folder (warp-sound/sound.wav), played only when warp may reach the user, and in the browser WebAudio. Loaded when a program calls one of its words (src/modules.rs SOUND_WORDS)
 
 - `beat_seconds(beats)`
 - `bar_seconds(bars)`
