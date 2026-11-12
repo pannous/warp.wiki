@@ -131,7 +131,7 @@ See [[polymorphism]] and samples/types/dispatch.warp.
 
 ## Answering or changing
 
-Ideally a function either returns a value or changes its arguments, not both. A changing function that could be mistaken for an answering one ends in ! by convention, and returns nothing: sort!(xs: list): nothing := …
+Ideally a function either returns a value or changes its arguments, not both. A changing function that could be mistaken for an answering one ends in ! by convention, and returns nothing: sort!(xs: list) := …
 
 This is a convention, not enforced.
 
