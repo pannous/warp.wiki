@@ -48,7 +48,7 @@ The [[operator]] `=` and its equivalent keyboard `is` can act as
 
 ```
 five=5
-fib(i: int) := if i<2 : 1 else fib(i - 1) + fib i - 2
+fib of int = if it<2 : 1 else fib(it - 1) + fib it - 2
 if fib 3 = 5 : print "of cause"
 ```
 
