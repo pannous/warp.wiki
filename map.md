@@ -44,7 +44,7 @@ The map [[functor]] of other programing languages is not necessary because it is
 All functions are automatically [[broadcasting]] on [[list]]s and [[pair]] values:
 
 ```text
-# not yet: run `…` shell commands (card shell-backtick-run)
+# backticks are text with ${…} interpolation, not shell commands: run() runs one
 square number=number*number
 square [1 2 3] == [1 4 9]
 
