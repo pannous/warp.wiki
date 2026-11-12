@@ -97,6 +97,7 @@ The standard library module file (notes/stdlib.md section 7): `use file`, or a f
 - `read_bytes(path:any)`
 - `append_file(path:any, text:any)`
 - `exists(path:any)`
+- `delete(path)`: the file removed; a missing file is refused, naming the path
 - `list_files(folder:any)`
 - `lines(path)`
 
