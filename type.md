@@ -56,7 +56,7 @@ This is called [[matching]] by type name.
 When scripting or writing small projects, developers may chose to omit types thanks to [[type-inference]].
 Otherwise adding types is encouraged, though never obligatory:
 ```
-fib(i: int) := if i<2 : 0 else fib(i - 1) + fib i - 2
+fib of int = if it<2 : 0 else fib(it - 1) + fib it - 2
 ```
 
 An omitted type and `any` are not the same: `f(x)` asks the compiler to infer the type and build a fitting version,
