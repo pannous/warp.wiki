@@ -84,6 +84,10 @@ library: "c/ffi/uniscript_c"
 
 `use cargo regex` uses a crate from crates.io: its functions are called as `regex.escape("a.b")` ([[cargo]]).
 
+## JavaScript
+
+`use js Math` reaches a JavaScript global: `Math.max(2, 3)` is 3. A member the web's interfaces don't declare (`document.nonsense()`) is a compile error; JavaScript's own globals such as `Math` are checked only when called. A warp function given to JavaScript is a JavaScript function: `Array.from([1, 2], x => x * 2)` is [2, 4], each call handing it as many of JavaScript's arguments as it takes. Pass a lambda or a function the program defines; a function held as `any` is refused. In the playground the program's JavaScript is the page's. Natively it runs in a hidden web view at the origin warp://localhost, so a fetch from it sends that Origin, its localStorage is its own (warp's `local[…]` is the program's database), it runs no service workers, and a function JavaScript calls can't call JavaScript itself.
+
 ## versions
 
 ```text
