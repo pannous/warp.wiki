@@ -688,9 +688,8 @@ operations to be explicit; inferred mutability is the same fact the ownership an
 
 ### Rounding mode
 **Python 3, .NET** `round(2.5)` → *2* surprises users of **JS/Excel** (`3`) and vice versa.  
-Warp: `round` rounds halves away from zero (decision round-halves): `round(2.5)` → `3`, `round(-2.5)` → `-3`;
-banker's rounding is `round_even`: `round_even(2.5)` → `2`, `round_even(3.5)` → `4`. An exact half seen at compile time
-gets a hint about Python's rule.  
+Warp: `round` of an exact half may go either way: `round(2.5)` is `2` or `3`, and nothing should rely on which.
+When the half matters, say so: banker's rounding is `round_even`: `round_even(2.5)` → `2`, `round_even(3.5)` → `4`.  
 Glyphs: `⌊x⌋` floor, `⌈x⌉` ceil, `⌊x⌉` round; `x as int` truncates toward zero.  
 Not yet: rounding goes through f64 (exact rationals could round exactly).
 (`test_rounding_mode_is_named`)
