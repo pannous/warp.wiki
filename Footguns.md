@@ -51,8 +51,9 @@ Warp: `n = 0; h = on tick { n += 1; remove h from listeners of tick }; on tick {
 
 ### Removing an anonymous listener
 **DOM**: `removeEventListener("click", () => f())` or `f.bind(this)` → *removes nothing, silently*  
-Warp: only a named handler can be removed, by its name: `h = on alarm {…}` … `remove h from listeners of alarm`
-(`clear listeners of alarm` removes all).
+Warp: only a named handler can be removed, by its name: `h = on alarm {…}` … `remove h`, short for
+`remove h from listeners of alarm`: a listener knows what it listens to, `alarm = whenever t > 30 {…}` … `remove alarm`
+too (`clear listeners of alarm` removes all).
 
 ### Synchronous or asynchronous dispatch?
 **Node** `emit` and **DOM** `dispatchEvent` are synchronous, promises are not → *code assumes the wrong order*  
