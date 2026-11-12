@@ -129,6 +129,12 @@ definition warns about the double meaning.
 The standard functions of lists, maps and texts (`unique`, `take`, `merge`, `words`…) need no `use`, called either way.
 See [[polymorphism]] and samples/types/dispatch.warp.
 
+## Answering or changing
+
+Ideally a function either returns a value or changes its arguments, not both. A changing function that could be mistaken for an answering one ends in ! by convention, and returns nothing: sort!(xs: list): nothing := …
+
+This is a convention, not enforced.
+
 ## Calling and passing functions
 
 - `def f(x) { x * 2 }` defines with a brace body; without `def` (or fun, fn, function) a brace after a call is a block
