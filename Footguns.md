@@ -768,6 +768,7 @@ Decision: π and ℯ are treated as algebraically independent (Schanuel's conjec
 Decision: `==` compares normal forms, `<`/`>` use interval arithmetic up to 4096 bits; what cannot be decided is a loud
 Error('undecidable …'), never a guess (`sin(1) == sin(1)` is such an error).  
 Decision: a value that is only an approximation prints with `≈`; `as float`/`as fast` converts an exact value to f64 explicitly.
+Decision: a sum of more than 32 unlike terms is the float's, as a root of a radicand past 10¹² is: `s = 0.0; for i in 1..10 { s = s + sqrt(i) }` stays `6 + 3√2 + √3 + √5 + √6 + √7`; the same loop to 100000 gives 21081692.74615191 in a blink instead of a sum growing a term a step (test_exact_sums).
 
 ### Fast *and* lawful floats
 **IEEE 754**: `(0.1+0.2)+0.3 == 0.1+(0.2+0.3)` → *false*; hardware floats are not associative.  
