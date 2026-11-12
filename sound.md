@@ -18,7 +18,7 @@ tone(220Hz, 300ms, "square")    // sine, square, triangle, sawtooth
 writes any value by its type, `save "notes" as: ./notes.txt` a text with `use file`. samples/sound/music.warp.
 
 `kick = sample(./kick.wav)` reads an audio file as a sample (WAV; natively also mp3, ogg, flac, aiff, m4a): `play(kick)`
-plays it as recorded, `play_sample(kick, 2)` twice as fast and an octave up, `sample_slice(kick, 0.1s, 0.3s)`,
+plays it as recorded, `play(kick, 2)` twice as fast and an octave up, `sample_slice(kick, 0.1s, 0.3s)`,
 `sample_slices(kick, 4)` and `sample_looped(kick, 4s, 0.5s, 1s)` cut and loop it. samples/sound/sound_kick_samples.warp.
 
 ## Music words
@@ -76,7 +76,7 @@ seconds or a duration: `fade_sound(0, 0, 500ms)` fades everything out in half a 
 
 ## Patterns and live loops
 
-A pattern is one bar of steps in mini-notation: `~` a rest, `[ ]` a group in one step, `*2` twice in its step,
+A pattern, `Pattern("…")` handed to play, is one bar of steps in mini-notation: `~` a rest, `[ ]` a group in one step, `*2` twice in its step,
 `c4,e4,g4` a chord, `c5(3,8)` a Euclidean rhythm (3 of 8), `<a b>` one per cycle in turn, `_` holds the step
 before (`@3` stretches a step to three), `c5?` drops a step about half the time (`?0.3`: 30 %; `pattern_seed = 7`
 repeats the same choices). `live_loop n { … }` repeats a block as its own voice; a named one (`live_loop bass 4 {…}`)
@@ -85,8 +85,8 @@ can be awaited (samples/sound/sound_patterns.warp):
 ```warp
 use sound
 tempo = 110
-live_loop bass 4 { pattern "c3 ~ [c3 c3] <~ c3?>" }
-live_loop 2 { pattern("c5(3,8) e5(2,8)", 2 bars) }
+live_loop bass 4 { play(Pattern("c3 ~ [c3 c3] <~ c3?>")) }
+live_loop 2 { play(Pattern("c5(3,8) e5(2,8)"), 2 bars) }
 await bass
 wait_sound()
 ```
