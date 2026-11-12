@@ -502,14 +502,15 @@ The standard library module sound (card basic-sound): `play(440Hz, 0.5s)`, `play
 - `tone(pitch, duration, shape)`: one wave shape: tone(440Hz, 0.5s) (a sine), tone(220Hz, 100ms, "square")
 - `beep()`
 - `pitches_of(x)`: a frequency, or a list of them sounding together (a chord)
-- `play ./song.mp3`: a music file in the background (wav, mp3, ogg, flac, aiff, m4a); stop_sound stops it
-- `stop_sound(handle = 0)`: play gives the sound's handle, a Sound shown as ♪ 2 s: h = play(C4, 2s); stop_sound(h) stops that one alone, stop_sound (handle 0) all
-- `fade_sound(handle, gain, seconds = 0.05)`: a playing sound's gain ramps to gain (1 as played, 0 silent) over the seconds, sample by sample: h = play(C4, 4s); fade_sound(h, 0, 2) fades it out over 2 seconds; handle 0 fades all. render_sound writes the fade too
+- `play ./song.mp3`: a music file in the background (wav, mp3, ogg, flac, aiff, m4a); stop(sound) stops it
+- `stop(one: Sound)`: play gives the sound's handle, a Sound shown as ♪ 2 s: h = play(C4, 2s); stop(h) stops that one alone, stop(sound) every sound made
+- `stop(made: Recording)`
+- `fade(one: Sound, gain, seconds = 0.05)`: a playing sound's gain ramps to gain (1 as played, 0 silent) over the seconds, sample by sample: h = play(C4, 4s); fade(h, 0, 2) fades it out over 2 seconds; fade(sound, 0, 2) every sound made. save sound writes the fade too
+- `fade(made: Recording, gain, seconds = 0.05)`
 - `play(signal, seconds)`: a signal computed while it plays (card real-time): hum(t) := 0.3 * sin(2 * pi * 220 * t); play(hum, 2s); play([left, right], 2s) in stereo calls hum for every sample, t its time in seconds, a block ahead of the speaker; returns the handle when the last is queued
-- `sound_queued()`: play returns at once, its sound queued behind those before it: sound_queued() is how many seconds its voice still sounds, wait_sound waits for them (a program's end does too)
-- `wait_sound()`
-- `render_sound(path)`: the sounds since the last render (or the start) one after another in one WAV file, offline (also without speakers): render_sound("song.wav") gives its seconds
-- `sound_at(seconds)`: `at 2 beats play C4`, `at 1 bar { … }` (card sample-accurate): the statement's sounds start that many seconds after the voice's first sound, exactly so in render_sound; the voice goes on where it stood (src/lowering/music_words.rs)
+- `sound_queued()`: play returns at once, its sound queued behind those before it: sound_queued() is how many seconds its voice still sounds, wait(sound) waits for them (a program's end does too)
+- `wait(made: Recording)`
+- `sound_at(seconds)`: `at 2 beats play C4`, `at 1 bar { … }` (card sample-accurate): the statement's sounds start that many seconds after the voice's first sound, exactly so in save sound; the voice goes on where it stood (src/lowering/music_words.rs)
 - `sound_at_end()`
 - `melody_samples(notes, seconds)`: one note (or chord) after another: melody([C4 E4 G4]), melody([C4 E4 G4], 250ms). Plain seconds: the unit check reads a quantity parameter in a loop as unsupported (notes/units_runtime.md)
 - `pattern_note(word)`: a pattern item is [0, items] (a group) or [1, frequencies] (a sound, no frequencies: a rest)

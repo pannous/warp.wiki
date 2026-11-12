@@ -13,7 +13,7 @@ melody [C4 E4] each: 100ms
 tone(220Hz, 300ms, "square")    // sine, square, triangle, sawtooth
 ```
 
-`play ./song.mp3` plays a music file, `stop_sound` stops everything, `wait_sound()` waits until all has played.
+`play ./song.mp3` plays a music file, `stop(sound)` stops everything, `wait(sound)` waits until all has played.
 `save sound as: ./song.wav` (or `save(sound, ./song.wav)`) writes what played since the last save into a file; `save`
 writes any value by its type, `save "notes" as: ./notes.txt` a text with `use file`. samples/sound/music.warp.
 
@@ -71,8 +71,8 @@ melody([E4 G4 C5 B4], 1/2 beat)   // together with the bass
 await bass
 ```
 
-`fade_sound(handle, gain, seconds)` ramps a playing sound's volume, `0` as handle for all of them; the time is a number of
-seconds or a duration: `fade_sound(0, 0, 500ms)` fades everything out in half a second.
+`fade(h, gain, seconds)` ramps the volume of the sound `h` that play gave, `fade(sound, …)` of all of them; the time is a
+number of seconds or a duration: `fade(sound, 0, 500ms)` fades everything out in half a second.
 
 ## Patterns and live loops
 
@@ -88,7 +88,7 @@ tempo = 110
 live_loop bass 4 { play(Pattern("c3 ~ [c3 c3] <~ c3?>")) }
 live_loop 2 { play(Pattern("c5(3,8) e5(2,8)"), 2 bars) }
 await bass
-wait_sound()
+wait(sound)
 ```
 
 `swing = 0.6` delays every second step of a group.
