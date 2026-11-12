@@ -525,3 +525,7 @@ The standard library module sound (card basic-sound): `play(440Hz, 0.5s)`, `play
 - `spectrum_window`: the samples a spectrum looks at: 512 at 22050 Hz are 23 ms, bands 43 Hz apart are still told apart
 - `band_frequency(i, count)`: the middle frequency of band i of count
 - `nearest_band(frequency, count)`: the band whose middle frequency is nearest in pitch
+
+## ui
+
+`slider(-2 to 2)` is a UI value (`use ui`); its start is the middle of the range, and moving the slider in the playground reruns the program with the new value.
