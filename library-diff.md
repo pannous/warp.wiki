@@ -28,7 +28,7 @@ unified_diff("a\nb\nc", "a\nx\nc")
 ```
 
 ```warp
-apply_patch("a\nb\nc", unified_diff("a\nb\nc", "a\nx\nc"))
+patched("a\nb\nc", unified_diff("a\nb\nc", "a\nx\nc"))
 ```
 → 
 ```
