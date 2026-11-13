@@ -96,7 +96,7 @@ wait(sound)
 
 ## MIDI
 
-`write_midi(path, notes)` and `read_midi(path)` write and read MIDI files of `[start, note, length, velocity]`;
+`save(MidiFile(notes), path)` and `midi_file(path).notes` write and read MIDI files of `[start, note, length, velocity]`;
 `midi_on C4` / `midi_off C4` play an instrument live (natively through `sendmidi`, in the browser through Web MIDI).
 MIDI messages keep time like sounds: `midi_note(C4, 1/2 beat)` (pitch, duration, velocity, channel) sends its note
 when the sounds before it have played, and `at 3 beats midi_note(G4, 1 beat)` places one in the bar. Firefox asks for
