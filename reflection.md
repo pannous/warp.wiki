@@ -122,4 +122,6 @@ for trick in dir(sound): print function(trick).dump
 
 A `help(x)` on its own line prints, as in Python; `t = help(x)` only keeps the text. The name can come at run time, like `trick` here. `function beep` is the function beep itself, while `function trick`
 of a variable holding a name means the word with that name. A name that isn't a word is an error naming it.
+`help` of an enum, or of one of its cases, gives the enum's declaration and the comment above it: `help(dorian)` is
+`dorian: a case of Scale` and then the `enum Scale { … }` line. Every name a program can say has a help.
 Runnable: samples/sound/sound_features.warp.
