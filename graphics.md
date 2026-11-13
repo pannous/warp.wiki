@@ -140,6 +140,10 @@ show(x, y) := [ink(x / 3, y / 3), 0, 0]
 paint([ink: spread, show])
 ```
 
+Every list of functions shares the fields the program declares, so a frame can draw them in one list and show them in
+another; a list whose last function draws a field too shows nothing: `paint([ink: spread])`, then `paint([show])`.
+A field is read at `ink(x, y)` or at a vector cell, `ink(p)`.
+
 Computing on the GPU uses the same words as on the CPU: `xs.map(f)`, `xs.reduce(f)`, `xs.scan(f)`, each one a GPU
 kernel translated from the warp function `f`. Reading a field back on the CPU copies it from the GPU.
 
