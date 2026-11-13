@@ -3,11 +3,12 @@ stops the program unless a `try` catches it. Both carry the same Error value, so
 
 ## Errors are values
 
-`error "text"` makes an Error value. A function returns it like any other value, and the caller asks `failed`:
-no try, no catch.
+`error "text"` makes an Error value. A function returns it like any other value; the caller holds it in a variable
+of optional type and asks `failed`: no try, no catch. Any other variable holds no Error: assigning one stops the
+program with it, as a raised error does.
 ```wasp
 f(x) := if x < 0 then error "neg" else x
-r = f(-1)
+r: int? = f(-1)
 if r failed then 1 else 2   # 1
 ```
 `f(3) failed` is false. `r is failed` is the same test.
@@ -16,7 +17,7 @@ An error value nothing uses warns: `if x < 0 { error "neg" }` drops it, `fail "n
 The Error knows its text:
 ```wasp
 f(x) := if x < 0 then error "neg" else x
-r = f(-1)
+r: int? = f(-1)
 r.message   # "neg"
 ```
 
@@ -25,14 +26,14 @@ can still test it:
 ```wasp
 f(x) := if x < 0 then error "neg" else x
 g(x) := f(x) + 1
-r = g(-1)
+r: int? = g(-1)
 r failed    # yes
 ```
 
 `or` gives a fallback, `!` insists on the value and stops the program with the error:
 ```wasp
 f(x) := if x < 0 then error "neg" else x
-r = f(-1)
+r: int? = f(-1)
 r or 0      # 0
 ```
 An Error that is still the result at the end of the program is printed, and warp exits with status 1.
@@ -135,7 +136,7 @@ The type of a function that can fail is `T or error`, a union like `int or text`
 `T?` is a T, ø or an Error:
 ```warp
 def check(x) as int or error := if x < 0 then error("negative") else x
-r = check(-1)
+r: int or error = check(-1)
 r failed       # yes
 int? n = ø
 ```
