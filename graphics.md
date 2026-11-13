@@ -118,6 +118,16 @@ value. A shader that reads and writes the same field therefore steps it forward:
 them each frame, so `$previous` is just a field read before anyone writes it. A read that nothing ever writes is
 refused, with a fix-it naming the shader that should come first.
 
+A shader reads a field as `$name(at)`: the field's value at the pixel `at`. A shader block without an entry line of
+its own is the body of a fragment shader, with `at` the pixel's position, so a pipeline stays short:
+
+```warp
+spread = shader { return mix($ink(at.xy), $ink(at.xy + vec2f(1.0, 0.0)), 0.5); }
+paint([ink, spread, show])
+```
+
+A pass that needs values of its own names them beside it: `paint([poisson with {which: 1}, poisson with {which: 2}, show])`.
+
 Computing on the GPU uses the same words as on the CPU: `xs.map(f)`, `xs.reduce(f)`, `xs.scan(f)`, each one a GPU
 kernel translated from the warp function `f`. Reading a field back on the CPU copies it from the GPU.
 
