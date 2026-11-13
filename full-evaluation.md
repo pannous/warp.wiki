@@ -3,7 +3,7 @@
 A [[block]] runs by a call, `x()`: one level is removed, and blocks nested inside the result stay blocks. `interpret x`
 runs it fully, including every nested block ([[charged]]). `x!` runs nothing: it unwraps an [[optional]] (decision
 blocks-run-by-call).
-`eval(text)` runs the code a text holds, with the names where it is written: `x = 5; eval("x*2")` is 10.
+`eval(text)` runs the code a text holds, as a program of its own: names go in by `with:`, `x = 5; eval("x*2", with: {x: x})` is 10.
 
 *Planned:* dates and times are evaluated at compile time only today, so `now` inside an object is refused.
 
