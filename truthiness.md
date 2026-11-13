@@ -20,6 +20,11 @@ Falsy is not equal: only the number 0 equals `false` (the [[bool]] no is 0), so 
 A "truthy" value will satisfy the check performed by if or while statements. We use "truthy" and "falsy" to
 differentiate from the bool values True and False.
 
+`and` and `or` give one of their operands, never a bare yes/no: `a or b` is a when a is truthy, else b; `a and b` is b
+when a is truthy, else a. So `7 and "hi"` is "hi", `0 and 5` is 0, `0 or 5` is 5, and `or` gives a default:
+`ø or 3` is 3, `name or "anonymous"` the name unless it is empty. A condition reads the result's truthiness, so
+`if 0 or 5` is taken.
+
 This allows general natural usage of logic for ternary conditional operators:
 `a and b or c` is similar to
 `if a then b else c`
