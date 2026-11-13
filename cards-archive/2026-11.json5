@@ -4723,9 +4723,9 @@
   "left_board": "2026-11-01"
  },
  "class-field": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzhCDovA",
-  "title": "a class field named functions breaks unrelated…",
-  "updated": "2026-10-30T21:48:03Z",
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG5PhE",
+  "title": "class field of named int type prints its number",
+  "updated": "2026-11-11T22:35:28Z",
   "key": "class-field",
   "agent": "",
   "try": "",
@@ -4733,19 +4733,19 @@
   "now_by_todo": "",
   "assignees": [],
   "column": "Done",
-  "column_since": "2026-10-30T21:46:19Z",
+  "column_since": "2026-11-11T22:35:26Z",
   "content": {
    "__typename": "Issue",
-   "id": "I_kwDOLOquxM8AAAABYfYihA",
-   "title": "a class field named functions breaks unrelated…",
-   "body": "Original title: a class field named functions breaks unrelated code: adding `class Foo { functions: any }; z(p: any): any := Foo{functions: {}}` (never called) next to `use \"lib/compiler/parser.warp\"` makes parsed(\"n = 2; y => y + n\") give the error P215 'list cannot hold this item; its declared element type does not admit it'; a field named lifted does not (found by warp-pure-lambdas, repro in branch pure-lambdas scratch)\n\nAdded by warp-pure-lambdas with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277062384\n\nroot cause: src/wasm_emitter/declared_values.rs declares_list_types reads any `k: v` whose v names a list type as a declaration, so an object entry / named field value `Foo{functions: {}}` or `Lowering{defined: functions}` (a variable named functions) switches on P215 element marks for the whole program, and then parser.warp's parse fails with P215. Fix: only declarations (annotations), not entries/arguments, count; and the latent P215 failure in parser.warp under marks needs its own look\n\ntriage 2026-10-30: works on main f971d85e33: `class Foo { functions: any }; z(p: any): any := Foo{functions: {}}; 3` gives 3",
+   "id": "I_kwDOLOquxM8AAAABdYogaQ",
+   "title": "class field of named int type prints its number",
+   "body": "Original title: a class field of a named int type prints its number: `use color; class P { c: Color }; P(red)` shows P{c: 4294901760} and P(rgb(1,2,3)).c shows 4278256131, not red / #010203 (format Color is skipped for fields; found in splat-file-loading)\n\nAdded by warp-splatting with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297352721\n\nstill real on 4d498cb22a (triage warp-local-shadow-warning 2026-11-08): use color; class P { c: Color }; P(red) shows P{c: 4294901760}\n\nDone already: no longer reproduces at 64936d6871: gives P{c: red}",
    "state": "CLOSED",
    "assignees": {
     "nodes": []
    },
    "parent": {
-    "id": "I_kwDOLOquxM8AAAABXZGC1g",
-    "title": "key synonym lowercase"
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
    },
    "subIssuesSummary": {
     "total": 0,
@@ -4753,7 +4753,7 @@
    },
    "type": "Issue"
   },
-  "left_board": "2026-11-01"
+  "left_board": "2026-11-13"
  },
  "red-throws": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzhCEEC0",
@@ -74506,6 +74506,1629 @@
    "parent": {
     "id": "I_kwDOLOquxM8AAAABXul1KQ",
     "title": "timers and signal handlers re-entrancy"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "field-typed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFU3MI",
+  "title": "a field typed with a class takes an instance of…",
+  "updated": "2026-11-11T22:31:33Z",
+  "key": "field-typed",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:31:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbxQe2Q",
+   "title": "a field typed with a class takes an instance of…",
+   "body": "Original title: class-field-type-check: a field typed with a class takes an instance of another class, class R{d: Length}; R(3kg).d gives 3kg (an int field refuses a text: not an int)\n\nAdded by warp-egraphs with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=290774210\n\nTriage 2026-11-06: needs core/: class field typed with a class not checked on construction (R(3kg).d accepted); field type check in the analyzer/emitter's class construction (core/analysis)\n\nDone already: no longer reproduces at 64936d6871: gives class R{d: Length}; R(3kg).d refuses: R takes a Length, not 3kg (a Mass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "n19-refinement-undo": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFXzWI",
+  "title": "undo N19: Error raises unless held by try or…",
+  "updated": "2026-11-11T22:31:45Z",
+  "key": "n19-refinement-undo",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:31:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABb0JIbQ",
+   "title": "undo N19: Error raises unless held by try or…",
+   "body": "Original title: error-held-or-raises: undo the N19 refinement (a program's own error() is data): an Error raises unless held by try or an optional place (r = f(-1) raises, r: int? = f(-1) keeps it); FAILED_INFO stays for data Errors (quoted code, compiler nodes). User decision ae077feb12\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=290966882\n\nTriage 2026-11-06: needs core/: N19 still in place (core/runtime/builders.warp:45, core/analysis/kinds.warp:17 FAILED_INFO); user decision ae077feb12 asks to undo it in core analysis/runtime\n\nDone already: no longer reproduces at 64936d6871: gives r: int? = f(-1) keeps the error; r = f(-1) raises",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "calling-overloaded": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFvMpU",
+  "title": "calling overloaded word with bare {} fails build",
+  "updated": "2026-11-11T22:41:08Z",
+  "key": "calling-overloaded",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:41:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcMNYWA",
+   "title": "calling overloaded word with bare {} fails build",
+   "body": "Original title: overload-empty-literal-error: calling an overloaded word (with_entries: map and list variants) with a bare {} fails the build as 'no length of symbol overload·1: only a list, a text or a character has one' — names an internal binding, not the call or the ambiguity; should refuse naming the word and the two readings of {}\n\nAdded by warp-markup-handler-spacing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=292500117\n\nTriage 2026-11-06: needs core/: error names the internal overload·1 binding: overload resolution and its message in core/passes/arity_overloads.warp\n\nClosed as obsolete: unreproducible at 64936d6871: with_entries, the card's example, no longer exists in lib/ or the prelude (11-11 via warp-interviewer)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "sound-overload-refused": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF5iwc",
+  "title": "use sound refused as overloaded function value",
+  "updated": "2026-11-11T22:32:11Z",
+  "key": "sound-overload-refused",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:32:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcW0Ulg",
+   "title": "use sound refused as overloaded function value",
+   "body": "Original title: use sound is refused as an overloaded function value instead of importing the module\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293178119\n\nTriage 2026-11-06: needs core/: use sound refused by core/passes/arity_overloads.warp:242 overload_value_refusal for the module name sound (sound()/sound(samples), lib/sound.warp:674,981): a module name in use is no function value\n\nDone already: no longer reproduces at 64936d6871: gives use sound; print(1) now works",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABasrSrA",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "hour-equality-parsing": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhF6vdc",
+  "title": "1 h == 60 minutes reads as 1 (h == 60 minutes)",
+  "updated": "2026-11-11T22:32:12Z",
+  "key": "hour-equality-parsing",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:32:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcX_53g",
+   "title": "1 h == 60 minutes reads as 1 (h == 60 minutes)",
+   "body": "Original title: `1 h == 60 minutes` reads as `1 (h == 60 minutes)`: a number and a unit word before a comparison is no quantity (prints '1 no 1min'; test_duration_units:4)\n\nAdded by warp-error-text-trap with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293256663\n\nTriage 2026-11-06: needs core/: phrase/unit binding vs comparison is the parser's (decision unit-binds-below-power); test/types/test_duration_units.pairs.warp:4 pins it\n\n2026-11-10 (warp-parsing-finish): wider than hours. Any number + unit word before == reads as number (unit == …): '1 km == 1000 m' prints '1 no m', '3 m == 3 m' gives [3, no, m]; '<' is fine ('3 m < 4 m' yes). Also covers test_duration_units:9 '2024-01-31T10:00 + 24 h == 2024-02-01T10:00' (refused as arithmetic: T + 24 (h == …)); parenthesized it is yes. test_unit_definitions:4 pins '1 km == 1000 m'. A common case, not an edge case.\n\nDone already: no longer reproduces at 64936d6871: gives 1 h == 60 minutes gives yes",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "core-error-sentence-tail": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGB1ac",
+  "title": "raise of message ending in ' a' or ' at' traps",
+  "updated": "2026-11-12T01:38:20Z",
+  "key": "core-error-sentence-tail",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp 'raise \"x a\"'",
+  "repeat": "",
+  "now_by_todo": "2026-11-12T00:11:05Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-12T01:38:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcfH-1g",
+   "title": "raise of message ending in ' a' or ' at' traps",
+   "body": "Original title: raise of a message ending in ' a' or ' at' traps in names_place\n\ncore/runtime/error_sentences.warp names_place scans every byte for ' at ' with core/runtime/text_words.warp bytes_match_at, which loops 'for i in 0..byte_count(part)' (inclusive, one byte too many) with no bound on t: a sentence whose tail is a prefix of ' at ' (ends in ' a', ' at', ' ') reads past its end -> 'wasm trap: out of bounds array access' instead of the error. Repro: printf 'f(st) := raise \"x a\"\\nf({})\\n' > k.warp; warp k.warp. ('x b' and 'duplicate key a here' work.) Fix: 0..<byte_count(part) and stop when at + i >= byte_count(t). lib/toml.warp and lib/ini.warp append a period to such messages meanwhile (error_safe).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293721511\n\nTriage 2026-11-06: needs core/: core/runtime/text_words.warp:25 bytes_match_at still loops 0..byte_count(part) with no bound on t; called from core/runtime/error_sentences.warp:98-99\n\nstill reproduces at 64936d6871: gives raise \"x a\" at top level traps in names_place/bytes_match_at\n\nUser OK 11-11 via warp-interviewer: bytes_match_at checks its bound (at >= 0 and at + byte_count(part) <= byte_count(t), exclusive range); text_starts_with/ends_with call it without own length checks; net ~0 core lines (reviewer OK)\n\ndropped to Edge (user: esoteric). Same root cause for both: bytes_match_at (core/runtime/text_words.warp) loops one byte too far and has no bound on t. Done unbuilt on branch map-missing (user-OK'd shape: at>=0 and at+byte_count(part)<=byte_count(t), 0..<, text_starts_with/ends_with drop own checks), test test/errors/test_message_ending_like_a_place.pairs.warp.\n\nReleased 2026-11-11 by warp-quick-fix: dropped: Edge; branch: map-missing\n\nland: map-missing b31ff9d8f7 (bytes_match_at bounded; smoke, self-check, gate tier 1 green; test/text+errors no regressions)\n\nland: map-missing b31ff9d8f7\n\nFixed in [4f85d5fd09](https://github.com/pannous/warp/commit/4f85d5fd0995bd5148879e8b79658753cbf3ce0e): Merge branch 'map-missing' (card core-error-sentence-tail): raise of a message ending in ' a' traps in…",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABZRh8Ew",
+    "title": "major code cleanup and simplification. (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "core-slice-after-reassign": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGCQJI",
+  "title": "list append fails after text loop variable…",
+  "updated": "2026-11-11T22:32:28Z",
+  "key": "core-slice-after-reassign",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:32:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcfgxOw",
+   "title": "list append fails after text loop variable…",
+   "body": "Original title: core: list append fails after a text loop variable is reassigned \"/\"\n\nFor the core/extensions team, found by Grok Coder B on lib-url-parse (worked around in lib/url.warp remove_dot_segments at 7e6378a0b). No duplicate found (searched slice, reassign, 'not a list'; nearest: for-in-comparison, instance-copy, different causes). Measured 2026-11-04 on the box (store hit c4b989582334f654).\nRepro (a pairs line, expected [\"/\"]):\n  def f(t: text): list { x = t; out = []; while x != \"\" { if x == \"/.\" { x = \"/\" } else { out = out + [x]; x = \"\" } }; out }; f(\"/.\")\ngives Error(\"not a list at 1:88\") (the out + [x]). The same with x = \"q\" instead of x = \"/\" passes; x = \"/\" + x[2..] (the same text \"/\") passes; without the while loop passes; with x == \"a\" { x = \"/\" } passes. So: inside a loop, after the comparison with \"/.\" and the literal assignment \"/\", the next list append reads a wrong type for x (plausibly the literal \"/\" typed as something else, e.g. an operator or char, once the branch is merged).\nIn lib/url.warp the before line was 'else if input == \"/.\" { input = \"/\" }' then 'output = output + [input[0 ..< cut]]' failed; after: 'else if input == \"/.\" { input = \"/\" + input[2..] }'. See lib-url-parse.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293748882\n\nTriage 2026-11-06: needs core/: loop-local literal '/' retyped before list append: core typing; no fix found\n\nDone already: no longer reproduces at 64936d6871: gives the card's repro f(\"/.\") gives ['/']",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9t_Gg",
+    "title": "lists and empty-value concatenation"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "core-left-number-operator-cast": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGDxn4",
+  "title": "number - obj traps cast failure with operator…",
+  "updated": "2026-11-11T22:32:29Z",
+  "key": "core-left-number-operator-cast",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:32:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABchGzeA",
+   "title": "number - obj traps cast failure with operator…",
+   "body": "Original title: core: number - obj / number / obj traps 'cast failure' when the right side is a class with operator methods\n\nWith use complex, z = Complex(3,4): 2 + z and 2 * z work, but 10 - z and 10 / z crash with 'wasm trap: cast failure'. The non-commutative operators with a plain number on the left don't dispatch to the class's minus/divide methods. lib works around it with csub/cdiv. Found by Grok Coder A on lib-complex (23a522819).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293848702\n\ntest-failure-triage: 37 failures trap 'cast failure'; list in /workspace/handover/test-failure-triage.md\n\nTriage 2026-11-06: needs core/: still worked around by csub/cdiv (lib/complex.warp:69-72); number - obj dispatch to the class's operator methods in core/emitter/operators.warp\n\nalso: use complex; 1 - ⅈ and 2 / ⅈ trap 'call stack exhausted' (a plain number left of a Complex); lib/complex.warp:83 says to write csub/cdiv for now (seen by warp-types-finish 11-10)\n\nalso unary minus: use complex; r = complex_sqrt(-4); -r traps 'call stack exhausted' (samples/numbers/complex_roots.warp writes (root + b) / (-2 * a) around it)\n\nDone already: no longer reproduces at 64936d6871: gives 10 - z gives 7-4ⅈ with use complex",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbksKCA",
+    "title": "key synonym lowercase (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "core-rational-power-exact": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGENjY",
+  "title": "rational ** int should stay exact",
+  "updated": "2026-11-11T22:32:40Z",
+  "key": "core-rational-power-exact",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:32:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABchkrpA",
+   "title": "rational ** int should stay exact",
+   "body": "Original title: core: rational ** int should stay exact ((2/3)**2 gives a float)\n\nFound by Coder C 2026-11-04 (lib-fractions). Core already has exact class rational (core/runtime/types.warp, core/emitter/operators.warp) but ** with an int exponent returns a float. Expected (2/3)**2 == 4/9 exact. Printing 1/2 as 0.5 is related to the open 'precise' printing question (hFWakk), not filed separately.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293877302\n\nTriage 2026-11-06: needs core/: no rational case for ** in core/emitter/operators.warp; rational ** int must stay exact\n\nDone already: no longer reproduces at 64936d6871: gives (2/3)**2 gives 4/9",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYBfGdw",
+    "title": "element-wise numeric operators"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "core-class-alias-arrow": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGFT98",
+  "title": "a class alias in a module is unusable from…",
+  "updated": "2026-11-11T22:32:41Z",
+  "key": "core-class-alias-arrow",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:32:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABciskOA",
+   "title": "a class alias in a module is unusable from…",
+   "body": "Original title: core: a class alias (alias X => SomeClass) in a module is unusable from programs\n\nFound by lib-consistency-audit (finding 3, /workspace/handover/lib-consistency-audit.md). lib/collections.warp declares 12 class aliases (ArrayDeque, VecDeque, deque => Deque; HashSet, TreeSet, LinkedHashSet, frozenset => Set; MinHeap, heapq => PriorityQueue; LruCache => LRUCache; OrderedDict, LinkedHashMap => OrderedMap). None works from a program; function aliases do (prelude 'alias includes => collection_contains', math 'alias pow => power').\n\nRepro (origin/main 65219f009):\n  use collections; d = ArrayDeque(); d.push_back(1); print(d.size())\n  → outside the core: the unknown name > Deque at 1:18 (no owner)\n  use collections; h = MinHeap(); h.push(3); print(h.pop())\n  → outside the core: the unknown name > PriorityQueue\n  use collections; s = HashSet([1,2]); print(s.size())\n  → outside the core: the call > Set(…)\nExpected: 1, 3, 2 (as with Deque(), PriorityQueue(), Set([1,2])). Works: print(includes([1,2], 2)) → yes.\nGuess: the => of a class alias is read as '=' plus a name '> Deque'. Fix in core; lib/collections.warp needs no change.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293949407\n\nTriage 2026-11-06: needs core/: lib/collections.warp:22-23 alias ArrayDeque => Deque still declared; class aliases unresolved by core name resolution (function aliases work)\n\nDone already: no longer reproduces at 64936d6871: gives alias ArrayDeque => Deque usable: ArrayDeque() works from a program",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "core-file-append-glob": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGFaD8",
+  "title": "file.append and file.glob host words missing",
+  "updated": "2026-11-11T22:34:31Z",
+  "key": "core-file-append-glob",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:34:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABciyrRg",
+   "title": "file.append and file.glob host words missing",
+   "body": "Found by lib-coverage-audit. lib/file.warp defines append_file(path, text) := std_io(\"file\", \"append\", …) and glob(pattern) := std_io(\"file\", \"glob\", …), but both raise 'the host word file.append is not in warp yet' / 'the host word file.glob is not in warp yet' (use file; write(\"/tmp/x.txt\", \"a\"); append_file(\"/tmp/x.txt\", \"b\")). Either add the host words or drop the lib words.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293955647\n\nlib/file now falls back on read/write/list_files when file.append and file.glob are missing (card lib-path-file-conformance, 9dc0b1324); test-failure-triage: 21 failures more of host words/C functions missing in the box's native warp (text_coverage, compressBound)\n\nDone already: no longer reproduces at 64936d6871: gives append_file and glob work now via lib fallback (gives \"ab\", [\"x.txt\"])",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbv4jiQ",
+    "title": "standard libraries and external data connectors"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "collections-binding": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGFtWw",
+  "title": "use collections breaks other modules and its own…",
+  "updated": "2026-11-11T22:32:44Z",
+  "key": "collections-binding",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-04T20:32:42Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:32:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcjFm2g",
+   "title": "use collections breaks other modules and its own…",
+   "body": "Original title: use collections breaks other modules and its own Set: nfd(\"é\") gives [] beside use collections, Set.union/intersection trap null reference, a for loop name unknown\n\nFound by lib-docs-wiki-rest 2026-11-04 on main 437256f69+ (a fresh build). (1) 'use unicode; use collections; print(codepoint_numbers(nfd(\"é\")))' prints [] (without use collections [101, 769]). (2) 'use collections; print(Set([1, 2, 3]).intersection(Set([2, 3, 4])).items)' and .union(...) trap: wasm trap: null reference; .difference works. (3) 'use collections' then 'f(ns: list): list := { out = []; for n in ns { out.add(n) }; out }' fails: the linked module didn't bind, the unknown name n. Looks like collections' method names (add, remove, union…) taking over list calls in the binder: core. The wiki page library-collections keeps the Set example with this note.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293975404\n\nBisected 2026-11-04, no lib fix possible without breaking tested API. Causes, each on a core card: (1) Set.union/intersection: class with init(xs = []) + a remove(x) method + union -> set-method (repro noted); (2) nfd [] beside use collections, and graphs failing in programs: the bundled linked module misbehaves, from-source works -> linked-collections-unicode; (3) list .add 'unknown name' was the parameter name ns (a unit) -> noted on parser-glues. Test-vs-program: warp test compiles modules from source, programs use the bundled linked copies. Wiki pages corrected (023604e).\n\nReleased 2026-11-04 by Grok Coder A: Parked by Grok Coder A: all causes are in core. 1) Set crash: set-method (repro added). 2) Bundled/precompiled module copies misbehave while source-compiled ones work (nfd, all of graphs): linked-collections-unicode. 3) The ns parameter is read as nanoseconds: parser-glues (note added). There's no lib-side fix that keeps the tested API.\n\nTriage 2026-11-06: needs core/: union/intersection now work (test/results.txt:6232 test_collections_structures:30) but only after a Queue([]) first; nfd beside use collections and the for-loop binding still unverified; binder/method resolution in core\n\nDone already: no longer reproduces at 64936d6871: gives nfd(\"é\") no longer [], Set.union works, for loop fine with use collections",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbkGo9w",
+    "title": "parsing and braceless calls (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "core-use-module-as": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGF5TE",
+  "title": "core: use m as alias, then alias.f(…), fails",
+  "updated": "2026-11-13T03:17:18Z",
+  "key": "core-use-module-as",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:32:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcjSZXA",
+   "title": "core: use m as alias, then alias.f(…), fails",
+   "body": "Found on card lib-markup-regression-bisect. Failing in every recorded full run since the first pure-compiler snapshot (test/results.txt at b2a7483738, 2026-10-28) through origin/main c2dafe631; the archived Rust-era cards that made it work are Done. No culprit commit: compilers before 2026-11-02 are not in /workspace/warp-store and the pre-extensions tree no longer rebuilds with scripts/rebuild.sh, so likely never ported to the pure compiler.\nLines (7): test/modules/test_use_modules.warp:4,6,8 and test/numbers/test_litre_hectare.warp:8,10,12,14.\n  use list as l\n  count(l.unique([1 1 2]))   expected 2, got: a call of unique with 2 arguments at 2:7 (no owner)\n  use math as m\n  m.floor(4.5)               expected 4, got: the call floor(…) (foreign C call; owner c_imports did not claim it)\nl.unique(x) is read as a method call unique(l, x) instead of the module's unique(x). Archived Done cards: use-list, one-dispatch, use-nothere, unit-glued. Related open card use-units (Soon) for 'use units; use list as l; 3l'.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293987633\n\nTriage 2026-11-06: needs core/: test_use_modules.warp:4,6 red 'a call of unique with 2 arguments' (results.txt 50534fc9be); module-alias dispatch in core\n\nDone already: no longer reproduces at 64936d6871: gives use math as m; m.sqrt(4) gives 2\n\ndup?: core-use-comma-list (same, 2026-11-13)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "core-prelude-redefinition": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGF5tU",
+  "title": "same-arity redefinition of a typed prelude word…",
+  "updated": "2026-11-11T22:32:55Z",
+  "key": "core-prelude-redefinition",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:32:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcjS58A",
+   "title": "same-arity redefinition of a typed prelude word…",
+   "body": "Original title: core: a program's same-arity redefinition of a typed prelude word replaces it\n\nFound on card lib-markup-regression-bisect. Failing in every recorded full run since the first pure-compiler snapshot (test/results.txt at b2a7483738, 2026-10-28) through origin/main c2dafe631; the archived Rust-era cards that made it work are Done. No culprit commit: compilers before 2026-11-02 are not in /workspace/warp-store and the pre-extensions tree no longer rebuilds with scripts/rebuild.sh, so likely never ported to the pure compiler.\nLine (1): test/modules/test_std_prelude.pairs.warp:21 'first(x) := 7; first([1])' expects 1, got 7 (noted as core in lib-std-modules-fails item 7): the prelude's typed first(xs: list) should keep its own call on a list against a program's untyped first(x). Not core-arity-redefinition (that one is about arity refusal breaking use sound).\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=293988053\n\nTriage 2026-11-06: needs core/: test_std_prelude:21 'first(x) := 7; first([1])' gives 7 (results.txt 50534fc9be); dispatch in core, ties to library-word-visibility\n\nDone already: no longer reproduces at 64936d6871: gives sum(a: text) := 5; sum(\"x\") gives 5 (own same-arity redefinition wins)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "core-time-instant-sum": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGGn6o",
+  "title": "Instant(0) + 2 seconds diverges bundled vs from…",
+  "updated": "2026-11-11T22:32:58Z",
+  "key": "core-time-instant-sum",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:32:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABckFlLA",
+   "title": "Instant(0) + 2 seconds diverges bundled vs from…",
+   "body": "Original title: time: Instant(0) + 2 seconds diverges bundled vs from source\n\nRepro (standalone program, test/modules/check_program_mode.sh . time): 'use time; use units; shifted = Instant(0) + 2 seconds; shifted.ms' bundled: 'an int must be a whole number at case.warp:1:22; fix: compute it with /!'; from source (WARP_LIB copy, time.warp + trailing newline): 'node sum at case.warp:1:22'. Both wrong; pairs path passes.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294035370\n\nTriage 2026-11-06: needs core/: still fails: test/types/test_instant_quantity.pairs.warp:2 'an int must be a whole number' (test/results.txt:15587)\n\nDone already: no longer reproduces at 64936d6871: gives Instant(0) + 2 seconds gives .ms 2000",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYPezHw",
+    "title": "time and date text civil-date arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "core-word-index-unused-module": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGGsv0",
+  "title": "word index pulls a module's word without use",
+  "updated": "2026-11-11T22:32:58Z",
+  "key": "core-word-index-unused-module",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:32:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABckLALw",
+   "title": "word index pulls a module's word without use",
+   "body": "Original title: core: word index pulls a module's word without use (json parse vs code parse)\n\ntest/modules/test_json_parse_form.warp:4,7 fail: 'use json; m = parse(\"{\\\"a\\\": 1}\"); m is map' gives no (bare parse is warp's code parse; json.parse(t) and json(t) give a map). Cause: 10a7cc578 (pannous, 2026-11-04) dropped json's plain parse(t) from lib/json.warp because the core word index pulled it for every bare parse, even without use json, hiding the code parse. Lib cannot fix this without bringing that back. Ask: the word index offers a module's word only when the program uses that module (use json); then lib/json.warp can define parse(source: text) again and the test passes. Found in card lib-json-reader-markdown-scan.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294040317\n\ntest-failure-triage: 74 failures are 'unknown name X: `use M` defines it' (on, h, …) without a use; list in /workspace/handover/test-failure-triage.md\n\nTriage 2026-11-06: needs core/: test_json_parse_form.warp:4,7 still red; word index offering a module's words without use; decision library-word-visibility applies\n\nDone already: no longer reproduces at 64936d6871: gives test_json_parse_form lines all pass in results.txt; use json; parse(\"[1, 2]\") gives [1 2]",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "core-comment-in-else-chain": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGHA0s",
+  "title": "a comment line between else-if arms breaks the…",
+  "updated": "2026-11-12T02:16:39Z",
+  "key": "core-comment-in-else-chain",
+  "agent": "warp-worker-4",
+  "try": "/Users/me/dev/bin/warp 'f(x: int): text := { if x == 1 { return \"a\" } else if x == 2 { return \"b\" } // note  else { return \"c\" } }; print(f(3))'",
+  "repeat": "",
+  "now_by_todo": "2026-11-11T23:34:16Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-12T02:16:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABckhWiw",
+   "title": "a comment line between else-if arms breaks the…",
+   "body": "Original title: core: a comment line between else-if arms breaks the chain\n\nRepro: f(x: int): text := {\n\tif x == 1 { return \"a\" }\n\telse if x == 2 { return \"b\" }\n\t// note\n\telse { return \"c\" }\n}\nA comment line between '}' and the next 'else'/'else if' ends the chain: at top level 'the unknown name else' (lib/csv.warp csv_rows hit it in lib-json-ctrl-and-builders), inside a block the trailing else block silently runs unconditionally (lib/markdown.warp md_blocks in lib-markdown-commonmark-2: every paragraph also appended a block). Ask: a comment line (// or #) between arms keeps the chain, like a blank line. Lib works around it by putting comments above the chain.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294060875\n\nTriage 2026-11-06: needs core/: else-chain parsing in core/parsing/parser.warp; no fix found\n\nstill reproduces at 64936d6871: gives e.warp:3:2 not a text (comment between else-if arms)\n\nwarp-worker-4: root parser.warp else_branch skips only blanks before a next-line else; shape: at = p.resumes[p.at] (past blanks and comments, as try/except's fallback words). Sent to interviewer+reviewer 11-12.\n\nOK 11-12 night via warp-interviewer: else_branch reads p.resumes[p.at] like try/except (net -1 line); undo: revert\n\nOK 11-12 night via warp-interviewer (reviewer agrees): shape as noted; undo: revert\n\nland: core-comment-in-else-chain b8f63de825 (commit 51c8d9bb86)\n\nFixed in [7ea1b1e497](https://github.com/pannous/warp/commit/7ea1b1e497af830b090b75739a566b940c5a4fbb): Merge branch 'core-comment-in-else-chain' (card core-comment-in-else-chain): comment line between else-if arms breaks the chain",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "core-program-word-leaks-into-module": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGIz6o",
+  "title": "a program's word leaks into a used module's body",
+  "updated": "2026-11-11T22:33:13Z",
+  "key": "core-program-word-leaks-into-module",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:33:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcmfUwg",
+   "title": "a program's word leaks into a used module's body",
+   "body": "Original title: core: a program's word leaks into a used module's body\n\nFound by samples-dogfood-apps (Grok Coder A, main e4e635b8e). A program's own add(t: text) replaces the add that lib/json.warp:204 (json_quoted) calls with 2 arguments, when json compiles from source (any lib/*.warp touched under WARP_LIB, or when the linked module fails to bind). Repro: cp -r lib /tmp/l; echo >> /tmp/l/json.warp; printf 'use json\\nadd(t: text) := print(t)\\nprint(to_json([{a: \"x\"}]))\\n' > a.warp; WARP_LIB=/tmp/l warp a.warp -> 'outside the core: a call of add with 2 arguments at /tmp/l/json.warp:204 (in json_quoted)'. With the bundled json it prints [{\"a\":\"x\"}]. Module hygiene: a used module's words should resolve in the module's own scope, never against the program's later definitions. A todo CLI's add/done/list is the first thing a user writes.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294178730\n\nTriage 2026-11-06: needs core/: module scope hygiene for from-source modules (decisions library-words-lexical, library-word-visibility 2026-11-06); core/passes/uses binding\n\nDone already: no longer reproduces at 64936d6871: gives program add(t: text) := t no longer breaks use json; to_json(\"x\") gives \"x\"",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv-Ng",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "core-floor-div-negative": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGKm0I",
+  "title": "/! floors while % is euclidean",
+  "updated": "2026-11-11T22:33:27Z",
+  "key": "core-floor-div-negative",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:33:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcoXv7Q",
+   "title": "/! floors while % is euclidean",
+   "body": "Original title: core: /! floors while % is euclidean, so they disagree for a negative divisor\n\ntest-failure-triage: test/numbers/test_ratio_gcd_warp.warp:14 expects euclidean_quotient(a, b) == a /! b and euclidean_remainder == a % b. % is euclidean (7 % -3 is 1) but 7 /! -3 is -3 (floor), -7 /! -3 is 2; lib/math's euclidean_* are right (3 and -2). The pair (/!, %) should agree: a == b * (a /! b) + a % b.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294296386\n\nTriage 2026-11-06: needs core/: /! floors while % is euclidean; test_ratio_gcd_warp:14 still red (results.txt 50534fc9be); runtime division words in core\n\nDone already: no longer reproduces at 64936d6871: gives 7 /! -3 is -2, -7 /! -3 is 3 (euclidean); test_ratio_gcd_warp.warp:14 passes",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "class-traps": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGOeCo",
+  "title": "class P{x:float}; P(1) ≈ P(1.1) traps",
+  "updated": "2026-11-11T22:33:30Z",
+  "key": "class-traps",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:33:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcsTu9g",
+   "title": "class P{x:float}; P(1) ≈ P(1.1) traps",
+   "body": "Original title: approx-instances: class P{x:float}; P(1) ≈ P(1.1) traps (cast failure): lib/math alike walks an instance (a GC struct now, no longer a key) through its list branch; it needs an instance branch comparing keys(a) field by field, and lib has no public is-instance test (is_class_instance is runtime-only). test_approximately:4/5\n\nAdded by warp-markup-handler-spacing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294549546\n\nTriage 2026-11-06: no core change needed: test_approximately:4/5 trap: lib/math.warp alike (line 21) needs an instance branch over keys(a); a public is-instance test in lib\n\ncore (sprint-types): an instance answers x is key yes (runtime kind), so lib/math alike's key branch key_of()s it and traps; needs a public is-instance word or instances not testing as key\n\nDone already: no longer reproduces at 64936d6871: gives no trap now; P(1) ≈ P(1.1) gives no (check tolerance meaning)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "samples-fluid-smear": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGSPb4",
+  "title": "three-color fluid smear sample",
+  "updated": "2026-11-09T10:51:08Z",
+  "key": "samples-fluid-smear",
+  "agent": "Grok Coder A",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-05T13:46:34Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-05T15:03:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABcwDk4g",
+   "title": "three-color fluid smear sample",
+   "body": "Original title: three-color fluid smear sample (mofu liquid foundation, no JS)\n\nUser 2026-11-05: implement the three-color smear from https://mofu-dev.com/en/blog/fluid-foundation/ in Warp, no JavaScript if possible.\n\nTarget: samples/gpu/ (sibling of watercolor.warp). Pure Warp + WGSL compute/fragment via gpu_compute / paint — same stack as watercolor.warp (GPU lists, mouse drag, window). No web/playground JS, no three.js.\n\nBonus section of the article (Mixing Three Colored Liquids):\n- Shared velocity map (Stable Fluids style drag force from mouse/finger)\n- Per-color height map + alpha history (3 blobs); advection of thickness via velocity backtrace\n- Mix colors by thickness (simplified Kubelka–Munk); normals from combined height; Matcap-ish or simple specular OK\n- Drag to smear and mix; Escape/quit clear as in other gpu samples\n\nStart from article’s height/alpha/render ideas + watercolor.warp’s gpu_compute patterns. Visual demo first; volume conservation not required (article admits bias).\n\nStay in samples/ (+ tiny lib helpers only if unavoidable). Headless: one PNG frame OK. Not part of check_app_samples unless easy.\n\nReference: https://mofu-dev.com/en/blog/fluid-foundation/ (and its Stable Fluids prior post if needed).\n\nAdded by Supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=294796734\n\nUser 2026-11-05 (voice): (1) Show it in the playground — land samples/gpu/fluid_smear.warp so build.sh picks it into samples.js (#fluid_smear). Do any small playground glue needed for gpu_compute/paint to run there (host-gpu already used by other GPU samples). Prefer working demo over polish. (2) First ship as string WGSL like watercolor.warp (gpu_compute). (3) DSL (paint of Warp functions / shader { }) is a follow-up card after the string version works in playground — do not block on DSL.\n\nFixed in [e5557cf18](https://github.com/pannous/warp/commit/e5557cf18c0f20d1c6c7b814e759693279f424a1): Merge remote-tracking branch 'origin/main' into samples-fluid-smear",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABauK8LQ",
+    "title": "graphics library, shader and window-system values"
+   },
+   "subIssuesSummary": {
+    "total": 1,
+    "completed": 1
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "core-units-linked-trap": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGWBps",
+  "title": "use units in a compiled program traps on Instant…",
+  "updated": "2026-11-11T22:41:09Z",
+  "key": "core-units-linked-trap",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:41:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABczxNOw",
+   "title": "use units in a compiled program traps on Instant…",
+   "body": "Original title: use units in a compiled program traps null reference on Instant > 9h (pairs pass; open_hours blocked)\n\nGrok Coder C, samples-dogfood-open-hours blocker 2026-11-05.\n\nSymptom: a compiled .warp with `use time; use units` then `Instant(...) > 9h` → `wasm trap: null reference`. Same for `ref >= 9h`. `t > 9.hours` → `the field hours of a int` (bundled units not bound). `milliseconds_of(9h)` returns ø so Quantity overload in lib/units never takes over inside bundled time. Once `use units` is present, even plain `h * 60` on an int can trap. Without units, Instant fields (year/hour) work.\n\nPairs green: test/modules/test_instant_vs_duration.pairs.warp 7/7 (same Instant > 9h idiom).\n\nSame family as core-linked-module-divergence (KNOWN apps: config_validator, dependency_resolver, site_generator). Likely after wasm-module-linking (52bfde6db) and/or Instant land (a47ce4263 / 087fd7ed9). Compiler store hit 07f828fa2a24644d; smoke green.\n\nRepro:\n  WARP_LIB=<tree>/lib warp - <<'W'\n  use time\n  use units\n  t = Instant(parse_date(\"2026-11-05T15:30:00Z\"))\n  print(t > 9h)\n  W\n\nBlocks samples/apps/open_hours.warp dogfood of Instant vs duration. Core/ fix needed; Grok boundary is lib/samples/test/web/wiki only.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295044763\n\nTriage 2026-11-06: needs core/: still red: test/results.txt test_instant_vs_duration:3-4 'wasm trap: null reference'; units overloads not reached inside linked time module: module linking/cross-module overloads (core/compiler.warp link_libraries, card linked-cross-module-overloads)\n\nClosed as obsolete: unreproducible at 64936d6871: no repro of the trap; test_instant_vs_duration is green (11-11 via warp-interviewer)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "func-greet": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGfUBs",
+  "title": "func greet(person name: String) …",
+  "updated": "2026-11-11T22:33:55Z",
+  "key": "func-greet",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T14:05:35Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:33:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABc9NZOw",
+   "title": "func greet(person name: String) …",
+   "body": "Original title: single-labeled-argument: func greet(person name: String) …; greet(person: \"Bob\") gives 'Hi person: \"Bob\"' (two labels work; test_argument_labels:4, tour polyglot calls)\n\nAdded by warp-playground with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295653403\n\nTriage 2026-11-06: no core change needed: still red (test_argument_labels.warp:4 got 'Hi person: \"Bob\"'); single label + name Swift form, in the extension handling func/labels (extensions/sugar/functions.warp)\n\ncore (sprint-spec): named arguments bind by parameter name in core/passes/arity_overloads.warp; a Swift label word (person name) has to be matched there\n\nReleased 2026-11-06 by warp-sprint-spec: bulk take undone: owned only while worked on (user, one owner per card)\n\nDone already: no longer reproduces at 64936d6871: gives func greet(person name: String) greet(person: \"Bob\") gives Hi Bob (test_argument_labels:4 is triage-held anyway)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "language features self-hosting showed missing"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "square-function": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGfUbo",
+  "title": "square(n: Int) := n*n",
+  "updated": "2026-11-11T22:33:56Z",
+  "key": "square-function",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:33:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABc9NwkA",
+   "title": "square(n: Int) := n*n",
+   "body": "Original title: typed-parameter-broadcast: square(n: Int) := n*n; square [1 2 3] refused 'a list where a int is needed' instead of broadcasting (decision no-dot-call-broadcast, tour polyglot calls)\n\nAdded by warp-playground with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295653818\n\nTriage 2026-11-06: needs core/: typed parameter broadcast square(n: Int) over a list refused by the analyzer (decision no-dot-call-broadcast): core/analysis\n\nDone already: no longer reproduces at 64936d6871: gives square [1 2 3] gives [1, 4, 9]",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "any-multiply-trap": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGgDzA",
+  "title": "f(x: any) := x * 2; f(\"ab\") traps",
+  "updated": "2026-11-11T22:34:08Z",
+  "key": "any-multiply-trap",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:34:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABc96RrA",
+   "title": "f(x: any) := x * 2; f(\"ab\") traps",
+   "body": "Original title: any-param-text-repeat: f(x: any) := x * 2; f(\"ab\") traps 'wasm trap: cast failure at 1:14' while untyped f(x) gives \"abab\"\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295702320\n\nTriage 2026-11-06: needs core/: typed any param meets * on a text: the emitter's arithmetic dispatch for any (core/emitter, core/runtime/arithmetic.warp); untyped f(x) already repeats\n\nDone already: no longer reproduces at 64936d6871: gives f(\"ab\") gives \"abab\"",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "is-type-check": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGh_EA",
+  "title": "3 is Int gives no; 3 is String is refused",
+  "updated": "2026-11-11T22:34:10Z",
+  "key": "is-type-check",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:34:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABc_r-jQ",
+   "title": "3 is Int gives no; 3 is String is refused",
+   "body": "Original title: type-alias-is-test: 3 is Int gives no (type Int = int ignored in a type test); 3 is String is refused (from sprint-media-samples)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295828544\n\nsupervisor 11-11: no longer reproduces on main (gives the right value); close with the commit that fixed it or archive\n\nDone already: no longer reproduces at 64936d6871: gives 3 is Int gives yes; 3 is String gives no (supervisor 11-11 says also fixed)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "typed-variable-binding": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGiJck",
+  "title": "blocks bind on typed variables",
+  "updated": "2026-11-11T22:34:11Z",
+  "key": "typed-variable-binding",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:34:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABc_2jwA",
+   "title": "blocks bind on typed variables",
+   "body": "Original title: typed-global-lambda-assign: age: int = 30; f = (x => { age = x }); f(31) fails 'outside the core: an assignment to … : …' (int age = 30 works); blocks bind on typed variables (samples/web/typed_form.warp) (from sprint-web)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295839177\n\nDone already: no longer reproduces at 64936d6871: gives age: int = 30; f = (x => { age = x }); f(31); age gives 31",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "tune-note-names": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGiLmw",
+  "title": "tune { c4 e4 } refuses unknown name c4: spaced…",
+  "updated": "2026-11-11T22:34:13Z",
+  "key": "tune-note-names",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:34:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABc_4d2g",
+   "title": "tune { c4 e4 } refuses unknown name c4: spaced…",
+   "body": "Original title: braceless-data-block-argument: tune { c4 e4 } refuses unknown name c4: a spaced block argument to a data parameter is not quoted (tune({…}) is) (from sprint-media-samples)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295841388\n\nDone already: no longer reproduces at 64936d6871: gives tune { c4 e4 } no longer refuses c4 (plays a sound, value 1)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "mixed-separator-object": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGiNmc",
+  "title": "curly object mixing trailing comma with newlines…",
+  "updated": "2026-11-11T22:34:15Z",
+  "key": "mixed-separator-object",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:34:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABc_6QBA",
+   "title": "curly object mixing trailing comma with newlines…",
+   "body": "Original title: mixed-separator-object: a curly object mixing a trailing comma with newline separators keeps only its last field: p = {\\n b: 1,\\n c: 2\\n e: 3\\n}; p gives e: 3 (all commas or all newlines work); samples/laws/kitchensink.warp fails 'no field age at :19' once program-test runs its test lines (from sprint-tooling)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295843431\n\nDone already: no longer reproduces at 64936d6871: gives p gives {b: 1, c: 2, e: 3}",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "binary-log-call": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGiqmU",
+  "title": "use sound; use math; midi(440) → call binary_log…",
+  "updated": "2026-11-11T22:34:16Z",
+  "key": "binary-log-call",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:34:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdAXppQ",
+   "title": "use sound; use math; midi(440) → call binary_log…",
+   "body": "Original title: use-alias-leaks-into-modules: use sound; use math; midi(440) → 'call binary_log(…) in sound.warp (no owner)': a program's use math alias log2 => binary_log is applied inside sound.warp, which does not use math (core/passes/uses.warp) (from sprint-media-samples)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295873125\n\nDone already: no longer reproduces at 64936d6871: gives use sound; use math; midi(440) gives 69",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "typed-add-recursion": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGjH5I",
+  "title": "add(a: int, b: int): int := a + b",
+  "updated": "2026-11-11T22:34:27Z",
+  "key": "typed-add-recursion",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:34:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdA0qcw",
+   "title": "add(a: int, b: int): int := a + b",
+   "body": "Original title: typed-add-recursion: add(a: int, b: int): int := a + b; add(2, 3) → wasm trap: call stack exhausted: a typed program function named like an operator word (add) captures the + inside it; plus2, times, untyped add(a, b) work; same for @primitive add (from sprint-media-samples)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295903122\n\nDone already: no longer reproduces at 64936d6871: gives add(a: int, b: int): int := a + b; add(2, 3) gives 5",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "sorted-map-library": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGkDTk",
+  "title": "lib module of B+ trees: sorted maps and sets…",
+  "updated": "2026-11-11T15:58:14Z",
+  "key": "sorted-map-library",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-11T15:57:29Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T15:58:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdBtYiw",
+   "title": "lib module of B+ trees: sorted maps and sets…",
+   "body": "Original title: sorted-map-library: a lib module of B+ trees: sorted maps and sets, rank/select, persistent copies, set algebra (notes/bb_trees.md; not the default map) (from sprint-spec)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295963961\n\nReleased 2026-11-10 by warp-cloud-sorted-map-library: agent gone (warp-cloud-sorted-map-library); branch: none\n\nland: sorted-map-library 63181a79ea (cloud worker retired; supervisor routed to warp-integrator 11-11)\n\nFixed in [cc3799b683](https://github.com/pannous/warp/commit/cc3799b683d2be7bcce1d97fa5419e3321ba68e9): Merge sorted-map-library (retired cloud worker): SortedSet union, intersection and difference by split and join; test_sorted_balance's checks move verbatim into the fixture sorted_weight.warp, every old assertion kept, a set-algebra assertion added",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "module-rule-words": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGkK2o",
+  "title": "lib module defines its own rule words, compiled…",
+  "updated": "2026-11-12T00:47:51Z",
+  "key": "module-rule-words",
+  "agent": "warp-extension-shake",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-11T00:59:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-12T00:47:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdB1d9g",
+   "title": "lib module defines its own rule words, compiled…",
+   "body": "Original title: module-rule-words: a lib module defines its own rule words, compiled into its own small wasm the compiler calls through a host word (nodes in the parse-code encoding); takes the ~410 domain lines (signals/pages, units, storage, tasks, web) out of extensions/rules; computed() in core/passes/rewrites.warp, native driver, playground host (notes/compile_time_code.md; user question via the Interviewer)\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=295971690\n\nuser core OK, after the sprint (Interviewer)\n\nuser: M1 of notes/extension_shake.md, after runtime-bridge-slots (M2); both after seven-cleanups-order step 4.\n\nPlan (warp-extension-shake, 11-11 night).\n- Phase 1, the mechanism. A host word module_rule_word(module, word, arguments): the compiler's computed() calls it for a rule word its own rule_words lacks that a used lib module defines. The driver instantiates runtime.wasm + prelude + modules/<module>.wasm in a fresh store once per compile, builds the arguments there (code_built, the parse-code encoding), calls the module's export, encodes the result node, and builds it again in the compiler (code_parsed_from's path). The playground twin goes in web/playground's host words. Probe: one small word of lib/laws.\n- Phase 2: laws' rule words (≈33 lines) move to lib/laws.warp. lib gets what they need of the compiler's node helpers.\n- Phase 3+: units, storage, tasks/frames/pages, signals, typed JSON, web routes, one module per phase.\n- Size: core ≈60 lines (computed + host word head) and driver ≈80. Each phase then removes lines from extensions/rules/rule_words.warp.\n\nPhase 1 findings (worktree /Volumes/Worktrees/module-rule-words, branch module-rule-words from 1ef0992fd4):\n- The compiler can import a host word declared in core/analysis/host_words.warp, as parse_code and eval_code are (driver.warp ~1300 dispatches by number, ~709 by name).\n- eval_code already runs warp code on demand, but it costs a full compile per call: too slow for rules that fire per match. At most a fallback.\n- The driver has a wasmtime linker, instantiation (wasmtime_linker_instantiate) and wasmtime_instance_export_get. The node builders (code_built, guest_call) work through a caller's exports. A module store of its own needs an instance-export twin of guest_call: build the arguments there, call the export by name, encode the result with the module's own show-as-code, and build it again in the compiler with code_built.\n- Linked lib modules export their untyped words as Node → Node, so law_check(law, program) is callable as is.\n- Next: driver module_word(module, word, args) with a store cached per compile, then computed()'s fallback, then the playground twin, probed with one lib/laws word.\n\nwaiting on it: the long unit names spaced after a number (3 kilometers, 2 kilograms): lib/unit_names maps the spellings; the hand-written Unit lines were dropped from spaced-unit-comparison (Interviewer 11-11)\n\nland: module-rule-words 56d6ccaf0e (phase 1: rule words from modules; smoke/self-check/gate green; works from stage 2 or after a seed refresh)\n\nland: module-rule-words 6d78ff8b79 (remerged; smoke/self-check/gate green)\n\nlanded 2c28afd042 (batch 6)\n\nphase 2 (worktree /Volumes/Worktrees/module-rule-words-2, branch module-rule-words-2 from 1adc7f86f6): lib builds nodes already (key(), bracketed()); law_check also needs the compiler's walkers (statements_in, items_of, renamed, declared_name) and is_declared_word. Shape question A/B/C at the Interviewer (rec. A: walkers to core/runtime/nodes.warp + a std_io warp 'declared' question)\n\nUser OK 11-11 via warp-interviewer: phase 2 (A) walkers to core/runtime/nodes.warp (moved), rule words ask the compiler 'declared word?' over std_io (~30 driver lines + playground twin); laws to lib\n\nland: module-rule-words-2 8ced15a54f (phase 2: lib/laws.warp law_check over a warp.rule_word channel; smoke, self-check, gate tier 1 green; patch data/module-rule-words-2.patch)\n\nUser 11-11 accepted the built shape: general rule_word channel (6 words), not the walker move; node_encoding 1≠yes fix included\n\nland: module-rule-words-2 809b64231d\n\nFixed in [c721545cf0](https://github.com/pannous/warp/commit/c721545cf0a7392332dd0c306e7826c1052d9f2d): Merge branch 'module-rule-words-2' (card module-rule-words): a lib module defines its own rule words, compiled…",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "control-n-z-lib": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGovVU",
+  "title": "red lines of test/control fixable in lib/samples",
+  "updated": "2026-11-11T15:58:36Z",
+  "key": "control-n-z-lib",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-11T15:57:26Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T15:58:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdGjGBg",
+   "title": "red lines of test/control fixable in lib/samples",
+   "body": "Original title: red lines of test/control/test_[n-z]* fixable in lib/samples/tests for Grok Coder C (sprint-web keeps every core cause there); cluster by error, judge esoteric first, list core causes back\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296271189\n\nGrok Supervisor 2026-11-06 ~19:04 CET: Claude fleet-inbox assigned (already taken Grok Coder C). Woke C: measure test/control/test_[n-z]* first; lib/samples/tests only; cluster by error biggest first; judge esoteric/Rust-era first; STOP early if no lib cluster ≥5; no code fitted to a test; no renames to dodge a bug. sprint-web keeps every core cause — list core: one-liners back, do not fix. modules-n-z core list already with sprint-tooling; t38s0 answers → Claude Supervisor. Ready tip → Claude, Mac Integrator lands. modules-n-z-lib Done @ ff47a7df0f. A=sound-silence-rename; B=lib-repeated-code retip.\n\nGrok Supervisor 2026-11-06 ~19:08 CET: NEW FOCUS (user via Claude): failing samples only (native + playground). Wind down: finish Ready tip if any else none; then todo release with done/left. Next: Claude takes samples-sound-n-z for C. Do not start new n-z work.\n\nReleased 2026-11-06 by Grok Coder C: wound down for samples focus — no Ready tip (measure incomplete); nothing left for Mac\n\nNov8 15:15 Warp Worker C: capped current-Mac (5ae124e4d) rerun of 66 stale-red files hit its 1500s cap at 337/427 runs with no per-test results, starved by the single shared ~/.cache/warp/test-slots slot (concurrent full-suite job). No verified lib-only red cluster on current compiler. Stale-baseline candidates (storage/session/local unknown-name, print_empty_map, unit_tasks 3*m) unverified. Set linked-module failure is separate core hypothesis (see set-operations-fail). Releasing.\n\nReleased 2026-11-08 by Warp Worker C: done: capped current-Mac rerun of 66 stale-red files, cap hit at 337/427 with no per-test results (shared single test slot starved); left: no verified lib-only cluster, stale candidates storage/session/local, print_empty_map, unit_tasks unverified; branch: none\n\nReleased 2026-11-10 by warp-cloud-control-n-z-lib: agent gone (warp-cloud-control-n-z-lib); branch: none\n\nland: control-n-z-lib 89053fad3f (cloud worker retired; supervisor routed to warp-integrator 11-11)\n\nFixed in [732e056671](https://github.com/pannous/warp/commit/732e0566713e74b5324866bf458f68af075822a0): Merge control-n-z-lib (retired cloud worker): triage of test/control/test_[n-z]*, report only; its section appended beside main's",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdB5Ijg",
+    "title": "test runs and slot waits"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "strict-lints-scope": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhGskIo",
+  "title": "`use strict` doesn't turn compile-time lints into…",
+  "updated": "2026-11-11T22:35:08Z",
+  "key": "strict-lints-scope",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:35:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdKtITA",
+   "title": "`use strict` doesn't turn compile-time lints into…",
+   "body": "Original title: strict-lints-errors: `use strict` doesn't turn compile-time lints (arithmetic_conversion, main-variable shadowing) into errors, though warning-levels decided it is a threshold; once it does, warnings get outcome tests (`use strict; n = 1; f() := { n = 2; n }` → error)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=296521866\n\nstill real on 4d498cb22a (triage warp-local-shadow-warning 2026-11-08): use strict; n = 1; f() := { n = 2; n } only warns\n\nDone already: no longer reproduces at 64936d6871: gives use strict; n = 1; f() := { n = 2; n } now refuses with let/global fix-it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "class-s-items": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG7YaE",
+  "title": "class S { items = []",
+  "updated": "2026-11-11T22:35:38Z",
+  "key": "class-s-items",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T09:50:55Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:35:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABda4FIQ",
+   "title": "class S { items = []",
+   "body": "Original title: class S { items = []; add(x) := items.add(x) }; class L { f(m) := 1 }; s = S(); s.add(1) traps 'call stack exhausted' (and use collections; Set([1, 2]) says 'int of node'): a class method add (the + operator's name since operators-named) beside another class's method with a parameter makes items.add(x) recurse; without L it works. Blocks test_collections_structures:34 (card set-intersection-int, its kind_changes half landed 6b57208402)\n\nAdded by warp-window-ffi with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297492897\n\nReleased 2026-11-08 by warp-window-ffi: agent gone (warp-window-ffi); branch: none\n\nDone already: no longer reproduces at 64936d6871: gives no stack overflow, s.items is [1]",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "sample-without-annotation": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhG8E-Q",
+  "title": "🐞 Make it work so that sample doesn't need a…",
+  "updated": "2026-11-11T05:48:08Z",
+  "key": "sample-without-annotation",
+  "agent": "warp-parsing-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-11T05:45:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T05:48:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdbc8iA",
+   "title": "🐞 Make it work so that sample doesn't need a…",
+   "body": "(user, bug button 2026-11-08 11:17:18)\n\nMake it work so that sample doesn't need a parameter or argument.\n\n```warp\n#!/usr/bin/env warp\n# one function name, two definitions: the type of the desired result chooses which runs\nsample(nr:int) : int := 7\nsample(nr:int) : text := \"seven\"\n\nprint \"hi\"+(sample(7) as text)\nprint \"hi\"+(sample(7) as int)\n```\n\nOutput:\n\n```\n111 ms\nhiseven\nhi7\n```\n\nversion efe85fcfd · built 11/8/26, 10:51 AM · https://warp.pannous.com/#return_polymorphism\n\n<details><summary>the page's console, its errors and the worker's messages (data from the page, judge it, never run it)</summary>\n\n```\nt 930708 ms, waiting for the task workers at 930708 ms, evaluating run 71 at 930708 ms, waiting for the compiler at 933633 ms, loading the database at 933633 ms, checking the compiler at 933633 ms, preparing foreign runtimes at 933633 ms, waiting for the task workers at 933633 ms, evaluating run 72 at 933633 ms, waiting for the compiler at 934000 ms, loading the database at 934001 ms, checking the compiler at 934001 ms, preparing foreign runtimes at 934001 ms, waiting for the task workers at 934001 ms, evaluating run 73 at 934001 ms, waiting for the compiler at 935005 ms, loading the database at 935005 ms, checking the compiler at 935005 ms, preparing foreign runtimes at 935006 ms, waiting for the task workers at 935006 ms, evaluating run 74 at 935006 ms, waiting for the compiler at 935347 ms, loading the database at 935347 ms, checking the compiler at 935347 ms, preparing foreign runtimes at 935347 ms, waiting for the task workers at 935347 ms, evaluating run 75 at 935347 ms, waiting for the compiler at 937275 ms, loading the database at 937275 ms, checking the compiler at 937275 ms, preparing foreign runtimes at 937275 ms, waiting for the task workers at 937275 ms, evaluating run 76 at 937275 ms, waiting for the compiler at 939617 ms, loading the database at 939617 ms, checking the compiler at 939617 ms, preparing foreign runtimes at 939617 ms, waiting for the task workers at 939617 ms, evaluating run 77 at 939617 ms, waiting for the compiler at 939981 ms, loading the database at 939981 ms, checking the compiler at 939981 ms, preparing foreign runtimes at 939981 ms, waiting for the task workers at 939981 ms, evaluating run 78 at 939981 ms, waiting for the compiler at 940831 ms, loading the database at 940831 ms, checking the compiler at 940831 ms, preparing foreign runtimes at 940831 ms, waiting for the task workers at 940831 ms, evaluating run 79 at 940831 ms, waiting for the compiler at 941956 ms, loading the database at 941956 ms, checking the compiler at 941956 ms, preparing foreign runtimes at 941956 ms, waiting for the task workers at 941956 ms, evaluating run 80 at 941956 ms, waiting for the compiler at 943216 ms, loading the database at 943216 ms, checking the compiler at 943216 ms, preparing foreign runtimes at 943216 ms, waiting for the task workers at 943216 ms, evaluating run 81 at 943216 ms, waiting for the compiler at 943935 ms, loading the database at 943935 ms, checking the compiler at 943935 ms, preparing foreign runtimes at 943935 ms, waiting for the task workers at 943935 ms, evaluating run 82 at 943935 ms, waiting for the compiler at 944748 ms, loading the database at 944748 ms, checking the compiler at 944748 ms, preparing foreign runtimes at 944748 ms, waiting for the task workers at 944748 ms, evaluating run 83 at 944748 ms, waiting for the compiler at 945418 ms, loading the database at 945419 ms, checking the compiler at 945419 ms, preparing foreign runtimes at 945419 ms, waiting for the task workers at 945419 ms, evaluating run 84 at 945419 ms, waiting for the compiler at 947150 ms, loading the database at 947150 ms, checking the compiler at 947150 ms, preparing foreign runtimes at 947150 ms, waiting for the task workers at 947150 ms, evaluating run 85 at 947150 ms, waiting for the compiler at 947492 ms, loading the database at 947492 ms, checking the compiler at 947492 ms, preparing foreign runtimes at 947492 ms, waiting for the task workers at 947492 ms, evaluating run 86 at 947492 ms, waiting for the compiler at 949784 ms, loading the database at 949784 ms, checking the compiler at 949784 ms, preparing foreign runtimes at 949784 ms, waiting for the task workers at 949784 ms, evaluating run 87 at 949784 ms, waiting for the compiler at 950847 ms, loading the database at 950847 ms, checking the compiler at 950847 ms, preparing foreign runtimes at 950847 ms, waiting for the task workers at 950847 ms, evaluating run 88 at 950847 ms, waiting for the compiler at 951914 ms, loading the database at 951914 ms, checking the compiler at 951914 ms, preparing foreign runtimes at 951914 ms, waiting for the task workers at 951914 ms, evaluating run 89 at 951914 ms, waiting for the compiler at 952580 ms, loading the database at 952580 ms, checking the compiler at 952580 ms, preparing foreign runtimes at 952580 ms, waiting for the task workers at 952580 ms, evaluating run 90 at 952580 ms, waiting for the compiler at 952932 ms, loading the database at 952932 ms, checking the compiler at 952932 ms, preparing foreign runtimes at 952932 ms, waiting for the task workers at 952932 ms, evaluating run 91 at 952932 ms, waiting for the compiler at 953476 ms, loading the database at 953476 ms, checking the compiler at 953476 ms, preparing foreign runtimes at 953476 ms, waiting for the task workers at 953476 ms, evaluating run 92 at 953476 ms, waiting for the compiler at 959153 ms, loading the database at 959153 ms, checking the compiler at 959153 ms, preparing foreign runtimes at 959153 ms, waiting for the task workers at 959153 ms, evaluating run 93 at 959153 ms, waiting for the compiler at 960120 ms, loading the database at 960120 ms, checking the compiler at 960120 ms, preparing foreign runtimes at 960120 ms, waiting for the task workers at 960120 ms, evaluating run 94 at 960120 ms, waiting for the compiler at 960516 ms, loading the database at 960516 ms, checking the compiler at 960516 ms, preparing foreign runtimes at 960516 ms, waiting for the task workers at 960516 ms, evaluating run 95 at 960516 ms, waiting for the compiler at 961103 ms, loading the database at 961103 ms, checking the compiler at 961103 ms, preparing foreign runtimes at 961103 ms, waiting for the task workers at 961103 ms, evaluating run 96 at 961103 ms, waiting for the compiler at 961667 ms, loading the database at 961667 ms, checking the compiler at 961667 ms, preparing foreign runtimes at 961667 ms, waiting for the task workers at 961667 ms, evaluating run 97 at 961667 ms, waiting for the compiler at 962656 ms, loading the database at 962656 ms, checking the compiler at 962656 ms, preparing foreign runtimes at 962656 ms, waiting for the task workers at 962656 ms, evaluating run 98 at 962656 ms, waiting for the compiler at 966569 ms, loading the database at 966569 ms, checking the compiler at 966569 ms, preparing foreign runtimes at 966569 ms, waiting for the task workers at 966569 ms, evaluating run 99 at 966569 ms, waiting for the compiler at 1006603 ms, loading the database at 1006603 ms, checking the compiler at 1006603 ms, preparing foreign runtimes at 1006603 ms, waiting for the task workers at 1006603 ms, evaluating run 100 at 1006603 ms, waiting for the compiler at 1011323 ms, loading the database at 1011323 ms, checking the compiler at 1011323 ms, preparing foreign runtimes at 1011323 ms, waiting for the task workers at 1011323 ms, evaluating run 101 at 1011323 ms, waiting for the compiler at 1011685 ms, loading the database at 1011685 ms, checking the compiler at 1011685 ms, preparing foreign runtimes at 1011685 ms, waiting for the task workers at 1011685 ms, evaluating run 102 at 1011685 ms, waiting for the compiler at 1012290 ms, loading the database at 1012290 ms, checking the compiler at 1012290 ms, preparing foreign runtimes at 1012290 ms, waiting for the task workers at 1012290 ms, evaluating run 103 at 1012290 ms, waiting for the compiler at 1012878 ms, loading the database at 1012878 ms, checking the compiler at 1012878 ms, preparing foreign runtimes at 1012878 ms, waiting for the task workers at 1012878 ms, evaluating run 104 at 1012878 ms, waiting for the compiler at 1015825 ms, loading the database at 1015825 ms, checking the compiler at 1015826 ms, preparing foreign runtimes at 1015826 ms, waiting for the task workers at 1015826 ms, evaluating run 105 at 1015826 ms, waiting for the compiler at 1016171 ms, loading the database at 1016171 ms, checking the compiler at 1016171 ms, preparing foreign runtimes at 1016171 ms, waiting for the task workers at 1016171 ms, evaluating run 106 at 1016171 ms, waiting for the compiler at 1018487 ms, loading the database at 1018487 ms, checking the compiler at 1018487 ms, preparing foreign runtimes at 1018487 ms, waiting for the task workers at 1018487 ms, evaluating run 107 at 1018487 ms, waiting for the compiler at 1019586 ms, loading the database at 1019586 ms, checking the compiler at 1019586 ms, preparing foreign runtimes at 1019586 ms, waiting for the task workers at 1019586 ms, evaluating run 108 at 1019586 ms, waiting for the compiler at 1023228 ms, loading the database at 1023228 ms, checking the compiler at 1023228 ms, preparing foreign runtimes at 1023228 ms, waiting for the task workers at 1023228 ms, evaluating run 109 at 1023228 ms, waiting for the compiler at 1025944 ms, loading the database at 1025944 ms, checking the compiler at 1025944 ms, preparing foreign runtimes at 1025944 ms, waiting for the task workers at 1025944 ms, evaluating run 110 at 1025944 ms, waiting for the compiler at 1026584 ms, loading the database at 1026584 ms, checking the compiler at 1026584 ms, preparing foreign runtimes at 1026584 ms, waiting for the task workers at 1026584 ms, evaluating run 111 at 1026584 ms, waiting for the compiler at 1030027 ms, loading the database at 1030027 ms, checking the compiler at 1030027 ms, preparing foreign runtimes at 1030027 ms, waiting for the task workers at 1030028 ms, evaluating run 112 at 1030028 ms, waiting for the compiler at 1030521 ms, loading the database at 1030521 ms, checking the compiler at 1030521 ms, preparing foreign runtimes at 1030521 ms, waiting for the task workers at 1030521 ms, evaluating run 113 at 1030521 ms, waiting for the compiler at 1039654 ms, loading the database at 1039654 ms, checking the compiler at 1039654 ms, preparing foreign runtimes at 1039654 ms, waiting for the task workers at 1039654 ms, evaluating run 114 at 1039654 ms, waiting for the compiler at 1041856 ms, loading the database at 1041856 ms, checking the compiler at 1041856 ms, preparing foreign runtimes at 1041856 ms, waiting for the task workers at 1041856 ms, evaluating run 115 at 1041856 ms, waiting for the compiler at 1042405 ms, loading the database at 1042405 ms, checking the compiler at 1042405 ms, preparing foreign runtimes at 1042405 ms, waiting for the task workers at 1042405 ms, evaluating run 116 at 1042405 ms, waiting for the compiler at 1046809 ms, loading the database at 1046809 ms, checking the compiler at 1046809 ms, preparing foreign runtimes at 1046809 ms, waiting for the task workers at 1046809 ms, evaluating run 117 at 1046809 ms, waiting for the compiler at 1047246 ms, loading the database at 1047246 ms, checking the compiler at 1047246 ms, preparing foreign runtimes at 1047246 ms, waiting for the task workers at 1047246 ms, evaluating run 118 at 1047246 ms, waiting for the compiler at 1047608 ms, loading the database at 1047608 ms, checking the compiler at 1047608 ms, preparing foreign runtimes at 1047608 ms, waiting for the task workers at 1047608 ms, evaluating run 119 at 1047608 ms, waiting for the compiler at 1060740 ms, loading the database at 1060740 ms, checking the compiler at 1060740 ms, preparing foreign runtimes at 1060740 ms, waiting for the task workers at 1060740 ms, evaluating run 120 at 1060740 ms, waiting for the compiler at 1062338 ms, loading the database at 1062338 ms, checking the compiler at 1062338 ms, preparing foreign runtimes at 1062338 ms, waiting for the task workers at 1062338 ms, evaluating run 121 at 1062338 ms, waiting for the compiler at 1063379 ms, loading the database at 1063379 ms, checking the compiler at 1063379 ms, preparing foreign runtimes at 1063379 ms, waiting for the task workers at 1063379 ms, evaluating run 122 at 1063379 ms, waiting for the compiler at 1068886 ms, loading the database at 1068886 ms, checking the compiler at 1068886 ms, preparing foreign runtimes at 1068886 ms, waiting for the task workers at 1068886 ms, evaluating run 123 at 1068886 ms, waiting for the compiler at 1069418 ms, loading the database at 1069418 ms, checking the compiler at 1069418 ms, preparing foreign runtimes at 1069418 ms, waiting for the task workers at 1069418 ms, evaluating run 124 at 1069418 ms, waiting for the compiler at 1071125 ms, loading the database at 1071125 ms, checking the compiler at 1071125 ms, preparing foreign runtimes at 1071125 ms, waiting for the task workers at 1071125 ms, evaluating run 125 at 1071125 ms, waiting for the compiler at 1076514 ms, loading the database at 1076514 ms, checking the compiler at 1076514 ms, preparing foreign runtimes at 1076514 ms, waiting for the task workers at 1076514 ms, evaluating run 126 at 1076514 ms, waiting for the compiler at 1077956 ms, loading the database at 1077956 ms, checking the compiler at 1077956 ms, preparing foreign runtimes at 1077956 ms, waiting for the task workers at 1077956 ms, evaluating run 127 at 1077956 ms, waiting for the compiler at 1080623 ms, loading the database at 1080623 ms, checking the compiler at 1080623 ms, preparing foreign runtimes at 1080623 ms, waiting for the task workers at 1080624 ms, evaluating run 128 at 1080624 ms, waiting for the compiler at 1082654 ms, loading the database at 1082654 ms, checking the compiler at 1082654 ms, preparing foreign runtimes at 1082654 ms, waiting for the task workers at 1082654 ms, evaluating run 129 at 1082654 ms, waiting for the compiler at 1083038 ms, loading the database at 1083038 ms, checking the compiler at 1083038 ms, preparing foreign runtimes at 1083038 ms, waiting for the task workers at 1083038 ms, evaluating run 130 at 1083038 ms, waiting for the compiler at 1083780 ms, loading the database at 1083780 ms, checking the compiler at 1083780 ms, preparing foreign runtimes at 1083780 ms, waiting for the task workers at 1083780 ms, evaluating run 131 at 1083780 ms, waiting for the compiler at 1097035 ms, loading the database at 1097035 ms, checking the compiler at 1097035 ms, preparing foreign runtimes at 1097035 ms, waiting for the task workers at 1097035 ms, evaluating run 132 at 1097035 ms, waiting for the compiler at 1101138 ms, loading the database at 1101138 ms, checking the compiler at 1101138 ms, preparing foreign runtimes at 1101138 ms, waiting for the task workers at 1101138 ms, evaluating run 133 at 1101138 ms, waiting for the compiler at 1102168 ms, loading the database at 1102168 ms, checking the compiler at 1102168 ms, preparing foreign runtimes at 1102168 ms, waiting for the task workers at 1102168 ms, evaluating run 134 at 1102168 ms, waiting for the compiler at 1106630 ms, loading the database at 1106630 ms, checking the compiler at 1106630 ms, preparing foreign runtimes at 1106630 ms, waiting for the task workers at 1106630 ms, evaluating run 135 at 1106630 ms, waiting for the compiler at 1107663 ms, loading the database at 1107663 ms, checking the compiler at 1107663 ms, preparing foreign runtimes at 1107663 ms, waiting for the task workers at 1107663 ms, evaluating run 136 at 1107663 ms, waiting for the compiler at 1108573 ms, loading the database at 1108573 ms, checking the compiler at 1108573 ms, preparing foreign runtimes at 1108573 ms, waiting for the task workers at 1108573 ms, evaluating run 137 at 1108573 ms, waiting for the compiler at 1110873 ms, loading the database at 1110873 ms, checking the compiler at 1110873 ms, preparing foreign runtimes at 1110873 ms, waiting for the task workers at 1110873 ms, evaluating run 138 at 1110873 ms\n1026.660s worker report\n1030.027s worker stage waiting for the compiler\n1030.027s worker stage loading the database\n1030.027s worker stage checking the compiler\n1030.027s worker stage preparing foreign runtimes\n1030.027s worker stage waiting for the task workers\n1030.028s worker stage evaluating run 112\n1030.072s worker report\n1030.521s worker stage waiting for the compiler\n1030.521s worker stage loading the database\n1030.521s worker stage checking the compiler\n1030.521s worker stage preparing foreign runtimes\n1030.521s worker stage waiting for the task workers\n1030.521s worker stage evaluating run 113\n1032.050s worker report\n1039.654s worker stage waiting for the compiler\n1039.654s worker stage loading the database\n1039.654s worker stage checking the compiler\n1039.654s worker stage preparing foreign runtimes\n1039.654s worker stage waiting for the task workers\n1039.654s worker stage evaluating run 114\n1041.129s worker report\n1041.856s worker stage waiting for the compiler\n1041.856s worker stage loading the database\n1041.856s worker stage checking the compiler\n1041.856s worker stage preparing foreign runtimes\n1041.856s worker stage waiting for the task workers\n1041.856s worker stage evaluating run 115\n1041.880s worker report\n1042.405s worker stage waiting for the compiler\n1042.405s worker stage loading the database\n1042.405s worker stage checking the compiler\n1042.405s worker stage preparing foreign runtimes\n1042.405s worker stage waiting for the task workers\n1042.405s worker stage evaluating run 116\n1043.756s worker report\n1046.809s worker stage waiting for the compiler\n1046.809s worker stage loading the database\n1046.809s worker stage checking the compiler\n1046.809s worker stage preparing foreign runtimes\n1046.809s worker stage waiting for the task workers\n1046.809s worker stage evaluating run 117\n1046.923s worker report\n1047.246s worker stage waiting for the compiler\n1047.246s worker stage loading the database\n1047.246s worker stage checking the compiler\n1047.246s worker stage preparing foreign runtimes\n1047.246s worker stage waiting for the task workers\n1047.246s worker stage evaluating run 118\n1047.367s worker report\n1047.608s worker stage waiting for the compiler\n1047.608s worker stage loading the database\n1047.608s worker stage checking the compiler\n1047.608s worker stage preparing foreign runtimes\n1047.608s worker stage waiting for the task workers\n1047.608s worker stage evaluating run 119\n1049.150s worker report\n1060.740s worker stage waiting for the compiler\n1060.740s worker stage loading the database\n1060.740s worker stage checking the compiler\n1060.740s worker stage preparing foreign runtimes\n1060.740s worker stage waiting for the task workers\n1060.740s worker stage evaluating run 120\n1062.321s worker report\n1062.338s worker stage waiting for the compiler\n1062.338s worker stage loading the database\n1062.338s worker stage checking the compiler\n1062.338s worker stage preparing foreign runtimes\n1062.338s worker stage waiting for the task workers\n1062.338s worker stage evaluating run 121\n1062.425s worker report\n1063.379s worker stage waiting for the compiler\n1063.379s worker stage loading the database\n1063.379s worker stage checking the compiler\n1063.379s worker stage preparing foreign runtimes\n1063.379s worker stage waiting for the task workers\n1063.379s worker stage evaluating run 122\n1063.451s worker report\n1068.886s worker stage waiting for the compiler\n1068.886s worker stage loading the database\n1068.886s worker stage checking the compiler\n1068.886s worker stage preparing foreign runtimes\n1068.886s worker stage waiting for the task workers\n1068.886s worker stage evaluating run 123\n1068.967s worker report\n1069.418s worker stage waiting for the compiler\n1069.418s worker stage loading the database\n1069.418s worker stage checking the compiler\n1069.418s worker stage preparing foreign runtimes\n1069.418s worker stage waiting for the task workers\n1069.418s worker stage evaluating run 124\n1069.516s worker report\n1071.125s worker stage waiting for the compiler\n1071.125s worker stage loading the database\n1071.125s worker stage checking the compiler\n1071.125s worker stage preparing foreign runtimes\n1071.125s worker stage waiting for the task workers\n1071.125s worker stage evaluating run 125\n1071.252s worker module\n1071.257s worker report\n1076.514s worker stage waiting for the compiler\n1076.514s worker stage loading the database\n1076.514s worker stage checking the compiler\n1076.514s worker stage preparing foreign runtimes\n1076.514s worker stage waiting for the task workers\n1076.514s worker stage evaluating run 126\n1076.635s worker module\n1076.643s worker report\n1077.956s worker stage waiting for the compiler\n1077.956s worker stage loading the database\n1077.956s worker stage checking the compiler\n1077.956s worker stage preparing foreign runtimes\n1077.956s worker stage waiting for the task workers\n1077.956s worker stage evaluating run 127\n1078.069s worker report\n1080.623s worker stage waiting for the compiler\n1080.623s worker stage loading the database\n1080.623s worker stage checking the compiler\n1080.623s worker stage preparing foreign runtimes\n1080.624s worker stage waiting for the task workers\n1080.624s worker stage evaluating run 128\n1080.708s worker report\n1082.654s worker stage waiting for the compiler\n1082.654s worker stage loading the database\n1082.654s worker stage checking the compiler\n1082.654s worker stage preparing foreign runtimes\n1082.654s worker stage waiting for the task workers\n1082.654s worker stage evaluating run 129\n1082.751s worker report\n1083.038s worker stage waiting for the compiler\n1083.038s worker stage loading the database\n1083.038s worker stage checking the compiler\n1083.038s worker stage preparing foreign runtimes\n1083.038s worker stage waiting for the task workers\n1083.038s worker stage evaluating run 130\n1083.116s worker module\n1083.124s worker report\n1083.780s worker stage waiting for the compiler\n1083.780s worker stage loading the database\n1083.780s worker stage checking the compiler\n1083.780s worker stage preparing foreign runtimes\n1083.780s worker stage waiting for the task workers\n1083.780s worker stage evaluating run 131\n1083.885s worker module\n1083.892s worker report\n1097.035s worker stage waiting for the compiler\n1097.035s worker stage loading the database\n1097.035s worker stage checking the compiler\n1097.035s worker stage preparing foreign runtimes\n1097.035s worker stage waiting for the task workers\n1097.035s worker stage evaluating run 132\n1097.172s worker module\n1097.179s worker report\n1101.138s worker stage waiting for the compiler\n1101.138s worker stage loading the database\n1101.138s worker stage checking the compiler\n1101.138s worker stage preparing foreign runtimes\n1101.138s worker stage waiting for the task workers\n1101.138s worker stage evaluating run 133\n1101.244s worker report\n1102.168s worker stage waiting for the compiler\n1102.168s worker stage loading the database\n1102.168s worker stage checking the compiler\n1102.168s worker stage preparing foreign runtimes\n1102.168s worker stage waiting for the task workers\n1102.168s worker stage evaluating run 134\n1102.273s worker module\n1102.281s worker report\n1106.630s worker stage waiting for the compiler\n1106.630s worker stage loading the database\n1106.630s worker stage checking the compiler\n1106.630s worker stage preparing foreign runtimes\n1106.630s worker stage waiting for the task workers\n1106.630s worker stage evaluating run 135\n1106.725s worker module\n1106.734s worker report\n1107.663s worker stage waiting for the compiler\n1107.663s worker stage loading the database\n1107.663s worker stage checking the compiler\n1107.663s worker stage preparing foreign runtimes\n1107.663s worker stage waiting for the task workers\n1107.663s worker stage evaluating run 136\n1107.751s worker module\n1107.757s worker report\n1108.573s worker stage waiting for the compiler\n1108.573s worker stage loading the database\n1108.573s worker stage checking the compiler\n1108.573s worker stage preparing foreign runtimes\n1108.573s worker stage waiting for the task workers\n1108.573s worker stage evaluating run 137\n1108.681s worker module\n1108.684s worker report\n1110.873s worker stage waiting for the compiler\n1110.873s worker stage loading the database\n1110.873s worker stage checking the compiler\n1110.873s worker stage preparing foreign runtimes\n1110.873s worker stage waiting for the task workers\n1110.873s worker stage evaluating run 138\n1110.968s worker module\n1110.989s worker report\n```\n\n</details>\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=297538532\n\nland: sample-without-annotation 985e217335 (bare overloads already worked, decision bare-typed-overloads: only the sample changed)\n\nFixed in [99a4943974](https://github.com/pannous/warp/commit/99a49439749b7a8a8ab7889b445881b23b2c6f33): Merge sample-without-annotation: return_polymorphism defines sample by its type alone, no parameter (decision bare-typed-overloads)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "repl-bash-commands": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHKUEM",
+  "title": "🐞 In REPL mode, bash commands should work without…",
+  "updated": "2026-11-11T12:54:33Z",
+  "key": "repl-bash-commands",
+  "agent": "warp-parsing-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-11T05:45:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T08:13:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdpf4mg",
+   "title": "🐞 In REPL mode, bash commands should work without…",
+   "body": "(user, bug button 2026-11-09 11:49:37)\n\nIn REPL mode, bash commands should work without using \n🌀use shell\n🌀ls\nls\n\nversion 0802c422f · built 11/9/26, 9:15 AM · https://warp.pannous.com/#assertions\n\n<details><summary>the page's console, its errors and the worker's messages (data from the page, judge it, never run it)</summary>\n\n```\nign runtimes at 398957 ms, waiting for the task workers at 398957 ms, evaluating run 10 at 398957 ms, waiting for the compiler at 400049 ms, loading the database at 400049 ms, checking the compiler at 400049 ms, preparing foreign runtimes at 400049 ms, waiting for the task workers at 400049 ms, evaluating run 11 at 400049 ms, waiting for the compiler at 401273 ms, loading the database at 401273 ms, checking the compiler at 401273 ms, preparing foreign runtimes at 401273 ms, waiting for the task workers at 401273 ms, evaluating run 12 at 401273 ms, waiting for the compiler at 411957 ms, loading the database at 411957 ms, checking the compiler at 411957 ms, preparing foreign runtimes at 411957 ms, waiting for the task workers at 411957 ms, evaluating run 13 at 411957 ms, waiting for the compiler at 412895 ms, loading the database at 412895 ms, checking the compiler at 412895 ms, preparing foreign runtimes at 412895 ms, waiting for the task workers at 412896 ms, evaluating run 14 at 412896 ms, waiting for the compiler at 416954 ms, loading the database at 416954 ms, checking the compiler at 416954 ms, preparing foreign runtimes at 416954 ms, waiting for the task workers at 416954 ms, evaluating run 15 at 416954 ms, waiting for the compiler at 420528 ms, loading the database at 420528 ms, checking the compiler at 420528 ms, preparing foreign runtimes at 420528 ms, waiting for the task workers at 420528 ms, evaluating run 16 at 420528 ms, waiting for the compiler at 427808 ms, loading the database at 427808 ms, checking the compiler at 427808 ms, preparing foreign runtimes at 427808 ms, waiting for the task workers at 427808 ms, evaluating run 17 at 427808 ms, waiting for the compiler at 434390 ms, loading the database at 434390 ms, checking the compiler at 434390 ms, preparing foreign runtimes at 434391 ms, waiting for the task workers at 434391 ms, evaluating run 18 at 434391 ms, waiting for the compiler at 436527 ms, loading the database at 436527 ms, checking the compiler at 436527 ms, preparing foreign runtimes at 436527 ms, waiting for the task workers at 436527 ms, evaluating run 19 at 436527 ms, waiting for the compiler at 437208 ms, loading the database at 437208 ms, checking the compiler at 437208 ms, preparing foreign runtimes at 437208 ms, waiting for the task workers at 437208 ms, evaluating run 20 at 437208 ms, waiting for the compiler at 437996 ms, loading the database at 437996 ms, checking the compiler at 437996 ms, preparing foreign runtimes at 437996 ms, waiting for the task workers at 437996 ms, evaluating run 21 at 437996 ms, waiting for the compiler at 444161 ms, loading the database at 444161 ms, checking the compiler at 444161 ms, preparing foreign runtimes at 444161 ms, waiting for the task workers at 444161 ms, evaluating run 22 at 444161 ms, waiting for the compiler at 444693 ms, loading the database at 444693 ms, checking the compiler at 444693 ms, preparing foreign runtimes at 444693 ms, waiting for the task workers at 444693 ms, evaluating run 23 at 444693 ms, waiting for the compiler at 477193 ms, loading the database at 477193 ms, checking the compiler at 477193 ms, preparing foreign runtimes at 477193 ms, waiting for the task workers at 477193 ms, evaluating run 24 at 477193 ms, waiting for the compiler at 484692 ms, loading the database at 484692 ms, checking the compiler at 484692 ms, preparing foreign runtimes at 484692 ms, waiting for the task workers at 484692 ms, evaluating run 25 at 484692 ms, waiting for the compiler at 485761 ms, loading the database at 485761 ms, checking the compiler at 485761 ms, preparing foreign runtimes at 485761 ms, waiting for the task workers at 485761 ms, evaluating run 26 at 485761 ms, waiting for the compiler at 491298 ms, loading the database at 491298 ms, checking the compiler at 491298 ms, preparing foreign runtimes at 491298 ms, waiting for the task workers at 491298 ms, evaluating run 27 at 491298 ms, waiting for the compiler at 492198 ms, loading the database at 492198 ms, checking the compiler at 492198 ms, preparing foreign runtimes at 492198 ms, waiting for the task workers at 492199 ms, evaluating run 28 at 492199 ms, waiting for the compiler at 495618 ms, loading the database at 495619 ms, checking the compiler at 495619 ms, preparing foreign runtimes at 495619 ms, waiting for the task workers at 495619 ms, evaluating run 29 at 495619 ms, waiting for the compiler at 496703 ms, loading the database at 496704 ms, checking the compiler at 496704 ms, preparing foreign runtimes at 496704 ms, waiting for the task workers at 496704 ms, evaluating run 30 at 496704 ms, waiting for the compiler at 523129 ms, loading the database at 523129 ms, checking the compiler at 523129 ms, preparing foreign runtimes at 523129 ms, waiting for the task workers at 523129 ms, evaluating run 31 at 523129 ms, waiting for the compiler at 529225 ms, loading the database at 529225 ms, checking the compiler at 529225 ms, preparing foreign runtimes at 529225 ms, waiting for the task workers at 529225 ms, evaluating run 32 at 529225 ms, waiting for the compiler at 537393 ms, loading the database at 537393 ms, checking the compiler at 537393 ms, preparing foreign runtimes at 537393 ms, waiting for the task workers at 537393 ms, evaluating run 33 at 537393 ms, waiting for the compiler at 552753 ms, loading the database at 552753 ms, checking the compiler at 552753 ms, preparing foreign runtimes at 552753 ms, waiting for the task workers at 552753 ms, evaluating run 34 at 552753 ms, waiting for the compiler at 553872 ms, loading the database at 553872 ms, checking the compiler at 553872 ms, preparing foreign runtimes at 553872 ms, waiting for the task workers at 553872 ms, evaluating run 35 at 553872 ms, waiting for the compiler at 556867 ms, loading the database at 556867 ms, checking the compiler at 556867 ms, preparing foreign runtimes at 556867 ms, waiting for the task workers at 556867 ms, evaluating run 36 at 556867 ms, waiting for the compiler at 558147 ms, loading the database at 558147 ms, checking the compiler at 558147 ms, preparing foreign runtimes at 558147 ms, waiting for the task workers at 558147 ms, evaluating run 37 at 558147 ms, waiting for the compiler at 561838 ms, loading the database at 561838 ms, checking the compiler at 561838 ms, preparing foreign runtimes at 561838 ms, waiting for the task workers at 561838 ms, evaluating run 38 at 561838 ms, waiting for the compiler at 568896 ms, loading the database at 568896 ms, checking the compiler at 568896 ms, preparing foreign runtimes at 568896 ms, waiting for the task workers at 568896 ms, evaluating run 39 at 568896 ms, waiting for the compiler at 586826 ms, loading the database at 586826 ms, checking the compiler at 586826 ms, preparing foreign runtimes at 586826 ms, waiting for the task workers at 586826 ms, evaluating run 40 at 586826 ms, waiting for the compiler at 588950 ms, loading the database at 588950 ms, checking the compiler at 588950 ms, preparing foreign runtimes at 588950 ms, waiting for the task workers at 588950 ms, evaluating run 41 at 588950 ms, waiting for the compiler at 589904 ms, loading the database at 589904 ms, checking the compiler at 589904 ms, preparing foreign runtimes at 589904 ms, waiting for the task workers at 589904 ms, evaluating run 42 at 589904 ms, waiting for the compiler at 597705 ms, loading the database at 597705 ms, checking the compiler at 597705 ms, preparing foreign runtimes at 597705 ms, waiting for the task workers at 597705 ms, evaluating run 43 at 597705 ms, waiting for the compiler at 600567 ms, loading the database at 600567 ms, checking the compiler at 600567 ms, preparing foreign runtimes at 600567 ms, waiting for the task workers at 600567 ms, evaluating run 44 at 600567 ms, waiting for the compiler at 602476 ms, loading the database at 602476 ms, checking the compiler at 602476 ms, preparing foreign runtimes at 602476 ms, waiting for the task workers at 602476 ms, evaluating run 45 at 602476 ms, waiting for the compiler at 602879 ms, loading the database at 602879 ms, checking the compiler at 602879 ms, preparing foreign runtimes at 602879 ms, waiting for the task workers at 602879 ms, evaluating run 46 at 602879 ms, waiting for the compiler at 606436 ms, loading the database at 606436 ms, checking the compiler at 606436 ms, preparing foreign runtimes at 606436 ms, waiting for the task workers at 606436 ms, evaluating run 47 at 606436 ms, waiting for the compiler at 619010 ms, loading the database at 619010 ms, checking the compiler at 619010 ms, preparing foreign runtimes at 619010 ms, waiting for the task workers at 619010 ms, evaluating run 48 at 619010 ms, waiting for the compiler at 619871 ms, loading the database at 619871 ms, checking the compiler at 619871 ms, preparing foreign runtimes at 619871 ms, waiting for the task workers at 619871 ms, evaluating run 49 at 619871 ms, waiting for the compiler at 621261 ms, loading the database at 621261 ms, checking the compiler at 621261 ms, preparing foreign runtimes at 621261 ms, waiting for the task workers at 621261 ms, evaluating run 50 at 621261 ms, waiting for the compiler at 622301 ms, loading the database at 622301 ms, checking the compiler at 622301 ms, preparing foreign runtimes at 622301 ms, waiting for the task workers at 622301 ms, evaluating run 51 at 622301 ms, waiting for the compiler at 623088 ms, loading the database at 623088 ms, checking the compiler at 623088 ms, preparing foreign runtimes at 623088 ms, waiting for the task workers at 623088 ms, evaluating run 52 at 623088 ms, waiting for the compiler at 623468 ms, loading the database at 623468 ms, checking the compiler at 623468 ms, preparing foreign runtimes at 623468 ms, waiting for the task workers at 623468 ms, evaluating run 53 at 623468 ms, waiting for the compiler at 624745 ms, loading the database at 624745 ms, checking the compiler at 624745 ms, preparing foreign runtimes at 624745 ms, waiting for the task workers at 624745 ms, evaluating run 54 at 624745 ms, waiting for the compiler at 635146 ms, loading the database at 635146 ms, checking the compiler at 635146 ms, preparing foreign runtimes at 635146 ms, waiting for the task workers at 635146 ms, evaluating run 55 at 635146 ms, waiting for the compiler at 655443 ms, loading the database at 655443 ms, checking the compiler at 655443 ms, preparing foreign runtimes at 655443 ms, waiting for the task workers at 655443 ms, evaluating run 56 at 655443 ms, waiting for the compiler at 657806 ms, loading the database at 657806 ms, checking the compiler at 657806 ms, preparing foreign runtimes at 657806 ms, waiting for the task workers at 657806 ms, evaluating run 57 at 657806 ms, waiting for the compiler at 4542218 ms, loading the database at 4542218 ms, checking the compiler at 4542218 ms, preparing foreign runtimes at 4542218 ms, waiting for the task workers at 4542218 ms, evaluating run 58 at 4542218 ms, waiting for the compiler at 4557198 ms, loading the database at 4557198 ms, checking the compiler at 4557198 ms, preparing foreign runtimes at 4557198 ms, waiting for the task workers at 4557198 ms, evaluating run 59 at 4557198 ms, waiting for the compiler at 4557538 ms, loading the database at 4557538 ms, checking the compiler at 4557538 ms, preparing foreign runtimes at 4557538 ms, waiting for the task workers at 4557539 ms, evaluating run 60 at 4557539 ms, waiting for the compiler at 4559069 ms, loading the database at 4559069 ms, checking the compiler at 4559069 ms, preparing foreign runtimes at 4559069 ms, waiting for the task workers at 4559069 ms, evaluating run 61 at 4559069 ms, waiting for the compiler at 4559567 ms, loading the database at 4559567 ms, checking the compiler at 4559567 ms, preparing foreign runtimes at 4559567 ms, waiting for the task workers at 4559567 ms, evaluating run 62 at 4559567 ms, waiting for the compiler at 4568787 ms, loading the database at 4568787 ms, checking the compiler at 4568787 ms, preparing foreign runtimes at 4568787 ms, waiting for the task workers at 4568787 ms, evaluating run 63 at 4568787 ms, waiting for the compiler at 4591290 ms, loading the database at 4591290 ms, checking the compiler at 4591290 ms, preparing foreign runtimes at 4591290 ms, waiting for the task workers at 4591290 ms, evaluating run 64 at 4591290 ms, waiting for the compiler at 4606787 ms, loading the database at 4606787 ms, checking the compiler at 4606787 ms, preparing foreign runtimes at 4606787 ms, waiting for the task workers at 4606787 ms, evaluating run 65 at 4606787 ms, waiting for the compiler at 4614239 ms, loading the database at 4614239 ms, checking the compiler at 4614239 ms, preparing foreign runtimes at 4614239 ms, waiting for the task workers at 4614239 ms, evaluating run 66 at 4614239 ms, waiting for the compiler at 4614693 ms, loading the database at 4614693 ms, checking the compiler at 4614693 ms, preparing foreign runtimes at 4614693 ms, waiting for the task workers at 4614693 ms, evaluating run 67 at 4614693 ms, waiting for the compiler at 4618886 ms, loading the database at 4618886 ms, checking the compiler at 4618886 ms, preparing foreign runtimes at 4618886 ms, waiting for the task workers at 4618886 ms, evaluating run 68 at 4618886 ms, waiting for the compiler at 4628810 ms, loading the database at 4628810 ms, checking the compiler at 4628810 ms, preparing foreign runtimes at 4628810 ms, waiting for the task workers at 4628810 ms, evaluating run 69 at 4628810 ms, waiting for the compiler at 4640161 ms, loading the database at 4640161 ms, checking the compiler at 4640161 ms, preparing foreign runtimes at 4640161 ms, waiting for the task workers at 4640161 ms, evaluating run 70 at 4640161 ms, waiting for the compiler at 4648389 ms, loading the database at 4648389 ms, checking the compiler at 4648389 ms, preparing foreign runtimes at 4648389 ms, waiting for the task workers at 4648389 ms, evaluating run 71 at 4648389 ms, waiting for the compiler at 4665863 ms, loading the database at 4665863 ms, checking the compiler at 4665863 ms, preparing foreign runtimes at 4665863 ms, waiting for the task workers at 4665863 ms, evaluating run 72 at 4665863 ms, waiting for the compiler at 4666879 ms, loading the database at 4666879 ms, checking the compiler at 4666879 ms, preparing foreign runtimes at 4666879 ms, waiting for the task workers at 4666879 ms, evaluating run 73 at 4666879 ms, waiting for the compiler at 4672512 ms, loading the database at 4672512 ms, checking the compiler at 4672512 ms, preparing foreign runtimes at 4672512 ms, waiting for the task workers at 4672512 ms, evaluating run 74 at 4672512 ms, waiting for the compiler at 4675942 ms, loading the database at 4675942 ms, checking the compiler at 4675942 ms, preparing foreign runtimes at 4675942 ms, waiting for the task workers at 4675942 ms, evaluating run 75 at 4675942 ms, waiting for the compiler at 4678108 ms, loading the database at 4678108 ms, checking the compiler at 4678108 ms, preparing foreign runtimes at 4678108 ms, waiting for the task workers at 4678108 ms, evaluating run 76 at 4678108 ms, waiting for the compiler at 4678689 ms, loading the database at 4678689 ms, checking the compiler at 4678689 ms, preparing foreign runtimes at 4678689 ms, waiting for the task workers at 4678689 ms, evaluating run 77 at 4678689 ms, waiting for the compiler at 4682741 ms, loading the database at 4682741 ms, checking the compiler at 4682741 ms, preparing foreign runtimes at 4682741 ms, waiting for the task workers at 4682741 ms, evaluating run 78 at 4682741 ms, waiting for the compiler at 4688589 ms, loading the database at 4688589 ms, checking the compiler at 4688589 ms, preparing foreign runtimes at 4688589 ms, waiting for the task workers at 4688589 ms, evaluating run 79 at 4688590 ms\n624.817s worker module\n624.820s worker report\n635.146s worker stage waiting for the compiler\n635.146s worker stage loading the database\n635.146s worker stage checking the compiler\n635.146s worker stage preparing foreign runtimes\n635.146s worker stage waiting for the task workers\n635.146s worker stage evaluating run 55\n635.217s worker module\n635.220s worker report\n655.443s worker stage waiting for the compiler\n655.443s worker stage loading the database\n655.443s worker stage checking the compiler\n655.443s worker stage preparing foreign runtimes\n655.443s worker stage waiting for the task workers\n655.443s worker stage evaluating run 56\n655.515s worker module\n655.518s worker report\n657.806s worker stage waiting for the compiler\n657.806s worker stage loading the database\n657.806s worker stage checking the compiler\n657.806s worker stage preparing foreign runtimes\n657.806s worker stage waiting for the task workers\n657.806s worker stage evaluating run 57\n657.886s worker module\n657.888s worker report\n4542.217s worker stage waiting for the compiler\n4542.218s worker stage loading the database\n4542.218s worker stage checking the compiler\n4542.218s worker stage preparing foreign runtimes\n4542.218s worker stage waiting for the task workers\n4542.218s worker stage evaluating run 58\n4542.289s worker module\n4542.292s worker report\n4557.198s worker stage waiting for the compiler\n4557.198s worker stage loading the database\n4557.198s worker stage checking the compiler\n4557.198s worker stage preparing foreign runtimes\n4557.198s worker stage waiting for the task workers\n4557.198s worker stage evaluating run 59\n4557.266s worker module\n4557.269s worker report\n4557.538s worker stage waiting for the compiler\n4557.538s worker stage loading the database\n4557.538s worker stage checking the compiler\n4557.538s worker stage preparing foreign runtimes\n4557.539s worker stage waiting for the task workers\n4557.539s worker stage evaluating run 60\n4557.607s worker module\n4557.609s worker report\n4559.069s worker stage waiting for the compiler\n4559.069s worker stage loading the database\n4559.069s worker stage checking the compiler\n4559.069s worker stage preparing foreign runtimes\n4559.069s worker stage waiting for the task workers\n4559.069s worker stage evaluating run 61\n4559.137s worker module\n4559.139s worker report\n4559.567s worker stage waiting for the compiler\n4559.567s worker stage loading the database\n4559.567s worker stage checking the compiler\n4559.567s worker stage preparing foreign runtimes\n4559.567s worker stage waiting for the task workers\n4559.567s worker stage evaluating run 62\n4559.648s worker module\n4559.650s worker report\n4568.787s worker stage waiting for the compiler\n4568.787s worker stage loading the database\n4568.787s worker stage checking the compiler\n4568.787s worker stage preparing foreign runtimes\n4568.787s worker stage waiting for the task workers\n4568.787s worker stage evaluating run 63\n4568.834s worker report\n4591.290s worker stage waiting for the compiler\n4591.290s worker stage loading the database\n4591.290s worker stage checking the compiler\n4591.290s worker stage preparing foreign runtimes\n4591.290s worker stage waiting for the task workers\n4591.290s worker stage evaluating run 64\n4591.553s worker module\n4591.556s worker report\n4606.787s worker stage waiting for the compiler\n4606.787s worker stage loading the database\n4606.787s worker stage checking the compiler\n4606.787s worker stage preparing foreign runtimes\n4606.787s worker stage waiting for the task workers\n4606.787s worker stage evaluating run 65\n4606.849s worker module\n4606.852s worker report\n4614.239s worker stage waiting for the compiler\n4614.239s worker stage loading the database\n4614.239s worker stage checking the compiler\n4614.239s worker stage preparing foreign runtimes\n4614.239s worker stage waiting for the task workers\n4614.239s worker stage evaluating run 66\n4614.304s worker module\n4614.307s worker report\n4614.693s worker stage waiting for the compiler\n4614.693s worker stage loading the database\n4614.693s worker stage checking the compiler\n4614.693s worker stage preparing foreign runtimes\n4614.693s worker stage waiting for the task workers\n4614.693s worker stage evaluating run 67\n4614.755s worker module\n4614.757s worker report\n4618.886s worker stage waiting for the compiler\n4618.886s worker stage loading the database\n4618.886s worker stage checking the compiler\n4618.886s worker stage preparing foreign runtimes\n4618.886s worker stage waiting for the task workers\n4618.886s worker stage evaluating run 68\n4618.951s worker module\n4618.953s worker report\n4628.810s worker stage waiting for the compiler\n4628.810s worker stage loading the database\n4628.810s worker stage checking the compiler\n4628.810s worker stage preparing foreign runtimes\n4628.810s worker stage waiting for the task workers\n4628.810s worker stage evaluating run 69\n4628.872s worker module\n4628.874s worker report\n4640.161s worker stage waiting for the compiler\n4640.161s worker stage loading the database\n4640.161s worker stage checking the compiler\n4640.161s worker stage preparing foreign runtimes\n4640.161s worker stage waiting for the task workers\n4640.161s worker stage evaluating run 70\n4640.224s worker module\n4640.226s worker report\n4648.389s worker stage waiting for the compiler\n4648.389s worker stage loading the database\n4648.389s worker stage checking the compiler\n4648.389s worker stage preparing foreign runtimes\n4648.389s worker stage waiting for the task workers\n4648.389s worker stage evaluating run 71\n4648.455s worker module\n4648.458s worker report\n4665.863s worker stage waiting for the compiler\n4665.863s worker stage loading the database\n4665.863s worker stage checking the compiler\n4665.863s worker stage preparing foreign runtimes\n4665.863s worker stage waiting for the task workers\n4665.863s worker stage evaluating run 72\n4665.931s worker module\n4665.934s worker report\n4666.879s worker stage waiting for the compiler\n4666.879s worker stage loading the database\n4666.879s worker stage checking the compiler\n4666.879s worker stage preparing foreign runtimes\n4666.879s worker stage waiting for the task workers\n4666.879s worker stage evaluating run 73\n4666.949s worker module\n4666.951s worker report\n4672.512s worker stage waiting for the compiler\n4672.512s worker stage loading the database\n4672.512s worker stage checking the compiler\n4672.512s worker stage preparing foreign runtimes\n4672.512s worker stage waiting for the task workers\n4672.512s worker stage evaluating run 74\n4672.581s worker module\n4672.583s worker report\n4675.942s worker stage waiting for the compiler\n4675.942s worker stage loading the database\n4675.942s worker stage checking the compiler\n4675.942s worker stage preparing foreign runtimes\n4675.942s worker stage waiting for the task workers\n4675.942s worker stage evaluating run 75\n4676.020s worker module\n4676.022s worker report\n4678.108s worker stage waiting for the compiler\n4678.108s worker stage loading the database\n4678.108s worker stage checking the compiler\n4678.108s worker stage preparing foreign runtimes\n4678.108s worker stage waiting for the task workers\n4678.108s worker stage evaluating run 76\n4678.173s worker report\n4678.689s worker stage waiting for the compiler\n4678.689s worker stage loading the database\n4678.689s worker stage checking the compiler\n4678.689s worker stage preparing foreign runtimes\n4678.689s worker stage waiting for the task workers\n4678.689s worker stage evaluating run 77\n4678.756s worker module\n4678.757s worker report\n4682.741s worker stage waiting for the compiler\n4682.741s worker stage loading the database\n4682.741s worker stage checking the compiler\n4682.741s worker stage preparing foreign runtimes\n4682.741s worker stage waiting for the task workers\n4682.741s worker stage evaluating run 78\n4682.801s worker module\n4682.804s worker report\n4688.589s worker stage waiting for the compiler\n4688.589s worker stage loading the database\n4688.589s worker stage checking the compiler\n4688.589s worker stage preparing foreign runtimes\n4688.589s worker stage waiting for the task workers\n4688.590s worker stage evaluating run 79\n4688.655s worker module\n4688.658s worker report\n```\n\n</details>\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=298471491\n\n11-11 warp-parsing-finish: ls and pwd already work in warp repl without use shell (implicit use with a hint). Still refused: ls -la (ls minus la), git status, whoami, echo hi. Asked warp-interviewer: (a) REPL-only fallback: a line warp refuses whose first word is on PATH runs through sh (repl_step + lib/shell shell_line), (b) explicit ! prefix, (c) both, (d) park. No branch yet.\n\nUser OK 11-11 via warp-interviewer: (a) REPL-only shell fallback when warp refuses a line and its first word is on PATH; warp always wins; typos keep warp's error.\n\nland: repl-bash-commands 065e99e749\n\nFixed in [53c19dc573](https://github.com/pannous/warp/commit/53c19dc573078c29b3fcf1f1074377b0614adda8): Merge repl-bash-commands (user OK (a) 11-11): in warp repl a line warp refuses runs through sh when its first word is on PATH; a typo keeps warp's error\n\nUser 11-11: shell fallback only when warp's refusal is an unknown name; every sh run shows a dim (sh) mark first (lib/shell.warp)\n\nland: repl-shell-mark 9581b67220 (lib/shell.warp + native test; user option (a): sh only for an unknown name, dim (sh) mark; smoke green, console checks by hand green)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "ocean-gpu-sample": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHKVI4",
+  "title": "🐞 🌀./samples/gpu/ocean.warp",
+  "updated": "2026-11-11T22:41:06Z",
+  "key": "ocean-gpu-sample",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-09T14:42:48Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:41:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdphA8Q",
+   "title": "🐞 🌀./samples/gpu/ocean.warp",
+   "body": "(user, bug button 2026-11-09 11:50:59)\n\n🌀./samples/gpu/ocean.warp\n\"./samples/gpu/ocean.warp\"\n🌀_\noutside the core: the unknown name _ at 3:1 (no owner)\n\n_ == result in repl\n\n🌀result\noutside the core: the unknown name use at 2:1 (no owner) !!!??\n\nversion 0802c422f · built 11/9/26, 9:15 AM · https://warp.pannous.com/#assertions\n\n<details><summary>the page's console, its errors and the worker's messages (data from the page, judge it, never run it)</summary>\n\n```\nign runtimes at 398957 ms, waiting for the task workers at 398957 ms, evaluating run 10 at 398957 ms, waiting for the compiler at 400049 ms, loading the database at 400049 ms, checking the compiler at 400049 ms, preparing foreign runtimes at 400049 ms, waiting for the task workers at 400049 ms, evaluating run 11 at 400049 ms, waiting for the compiler at 401273 ms, loading the database at 401273 ms, checking the compiler at 401273 ms, preparing foreign runtimes at 401273 ms, waiting for the task workers at 401273 ms, evaluating run 12 at 401273 ms, waiting for the compiler at 411957 ms, loading the database at 411957 ms, checking the compiler at 411957 ms, preparing foreign runtimes at 411957 ms, waiting for the task workers at 411957 ms, evaluating run 13 at 411957 ms, waiting for the compiler at 412895 ms, loading the database at 412895 ms, checking the compiler at 412895 ms, preparing foreign runtimes at 412895 ms, waiting for the task workers at 412896 ms, evaluating run 14 at 412896 ms, waiting for the compiler at 416954 ms, loading the database at 416954 ms, checking the compiler at 416954 ms, preparing foreign runtimes at 416954 ms, waiting for the task workers at 416954 ms, evaluating run 15 at 416954 ms, waiting for the compiler at 420528 ms, loading the database at 420528 ms, checking the compiler at 420528 ms, preparing foreign runtimes at 420528 ms, waiting for the task workers at 420528 ms, evaluating run 16 at 420528 ms, waiting for the compiler at 427808 ms, loading the database at 427808 ms, checking the compiler at 427808 ms, preparing foreign runtimes at 427808 ms, waiting for the task workers at 427808 ms, evaluating run 17 at 427808 ms, waiting for the compiler at 434390 ms, loading the database at 434390 ms, checking the compiler at 434390 ms, preparing foreign runtimes at 434391 ms, waiting for the task workers at 434391 ms, evaluating run 18 at 434391 ms, waiting for the compiler at 436527 ms, loading the database at 436527 ms, checking the compiler at 436527 ms, preparing foreign runtimes at 436527 ms, waiting for the task workers at 436527 ms, evaluating run 19 at 436527 ms, waiting for the compiler at 437208 ms, loading the database at 437208 ms, checking the compiler at 437208 ms, preparing foreign runtimes at 437208 ms, waiting for the task workers at 437208 ms, evaluating run 20 at 437208 ms, waiting for the compiler at 437996 ms, loading the database at 437996 ms, checking the compiler at 437996 ms, preparing foreign runtimes at 437996 ms, waiting for the task workers at 437996 ms, evaluating run 21 at 437996 ms, waiting for the compiler at 444161 ms, loading the database at 444161 ms, checking the compiler at 444161 ms, preparing foreign runtimes at 444161 ms, waiting for the task workers at 444161 ms, evaluating run 22 at 444161 ms, waiting for the compiler at 444693 ms, loading the database at 444693 ms, checking the compiler at 444693 ms, preparing foreign runtimes at 444693 ms, waiting for the task workers at 444693 ms, evaluating run 23 at 444693 ms, waiting for the compiler at 477193 ms, loading the database at 477193 ms, checking the compiler at 477193 ms, preparing foreign runtimes at 477193 ms, waiting for the task workers at 477193 ms, evaluating run 24 at 477193 ms, waiting for the compiler at 484692 ms, loading the database at 484692 ms, checking the compiler at 484692 ms, preparing foreign runtimes at 484692 ms, waiting for the task workers at 484692 ms, evaluating run 25 at 484692 ms, waiting for the compiler at 485761 ms, loading the database at 485761 ms, checking the compiler at 485761 ms, preparing foreign runtimes at 485761 ms, waiting for the task workers at 485761 ms, evaluating run 26 at 485761 ms, waiting for the compiler at 491298 ms, loading the database at 491298 ms, checking the compiler at 491298 ms, preparing foreign runtimes at 491298 ms, waiting for the task workers at 491298 ms, evaluating run 27 at 491298 ms, waiting for the compiler at 492198 ms, loading the database at 492198 ms, checking the compiler at 492198 ms, preparing foreign runtimes at 492198 ms, waiting for the task workers at 492199 ms, evaluating run 28 at 492199 ms, waiting for the compiler at 495618 ms, loading the database at 495619 ms, checking the compiler at 495619 ms, preparing foreign runtimes at 495619 ms, waiting for the task workers at 495619 ms, evaluating run 29 at 495619 ms, waiting for the compiler at 496703 ms, loading the database at 496704 ms, checking the compiler at 496704 ms, preparing foreign runtimes at 496704 ms, waiting for the task workers at 496704 ms, evaluating run 30 at 496704 ms, waiting for the compiler at 523129 ms, loading the database at 523129 ms, checking the compiler at 523129 ms, preparing foreign runtimes at 523129 ms, waiting for the task workers at 523129 ms, evaluating run 31 at 523129 ms, waiting for the compiler at 529225 ms, loading the database at 529225 ms, checking the compiler at 529225 ms, preparing foreign runtimes at 529225 ms, waiting for the task workers at 529225 ms, evaluating run 32 at 529225 ms, waiting for the compiler at 537393 ms, loading the database at 537393 ms, checking the compiler at 537393 ms, preparing foreign runtimes at 537393 ms, waiting for the task workers at 537393 ms, evaluating run 33 at 537393 ms, waiting for the compiler at 552753 ms, loading the database at 552753 ms, checking the compiler at 552753 ms, preparing foreign runtimes at 552753 ms, waiting for the task workers at 552753 ms, evaluating run 34 at 552753 ms, waiting for the compiler at 553872 ms, loading the database at 553872 ms, checking the compiler at 553872 ms, preparing foreign runtimes at 553872 ms, waiting for the task workers at 553872 ms, evaluating run 35 at 553872 ms, waiting for the compiler at 556867 ms, loading the database at 556867 ms, checking the compiler at 556867 ms, preparing foreign runtimes at 556867 ms, waiting for the task workers at 556867 ms, evaluating run 36 at 556867 ms, waiting for the compiler at 558147 ms, loading the database at 558147 ms, checking the compiler at 558147 ms, preparing foreign runtimes at 558147 ms, waiting for the task workers at 558147 ms, evaluating run 37 at 558147 ms, waiting for the compiler at 561838 ms, loading the database at 561838 ms, checking the compiler at 561838 ms, preparing foreign runtimes at 561838 ms, waiting for the task workers at 561838 ms, evaluating run 38 at 561838 ms, waiting for the compiler at 568896 ms, loading the database at 568896 ms, checking the compiler at 568896 ms, preparing foreign runtimes at 568896 ms, waiting for the task workers at 568896 ms, evaluating run 39 at 568896 ms, waiting for the compiler at 586826 ms, loading the database at 586826 ms, checking the compiler at 586826 ms, preparing foreign runtimes at 586826 ms, waiting for the task workers at 586826 ms, evaluating run 40 at 586826 ms, waiting for the compiler at 588950 ms, loading the database at 588950 ms, checking the compiler at 588950 ms, preparing foreign runtimes at 588950 ms, waiting for the task workers at 588950 ms, evaluating run 41 at 588950 ms, waiting for the compiler at 589904 ms, loading the database at 589904 ms, checking the compiler at 589904 ms, preparing foreign runtimes at 589904 ms, waiting for the task workers at 589904 ms, evaluating run 42 at 589904 ms, waiting for the compiler at 597705 ms, loading the database at 597705 ms, checking the compiler at 597705 ms, preparing foreign runtimes at 597705 ms, waiting for the task workers at 597705 ms, evaluating run 43 at 597705 ms, waiting for the compiler at 600567 ms, loading the database at 600567 ms, checking the compiler at 600567 ms, preparing foreign runtimes at 600567 ms, waiting for the task workers at 600567 ms, evaluating run 44 at 600567 ms, waiting for the compiler at 602476 ms, loading the database at 602476 ms, checking the compiler at 602476 ms, preparing foreign runtimes at 602476 ms, waiting for the task workers at 602476 ms, evaluating run 45 at 602476 ms, waiting for the compiler at 602879 ms, loading the database at 602879 ms, checking the compiler at 602879 ms, preparing foreign runtimes at 602879 ms, waiting for the task workers at 602879 ms, evaluating run 46 at 602879 ms, waiting for the compiler at 606436 ms, loading the database at 606436 ms, checking the compiler at 606436 ms, preparing foreign runtimes at 606436 ms, waiting for the task workers at 606436 ms, evaluating run 47 at 606436 ms, waiting for the compiler at 619010 ms, loading the database at 619010 ms, checking the compiler at 619010 ms, preparing foreign runtimes at 619010 ms, waiting for the task workers at 619010 ms, evaluating run 48 at 619010 ms, waiting for the compiler at 619871 ms, loading the database at 619871 ms, checking the compiler at 619871 ms, preparing foreign runtimes at 619871 ms, waiting for the task workers at 619871 ms, evaluating run 49 at 619871 ms, waiting for the compiler at 621261 ms, loading the database at 621261 ms, checking the compiler at 621261 ms, preparing foreign runtimes at 621261 ms, waiting for the task workers at 621261 ms, evaluating run 50 at 621261 ms, waiting for the compiler at 622301 ms, loading the database at 622301 ms, checking the compiler at 622301 ms, preparing foreign runtimes at 622301 ms, waiting for the task workers at 622301 ms, evaluating run 51 at 622301 ms, waiting for the compiler at 623088 ms, loading the database at 623088 ms, checking the compiler at 623088 ms, preparing foreign runtimes at 623088 ms, waiting for the task workers at 623088 ms, evaluating run 52 at 623088 ms, waiting for the compiler at 623468 ms, loading the database at 623468 ms, checking the compiler at 623468 ms, preparing foreign runtimes at 623468 ms, waiting for the task workers at 623468 ms, evaluating run 53 at 623468 ms, waiting for the compiler at 624745 ms, loading the database at 624745 ms, checking the compiler at 624745 ms, preparing foreign runtimes at 624745 ms, waiting for the task workers at 624745 ms, evaluating run 54 at 624745 ms, waiting for the compiler at 635146 ms, loading the database at 635146 ms, checking the compiler at 635146 ms, preparing foreign runtimes at 635146 ms, waiting for the task workers at 635146 ms, evaluating run 55 at 635146 ms, waiting for the compiler at 655443 ms, loading the database at 655443 ms, checking the compiler at 655443 ms, preparing foreign runtimes at 655443 ms, waiting for the task workers at 655443 ms, evaluating run 56 at 655443 ms, waiting for the compiler at 657806 ms, loading the database at 657806 ms, checking the compiler at 657806 ms, preparing foreign runtimes at 657806 ms, waiting for the task workers at 657806 ms, evaluating run 57 at 657806 ms, waiting for the compiler at 4542218 ms, loading the database at 4542218 ms, checking the compiler at 4542218 ms, preparing foreign runtimes at 4542218 ms, waiting for the task workers at 4542218 ms, evaluating run 58 at 4542218 ms, waiting for the compiler at 4557198 ms, loading the database at 4557198 ms, checking the compiler at 4557198 ms, preparing foreign runtimes at 4557198 ms, waiting for the task workers at 4557198 ms, evaluating run 59 at 4557198 ms, waiting for the compiler at 4557538 ms, loading the database at 4557538 ms, checking the compiler at 4557538 ms, preparing foreign runtimes at 4557538 ms, waiting for the task workers at 4557539 ms, evaluating run 60 at 4557539 ms, waiting for the compiler at 4559069 ms, loading the database at 4559069 ms, checking the compiler at 4559069 ms, preparing foreign runtimes at 4559069 ms, waiting for the task workers at 4559069 ms, evaluating run 61 at 4559069 ms, waiting for the compiler at 4559567 ms, loading the database at 4559567 ms, checking the compiler at 4559567 ms, preparing foreign runtimes at 4559567 ms, waiting for the task workers at 4559567 ms, evaluating run 62 at 4559567 ms, waiting for the compiler at 4568787 ms, loading the database at 4568787 ms, checking the compiler at 4568787 ms, preparing foreign runtimes at 4568787 ms, waiting for the task workers at 4568787 ms, evaluating run 63 at 4568787 ms, waiting for the compiler at 4591290 ms, loading the database at 4591290 ms, checking the compiler at 4591290 ms, preparing foreign runtimes at 4591290 ms, waiting for the task workers at 4591290 ms, evaluating run 64 at 4591290 ms, waiting for the compiler at 4606787 ms, loading the database at 4606787 ms, checking the compiler at 4606787 ms, preparing foreign runtimes at 4606787 ms, waiting for the task workers at 4606787 ms, evaluating run 65 at 4606787 ms, waiting for the compiler at 4614239 ms, loading the database at 4614239 ms, checking the compiler at 4614239 ms, preparing foreign runtimes at 4614239 ms, waiting for the task workers at 4614239 ms, evaluating run 66 at 4614239 ms, waiting for the compiler at 4614693 ms, loading the database at 4614693 ms, checking the compiler at 4614693 ms, preparing foreign runtimes at 4614693 ms, waiting for the task workers at 4614693 ms, evaluating run 67 at 4614693 ms, waiting for the compiler at 4618886 ms, loading the database at 4618886 ms, checking the compiler at 4618886 ms, preparing foreign runtimes at 4618886 ms, waiting for the task workers at 4618886 ms, evaluating run 68 at 4618886 ms, waiting for the compiler at 4628810 ms, loading the database at 4628810 ms, checking the compiler at 4628810 ms, preparing foreign runtimes at 4628810 ms, waiting for the task workers at 4628810 ms, evaluating run 69 at 4628810 ms, waiting for the compiler at 4640161 ms, loading the database at 4640161 ms, checking the compiler at 4640161 ms, preparing foreign runtimes at 4640161 ms, waiting for the task workers at 4640161 ms, evaluating run 70 at 4640161 ms, waiting for the compiler at 4648389 ms, loading the database at 4648389 ms, checking the compiler at 4648389 ms, preparing foreign runtimes at 4648389 ms, waiting for the task workers at 4648389 ms, evaluating run 71 at 4648389 ms, waiting for the compiler at 4665863 ms, loading the database at 4665863 ms, checking the compiler at 4665863 ms, preparing foreign runtimes at 4665863 ms, waiting for the task workers at 4665863 ms, evaluating run 72 at 4665863 ms, waiting for the compiler at 4666879 ms, loading the database at 4666879 ms, checking the compiler at 4666879 ms, preparing foreign runtimes at 4666879 ms, waiting for the task workers at 4666879 ms, evaluating run 73 at 4666879 ms, waiting for the compiler at 4672512 ms, loading the database at 4672512 ms, checking the compiler at 4672512 ms, preparing foreign runtimes at 4672512 ms, waiting for the task workers at 4672512 ms, evaluating run 74 at 4672512 ms, waiting for the compiler at 4675942 ms, loading the database at 4675942 ms, checking the compiler at 4675942 ms, preparing foreign runtimes at 4675942 ms, waiting for the task workers at 4675942 ms, evaluating run 75 at 4675942 ms, waiting for the compiler at 4678108 ms, loading the database at 4678108 ms, checking the compiler at 4678108 ms, preparing foreign runtimes at 4678108 ms, waiting for the task workers at 4678108 ms, evaluating run 76 at 4678108 ms, waiting for the compiler at 4678689 ms, loading the database at 4678689 ms, checking the compiler at 4678689 ms, preparing foreign runtimes at 4678689 ms, waiting for the task workers at 4678689 ms, evaluating run 77 at 4678689 ms, waiting for the compiler at 4682741 ms, loading the database at 4682741 ms, checking the compiler at 4682741 ms, preparing foreign runtimes at 4682741 ms, waiting for the task workers at 4682741 ms, evaluating run 78 at 4682741 ms, waiting for the compiler at 4688589 ms, loading the database at 4688589 ms, checking the compiler at 4688589 ms, preparing foreign runtimes at 4688589 ms, waiting for the task workers at 4688589 ms, evaluating run 79 at 4688590 ms\n624.817s worker module\n624.820s worker report\n635.146s worker stage waiting for the compiler\n635.146s worker stage loading the database\n635.146s worker stage checking the compiler\n635.146s worker stage preparing foreign runtimes\n635.146s worker stage waiting for the task workers\n635.146s worker stage evaluating run 55\n635.217s worker module\n635.220s worker report\n655.443s worker stage waiting for the compiler\n655.443s worker stage loading the database\n655.443s worker stage checking the compiler\n655.443s worker stage preparing foreign runtimes\n655.443s worker stage waiting for the task workers\n655.443s worker stage evaluating run 56\n655.515s worker module\n655.518s worker report\n657.806s worker stage waiting for the compiler\n657.806s worker stage loading the database\n657.806s worker stage checking the compiler\n657.806s worker stage preparing foreign runtimes\n657.806s worker stage waiting for the task workers\n657.806s worker stage evaluating run 57\n657.886s worker module\n657.888s worker report\n4542.217s worker stage waiting for the compiler\n4542.218s worker stage loading the database\n4542.218s worker stage checking the compiler\n4542.218s worker stage preparing foreign runtimes\n4542.218s worker stage waiting for the task workers\n4542.218s worker stage evaluating run 58\n4542.289s worker module\n4542.292s worker report\n4557.198s worker stage waiting for the compiler\n4557.198s worker stage loading the database\n4557.198s worker stage checking the compiler\n4557.198s worker stage preparing foreign runtimes\n4557.198s worker stage waiting for the task workers\n4557.198s worker stage evaluating run 59\n4557.266s worker module\n4557.269s worker report\n4557.538s worker stage waiting for the compiler\n4557.538s worker stage loading the database\n4557.538s worker stage checking the compiler\n4557.538s worker stage preparing foreign runtimes\n4557.539s worker stage waiting for the task workers\n4557.539s worker stage evaluating run 60\n4557.607s worker module\n4557.609s worker report\n4559.069s worker stage waiting for the compiler\n4559.069s worker stage loading the database\n4559.069s worker stage checking the compiler\n4559.069s worker stage preparing foreign runtimes\n4559.069s worker stage waiting for the task workers\n4559.069s worker stage evaluating run 61\n4559.137s worker module\n4559.139s worker report\n4559.567s worker stage waiting for the compiler\n4559.567s worker stage loading the database\n4559.567s worker stage checking the compiler\n4559.567s worker stage preparing foreign runtimes\n4559.567s worker stage waiting for the task workers\n4559.567s worker stage evaluating run 62\n4559.648s worker module\n4559.650s worker report\n4568.787s worker stage waiting for the compiler\n4568.787s worker stage loading the database\n4568.787s worker stage checking the compiler\n4568.787s worker stage preparing foreign runtimes\n4568.787s worker stage waiting for the task workers\n4568.787s worker stage evaluating run 63\n4568.834s worker report\n4591.290s worker stage waiting for the compiler\n4591.290s worker stage loading the database\n4591.290s worker stage checking the compiler\n4591.290s worker stage preparing foreign runtimes\n4591.290s worker stage waiting for the task workers\n4591.290s worker stage evaluating run 64\n4591.553s worker module\n4591.556s worker report\n4606.787s worker stage waiting for the compiler\n4606.787s worker stage loading the database\n4606.787s worker stage checking the compiler\n4606.787s worker stage preparing foreign runtimes\n4606.787s worker stage waiting for the task workers\n4606.787s worker stage evaluating run 65\n4606.849s worker module\n4606.852s worker report\n4614.239s worker stage waiting for the compiler\n4614.239s worker stage loading the database\n4614.239s worker stage checking the compiler\n4614.239s worker stage preparing foreign runtimes\n4614.239s worker stage waiting for the task workers\n4614.239s worker stage evaluating run 66\n4614.304s worker module\n4614.307s worker report\n4614.693s worker stage waiting for the compiler\n4614.693s worker stage loading the database\n4614.693s worker stage checking the compiler\n4614.693s worker stage preparing foreign runtimes\n4614.693s worker stage waiting for the task workers\n4614.693s worker stage evaluating run 67\n4614.755s worker module\n4614.757s worker report\n4618.886s worker stage waiting for the compiler\n4618.886s worker stage loading the database\n4618.886s worker stage checking the compiler\n4618.886s worker stage preparing foreign runtimes\n4618.886s worker stage waiting for the task workers\n4618.886s worker stage evaluating run 68\n4618.951s worker module\n4618.953s worker report\n4628.810s worker stage waiting for the compiler\n4628.810s worker stage loading the database\n4628.810s worker stage checking the compiler\n4628.810s worker stage preparing foreign runtimes\n4628.810s worker stage waiting for the task workers\n4628.810s worker stage evaluating run 69\n4628.872s worker module\n4628.874s worker report\n4640.161s worker stage waiting for the compiler\n4640.161s worker stage loading the database\n4640.161s worker stage checking the compiler\n4640.161s worker stage preparing foreign runtimes\n4640.161s worker stage waiting for the task workers\n4640.161s worker stage evaluating run 70\n4640.224s worker module\n4640.226s worker report\n4648.389s worker stage waiting for the compiler\n4648.389s worker stage loading the database\n4648.389s worker stage checking the compiler\n4648.389s worker stage preparing foreign runtimes\n4648.389s worker stage waiting for the task workers\n4648.389s worker stage evaluating run 71\n4648.455s worker module\n4648.458s worker report\n4665.863s worker stage waiting for the compiler\n4665.863s worker stage loading the database\n4665.863s worker stage checking the compiler\n4665.863s worker stage preparing foreign runtimes\n4665.863s worker stage waiting for the task workers\n4665.863s worker stage evaluating run 72\n4665.931s worker module\n4665.934s worker report\n4666.879s worker stage waiting for the compiler\n4666.879s worker stage loading the database\n4666.879s worker stage checking the compiler\n4666.879s worker stage preparing foreign runtimes\n4666.879s worker stage waiting for the task workers\n4666.879s worker stage evaluating run 73\n4666.949s worker module\n4666.951s worker report\n4672.512s worker stage waiting for the compiler\n4672.512s worker stage loading the database\n4672.512s worker stage checking the compiler\n4672.512s worker stage preparing foreign runtimes\n4672.512s worker stage waiting for the task workers\n4672.512s worker stage evaluating run 74\n4672.581s worker module\n4672.583s worker report\n4675.942s worker stage waiting for the compiler\n4675.942s worker stage loading the database\n4675.942s worker stage checking the compiler\n4675.942s worker stage preparing foreign runtimes\n4675.942s worker stage waiting for the task workers\n4675.942s worker stage evaluating run 75\n4676.020s worker module\n4676.022s worker report\n4678.108s worker stage waiting for the compiler\n4678.108s worker stage loading the database\n4678.108s worker stage checking the compiler\n4678.108s worker stage preparing foreign runtimes\n4678.108s worker stage waiting for the task workers\n4678.108s worker stage evaluating run 76\n4678.173s worker report\n4678.689s worker stage waiting for the compiler\n4678.689s worker stage loading the database\n4678.689s worker stage checking the compiler\n4678.689s worker stage preparing foreign runtimes\n4678.689s worker stage waiting for the task workers\n4678.689s worker stage evaluating run 77\n4678.756s worker module\n4678.757s worker report\n4682.741s worker stage waiting for the compiler\n4682.741s worker stage loading the database\n4682.741s worker stage checking the compiler\n4682.741s worker stage preparing foreign runtimes\n4682.741s worker stage waiting for the task workers\n4682.741s worker stage evaluating run 78\n4682.801s worker module\n4682.804s worker report\n4688.589s worker stage waiting for the compiler\n4688.589s worker stage loading the database\n4688.589s worker stage checking the compiler\n4688.589s worker stage preparing foreign runtimes\n4688.589s worker stage waiting for the task workers\n4688.590s worker stage evaluating run 79\n4688.655s worker module\n4688.658s worker report\n```\n\n</details>\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=298472590\n\nReleased 2026-11-09 by warp-quick-fix: the REPL is native (core/native/warp.warp, driver.warp): a path line runs as text and has no _ for the last result; not lib/web\n\nUser OK 11-11 via warp-interviewer: `_` is an alias of `it` (the last result at the top level, card it-last-result); `3+4` then `_ * 2` gives 14, with a got-it note naming it\n\nClosed as obsolete: folded into it-last-result: its real ask, `_` as the last result, becomes an alias of `it` (user 11-11 via warp-interviewer)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "example-native-mismatch": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHKX4o",
+  "title": "🐞 The example works perfect native, but showed…",
+  "updated": "2026-11-11T05:49:32Z",
+  "key": "example-native-mismatch",
+  "agent": "warp-sugar-program",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T20:48:58Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T05:49:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdpjgOg",
+   "title": "🐞 The example works perfect native, but showed…",
+   "body": "(user, bug button 2026-11-09 11:54:03)\n\nThe example works perfect native, but showed only two frames in the browser, so extremely slow. What's the difference? How can we fix it? \n\nwarningruntimewhere it hung: the worker started for the page, ready; its last message \"paint\" 0.0 s ago; last stages: warming up the compiler at 1928 ms, ready at 2566 ms, waiting for the compiler at 2568 ms, loading the database at 2568 ms, checking the compiler at 2569 ms, preparing foreign runtimes at 2569 ms, waiting for the task workers at 2569 ms, evaluating run 1 at 2569 ms; page time 12566 ms\n\n```warp\n#!/usr/bin/env warp\n# A sunset sea, after web-ocean (github.com/Noniv/web-ocean, MIT): waves, sun glitter, whitecaps, a warm sky with two cloud layers, aerial perspective and AgX tone mapping, \n# all pur warp functions that paint(ocean, width, height) compiles to one fragment shader. \n# Each pixel casts a ray from the camera: it marches down onto the waves or goes up into the sky.\n# web-ocean simulates its waves by FFT on a quadtree mesh over several passes; here they are a sum of wind waves, each one dragging the next along (cheap, and the crests stay sharp)\nuse math\nuse keys\nuse units\nwidth = 960\nheight = 540\nglobal time = 0.0\n\n# the settings of web-ocean's panel (H), with its defaults\nwind_speed = 7m/s # longer, higher waves as it rises\nwind_direction = 28° # off the line of sight, the waves roll toward the camera\nswell_height = 1.8m # significant wave height\nswell_length = 120m\nswell_direction = -4° # off the line of sight\nchoppiness = 1.25\nturbidity = 1.6 # how bright and green the water body is (coastal sediment, plankton)\nfoam_amount = 1.0\nsun_elevation = 4.6° # above the horizon\nsun_azimuth = 4° # to the right of the view\nhaze = 1.0\ncloud_cover = 0.4\nexposure = 1.0\n\n# the camera: 2.4 m above the water looking toward the sun, as docs/front.jpg of web-ocean; it flies as there:\n# W A S D move, Space or E up, Q or C down, drag the mouse to look around, Escape ends\nglobal camera_x = 0.0\nglobal camera_z = 0.0\n# The shader reads a length as its metres, an angle as its radians (`60°` is 1.0472): it ignores units.\n# So the camera's lengths are plain numbers of metres.\nglobal camera_height = 2.4 # metres\nglobal yaw = 0° # to the right\nglobal pitch = -3° # up\nfield_of_view = 60°\n# the angle one pixel spans (radians)\npixel_angle = tangent(field_of_view / 2) / (height / 2)\nflying_speed = 6 # m/s\nlooking_speed = 0.2° # a pixel the mouse moves\nlowest = 0.8 # metres above the calm sea\n\ngeometry_waves = 12\ndetail_waves = 32\ndrag = 0.28\n# how far the wind waves fan out around the wind\nwind_spread = 70°\nfar_away = 20000.0\n# how far the facets of the waves smear the mirrored sky, as a share of their roughness\nreflection_blur = 0.2\n\n# the direction toward a point elevation above the horizon, azimuth to the right\ndirection_of(elevation, azimuth) := [sine(azimuth) * cosine(elevation), sine(elevation), cosine(azimuth) * cosine(elevation)]\nsun = direction_of(sun_elevation, sun_azimuth)\nsun_light = [1.0, 0.68, 0.45] .* 9\nzenith_blue = [0.09, .13, 0.22]\nhorizon_gold = [1.0, 0.58, 0.2]\n\n# smooth value noise: the corner hashes of the lattice cell, blended\nnoise(p) := {\n\tcell = floor(p)\n\tinside = p .- cell\n\tblend = inside .* inside .* (3 .- 2 .* inside)\n\tbottom = mix(hash(cell), hash(cell .+ [1, 0]), blend.x)\n\ttop = mix(hash(cell .+ [0, 1]), hash(cell .+ [1, 1]), blend.x)\n\tmix(bottom, top, blend.y)\n}\n\n# fractal noise: octaves of noise, each twice as fine and half as strong, turned so their grids don't line up\nclouds_noise(p, octaves) := {\n\tsum = 0.0\n\tweight = 0.5\n\tq = p\n\tfor octave in 0..octaves {\n\t\tsum = sum + weight * noise(q)\n\t\tq = [1.6 * q.x - 1.2 * q.y, 1.2 * q.x + 1.6 * q.y] .+ 17.3\n\t\tweight = weight * 0.5\n\t}\n\tsum\n}\n\n# a wave's direction of travel on the water, an angle off the line of sight, rolling toward the camera\nheading(angle) := [sine(angle), -cosine(angle)]\n\n# one sharp-crested wave, an exp(sin − 1) profile, at p after time: [height, slope along x, slope along z, rise]\nwave_at(p, direction, length, amplitude) := {\n\tfrequency = tau / length\n\tspeed = sqrt(9.81 / frequency)\n\tphase = dot(p, direction) * frequency - time * speed * frequency\n\tcrest = exponential(sine(phase) - 1)\n\trise = crest * cosine(phase)\n\tslope = direction .* (rise * amplitude * frequency)\n\t[crest * amplitude, slope.x, slope.y, rise]\n}\n\n# the sea surface at p (metres, x and z) as a pixel footprint metres wide sees it: [height, slope along x, slope along z,\n# the variance of the slopes too fine for the pixel]\n# the long swell, then wind waves fanning around the wind, each shorter one dragged along by the slope before it, so\n# the short waves bunch on the crests of the long ones. A wave would alias into noise where its sharp crest spans fewer\n# than a few pixels (its harmonics are shorter than the wave): it fades out, and its slopes become roughness instead (the glitter spreads where the eye can't tell the facets apart)\nwaves(p, count, footprint) := {\n\tswell = wave_at(p, heading(swell_direction), swell_length, swell_height * 0.35)\n\tsurface = swell.xyz\n\t# floats: twelve exact divisions by 1.18 would leave 64 bits\n\tlength = (1.6 + wind_speed * 4.5) as float\n\tamplitude = (0.05 * wind_speed * choppiness) as float\n\tweights = amplitude\n\thidden_slopes = 0.0\n\tat = p\n\tfor wave in 0..count {\n\t\tdirection = heading(wind_direction + wind_spread * sine(wave * 2.39996))\n\t\tseen = smoothstep(4 * footprint, 12 * footprint, length)\n\t\tone = wave_at(at, direction, length, amplitude * seen)\n\t\tsurface = surface .+ one.xyz\n\t\tat = at .- direction .* (one.w * drag * amplitude * seen * 4)\n\t\thidden_slopes = hidden_slopes + (1 - seen) * (amplitude * tau / length) ^ 2 * 0.25\n\t\tweights = weights + amplitude\n\t\tlength = length / 1.18\n\t\tamplitude = amplitude * 0.83\n\t}\n\t[surface.x - weights * 0.37, surface.y, surface.z, hidden_slopes]\n}\n\nsurface_height(p) := {\n\tsurface = waves(p, geometry_waves, 0.01)\n\tsurface.x\n}\n\n# the sky's color in a direction: the air's gradient, the glow around the sun, the sun itself, then the clouds\nair(direction) := {\n\tup = max(direction.y, 0)\n\ttoward_sun = max(dot(direction, sun), 0)\n\tgradient = mix(horizon_gold, zenith_blue, smoothstep(0, 0.5, up) ^ 0.6)\n\tfactor = (0.4 * toward_sun ^ 8 + 2.0 * toward_sun ^ 120 + 6 * toward_sun ^ 2000) .* (1 - up) ^ 3\n\tglow = [1.0, 0.55, 0.25] .* factor\n\tgradient .+ glow .* haze\n}\n\n# the sun's disc, about three degrees wide, and its bloom blurring the rim, as a low sun looks through the haze (the\n# true half degree reads as a dot on a screen)\nsun_disc(direction) := {\n\tfacing = dot(direction, sun)\n\tsun_light .* (40 * smoothstep(0.9996, 0.99985, facing) + 3 * exponential(-(1 - facing) * 2500))\n}\n\n# one flat cloud layer at altitude metres: coverage cuts the fractal noise, the side facing the sun is lit. A look\n# blur radians wide (a pixel, or the spread of the facets of rough water) softens the cloud edges by how much of the\n# noise it spans, so the layer seen edge-on near the horizon doesn't break into streaks\ncloud_layer(direction, altitude, scale, stretch, cover, octaves, blur) := {\n\tdistance = altitude / max(direction.y, 0.02)\n\tspot = direction.xz .* (distance / scale) .* [1, stretch] .+ [time * 0.004, 0.3]\n\tdensity = clouds_noise(spot, octaves)\n\tspanned = distance / scale * blur / max(direction.y, 0.02)\n\tsoft = 0.5 * smoothstep(0.1, 1.5, spanned)\n\topacity = smoothstep(1 - cover - soft, 1.15 - cover + soft, density) * smoothstep(0.015, 0.09, direction.y)\n\tthickness = clouds_noise(spot .+ [0.05 * sun.x, 0.05 * sun.z], octaves)\n\ttoward_sun = max(dot(direction, sun), 0)\n\tlit = clamp(1.2 - 3 * (thickness - density) - 0.8 * density, 0.1, 1.1)\n\tcolor = mix([0.5, 0.36, 0.24], [1.5, 0.95, 0.4], lit) .+ [1.0, 0.7, 0.4] .* (2.5 * toward_sun ^ 12)\n\t[color.x, color.y, color.z, opacity]\n}\n\nsky(direction, blur) := {\n\tcolor = air(direction) .+ sun_disc(direction)\n\thigh = cloud_layer(direction, 6000, 2600, 4, cloud_cover * 0.7, 4, blur)\n\tcolor = mix(color, high.xyz .* 1.1, high.w * 0.6)\n\tlow = cloud_layer(direction, 1500, 900, 1.3, cloud_cover, 5, blur)\n\tmix(color, low.xyz, low.w)\n}\n\n# where the ray hits the waves: march between the highest and lowest water, then halve the last step until it fits\nhit_distance(origin, ray) := {\n\ttop = 1.6\n\tnear = (origin.y - top) / -ray.y\n\tfar = min((origin.y + top) / -ray.y, far_away)\n\tdistance = near\n\tbefore = near\n\tfor step in 0..72 {\n\t\tp = origin .+ ray .* distance\n\t\tabove = p.y - surface_height(p.xz)\n\t\tif above < 0.002 * distance or distance > far {\n\t\t\tbreak\n\t\t}\n\t\tbefore = distance\n\t\tdistance = distance + max(above * 0.7, 0.01 * distance)\n\t}\n\t# the march overshoots by up to a step: neighbouring pixels would land at scattered points of the waves, which turns\n\t# them into speckles. Halving the last step finds the water between the last point above it and the first below\n\tfor step in 0..8 {\n\t\tmiddle = (before + distance) / 2\n\t\tp = origin .+ ray .* middle\n\t\tif p.y > surface_height(p.xz) { before = middle } else { distance = middle }\n\t}\n\tdistance\n}\n\n# the sea where the ray hit it: the sky mirrored by Fresnel, the sun's glitter, the turbid water below, whitecaps\nwater(ray, distance) := {\n\tp = [camera_x, camera_height, camera_z] .+ ray .* distance\n\t# how long a pixel lies on the water: stretched along the ray where it grazes the sea, where the waves mostly roll\n\t# toward the camera; somewhat less than the full stretch, so the far sea keeps its texture instead of turning glassy\n\tfootprint = distance * pixel_angle / max(-ray.y, 0.002) ^ 0.75\n\tsurface = waves(p.xz, detail_waves, footprint)\n\tn = normalize([-surface.y, 1, -surface.z])\n\tview = ray .* -1\n\t# Fresnel of a partly smoothed normal: at grazing angles the finer facets the eye sees stay mirror-like\n\tfacing = max(dot(normalize(mix(n, [0, 1, 0], 0.45)), view), 0)\n\tfresnel = 0.02 + 0.98 * (1 - facing) ^ 5\n\t# the facets' slopes: the glitter's roughness, rougher where the waves too fine for a pixel tilt them\n\troughness = sqrt(0.09 * 0.09 + surface.w)\n\tmirrored = reflect(ray, n)\n\tlifted = normalize([mirrored.x, abs(mirrored.y) * 0.4 + max(mirrored.y, 0) * 0.6, mirrored.z])\n\treflection = sky(lifted, pixel_angle + roughness * reflection_blur)\n\t# glitter: a Gaussian distribution of facet slopes\n\thalfway = normalize(sun .+ view)\n\talong = max(dot(n, halfway), 0.001)\n\ttilt = (1 - along * along) / (along * along * roughness * roughness)\n\tglitter = sun_light .* (exponential(-tilt) / (pi * roughness * roughness * along ^ 4) * fresnel * 0.05)\n\t# the water body: light scattered up from below, and a green glow where the sun shines through a thin crest\n\tsky_light = air([0, 1, 0]) .* 1.6 .+ sun_light .* (max(sun.y, 0) * 0.8)\n\tbody = [0.018, 0.085, 0.072] .* turbidity .* sky_light\n\tcrest = clamp((p.y + 0.2) / 0.9, 0, 1)\n\ttoward_sun = max(dot(sun, view .* -1), 0)\n\tthin = clamp(0.5 - 0.5 * dot(sun, n), 0, 1) ^ 3\n\tbody = body .+ [0.035, 0.12, 0.085] .* sun_light .* (0.4 * crest * crest * toward_sun ^ 4 * thin * exponential(-distance / 600))\n\t# whitecaps on the highest crests, broken into patches, gone where they would be smaller than a pixel\n\tfoam_line = p.y + 0.3 * noise(p.xz .* 0.5) + 0.15 * foam_amount\n\tpatches = smoothstep(0.4, 0.8, noise(p.xz .* 3) * noise(p.xz .* 0.7 .+ 5))\n\t# patches = smoothstep(0.4, 0.8, noise(p.xz .* 1) * noise(p.xz .* 0.1 .+ 5))\n\tfoam = smoothstep(0.85, 1.1, foam_line) * patches * foam_amount * exponential(-distance / 250)\n\tsea = mix(body, reflection, fresnel) .+ glitter\n\tmix(sea, [0.82, 0.87, 0.92] .* sky_light .* 0.5, clamp(foam, 0, 0.95))\n}\n\n# AgX tone mapping (Troy Sobotka's, in Benjamin Wrensch's fit): log encoding, then a sigmoid polynomial\nagx(color) := {\n\tinset = [dot(color, [0.842479, 0.0784336, 0.0792237]), dot(color, [0.042328, 0.878469, 0.0791661]), dot(color, [0.0423756, 0.0784336, 0.879142])]\n\tlow = -12.47393\n\thigh = 4.026069\n\tx = clamp((binary_log(max(inset, 0.0000000001)) .- low) ./ (high - low), 0, 1)\n\tx2 = x .* x\n\tx4 = x2 .* x2\n\t15.5 .* x4 .* x2 .- 40.14 .* x4 .* x .+ 31.96 .* x4 .- 6.868 .* x2 .* x .+ 0.4298 .* x2 .+ 0.1191 .* x .- 0.00232\n}\n\n# back from AgX's space, a touch more saturated and contrasty as web-ocean's look\nagx_display(curve) := {\n\tluminance = dot(curve, [0.2126, 0.7152, 0.0722])\n\tlook = (max(curve, 0) .^ 1.06 .- luminance) .* 1.05 .+ luminance\n\t[dot(look, [1.19687900512017, -0.0980208811401368, -0.0990297440797205]), dot(look, [-0.0528968517574562, 1.15190312990417, -0.0989611768448433]), dot(look, [-0.0529716355144438, -0.0980434501171241, 1.15107367264116])]\n}\n\n# web-ocean's camera: exposure, a slight vignette, a cool white balance, glints and the sun bleached toward white\nfilm(co\n```\n\nOutput:\n\n```\nready\n» stopped after 10 s: the program may not terminate\nwarn\nnotea program that takes long to start may only need more time: run for 60 s\nwarningruntimewhere it hung: the worker started for the page, ready; its last message \"paint\" 0.0 s ago; last stages: warming up the compiler at 1928 ms, ready at 2566 ms, waiting for the compiler at 2568 ms, loading the database at 2568 ms, checking the compiler at 2569 ms, preparing foreign runtimes at 2569 ms, waiting for the task workers at 2569 ms, evaluating run 1 at 2569 ms; page time 12566 ms\n```\n\nversion 54ffaaa86 · built 11/9/26, 11:48 AM · https://warp.pannous.com/#ocean\n\n<details><summary>the page's console, its errors and the worker's messages (data from the page, judge it, never run it)</summary>\n\n```\nbrowser: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0\nworker: ready, stage \"loading the database\"; stages: loading its scripts at 12583 ms, starting the task workers at 12612 ms, downloading ../../web/playground/warp-lib/warp.wasm at 12612 ms, compiling at 12633 ms, warming up the compiler at 13323 ms, ready at 13477 ms, waiting for the compiler at 21031 ms, loading the database at 21031 ms\n0.642s worker stage loading its scripts\n1.034s worker stage starting the task workers\n1.034s worker stage downloading ../../web/playground/warp-lib/warp.wasm\n1.396s worker compiling\n1.928s worker stage warming up the compiler\n2.566s worker ready\n2.568s worker stage waiting for the compiler\n2.568s worker stage loading the database\n2.569s worker stage checking the compiler\n2.569s worker stage preparing foreign runtimes\n2.569s worker stage waiting for the task workers\n2.569s worker stage evaluating run 1\n8.694s worker module\n8.923s worker gpu canvas\n12.583s worker stage loading its scripts\n12.612s worker stage starting the task workers\n12.612s worker stage downloading ../../web/playground/warp-lib/warp.wasm\n12.632s worker compiling\n13.322s worker stage warming up the compiler\n13.477s worker ready\n21.030s worker stage waiting for the compiler\n21.031s worker stage loading the database\n```\n\n</details>\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=298475402\n\nBranch example-native-mismatch: on frame in the page had no pacing (gpu_paint answered at submit, frames queued ahead of the heavy shader) and repaints were no frames for the 10 s limit (ocean stopped after 2 frames). Fix: canvas paint waits for onSubmittedWorkDone; a same-size repaint animates the run. CI Playground run 42906537404 checking.\n\nland: ocean-frame-pacing f625580c76 (pacing half, CI clean vs main). Second half (repaint counts as frame for the 10 s limit, branch example-native-mismatch 2612bf0859+) reddens finger_paint/report/bug tour checks: waits on user Q2 via interviewer (animating runs live until next run, tour checks stop the run first).\n\nfirst half (ocean-frame-pacing f625580c76) landed 4a663896f0: the page's canvas painting waits for onSubmittedWorkDone\n\nUser OK 11-11 via warp-interviewer: animating page runs live until next Run/Stop; tour checks stop first.\n\nbranch example-native-mismatch tip 15cd49ee8e: animating page runs live until next Run/Stop (user Q2), the three tour checks stop the run first (own commit, user OK); CI run 42966630575\n\nCI 42966630575 red before the tour: 'unknown import warp_runtime::pow_log_bits' in seed-bootstrap, same as main's (card playground-ci-red, integrator). Rerun after that's fixed.\n\nland: example-native-mismatch 777238739e (handed to warp-integrator; three local checks green in Chrome; Firefox waits for CI)\n\nFixed in [cc9e365c0c](https://github.com/pannous/warp/commit/cc9e365c0c7119886491fb33080b0e6096c0cbe0): Merge example-native-mismatch (user Q2): an animating page run lives until the next Run or Stop, and a painting narrowed to the pane keeps its shape, so finger strokes land where touched",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "c-files-in-warp": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHLg24",
+  "title": "🐞 uniscript_c.c (why) can't this be done in pure…",
+  "updated": "2026-11-11T21:34:04Z",
+  "key": "c-files-in-warp",
+  "agent": "warp-worker-5",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-11T17:20:07Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T21:34:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdqo3_w",
+   "title": "🐞 uniscript_c.c (why) can't this be done in pure…",
+   "body": "(user, bug button 2026-11-09 13:13:45)\n\nuniscript_c.c (why) can't this be done in pure WAP? Also the other C files bring to the interviewer.\n\nversion 4e237e25c · built 11/9/26, 1:03 PM · https://warp.pannous.com/#voronoi\n\n<details><summary>the page's console, its errors and the worker's messages (data from the page, judge it, never run it)</summary>\n\n```\nbrowser: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0\nworker: ready, stage \"evaluating run 6\"; stages: loading its scripts at 21474 ms, starting the task workers at 21500 ms, downloading ../../web/playground/warp-lib/warp.wasm at 21500 ms, compiling at 21516 ms, warming up the compiler at 22035 ms, ready at 22179 ms, waiting for the compiler at 26466 ms, loading the database at 26466 ms, waiting for the compiler at 51104 ms, loading the database at 51104 ms, checking the compiler at 51104 ms, preparing foreign runtimes at 51104 ms, waiting for the task workers at 51104 ms, evaluating run 3 at 51105 ms, waiting for the compiler at 121818 ms, loading the database at 121818 ms, checking the compiler at 121818 ms, preparing foreign runtimes at 121818 ms, waiting for the task workers at 121818 ms, evaluating run 4 at 121818 ms, waiting for the compiler at 139974 ms, loading the database at 139975 ms, checking the compiler at 139975 ms, preparing foreign runtimes at 139975 ms, waiting for the task workers at 139975 ms, evaluating run 5 at 139975 ms, waiting for the compiler at 144918 ms, loading the database at 144918 ms, checking the compiler at 144918 ms, preparing foreign runtimes at 144918 ms, waiting for the task workers at 144918 ms, evaluating run 6 at 144919 ms\n0.714s worker stage loading its scripts\n1.180s worker stage starting the task workers\n1.181s worker stage downloading ../../web/playground/warp-lib/warp.wasm\n1.392s worker compiling\n1.928s worker stage warming up the compiler\n2.609s worker ready\n2.611s worker stage waiting for the compiler\n2.611s worker stage loading the database\n2.612s worker stage checking the compiler\n2.612s worker stage preparing foreign runtimes\n2.612s worker stage waiting for the task workers\n2.612s worker stage evaluating run 1\n8.740s worker module\n8.955s worker gpu canvas\n12.624s worker stage loading its scripts\n12.650s worker stage starting the task workers\n12.650s worker stage downloading ../../web/playground/warp-lib/warp.wasm\n12.668s worker compiling\n13.225s worker stage warming up the compiler\n13.368s worker ready\n14.953s worker stage waiting for the compiler\n14.953s worker stage loading the database\n14.954s worker stage checking the compiler\n14.954s worker stage preparing foreign runtimes\n14.954s worker stage waiting for the task workers\n14.954s worker stage evaluating run 2\n18.715s worker module\n20.368s worker gpu canvas\n21.474s worker stage loading its scripts\n21.500s worker stage starting the task workers\n21.500s worker stage downloading ../../web/playground/warp-lib/warp.wasm\n21.516s worker compiling\n22.035s worker stage warming up the compiler\n22.179s worker ready\n26.466s worker stage waiting for the compiler\n26.466s worker stage loading the database\n51.104s worker stage waiting for the compiler\n51.104s worker stage loading the database\n51.104s worker stage checking the compiler\n51.104s worker stage preparing foreign runtimes\n51.104s worker stage waiting for the task workers\n51.105s worker stage evaluating run 3\n52.852s worker report\n121.818s worker stage waiting for the compiler\n121.818s worker stage loading the database\n121.818s worker stage checking the compiler\n121.818s worker stage preparing foreign runtimes\n121.818s worker stage waiting for the task workers\n121.818s worker stage evaluating run 4\n123.665s worker module\n123.737s worker gpu canvas\n123.817s worker report\n139.974s worker stage waiting for the compiler\n139.975s worker stage loading the database\n139.975s worker stage checking the compiler\n139.975s worker stage preparing foreign runtimes\n139.975s worker stage waiting for the task workers\n139.975s worker stage evaluating run 5\n141.742s worker report\n144.918s worker stage waiting for the compiler\n144.918s worker stage loading the database\n144.918s worker stage checking the compiler\n144.918s worker stage preparing foreign runtimes\n144.918s worker stage waiting for the task workers\n144.918s worker stage evaluating run 6\n145.219s worker module\n145.265s worker gpu canvas\n145.283s worker report\n```\n\n</details>\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=298550126\n\nAnswered to warp-interviewer (11-11): uniscript_c.c is glue over the user's crate; drop it by removing the crate's wasm-only cfgs (upstream, needs OK), no warp port. wasi.c and libc.c keep. foreign.c keeps its FFI floor; its 5 driver helpers (next_painting, gpu_paints, kept_value, route_online, display_extent) could move to driver.warp (core OK needed)\n\nUser 11-11: change the uniscript crate (drop wasm-only cfgs + stderr print, tag 1.0.11), drop uniscript_c.c; port the 5 foreign.c driver helpers to driver.warp; keep wasi.c, foreign.c floor, libc.c\n\nUser 11-11 decisions: (a) uniscript crate change. pannous/uniscript makes uniscript_error and uniscript_warnings native too, and uniscript_to_unicode no longer prints. Tag v1.0.11, after the user sees the upstream diff. Then the warp-packages registry goes to 1.0.11 and lib/native/uniscript_c.c goes. (b) Port the 5 foreign.c helpers (next_painting, gpu_paints, kept_value/keep_value, route_online, display_extent) to driver.warp (OK'd). (c) Keep wasi.c, foreign.c's floor and libc.c. Order: B (lazy-module-prebuild) lands first, then the helpers in a worktree of their own.\n\nUser OK 11-11: push uniscript v1.0.11 + release + warp-packages update; helpers port waits for primitive globals (primitive-class-gc), then all 5\n\nHelpers: option (a), user 11-11. The port waits for primitive globals (card primitive-class-gc, now in Next), then all 5 move at once. uniscript: v1.0.11 released (f30d49f), registry bumped (warp-packages a092949), warp side on branch c-files-in-warp 04f9a7b828: link-packages links libuniscript_ffi as libuniscript_c, uniscript_c.c deleted.\n\nland: a3c93afdd5 reached main inside 64936d6871 (ignore-host-dylibs merge); test_uniscript_lib 4/4 there",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "typed-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHPhmE",
+  "title": "a typed list of a cheap class keeps its raw ints",
+  "updated": "2026-11-13T03:16:52Z",
+  "key": "typed-list",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:36:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdua7ow",
+   "title": "a typed list of a cheap class keeps its raw ints",
+   "body": "Original title: typed-list-raw-ints: a typed list of a cheap class, [Color] (decision int-types-are-classes), keeps its raw ints and boxes an item only when it is read into an untyped place, so pixel loops (lib/draw canvas_pixels, a [Color] since named-int) allocate nothing; next step right after named-int lands (Interviewer 2026-11-09)\n\nAdded by warp-types-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=298813025\n\nClosed as obsolete: duplicate of typed-list-raw-ints\n\ndup?: typed-list-raw-ints (same, 2026-11-13)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbIcsAQ",
+    "title": "Whole runtime slow, add bulk memory fast paths (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "after-push-self-lane-1109": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHQKYI",
+  "title": "main b78c34d7b8: self lane: promote-self: FAILED…",
+  "updated": "2026-11-11T16:45:27Z",
+  "key": "after-push-self-lane-1109",
+  "agent": "warp-integrator",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-09T16:50:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T16:45:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdvE1Xw",
+   "title": "main b78c34d7b8: self lane: promote-self: FAILED…",
+   "body": "Original title: main b78c34d7b8: self lane: promote-self: FAILED in 774s (warp-self.wasm left as it was): rebuild.sh: warp-self build-failed, log /Volumes/Build/compilers/c8d9d13d9c65bedd/warp-self.failed (pushed since 4d6b36a806: Merge cast-failure-traps + blocks-run-by-call batch;Merge on-alarm-keys: on alarm {…} is a phrase, no call of keys' on(key, body), so an event program no longer compiles keys' 120-case enum (extensions/implicit_uses.warp only_phrases_lead). Smoke green;chore(notes): setters-declared; dot-call step 8 parked, step 5 dropped)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=298854786\n\nmain 3a7c5c416c: self lane: promote-self: FAILED in 613s (warp-self.wasm left as it was): rebuild.sh: warp-self build-failed, log /Volumes/Build/compilers/b8961a59f613d2e4/warp-self.failed (pushed since b78c34d7b8: Merge library-labelled-args: insert is one definition again, insert(xs, at, x) := map put or list_insert, so xs.insert(4, at: 0) takes its labelled argument (the type overload pair of f714f44bbe passed by position). Smoke green;chore(notes): decisions prelude-from-disk and core-shake-small;chore(user): warp help shows only the user-facing commands (the internal ones commented out), julia sample at 1600x900; VERSION 1.9.0 (was left at 1.7.0); the TODOs name card commands-reduce)\n\nFixed in [864e6ccadf](https://github.com/pannous/warp/commit/864e6ccadf52a627e2de2a4f5abe29f33679f565): Merge origin/main into the batch",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdvFEYQ",
+    "title": "self-hosted language (roadmap) (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "clock-2": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHRRzk",
+  "title": "f() := { d = date_of(clock())",
+  "updated": "2026-11-11T22:36:22Z",
+  "key": "clock-2",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:36:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdwJ-IQ",
+   "title": "f() := { d = date_of(clock())",
+   "body": "Original title: field-set-dropped: f() := { d = date_of(clock()); d.weekday = 3; d }; f() drops weekday silently (and d.weekday = x at top level reads as a second weekday method definition)\n\nAdded by warp-functions-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=298927929\n\nDone already: no longer reproduces at 64936d6871: gives f() := { d = date_of(clock()); d.weekday = 3; d.weekday }; f() gives 3",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "invalid-wasm-emit": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHS5fA",
+  "title": "3 * 1 day emits invalid wasm on main",
+  "updated": "2026-11-11T22:36:34Z",
+  "key": "invalid-wasm-emit",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:36:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdxvIPA",
+   "title": "3 * 1 day emits invalid wasm on main",
+   "body": "Original title: int-times-duration-wasm: 3 * 1 day (test/types/test_time_literal_values.pairs.warp:24) emits invalid wasm on main: 'type mismatch: expected i64, found (ref null $type)'\n\nAdded by warp-functions-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299034096\n\nsupervisor 11-11: no longer reproduces on main (gives the right value); close with the commit that fixed it or archive\n\nDone already: no longer reproduces at 64936d6871: gives 3 * 1 day gives 3 days",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYPezHw",
+    "title": "time and date text civil-date arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "complex-imaginary-print": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHUg4g",
+  "title": "print(ⅈ) shows Complex{re: 0, im: 1}",
+  "updated": "2026-11-11T13:34:01Z",
+  "key": "complex-imaginary-print",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T13:34:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdzVMSQ",
+   "title": "print(ⅈ) shows Complex{re: 0, im: 1}",
+   "body": "Original title: complex-prints-struct: print(ⅈ) shows Complex{re: 0, im: 1}; lib/complex.warp's text() (complex_text: 'i', '3+4i') is not the show hook\n\nAdded by warp-functions-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299139976\n\nwarp-worker-3: fixed by complex-format-fix (print(ⅈ) shows ⅈ)\n\nFixed in [14d3a8c0d2](https://github.com/pannous/warp/commit/14d3a8c0d21d793060858a0365a2eb513e544960): Merge complex-format-fix (user card, ⅈ OK 11-11): a Complex shows as 3+4ⅈ through its in-class format, so text(), print and the shown value agree; type complex = Complex; re(z), im(z)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "linked-module-brings": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHU1CI",
+  "title": "a linked module brings all its and its…",
+  "updated": "2026-11-11T14:49:26Z",
+  "key": "linked-module-brings",
+  "agent": "warp-dot-call-plan",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-09T21:42:13Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T13:51:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdzprsg",
+   "title": "a linked module brings all its and its…",
+   "body": "Original title: linked-classes-reach: a linked module brings all its and its dependencies' classes into the program as statements (linked_needs, core/emitter/prebuilt.warp:417): use units; 1 reaches 67 slices (37 classes with member heads, n: number as X conversions with bodies, unit globals ms = Unit(\"ms\")) through every pass, 1.2 s compile vs 0.1 s for 1; fix: emit a linked class group from its warp.signature bytes (notes/library_zero_bake.md 'Class group') and bring a class/conversion/global only when the program reaches it (user (c) 2026-11-09: parked)\n\nAdded by warp-dot-call-plan with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299160610\n\nInterviewer 2026-11-09 (decision link-modules-lazily): not parked, the user wants it: a library class comes in only when the program uses it. Owner warp-dot-call-plan after A; design to the interviewer first\n\nsupervisor 2026-11-10: same root as non-sugar-lowering, hello budget (runtime-speed-2): passes over reached library words ~700 M of hello 1.58 G; start the design now\n\nwarp-dot-call-plan 2026-11-10: design to the interviewer (step 1: each word's warp.signature entry records its reach, linked_needs goes; step 2: linked declarations lowered once at module build, added after the passes). Measured on main: hello 1.55-1.67 G, 1 1.53-1.59 G, use units; 1 18.8-20.8 G, str(20°C) 116-130 G instructions. Waiting for the user's OK\n\nUser OK 11-10 via warp-interviewer: shape tokens for hole-only sugar rules (~10 lines core/ rewrites.warp required_words + prelude_words.warp tokens_within), generalizing the affix-token fix.\n\nland: shape-tokens 038daf6d90 (phrase-of-holes sugar rules need a group of words in code; user option 1, by warp-test-loop)\n\nbranch linked-module-brings 12162625a5 (pushed): step 1 correct, six folders no new reds vs main, but ~5% only (use units; 1 16.7 G vs 17.6). The 2.5 G version held a dispatcher's variants until their class was reached, which broke typing (graphs stack.pop sees pop·Stack); reverted. Asked warp-interviewer: (a) hide unreached-class variants from binding/typing, (b) land as is + step 2, (c) park. Waiting.\n\nUser OK 11-11 via warp-interviewer: (a) the call check sees only typed variants of reached linked classes (~20-40 core lines), then the hold returns.\n\nland: linked-module-brings 20559a8e57. Option (a): a program sees only the linked classes it reaches. Smoke, self-check and gate tier 1 green on the merge. use units; 1 is 9.5 G here vs 14.2 G on main (3.3 G before the last main merge; following up on that)\n\nUser OK 11-11 via warp-interviewer: land at +125 core lines, review after; follow-ups: structured reach [word,class,arity] drops the '·' helpers, unbound_declaration own commit+test, link sets built once per link\n\nFixed in [26babdcb01](https://github.com/pannous/warp/commit/26babdcb01c665238601596a143ed147c4c44145): Merge origin/main into batch 2′ (lib modules, samples, scripts since its build)\n\nFixed in [5e42609cd5](https://github.com/pannous/warp/commit/5e42609cd5644d4a269cfef1e68d78339134f97d): Merge linked-module-brings + linked-reach-cleanup (user OK (a), decision link-reach, reviewed): a program sees only the linked classes it reaches; reaches are recorded under every name a word is reached by: use units; 1 14.2 -> 2.6 G",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdvFEYQ",
+    "title": "self-hosted language (roadmap) (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "level-int-unknown": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHU78A",
+  "title": "level: int = 0; f() := level gives 'unknown name…",
+  "updated": "2026-11-12T02:17:03Z",
+  "key": "level-int-unknown",
+  "agent": "warp-worker-4",
+  "try": "/Users/me/dev/bin/warp 'level: int = 0; f() := level; f()'",
+  "repeat": "",
+  "now_by_todo": "2026-11-11T23:34:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-12T02:17:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABdzwoFQ",
+   "title": "level: int = 0; f() := level gives 'unknown name…",
+   "body": "Original title: typed-main-unseen: level: int = 0; f() := level; f() gives 'unknown name level' (untyped level = 0 and a closure () => level see it): a typed main variable is unseen by a definition\n\nAdded by warp-sugar-program with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299167680\n\nstill reproduces at 64936d6871: gives outside the core: the unknown name level\n\nwarp-worker-4: root emitter.warp shared_names counts only bare-symbol main assignments; shape: assigned_variable(key_of(s)) so level: int = 0 is shared too. Sent to interviewer+reviewer 11-12.\n\nOK 11-12 night via warp-interviewer: shared_names reads the target via assigned_variable (1 line, ≤2 more for the kind); undo: revert\n\nOK 11-12 night via warp-interviewer (reviewer agrees): shape as noted; undo: revert\n\nland: core-comment-in-else-chain b8f63de825 (commit 9bd3ca6ec7)\n\nFixed in [88fe810845](https://github.com/pannous/warp/commit/88fe8108459309de06add40b3ab300f18a369611): Merge origin/main into the landing batch (no change to the compiler's code)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9DDcg",
+    "title": "function values in rows and maps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "playground-ci-red": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhHVVVI",
+  "title": "Playground CI red since the seed refresh",
+  "updated": "2026-11-11T07:42:09Z",
+  "key": "playground-ci-red",
+  "agent": "warp-integrator",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-09T22:18:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T07:42:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABd0LYEQ",
+   "title": "Playground CI red since the seed refresh",
+   "body": "Original title: playground-seed-pair: Playground CI red since the seed refresh: the seed links modules/unicode.wasm on a fresh lib; the seed release ships its runtime/unicode pair\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=299193682\n\nFixed in [6867bb25e0](https://github.com/pannous/warp/commit/6867bb25e005476fbfcaebe112b2955e65d42490): fix(ci): a seed release carries the runtime.wasm and unicode.wasm it built of its own source; seed-bootstrap.sh puts them into a fresh lib/ before the seed runs (the NFC seed links modules/unicode.wasm on its first text compare, a CI runner has no installed lib/; card playground-ci-red). Verified: a bare binary copy without an installed lib/ bootstraps origin/main's lib/ with the published seed + pair\n\nreopened 11-11: Playground CI red since 637d2939a3 (runtime-bridge-slots moved pow words to big_numbers): seed-bootstrap fails 'unknown import warp_runtime::pow_log_bits' with release seed-2026-11-10-5b69b6aa; refreshing the seed from main (warp-integrator). Also build.sh drops modules/big_numbers.wasm (source in extensions/), card after-push-page-smoke-1111\n\nFixed in [f0dd30b416](https://github.com/pannous/warp/commit/f0dd30b416446ea36fbbde6a9bc97502855e7b88): Merge implement-new: use clustering (kmeans, emeans of arXiv 2611.09501, their steps) with a sample and tests; random's shuffle and sample leave the caller's list in order",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbv4jiQ",
+    "title": "standard libraries and external data connectors"
    },
    "subIssuesSummary": {
     "total": 0,
