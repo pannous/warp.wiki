@@ -62,6 +62,20 @@ PNG; or `WARP_WINDOW=0`), `--mute` (no sound, or `WARP_SOUND=0`), `--no-hints`, 
 lib/), `--backtrace`, `--profile`; `warp fuel <steps> app.warp` counts steps. A CI machine runs with `--no-window
 --mute`. Everything else a program chooses is written in the program, never in an environment variable.
 
+## Build modes
+
+A word before the program picks the build mode, as C's `-O` levels do: `warp release app.warp`.
+
+| mode | errors name their file:line | numbers | built module |
+|---|---|---|---|
+| `debug` (the default) | yes, in used files and library modules too | exact | optimized |
+| `release` | no | exact | optimized |
+| `fast` | no | ints wrap at 64 bits, no runtime checks | optimized |
+| `small` | no | exact | smallest (`wasm-opt -Oz`) |
+
+`warp fails.warp` says `index out of range … at fails.warp:5:2`; `warp release fails.warp` says the same without the
+place. `--fast` is an older spelling of `warp fast`.
+
 ## Exit status
 
 A whole-number result is the program's exit status: a file ending in `42` exits with 42, so a script can tell the
