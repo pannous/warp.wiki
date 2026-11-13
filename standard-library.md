@@ -287,11 +287,11 @@ The standard library module time (notes/stdlib.md): `use time`, the calendar ove
 - `add_days(ms, n)`
 - `days_between(from, to)`
 - `two_digits(n)`
-- `format_date(ms)`: ISO 8601: 2026-10-07
-- `format_time(ms)`: the time of day, UTC: 13:05:09
 - `days_from_date(year, month, day)`: Howard Hinnant's days_from_civil: the day number of a proleptic Gregorian date
-- `parse_date(t)`: "2026-10-07" → milliseconds since 1970 at midnight UTC
-- `format_duration(ms)`: milliseconds as the largest units: 5430000 → "1h 30m 30s", 250 → "250ms"
+- `t: text as Instant`: "2026-10-07" as Instant, midnight UTC; an RFC 3339 date-time too
+- `t: text as Duration`: "1h30m" as Duration, "PT1H30M" as Duration; d as text is "1h 30m"
+- `format(d: Duration, long = no, iso = no)`: a duration styled: format(d, long: yes) "1 hour 30 minutes", format(d, iso: yes) "PT1H30M"
+- `format(time: Instant, pattern: Pattern)`, `parse(t: text, pattern: Pattern)`: a time written and read in a pattern, Pattern("dd.MM.yyyy")
 - `is_leap_year(year)`
 - `days_in_month(year, month)`
 

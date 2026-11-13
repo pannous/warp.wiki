@@ -1,6 +1,7 @@
 # Date patterns and durations
 
-Formatting and parsing dates by pattern (yyyy MM dd HH mm ss SSS, MMMM month names, EEEE weekdays; UTC), human and ISO 8601 durations in milliseconds, and relative times.
+Formatting and parsing dates by pattern (yyyy MM dd HH mm ss SSS, MMMM month names, EEEE weekdays; UTC), human and ISO 8601 durations, and relative times. A text becomes a time by `as`: `"1h30m" as Duration`,
+`"2026-10-07" as Instant`; a duration's plain text is `d as text`, `format` writes it in a style.
 
 ```warp
 use time
@@ -9,27 +10,27 @@ use time
 ## Examples
 
 ```warp
-format_pattern(days_from_date(2026, 11, 4) * 86400000, "EEEE d MMMM yyyy")
+format("2026-11-04" as Instant, Pattern("EEEE d MMMM yyyy"))
 ```
 → `Wednesday 4 November 2026`
 
 ```warp
-format_date(parse_pattern("04.11.2026", "dd.MM.yyyy"))
+parse("04.11.2026", Pattern("dd.MM.yyyy")).date
 ```
 → `2026-11-04`
 
 ```warp
-parse_duration("1h 30m")
+"1h 30m" as Duration as text
 ```
-→ `5400000`
+→ `1h 30m`
 
 ```warp
-format_duration_long(5400000)
+format("1h30m" as Duration, long: yes)
 ```
 → `1 hour 30 minutes`
 
 ```warp
-format_iso_duration(parse_iso_duration("PT1H30M"))
+format("1h30m" as Duration, iso: yes)
 ```
 → `PT1H30M`
 
