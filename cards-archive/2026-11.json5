@@ -943,29 +943,29 @@
   "left_board": "2026-11-01"
  },
  "map-missing": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzhBd3Gw",
-  "title": "map.get(missing) == yes fails 'not an int'",
-  "updated": "2026-10-30T22:08:51Z",
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFTsss",
+  "title": "map missing key: m[k] ?? 0 traps instead of…",
+  "updated": "2026-11-12T03:01:50Z",
   "key": "map-missing",
   "agent": "",
-  "try": "",
+  "try": "/Users/me/dev/bin/warp 'm = {}; k = \"a\"; print(m[k] ?? 0)'",
   "repeat": "",
-  "now_by_todo": "",
+  "now_by_todo": "2026-11-12T00:00:55Z",
   "assignees": [],
   "column": "Done",
-  "column_since": "2026-10-30T22:08:51Z",
+  "column_since": "2026-11-12T03:01:50Z",
   "content": {
    "__typename": "Issue",
-   "id": "I_kwDOLOquxM8AAAABX58xJA",
-   "title": "map.get(missing) == yes fails 'not an int'",
-   "body": "Original title: map.get(missing) == yes fails 'not an int': ø from a map lookup compared with a bool (m = {a: yes}; m.get(\"b\") == yes)\n\nAdded by warp-self-analyzer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274586732\n\ntriage 2026-10-30: works on main f971d85e33: `m = {a: yes}; m.get(\"b\") == yes` gives no",
+   "id": "I_kwDOLOquxM8AAAABbwG_2Q",
+   "title": "map missing key: m[k] ?? 0 traps instead of…",
+   "body": "Original title: map missing key: m[k] ?? 0 traps (out of bounds array access) instead of giving 0, e.g. m = {}; k = \"a\"; m[k] ?? 0\n\nAdded by warp-markup with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=290697931\n\nTriage 2026-11-06: needs core/: m[k] ?? 0 traps out of bounds on a missing key: index read of a map in core/runtime (fields/maps) must give ø before ??\n\nstill reproduces at 64936d6871: gives wasm trap, and printing the trap itself traps in names_place/bytes_match_at (try catches it)\n\nUser OK 11-11 via warp-interviewer: bytes_match_at checks its bound (at >= 0 and at + byte_count(part) <= byte_count(t), exclusive range); text_starts_with/ends_with call it without own length checks; net ~0 core lines (reviewer OK)\n\ndropped to Edge (user: esoteric). Same root cause for both: bytes_match_at (core/runtime/text_words.warp) loops one byte too far and has no bound on t. Done unbuilt on branch map-missing (user-OK'd shape: at>=0 and at+byte_count(part)<=byte_count(t), 0..<, text_starts_with/ends_with drop own checks), test test/errors/test_message_ending_like_a_place.pairs.warp.\n\nReleased 2026-11-11 by warp-quick-fix: dropped: Edge; branch: map-missing\n\nland: map-missing b31ff9d8f7 fixes the TRAP (same root cause as core-error-sentence-tail); m[\"a\"] ?? 0 now gives the error 'no field a' instead of 0: language decision asked of warp-interviewer\n\nOK 11-12 night via warp-interviewer: ?? guards index and member reads too (decision nullish-default: ?? replaces errors as well as ø); one general condition in tries.warp handled_form shared with find-nil-coalesce; undo: revert\n\nOK 11-12 night via warp-interviewer: ?? guards index reads too (decision nullish-default); undo: revert. Built by warp-worker-6 together with find-nil-coalesce (one line in core/passes/tries.warp handled_form: guard x unless literal or plain name). Trap itself landed via core-error-sentence-tail (b31ff9d8f7).\n\nReleased 2026-11-12 by its agent: built by warp-worker-6 on branch find-nil-coalesce (may_raise guard in tries.warp); trap landed via core-error-sentence-tail\n\ntrap fix landed with core-error-sentence-tail in 47f165e42a; open: the m[\"a\"] ?? 0 language question\n\nFixed in [674d0ff07f](https://github.com/pannous/warp/commit/674d0ff07f77e432cb03e0ac1eda51fe41c6b08f): Merge origin/main into the landing batch (no change to the compiler's code)",
    "state": "CLOSED",
    "assignees": {
     "nodes": []
    },
    "parent": {
-    "id": "I_kwDOLOquxM8AAAABXYvrTw",
-    "title": "errors and failure effects"
+    "id": "I_kwDOLOquxM8AAAABbksKCA",
+    "title": "key synonym lowercase (2)"
    },
    "subIssuesSummary": {
     "total": 0,
@@ -973,7 +973,7 @@
    },
    "type": "Issue"
   },
-  "left_board": "2026-11-01"
+  "left_board": "2026-11-13"
  },
  "fails-int": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzhBd3UQ",
@@ -72858,5 +72858,1661 @@
    "type": "Issue"
   },
   "left_board": "2026-11-12"
+ },
+ "type-says": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5TUQ",
+  "title": "type([2⁻¹ 2⁰]) says list of int",
+  "updated": "2026-11-11T22:26:07Z",
+  "key": "type-says",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:26:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXVhEBg",
+   "title": "type([2⁻¹ 2⁰]) says list of int",
+   "body": "Original title: list-ratio-type: type([2⁻¹ 2⁰]) says list of int while the elements are 0.5 and 1 (bracketed too; seen in card reconsider-spaced)\n\nLater: edge case (triage 2026-10-16, user's rule)\n\nTriage 2026-11-06: needs core/: element type of [2⁻¹ 2⁰] named statically in core/analysis (superscript powers give rationals, type says int)\n\nDone already: no longer reproduces at 64936d6871: gives type([2⁻¹ 2⁰]) now 'list of rational' (no longer list of int)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "print-prints-while": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA6RX8",
+  "title": "print(1+1 2+2) prints 4",
+  "updated": "2026-11-11T22:26:11Z",
+  "key": "print-prints-while",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:26:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXWZEZg",
+   "title": "print(1+1 2+2) prints 4",
+   "body": "Original title: print(1+1 2+2) prints 4 while print 1+1 2+2 prints 2 4 (reconsider-spaced): parenthesized spaced values should print each too (reviewer)\n\nLater: edge case (triage 2026-10-16, user's rule)\n\nTriage 2026-11-06: needs core/: core/parsing/parser.warp: parenthesized spaced values `print(1+1 2+2)` group differently from `print 1+1 2+2`; Later edge case (triage 2026-10-16)\n\nDone already: no longer reproduces at 64936d6871: gives print(1+1 2+2) prints 2 4",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "entry-map": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBD0ZY",
+  "title": "a one-entry map from a function or a list element",
+  "updated": "2026-11-11T22:26:26Z",
+  "key": "entry-map",
+  "agent": "warp-parser",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T08:09:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T22:26:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXfq1Yg",
+   "title": "a one-entry map from a function or a list element",
+   "body": "Original title: one-entry-map-runtime: a one-entry map from a function or a list element still answers pair parts silently: m() := {age: 2}; x = m(); x.name gives \"age\"; xs = [{age: 2}]; xs[0].name gives \"age\" (age-name f4b6dd8be fixes only maps the compiler sees). General fix: the run-time value tells a one-entry map from a pair (a map holder or a kind bit), so .name/.key/.value decide at run time\n\nAdded by warp-reviewer with `todo add`.\n\nLater: edge case (triage 2026-10-16, user's rule)\n\nTriage 2026-11-06: needs core/: run-time map vs pair distinction (map holder or kind bit) lives in core/runtime/maps.warp/fields.warp; edge case\n\nDone already: no longer reproduces at 64936d6871: gives x.name and xs[0].name now say 'no field name'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "program-ending": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBHD5M",
+  "title": "a program ending in a while/for loop exits",
+  "updated": "2026-11-11T22:26:37Z",
+  "key": "program-ending",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:26:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXi_fig",
+   "title": "a program ending in a while/for loop exits",
+   "body": "Original title: loop-exit-status: a program ending in a while/for loop exits with the loop's last assigned value when it is an Int (x = 0; while x < 3 { x = x + 1.5 } exits 3); visualizer samples needed float(…) to dodge it (visualizer-status). A loop as the last statement should not be the exit status (P77: only an Int result is), or warn. (reviewer)\n\nAdded by warp-reviewer with `todo add`.\n\nTriage 2026-11-06: needs core/: P77 (only an Int result is the exit status) vs a trailing while/for loop's last assigned Int: the main value of a loop statement is set in core (core/passes/main_globals.warp / emitter main), driver core/native/driver.warp:246-254 just exits with it\n\nDone already: no longer reproduces at 64936d6871: gives loop-ending program exits 0 (was 3)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "map-unit-field": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBLcKQ",
+  "title": "a map literal {density: 3dpi} warns",
+  "updated": "2026-11-11T22:26:38Z",
+  "key": "map-unit-field",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:26:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXnYiIg",
+   "title": "a map literal {density: 3dpi} warns",
+   "body": "Original title: a map literal {density: 3dpi} warns 'density keeps the block 3*px/inch' and reads as a block, not a field of a unit value\n\nAdded by warp-use-reflection with `todo add`.\n\nTriage 2026-11-06: needs core/: {density: 3dpi} read as a block: unit glue inside a map literal in core/parsing/parser.warp (with_glued_factor) or units rules\n\nDone already: no longer reproduces at 64936d6871: gives {density: 3dpi} prints {density: 3dpi}, no warning",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "function-returning-instance": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBMlXU",
+  "title": "A function returning an instance of a class",
+  "updated": "2026-11-11T22:26:39Z",
+  "key": "function-returning-instance",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T11:01:59Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T22:26:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXoXZ6w",
+   "title": "A function returning an instance of a class",
+   "body": "Original title: A function returning an instance of a class with unit fields is 'undefined function': class Display{density: dpi; diagonal: inch}; def f(n) = Display(n dpi, 24 inch); f(96).density → Error undefined function: f (main too)\n\nAdded by warp-reviewer with `todo add`.\n\nTriage 2026-11-06: needs core/: f(96).density on a class with unit fields as 'undefined function: f': function result kind/collection in core/analysis; no test found\n\nDone already: no longer reproduces at 64936d6871: gives f(96).density gives 96dpi",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "diagonal-holds": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBOxq4",
+  "title": "f(n) := D(n inch) says D.diagonal holds m",
+  "updated": "2026-11-11T22:26:41Z",
+  "key": "diagonal-holds",
+  "agent": "warp-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-16T12:10:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T22:26:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXqmImw",
+   "title": "f(n) := D(n inch) says D.diagonal holds m",
+   "body": "Original title: variable-unit-hint: `f(n) := D(n inch)` says 'D.diagonal holds m, is given a plain number'; units bind only after a number (decisions.md), so hint 'write n * 1 inch'\n\nAdded by warp-fixer with `todo add`.\n\nTriage 2026-11-06: needs core/: field-type message 'holds m, is given a plain number' gets a hint 'write n * 1 inch': error rows in core/analysis/errors.data\n\nDone already: no longer reproduces at 64936d6871: gives f(n) := D(n inch); f(3) gives D{diagonal: 3inch}",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "final-unnamed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBazkk",
+  "title": "a final unnamed object literal drops a variable",
+  "updated": "2026-11-11T22:26:54Z",
+  "key": "final-unnamed",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:26:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX2sfTg",
+   "title": "a final unnamed object literal drops a variable",
+   "body": "Original title: units: a final unnamed object literal drops a variable field's unit: 'd=3m; {dist: d}' prints dist:3 (with p={dist: d}; p it is dist:3m)\n\nAdded by warp-notes-cleanup with `todo add`.\n\nTriage 2026-11-06: needs core/: no test pins {dist: d} keeping 3m; final value of an unnamed object literal loses the field's unit in emission/show of the program value (core/emitter, show)\n\nDone already: no longer reproduces at 64936d6871: gives d=3m; {dist: d} prints {dist: 3m}",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "sqrt-plus-minus-alone": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBeI3w",
+  "title": "print(sqrt(4 ± 1)) alone is",
+  "updated": "2026-11-11T22:26:56Z",
+  "key": "sqrt-plus-minus-alone",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:26:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX6QxYg",
+   "title": "print(sqrt(4 ± 1)) alone is",
+   "body": "Original title: print(sqrt(4 ± 1)) alone is 'cannot extract a numeric value from 4±1' (main 1a8453 and later); in a program with other ± values it prints 2.00 ± 0.27\n\nAdded by warp-self-survey with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274604924\n\nTriage 2026-11-06: no core change needed: lib/uncertain.warp ± values: sqrt of a lone 4 ± 1 not dispatched to the uncertain overload when no other ± links the module\n\ncore (sprint-units-time): a lib overload sqrt(x: Interval) makes sqrt(16) ambiguous (fits no single variant): overload resolution\n\nDone already: no longer reproduces at 64936d6871: gives print(sqrt(4 ± 1)) gives 2.00 ± 0.27",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "list-result-annotation": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBw2VU",
+  "title": "`f(value: int): [int] := …` loses its parameters",
+  "updated": "2026-11-11T22:27:25Z",
+  "key": "list-result-annotation",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:27:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYNkjcw",
+   "title": "`f(value: int): [int] := …` loses its parameters",
+   "body": "Original title: list-result-annotation: `f(value: int): [int] := …` loses its parameters (undefined variable: value); `: list` works (probes/enum_match/list_result_annotation.warp)\n\nAdded by warp-cache with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=275831125\n\ncause: `f(v: int): [int] := …` stays the key (f v:int):[int] in lowering (no pass reads it as a typed head; nodes.rs result_typed accepts it, so an earlier pass takes `: [int]` as a typed list declaration: 'not an int at 1:1' for `f(v: int): [int] := [v, v]`). Parked by cache (core-pipeline-first)\n\nTriage 2026-11-06: needs core/: `f(v: int): [int] := …` typed head with list result type in core/passes/definitions.warp; parked by core-pipeline-first\n\nDone already: no longer reproduces at 64936d6871: gives f(value: int): [int] := [value]; f(3) gives [3]",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "use-package-outside-folder": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCAeNY",
+  "title": "pure lane: use package outside a package folder",
+  "updated": "2026-11-11T22:27:38Z",
+  "key": "use-package-outside-folder",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:27:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYca7ug",
+   "title": "pure lane: use package outside a package folder",
+   "body": "Original title: pure lane: use package outside a package folder gives the program's value instead of the error 'use package: no package folder' (scope::test_use_scopes under WARP_SELF_HOSTED=pure; emitter.warp skips every import statement)\n\nAdded by warp-emitter-structures with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=276854998\n\nTriage 2026-11-06: needs core/: no 'no package folder' error anywhere (grep core/ extensions/ lib/); `use package` is resolved in core/passes/uses.warp; test_use_scopes.pairs.warp:4,7 also point at stale tests/ paths (fix the test paths in test/)\n\nretitled use-package-outside-folder 2026-11-09: pure lane retired (drop-pure-word), the fault still exists on the normal path (rechecked)\n\nDone already: no longer reproduces at 64936d6871: gives use package outside a folder says 'use package: no folder above … holds a package file'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv-Ng",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "self-hosted-try-2": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCBrvs",
+  "title": "self-hosted try misses wasm-native traps",
+  "updated": "2026-11-11T22:27:40Z",
+  "key": "self-hosted-try-2",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:27:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYdmIuA",
+   "title": "self-hosted try misses wasm-native traps",
+   "body": "Original title: self-hosted try misses wasm-native traps: `x=[1,\"ab\"]; try -x#2 else 7` gives Error(cast failure), `f(n) := 10 % n; try f(0) else 7` gives Error(divide by zero) (WARP_SELF_HOSTED=pure, control::test_try_list_index, test_try_index_and_float): a ref.cast or i64.rem_s trap is no warp_error throw; check before the instruction, as runtime words do\n\nAdded by warp-self-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=276934395\n\nTriage 2026-11-06: needs core/: try does not catch wasm traps (ref.cast, i64.rem_s): core/emitter must check before the instruction; core/runtime/error_sentences.warp:80 only names traps\n\nDone already: no longer reproduces at 64936d6871: gives try -x#2 else 7 and try f(0) else 7 both give 7",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "global-named": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCHZoE",
+  "title": "pure lane: a main global named like a type word…",
+  "updated": "2026-11-11T22:27:54Z",
+  "key": "global-named",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:27:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYiue0g",
+   "title": "pure lane: a main global named like a type word…",
+   "body": "Original title: pure lane: a main global named like a type word (`text = 2; f(x) := x is text`) refuses 'the unknown name text' in f (Rust: yes)\n\nAdded by warp-pure-lambdas with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277309057\n\nTriage 2026-11-06: needs core/: a global named like a type word ('text = 2; f(x) := x is text') is name resolution in core/analysis\n\nDone already: no longer reproduces at 64936d6871: gives no refusal now: warns that text holds a value and f(3) gives no",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "type-xs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCPldc",
+  "title": "type(xs) of xs = [note(1), note(2)] prints 'class…",
+  "updated": "2026-11-11T22:27:56Z",
+  "key": "type-xs",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:27:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYqogyQ",
+   "title": "type(xs) of xs = [note(1), note(2)] prints 'class…",
+   "body": "Original title: type(xs) of xs = [note(1), note(2)] prints 'class list of key' (expected list of note): element_type_word reads an instance as key\n\nAdded by warp-dispatch with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277845463\n\nTriage 2026-11-06: needs core/: element type of a list of class instances read as key in core/analysis type naming\n\nDone already: no longer reproduces at 64936d6871: gives type(xs) now prints \"list of note\"",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "constant-table-key-list-word": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCR7rY",
+  "title": "pure lane: Unicode.Last in a runtime word fails",
+  "updated": "2026-11-11T22:27:57Z",
+  "key": "constant-table-key-list-word",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:27:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYtB7Xw",
+   "title": "pure lane: Unicode.Last in a runtime word fails",
+   "body": "Original title: pure lane: a constant table key named like a list word reads as that word: Unicode.Last in a runtime word (emitter.warp constant_tables) fails 'the unknown name Unicode' (lowered as last(Unicode)), Ascii.Zero works; capitalized table keys are entries, not methods (found in card magic-numbers-2, named Highest instead)\n\nAdded by warp-reviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277999286\n\nTriage 2026-11-06: needs core/: constant table keys: core/runtime/characters.warp still uses Unicode.Highest/ControlLast workarounds; a capitalised key named like a list word (Last) is lowered as last(Unicode) by the core's member/word dispatch\n\nretitled constant-table-key-list-word 2026-11-09: pure lane retired (drop-pure-word), the fault still exists on the normal path (rechecked)\n\nDone already: no longer reproduces at 64936d6871: gives Unicode.Last on a map gives 5 in main and in a function",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "samples-numbers": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCTgIQ",
+  "title": "samples/numbers/dates.warp:16 print leap_day + \"…",
+  "updated": "2026-11-11T22:34:30Z",
+  "key": "samples-numbers",
+  "agent": "warp-sprint-units-time",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T18:12:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T22:34:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYucJvg",
+   "title": "samples/numbers/dates.warp:16 print leap_day + \"…",
+   "body": "Original title: dates-sample-fails: samples/numbers/dates.warp:16 print leap_day + \" is day \" + … fails on main: Error(\"a time takes + or - a duration … nothing else is arithmetic on times at 16:1\"); a date + text should concatenate as other values do (playground samples slice 2 red)\n\nAdded by warp-standalone with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278102148\n\nTriage 2026-11-06: no core change needed: date + text raises not_arithmetic in lib/time_arithmetic.warp:104-108 (b is not Whole) and extensions/time_values.warp:143; let a text operand fall through to concatenation\n\nReady tip origin/samples-numbers @ 944037ee4 — lib/time UFCS weekday+Instant fields; pairs 7/7 hello green; past concat lines; full sample still units/zoned later; NO main push\n\n2026-11-06 Ready tip origin/samples-numbers @ 944037ee4 (lib workaround: time UFCS vs time_fields). dates through ~L18 + pairs/hello green. Full sample L23+ zoned still core. NO main push; Supervisor pinged.\n\n2026-11-06 Ready origin/samples-numbers @ 944037ee4. Root ≠ triage: date+text already concatenates; fail was time.weekday / Instant UFCS over emitter time_fields. Lib workaround: time.warp weekday + instant_or_time_field; test_time_text_concat.pairs; dates.warp ~L18 + pairs 7/7 + test_std_time 22/22 + hello green. NO main push. Leftover core: prefer time_fields before UFCS; L23+ zoned/`in` zone still red → card time-fields-before-ufcs.\n\nSupervisor accepted Ready tip 944037ee4 — parked until main-hold; no todo done. Core leftover → time-fields-before-ufcs (Claude fleet).\n\nReleased 2026-11-06 by Grok Coder B: done: lib workaround on origin/samples-numbers @ 944037ee4 (pairs/hello green; dates~L18); left: land when main-hold lifts; branch: samples-numbers worktree /workspace/cow/trees/samples-numbers\n\ncore (sprint-units-time): d.weekday of a date literal calls lib/time weekday(ms) instead of the time field (a module function beats the field in member resolution); dates.warp:16\n\n2026-11-06 Claude SUBSET: do NOT land (core). Stay Core; not Done.\n\nRED on the Mac (Integrator, 2026-11-06 ~14:20): with tip 944037ee4 merged, the standard module time.wasm no longer prebuilds: 'outside the core: the operator … on int at lib/time.warp:39 (in instant_or_time_field)', build log /Volumes/Build/compilers/c206e455e546275b/warp.failed/build.log. Not landed; fix forward on the branch.\n\ndecision exact-intervals: lib/intervals.warp holds exact numbers (no float fields); measurements prints 13.86m²; units_dynamic sample rounds pace.in(\"km/h\")\n\ndecision float-intervals REVISES exact-intervals: intervals stay floats; they show only the digits their spread justifies (13.86m², not 13.860000000000001)\n\nFixed in [7b2477f521](https://github.com/pannous/warp/commit/7b2477f521a19fc55d769934e79465e90711f9a6): Merge origin/main into linked-dynamic-method: clean re-merge. Branch: a linked class's method the program names by its class (compare·Instant) binds to the word its module wrote plainly (compare): Instant comparisons beside use units work with the prebuilt modules; samples/numbers/dates run-stable and the same in the page\n\nFixed in [748957624e](https://github.com/pannous/warp/commit/748957624e8083f9958ca3ac7de9b615a7179999): Merge origin/main into instant-zoned-utc (busy-main-landing: main's new commits touch none of the branch's files)\n\nabandoned: samples-numbers 944037ee43, superseded: dates sample fixed on main (7b2477f521, 748957624e); its lib/time UFCS edit conflicts with newer time work\n\nDone already: no longer reproduces at 64936d6871: gives samples/numbers/dates.warp now runs ok (leap day: 2024-02-29 is day 60); test/samples.txt:165 ok; agent warp-sprint-units-time assigned",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "write-typed": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCUjN8",
+  "title": "a write to a typed field is unchecked",
+  "updated": "2026-11-11T22:28:10Z",
+  "key": "write-typed",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:28:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYvZ5AA",
+   "title": "a write to a typed field is unchecked",
+   "body": "Original title: a write to a typed field is unchecked: `class S { p: list }; t = S(p: [2]); t.p = 4; print t` prints S{p:4}, while S(p: 4) is \"not a list\"; a field write must check its declared type like construction (statically where known, else at run time), both lanes\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278170847\n\nTriage 2026-11-06: needs core/: no field-write type check in core/emitter/instances.warp (only construction checks); a field write must check its declared type like construction\n\nDone already: no longer reproduces at 64936d6871: gives t.p = 4 now refuses loudly: a int written to a typed field p",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYqegzw",
+    "title": "typed compiler: every parameter, field and result…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "two-definitions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCVTeo",
+  "title": "two definitions of one name with the same…",
+  "updated": "2026-11-11T22:28:14Z",
+  "key": "two-definitions",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:28:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYwF7gw",
+   "title": "two definitions of one name with the same…",
+   "body": "Original title: pure-duplicate-def: two definitions of one name with the same signature (`def f(v: any): list {…}` twice in emitter.warp) lower to a pattern·clause dispatch the pure lane traps on (wasm unreachable in the emitter stage) instead of refusing or warning; Rust takes the last silently. Should a duplicate definition warn?\n\nAdded by warp-pure-lambdas with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278220266\n\nTriage 2026-11-06: needs core/: two same-signature definitions in one file still become a clause dispatch; refuse or warn in core/passes (definitions/arity_overloads), cf. decision function-redefinition-error\n\nDone already: no longer reproduces at 64936d6871: gives same-signature duplicate defs now refused loudly: the definitions of f taking as many arguments cannot be told apart",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXyt0Aw",
+    "title": "lowering crash in data versions"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "built-word": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCY1HA",
+  "title": "a built-in word called with too many values stays…",
+  "updated": "2026-11-11T22:28:16Z",
+  "key": "built-word",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:28:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYzVk8Q",
+   "title": "a built-in word called with too many values stays…",
+   "body": "Original title: a built-in word called with too many values stays unevaluated data: size([1, 2], 5) gives (size [1 2] 5), also size(b, 5) of a class with a plain size field (decision setter-calls: plain fields answer only . and of), no 'size takes one value' error\n\nAdded by warp-types-back with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278451312\n\nTriage 2026-11-06: needs core/: a built-in word with too many values is left as data with no arity error: builtin arity check in core/analysis/builtin_signatures.warp\n\nDone already: no longer reproduces at 64936d6871: gives size([1, 2], 5) now refuses loudly (outside the core: the call count(…)) instead of unevaluated data",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "typed-global": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCY-wY",
+  "title": "a typed global read in a function breaks",
+  "updated": "2026-11-11T22:28:26Z",
+  "key": "typed-global",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:28:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYzeu1Q",
+   "title": "a typed global read in a function breaks",
+   "body": "Original title: a typed global read in a function breaks: `global g: text = \"a\"\\nf() := { global g; g + \"!\" }\\nf()` gives Error(\"malformed node: kind 0x3 holds no text\") (untyped `global g = \"a\"` and a main-level read work) (found by warp-selector-casts, card constants-exist)\n\nAdded by warp-selector-casts with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278461190\n\nTriage 2026-11-06: needs core/: a typed global read inside a function (global g: text) gives malformed node: core/passes/main_globals.warp\n\nDone already: no longer reproduces at 64936d6871: gives global g: text=\"a\"; f() reads g gives \"a!\"",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "spurious-warning": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCccHI",
+  "title": "spurious warning: `pattern Config = {port: int};…",
+  "updated": "2026-11-11T22:28:28Z",
+  "key": "spurious-warning",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:28:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY22Iaw",
+   "title": "spurious warning: `pattern Config = {port: int};…",
+   "body": "Original title: spurious warning: `pattern Config = {port: int}; c = {port: \"80\"} as Config` warns '`port` names nothing … did you mean sort?' on the map key (Rust lane, also front end); `{port: 80} is Config` doesn't\n\nAdded by warp-types-back with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=278687858\n\nTriage 2026-11-06: needs core/: 'names nothing … did you mean' warning on a map key under as Config: core/analysis warnings (warnings.data); Rust-lane part obsolete\n\nDone already: no longer reproduces at 64936d6871: gives {port:\"80\"} as Config gives {port: 80} with no warning",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX7PwLw",
+    "title": "lint hint correctness and style rules"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "node-result-block-constructor": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhChtXA",
+  "title": "`def f(xs: list): Node {` … `}` reads as the…",
+  "updated": "2026-11-11T22:28:41Z",
+  "key": "node-result-block-constructor",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:28:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABY8IrBQ",
+   "title": "`def f(xs: list): Node {` … `}` reads as the…",
+   "body": "Original title: warp trap: `def f(xs: list): Node {` … `}` reads as the constructor Node { … } (the stage traps with wasm unreachable in a later pass, even unused); `: Node := {` works, `: text {` too. A block after a class-typed result should be the body, or a loud error (found in parser.warp, card bare-print-guard)\n\nAdded by warp-parser-match with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279033200\n\nTriage 2026-11-06: needs core/: parser reading of '): Node {' as constructor block: core/parsing/parser.warp definition heads\n\nDone already: no longer reproduces at 64936d6871: gives def f(xs: list): Node { xs } now compiles and runs (no trap)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "compiling-lib-compiler": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCqKKU",
+  "title": "compiling library_calls.warp warns Function is…",
+  "updated": "2026-11-11T22:28:44Z",
+  "key": "compiling-lib-compiler",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:28:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZD4vaQ",
+   "title": "compiling library_calls.warp warns Function is…",
+   "body": "Original title: compiling lib/compiler/library_calls.warp warns `Function` is a variable here for `meanings#1#2 == Meaning.Function`: an enum case read as the variable Function (shows when a stage program compiles)\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279586981\n\nTriage 2026-11-06: needs core/: core/passes/library_calls.warp `Meaning.Function` read as variable warning; the warning comes from core's analyzer (enum case vs variable), core/analysis\n\nDone already: no longer reproduces at 64936d6871: gives enum case Meaning.Function in comparison gives yes with no warning",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYU62WQ",
+    "title": "WARP_SELF_HOSTED=1 enum Op { Colon, Assign };…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "self-miscompiles": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCtJsU",
+  "title": "warp self miscompiles comma_list for a print…",
+  "updated": "2026-11-11T22:28:45Z",
+  "key": "self-miscompiles",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:28:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABZGv5oQ",
+   "title": "warp self miscompiles comma_list for a print…",
+   "body": "Original title: warp self miscompiles the brace block parser.warp comma_list builds for a print phrase (listed(\"{\", \"\", [call])): `{ print 1, 2 }` and `f() := { print 1, 2 }; f()` fail 'no field 0', `if yes { print 1, 2 }` 'not a list'; warp pure and Rust print 1 2, and `{ print(1, 2) }` works under self (found on card pure-lane-print-7)\n\nAdded by warp-parser-match with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=279783109\n\nAlso (warp-interviewer, 14:00 binary, compilers from 271ac0fcbe): it is a compile failure, so it fails the whole file: warp self probes/braced_commas.warp prints only Error(\"no field 0\"), not the 2 and other of the lines before it, and the error names no position (errors-name-file). Fixing it should make that probe print 2, other, then pure-lane-data's 'no field a'.\n\nTriage 2026-11-06: needs core/: core/parsing/parser.warp comma_list in a brace block for a print phrase ({ print 1, 2 }); warp self is now the only lane, re-check the repro\n\nDone already: no longer reproduces at 64936d6871: gives warp self { print 1, 2 } now prints 1 2",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "method-spelled": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD5BvQ",
+  "title": "method spelled by its glyph is not read as a…",
+  "updated": "2026-11-11T22:29:10Z",
+  "key": "method-spelled",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:29:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaSuBxw",
+   "title": "method spelled by its glyph is not read as a…",
+   "body": "Original title: class-glyph-operator-method: a method spelled by its glyph, ==(o) := …, is not read as a method (\"unknown name v\"); the word spellings (equals, plus, times) work\n\nAdded by warp-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284755700\n\nTriage 2026-11-06: needs core/: `==(o) := …` inside a class not read as a method: core/parsing/parser.warp operator_method_head handles infix operator forms, not a bare glyph head in a class body\n\nDone already: no longer reproduces at 64936d6871: gives class method ==(o) := x == o.x works: V(1) == V(1) gives yes",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "language features self-hosting showed missing"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "class-member-refusal": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhD5DK4",
+  "title": "a class member that is itself a class is refused",
+  "updated": "2026-11-11T22:29:11Z",
+  "key": "class-member-refusal",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:29:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABaSvRJA",
+   "title": "a class member that is itself a class is refused",
+   "body": "Original title: nested-record-class: a class member that is itself a class, address { street city zip? }, is refused as a field the class does not declare (test_records_classes.warp:4)\n\nAdded by warp-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=284757166\n\nTriage 2026-11-06: needs core/: test_records_classes:4 fails 'outside the core: a field contact does not declare': nested class members in core/passes/classes.warp\n\nDone already: no longer reproduces at 64936d6871: gives class with a class-typed member constructs: Contact{address: Address{street: a}}",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "error-kind-expectations": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEGwVw",
+  "title": "a pairs line expecting error(<errors.data key>)",
+  "updated": "2026-11-11T23:52:50Z",
+  "key": "error-kind-expectations",
+  "agent": "warp-worker-1",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-11T20:41:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T23:52:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABagTkGw",
+   "title": "a pairs line expecting error(<errors.data key>)",
+   "body": "Original title: error-kind-expectations: a pairs line expecting error(<errors.data key>), error(charged_assignment), to tell errors apart without pinning wording\n\nAdded by warp-global-named-capital with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=285655388\n\nTriage 2026-11-06: needs core/: the pairs runner core/native/tests.warp compares expectations; an error(<errors.data key>) expectation needs it to match the error key, not the wording\n\nplan (reviewer-revised, awaiting Interviewer OK): diagnosed facts keep their errors.data key; --value-as-data failure line starts error(<key>); extensions/commands/tests.warp compares error(<key>) exactly. No branch yet.\n\nUser OK 11-11 via warp-interviewer: (A) error key carried from diagnostics, shown only under --value-as-data, tests match error(<key>) (~3 core + ~5 lines)\n\nOK 2026-11-11 via warp-interviewer (user): (A) key travels with the diagnosed fact; first_error prefixes error(<key>) only under --value-as-data; tests.warp matches the key exactly; users never see keys; pass and fail test lines\n\nbranch error-kind-expectations fa11ea81ae: building (smoke + new tests running)\n\nland: error-kind-expectations ad9e950c1c (smoke, test_error_key_expectations, self-check, gate tier 1 green on the merge; test/errors + test/control: no regressions vs main's installed compiler)\n\nFixed in [4be2f850c4](https://github.com/pannous/warp/commit/4be2f850c4f0f54f2cb00441422b4ef4a3dbd125): Merge branch 'error-kind-expectations' (card error-kind-expectations): a pairs line expecting error(<errors.data key>)…",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "lines": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEIRdc",
+  "title": "23 lines of test_python_ruby_definitions.warp…",
+  "updated": "2026-11-11T22:29:25Z",
+  "key": "lines",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:29:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABahyXtA",
+   "title": "23 lines of test_python_ruby_definitions.warp…",
+   "body": "Original title: python-ruby-definitions: 23 lines of test/functions/test_python_ruby_definitions.warp fail on main: def f(*args) / **kw / Ruby-style definitions give 'the call f(…) (no owner)'\n\nAdded by warp-global-map-read with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=285754839\n\ntriage 2026-10-30:\n\nTriage 2026-11-06: needs core/: test/functions/test_python_ruby_definitions.warp still on main; *args/**kw/Ruby-style def heads need the definition reader (core/parsing/parser.warp) or a parser extension with a definition hook\n\nDone already: no longer reproduces at 64936d6871: gives test_python_ruby_definitions.warp: 8 tests passed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9DDcg",
+    "title": "function values in rows and maps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "module-qualified-calls": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEJVnM",
+  "title": "module-qualified calls are read as methods",
+  "updated": "2026-11-11T22:41:25Z",
+  "key": "module-qualified-calls",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-28T09:37:28Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:41:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABai0WjQ",
+   "title": "module-qualified calls are read as methods",
+   "body": "Original title: file words gaps (decision file-words-implicit, P183): module-qualified calls are read as methods: file.append(p, t), math.sqrt(16), os.env(\"HOME\") refuse 'a call of X with N+1 arguments'; delete(path) does not exist in lib/file.warp; a failing write(…) used as a statement drops its Error silently (write into a missing folder prints nothing)\n\nAdded by warp-tables-as-constants with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=285824627\n\nReleased 2026-10-28 by warp-tables-as-constants: parked (user: wasm modules migration first). Nothing written. Plan OK'd (interviewer, core OK): in uses.warp, <module>.<word>(args) of a used module not bound by the program → that module's own word (module·word when names clash); m.floor via c_imports' catalog; lib/file.warp append_file → append(file: File, content: any): bare append(\"log.txt\", \"line\") with two texts is the file word with a warning (File type, path literal ~/p, or \"a\" + \"b\"), a File/path literal silently, a list's append unchanged; file.append stays explicit. Also: delete(path) missing from lib/file.warp. branch: none\n\nTriage 2026-11-06: needs core/: module.word(args) read as methods: card plan names core uses.warp (interviewer core OK); parked by the user (wasm modules migration first)\n\nClosed as obsolete: split at 64936d6871 (11-11 via warp-interviewer): math.sqrt(16) gives 4 and os.env(\"HOME\") works; the rest is the cards file-qualified-call, file-delete-word, write-error-dropped",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "class-value": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEMkfE",
+  "title": "class value inside a list shows fields, not text()",
+  "updated": "2026-11-11T22:29:27Z",
+  "key": "class-value",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:29:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABamB2GQ",
+   "title": "class value inside a list shows fields, not text()",
+   "body": "Original title: a class value inside a list shows its fields, not its text(): use units; [3m + 2m] gives [Length{amount:5 dims:1 unit:'m' scale:1}], 3m + 2m alone gives 5m (found by modules-prebuilt)\n\nAdded by warp-tables-as-constants with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=286036465\n\nTriage 2026-11-06: needs core/: show of an instance inside a list prints fields, not its text()/show(): core/runtime/show.warp\n\nDone already: no longer reproduces at 64936d6871: gives use units; [3m + 2m] prints [5m]",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "glued-negative-refusal": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEeMss",
+  "title": "p={size:5}; p.size -1 refused 'the call size(…)'…",
+  "updated": "2026-11-11T22:29:54Z",
+  "key": "glued-negative-refusal",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:29:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABa4gKeQ",
+   "title": "p={size:5}; p.size -1 refused 'the call size(…)'…",
+   "body": "Original title: dotted-negative-item: p={size:5}; p.size -1 refused 'the call size(…)' — under glued-negative it is p.size then -1 ([5, -1]); a dotted field read heads no call\n\nAdded by warp-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=287191755\n\nTriage 2026-11-06: needs core/: `p.size -1` head-of-call decision is in the parser/arity_overloads (core/parsing/parser.warp glued negative, core/passes/arity_overloads.warp)\n\nDone already: no longer reproduces at 64936d6871: gives p={size:5}; p.size -1 now gives [5, -1] with a warning suggesting p.size - 1 (glued-negative reading)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "europe-berlin": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEkQmY",
+  "title": "2024-07-01T10:30[Europe/Berlin] stays a data view",
+  "updated": "2026-11-11T22:29:57Z",
+  "key": "europe-berlin",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:29:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABa-8_WA",
+   "title": "2024-07-01T10:30[Europe/Berlin] stays a data view",
+   "body": "Original title: zoned-time-literals: 2024-07-01T10:30[Europe/Berlin] stays a data view the emitter refuses ('a data'): needs the zone rules in warp (17 lines, test_time_zones_at_run_time)\n\nAdded by warp-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=287588966\n\nTriage 2026-11-06: needs core/: test_time_zones_at_run_time all red in test/results.txt; zoned-time literal is a data view the emitter refuses: zone rules in warp (lib/time) plus literal lowering (extensions/time_literals.warp / core)\n\nDone already: no longer reproduces at 64936d6871: gives 2024-07-01T10:30[Europe/Berlin] now gives 2024-07-01T10:30+02:00 (correct offset)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYPezHw",
+    "title": "time and date text civil-date arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "class-array-fails": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEtjMw",
+  "title": "class P{age: int}; ps: [P] = [P(1), P(2)] fails",
+  "updated": "2026-11-11T22:30:10Z",
+  "key": "class-array-fails",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:30:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbIZ5Ww",
+   "title": "class P{age: int}; ps: [P] = [P(1), P(2)] fails",
+   "body": "Original title: typed-list-declaration: 'class P{age: int}; ps: [P] = [P(1), P(2)]' fails 'an assignment to `… : …` (no owner)' — a typed list declaration of class instances (test/lists/test_object_list_walk.warp lines 4, 9)\n\nAdded by warp-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=288197836\n\nTriage 2026-11-06: needs core/: test_object_list_walk:9 now passes, :4 fails 'text of node at 3:1' (ps.insert on a typed [P] list): core/emitter lists\n\nDone already: no longer reproduces at 64936d6871: gives class P{age: int}; ps: [P] = [P(1), P(2)] and ps.insert(P(3)) give the list of P; test_object_list_walk:4,9 pass (results.txt:5189)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "as-cast-warning": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhE0-q8",
+  "title": "as/as! for widths below i64 and warning when…",
+  "updated": "2026-11-11T22:30:23Z",
+  "key": "as-cast-warning",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:30:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbPtzCA",
+   "title": "as/as! for widths below i64 and warning when…",
+   "body": "Original title: cast-width-checks: as/as! for fixed widths below i64 (300 as byte refuses, 300 as! byte → 44) and the compile-time warning when a checked conversion of a constant cannot fit (decisions cast-checks, checked-forced-conversions)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=288684719\n\nTriage 2026-11-06: needs core/: no as!/fixed-width byte checks in core or extensions (only '255 as byte' tests); conversion emission and constant-fit warning in core\n\nDone already: no longer reproduces at 64936d6871: gives 300 as byte refuses ('300 does not fit byte (0…255)'), 300 as! byte gives 44",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvwxA",
+    "title": "wasm codegen and numeric types"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "map-membership": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhE5JbA",
+  "title": "JSON map membership with in and has refuses…",
+  "updated": "2026-11-11T22:30:26Z",
+  "key": "map-membership",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:30:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbUOj0A",
+   "title": "JSON map membership with in and has refuses…",
+   "body": "Original title: JSON map membership with in and has refuses collection_contains with one argument\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=288957872\n\nTriage 2026-11-06: needs core/: `in`/`has` on a JSON map lowering to one-argument collection_contains (core/runtime/maps.warp:181 takes two): the call lowering in core/passes\n\nDone already: no longer reproduces at 64936d6871: gives x = {a:1}; \"a\" in x and x has \"a\" both give yes",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYeMwmg",
+    "title": "type system and classes (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "final-value-typing": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhE5oNw",
+  "title": "program's final value of marked number ignores…",
+  "updated": "2026-11-11T22:30:26Z",
+  "key": "final-value-typing",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:30:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbUv7pg",
+   "title": "program's final value of marked number ignores…",
+   "body": "Original title: a program's final value of a marked number type ignores the type's show (decision shown-by-warp): 'use units; 30° * 2' shows 1.0471975511965976 where print shows 60°; 'type Color = int; …show(c: Color) := \"C\"; red' shows 4294901760 (main too)\n\nAdded by warp-shaders with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=288989404\n\nTriage 2026-11-06: needs core/: only '\"\" + 30° * 2' is tested (test_marked_numbers:3 green); the program's bare final value still ignores the type's show: final-value show path (core/native/driver + core/runtime/show.warp)\n\nDone already: no longer reproduces at 64936d6871: gives use units; 30° * 2 now shows 60°",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "min-after": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhE8cEI",
+  "title": "30 min after a number is unit minute; min(a, b)…",
+  "updated": "2026-11-11T22:30:40Z",
+  "key": "min-after",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:30:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbYAmhQ",
+   "title": "30 min after a number is unit minute; min(a, b)…",
+   "body": "Original title: min-unit-arity: `30 min` after a number is the unit minute, a call min(a, b) stays extrema's; implicit_modules should choose by arity (a non-call counts as arity 0); same for `2dot` (math/draw dot vs the dot unit)\n\nAdded by warp-units with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289173570\n\nTriage 2026-11-06: no core change needed: `2 h + 30 min` still red (test/numbers/test_unit_word_keys.pairs.warp:13 unknown name min); choose unit vs extrema by arity in extensions/implicit_uses.warp\n\ncore (sprint-units-time): same root as spaced-unit-comparison: 2 h + 30 min == 150 min phrases as [2, h + 30, min == 150, min]\n\nDone already: no longer reproduces at 64936d6871: gives 2 h + 30 min now gives 2.5h",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "plural-singular-check": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhE8vCM",
+  "title": "plural rule asks first whether singular is a unit",
+  "updated": "2026-11-11T22:30:42Z",
+  "key": "plural-singular-check",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-31T07:23:26Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:30:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbYSD0w",
+   "title": "plural rule asks first whether singular is a unit",
+   "body": "Original title: unit-plurals: the plural rule (a final s of a type word is a list of it) asks first whether the singular is a unit: 2 kilograms is 2 kg (user decision unit-plurals)\n\nAdded by warp-units with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289192995\n\nReleased 2026-10-31 by warp-units: parked (user: discuss later). Analysis: plural_type_word (core/analysis/words.warp) fires only when the singular is a type word (int, text …, class plurals like Points); unit names are no type words, so no plural→list conversion meets `2 kilograms` and there is nothing to suspend. kilograms fails because (1) units isn't loaded: the word index lists only literal definitions (card word-index), (2) the reading rule doesn't come (card module-rule-unnamed). Alternative shape: implicit_modules tries a free word's -s/-es stem against the index (~3 lines prelude_words.warp) plus module-rule-unnamed; or units as types\n\nTriage 2026-11-06: needs a user decision: parked by the user ('discuss later'); test_unit_literals.pairs.warp:11 `2 kilograms` still 'unknown name kilograms' (results.txt): resolve plural unit words by an -s stem lookup in implicit uses (extensions) or treat units as types?\n\nuser (round 9-10): lib/units declares singular+plural unit words as aliases; sprint-units-time\n\ncore (sprint-units-time): rule listings are literal and units.warp repeats its unit list in ~15 rules; the elegant form needs named listings (where $u in unit_words; rewrites.warp rule_needs/membership read literals only)\n\nClosed as obsolete: duplicate of unit-spellings-index",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "spaced-unit-comparison": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhE80J0",
+  "title": "spaced unit before a comparison splits its amount",
+  "updated": "2026-11-11T08:13:37Z",
+  "key": "spaced-unit-comparison",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T18:33:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T08:13:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbYWevg",
+   "title": "spaced unit before a comparison splits its amount",
+   "body": "Original title: unit-split-amount: a spaced unit before a comparison splits its amount: `2 L == 2000 cm` parses as [2, (L == 2000), cm], so the line is a list (a truthy list passes the test harness: test_unit_definitions.pairs.warp:4..11, 26 pass spuriously); and `2000 cm³` applies ³ to the product (8e9 cm³). Parser/rule shape needed; lib/rule_words.warp unit_bound leaves such lines alone\n\nAdded by warp-units with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289198237\n\nTriage 2026-11-06: needs core/: parser shape for spaced units before a comparison (core/parsing/parser.warp); lib/rule_words.warp no longer exists\n\nUser 11-10 via warp-interviewer: it should follow from the general rule: a number next to something is that number times it (implicit multiplication), and multiplication binds tighter than equality/comparison. If that reading doesn't hold, OK for the ~15 extension lines (rule_words.warp unit_rejoined + then/do rule) + 3 lib/units.warp rules.\n\nWIP branch spaced-unit-comparison 790e339966, NOT for landing: its extension phrase rule turns 2 h + 30 m == 150 m into a silent 2h. Root cause: core operand_run (rewrites.warp:2121) leaves out == != and/or and joins the trailing words into the rightmost operand whatever their precedence. Core shape (~20 lines) is with the Interviewer. The if/while head rule and the long unit names work. test_time_of_day:4/6 follow instant-vs-duration (stale tests).\n\nUser OK 11-11: ~20 core lines operand_run by precedence, == != and or as operations; phrase rule goes; time_of_day:4,6 stale → test_triage.\n\nland: spaced-unit-comparison f72027db5b — core operand_run by precedence (user OK 11-11 option A); smoke/self-check/gate green, numbers no regressions; handed to warp-integrator\n\nland: spaced-unit-core e36d8433e7 — core part only (Interviewer split 11-11); spaced-unit-comparison branch is superseded, if/while rule waits on review, long names wait on module-rule-words\n\nFixed in [53c19dc573](https://github.com/pannous/warp/commit/53c19dc573078c29b3fcf1f1074377b0614adda8): Merge repl-bash-commands (user OK (a) 11-11): in warp repl a line warp refuses runs through sh when its first word is on PATH; a typo keeps warp's error",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "glued-should": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhE9Amc",
+  "title": "glued `3m` should be unit even where program…",
+  "updated": "2026-11-11T14:49:19Z",
+  "key": "glued-should",
+  "agent": "warp-dot-call-plan",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-10T23:24:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T13:51:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbYijGQ",
+   "title": "glued `3m` should be unit even where program…",
+   "body": "Original title: glued-unit-over-variable: glued `3m` should be the unit even where the program binds m (`use units; m = 5; str(3m)` \"3m\", got \"15\"; also s = 2; 0.5s, s = 2; 9.8 m/s², h = 2 inch; 3 km/h): the parse gives 3*m, glued and spaced alike; needs the parser to mark a glued unit (core). 6 lines in data/units-check\n\nAdded by warp-units with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289210983\n\nTriage 2026-11-06: needs core/: no glued-unit mark in the parser (grep glued_unit: none); the card itself says the parser must mark a glued unit (core/parsing)\n\nexplored: decided by unit-after-number (decisions.md:110). Root: parser.warp:3066 with_glued_factor makes glued 3m the same 3*m node; rewrites.warp:1375 typed_as lets the program's m hide the library Unit. Asked warp-interviewer for core OK on A (glued mark via attributed(), typed_as library-first under it, ~10-15 lines).\n\nInterviewer 11-11: A OK'd as implementing decision unit-after-number (mark glued number+name, typed_as prefers the library Unit, hint); 3x/2π/3ⅈ stay multiplication. Spelled units → card in Later.\n\nland: glued-should f749b12c2d. Shape A, decision unit-after-number. Fixes 5 of 8 triage lines. units_after_numbers 16, 20 (spaced compound units) and 30 (440/s expectation) are left. Smoke, self-check and gate green\n\nFixed in [26babdcb01](https://github.com/pannous/warp/commit/26babdcb01c665238601596a143ed147c4c44145): Merge origin/main into batch 2′ (lib modules, samples, scripts since its build)\n\nUser OK 11-11 via warp-interviewer: compound unit beside a variable (branch compound-unit-beside-variable 74a1d8215a): after a number the unit wins with the shared hint, spaced 3 km / h too (user reconfirmed); extension + hint row + lib, and its 1 core line in rewrites.warp\n\nFixed in [566f5bd7c3](https://github.com/pannous/warp/commit/566f5bd7c379b88bfc003d0b127a1dd62e7df046): Merge glued-should (decision unit-after-number, shape A): a name glued to a number is the library's unit even where the program binds it, with the decided hint",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "spaced-definition-pipe": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFAofc",
+  "title": "pipe composition of spaced definition: unknown…",
+  "updated": "2026-11-11T22:30:42Z",
+  "key": "spaced-definition-pipe",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T14:05:56Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:30:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbcMu5Q",
+   "title": "pipe composition of spaced definition: unknown…",
+   "body": "Original title: pipe composition of a spaced definition: 'square x := x*x; f := square|sqrt; f 3' → unknown name x (test_pipe_stages 12-25 red in the 2026-10-31 baseline, found by warp-operators)\n\nAdded by warp-operators with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289448439\n\nTriage 2026-11-06: no core change needed: spaced definition 'square x := …' composed with | is sugar (extensions/); test_pipe_stages repro\n\ncore (sprint-spec): rewrite ($f := $v) => ($f = $v) where $v is function works in a program, not in extensions/sugar (:= lowered before sugar)\n\nReleased 2026-11-06 by warp-sprint-spec: bulk take undone: owned only while worked on (user, one owner per card)\n\nDone already: no longer reproduces at 64936d6871: gives square x := x*x; f := square sqrt; f 3 now gives 3",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "language features self-hosting showed missing"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "randomized-type-check": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFFWiM",
+  "title": "type Randomized = list or number or type is…",
+  "updated": "2026-11-11T22:30:56Z",
+  "key": "randomized-type-check",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:30:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbhC3lQ",
+   "title": "type Randomized = list or number or type is…",
+   "body": "Original title: union-alias-type-member: type Randomized = list or number or type is refused (an assignment to a type)\n\nAdded by warp-units with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289757731\n\nTriage 2026-11-06: needs core/: no test or fix for a union alias naming `type` as a member (test_unknown_union_member covers list or number only); type declaration reading in core/passes\n\nDone already: no longer reproduces at 64936d6871: gives type Randomized = list or number or type now accepted (no refusal)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbUQzww",
+    "title": "type system and classes (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "infix-operator-parse": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFHjeQ",
+  "title": "def mod(a, b) {…} and rewrite/def/infix operator…",
+  "updated": "2026-11-11T22:31:00Z",
+  "key": "infix-operator-parse",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:30:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbjqBSA",
+   "title": "def mod(a, b) {…} and rewrite/def/infix operator…",
+   "body": "Original title: def mod(a, b) {…} and rewrite/def/infix operator of any infix alias word (mod, upto) parse the word as the operator: an alias word glued to ( or before := should stay a name; patch data/patches/word-alias-stays-name.patch (parser aliased_operator_at names_word)\n\nAdded by warp-quality with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289902052\n\nTriage 2026-11-06: needs core/: parser aliased_operator_at/names_word (core/parsing/parser.warp); test/operators/test_operator_spellings.pairs.warp:37 pins `def mod(a, b)`\n\nDone already: no longer reproduces at 64936d6871: gives def mod(a, b) { a + b }; mod(1, 2) gives 3",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYlA5wg",
+    "title": "parsing and braceless calls (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "calling-list": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFILYY",
+  "title": "calling a list item directly, hs#i(d), says not a…",
+  "updated": "2026-11-11T22:31:01Z",
+  "key": "calling-list",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:30:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbkWtpg",
+   "title": "calling a list item directly, hs#i(d), says not a…",
+   "body": "Original title: calling a list item directly, hs#i(d), says 'not a function' (f = hs#i; f(d) works)\n\nAdded by warp-markup with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=289942918\n\nTriage 2026-11-06: needs core/: calling an index expression hs#i(d) as a function: call lowering in core/passes / core/emitter/closures.warp\n\nDone already: no longer reproduces at 64936d6871: gives hs = [x => x + 1]; hs#1(2) gives 3",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "error-value-missing": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFJW8Q",
+  "title": "a program's error \"bad\" is no Error value: it…",
+  "updated": "2026-11-11T22:31:12Z",
+  "key": "error-value-missing",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:31:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABblsaIg",
+   "title": "a program's error \"bad\" is no Error value: it…",
+   "body": "Original title: error-value-shape: a program's error \"bad\" is no Error value: it prints class error \"bad\" and node_is_error does not see it (failed does), so errors-one-rule's raise skips it; f(x) := error \"bad\"; r = f(1) runs on\n\nAdded by warp-float-param-typing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=290020292\n\nTriage 2026-11-06: needs core/: error \"bad\" is not an Error value node_is_error sees (core/emitter/runtime_words.warp:199 error: error_node vs is_error: node_is_error)\n\nDone already: no longer reproduces at 64936d6871: gives f(x) := error \"bad\"; r = f(1) now raises \"bad at 1:9\" instead of running on",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "date-values-native": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFRQpU",
+  "title": "dates don't order natively, a zoned time…",
+  "updated": "2026-11-11T22:31:16Z",
+  "key": "date-values-native",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:31:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbtsPcg",
+   "title": "dates don't order natively, a zoned time…",
+   "body": "Original title: date-values-native: dates don't order natively ('no order between data 2024-12-25 and data 2025-01-01'), a zoned time 2030-07-01T09:30[America/New_York] is 'outside the core: a data' (samples/numbers/dates.warp:23)\n\nAdded by warp-quality with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=290538133\n\nTriage 2026-11-06: needs core/: samples/numbers/dates.warp:23 zoned literal; handover adfd26546 says both pieces need core/ (data dates ordering, zoned time in emitter)\n\nHandover (was notes/handover/date-values-native.md):\n# date-values-native, instance-copy: blocked on core\n\nWritten 2026-11-02 by a cloud worker (lib/-only rules). Nothing of either card can land in lib/ alone: every piece\nthat fails in samples/numbers/dates.warp and samples/objects/references.warp sits in core/. The pieces, each with\nits smallest core shape, for the Interviewer:\n\n## date-values-native (samples/numbers/dates.warp)\n\n1. Dates do not sort: `sort([2024-03-01, 2024-01-01])` → \"no order between data … numbers order with numbers\".\n   core/runtime/ordering.warp node_order has no Kind.Time branch; `<`/`>` work (times.warp time_holds).\n   Shape: in node_order, two times order by time_holds (relation 0, then equality), ~3 lines. Its error word\n   \"data\" for a time comes from the kind word, show.warp/types.warp: a time should be named \"time\".\n2. A zoned literal is \"a data\": `2024-07-01T10:30[Europe/Berlin]` → \"outside the core: a data\".\n   core/emitter/times.warp moment_parts returns [] for `[Zone]`, and runtime time_text traps on TimeFormCode.Zoned\n   (time_form_not_in_warp). The zone rules exist in plain warp now (lib/time.warp time_zones, zone_offset,\n   zone_instant), so the shape is: the emitter makes a zoned time node (wall position, zone index into\n   lib/time's time_zones, offset from zone_offset at compile time), time_text prints `…+02:00[Europe/Berlin]`,\n   time_field_of takes the zone's seconds. Already-written red tests: test/types/test_time_values_at_run_time*,\n   test_time_zones_at_run_time*, test_time_kinds_are_types:11, test_time_type_names:9.\n3. `moment in \"Europe/Berlin\"` is read as containment and gives no; it should be the zoned time (and\n   `zoned(t, zone, disambiguation: …)` is unknown). Needs (2) first, then `in` of a time and a text routed to a\n   lib word (a typed infix operator `in(t: time, zone: text)` once the seed reads it).\n4. `start.hour` of `now`: now is lib/time's Instant class (ms), which has no wall-clock fields. Adding them to\n   Instant in lib (offset by TZ through zone_named, time_field_of on the wall clock: tried, works in every zone)\n   breaks time literals: a class method one class declares becomes the global `hour(self)`\n   (core/passes/class_methods.warp), so `\"at \" + meeting.hour` on a time literal calls Instant's method whenever\n   lib/time is in scope (the sample uses `now`, so it always is). The same bug already hits\n   `\"w \" + d.weekday` (lib/time's weekday(ms) function wins over the time's own field) — trap at\n   lib/time.warp day_number. Shape: a value statically a time reads the time fields (emitter times.warp\n   time_fields) as fields, before any function or method of that name (class_methods' routing by static type\n   already does this for runtime words: add the time field names to that set). Then the Instant fields land\n   in lib/ as tried. Also `local_offset`, the core host word for an instant's wall clock, is answered by no\n   host (core/native/driver.warp).\n\n## instance-copy (samples/objects/references.warp)\n\n1. `copy(mine)` resolves to lib/memory's copy(bytes, at) by the auto-use hint (\"copy is memory's\") and fails\n   \"not a list\". lib/prelude.warp declares `instance_copy(x, shallow): same as x from warp`, but no runtime word\n   implements it and core/emitter/runtime_words.warp maps no `copy` call to it. Plain warp cannot copy an\n   instance: it lives in a struct of its class (maps.warp instance_set), and no generic constructor is\n   reachable from lib. Shape: runtime instance_copy (struct of the same class, each field copied deep unless\n   shallow; lists by node_copy, maps entry by entry), and the prelude word\n   `copy(x, shallow: bool = no) := instance_copy(x, shallow)` over memory's.\n2. `mine === ours` → \"outside the core: the operator === on int\": === of two instances (identity, ref.eq of the\n   structs) is missing in core/emitter/operators.warp.\n\n## How to test\nSmoke test only after the core change; the sample runs are the outcome tests (plus the red test/types files above).\n\nDone already: no longer reproduces at 64936d6871: gives 2024-12-25 < 2025-01-01 gives yes; zoned literal prints 2030-07-01T09:30-04:00",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYPezHw",
+    "title": "time and date text civil-date arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "inline-code-lets": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFSmpY",
+  "title": "inline code lets fast_math's sin take over inside…",
+  "updated": "2026-11-11T22:31:27Z",
+  "key": "inline-code-lets",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:31:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbu_ATA",
+   "title": "inline code lets fast_math's sin take over inside…",
+   "body": "Original title: inline-lexical-sine: inline code lets fast_math's sin take over inside math's sine body (0.8414709848078937 vs the file's exact 0.8414709848078965), against decision library-words-lexical\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=290626198\n\nTriage 2026-11-06: needs core/: inline vs file lexical library words (decision library-words-lexical) is core/passes; likely changed by zero-bake linking: re-probe first\n\nDone already: no longer reproduces at 64936d6871: gives sine(1.0) gives exact 0.8414709848078965 with use fast_math; use math",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbksKCA",
+    "title": "key synonym lowercase (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "module-word-lexical-inline": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFSmtM",
+  "title": "linked module's word takes over inside another…",
+  "updated": "2026-11-11T22:31:28Z",
+  "key": "module-word-lexical-inline",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:31:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbu_E5g",
+   "title": "linked module's word takes over inside another…",
+   "body": "Original title: inline code: a linked module's word takes over inside another module's body (use fast_math; use math; sine(1.0) gives fast_math's sin, 0.8414709848078937, a file gives math's own 0.8414709848078965): library-words-lexical broken inline\n\nAdded by warp-units with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=290626259\n\nTriage 2026-11-06: needs core/: inline code lets fast_math's sin win inside math's body: library-words-lexical binding for linked modules in core/passes (rewrites/prelude_words)\n\nDone already: no longer reproduces at 64936d6871: gives use fast_math; use math; sine(1.0) gives 0.8414709848078965",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbksKCA",
+    "title": "key synonym lowercase (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "once-alarm": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFUuk4",
+  "title": "test_reactive_ports.warp:23 once alarm gives…",
+  "updated": "2026-11-11T22:31:31Z",
+  "key": "once-alarm",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T14:04:45Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:31:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbxIMhw",
+   "title": "test_reactive_ports.warp:23 once alarm gives…",
+   "body": "Original title: baseline-stale-listen: test_reactive_ports.warp:23 once alarm … gives 'the call live(…) at prelude.warp (in listen)' on main, green in the stored baseline (76d64294e8)\n\nAdded by warp-speed with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=290765390\n\nTriage 2026-11-06: no core change needed: still red: test/results.txt:1542 test_reactive_ports.warp:23 'the call live(…) at prelude.warp (in listen)'; fix in lib/prelude.warp listen\n\ncore (sprint-runtime-cleanup): emit alarm{level: 3} wraps level: 3 in live(…): core/passes/rewrites.warp:1185 varying counts a pair key as a read; fix: read_now without a pair key\n\nReleased 2026-11-06 by warp-sprint-runtime-cleanup: bulk take undone: owned only while worked on (user, one owner per card)\n\nDone already: no longer reproduces at 64936d6871: gives test_reactive_ports.pairs.warp:23 no longer red in results.txt (only :7,:24-26 red)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXul1KQ",
+    "title": "timers and signal handlers re-entrancy"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
  }
 }
