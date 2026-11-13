@@ -15,9 +15,9 @@ by their words. After its `use`, a module's qualified words may be called bare: 
 no program uses them, and their words (`width`, `held`) never bring them in, so a program's free `width` opens no
 window. Why, and how to add a module to each folder: [[standard library|standard-library]] "Library folders".
 
-## Compiled in, not linked at run time
+## standard modules
 
-A standard module is compiled together with the program, and only the definitions the program reaches come along;
+A standard module (math, ...) is compiled together with the program, and only the definitions the program reaches come along;
 whatever the finished module never calls is dropped. So types flow across the whole program and a small program
 stays small. There is no shared std module: each program carries its own copy, which costs caching across apps but
 keeps whole-program types and the size budget.
