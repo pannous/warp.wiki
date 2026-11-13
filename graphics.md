@@ -100,6 +100,9 @@ Natively `use draw` draws on the GPU when a window is open. Heavy maps of float 
 f32 with a one-time notice; `@cpu` on a map, block, function or program keeps them exact in f64.
 samples/acceleration/gpu_map.warp.
 
+The graphics libraries are GPU-first: every list a `lib/` graphics module builds for paint, a compute shader or a
+shader is a GPU list from the start, `xs: [f32] = …` or `xs: [vec4] = …`, uploaded in one copy, never walked.
+
 ### Fields and passes
 
 Data that stays on the GPU is a **field**: a grid or a list with a shape and an element type. Warp decides whether a
