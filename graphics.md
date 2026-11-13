@@ -128,6 +128,18 @@ paint([ink, spread, show])
 
 A pass that needs values of its own names them beside it: `paint([poisson with {which: 1}, poisson with {which: 2}, show])`.
 
+A field can be declared as a value, with the numbers it holds at each cell and its size, and drawn by warp
+functions: `velocity: advect` in the list draws the field velocity with `advect(x, y)`, its value at each cell.
+A function reads a field at a cell, `velocity(x, y)`, filtered between cells. The last function paints, as `paint(f)`
+does, at the painting's size:
+
+```warp
+ink = field(1, 320, 180)
+spread(x, y) := (ink(x - 1, y) + ink(x + 1, y) + ink(x, y - 1) + ink(x, y + 1)) / 4
+show(x, y) := [ink(x / 3, y / 3), 0, 0]
+paint([ink: spread, show])
+```
+
 Computing on the GPU uses the same words as on the CPU: `xs.map(f)`, `xs.reduce(f)`, `xs.scan(f)`, each one a GPU
 kernel translated from the warp function `f`. Reading a field back on the CPU copies it from the GPU.
 
