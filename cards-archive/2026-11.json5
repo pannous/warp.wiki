@@ -79728,5 +79728,404 @@
    "type": "Issue"
   },
   "left_board": "2026-11-13"
+ },
+ "since-batch": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhH5Fds",
+  "title": "since batch 6 fail: every fast_* gives Error",
+  "updated": "2026-11-11T22:48:50Z",
+  "key": "since-batch",
+  "agent": "warp-worker-4",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-11T18:58:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T22:48:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABeYDLSQ",
+   "title": "since batch 6 fail: every fast_* gives Error",
+   "body": "Original title: machine-math-link: since batch 6 (2c28afd042) test/modules/test_machine_math.pairs.warp:3-10 fail: every fast_* gives Error(\"extended_decimal: its module isn't linked, nor the program's (extension.warp runtime_modules)\"). The lines came with unused-lib-modules (retired cloud worker, tests written before batch 5); module-dependency-record (864e6ccadf) replaced runtime_modules with signature links, so a module machine_math needs at run time (extended_decimal) is no longer linked. Owner: warp-worker-4\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=301536731\n\nRun directly the installed warp gives 2.7182818284590455 for 'use machine_math; fast_exp(1.0)': only warp test of test_machine_math.pairs.warp fails (the harness's linking or the file's header), not the plain program\n\ncause (worker-4): not module-dependency-record (a compiler built at 753a7089a0^1 fails the same). fast_sin… are global words; their module arrives late (with_type_module_uses → global_word_modules → with_module_uses) after with_implicit_uses settled runtime modules, so machine_math's 19-place decimals never link big_numbers; explicit 'use machine_math' works. Shape: with_module_uses adds the runtime modules the late modules reach (2 lines), sent to reviewer + Interviewer.\n\nworker-4: fixed at the root by warp-worker-6's implicit-module-linking (global words resolved early). The late-path remainder (type/tag/sugar modules arriving late don't bring runtime modules) has no real case: type modules are all prebuilt (their own imports link at load), the late tag/sugar modules that aren't prebuilt (markup, sound …) and the global ones (fractions, markdown …) write no big-number form outside comments and texts. Not built (no core for edge cases); close with worker-6's landing.\n\nfixed at the root by implicit-module-linking (warp-worker-6); closes with its landing\n\nsame red as implicit-module-linking: fixed by 26cf83257e (branch implicit-module-linking b7ecc4c5e4, handed to integrator); close with that commit once it lands",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABeP_Iew",
+    "title": "module linking for built programs"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "implicit-module-linking": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhH5oMs",
+  "title": "module linked implicitly does not bring modules",
+  "updated": "2026-11-11T22:48:35Z",
+  "key": "implicit-module-linking",
+  "agent": "warp-worker-4",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-11T19:54:28Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T22:48:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABeYn_ug",
+   "title": "module linked implicitly does not bring modules",
+   "body": "Original title: implicit-module-runtime: a module linked implicitly by its word does not bring the runtime modules it needs: fast_sin(1.0) without use fails 'extended_decimal: its module isn't linked, nor the program's (extension.warp runtime_modules)', with use machine_math it gives 0.8414709848078937. test_machine_math:3-10 red since cda396e363 (unused-lib-modules' new tests, retired cloud worker); runtime_modules_reached reads only written uses + found, maybe 83fbb8b4a0's 'big_numbers found from the parsed tree'. reds: implicit-module-runtime\n\nAdded by warp-worker-6 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=301572299\n\nroot cause: name_defined_in (core/passes/prelude_words.warp) skips export/public but not global, so global f(…) library functions never reach the index's word section and get no implicit use; shape (1 line) sent to warp-interviewer + warp-reviewer for OK\n\nworker-6: root cause corrected: global defs are indexed (json's are words); machine_math, fractions, geometry, xml, yaml, toml are missing from core/passes/rewrites.warp std_module_names, so they link only by the late global path (global_word_modules), which brings no runtime modules: warp-worker-4's since-batch fix lands for it\n\nReleased 2026-11-11 by warp-worker-6: done: root cause found; left: warp-worker-4's late-path runtime modules fix (card since-batch); branch: none\n\nwarp-worker-4: shape sent to interviewer: (A) late-path runtime modules 1-2 lines, or (B) std_module_names derived from lib/ (55 listed of 109 files; ~2x module prebuilds), recommend measuring B in a worktree first. Waiting on OK.\n\nOK 11-11 via warp-interviewer: (A) late-path modules join runtime_modules_reached (1-2 lines, red fix); (B) not now: overlaps whole-wasm-reads (worker-5) and its separate decision on deriving std_module_names\n\nOK 11-11 via warp-interviewer: build (A) only: late-path modules join runtime_modules_reached (1-2 lines core), fix of a red; B not built (owned by warp-worker-5's whole-wasm-reads).\n\nland: implicit-module-linking b7ecc4c5e4\n\nFixed in [89c84126bd](https://github.com/pannous/warp/commit/89c84126bdcb1f445f5b0516bcdf0a1db3148edd): Merge origin/main into the batch",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABeP_Iew",
+    "title": "module linking for built programs"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "text-instance": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhH53Hs",
+  "title": "text(x) of an instance of another class gives ø",
+  "updated": "2026-11-11T22:40:07Z",
+  "key": "text-instance",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:40:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABeY4qYQ",
+   "title": "text(x) of an instance of another class gives ø",
+   "body": "Original title: linked-format-text-nil: inside a module, text(x) of an instance of another linked module's class whose text form is `format as text` (no text() method) gives ø: lib/uncertain with format as text instead of text() makes `use units; text(6.0m ± 0.3)` fail 'ø has no +' in units' quantity_text(text(q.shown())). A wrong value (ø), not a refusal. Found on text-print-ignore.\n\nAdded by warp-worker-4 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=301587579\n\nDone already: no longer reproduces at 64936d6871: gives use units; use uncertain; text(6.0m ± 0.3) gives \"6.00 ± 0.30m\" (not ø, no error)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "ground-tiles": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhH7IJM",
+  "title": "ground tiles are unused since million_trees paints",
+  "updated": "2026-11-11T19:38:12Z",
+  "key": "ground-tiles",
+  "agent": "warp-forest",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-11T19:18:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T19:38:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABeaCxAA",
+   "title": "ground tiles are unused since million_trees paints",
+   "body": "Original title: lib/forest.warp: ground tiles (forest_ground, GROUND_CAP, Canopy.scenery) are unused since million_trees paints the meadow per pixel in its sky pass; per-vertex projected tiles fold when a corner is behind the eye. Drop them (test_forest pins scenery=13 → Interviewer)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=301670547\n\nland: ground-tiles 10b1affc02\n\nFixed in [27aa95bd30](https://github.com/pannous/warp/commit/27aa95bd303f80dc6d33929dade7bc14d3f327b2): Merge ground-tiles: lib/forest builds no ground tiles, which nothing draws since the sky pass paints the meadow; scenery is the sky alone (test_forest 13 → 1, 2413 → 2401 sprites, Interviewer OK)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd69pMA",
+    "title": "major code cleanup and simplification. (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "defaulted-parameter": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhH7Sdg",
+  "title": "function with defaulted parameter passed as value",
+  "updated": "2026-11-11T22:40:08Z",
+  "key": "defaulted-parameter",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T22:40:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABeaNkeg",
+   "title": "function with defaulted parameter passed as value",
+   "body": "Original title: default-through-function-value: a function with a defaulted parameter passed as a value is called with fewer arguments and fails 'wrong number of arguments' (with_members(n, declared_only) after declared_only(n, typed: bool = no) broke every module's prebuild); a call through a function value should fill the defaults as a direct call does\n\nAdded by warp-worker-6 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=301681112\n\nDone already: no longer reproduces at 64936d6871: gives declared(n, typed: bool = no) := n; [1].map(declared) gives [1]",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABX9DDcg",
+    "title": "function values in rows and maps"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "repl-instance-followups": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhH9IqQ",
+  "title": "reviewer follow-ups on warp-repl-instance",
+  "updated": "2026-11-11T23:53:06Z",
+  "key": "repl-instance-followups",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-11T22:49:00Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-11T23:53:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABeb6eEg",
+   "title": "reviewer follow-ups on warp-repl-instance",
+   "body": "Original title: linked-lookups: reviewer follow-ups on warp-repl-instance: one kind table in kind_changes (drop kinds_held), linked image globals as a set for linked_global (interviewer OK 11-11)\n\nAdded by warp-parsing-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=301802148\n\nland: linked-lookups 4fb04fcc1c\n\nOK 11-11 via warp-interviewer: reviewer follow-ups on the landed console work, no behavior change, core smaller (drop kinds_held; linked image globals as a set), +8/-6\n\nFixed in [0c3952da93](https://github.com/pannous/warp/commit/0c3952da93067cd25c0b956dc461dc7f8adbc5a0): Merge branch 'linked-lookups' (card repl-instance-followups): reviewer follow-ups on warp-repl-instance",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbksKCA",
+    "title": "key synonym lowercase (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "cursor-branches": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhH989M",
+  "title": "17 Cursor-agent branches never handed off",
+  "updated": "2026-11-12T02:22:12Z",
+  "key": "cursor-branches",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-12T01:38:50Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-12T02:22:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABecsMSw",
+   "title": "17 Cursor-agent branches never handed off",
+   "body": "Original title: 17 Cursor-agent branches origin/cursor/* (11-11 07:40–20:41) never handed off, nothing on main: gpu-nanite chain (1-depth, 2-cull, 3-lod, 4-occlusion v1+v2, horizon-v3, atlas-bin), forest-quality, ez-tree-meshes, ffi-byval-struct, gpu-fish-sample, aquarium-madai, headless-wgpu-adapter-fix, gpu-multipass-fluid-25d; forest-quality and multipass-fluid touch core/native/driver.warp and extensions/c_imports (core OK needed); overlap lib/forest\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=301855699\n\nuser 11-11: driver.warp and c_imports parts already OK'd; user reviews tomorrow morning\n\nOK 11-11 via warp-supervisor (user): the driver.warp + c_imports parts (ffi-byval-struct d8b4e99f48) land through warp-integrator; reviewer fixes applied. Tips: forest-quality (⊃ ez-tree, ffi-byval, nanite v2 chain, horizon-v3, atlas-bin), multipass-fluid (⊃ ffi-byval), aquarium-madai (⊃ gpu-fish-sample); v1 chain + headless-wgpu-adapter-fix superseded by ffi-byval\n\nUser OK 11-11 via warp-interviewer: struct by value lands trimmed (size parsed once by the extension, driver passes it through), type word bytesN (bytes40), not sN; general version parked on ffi-libffi\n\nUser OK 11-11 via warp-interviewer: forest-quality's big ez_trees assets (42 MB) stay outside git in /Users/me/dev/angles/warp-assets/ez_trees, linked from samples/graphics/ez_trees (ignored); small meshes + scripts in git; samples say loudly when missing\n\nUser OK 11-11 via warp-interviewer: ez_trees big assets outside git, linked. Layout: samples/graphics/ez_trees/ tracked (5 small .eztree, NOTICE.md, atlas.sources, atlas.txt); samples/graphics/ez_trees/large → /Users/me/dev/angles/warp-assets/ez_trees (hero/, canopy/, textures/, *.rgba, atlas.bin), git-ignored; one symlink so the pinned small meshes keep their path\n\nUser 11-11 via warp-interviewer (replaces the linked folder): big ez_trees assets just git-ignored in place in samples/graphics/ez_trees; scripts + small pinned meshes committed\n\nSuperseded by user 11-11: big ez_trees assets stay in samples/graphics/ez_trees/, git-ignored there (no outside folder, no symlink); scripts + 0.57 MB small meshes committed; samples say loudly which script regenerates the rest\n\nReleased 2026-11-11 by warp-forest: agent gone (warp-forest); branch: none\n\npart 1 landed: cursor-aquarium (aquarium-madai + gpu-fish-sample) in bcc2d3c21a\n\nland: cursor-byval 2bd63af9a1 (phase A: bytesN by-value struct in driver/extension/foreign.c, gpu.warp unchanged); phase B = gpu.warp info: bytes40 after after-push installs the new native warp\n\nland: cursor-fluid 459924d533 (parts 2+3: cursor-byval inside; reds: gpu-pass-tests)\n\nforest part (cursor-forest 6d49e2aa6a, on cursor-fluid): decided (reversible) that the mesh forest is its own sample samples/graphics/ez_forest.warp; million_trees.warp stays the billboard forest that runs anywhere (playground). read_tree_mesh refuses a missing file naming scripts/ez_tree. Big assets ignored via samples/graphics/ez_trees/.gitignore. Brings a 1-line lib/prelude.warp change (shader_value keeps a text: a storage array read from a file)\n\nland: cursor-forest fe87f0eb00 (⊃ cursor-fluid ⊃ cursor-byval). Left: phase B (gpu.warp info: bytes40) after the native warp install; copy ignored ez_trees assets to main checkout; then the user deletes the 17 origin/cursor/* branches\n\nland: cursor-forest-2 d7a0814c01 (part 4 squashed onto cursor-fluid 459924d533, same tree as fe87f0eb00, no asset history; largest blob pine.eztree 194 KB). cursor-forest fe87f0eb00 is withdrawn\n\nFixed in [1cff71cbb5](https://github.com/pannous/warp/commit/1cff71cbb5f1096ceb76133cea14efddd44bdbe1): Merge branch 'cursor-forest-2' (card cursor-branches): 17 Cursor-agent branches origin/cursor/* never…\n\nparts 2-4 (byval, fluid, forest) landed in 47f165e42a; open: phase B gpu.warp info: bytes40 after the native install\n\nlanded 47f165e42a (parts 1-4); 17 origin/cursor/* + cursor-byval/fluid/forest branches deleted; big ez_trees assets copied into main checkout (ignored). Phase B open: branch cursor-byval-b 54473ddc41 (gpu callbacks info: bytes40), waits for the installed native warp with bytesN\n\nland: cursor-byval-b 8fd02c94e5\n\nFixed in [2dd8e2b3a4](https://github.com/pannous/warp/commit/2dd8e2b3a4b12a88bc6ab12cb975cb6fe056c6e5): Merge cursor-byval-b (card cursor-branches phase B): the four wgpu callback infos go by value as bytes40, not handle",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd69pMA",
+    "title": "major code cleanup and simplification. (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "sync-main-race": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhH-NR0",
+  "title": "up_to_date_main races in shared main checkout",
+  "updated": "2026-11-11T22:49:40Z",
+  "key": "sync-main-race",
+  "agent": "warp-quick-fix",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-11T22:48:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-11T22:49:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABec7S_Q",
+   "title": "up_to_date_main races in shared main checkout",
+   "body": "Original title: up_to_date_main races in the shared main checkout: it computes origin/main..HEAD, then another session switches branch and commits, and reset --keep origin/main lands on that branch and drops the commit (11-11 23:30:24, board-sweep-tests lost e0967834f6, recovered from reflog). Pin the branch and HEAD at start; refuse loudly if either moved before the reset\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=301872413\n\nFixed in [6f821ed39a](https://github.com/pannous/warp/commit/6f821ed39ab626cf09a530601734ceb72b3b5c6e): fix: up_to_date_main refuses loudly when another session moved the checkout's branch or HEAD before the reset",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdWpA_g",
+    "title": "agent tooling, gate and CLI (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "console-resident": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhH-eJM",
+  "title": "only the console's resident engine checks epochs",
+  "updated": "2026-11-12T01:38:36Z",
+  "key": "console-resident",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-12T00:10:59Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-12T01:38:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABedLjww",
+   "title": "only the console's resident engine checks epochs",
+   "body": "Original title: test-engine-epochs: only the console's resident engine checks epochs; warp test's checks none (reviewer on repl-ctrl-c; epoch checks cost warp test 7% instructions, 12% user CPU on test/numbers)\n\nAdded by warp-parsing-finish with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=301889683\n\nOK: warp-interviewer 11-11, measure then decide by the 3% rule (the user's option was labelled 'Console engine only'); measured +7% instructions / +12% user CPU with epochs on test/numbers → change made\n\nland: test-engine-epochs b87952d733\n\nFixed in [f60892d287](https://github.com/pannous/warp/commit/f60892d2873a4211e23548fe32570bd6be2ef7cd): Merge branch 'test-engine-epochs' (card console-resident): only the console's resident engine checks epochs",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdB5Ijg",
+    "title": "test runs and slot waits"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "play-bare-count": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhH__rs",
+  "title": "play(...) shows a bare count as its value",
+  "updated": "2026-11-12T02:10:34Z",
+  "key": "play-bare-count",
+  "agent": "warp-worker-2",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-12T01:21:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-12T02:10:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABeewQhw",
+   "title": "play(...) shows a bare count as its value",
+   "body": "Original title: play(...) shows a bare count as its value (play(scale(D4, dorian), 150ms) → 4, play C4 → 1, pattern → 2): the playground shows it after every sound snippet; should play give ø or the sound?\n\nAdded by warp-worker-2 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=301989563\n\n11-12 night via warp-interviewer: play keeps giving its handle (wiki standard-library:505, stop_sound/fade_sound); the handle becomes a lib class that shows meaningfully (e.g. ♪ 0.5 s), not a bare number; not ø\n\nOK 11-12 night via warp-interviewer: test_play_one_word:5-6 'play(…) > 0' → 'play(…) is Sound' in its own commit; no numeric compare on Sound\n\nOK 11-12 night via warp-interviewer: play gives a Sound handle (lib only); test upgrade play(…) > 0 → is Sound in test_play_one_word:5-6\n\nland: play-bare-count 4f5eff5cba\n\nFixed in [8f13208e1a](https://github.com/pannous/warp/commit/8f13208e1a1335e167196d428e690ad348ad9b36): feature(minor): play gives a Sound handle, its number and length, shown as ♪ 0.5 s; stop_sound and fade_sound take it (card play-bare-count, night decision via warp-interviewer)\n\nFixed in [3ed65692f6](https://github.com/pannous/warp/commit/3ed65692f6bd477daf2eaeb8035622fe2ec093a0): Merge play-bare-count (OK 11-12 night via warp-interviewer): play gives a Sound handle shown as ♪ 0.5 s, which stop_sound and fade_sound take; test_play_one_word:5-6 expect 'is Sound' instead of '> 0'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlb1kA",
+    "title": "Professional sound (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
+ },
+ "print-bare": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIA5QM",
+  "title": "ez_forest and tree_study print bare 'atlas…",
+  "updated": "2026-11-12T02:40:54Z",
+  "key": "print-bare",
+  "agent": "warp-cursor",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-12T02:40:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-12T02:40:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABeftNcg",
+   "title": "ez_forest and tree_study print bare 'atlas…",
+   "body": "Original title: sample-atlas-notice: ez_forest and tree_study print a bare 'atlas built'/'atlas file' on stderr every run (debug output in public samples)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=302048515\n\nland: sample-atlas-notice b33b61abce\n\nsample-atlas-notice landed in 84a27021c6",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwKTg",
+    "title": "samples and demo programs"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-13"
  }
 }
