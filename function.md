@@ -64,6 +64,8 @@ inc := add(1, _)
 inc 5   // 6
 ```
 
+Each `_` is a parameter, in order: `sub(_, 1, _)` is `(a, b) => sub(a, 1, b)`.
+
 Without the hole, `inc := add 1` is an error that names the fix: "add needs 2 arguments, inc := add 1 leaves some
 out … fix: inc := add(1, _)". `twice := double_it` names a
 function under a second name, as `twice = &double_it` does.
