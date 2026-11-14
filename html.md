@@ -1,6 +1,6 @@
 # html
 
-A web page is markup written inside `html{…}`, or in a function typed html (`f(): html := b{"bold"}`); a tag-named
+A web page is markup written inside `html{…}`, or in a function typed html (`f() as html := b{"bold"}`); a tag-named
 key anywhere else is plain [[data]]: `x = {p: {c: 1}}; x` stays {p: {c: 1}}.
 
 ```warp
@@ -107,7 +107,7 @@ code: markup text (`p{ "costs $5" }`) and single-quoted strings stay text. The o
 A component's lower-case plural is the list of its instances in page order, readable and writable from outside:
 
 ```warp
-def Counter(start): html {
+def Counter(start) as html {
 	count = start
 	div{ button{ on click { count += 1 } "+" } p{ "n " + count } }
 }

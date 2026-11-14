@@ -158,8 +158,8 @@ This is a convention, not enforced.
 - Parentheses in a definition head are optional: `square x := x*x`, `add a b := a + b`.
 - Minus binds weaker than a call: `-f x` is `-(f x)`, so `1 + -floor 2.5` is -1.
 - A phrase is a function called with named arguments: `give(v, to) := v + to; give 2 to: 40` is 42.
-- `f(): int := 3` reports its result as int; a C-style typed parameter `f(double x)` is warp, the preferred result form
-  is `f(type x) as type := …`.
+- `f() as int := 3` reports its result as int (`f(): int := 3` reads the same; `warp fix` writes `as`); a C-style typed
+  parameter `f(double x)` is warp, the preferred result form is `f(type x) as type := …`.
 - A name with several definitions used as a value is its overload set: `[1, 2].map(quoted)` dispatches each call. A
   bare name of an overloaded function with a nullary variant calls that variant (`f() := 3; f(x) := x; f + 1` is 4).
 - Named arguments are written `f b: 1 a: 5`.
@@ -167,7 +167,7 @@ This is a convention, not enforced.
   `total(xs: numbers) := sum(xs); total 1 2 3`.
 - Beside `f(g: function)`, a function-type parameter `f(g: (int, int) -> any)` is more specific and wins.
 - Among variants told apart only by result type, the one declaring no result is the default: a call no type is expected
-  of takes it (`half(x) := x /! 2; half(x): float := x / 2; half 7` is 3, `y: float = half 7` is 3.5). An expected type
+  of takes it (`half(x) := x /! 2; half(x) as float := x / 2; half 7` is 3, `y: float = half 7` is 3.5). An expected type
   comes only from a declared variable, a typed parameter, a declared result or `as`; arithmetic gives none (`half 7 * 1.0`
   is 3). Without a default, an untold call is an error naming the variants and the explicit form (`y: text = render "f"`).
   Two defaults, or a default whose result a typed variant declares, are refused.

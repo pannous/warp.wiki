@@ -18,7 +18,7 @@ runs where GC wasm cannot: wasm2c and a C compiler make it a native program.
 
 ```warp
 @primitive
-fib(n: i64): i64 := if n < 2 then n else fib(n - 1) + fib(n - 2)
+fib(n: i64) as i64 := if n < 2 then n else fib(n - 1) + fib(n - 2)
 fib 30
 ```
 
@@ -26,7 +26,7 @@ A file whose first line is `@primitive` is built so whole. A single function can
 program, and is called like any other: its arguments are converted at the boundary, as for a C function.
 
 ```warp
-@primitive sq(x: i32): i32 := x * x
+@primitive sq(x: i32) as i32 := x * x
 sq(7) + 1   # 50
 ```
 

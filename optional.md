@@ -77,7 +77,7 @@ A function that can answer ø declares it with `?`. A plain result type that can
 result is read as optional:
 
 ```warp
-def half(x: int): int { if x < 0 { return ø }; x / 2 }
+def half(x: int) as int { if x < 0 { return ø }; x / 2 }
 // warning: half can answer ø; declare `: int?`   (the fix adds the ?)
 half(-1)   // ø
 ```
