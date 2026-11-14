@@ -47,6 +47,10 @@ let kept = max($previous(at.xy).rgb - vec3f(0.01), vec3f(0.0));
 A value that is a list of more than 4 numbers or of vectors reaches the shader as an array of `vec4f`, as long as it
 is (`$mesh[i]`, `arrayLength(&$mesh)` its count of vectors); numbers and vectors of 2 to 4 numbers are plain values.
 
+A picture among a shader's values is a texture it samples: `textureSampleLevel(values.photo, bilinear, uv, 0.0)` is
+its color at uv, `textureDimensions(values.photo)` its size. The sampler is `nearest` or `bilinear`, or
+`nearest_repeat` / `bilinear_repeat` to tile the picture.
+
 A shader with a vertex stage of its own (`@vertex fn …`) draws `$instances` quads instead of the full image: each
 quad's 4 corners are `vertex_index` 0 to 3 (a triangle strip), `instance_index` counts the quads from 0, and each
 quad's colors are blended over the ones drawn before it by their alpha, so particles, sprites or Gaussian splats are

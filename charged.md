@@ -16,8 +16,8 @@ Every page of this wiki uses these words in this sense:
 |---|---|
 | **value** | the result of an evaluation: `x = 1+2` binds the value 3 |
 | **charged** | carries code that fires at every use or call: `f := e`, `def f …`, a function |
-| **uncharged** | inert until a call fires it: `x : e`, run by `x()` |
-| **[[block]]** | unevaluated code meant to run (`x : e`, `{statements}`, `code e`, a `block` parameter); its type is `block` |
+| **uncharged** | inert until a call fires it: `x = {e}`, run by `x()` |
+| **[[block]]** | unevaluated code meant to run (`{statements}`, `code e`, a `block` parameter); its type is `block` |
 | **[[data]]** | unevaluated content never meant to run: a data file, `data e`, plain words |
 | **[[code]]** | what a program consists of; `code e` is a synonym of `block e` |
 | **[[closure]]** | a function value (lambda) together with the variables it reads |
@@ -54,7 +54,7 @@ One rule everywhere in code, brackets change nothing:
 | `x = expr` | **value** (neither charged nor uncharged) | **now**, once | the value's type `T` |
 | `f := expr`, `f x := expr`, `f be expr` | **charged** (expression form) | on **every use** | a function `() → T` / `X → T` |
 | `def f(x): …`, `def f {…}`, `to f x: …`, `fun f(x){…}` | **charged** definition (*def = deferred*) | on **every call** | a function |
-| `x : expr` | **uncharged** | **never**, until `x()` | `block` |
+| `x = {expr}` | **uncharged** | **never**, until `x()` | `block` |
 
 Charged means it carries code that fires later, at every use. Uncharged means an inert [[block]] that fires only when
 a call `x()` charges it. A value has already fired.
@@ -68,7 +68,7 @@ evaluates its expression at every use and reads the variables as they are then; 
 y = 3
 x = y*y        // value: 9
 z := y*y       // charged
-w : y*y        // uncharged: the block y*y
+w = {y*y}      // uncharged: the block y*y
 x              // 9
 z              // 9, evaluated at this use
 w              // y*y, a block
@@ -144,7 +144,7 @@ early as purity allows. The same applies to `:=`.
 
 Two words for two intentions:
 
-* A **[[block]]** is code meant to run later: `x : expr`, or the prefix `code expr` / `block expr` (synonyms). Its
+* A **[[block]]** is code meant to run later: `x = {expr}`, or the prefix `code expr` / `block expr` (synonyms). Its
   type is `block`; `x()` runs it.
 * **data** is never meant to run: the prefix `data expr` (`data [cube 3]`), and plain words (section 1). Running data
   (`interpret d`) is allowed but gets a got-it warning ("running data as code").
