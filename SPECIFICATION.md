@@ -31,6 +31,7 @@ With very few axioms and primitives:
 * `|` pipe/then : output of last command as input for next command. `ls ~ | sort`
 * ` ` space acts as comma/concatenator in lists (a b c) == (a,b,c) == a->b->c
 * ` ` newline, dedent: acts as comma in lists or closing 'bracket' if matching block start usual math
+  A line may end with Windows's `\r\n`, read as a newline (a file written or checked out on Windows).
   operators `add` `plus` `times` `power` `^` … and logical `and` `or` `xor` `not`
 
 Question: substraction|concatenation|range  hair-color vs a-b vs 2001-2020
