@@ -1,4 +1,4 @@
-`play` and `beep` work anywhere; the other sound words (melody, tone, pattern, live_loop, the MIDI words) come with
+`play` and `beep` work anywhere; the other sound words (melody, tone, live_loop, the MIDI words) come with
 `use sound`. Without it, `melody([…])` says "melody is in the standard module sound: write `use sound`".
 `use music` and `use audio` are other names of `use sound`.
 
@@ -75,24 +75,27 @@ await bass
 `fade(h, gain, seconds)` ramps the volume of the sound `h` that play gave, `fade(sound, …)` of all of them; the time is a
 number of seconds or a duration: `fade(sound, 0, 500ms)` fades everything out in half a second.
 
-## Patterns and live loops
+## Melodies and live loops
 
-A pattern, `Pattern("…")` handed to play, is one bar of steps in mini-notation: `~` a rest, `[ ]` a group in one step, `*2` twice in its step,
-`c4,e4,g4` a chord, `c5(3,8)` a Euclidean rhythm (3 of 8), `<a b>` one per cycle in turn, `_` holds the step
-before (`@3` stretches a step to three), `c5?` drops a step about half the time (`?0.3`: 30 %; `pattern_seed = 7`
-repeats the same choices). `live_loop n { … }` repeats a block as its own voice; a named one (`live_loop bass 4 {…}`)
-can be awaited (samples/sound/sound_patterns.warp):
+A melody is a list of steps: notes, chords, `rest`, each tied longer or shorter with `~` (`[C4, rest, E4 ~ 2]`).
+`euclid(C5, 3, 8)` spreads three C5 over eight steps (a Euclidean rhythm), `alternate([G4, A4])` takes one of them
+each time the melody plays, in turn, `maybe(C5, 0.3)` sounds in about 30 % of the plays (`melody_seed = 7` repeats the
+same choices). A melody may also be written as text in Tidal's mini-notation, which play reads into those steps and
+spreads over one bar: `~` a rest, `[ ]` a group in one step, `*2` twice in its step, `c4,e4,g4` a chord, `c5(3,8)`
+euclid, `<a b>` alternate, `c5?` maybe (`?0.3`), `_` holds the step before (`@3` stretches a step to three).
+`live_loop n { … }` repeats a block as its own voice; a named one (`live_loop bass 4 {…}`) can be awaited
+(samples/sound/sound_patterns.warp):
 
 ```warp
 use sound
 tempo = 110
-live_loop bass 4 { play(Pattern("c3 ~ [c3 c3] <~ c3?>")) }
-live_loop 2 { play(Pattern("c5(3,8) e5(2,8)"), 2 bars) }
+live_loop bass 4 { play("c3 ~ [c3 c3] <~ c3?>") }
+live_loop 2 { play(euclid(C5, 3, 8) + euclid(E5, 2, 8), beat(1/2)) }
 await bass
 wait(sound)
 ```
 
-`swing = 0.6` delays every second step of a group.
+`swing = 0.6` delays every second step.
 
 ## MIDI
 
