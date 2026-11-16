@@ -79676,24 +79676,24 @@
   "left_board": "2026-11-13"
  },
  "parse-key": {
-  "id": "PVTI_lAHOAAfgFs4BlzNRzhH4xbA",
-  "title": "parse(\"3\") is Key(h, op, b) fail",
-  "updated": "2026-11-11T20:14:59Z",
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIpQnE",
+  "title": "parse(\"g := 1\") is Key(h, Op.Define, b) says…",
+  "updated": "2026-11-14T06:09:57Z",
   "key": "parse-key",
-  "agent": "warp-dot-call-plan",
+  "agent": "warp-worker-4",
   "try": "",
   "repeat": "",
-  "now_by_todo": "2026-11-11T16:53:34Z",
+  "now_by_todo": "2026-11-14T05:46:06Z",
   "assignees": [
    "pannous"
   ],
   "column": "Done",
-  "column_since": "2026-11-11T18:19:52Z",
+  "column_since": "2026-11-14T06:09:57Z",
   "content": {
    "__typename": "Issue",
-   "id": "I_kwDOLOquxM8AAAABeXvpGg",
-   "title": "parse(\"3\") is Key(h, op, b) fail",
-   "body": "Original title: node-case-key-links-keys: parse(\"3\") is Key(h, op, b) and Key(1, Op.Define, 2) fail with 'outside the core: the unknown name enum at 1:1': the word Key now links lib/keys.warp (enum Key) instead of the Node case. Green on 276a3d4775's compiler, red on bc9290ae38's, so a landing in 095536adb4..bc9290ae38 broke it (module linking: 83fbb8b4a0 or 753a7089a0 likely); test_is_node_case:2-5\n\nAdded by warp-worker-6 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=301516208\n\nOK: warp-interviewer 11-11 (red-main fix, core, reviewed by warp-reviewer: module-keyed). land: parse-key c1cdc8eed9 (smoke, self-check, gate green; test_is_node_case + test_enum 12/12). Bisect: green 0954df5781, red from 9ae217162f\n\nFixed in [5cb3b82873](https://github.com/pannous/warp/commit/5cb3b82873715024dda47f7017f20b90c61987ff): Merge parse-key (user OK 11-11, reviewer's module-keyed shape): a linked slice's top-level value is emptied only when its own module declares that global, so use keys; Key.escape works again\n\nOK 11-11 via warp-interviewer: red-main fix, declared_only reverts, linked-global check only on a reached slice's top-level statements (net ~0 core lines)",
+   "id": "I_kwDOLOquxM8AAAABfJ-iFA",
+   "title": "parse(\"g := 1\") is Key(h, Op.Define, b) says…",
+   "body": "Original title: is-node-case-red: parse(\"g := 1\") is Key(h, Op.Define, b) says 'unknown name match·kinds' on main 65d9c233 (test/control/test_is_node_case.pairs.warp:2,3,5 were green in the stored baseline): an is-test with a node case lost its kinds local\n\nAdded by warp-worker-2 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304693873\n\ndup?: red-green (same, 2026-11-14)\n\nCause: node-kind-bits (1e3ba7f78d, landed d1b2398be5, warp-worker-4). A match now binds HiddenWord.MatchKinds once (core/passes/node_matches.warp:244). The node case `n is Key(h, Op.Define, b)` reuses the arm test without that binding, hence 'unknown name match·kinds'. Owner warp-worker-4, fix forward.\n\nbranch: parse-key (2026-11-14)\n\nOK 2026-11-14 warp-worker-4: fix forward of node-kind-bits; a node case outside a match tests by is_type. Smoke green, test_is_node_case 4/4.\n\nland: land/parse-key 0ce8992213\n\nFixed in [7e32091577](https://github.com/pannous/warp/commit/7e320915777e524bef697c5a9606281f51edc940): Merge branch 'land/parse-key' (card parse-key): Merge origin/main into parse-key: a node case outside a match tests by is_type",
    "state": "CLOSED",
    "assignees": {
     "nodes": [
@@ -79703,8 +79703,8 @@
     ]
    },
    "parent": {
-    "id": "I_kwDOLOquxM8AAAABbksKCA",
-    "title": "key synonym lowercase (2)"
+    "id": "I_kwDOLOquxM8AAAABe8Zf7Q",
+    "title": "parsing and braceless calls (4)"
    },
    "subIssuesSummary": {
     "total": 0,
@@ -79712,7 +79712,7 @@
    },
    "type": "Issue"
   },
-  "left_board": "2026-11-13"
+  "left_board": "2026-11-16"
  },
  "python-roundtrip-tests": {
   "id": "PVTI_lAHOAAfgFs4BlzNRzhH43Fs",
@@ -93886,6 +93886,534 @@
    "parent": {
     "id": "I_kwDOLOquxM8AAAABd041RQ",
     "title": "type system and classes (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-16"
+ },
+ "parse-fails": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIpGyw",
+  "title": "parse fails with unknown name xs",
+  "updated": "2026-11-14T08:26:39Z",
+  "key": "parse-fails",
+  "agent": "warp-worker-2",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-14T06:58:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-14T08:26:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABfJzp-A",
+   "title": "parse fails with unknown name xs",
+   "body": "Original title: parse-text-compiled: parse(\"for x in xs { print x }\") fails with unknown name xs: a parse of a literal text is compiled as code (test/control/test_code_statement_patterns.warp:4,6)\n\nAdded by warp-worker-2 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304683820\n\ndup?: parsed-body-code (same, 2026-11-14)\n\nbranch: parse-fails (2026-11-14)\n\nOK 2026-11-14 via worker decision (one extension line + lib): a constant parse folds into data(…) as written; a lone code hole in a block takes its phrase; smoke green\n\nland: parse-fails 8502ddc271\n\nFixed in [69eb61866b](https://github.com/pannous/warp/commit/69eb61866b77c9c56532f82133b52488305b1152): Merge branch 'land/parse-fails' (card parse-fails): Merge origin/main into parse-fails: parse(\"for x in xs {…}\") stays code, and a lone code hole in a block takes its phrase",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABe8Zf7Q",
+    "title": "parsing and braceless calls (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-16"
+ },
+ "data-operator-args": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIpHaI",
+  "title": "data($l $op $r) takes any operator",
+  "updated": "2026-11-14T05:45:29Z",
+  "key": "data-operator-args",
+  "agent": "warp-worker-2",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-14T05:15:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-14T05:45:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABfJ0Tsg",
+   "title": "data($l $op $r) takes any operator",
+   "body": "Original title: operator-hole: data($l $op $r) takes any operator of a key, op bound as its spelling (test_code_statement_patterns.warp:14,16)\n\nAdded by warp-worker-2 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304684450\n\nbranch: data-operator-args (2026-11-14)\n\nOK 2026-11-14 via worker decision (lib only): an operator hole in a code pattern; smoke green\n\nland: data-operator-args 7fdf811971\n\nFixed in [3593f94368](https://github.com/pannous/warp/commit/3593f94368eaa66ba44c2826a6af066b609f1e94): Merge branch 'land/data-operator-args' (card data-operator-args): Merge origin/main into data-operator-args: a code hole between two parts takes any operator, data($l $op $r)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABe8Zf7Q",
+    "title": "parsing and braceless calls (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-16"
+ },
+ "world-events": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIpK2c",
+  "title": "plan, investigate and prototype global web world…",
+  "updated": "2026-11-14T06:34:15Z",
+  "key": "world-events",
+  "agent": "warp-world-events",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-14T05:23:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-14T06:34:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABfJ4H0g",
+   "title": "plan, investigate and prototype global web world…",
+   "body": "Original title: world-events: (user 11-14) plan, investigate and prototype global web world events: listen, pull or subscribe to events on the internet as a proxy to the whole world (e.g. watch Polymarket, watch Twitter/X); one warp spelling for all sources (on event … / a stream), lib/ modules per source\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304687975\n\nbranch: world-events (2026-11-14)\n\nOK 2026-11-14 via warp-interviewer: fetch(url, headers) (B) yes now; stream host words later (card open-streams-host). Prototype lib-only; checks on merge b3474ec8c6: smoke, self-check, gate tier 1 green; test/world + test/web/test_fetch_headers 8/8 with the tree's native warp\n\nland: world-events b3474ec8c6\n\nFixed in [c1cac31dc6](https://github.com/pannous/warp/commit/c1cac31dc623fc9960fa478c7919a7acd11c25f4): Merge branch 'land/world-events' (card world-events): Merge origin/main into world-events: world events as feeds (Wikipedia edits, Polymarket odds, USGS quakes), fetch(url, headers)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-16"
+ },
+ "lib-shaders": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIpLik",
+  "title": "lib/shaders picture_cells keeps an Image's GPU…",
+  "updated": "2026-11-14T06:00:15Z",
+  "key": "lib-shaders",
+  "agent": "warp-board-sweep",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-14T05:31:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-14T06:00:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABfJ438A",
+   "title": "lib/shaders picture_cells keeps an Image's GPU…",
+   "body": "Original title: picture-cache-stale: lib/shaders picture_cells keeps an Image's GPU cells by the image's identity, so p.pixels[i] = c or p.pixels = … after a paint shows the old picture (interviewer 11-14: never a stale picture); key it so any pixel write is seen\n\nAdded by warp-board-sweep with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304688681\n\nbranch: lib-shaders (2026-11-14)\n\nOK 2026-11-14 via warp-interviewer: drop the cache (always correct beats fast and stale). lib only: picture_cells converts at each paint; new test line (paint, write a pixel, paint again) gives the new color, main the old. Smoke green, 26/26 in the page. Speed: image-pixels (Next); memory growth: rings-leak.\n\nland: lib-shaders 230044010a\n\nFixed in [b1d4c86f77](https://github.com/pannous/warp/commit/b1d4c86f773331a5c276a9ba4f42b8b455dc76c4): Merge branch 'land/lib-shaders' (card lib-shaders): Merge origin/main into lib-shaders: a picture among a compute.toys shader's values converts at each paint, never an old picture",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABauK8LQ",
+    "title": "graphics library, shader and window-system values"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-16"
+ },
+ "list-text-modules": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIpLzc",
+  "title": "use list, text uses each module",
+  "updated": "2026-11-14T07:45:28Z",
+  "key": "list-text-modules",
+  "agent": "warp-worker-5",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-14T05:24:45Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-14T07:45:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABfJ5KsQ",
+   "title": "use list, text uses each module",
+   "body": "Original title: use-several: use list, text uses each module (test_use_several 3 lines)\n\nAdded by warp-worker-5 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304688951\n\nbranch: list-text-modules (2026-11-14)\n\nbranch use-several\n\nOK 2026-11-14 via warp-interviewer (keep, one use per item): uses.warp imported_modules splits use list, text as from palette import a, b was; test_use_several 3 lines green; modules no new reds (csv/template are main's, temp_dir a flake); smoke + self-check + gate tier 1 green on 7c323c28ca\n\nland: use-several 7c323c28ca\n\nFixed in [a508c02db9](https://github.com/pannous/warp/commit/a508c02db9487c7885df5ceae2330438a437f5ed): Merge branch 'land/list-text-modules' (card list-text-modules): Merge origin/main into use-several: use list, text uses each module",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABb0PwAQ",
+    "title": "use colors resolves beside program, lib/…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-16"
+ },
+ "fetch-url": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIpOl4",
+  "title": "fetch(url, headers) the twin of post(url, body…",
+  "updated": "2026-11-14T06:34:24Z",
+  "key": "fetch-url",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-14T06:34:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABfJ789Q",
+   "title": "fetch(url, headers) the twin of post(url, body…",
+   "body": "Original title: fetch-headers: fetch(url, headers) the twin of post(url, body, headers): driver url_got adds -H per pair (~6 lines), page getSync sets them (~3 lines); for User-Agent, Accept, tokens of world sources (notes/world_events.md, card world-events)\n\nAdded by warp-world-events with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304691806\n\nFixed in [c1cac31dc6](https://github.com/pannous/warp/commit/c1cac31dc623fc9960fa478c7919a7acd11c25f4): Merge branch 'land/world-events' (card world-events): Merge origin/main into world-events: world events as feeds (Wikipedia edits, Polymarket odds, USGS quakes), fetch(url, headers)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-16"
+ },
+ "operation-expression": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIpVnI",
+  "title": "x is operation and x is expression",
+  "updated": "2026-11-14T06:57:08Z",
+  "key": "operation-expression",
+  "agent": "warp-worker-2",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-14T05:46:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-14T06:57:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABfKFjHw",
+   "title": "x is operation and x is expression",
+   "body": "Original title: operation-type-words: x is operation (a key of an arithmetic or comparison operator) and x is expression (any code but a pair or assignment); interviewer A 2026-11-14; test/types/test_operation_type.pairs.warp, test_code_type:15, wiki reflection\n\nAdded by warp-worker-2 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304698994\n\nbranch: operation-expression (2026-11-14)\n\nOK 2026-11-14 via warp-interviewer: option A, reuse operation_spellings(); smoke+self-check --rebuild+gate tier 1 green\n\nland: operation-expression 0b7881fac1\n\nFixed in [5cceaf4b89](https://github.com/pannous/warp/commit/5cceaf4b89ca6be8bee5ea9a0371da3935884ab7): Merge branch 'land/operation-expression' (card operation-expression): Merge origin/main into operation-expression: x is operation and x is expression, forms of code",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWll44g",
+    "title": "formal model of warp's type system in Lean 4"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-16"
+ },
+ "mode-crashes": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIpZu4",
+  "title": "ez_forest still mode crashes since…",
+  "updated": "2026-11-14T06:23:32Z",
+  "key": "mode-crashes",
+  "agent": "warp-board-sweep",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-14T05:55:34Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-14T06:23:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABfKKXUg",
+   "title": "ez_forest still mode crashes since…",
+   "body": "Original title: ez_forest still mode crashes since gpu-texture-binds (069eff14d8, bisected on stored compilers): `warp ez_forest.warp still` panics in wgpuDeviceCreateBindGroup: 'Number of bindings in bind group descriptor (10) does not match the number of bindings defined in the bind group layout (9)'. Last good: e779771ee1..3f2eca4001. The picture among paint's values is now bound as a texture plus sampler, apparently one binding more than the woods shader declares. Owner of gpu-texture-binds: warp-board-sweep. Repro needs samples/graphics/ez_trees assets (main checkout)\n\nAdded by warp-test-push-forms with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304703214\n\nbranch: mode-crashes (2026-11-14)\n\nOK 2026-11-14 super express (my regression from gpu-texture-binds; lib + page JS): native gpu.warp and host-gpu.js read the shader without its comments (uncommented), so ez_forest's '// Four bilinear taps' no longer declares a sampler the auto layout drops. New test line (comment naming a sampler and values.q) holds natively and in the page (26/26); main aborts on it. ez_forest still paints again.\n\nland: mode-crashes a241368378\n\nFixed in [24304bed9c](https://github.com/pannous/warp/commit/24304bed9c4fd2b5ef4bfa46009fa65b6000184e): Merge branch 'land/mode-crashes' (card mode-crashes): Merge origin/main into mode-crashes: the hosts read a shader without its comments, so a name only a comment says binds nothing",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABfAiWIQ",
+    "title": "GPU compute passes and shader errors"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-16"
+ },
+ "node-equal-symbols": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIpik8",
+  "title": "node_equal of two symbols compares names before…",
+  "updated": "2026-11-14T08:05:10Z",
+  "key": "node-equal-symbols",
+  "agent": "warp-worker-4",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-14T06:13:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-14T08:05:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABfKVGMw",
+   "title": "node_equal of two symbols compares names before…",
+   "body": "Original title: symbol-equal-fast: node_equal of two symbols of one info byte (two cases of an enum, two plain symbols) compares names before ~10 kind tests; is_key's Op·same mismatches walk them all (~3% of a stage-3 self build)\n\nAdded by warp-worker-4 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304712271\n\nbranch: node-equal-symbols (2026-11-14)\n\nOK 2026-11-14 warp-worker-4 (small core, decided by the worker): node_equal compares two symbols at once, past the other kinds' tests (same result as its last test). Stage 3 self build 3.078 -> 2.986 T instructions (-3.0%). Smoke, self-check and gate tier 1 green on the merge.\n\nland: land/node-equal-symbols 67fdf0fe8b\n\nFixed in [fdacff7a00](https://github.com/pannous/warp/commit/fdacff7a00209f90ed9f5053051357b8b6c8cbcc): Merge branch 'land/node-equal-symbols' (card node-equal-symbols): Merge origin/main into node-equal-symbols: two symbols compare at once in node_equal; stage 3 self build 3.078 -> 2.986 T instructions (-3.0%)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABfFH0iA",
+    "title": "Whole runtime slow, add bulk memory fast paths (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-16"
+ },
+ "unit-names-definitions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIqAbY",
+  "title": "test push cluster 13 unit-names-and-definitions",
+  "updated": "2026-11-14T07:52:49Z",
+  "key": "unit-names-definitions",
+  "agent": "warp-worker-3",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-14T07:17:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-14T07:52:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABfK7UuQ",
+   "title": "test push cluster 13 unit-names-and-definitions",
+   "body": "Original title: test push cluster 13 unit-names-and-definitions (data/test-push/clusters.md): user units (unit furlong := …) are Units, spelled unit literals, dimension type names\n\nAdded by warp-worker-3 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304742838\n\nbranch: unit-names-definitions (2026-11-14)\n\nOK 2026-11-14 via warp-interviewer: spelled units parked (spelled-units-number), type names as declared (type-text); mph is a Unit; prefixed symbols wait for the parked mechanism\n\nland: unit-names-definitions e76c655e9a\n\nFixed in [d52e8707b1](https://github.com/pannous/warp/commit/d52e8707b15334e65607d4088db64eb251c55c75): Merge unit-names-definitions (card unit-names-definitions): mph is a Unit in lib/units.warp; type names show as declared, Pixels, Area, Frequency, list of Length (decision type-text); spelled-unit lines parked in notes/test_triage.md",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdBFKQQ",
+    "title": "units and quantity arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-16"
+ },
+ "cluster-data": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIqNIg",
+  "title": "cluster 14 of data/test-push/clusters.md (time…",
+  "updated": "2026-11-14T08:13:00Z",
+  "key": "cluster-data",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-14T07:44:36Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-14T08:12:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABfLM-iA",
+   "title": "cluster 14 of data/test-push/clusters.md (time…",
+   "body": "Original title: time-dates: cluster 14 of data/test-push/clusters.md (time values: date(y,m,d), time-type-names, now comparisons)\n\nAdded by warp-worker-3 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304755848\n\ndup?: time-literal-values (same, 2026-11-14)\n\nbranch: cluster-data (2026-11-14)\n\nOK 2026-11-14 via warp-interviewer: test_partial_time_comparisons 4-6 dropped as unpinned, 10-12 expect the decided instant-vs-date refusal\n\nland: cluster-data 69f4cba49e\n\nFixed in [de0473d414](https://github.com/pannous/warp/commit/de0473d414ea1ae0d7b1ffe56d4d87d36f026bc5): Merge cluster-data (card cluster-data): test_partial_time_comparisons 4-6 unpinned, 10-12 expect the decided refusal of an instant against a date (warp-interviewer 11-14)\n\nReleased 2026-11-14 by warp-worker-3: done: landed 69f4cba49e",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABYPezHw",
+    "title": "time and date text civil-date arithmetic"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-16"
+ },
+ "dropped-uncharged-test": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIqkOU",
+  "title": "test lines follow the dropped uncharged x : e",
+  "updated": "2026-11-14T08:34:58Z",
+  "key": "dropped-uncharged-test",
+  "agent": "warp-worker-5",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-14T08:34:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-14T08:34:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABfLs1sw",
+   "title": "test lines follow the dropped uncharged x : e",
+   "body": "Original title: uncharged-tests: test lines follow the dropped uncharged x : e (user 11-14)\n\nAdded by warp-worker-5 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304779493\n\nbranch: dropped-uncharged-test (2026-11-14)\n\nOK 2026-11-14 via warp-interviewer (user dropped the uncharged x : e): 4 lines rewritten to x = {e}; test_uncharged_blocks 7/7 green; test_run_time_blocks:9 stays red, card interpret-block\n\nland: uncharged-tests 7bfe8bf74d\n\nFixed in [3927471d3c](https://github.com/pannous/warp/commit/3927471d3c5a323cd6ea30cbfccaa5245640d845): Merge uncharged-tests (card dropped-uncharged-test): the late-block lines write x = {e} and run it by a call or interpret, as the user dropped the uncharged x : e (via warp-interviewer 11-14)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdB5Ijg",
+    "title": "test runs and slot waits"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-16"
+ },
+ "refusal-lines": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIqlh8",
+  "title": "the refusal lines of test_default_parameters and…",
+  "updated": "2026-11-14T08:37:37Z",
+  "key": "refusal-lines",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-14T08:37:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABfLuN9Q",
+   "title": "the refusal lines of test_default_parameters and…",
+   "body": "Original title: drop-refusal-lines: the refusal lines of test_default_parameters and test_preposition_calls dropped as unpinned (user rule 11-14: refusals are never tested)\n\nAdded by warp-worker-5 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304780831\n\nFixed in [3099f5a8d8](https://github.com/pannous/warp/commit/3099f5a8d8e8401a805b243350fa0c921492da54): docs(triage): the refused forms dropped as unpinned (user rule 11-14), listed with why each is refused",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdB5Ijg",
+    "title": "test runs and slot waits"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-16"
+ },
+ "drop-refusal-lines": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhIqmz8",
+  "title": "drop refusal lines pinned by cluster-data and…",
+  "updated": "2026-11-14T08:39:43Z",
+  "key": "drop-refusal-lines",
+  "agent": "warp-worker-3",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-14T08:39:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-14T08:39:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABfLvZJw",
+   "title": "drop refusal lines pinned by cluster-data and…",
+   "body": "Original title: unpin-refusals: drop refusal lines pinned by cluster-data and approx-level (user rule 11-14: refusals are never tested)\n\nAdded by warp-worker-3 with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=304782143\n\nbranch: drop-refusal-lines (2026-11-14)\n\nOK 2026-11-14 via warp-supervisor: user rule, refusals are never tested; refused lines dropped unpinned, listed in notes/test_triage.md\n\nland: unpin-refusals 5bb00a0a8e\n\nFixed in [7b5ed04181](https://github.com/pannous/warp/commit/7b5ed04181ca9254965ac13f00d08ae1caea683b): Merge unpin-refusals (card unpin-refusals): the refusal lines pinned by approx-level and cluster-data dropped as unpinned (user rule 11-14), listed in test_triage",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdB5Ijg",
+    "title": "test runs and slot waits"
    },
    "subIssuesSummary": {
     "total": 0,
