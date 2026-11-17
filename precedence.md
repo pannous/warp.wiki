@@ -4,8 +4,8 @@ language. It makes many [[macros]] unnecessary and instead allows building elega
 [[Todo]]  
 Per-function precedence does NOT really increase readability or bug safety
 
-Error: [Ambiguous](ambiguity) mixing of function and operator.  
-`square 3 * 3 ` can be read as `square (3 * 3)` or `(square 3) * 3`  # RUBY:  
-`square 3 + square 3` can be read as `square (3 + square 3)` or `(square 3) + square 3` # RUBY: syntax error!
+A function written with its arguments after a blank takes the whole expression after it, up to `=`, `:=` or `->`
+([[operator]]: functions group externally): `square 3 * 3` is `square(9)`, `x = square 3 * 3` is `x = square(9)`.
+Write `(square 3) * 3` or `square(3) * 3` for the other reading.
 
 # superscript signs bind higher! `x²⁺³ == x⁵` 
