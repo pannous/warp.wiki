@@ -26,6 +26,33 @@ Node{
 }
 ```
 
+Internally, all data is constructed from these primitives:
+```
+enum Node {
+  True
+  False
+  Empty
+  Number(value: number)
+  Char(value: codepoint)
+  Text(value: text)
+  Symbol(name: text)
+  Error(node: Node)
+  Key(left: Node, op: Op, right: Node)
+  List(items: list, bracket: Bracket, separator: Separator)
+  Data(value: any)
+  Type(name: Node, body: Node)
+  Meta(node: Node, data: Node) // General extension mechanism 
+}
+```
+
+All other internal elusive types are constructed from these base nodes :
+```
+pattern Pair = Key(key, Op.Colon, value) 
+pattern If = (·if condition then_block else_block) // code with holes via `List`
+```
+
+See the difference between [[type]] and [[pattern]] 
+
 Nodes acting as lists and maps simultaneously may feel a bit unfamiliar for developers of other languages but it becomes natural after a while:
 `{a:b c:d} => a(value:b next:c(value:d))`  
 
