@@ -154,31 +154,29 @@ match ["tag", "red", 1] { Tagged => label; _ => "none" } // red
 
 Without the keyword, `Pair = [_, _]` is a plain list, and `x is Pair` then asks for `pattern Pair = …`.
 
-## Pattern types
+## Named patterns as types
 
 A named pattern's names are its parts: the pattern builds a value of them, binds them by place in an arm, and a
-parameter of its type reads them by name. `type X < Base = pattern` narrows Base to the values that fit the pattern,
-as `type Age < int` names any int:
+parameter of its type reads them by name:
 
 ```warp
-type Pair < list = [a: int, b: int]
+pattern Pair = [a: int, b: int]
 Pair(3, 4)                                   // [3, 4]
 [3, "x"] is Pair                             // no
 match [5, 6] { Pair(x, y) => x + y }         // 11
 area(r: Pair) := r.a * r.b                   // reads the parts by name
 ```
 
-Of `Node`, the body is code and its typed names are its holes; a body that is a node case (`Key(…)`) is that case:
+The body may be code, its holes marked with `$`, or a node case:
 
 ```warp
-type Choice < Node = (choose cond: Node then_part: Node else_part: Node)
+pattern Choice = data((choose $cond $then_part $else_part))
 Choice(parse("ready"), parse("1"), parse("2"))   // (choose ready 1 2)
-type Definition < Node = Key(head: Node, Op.Define, body: Node)
+pattern Definition = Key(head, Op.Define, body)
 match parse("g := 1") { Definition(h, b) => b } // 1
 ```
 
-`pattern Point = [x, y]` builds `Point(3, 4)` the same way; a pattern with an open part (`_`, a rest `..`) builds
-nothing.
+A pattern with an open part (`_`, a rest `..`) builds nothing.
 
 ## Conditions inside
 
