@@ -45,3 +45,28 @@ Where they meet: a pattern can still be used as a type: f(n: If), or if n is If 
 
 Only by patterns can we fully embrace our philosophy as code as data! 
 Why is Warp the better Lisp? Because we have types and maps built in as first-class citizens!
+
+# holes
+In a pattern's body, the parts it names are holes, written as in [[rule]]s; any other word stands for itself (user 2026-11-17):
+
+```
+pattern If = (If $condition: Node $then: Node $else: Node)   // the word If itself, then three holes
+pattern Call = (Call $called: Symbol $arguments...: Node)     // a symbol, then the remaining parts
+pattern Pair = Key($key, Op.Colon, $value)                    // a case of Node with its parts named
+pattern Point = [$x: int, $y: int]                            // a value
+```
+
+* `$name` is a hole, `$name: Type` a typed hole (the type a case of Node such as `Symbol`; `Node` itself takes any part), `$name...` takes the rest of the parts, typed `$name...: Node`. A rest hole comes last.
+* A bare word is a literal symbol; a word with brackets, `Call($f, $a)`, is a nested pattern.
+* A key whose value is literally a type name is written as its case: `Key($k, Op.Colon, Symbol)`.
+
+The holes are the pattern's fields, in order:
+
+```
+If(c, a, b)                        // builds (If c a b)
+n is If                            // tests the shape
+match n { If(c, _, e) => e }       // takes it apart by place
+then_of(n: If) := n.then           // reads a hole by name
+```
+
+Facts later stages learn about a node (the overload a call resolved to, inferred types, a tail call, `@gpu`) go into its [[meta]] data, never into extra holes.

@@ -156,23 +156,24 @@ Without the keyword, `Pair = [_, _]` is a plain list, and `x is Pair` then asks 
 
 ## Named patterns as types
 
-A named pattern's names are its parts: the pattern builds a value of them, binds them by place in an arm, and a
-parameter of its type reads them by name:
+A named pattern's holes are its parts: the pattern builds a value of them, binds them by place in an arm, and a
+parameter of its type reads them by name. In the body a hole is written `$name`, typed `$name: Type`, the rest
+`$name...`; any other word stands for itself (pattern.md "holes"):
 
 ```warp
-pattern Pair = [a: int, b: int]
+pattern Pair = [$a: int, $b: int]
 Pair(3, 4)                                   // [3, 4]
 [3, "x"] is Pair                             // no
 match [5, 6] { Pair(x, y) => x + y }         // 11
 area(r: Pair) := r.a * r.b                   // reads the parts by name
 ```
 
-The body may be code, its holes marked with `$`, or a node case:
+The body may be code, or a node case:
 
 ```warp
-pattern Choice = data((choose $cond $then_part $else_part))
+pattern Choice = (choose $condition: Node $then: Node $else: Node)
 Choice(parse("ready"), parse("1"), parse("2"))   // (choose ready 1 2)
-pattern Definition = Key(head, Op.Define, body)
+pattern Definition = Key($head, Op.Define, $body)
 match parse("g := 1") { Definition(h, b) => b } // 1
 ```
 
