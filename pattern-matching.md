@@ -147,7 +147,7 @@ The keyword `pattern` names a pattern, for `is`, `where` and arms; a name in it 
 
 ```warp
 pattern Pair = [_, _]
-pattern Tagged = ["tag", label, ..]
+pattern Tagged = ["tag", $label, ..]
 [1, 2] is Pair                                          // yes
 match ["tag", "red", 1] { Tagged => label; _ => "none" } // red
 ```
