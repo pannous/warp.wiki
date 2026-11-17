@@ -166,6 +166,8 @@ This is a convention, not enforced.
 - A call with more arguments than parameters whose last parameter is a list gathers the rest into it:
   `total(xs: numbers) := sum(xs); total 1 2 3`.
 - Beside `f(g: function)`, a function-type parameter `f(g: (int, int) -> any)` is more specific and wins.
+- A function type is written as its signature prints: `(float) -> float`, `(int, int) -> int`, and `float -> float` for one
+  parameter. `=>` belongs to lambdas and rules, never to a type.
 - Among variants told apart only by result type, the one declaring no result is the default: a call no type is expected
   of takes it (`half(x) := x /! 2; half(x) as float := x / 2; half 7` is 3, `y: float = half 7` is 3.5). An expected type
   comes only from a declared variable, a typed parameter, a declared result or `as`; arithmetic gives none (`half 7 * 1.0`
