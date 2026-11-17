@@ -34,4 +34,14 @@ It adds no storage. So everything the Node already carries comes along for free:
 * **Positions for free.** A Node's [[meta]] data rides along through every rewrite: a node a rule builds takes the position of the node it replaced, so errors point at the user's line. A class instance has no meta data and would need an `origin` field in every class.
 * **What classes would give, patterns give too:** named fields (`node.condition`), types (typed holes, `condition: Node`), and a closed union `kernel = If | Call | …` the compiler checks for completeness.
 
+What classes would cost:
+
+Two worlds of values. The reader produces Nodes, and the lowering would produce Call, If and Define objects. Every stage would convert in and out, and every tool would need two versions: printing, warp format, equality, quoting, the serializer.
+Rules stop working. Rules and rewrites match Nodes and produce Nodes. With classes, each rule would also need to understand class objects.
+Positions get lost. That’s the bug we just hit: a source position lives in a Node’s metadata, and a class object has none, which is why the origin field was needed.
+Boilerplate. Object-oriented compilers end up writing a visitor class per node type, with the same tree-walking code repeated for every class.
+
 Where they meet: a pattern can still be used as a type: f(n: If), or if n is If with the type narrowed after that check. That’s a refinement type, “a Node where this shape holds”. So patterns aren’t “not types”; they are types defined by shape over an existing type, rather than new kinds of values.
+
+Only by patterns can we fully embrace our philosophy as code as data! 
+Why is Warp the better Lisp? Because we have types and maps built in as first-class citizens!
