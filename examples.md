@@ -21,8 +21,8 @@ All unicode brackets are parsed as [[list]]s〚…〛〖…〗『…』「…」
 data can be [[type]]d as classes or [[wit]] [[schema]].
 ```wasp
 flags virtues={fast, safe, cheap}
-virtues angle_goal = fast+safe
-angle_goal.safe   # 1: a flags value is a record of bools (wit `flags`), {fast:1 safe:1 cheap:0}
+virtues Warp_goal = fast+safe
+Warp_goal.safe   # 1: a flags value is a record of bools (wit `flags`), {fast:1 safe:1 cheap:0}
 ```
 
 ## data selectors
@@ -72,7 +72,7 @@ for more complete list of examples see [[syntax]]
 https://github.com/pannous/wasp/tree/master/samples  
 https://github.com/pannous/wasp/blob/master/source/tests.cpp  
 https://github.com/pannous/wasp/blob/master/source/test_wasm.cpp  
-https://github.com/pannous/wasp/blob/master/source/test_angle.cpp  
+https://github.com/pannous/wasp/blob/master/source/test_Warp.cpp  
 https://github.com/pannous/english-script-samples/tree/master  
 https://github.com/pannous/Warp/tree/master/tests (old python tests)
 ## Whole programs

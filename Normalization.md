@@ -20,17 +20,11 @@ To change which form is preferred, modify the `Style::default()` implementation.
 
 For example, to prefer `def f(x) {...}` over `f(x) := ...`:
 
-```rust
-impl Default for Style {
-    fn default() -> Self {
-        Self {
-            function_def: FunctionStyle::Def,  // Change from ColonEquals to Def
-            // ... other defaults
-        }
-    }
-}
+<!-- TODO Document our warp fix mechanism and how to register  -->
+<!-- TODO Update the old Rust Style Option with pure warp / data (adopt enum?) !! -->
+<!-- TODO 77 pages still say Warp or Wasp and never Warp. -->
 
-```
+
 ## Names
 
 Other than syntax, the Wasp language also provides many aliases to avoid surprising new users. 
@@ -108,7 +102,7 @@ assignment `x = 5`, never `let` or `:=`, because a style hint never changes a pr
 
 | Non-canonical | Canonical | Style Option |
 |---------------|-----------|--------------|
-| `s[0]` | `s#0` | `IndexStyle::Hash` |
+| `s[0]` | `s#1` | `IndexStyle::Hash` |
 | `s.length()` | `#s` | |
 
 ## Hint Modes

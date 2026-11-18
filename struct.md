@@ -1,8 +1,17 @@
 # struct alias record
 
+
 A struct is a collection of [[primitive]]s (int, string, ...) and other structs into a data tuple.
 While struct is a [[node]] type, when reading or writing a struct, the [[abi]] omits the node header and directly
 handles the primitives on stack or in memory.
+
+# class
+struct are [[class]] are very similar on the surface, but may have very different implementations.
+<!-- TODO -->
+
+# primitive
+primitive struct / primitive class
+Data layout as in C in linear memory!
 
 # wit
 

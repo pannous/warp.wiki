@@ -61,6 +61,12 @@ if may_be_missing undefined {}
 if not may_be_missing {} 
 ```
 
+## Errors
+Optional types can also hold an [[error]] 
+String? possibly_email=some_func()
+check via
+`if may_be_missing failed {}`
+
 
 !!! there is never any need to check for combinations of these keywords:
 if may_be_missing unknown or may_be_missing undefined {}
@@ -77,8 +83,15 @@ In addition to the swift-like optionality operator '?'
 
 null types / typed nulls can be represented via [[smart pointers]].
 
-ø is absence; an empty value is a value of its own kind. `[] == ø`, `"" == ø` and `{} == ø` are no, and `x is ø` asks
-only whether x is missing (`[] is ø` is no). Test emptiness loosely, with `is empty`, `if no x` or `if not x`, never by
+<!-- 
+TODO: Only specify these edge cases if they are really important somewhere 
+ø is absence; an empty value is a value of its own kind. 
+`[] == ø`, `"" == ø` and `{} == ø` are yes, 
+but `([] === ø ) == no` etc  [] =!= ø means they are not identical. So very similar but distinguishable 
+
+and `x is ø` asks only whether x is missing (`[] is ø` is no). 
+Test emptiness loosely, with `is empty`, `if no x` or `if not x`, never by
 comparing with ø, `[]` or `""`; "has items" is a plain `if x`. `{}` written in code is an empty map and prints `{}`,
 never ø, and the keys of an empty map are the empty list: `{}.keys` is `[]`. `∅` is ø written another way (a got-it
 note says "I meant: ø").
+ -->

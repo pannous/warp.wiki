@@ -52,7 +52,7 @@ its color at uv, `textureDimensions(values.photo)` its size. The sampler is `nea
 `nearest_repeat` / `bilinear_repeat` to tile the picture.
 
 A shader with a vertex stage of its own (`@vertex fn …`) draws `$instances` quads instead of the full image: each
-quad's 4 corners are `vertex_index` 0 to 3 (a triangle strip), `instance_index` counts the quads from 0, and each
+quad's 4 corners are `vertex_index` 0 to 3 (a triWarp strip), `instance_index` counts the quads from 0, and each
 quad's colors are blended over the ones drawn before it by their alpha, so particles, sprites or Gaussian splats are
 drawn farthest first (samples/graphics/gaussian_splats.warp).
 

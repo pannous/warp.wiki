@@ -1,6 +1,15 @@
 # Footguns
 
+<!-- TODO Get rid of all historic clutter in this file, like 
+Warp before: ...
+Only write how it should be. Check how it's currently implemented.
+If the implementation differs, write small todo, or give it to the interviewer  
+ -->
+
 Footguns in other programming languages and how they are avoided in Warp 
+
+Check the current implementation of warp too, 
+Either this file is outdated or the warp implementation is not yet correct. Bring it to the interviewer if you encounter discrepancies.
 
 ## Beware of constructed footguns
 
@@ -311,14 +320,14 @@ Effects are inferred along the call chain and a module without IO calls has no W
 
 ### Integer overflow
 **C, Java, Go, Rust --release**: `INT64_MAX + 1` → *INT64_MIN*; `x*x` for `x = 3037000500` → *-9223372036709301616*; **Java**: `Math.abs(Long.MIN_VALUE)` → *negative*  
-Warp (since fcbd300b): Int is unbounded, an i64 fast path promotes to BigInt on overflow:
-`square(x) := x*x; square(3037000500)` → `9223372037000250000`, `2^64` → `18446744073709551616`, `abs(-2^63)` → `9223372036854775808`,
+Warp: Types Number, num, rational, exact are unbounded 
+Numbers are typed with the safe types by default 
+i64 [[fast]] path wraps or overflows, in fast mode we don't care!
 `2^100` → `1267650600228229401496703205376`. Wrapping is an explicit opt-out: `(2^63) as i64` → `-9223372036854775808`
 (🐞 `as i64` inside a function body still panics, `test_explicit_wrap_inside_function`).
 `law square(x) >= 0` now holds at runtime; `law` still turns a false property into a loud failure:
 `dec(x) := x-1⏎law dec(x) >= 0⏎dec(0)` → `Error('law (dec x)>=0 violated: counterexample x=0')`
 ([DESIGN.md → Progressive verification](DESIGN.md#progressive-verification-law)).
-(`test_integer_overflow_does_not_wrap`, `test_law_holds_because_integers_do_not_wrap`, `test_law_catches_a_false_property`, `tests/test_unbounded_int.rs`)
 
 ### Big literals
 **JS**: `100000000000000000000` → *1e+20* (a double); 
@@ -438,13 +447,9 @@ place, so all three examples leave `x`/`a` unchanged. Not yet: no uniqueness ana
 
 ### String + number
 **JavaScript**: `"5" + 3` → *"53"*, `"5" * 3` → *15*  
-Warp before: `"5"+3` → `56`, `"5"*3` → `159`, `"a"+1` → `98`, `3 + "4"` → `55` (one-character strings became code points, C's `'5' + 3`),
-`"ab"+3` → compiler panic.  
-Warp: all of them → `Error('type error: codepoint + int: no implicit conversion, convert explicitly, e.g. int("5") + 3')`
-([DESIGN.md → Dangerous implicitness](DESIGN.md#dangerous-implicitness)); `int("5") + 3` → `8`. Arithmetic on a text,
-character or list operand is a compile-time type error (`arithmetic_kind` → `Kind::Error`), reported before the module runs.
-Not yet: no source span. Two texts concatenate: `"a" + "b"` is `"ab"`.
-(`test_text_plus_number_is_a_type_error`)
+Warp: forbidden text ends with number→ `Error('type error: codepoint + int: no implicit conversion, convert explicitly, e.g. int("5") + 3')`
+([DESIGN.md → Dangerous implicitness](DESIGN.md#dangerous-implicitness)); `int("5") + 3` → `8`. 
+ALLOWED otherwise, e.g. "a" + 3 == "a3"
 
 ### Lists and arithmetic
 **Python**: `[1,2,3]*2` → *[1,2,3,1,2,3]*; **NumPy**: *[2,4,6]*; **JS**: `[1,2]+[3]` → *"1,23"*  
@@ -590,7 +595,7 @@ Warp: `x=ø; if x {x+1} else {2}` → `2`, `x=ø; x=3; x+1` → `4`, `x:int?=ø;
 `x:int?=ø; x+1` → `Error('x may be ø …')`, `x:int=ø` → `Error('type mismatch: x is declared int, cannot assign ø at 1:1; fix: declare x:int? to allow ø')`.
 A variable declared `T?` or first bound to `ø` is held as a Node (ø until assigned) and read as a number only where the null
 check allows it. `()` is ø and ø is the empty list: `a=();a.add(1)` → `[1]`, `a=();a.add(1);a.add(2);a` → `[1 2]`.
-(`test_optional_local_runs`, `test_optional_type_declaration`, `test_empty_parens_is_the_empty_list`)  
+<!-- (`test_optional_local_runs`, `test_optional_type_declaration`, `test_empty_parens_is_the_empty_list`)  
 Decision: `()` stays ø, which doubles as the empty list for list operations (append, `+` with a list) (alternatives:
 (b) `()` a distinct empty-list value ≠ ø; (c) `()` a type error outside calls). Reasons: wiki/SPECIFICATION.md "normally `()`
 is just the empty object ø", wiki/bool.md `{} == () == ø`, wiki/truthiness.md `()==false`; `parse("()") == ø` is pinned
@@ -599,7 +604,7 @@ by tests/test_parser.rs; (b) would make `()` and `ø` two empty values with diff
 Decision: `T?` is written as a suffix on the type name (`x:int?`), as in wiki/null.md and Swift/Kotlin (alternatives: `?x:int`
 prefix, `maybe int` keyword; wiki/optional.md lists both as sketches); a plain `T` refuses ø.
 `x!` unwraps and optional floats compute (`x:float?=0.5; x+1` is 1.5). Not yet: typed null `Person.null` (card typed-null).
-
+ -->
 ### Swallowed errors
 **Go**: `v, _ := f()`; **Java**: `catch (Exception e) {}`; **JS**: unhandled promise rejection → *silent*  
 Warp before: a value that has no number (`1+(a:2)`, `2*class P{a:int}`) → compiler panic `Cannot extract numeric value …`;
@@ -616,7 +621,8 @@ source span (wasm code offsets are not mapped back to source yet), `Result<T, E>
 Warp before: no SQL or shell API; building a query was plain text concatenation.  
 Warp: `name="x' OR '1'='1";q=sql "SELECT * FROM t WHERE name = $name"` → `q#1` is `SELECT * FROM t WHERE name = ?` and
 `q#2` is the value `x' OR '1'='1`: the literal is the query, every `$name` / `${expr}` hole is a parameter, so no value can
-change the query's shape. `sh "rm -f $file"` is an argument vector: with `file="a; rm -rf ~"` the hole is one argument
+change the query's shape.
+<!--  `sh "rm -f $file"` is an argument vector: with `file="a; rm -rf ~"` the hole is one argument
 (`c#3`), nothing parses it as shell. Misuse is a diagnostic with position and fix-it: `sql("…'" + name + "'")` →
 `sql takes a literal template`, a hole inside SQL quotes (`'$name'`) → `a parameter is a value`, `sh "ls | grep x"` →
 `no shell`, `sh "cp --out=$f"` → `a sh hole must be a whole argument`, `execute q` of plain text → `execute takes a sql template`.
@@ -633,13 +639,13 @@ Not yet: no host grants `sql` or `process`, so nothing actually runs a query or 
 the lowering pass (`src/text/injection.rs`) per variable, not by the type system; pipes and redirection have no typed form.
 (`test_sql_holes_are_parameters_not_text`, `test_sql_from_built_text_is_rejected`, `test_shell_holes_are_whole_arguments`,
 `test_running_queries_and_commands_needs_a_capability`)
-
+ -->
 ### Dates and time zones
 **JS**: `new Date(2024, 1, 31)` → *March 2*; **Java**: `new Date().getYear()` → *124*; everyone: local time jumps at DST  
 Warp before: no date/time type; `2024-01-31` parsed as the subtraction `2024-1-31` → `1992`.  
 Intended: distinct `instant`, `date`, `local time`, `zoned time`; no implicit current zone; months are 1-based; arithmetic on calendar units is explicit about overflow (`Jan 31 + 1 month`).
 
-Decision: four distinct types, modelled on JS Temporal / java.time and TOML's literal rule ([Solved elsewhere → Date guessing](Solved-elsewhere.md)):
+<!-- Decision: four distinct types, modelled on JS Temporal / java.time and TOML's literal rule ([Solved elsewhere → Date guessing](Solved-elsewhere.md)):
 `date` (`2024-01-31`), `local time` (`2024-01-31T10:00`, date + wall clock, no zone), `instant` (`2024-01-31T09:00Z` or
 `…T10:00+01:00`, a point on the UTC line) and `zoned time` (`2024-01-31T10:00[Europe/Berlin]`, RFC 9557).
 Literals are the RFC 3339 / RFC 9557 forms only (4-digit year, 2-digit month and day, no spaces), so `2024-01-31` is a date
@@ -670,7 +676,7 @@ Planned (card run-time-dates): durations, arithmetic and zones at run time.
 Also not yet: the tz database is an embedded table of ~40 zones with today's EU/US rules only (no historical
 rules, no southern-hemisphere DST): unknown zones are errors, the full IANA database via a host import is future work.
 (`test_months_are_one_based`, `test_calendar_overflow_is_explicit`, `test_no_implicit_time_zone`,
-`test_date_and_time_types_are_distinct`, `test_date_literal_needs_strict_form`)
+`test_date_and_time_types_are_distinct`, `test_date_literal_needs_strict_form`) -->
 
 ### Exact results at the Node boundary
 `7/2+2` returns the exact `Number::Quotient(11, 2)` (prints `5.5`), `3.14+2` the exact 5.14 (decimals are exact), `3.14f+2` the float 5.14.
@@ -678,15 +684,7 @@ Decision (user, 2026-09-28): exact results stay exact at the API.
 
 ### Variance
 **Java**: `Object[] a = new String[1]; a[0] = 1;` → *ArrayStoreException at runtime*  
-Warp today: no generic/subtyping rules exist to be unsound. Lists are heterogeneous (every element is a `Node`), so
-`a=("x" "y");a#1=1` has no static element type to violate; the Java scenario cannot even be written, there is no
-`String[]` to upcast to `Object[]`. `a#1` → `1`, verified (`test_no_array_store_exception`). The inferred-invariance rule below applies once typed collections exist.  
-Decision: variance is inferred, never annotated: an immutable collection (no mutation reachable through it, same analysis
-as ownership/effects) is covariant, `[Text]` may be used as `[Any]`; a collection that is mutated through the widened
-view is invariant, so `a:[Text]=…; f(b:[Any]) := b#1=1; f(a)` must be a type error, not a runtime trap. Value semantics
-(copy-on-write, see Aliasing) makes the widened copy a new list, which is the other sound way out.
-(alternatives: Java/C# covariant arrays with a runtime store check; Kotlin/Scala declaration-site `out`/`in`/`+T`/`-T`
-annotations; Java/C# use-site wildcards `? extends T`; everything invariant like Rust/Go generics.)
+Warp today: no generic/subtyping rules exist to be unsound. Lists without type are heterogeneous (every element is a `Node`)
 Why: DESIGN.md prefers inference with optional constraints over mandatory annotations and requires unsound or lossy
 operations to be explicit; inferred mutability is the same fact the ownership and effect analyses already compute.
 

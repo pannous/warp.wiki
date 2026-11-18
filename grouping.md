@@ -2,7 +2,7 @@
 
 Warp is build on core principles: The wasp [[data]] format has multible layers of grouping to create high dimensional data or separate nested code [[block]]s:
 
-# [[list]]s can be formed with all **enclosing symbols** '()' '[]' '{}' and grouping characters : 
+# [[list]]s can be formed with all **enclosing symbols** '()' '[]' '{}' and grouping characters :
 * space ' '
 * comma ','
 * semicolon ';'

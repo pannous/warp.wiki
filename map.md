@@ -37,6 +37,19 @@ page = {title: "Cats", body: [{type: "image", src: "cat.jpg"}]}
 page.body                                   // [{type:"image" src:"cat.jpg"}]
 ```
 
+## map prototype
+
+map is a [[prototype]] Similar to interface or trait, which defines the methods any map must fulfill.
+
+The default implementation of the prototype can thus be switched without any program noticing
+
+The following should construct an empty map of the default type:
+```
+a:map = Map{}
+a:map = {}
+a = {}
+```
+
 ## map functor
 
 The map [[functor]] of other programing languages is not necessary because it is a first class citizen:

@@ -1,6 +1,26 @@
 # Language specification
 
 Many details of the specification are to be found in separate articles like [[data]], [[list]] [[node]] ...
+Search for topics by file name, or through content.
+
+TODO:
+This page is an old. Please update it with the current implementation and specification of the specific files through the interviewer. When encountering discrepancies.
+<!-- 
+
+TODO: There is no page for if, loops, modules, scope, generics or any.
+
+TODO: Things no page decides
+
+How arguments are passed.
+When a field’s default is evaluated.
+Whether a line continues after a comma or an open bracket.
+What happens when an any meets a typed parameter.
+How overloads are ranked: there is one sentence.
+There is no page at all for any, text, if, loops, modules or scope.
+ -->
+# status
+No status on any page! Built, planned and dropped do NOT belong in the wiki but in notes and or on cards
+https://github.com/users/pannous/projects/1
 
 ## data=code format
 ```Warp

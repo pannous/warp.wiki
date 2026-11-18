@@ -22,8 +22,8 @@ should only be used in TEST config!
 (import "env" "download" (func $download (type 2)))
 per APP!
 
-(import "env" "js_demangle" (func $js_demangle (type 2)))
-todo("__cxa_demangle in wasm");
+(import "env" "js_demWarp" (func $js_demWarp (type 2)))
+todo("__cxa_demWarp in wasm");
 
 # norway-problem
 

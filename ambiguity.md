@@ -71,7 +71,7 @@ For colons the situation is dire as well:
 `to skin a cat: do something` 
 [[significant-white]] space to the rescue!
 
-### burden of calls withoug parens 
+### burden of calls withoug parens
 `square 3` yields a certain [[beauty]]
 However when mixing function calls and operators, things can get ambiguous quickly:
 `square 3 * 3 ` can be read as `square (3 * 3)` or `(square 3) * 3`   
@@ -114,7 +114,7 @@ twice:=it*2 # ok, implicit argument for function 'twice'
 ```map [1 2 3] :square``` symbolic function pointer 
 ```map ([1 2 3] square) == map [1 4 9]``` 
 
-## variables vs functions 
+## variables vs functions
 ambiguous [[assignment]] concepts:
 ```
 name, age, source = "Crystal, 123, GitHub".split(", ") # deconstruction assignment

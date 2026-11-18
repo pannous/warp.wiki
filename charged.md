@@ -72,7 +72,8 @@ w = {y*y}      // uncharged: the block y*y
 x              // 9
 z              // 9, evaluated at this use
 w              // y*y, a block
-w!             // 9
+w()           // 9
+<!-- w!             // 9   syntax dropped-->
 y = 4
 z              // 16: a getter reads the current y
 ```

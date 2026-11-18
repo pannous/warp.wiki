@@ -8,4 +8,4 @@ A function written with its arguments after a blank takes the whole expression a
 ([[operator]]: functions group externally): `square 3 * 3` is `square(9)`, `x = square 3 * 3` is `x = square(9)`.
 Write `(square 3) * 3` or `square(3) * 3` for the other reading.
 
-# superscript signs bind higher! `x²⁺³ == x⁵` 
+# superscript signs bind higher! `x²⁺³ == x⁵`

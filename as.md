@@ -15,4 +15,12 @@ is semantically equivalent to other familiar syntaxes:
 The return type of a function is defined by the `as` keyword:  
 `fib i as int:= if i<2 : 1 else fib(i-1) + fib i-2`
 
-Interestingly if the last parameter is untyped, the [[as]] keyword also weakly hints at the parameter type.
+this combines all meanings:
+```
+hi() as int := 42
+hi() as text := "fourtytwo"
+t as text = hi()  # return type polymorphism picks the text variant
+t = hi() as int    # return type polymorphism 'acts as cast'
+```
+
+<!-- Interestingly if the last parameter is untyped, the [[as]] keyword also weakly hints at the parameter type.  todo ??-->

@@ -18,7 +18,7 @@ other: `linear xs = int[3]; xs#1 = 4; xs` is `[4, 0, 0]`, and `for x in xs`, `#x
 Todo: python style array or hash initialization:
 a=[] b={}
 
-# Education by compiler 
+# Education by compiler
 vector<person> / array<person> => “generic lists are just written as the plural, in this case ‘persons’”
 
 # Tuples

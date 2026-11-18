@@ -141,7 +141,7 @@ square(1,2,3)==1 4 9
 Todo: maybe add compiler warning for [] lists:  
 "patterns [] have special semantics in wasp and should be avoided as lists. Use () for lists instead"
 
-# Tuples 
+# Tuples
 A tuple is a [[list]] with fixed length and fixed size.
 A named tuple is a map with fixed keys, length and size.
 

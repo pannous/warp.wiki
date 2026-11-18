@@ -11,7 +11,7 @@ play(C4)                        // a note by name: C4, F#4, Bb3, C♯5
 play([[C4 E4 G4]], 1s)          // a chord: a list inside the list
 melody([C4 D4 E4], 200ms)        // one after another
 melody [C4 E4] each: 100ms
-tone(220Hz, 300ms, "square")    // sine, square, triangle, sawtooth
+tone(220Hz, 300ms, "square")    // sine, square, triWarp, sawtooth
 ```
 
 `play ./song.mp3` plays a music file, `stop(sound)` stops everything, `wait(sound)` waits until all has played.

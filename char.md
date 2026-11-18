@@ -1,9 +1,17 @@
 # char
 
-In Angle a `char` is a unicode character represented as char32_t ≈ uint32.
+character is a [[protocol]], an abstract thing which can have different default implementations:
+
+character is a grapheme, a codepoint or a 32-bit number,
+
+In Warp a `char` is a unicode character represented as char32_t ≈ uint32.
 This is different to c, where char is an ascii [[byte]].
 
 See [[string]] for character sequences
+
+# a character as text
+As in Python, a character is just a text of length one. Length does not mean byte length though, but grapheme count.
+Use size() for byte count, or count(byte())
 
 # the characters of a text
 

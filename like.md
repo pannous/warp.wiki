@@ -19,7 +19,7 @@ typed variable `p:photo = …`, treats its value depends on how much the compile
 | value | result |
 |---|---|
 | a `photo`, or a value of a type declared `like photo` | accepted |
-| a value of **unknown** type: an untyped parameter passed on | **duck typed**: accepted, and judged by its uses. A field it lacks is a loud runtime error: `no field height` |
+| a value of **unknown** type `auto`: an untyped parameter passed on | **duck typed**: accepted, and judged by its uses. A field it lacks is a loud runtime error: `no field height` |
 | **written data**: `pic{width:3 height:4}` with no `class pic`, or a map `{width:3 height:4}` | accepted; the name `pic` is only a label. The fields are checked against photo's: a missing required field or an extra field is a warning (`pic{width:3} lacks field height of photo`) |
 | a value of a **known other** type: `image{…}` | compile error that teaches `like`: `image is not a photo; fix: declare image like photo to use it as one` |
 | a known non-object: `3`, `"x"` | compile error: `area needs a photo for parameter p, got 3 (an Int)` |

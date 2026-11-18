@@ -19,9 +19,9 @@ Wiki [[Home]]
 
 ** sigils are those ugly often unspeakable special chars (!@#$%^&*[}...) of other languages
 
-## Wangle
+## WWarp
 
-The Wasm/Wasp implementation of angle may be referred to as wangle (“trick, achieve”) similar to how the c
+The Wasm/Wasp implementation of Warp may be referred to as wWarp (“trick, achieve”) similar to how the c
 implementation of python is technically referred to as cpython.
 
 # Predecessors

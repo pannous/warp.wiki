@@ -220,4 +220,4 @@ See k programming language
 https://estradajke.github.io/k9-simples/k9/index.html
 https://news.ycombinator.com/item?id=28493283
 
-# superscript signs bind higher! `x²⁺³ == x⁵` 
+# superscript signs bind higher! `x²⁺³ == x⁵`

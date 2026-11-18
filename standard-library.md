@@ -1,5 +1,9 @@
 # Standard library
 
+<!-- TODO:  This file is not hand written by the author and may not be up to the standards of this project  -->
+<!-- TODO:  This file might be outdated out of sync etc -->
+
+
 Made by `warp help --markdown` from lib/*.warp: each module with its words, a word with the comment above it. A module comes with `use <module>`; the prelude needs none.
 
 Guides with example calls and their results: [[library reference|library-reference]].
@@ -25,13 +29,45 @@ To add a module:
 - host: put `lib/host/<name>.warp` (its parts in `lib/host/<name>/`, used by relative path, `use "<name>/window.warp"`),
   list it in `std_module_names` so it is prebuilt, and link it from the driver (core/native/driver.warp `lazily_linked`)
 
+<!-- TODO move ALL these (back) into their /lib/ folder !! -->
+library-xml.md
+library-cli.md
+library-collections.md
+library-complex.md
+library-compress.md
+library-config-formats.md
+library-csv.md
+library-diff.md
+library-dogfood-apps.md
+library-fractions.md
+library-functions.md
+library-geometry.md
+library-graphs.md
+library-intervals.md
+library-json-tools.md
+library-map-helpers.md
+library-markdown.md
+library-matrix.md
+library-money.md
+library-numeric.md
+library-path.md
+library-primes.md
+library-reference.md
+library-regex.md
+library-slugs.md
+library-tables.md
+library-template.md
+library-time-patterns-durations.md
+library-unicode.md
+library-uuid.md
+
 ## prelude
 
 The prelude (notes/stdlib.md §8): words every program has without `use`; only those it calls come along. Each is `name(parameters) := body` (modules::prelude_word_arity reads the parameters); library_words maps other spellings and method forms onto them (`isdigit(c)`, `xs.first()`, `round(x, 2)` → round_to)
 
 - `first(xs)`
 - `last(xs)`
-- `first_items(xs, n)`: the first or last n items (fewer when xs has fewer): `xs.first(3)`, `first 3 of xs`
+<!-- - `first_items(xs, n)`: the first or last n items (fewer when xs has fewer): `xs.first(3)`, `first 3 of xs`
 - `last_items(xs, n)`
 - `round_to(x, places)`: x rounded to that many digits after the point
 - `mean(xs)`: the arithmetic mean, also spelled average
@@ -48,18 +84,18 @@ The prelude (notes/stdlib.md §8): words every program has without `use`; only t
 - `popped_item(x, k)`
 - `popped_rest(x, k)`
 - `cleared(x)`: Python's xs.clear() and m.clear() (card python-aliases, declaration_lowering cleared_collection): the empty list or map
-
+ -->
 ## memory
 
 Linear memory by its bytes (samples/wasm/wasm_interop.warp): `memory.slice(ptr, end)` reads the bytes ptr…end-1, `memory.copy(bytes, ptr)` writes them from ptr on; addresses are 0-based byte offsets
 
-
+<!-- 
 ## net
 
 The standard library module net (notes/stdlib.md section 7): `use net`; fetch (GET) is a prelude word. post sends a text through the adapter std_io and gives the answer's text (ureq natively, a synchronous request in the browser)
 
 - `post(url:any, body:any)`
-- `post(url:any, body:any, headers:any)`: post(url, body, {"x-api-key": key}): the map's pairs are the request's headers; an answer of status >= 400 is the error, with the answer's text
+- `post(url:any, body:any, headers:any)`: post(url, body, {"x-api-key": key}): the map's pairs are the request's headers; an answer of status >= 400 is the error, with the answer's text -->
 
 ## collections
 
@@ -70,7 +106,7 @@ The standard library module collections (notes/stdlib.md): `use collections`, cl
 - `class Deque`
 - `class Set`
 - `class Counter`
-- `OrderedMap()`: warp maps keep insertion order: an ordered map is a map
+- `OrderedMap()`: warp maps keep insertion order: an ordered map is of protocol [[map]]
 
 ## hash
 
@@ -212,7 +248,7 @@ The standard library module math (notes/stdlib.md): `use math`, together with th
 - `hyperbolic_sine(x)`
 - `hyperbolic_cosine(x)`
 - `hyperbolic_tangent(x)`
-- `hypotenuse(a, b)`: the length of the long side of a right triangle with sides a and b
+- `hypotenuse(a, b)`: the length of the long side of a right triWarp with sides a and b
 - `ceiling(x)`
 - `whole_part(x)`: x without its fraction, toward zero: whole_part(-2.5) is -2
 - `remainder(a, b)`: what remains of a after taking out b as often as it fits, with the sign of a (C's fmod)
