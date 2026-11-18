@@ -7,7 +7,7 @@ While beauty is in the eye of the beholder, we believe in a thing such as univer
             ctx.move_to(offset_x, offset_y);
 ```
 
-can be beautified in Angle as
+can be beautified in Warp as
 
 ```text
 # not yet: with … do blocks (card with-do-block)

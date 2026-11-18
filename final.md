@@ -5,7 +5,7 @@ As with [[mutability]], there are two kinds of constance:
 * constant variables point to the same objects during their lifetime.
 * constant objects don't change (their inner value) during their lifetime.
 
-To simplify the situation, Angle offers the `final` keyword which means both:
+To simplify the situation, Warp offers the `final` keyword which means both:
 
 ```text
 # each marked line is refused

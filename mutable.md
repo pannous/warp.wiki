@@ -46,16 +46,16 @@ This is near identical to JavaScript's:
 `Uncaught TypeError: Assignment to constant variable.`
 
 The differences being:
-* In Angle it is allowed to re-declare a variable IF the value is identical.
+* In Warp it is allowed to re-declare a variable IF the value is identical.
 * In JavaScript it is allowed to modify the values of constant variables
 * In JavaScript it is allowed to re-declare variables without let:
 ```text
-# Angle beside JavaScript
+# Warp beside JavaScript
 const x=7
-x=7 # ok in Angle, error in JS
+x=7 # ok in Warp, error in JS
 
 const y=[1,2,3]
-y.remove(1) # ok in JavaScript, error in Angle
+y.remove(1) # ok in JavaScript, error in Warp
 [ 2, 3 ]
 
 let x=1

@@ -4,7 +4,7 @@
 
 [[Wasp]] unifies data and code like lisp, adding nested maps (trees) and natural [[syntax]].
 
-[[Angle]] aims towards programming via voice while staying mathematically sound.
+[[Warp]] aims towards programming via voice while staying mathematically sound.
 
 ### achieved goals
 

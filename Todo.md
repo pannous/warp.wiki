@@ -173,7 +173,7 @@ https://scratch.mit.edu/projects/751647322
 ### dynamic calls
 
 [[Todo]]
-Currently [[Angle]] is a compiled language. The (optional!) runtime does contain an interpreter (lacking in
+Currently [[Warp]] is a compiled language. The (optional!) runtime does contain an interpreter (lacking in
 implementation) sharing the same parse -> analyze pipeline. All dynamic calls should probably be passed through that
 eval mechanism.
 

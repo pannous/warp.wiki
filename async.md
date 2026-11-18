@@ -10,7 +10,7 @@ Correct way of handling [[thread]]s: See [[zig]] and [[go]], hell, even [[Java]]
 `go figure()` right
 ```goable figure (){}; await figure()``` wrong
 
-In the angle language, a concurrent call is created by the [[go]] keyword, whether in a thread or not should be of no concern when writing code! It creates a typed [[task]] object wich can be stopped etc and can be assigned to its value type through auto [[cast]]ing:
+In the Warp language, a concurrent call is created by the [[go]] keyword, whether in a thread or not should be of no concern when writing code! It creates a typed [[task]] object wich can be stopped etc and can be assigned to its value type through auto [[cast]]ing:
 ```wasp
 job=go download "https://example.com"
 html=await job

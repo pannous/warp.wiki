@@ -64,7 +64,7 @@ for key in map: print it
 for key, value in map: print key 
 for pair in map: print pair.key 
 ```
-Thus in angle loop iteration takes type hints:
+Thus in Warp loop iteration takes type hints:
 ```text
 # works: for each byte/char/codepoint; not yet: the polymorphic each below
 for each byte in "Hello" : print byte
@@ -84,7 +84,7 @@ for is a function that takes a list or an iterator and a block:
 `for(list, block):=i=list.size|while (i-->0) block(list [i])`
 
 ### Indexing by #number
-[[Angle]] has the goal to be maximally welcoming to beginners,  
+[[Warp]] has the goal to be maximally welcoming to beginners,  
 yet mathematically sound and compatible to old programming languages where possible. Thus  
 `{1 4 9}#3 is 9`  
 which is identical to old style 0-based indexing  
@@ -119,7 +119,7 @@ To square a number: return it times it
 ```
 
 ### Code completion on dispatch arguments
-```angle
+```Warp
 To square a number: return it times it
 
 x is number 3
@@ -129,7 +129,7 @@ square of x is 9
 
 
 ### Keywords
-Reserve all pronouns propositions and particles as [Keywords](https://github.com/pannous/angle/blob/master/angle/english_tokens.py)
+Reserve all pronouns propositions and particles as [Keywords](https://github.com/pannous/Warp/blob/master/Warp/english_tokens.py)
 Once a word is defined as class it becomes a semi keyword in that properties/methods get assigned to the class:
 ```
 Integers are numbers
@@ -183,7 +183,7 @@ Each operator automatically works with assignment: `x ⊛= b` is always a shorth
 If x was not [[mutable]] an error occurs at compile time.
 
 ### plural
-Since Angle is inspired by English, each type declaration generates a plural form with tailing 's':
+Since Warp is inspired by English, each type declaration generates a plural form with tailing 's':
 `number => numbers==number[]==[number]` (swift style)
 
 ### [[property]]'s
@@ -214,7 +214,7 @@ print all [1 2 3] = "1" "2" "3"
 
 
 ### Context sensitive `is` '='
-In angle the `is` operator acts as [[assignment]]/[[declaration]] unless it appears in a [[condition]] or [[expression]]:
+In Warp the `is` operator acts as [[assignment]]/[[declaration]] unless it appears in a [[condition]] or [[expression]]:
 a=123
 if a=123 print "ok"
 print a=123  // true

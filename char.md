@@ -12,7 +12,7 @@ A one-character text is a character (`'a' == "a"`), so it prints the same inside
 
 # counting characters
 
-because there are many different aspects in the size of characters sequences, angle has different
+because there are many different aspects in the size of characters sequences, Warp has different
 ways of counting and [[iteration]] :
 count bytes of "abc" == 3
 count chars of "aβc" == 3
@@ -25,7 +25,7 @@ We intentionally boycott control codes that influence the color/appearence of ch
 🫲 ≈ 🫲🏻
 ⚠️ ≈ ⚠ + ef b8 8f
 
-Of cause these can appear in angle [[string]]s, just don't use these where string indexing or manipultation is required.
+Of cause these can appear in Warp [[string]]s, just don't use these where string indexing or manipultation is required.
 If you make use of these and rely on safe string manipultation, please use a third party library or wait for
 the [[grapheme]] iterator to be implemented.
 
@@ -51,5 +51,5 @@ users/developers except for bare metal indexing.
 
 Remeber:
 
-In angle, [[char]] is shorthand for utf-8 character ( [[codepoint]] ), different to unsigned int of 8 bit == [[byte]]
+In Warp, [[char]] is shorthand for utf-8 character ( [[codepoint]] ), different to unsigned int of 8 bit == [[byte]]
 (historically ascii-char with ill defined 0x80-0xFF latin ... range)

@@ -445,9 +445,9 @@ Optional presence may have a natural Boolean interpretation, but arbitrary integ
 
 Likewise, automatically deriving `Copy` is more semantically consequential than automatically deriving something like `Debug`.
 
-Second: https://github.com/pannous/angle/wiki/inventions
+Second: https://github.com/pannous/Warp/wiki/inventions
 
-Angle explores a deeper idea:
+Warp explores a deeper idea:
 programming syntax should be shaped around semantic relations rather than around traditional compiler parsing conventions.
 
 Examples include forms like:
@@ -458,7 +458,7 @@ where `of` acts roughly as a linguistic inverse of `.`.
 
 This permits choosing information order according to context rather than forcing one syntactic direction.
 
-Another important Angle idea is typed iteration:
+Another important Warp idea is typed iteration:
 
     for each byte in "Hello"
     for each char in "你好"
@@ -480,7 +480,7 @@ This is elegant because a string legitimately admits several traversals:
 
 Rather than inventing unrelated APIs, the noun/type participates in dispatch.
 
-Angle also explores compile-time ambiguity resolution.
+Warp also explores compile-time ambiguity resolution.
 
 Traditional language design assumes:
 
@@ -500,7 +500,7 @@ This is important.
 
 It supports the idea that source text need not be the complete canonical program representation.
 
-Universal broadcasting/lifting is another Angle direction:
+Universal broadcasting/lifting is another Warp direction:
 
     square 3
     square [1 2 3]
@@ -513,7 +513,7 @@ For example, a scalar function:
 
 may obtain lawful structural lifting over containers where appropriate.
 
-Angle's more aggressive gap-filling ideas are interesting but dangerous.
+Warp's more aggressive gap-filling ideas are interesting but dangerous.
 
 For example, inferring omitted arguments from nearby variables can reduce locality and resemble dynamic scope or implicit parameters.
 
@@ -522,7 +522,7 @@ allow the compiler or agent to propose an inferred binding, but show and persist
 
 This leads to a possible synthesis:
 
-    Angle-like expressive surface
+    Warp-like expressive surface
         ↓
     rich typed semantic IR
         ↓

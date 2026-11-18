@@ -1,6 +1,6 @@
 # alias
 
-Aliases are an important mechanism in angle to norm synonyms.
+Aliases are an important mechanism in Warp to norm synonyms.
 
 The idea is that developers don't need to memorize specific variants (length, size, count) but are directed to the standard (correct/main) form. The normed synonym is handled at an early system level, similar to how in python the '+' operator resolves to the method 'add' on objects.
 
@@ -97,7 +97,7 @@ To express aliases inside wast/wasm use the `_alias_` naming convention prefix:
   (export "_alias_10⌞"   (func $log10))
 ```
 
-Angle takes care of the semantics.
+Warp takes care of the semantics.
 
 ⚠️ Todo: does wasp have access to the (func $log10) name? otherwise this convention is dependent on previous declaration of `(export "log10" (func $log10))`.
 
@@ -116,6 +116,6 @@ when to warn developers about the standard form and when not:
 5. ignore this
 6. ignore all alias warnings for log₁₀
 Your choice will be stored in alias-preferences.wasp and can be edited any time. (*planned*, card alias-preferences) 
-Your preferences it will still be normed to the Angle default standard alias when using git.
+Your preferences it will still be normed to the Warp default standard alias when using git.
 "
 ```

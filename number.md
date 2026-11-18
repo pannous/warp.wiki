@@ -1,4 +1,4 @@
-Number is an abstract type in Angle.
+Number is an abstract type in Warp.
 
 It encapsulates [[integer]] [[float]] ([[real]]) [[bignum]] [[natural]] [[rational]] and [[complex]] numbers
 

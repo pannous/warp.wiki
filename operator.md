@@ -72,7 +72,7 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
 * or= ||=
 ```
 
-### Caution: ^ in [[Angle]] is power “to the”, xor is ^| ⊻
+### Caution: ^ in [[Warp]] is power “to the”, xor is ^| ⊻
 
 ### Right associative operators
 
@@ -132,7 +132,7 @@ try catch except
 while until unless
  
 ## Infix operators
-Infix operators in Angle (as in Julia) are simply functions that can be used with an alternative syntax.
+Infix operators in Warp (as in Julia) are simply functions that can be used with an alternative syntax.
 
 A word can be an infix operator too, its operands named as a function's parameters:
 ```warp

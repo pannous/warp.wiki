@@ -1,6 +1,6 @@
 Sigils are those ugly often unspeakable special chars (!@#$%^&*[}...) of other languages
 
-The [[Angle]] programming language strives to avoid all sigils ([[operator]] symbols / signs)
+The [[Warp]] programming language strives to avoid all sigils ([[operator]] symbols / signs)
 
 this seems ironic since the underlying data format [[wasp]] heavily relies on structured braces for trees. The main insight is that these trees can be represented completely without braces with indentation:
 ```text

@@ -5,7 +5,7 @@ The preferred way to do this is the triple dot notation:
 `to add number to number... as number`
 `to add number to number... returns number`
 
-[Typing](type) in angle functions can be [[inferred]], provided inline or outside of the declaration:
+[Typing](type) in Warp functions can be [[inferred]], provided inline or outside of the declaration:
 * inferred: `to add a to b: a+b`  [[crystal]] style
 * inline: `to add number a to number b: a+b` 
 * with return type: `to add number a to number b as number: a+b` 

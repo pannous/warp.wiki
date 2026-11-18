@@ -55,8 +55,8 @@ so 'find' would return (for example) :
 0xB7010203.04050607 == seven bytes: DOS file names ;)
 0xC000A000.DEADBEEF = pointer to char array (with or without length bytes)
 0x10000000.DEADBEEF = pointer to string (with type header)
-0xA0000000.DEADBEEF = pointer to angle data string {order:'irrelevant',year:2018} (arguments maps etc)
-0xAA000000.DEADBEEF = pointer to analyzed angle node tree.
+0xA0000000.DEADBEEF = pointer to Warp data string {order:'irrelevant',year:2018} (arguments maps etc)
+0xAA000000.DEADBEEF = pointer to analyzed Warp node tree.
 missing,
 0xFA000000.00000000 == error:failing, x fail
 0xFE000000.00000000 == error:missing, x fehl
@@ -103,7 +103,7 @@ leading bits: 11=pointer i30
 A similar scheme is already part of wasm specification:
 https://en.wikipedia.org/wiki/LEB128  // little endian 257 = 0x81 (001) + 0x02 (256)
 
-By convention all i64 operations with and within the angle ABI are smart pointers. Numbers bigger than [i28](int28)/[i60](int60) (0xB0… 'pointers') need to be represented as pointers to arbitrary precision numbers, or [[LEB128]] in linear memory.
+By convention all i64 operations with and within the Warp ABI are smart pointers. Numbers bigger than [i28](int28)/[i60](int60) (0xB0… 'pointers') need to be represented as pointers to arbitrary precision numbers, or [[LEB128]] in linear memory.
 
 An alternative to 64 bit smart pointers would be: 
 all i32 > 0xF000.0000 are pointers to linear memory, look there to see the type (use i64 for long/int).
@@ -117,11 +117,11 @@ In this 32 bit smart pointer scheme only a very limited number of primitive type
 * 0x2 float28 (really?)
 * 0x3 byte[3]/char[3] ABC (why lol) see 0x4, 0x7
 * 0x4 ASCII-4 : 4 letters à 7 bit in 7 hexes à 4 bit (28 bit)
-* 0x5 Json5 string (vs 0xA angle string / 0xD data / 0xF pointer to object!)
+* 0x5 Json5 string (vs 0xA Warp string / 0xD data / 0xF pointer to object!)
 * 0x6 pointer to [[int60]]
 * 0x7 Septet : 7 hexes see 0x3, 0x4
 * 0xA String pointer (vs 0xF pointer to string object!)
-* 0xA Angle string (vs 0xD data / 0x5 Json5 / 0xCA chars / 0xF pointer to object!)
+* 0xA Warp string (vs 0xD data / 0x5 Json5 / 0xCA chars / 0xF pointer to object!)
 * 0xB Bytes (char*)
 * 0xBE Big Endian something vs 0x1E
 * 0xC0 Code/Closure
@@ -156,7 +156,7 @@ Problem: we now have
 * char[7] value pointers (0xB7…)
 * [[string]] classes
 * [[node]]s of type string with string field
-* angle-wasm instance structs of each above type. 'classed' data.
+* Warp-wasm instance structs of each above type. 'classed' data.
 * indirect type headers 0xE0000012 ... to string classes.
 
 (MAYBE: change the second [[hex]] to 'E' for extended, so `0x1E000007` would denote a string of length 7, following

@@ -1,4 +1,4 @@
-Angle has different types of matching
+Warp has different types of matching
 
 ### type matching
 
@@ -19,7 +19,7 @@ c.image   // me.png
 Here both photo and contact act as matching types and as variable identifiers. What sounds pretty complicated is very
 obvious in code (see above).
 
-Fibonacci in Angle is
+Fibonacci in Warp is
 
 ```warp
 fibonacci number = if number<2 : number else fibonacci(number - 1) + fibonacci(number - 2)
@@ -29,7 +29,7 @@ fibonacci 10   // 55
 Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by
 type name. Note how the unique [[argument]] `number` can be accessed via `it` keyword and brackets are optional
 
-[Auto typed](type-inference) fibonacci in Angle is
+[Auto typed](type-inference) fibonacci in Warp is
 
 ```warp
 fib := if it<2 : it else fib(it-1) + fib(it-2)

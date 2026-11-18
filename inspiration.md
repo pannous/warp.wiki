@@ -1,4 +1,4 @@
-The list of inspirations to the [[wasp]] [[data]] format and [[angle]] programming language can never be comprehensive,
+The list of inspirations to the [[wasp]] [[data]] format and [[Warp]] programming language can never be comprehensive,
 however special shoutouts to:
 
 [[swift]]

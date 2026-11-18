@@ -1,4 +1,4 @@
-The swift programming language and specifically the SwiftUI framework offers a new gold standard for [[beauty]] in compiled languages. Ambitious goal: get Chris Lattner on board for the [[Angle]] programming language.
+The swift programming language and specifically the SwiftUI framework offers a new gold standard for [[beauty]] in compiled languages. Ambitious goal: get Chris Lattner on board for the [[Warp]] programming language.
 
 Swift offers similar new language safety features and modern features such as syntactically suggarcoated [[closure]]s as Rust without all of [[Rust]]'s ugly warts, horribly verbose 'explicit'
 

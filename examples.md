@@ -1,6 +1,6 @@
 # Examples
 
-Hello World in Angle is  
+Hello World in Warp is  
 `"Hello World"`  
 
 The deep formal reason why this is a valid program is that the last object in a [[block]] is its [[return]] value and the last [[result]] in the root block of the main file is printed.
@@ -62,7 +62,7 @@ sum := fold +; sum [1 2 3]
 use math
 sin π/2 == 1
 
-Fibonacci in Angle is
+Fibonacci in Warp is
 
 ```
 fibonacci number = if number<2 : 1 else fibonacci(number - 1) + fibonacci it - 2
@@ -74,7 +74,7 @@ https://github.com/pannous/wasp/blob/master/source/tests.cpp
 https://github.com/pannous/wasp/blob/master/source/test_wasm.cpp  
 https://github.com/pannous/wasp/blob/master/source/test_angle.cpp  
 https://github.com/pannous/english-script-samples/tree/master  
-https://github.com/pannous/angle/tree/master/tests (old python tests)
+https://github.com/pannous/Warp/tree/master/tests (old python tests)
 ## Whole programs
 
 The repository's `samples/` folder holds runnable programs; `warp samples/<name>.warp` runs one. A few that show

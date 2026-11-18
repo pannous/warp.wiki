@@ -1,5 +1,5 @@
-# Truthiness in angle
-Angle stays close to python truthiness: 
+# Truthiness in Warp
+Warp stays close to python truthiness: 
 
 [[Falsey]] values are treated as no by `if`, `while` and `and`/`or`:
 

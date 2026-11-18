@@ -3,7 +3,7 @@ A [[guiding principle]] of [[warp]] is to make julia like beautiful math possibl
 
 Keywords are just predefined [[functors]] or [[operators]] which cannot be redefined, but whose behavior can be _
 refined_ ⚠:
-Most english particles and [prepositions](https://github.com/pannous/angle/blob/master/angle/english_tokens.py) act as
+Most english particles and [prepositions](https://github.com/pannous/Warp/blob/master/Warp/english_tokens.py) act as
 keyword. Noteworthily [[in]] [[on]] [[of]] [[to]] [[with]] [[while]] [[it]] [[that]] [[which]]
 
 Otherwise they go through the exact same parsing and [[precedence]] mechanisms as custom operators and functions.

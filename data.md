@@ -110,7 +110,7 @@ So if previously [[type]] person is defined like
 then Joe will automatically derive that id if constructed as person{name:"Joe"} (*planned*, card english-type-facts).
 The pure data built with person:{name="Joe"} only has a [[soft-type]] of person, an elusive unenforced type hint.
 
-Apart from the above canonical format, Angle can also consume [[lisp]]/[wasp](https://github.com/pannous/wasp)
+Apart from the above canonical format, Warp can also consume [[lisp]]/[wasp](https://github.com/pannous/wasp)
 /polish-notation style data:  
 ```(person (name Joe))```
 

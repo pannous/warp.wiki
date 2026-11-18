@@ -1,5 +1,5 @@
-Function calls in Angle are really a matter of pattern matching. [[Bad]] idea? 
-Function calls in Angle are [[Julia]] style: they belong to all arguments. => should the 'self'/'this' keyword apply to the first argument?
+Function calls in Warp are really a matter of pattern matching. [[Bad]] idea? 
+Function calls in Warp are [[Julia]] style: they belong to all arguments. => should the 'self'/'this' keyword apply to the first argument?
 
 ### Calls without parentheses
 
@@ -32,7 +32,7 @@ integrate sin  # feeds locals as arguments
 ### dynamic calls
 
 [[Todo]]
-Currently [[Angle]] is a compiled language. The (optional!) runtime does contain an interpreter (lacking in
+Currently [[Warp]] is a compiled language. The (optional!) runtime does contain an interpreter (lacking in
 implementation) sharing the same parse -> analyze pipeline. All dynamic calls should probably be passed through that
 eval mechanism.
 

@@ -208,7 +208,7 @@ The standard library module math (notes/stdlib.md): `use math`, together with th
 - `arcsin`
 - `arccos`
 - `arctan`
-- `angle(x, y)`: the angle of the point (x, y) from the x axis, in radians: C's atan2(y, x)
+- `Warp(x, y)`: the Warp of the point (x, y) from the x axis, in radians: C's atan2(y, x)
 - `hyperbolic_sine(x)`
 - `hyperbolic_cosine(x)`
 - `hyperbolic_tangent(x)`

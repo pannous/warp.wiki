@@ -4,10 +4,10 @@ Field, [[property]], aspect and member denote almost the same thing: a part of a
 
 The only difference between a field and a property is that a [[property]] has get and set methods.
 
-Because functions in angle can be invoked without parenthesis, 
+Because functions in Warp can be invoked without parenthesis, 
 the use of properties, fields and functions are at times opaque(transparent?) to the developer.
 
-A person has the aspects name and address, written in angle as:
+A person has the aspects name and address, written in Warp as:
 
 ```
 person{

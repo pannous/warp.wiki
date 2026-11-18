@@ -1,7 +1,7 @@
-The guiding philosophy of angle is to avoid false diachomies whenever possible.
+The guiding philosophy of Warp is to avoid false diachomies whenever possible.
 As a result Contrary to a popular mantra, there is often not "one and only one way to top things", instead all obvious ways to do things should be captured by the language.
 
-Angle parses both # and // as comments
+Warp parses both # and // as comments
 
 One example is that we are [[agnostic]] to tabs vs spaces vs braces. The following are just preferences by the user  and or _linter_: 
 `example:{field}`
@@ -15,7 +15,7 @@ example
 end
 ```
 
-However in certain situations angle _is_ **opinionated**:
+However in certain situations Warp _is_ **opinionated**:
 
 ### significant white space and new lines:
 In general whitespaces and newlines do carry semantics:
@@ -44,4 +44,4 @@ still executes
 this only seemingly contradicts:
 
 ### construction/delayed execution by default
-In angle everything is treated symbolically with lazy/delayed execution/evaluation until the very end.
+In Warp everything is treated symbolically with lazy/delayed execution/evaluation until the very end.

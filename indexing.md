@@ -1,6 +1,6 @@
 # indexing
 
-Angle offers 
+Warp offers 
 * zero based indexing (a b c)[1] == b
 * one based indexing {a b c}#2 == b
 

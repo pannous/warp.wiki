@@ -1,4 +1,4 @@
-Angle tries to bring the syntax of programming languages closer to english, where appropriate without introducing
+Warp tries to bring the syntax of programming languages closer to english, where appropriate without introducing
 unnecessary redundancies or ambiguities. This is difference to Knuths old idea
 of [literate programming.](https://en.wikipedia.org/wiki/Literate_programming)
 
@@ -6,9 +6,9 @@ This convergence towards a more readable _english dialect_ is occurring across t
 notably the logic operators `and, or, not` in c++, the `in` operator in python and the `it` variable in lambdas as seen
 in kotlin.
 
-Angle adds to these gems the [[keyword]]s `is`, `be`, `of`, `that`, `which` among others.
+Warp adds to these gems the [[keyword]]s `is`, `be`, `of`, `that`, `which` among others.
 
-This Philosophy section amends the Angle [[guiding principles]] by containing more general insights, monologues and thought snippets.
+This Philosophy section amends the Warp [[guiding principles]] by containing more general insights, monologues and thought snippets.
 
 Brevity is [[beauty]]
 
@@ -42,11 +42,11 @@ Reasoning tools that help tame the power of expressive language features.
 
 # there should be exactly one «standard» way to do things
 
-Angles embracing of [[alias]]es seems to violate the good old python paradigm:
+Warps embracing of [[alias]]es seems to violate the good old python paradigm:
 
 "there should be exactly one way to do things"
 
-but is salvageable with the angle paradigms:
+but is salvageable with the Warp paradigms:
 
 "understand everything"
 

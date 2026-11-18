@@ -5,7 +5,7 @@ How is the battery included approach compatible with the good old Python mantra:
 
 ### [[significant whitespace]]
 Not directly an ambiguity but something to be aware of:  
-⚠️ Angle has a few situations where a white space changes the semantics
+⚠️ Warp has a few situations where a white space changes the semantics
 
 ### resolution: interactive
 

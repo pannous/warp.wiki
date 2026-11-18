@@ -28,7 +28,7 @@ of [[class]] [[instances]] is part of the data in memory.
 
 The wasp abi can return structs either as multi-value or as references to linear memory
 
-The `struct` keyword in Angle is very similar to c and swift.
+The `struct` keyword in Warp is very similar to c and swift.
 The main differences are: Meta information about all structs is stored in a custom type table, and or carried via
 return [[type]]s. structs can be part of function dispatch, the only limitation being that they need to be determined at
 compile time, because unlike class instances, structs do not know their own type.
@@ -62,7 +62,7 @@ Compare with NamedTuple(x: Int32, y: String) in ruby and [[record]] in C#
 
 # node_pointer as implicit structs
 
-Todo: can angle distinguish between un-[[charged]] data and implicit struct template prototypes?
+Todo: can Warp distinguish between un-[[charged]] data and implicit struct template prototypes?
 
 ```text
 # sketch
@@ -211,8 +211,8 @@ Upon using extendible structs in abis the behaviour for the extra elements needs
 
 ⚠️ The extra data will be LOST in external receivers of the struct and are only valueable for read-compatibility or for internal meta handling.
 
-⚠️ Angle classes are similar to extendible structs!
-However since [[Angle]] [[class]]es are of type [[node]], the extra members will be handled transparently.
+⚠️ Warp classes are similar to extendible structs!
+However since [[Warp]] [[class]]es are of type [[node]], the extra members will be handled transparently.
 
 That is: while usage of structs in abi calls require strict memory layout, internal (or external) passing of node_pointer is always just a reference / pointer to a wasp node tree.
 

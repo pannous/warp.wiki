@@ -1,6 +1,6 @@
 optional [[types]] and [[schemes]]
 
-To avoid null errors Angle offers the swift way
+To avoid null errors Warp offers the swift way
 ```text
 # one field per line, written different ways (date? is planned: card optional-date-type)
 class car{
@@ -53,7 +53,7 @@ movie-time(peter) // compiler warning/error: movie time requires peter to have a
 
 Related: Nullable Types and Typed [[Null]].
 
-[[Error]]s and exceptions in angle are tightly linked with the concept of optionality in variables:
+[[Error]]s and exceptions in Warp are tightly linked with the concept of optionality in variables:
 
 The function `parse string as int?` either returns an int or a type "missing int" / typed error `!int`.
 All missing / error types/value have an associated (?todo) type format error or number to large etc

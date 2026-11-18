@@ -3,7 +3,7 @@
 Many details of the specification are to be found in separate articles like [[data]], [[list]] [[node]] ...
 
 ## data=code format
-```angle
+```Warp
 cat{
     length:7cm
     hair-color:{r=1 g=0 b=0}
@@ -71,7 +71,7 @@ All kinds of brackets are often optional than and allow different separatorsks t
 `[extern]void()` =   extern;v;id`=1,2,3
 
 Each line is treated as a group by default, unless escaped with \
-so in lisp `(add (1 2))` is just `add 1 2` in angle
+so in lisp `(add (1 2))` is just `add 1 2` in Warp
 
 Brackets have different semantics depending on their context, this is NOT reflected in the data structure, only in its evaluation: 
 
@@ -193,16 +193,16 @@ While some blocks might look identical to javascript, the underlying logic is mu
 
 
 `a={b:1,c:d()}`
-Has near identical behavior in javascript and angle:
+Has near identical behavior in javascript and Warp:
 a variable('node'/'object') with name 'a' is created and has the properties b and c. while b is static, c recieves the dynamic value of d() at construction.
 
 ### Differences to json
-json sucks, angle is more like ecmascript:
+json sucks, Warp is more like ecmascript:
 
 ### Differences to javascript
 
-`a={b:1,c:d()}` legal angle and javascript
-legal syntax only in angle:
+`a={b:1,c:d()}` legal Warp and javascript
+legal syntax only in Warp:
 `a:{b=1,c{d()}}`
 `hello:world` root maps
 `{1:i i^2:-1}` no restriction on map keys

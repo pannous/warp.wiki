@@ -10,11 +10,11 @@ designing and ABI is no simple feat. if only all the smart hats that design the 
 create a slightly different new ABI from all the mistakes & things that they've learned:  
 https://gankra.github.io/blah/swift-abi/
 
-# Angle abi
+# Warp abi
 
 ⚠️ preliminary, subject to changing!
 
-Angle [[data]] in the wasm linear memory (and in host memory) is stored in a canonical univeral format:
+Warp [[data]] in the wasm linear memory (and in host memory) is stored in a canonical univeral format:
 
 ```c
 struct Any_Header {
@@ -43,11 +43,11 @@ The Wasm consortium grasped the unique opportunity by defining
 a [Canonical ABI](https://github.com/WebAssembly/component-model/blob/main/design/mvp/CanonicalABI.md)
 [[wit]] / wasm world [Component Model](https://github.com/WebAssembly/component-model/tree/main/design/mvp) MVP
 
-Thanks to [[multi-value]] being already a defactor standard in [[wasm]], the [[Angle]] ABI fully makes use of it:
+Thanks to [[multi-value]] being already a defactor standard in [[wasm]], the [[Warp]] ABI fully makes use of it:
 
 All functions are [[polymorphic]] in parameter and return types:
 each value is a pair of TypedValue(int32,i64)
-In fact the pair (int32 i64) is always easy to read as in the Angle [[ABI]]
+In fact the pair (int32 i64) is always easy to read as in the Warp [[ABI]]
 int32 is always the type
 i64 is always the value, now matter what.
 
@@ -58,11 +58,11 @@ functions handle types other than int32.
 
 The value can still be a pointer (if the type indicates so), but it shouldn't be a 64bit smart-pointer as there is simply no need for them.
 
-Internally, within functions i32 can still be used for counters, loops etc. So the trick would be to use long whenever the keyword int appears in angle
+Internally, within functions i32 can still be used for counters, loops etc. So the trick would be to use long whenever the keyword int appears in Warp
 variables, but use int whenever the variables are not exposed. Since users expect int only to represent i32 values, there is no loss in precision if long is
 cast to int when calling external imports...
 
-Interesting path: add wasm-unknown-unknown-[[angle]] as target for rust etc
+Interesting path: add wasm-unknown-unknown-[[Warp]] as target for rust etc
 
 # C interops
 

@@ -12,7 +12,7 @@ functions:
 import "test.h"
 import test.h
 import graphics
-import github:pannous/angle
+import github:pannous/Warp
 ```
 The arguments of `import` are read literally (letter by letter instead of interpreted), without semantic connection to
 the program's [[reference]]s and [[symbol]]s such as [[variable]]s: even if `graphics` is a variable declared before,
@@ -24,7 +24,7 @@ Depending on the signature of download, the literal is converted, e.g. to a stri
 `download package:string := curl(package, cache=/tmp)`
 
 A more structured definition of `import` would be `import package:path`, where `path` is a literal of a specific form
-such as `github:pannous/angle` (protocol `:` domain `/` resource).
+such as `github:pannous/Warp` (protocol `:` domain `/` resource).
 
 The **literal** parameter type also differs from the **block** parameter type: a literal argument is text, a [[block]]
 argument is code the function runs with a call, `body()`, when it wants to (`if condition:block then:block else:block`).

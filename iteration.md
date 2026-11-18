@@ -46,7 +46,7 @@ for friend in [foe1, friend1, foe2, friend2]: print it
 
 Interesting: [[string]] Iteration Interesting: (structurally) [[matching]] for [[condition]]
 
-Here we see overlap with the `that` keyword (**not yet** in warp — worked in the python [[Angle]] implementation):
+Here we see overlap with the `that` keyword (**not yet** in warp — worked in the python [[Warp]] implementation):
 
 ```text
 nums=[1,2,3,4]

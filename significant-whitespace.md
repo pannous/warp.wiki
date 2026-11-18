@@ -1,4 +1,4 @@
-Angle shamelessly has many situations with significant white-space:
+Warp shamelessly has many situations with significant white-space:
 
 * `2x ≠ [2 x]` implicit multiplication vs [[list]]s
 * `1 + 1 ≠ 1 +1 == [1 1]` (addition vs sign)

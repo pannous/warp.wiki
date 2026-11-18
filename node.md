@@ -1,9 +1,9 @@
-[[Data]] in Angle is node / [[map]] based.
+[[Data]] in Warp is node / [[map]] based.
 
-The fundamental data type in Angle is a node, 
+The fundamental data type in Warp is a node, 
 which may have a value or children, thus acting as list or map!   
 
-Just like how in lisp everything is a list, in angle everything is a map.  
+Just like how in lisp everything is a list, in Warp everything is a map.  
 
 Or internally: a [[node]] with internal [[kind]], parent, children and values.
 

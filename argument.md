@@ -1,6 +1,6 @@
 arguments are parameters to [[function]]s and [[closure]]s
 
-In angle they can be symbolic and subject to structural [[matching]]
+In Warp they can be symbolic and subject to structural [[matching]]
 
 They take the same semantics of [[optional]], [[required]], [[constant]] and [[mutable]] as other [[variable]]s:
 
@@ -45,7 +45,7 @@ say(level: text, parts: texts) := level + ": " + parts.join(" ")
 say "warn" "a" "b"   // "warn: a b"
 ```
 
-Angle seeks to encourage point-free (“argument-less”) tacit programming, especially by automatic [[broadcasting]] but also by (inverse) function [[composition]] via [[and]] & [[pipe]].
+Warp seeks to encourage point-free (“argument-less”) tacit programming, especially by automatic [[broadcasting]] but also by (inverse) function [[composition]] via [[and]] & [[pipe]].
 
 ## Named arguments (warp, decision P37)
 

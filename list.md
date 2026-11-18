@@ -41,7 +41,7 @@ higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
 `m=(1 2; 3 4)`
 
 # custom enclosures
-Utf has a variety of enclosures, angle supports them out of the box. 
+Utf has a variety of enclosures, Warp supports them out of the box. 
 ```text
 # not yet / partial: many Unicode enclosures still fail under warp eval (e.g. ﴾ ﴿) (card unicode-enclosures)
 () ﴾ ﴿ ﹙﹚（ ） ⁽ ⁾  ⸨ ⸩
@@ -151,9 +151,9 @@ Because of these properties addition of tuples is element wise:
 This is an important distinction to object lists where 
 {1 2 3 } + { 4 5 6 } == {1 2 3 4 5 6 } 
 
-Unlike in some other languages, tuples in angle can be both mutable and immutable (constant final).
+Unlike in some other languages, tuples in Warp can be both mutable and immutable (constant final).
 
-To be safe angle has explicit element wise operations .+ etc
+To be safe Warp has explicit element wise operations .+ etc
 
 Todo: can the ++ operator be overloaded for tuple concatenation ? Conflicts with element wise increase
 
@@ -174,9 +174,9 @@ y:char[20]
 z:person[]
 ```
 
-Note that in angle, [[char]] is shorthand for utf-8 character ( [[codepoint]] )
+Note that in Warp, [[char]] is shorthand for utf-8 character ( [[codepoint]] )
 
-Internal note: Angle arrays are allocated in wasm linear memory, thus on 'heap' so to speak.
+Internal note: Warp arrays are allocated in wasm linear memory, thus on 'heap' so to speak.
 
 ## Spread
 
@@ -207,7 +207,7 @@ means class person has an array of type number and and array of type address as 
 
 equivalent syntax (*planned:* `x = number[]` as an empty list and `list of numbers`, card list-type-forms):
 ```text
-numbers x  // angle style
+numbers x  // Warp style
 number[] x  // c style
 x : [number]  // Swift style
 x = number[]
@@ -233,7 +233,7 @@ enum Type {
 
 
 # List initialization
-As angle is both a high level and low level programming language, it allows abstract arrays and construction of memory bound arrays:
+As Warp is both a high level and low level programming language, it allows abstract arrays and construction of memory bound arrays:
 ```wasp
 person{
     numbers

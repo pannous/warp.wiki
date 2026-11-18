@@ -1,4 +1,4 @@
-angle is plural aware: `for word in text` walks the words of a text, `for line in text` its lines; any other name walks
+Warp is plural aware: `for word in text` walks the words of a text, `for line in text` its lines; any other name walks
 its characters.
 ```
 text="hi you"

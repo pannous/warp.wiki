@@ -1,6 +1,6 @@
 Primitives are unboxed data types such as int32 and float32.
 
-In most cases developers need not and should care about system primitives and let wasp / angle handle the correct
+In most cases developers need not and should care about system primitives and let wasp / Warp handle the correct
 handling and marshalling of types.
 
 So use `number` instead of `int` or `int32` except for very rare cases when you want maximum control over non [[wit]]

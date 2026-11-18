@@ -1,4 +1,4 @@
-Functions in Angle are [[charged]], like in ruby/[[crystal]]:  
+Functions in Warp are [[charged]], like in ruby/[[crystal]]:  
 :warning: **Functions are invoked without parentheses!**
 ```
 time := now
@@ -7,7 +7,7 @@ time # prints 2020-11-11|11:00.13 or similar
 ```
 In [[blocks]] (function body declarations), the [[evaluation]] is [[delayed]], as seen above
 
-Unlike ruby function pointers are first class citizens in Angle:
+Unlike ruby function pointers are first class citizens in Warp:
 The symbol :now is different from the function pointer &now.
 
 If one prefers verbal syntax to sigils, function pointers can be used with `function` or `func` keyword:  

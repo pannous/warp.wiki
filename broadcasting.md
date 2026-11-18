@@ -18,7 +18,7 @@ delete all files in ls /   # 🧐
 ```
 
 
-Even though the [[map]] [[functor]] is part of angle, in 99% situations it should be superfluous via all/iteration as
+Even though the [[map]] [[functor]] is part of Warp, in 99% situations it should be superfluous via all/iteration as
 seen above.
 
 Broadcasting reduces the amount of cases where [[function pointers]] are necessary.

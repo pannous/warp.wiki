@@ -5,7 +5,7 @@ Instead of
             throw VendingMachineError.invalidSelection
         }
 ```
-Angle gives you
+Warp gives you
 ```
 try item = inventory[name] else invalidSelection
 ```

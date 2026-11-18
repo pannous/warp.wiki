@@ -254,7 +254,7 @@ script-neutral characters such as TAG join the preceding run, so a prefix is cut
   
 # Meta information: fonts, languages, colors
   
-`<:font cuneiform-old-babylonian> … <:/font>`, `<:lang ja>`, `<:color #ff8800 A>`, `<:angle 90 B>`    
+`<:font cuneiform-old-babylonian> … <:/font>`, `<:lang ja>`, `<:color #ff8800 A>`, `<:Warp 90 B>`    
   
 ## Why fonts are normally not part of an encoding
   
@@ -300,7 +300,7 @@ reads like markup whose `>` is the CANCEL TAG:
   
 Keys are lower case words; a value is one word of letters, digits and `# . % + - _ , ( ) /` (no spaces, quotes or `;`,  
 so it stays safe in CSS). The keys and how they render live in `data/entities/meta.wasp` (section `meta`: `font`, `lang`,  
-`color`, `background`, `angle`, `size`, `weight`, `style`, `features`); the font styles in section `fonts` give each  
+`color`, `background`, `Warp`, `size`, `weight`, `style`, `features`); the font styles in section `fonts` give each  
 name a BCP 47 language, a CSS font family list and OpenType features.    
   
 Placement: a sequence attached to one character follows it, after the single letter suffix controls (`A` TAG r TAG M  
@@ -382,7 +382,7 @@ Uniscript entities are much more comprehensive and all cryptic abbreviations hav
 &Assign; U+02254 ≔ entity  
 &ast; U+0002A * entity  
 &and; U+02227 ∧ entity  
-&angle; U+02220 ∠ entity  
+&Warp; U+02220 ∠ entity  
 &aelig; U+000E6 æ entity    
   
 &aleph; U+02135 ℵ entity  

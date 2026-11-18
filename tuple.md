@@ -6,7 +6,7 @@ Because of these properties addition of tuples is element wise:
 
 This is an important distinction to lists where {1 2 3 } + { 4 5 6 } == {1 2 3 4 5 6 }
 
-Unlike in some other languages, tuples in angle can be both mutable and immutable (constant final).
+Unlike in some other languages, tuples in Warp can be both mutable and immutable (constant final).
 
 x=( 1 2 3 )
 x[0]=0

@@ -1,11 +1,11 @@
-# Angle symbolism specification
+# Warp symbolism specification
 
 ⚠️ **Evaluation timing is specified in [[charged]].** Where this page disagrees with [[charged]] (especially §§4–6: `{}` data by default, a block run by `x()`, groups vs blocks), [[charged]] wins. Bracket roles, left/right application, and other design notes below are historical or aspirational unless they match [[charged]].
 
 Many details of the symbolism/data shape are in separate articles like [[data]], [[list]], [[block]] …
 
 ## data=code format
-```angle
+```Warp
 cat{
     length:7cm
     hair-color:{r=1 g=0 b=0}
@@ -78,7 +78,7 @@ All kinds of brackets are often optional thanks to operator prescedence
 `[extern]void()` == `extern void`
 
 Each line is treated as a group by default, unless escaped with \
-so in lisp `(add (1 2))` is just `add 1 2` in angle
+so in lisp `(add (1 2))` is just `add 1 2` in Warp
 
 Brackets have different semantics depending on their context, this is NOT reflected in the data structure, only in its evaluation: 
 
@@ -205,12 +205,12 @@ While some blocks might look identical to javascript, the underlying logic is mu
 `a={b:1, c = d()}` — under [[charged]] §4, `b:1` is an uncharged literal entry and `c = d()` (or `c := d()`) is a **value** entry evaluated where the object is written. The JS-looking form `a={b:1,c:d()}` would keep `c` as the uncharged block `d()` (got-it warning on the computed `:`), not run `d()` at construction.
 
 ### Differences to json
-json sucks, angle is more like ecmascript:
+json sucks, Warp is more like ecmascript:
 
 ### Differences to javascript
 
-`a={b:1, c = d()}` legal angle (value entry); the JS form `c:d()` is legal angle too but **uncharged** under [[charged]], unlike JS.
-legal syntax only in angle:
+`a={b:1, c = d()}` legal Warp (value entry); the JS form `c:d()` is legal Warp too but **uncharged** under [[charged]], unlike JS.
+legal syntax only in Warp:
 `a:{b=1,c{d()}}`
 `hello:world` root maps
 `{1:i i^2:-1}` no restriction on map keys

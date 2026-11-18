@@ -1,5 +1,5 @@
 Custom [[precedence]] of custom [[operators]] is a [[first class citizen]] and key [feature](features) of
-the [angle](Home) programming language. It makes many macros unnecessary and instead allows building elegant code from
+the [Warp](Home) programming language. It makes many macros unnecessary and instead allows building elegant code from
 first [[principles]].
 
 <!-- TODO: Check if we have anything other similar to macros and refine this article  -->

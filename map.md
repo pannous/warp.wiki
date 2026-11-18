@@ -1,7 +1,7 @@
 # map = “[[data]]”
 
 The fundamental data type in [[Wasp]] is a tree of [[node]]s, represented as nested map of maps.  
-Just like how in lisp everything is a list, in [[angle]] everything is a map.  
+Just like how in lisp everything is a list, in [[Warp]] everything is a map.  
 Or internally: a [[node]] with parent, children and values.
 
 `Peter{address="Home 1"}`
@@ -54,7 +54,7 @@ delete file := run `rm $file.name`
 delete all files in ls /   # 🧐
 ```
 
-Even though the map functor is part of angle, in 99% situations it should be superfluous via [[all]]/[[iteration]] as seen above.
+Even though the map functor is part of Warp, in 99% situations it should be superfluous via [[all]]/[[iteration]] as seen above.
 
 similarly, applying a map is one of the most fundamental operations.   
 The rust `match element map` functor will be supported but may still be too verbose if used very often.  

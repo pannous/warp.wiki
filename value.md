@@ -43,7 +43,7 @@ enum Type {// todo: merge Node.kind with Node.class(?)
     longs, // the signature of parameters/variables is independent!
     //  ints, // use longy field, but in wasm longs are pointers!
     bools,
-    errors, // internal wasp error, NOT to be used in Angle!
+    errors, // internal wasp error, NOT to be used in Warp!
     call,
     classe, // as Java class,  primitive int vs Node(kind==int) == boxed IntegerType
     unknown //

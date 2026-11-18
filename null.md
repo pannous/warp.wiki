@@ -40,7 +40,7 @@ So `Person? may_be_missing = null;` is just syntactic sugar for `Person? may_be_
 
 In English we say John is a missing person, not John is a missing.
 
-Instead of the [[swift]]y `if let x_found=maybe_x {}` syntax, Angle uses `if truthy {}` control flow analysis:
+Instead of the [[swift]]y `if let x_found=maybe_x {}` syntax, Warp uses `if truthy {}` control flow analysis:
 
 *Planned:* the type in front, `String? x = …` (card prefix-optional-declaration); `possibly_email: String? = …` works.
 ```text
@@ -71,7 +71,7 @@ The [[empty]] keyword really checks missing or empty.
 Todo: It is redundant to the [[truthiness]] check `if not may_be_missing {}`
 
 In addition to the swift-like optionality operator '?'
-`cat{name:string?}` angle has a [[required]] operator '!'
+`cat{name:string?}` Warp has a [[required]] operator '!'
 `cat{name:string!}` which is different to the default 
 `cat{name:string}` in the sense that … <<todo>>
 

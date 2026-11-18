@@ -7,7 +7,7 @@ Both are tree formats with very similar internal representation and similar synt
 
 Mark has the object/node type _behind_ the braces:
 `{html {body}}` in Mark is
-`html{body}` in Wasp / Angle.
+`html{body}` in Wasp / Warp.
 
 Difference between Wasp and [Mark Notation](https://github.com/henry-luo/wasp) :
 Wasp has the object/node type on the left side of braces:

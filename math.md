@@ -1,4 +1,4 @@
-mathematical soundness is one of the guiding principles in the [[philosophy]] of angle**
+mathematical soundness is one of the guiding principles in the [[philosophy]] of Warp**
 
 this is especially important and useful in [[truthiness]]
 

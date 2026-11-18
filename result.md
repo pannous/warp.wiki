@@ -1,7 +1,7 @@
 *Planned:* the `result` keyword is not built yet; the examples below show the design.
 
 The `result` keyword yields a special variable which is set to the last declaration or the return value of the last function call. 
-⚠️ Since everything in angle is an expression, the special result variable is also set in code such as
+⚠️ Since everything in Warp is an expression, the special result variable is also set in code such as
 ```warp planned
 if 1>0 : print "hi" else : print "ho"
 print result  # => "hi" !

@@ -1,12 +1,12 @@
 The concepts [[class]] and type are synonymous and represent prototypic [[schema]]tics of data.
 
-[[code]] and [[data]] in [[angle]] is a tree of [[node]]s.
+[[code]] and [[data]] in [[Warp]] is a tree of [[node]]s.
 A node has a [[type]], which is itself a node (object/class), 
 not to be confused with the [[kind]] of a node which are primitive internal type enums used in serialization.
 
 # Types
 
-Types in angle can be added to [[variable]]s  with these [[syntax]]es:
+Types in Warp can be added to [[variable]]s  with these [[syntax]]es:
 ```
 i is 7 as integer
 i as integer is 7 
@@ -20,7 +20,7 @@ philosophically [[charged]] variables are just [[closure]]s without parameters.
 
 # typed arrays
 
-[[list]]s in angle can be typed with these [[syntax]]es:
+[[list]]s in Warp can be typed with these [[syntax]]es:
 
 ```
 letters : chars
@@ -72,7 +72,7 @@ parameters".
 ## Optional types and optional values
 
 ### Optional types
-Angle is an optionally typed language meaning types are allowed but not strictly required.
+Warp is an optionally typed language meaning types are allowed but not strictly required.
 Types on variables and parameters are encouraged and often helpful for the compiler and humans, but mostly optional due to [[type inference]].
 ### optional values
 Even though sounding similar, optional types and [[optional]] values are different concepts:
@@ -87,7 +87,7 @@ Example:
   }
 ```
 Here the field name must always have a provided value, but the type of name is not specified, inferred to be Name
-by [[type matching]], which is compatible to [[String]], as all node_pointer in angle.
+by [[type matching]], which is compatible to [[String]], as all node_pointer in Warp.
 
 Here phone number on the other hand has a provided type of Number (through syntax and inference rules) but the field is
 not marked as required, making it semi optimal by default.
@@ -146,7 +146,7 @@ By the way an [[alias]] for class is type, and for namespace is [[context]]
 
 ## internal and user types
 
-Angle and wasp have internal types which should mostly be isolated from users,  
+Warp and wasp have internal types which should mostly be isolated from users,  
 as well as exposed types which should be the ones used by developers:
 
 ### user types
@@ -201,14 +201,14 @@ To avoid name clashing, all type names end with s:
 
 # Internal types
 
-There are three types of type in Angle:
+There are three types of type in Warp:
 wasm types  (i32u etc)
-wasp types  ([[kind]] of [[node]]) number, strings etc primitives angle types (classes of [[node]] [[object]]s) Date,
+wasp types  ([[kind]] of [[node]]) number, strings etc primitives Warp types (classes of [[node]] [[object]]s) Date,
 Time, etc
 
 # Classes
 
-When speaking of type in the context of Angle one usually refers to the last type of type, as they are the only ones
+When speaking of type in the context of Warp one usually refers to the last type of type, as they are the only ones
 that can be user defined:
 
 ```
@@ -247,11 +247,11 @@ Functions are exponential types
    (f) => (b, c) => f(c)(b)
    (f) => c => b => f(b, c)
 
-Obviously not part of the MVP angle implementation
+Obviously not part of the MVP Warp implementation
 
 # Records and equality
 
-By default all [[data]] and all classes in Angle that dont define their own [[equality]] [[method]] are records:
+By default all [[data]] and all classes in Warp that dont define their own [[equality]] [[method]] are records:
 Records are distinct from classes in that record types use value-based equality. Two variables of a record type are
 equal if the record type definitions are identical, and if for every field, the values in both records are equal. For
 data the equality comparison descends into children with other children, but value focussed: a:{x=3.0} and b:{x=3} are
@@ -259,7 +259,7 @@ equal, because the root name is considered the variable name and the fields x=3.
 
 # Functions, methods, properties
 
-Record types in Angle are the same as other class types, as all methods live outside classes, just like in [[julia]],
+Record types in Warp are the same as other class types, as all methods live outside classes, just like in [[julia]],
 via multi-[[dispatch]]:
 
 ```wasp

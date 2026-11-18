@@ -56,7 +56,7 @@ While the compiler could keep track of the matching types and erase them on emis
 # multi-value for riddence of [[smart-pointer]]s
 
 smart pointers can now be split int TypedValue(int32 i64) at all times, making them obsolete!
-In fact the pair (int32 i64) is always easy to read as in the Angle [[ABI]]
+In fact the pair (int32 i64) is always easy to read as in the Warp [[ABI]]
 int32 is always the type and i64 is always the value, now matter what.
 
 # multi-value for returning small structs

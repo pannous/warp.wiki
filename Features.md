@@ -1,4 +1,4 @@
-# Features of the Angle programming language
+# Features of the Warp programming language
 
 ## Adaptations / Adoptions
 
@@ -7,15 +7,15 @@ programming languages, especially Julia, Swift, Crystal and Kotlin but definitel
 
 ### Speakablity
 
-Angle most important [[guiding principles]] are Speakablity and mathematical soundness. Kotlin and ruby are cute languages, but fail at basic mathematical
+Warp most important [[guiding principles]] are Speakablity and mathematical soundness. Kotlin and ruby are cute languages, but fail at basic mathematical
 principles such as logical operator precedence/associativity.
 While pronounciability of the code and mathematical brevity seem to be conflicting interests, beauty appears where both principles can be united:
 
 ### Opinionated Standards
 
-Angle has an excessive [[alias]] mechanisms, allowing multiple variants to be normed into a [[standard]] form.
+Warp has an excessive [[alias]] mechanisms, allowing multiple variants to be normed into a [[standard]] form.
 The compiler informs developers about the preferred way to do things, picking up newcomers who expect `puts` to output a string even if the standard form is
-called `print`. A linter might automatically transform between the angle standard form and the user preferred form (before and after git interactions).
+called `print`. A linter might automatically transform between the Warp standard form and the user preferred form (before and after git interactions).
 
 Exampes:
 
@@ -51,7 +51,7 @@ Equivalence such as `1 + 2 == 1 add 2 ` requires a sound operator precedence sys
 
 ### operators
 
-Like in swift and julia, most unicode symbols can be used as operators or functions. Angle goes one step further and
+Like in swift and julia, most unicode symbols can be used as operators or functions. Warp goes one step further and
 lets you define **prefix**, **infix** and **suffix** operators with precedence on the spot. Now we can define within the
 language, without bloating the parts o and compile:
 
@@ -172,7 +172,7 @@ Difficult to implement and mention, but could bring performance boost in version
 
 ### online packages
 `use units` looks up package units in default packages, local packages and online resources like
-http://github.com/angle/units and other sources. Downloading, compilation, installation and caching will happen in the background and usually should not need user intervention. *Planned* (card package-manager).
+http://github.com/Warp/units and other sources. Downloading, compilation, installation and caching will happen in the background and usually should not need user intervention. *Planned* (card package-manager).
 The mapping of package names to versions and sources can of course be configured in [[package files]].
 
 

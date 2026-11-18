@@ -18,4 +18,4 @@ xs             // [3 2]
 
 Other languages split the two kinds of constance: a constant reference to a changeable object (Java's `final`, Dart's
 `final xs=[1,2,3]; xs[0]=0` is ok) and a constant object in a changeable variable (Dart's `var xs = const [1,2,3]`).
-Angle has one deep `const` instead.
+Warp has one deep `const` instead.

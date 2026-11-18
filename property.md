@@ -1,6 +1,6 @@
 A property is a [[field]] with get and set methods.
 
-Because functions in angle can be invoked without parenthesis, 
+Because functions in Warp can be invoked without parenthesis, 
 properties, fields and functions are opaque to the developer, allowing for refactoring and ABI changes without breaking compatibility. Getter functions do not need a special keyword:
 *Planned:* the `get` form (card property-get).
 ```text
@@ -27,7 +27,7 @@ property age with setter:
 Typed property age with getter and setter:  
 `year age{value}set{value=it}`
 
-The name of key-value [[pairs]] in Angle [[data]] [[object]]s is 'field'.
+The name of key-value [[pairs]] in Warp [[data]] [[object]]s is 'field'.
 
 person{name:"Joe" number():random age:get{date - 1996}}
 * **field** `name`

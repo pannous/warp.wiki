@@ -2,14 +2,14 @@
 
 A reference is an abstract handle to an object.
 
-# references in [[angle]]
+# references in [[Warp]]
 
 see [[Variable]]s for now
 
 # reference in wasp
 
 Wasp as data language can represent cyclic graphs through references independent of the consuming programming language (
-like [[Angle]]).
+like [[Warp]]).
 
 A node can refer back to an enclosing node by name with the prefix `$`, or by its `id` [[attribute]] with the prefix
 `@`; in words `ref a` and `ref 1`. A reference stays a name, so a cyclic graph prints without looping, and a path
@@ -44,7 +44,7 @@ peter=person#2
 One needs to distinguish between changing the reference and changing the value of the reference.
 (In c this is achieved via *x=7 or int &y=… y=8).
 
-In angle this might be achieved with special keywords `reference` or `value` or `inout`:
+In Warp this might be achieved with special keywords `reference` or `value` or `inout`:
 
 *Planned:* (card reference-value-of)
 ```text

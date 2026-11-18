@@ -8,9 +8,9 @@ y:char[20]
 z:person[]
 ```
 
-Note that in angle, [[char]] is shorthand for utf-8 character ( [[codepoint]] )
+Note that in Warp, [[char]] is shorthand for utf-8 character ( [[codepoint]] )
 
-Internal note: Angle arrays are allocated in wasm linear memory, thus on 'heap' so to speak.
+Internal note: Warp arrays are allocated in wasm linear memory, thus on 'heap' so to speak.
 
 `int[n]` and `float[n]` are n zeros; `linear xs = float[n]` says so explicitly. Such a list reads and writes like any
 other: `linear xs = int[3]; xs#1 = 4; xs` is `[4, 0, 0]`, and `for x in xs`, `#xs` and passing it to a function work.
