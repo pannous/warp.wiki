@@ -10,15 +10,36 @@ if [] then "truthy" else "falsy"     // "falsy"
 if [0] then "truthy" else "falsy"    // "truthy"
 ```
 
-Falsy are no, 0 and 0.0, the empty text `''`, ø (nil, an unset reference), the empty groups `()`, `{}`, `[]`, and
-other empty objects, also of a known type (`cat{}`, an empty set or byte list). Everything else is truthy, including
-`{x:1}`, `[1]`, `{x:0}` and `[0]`.
+Falsy are no, 0 and 0.0, the empty text `''`, ø (nil, an unset reference), the empty groups `()`, `{}`, `[]`, an
+empty set or byte list, and an object without fields like `cat{}` (an edge case: as soon as it has fields it is
+truthy, unless its class defines `empty`).
+[[Error]]s are falsy but should be tested differently. Everything else is truthy, including `{x:1}`, `[1]`, `{x:0}` and `[0]`.
 
-Falsy is not equal: only the number 0 equals `false` (the [[bool]] no is 0), so `0 == false` is true while
-`'' == false` and `[] == false` are false.
+Falsy is not equal: only the number 0 equals `false` (the [[bool]] no is 0), so `0 == false` is true 
+but They are not identical: `0 =!= false`  `0 === false ? # no`
+<!-- TODO --> `'' == false`  and `[] == false` are false.
 
 A "truthy" value will satisfy the check performed by if or while statements. We use "truthy" and "falsy" to
 differentiate from the bool values True and False.
+
+# Empty vs Falsy
+We can distinguish between a missing [[optional]] value and a value which is zero 
+count: int? = 0
+The difference can be read as unknown or known but zero (Temperature etc).
+```
+🌀count == 0
+yes
+🌀count == ø
+no
+# same:
+🌀count is 0
+yes
+🌀count is ø  # “is it missing?”
+no
+```
+<!-- TODO: 🌀count is missing
+yes  should be no!?-->
+
 
 `and` and `or` give one of their operands, never a bare yes/no: `a or b` is a when a is truthy, else b; `a and b` is b
 when a is truthy, else a. So `7 and "hi"` is "hi", `0 and 5` is 0, `0 or 5` is 5, and `or` gives a default:
