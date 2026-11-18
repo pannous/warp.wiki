@@ -18,3 +18,29 @@ make(n) := (x => x + n)
 make(1) == make(1)   // yes
 make(1) == make(2)   // no
 ```
+
+## The four comparisons
+
+From loosest to strictest; each one that holds makes every looser one hold too.
+
+| written | asks | who answers |
+|---|---|---|
+| `a ~ b` | similar? | the class: `similar(other)` |
+| `a ≈ b` | approximately the same? | the class: `approximately(other)`; numbers within rounding |
+| `a == b` | equal? | the class: its own `==`; without one, equal field by field, lists item by item |
+| `a === b` | identical? | the compiler; no class can change it |
+
+`==` is the soft comparison: it compares values, not types, so `3 == 3.0` and `0 == no` are yes, and a class decides
+what equal means for it. A class that defines only one of `similar` and `approximately` uses it for both `~` and `≈`.
+
+```warp
+class Point { x: int; y: int }
+Point(1, 2) == Point(1, 2)     // yes: field by field
+[1, 2] == [1, 2]               // yes: item by item
+0 == no                        // yes
+0 === no                       // no
+```
+<!-- TODO (warp-architect-review, 2026-11-18) what `===` asks is stated two ways:
+     notes/decisions.md:136 (P207): same value and same kind of thing, `1 === 1.0` yes (both numbers), `≡` spells it,
+     "identity, if ever needed, gets its own word". The user, 2026-11-18: `===` is the identity.
+     They differ here: a = [1]; b = [1]; a === b   (same kind and value: yes; identity: no). -->

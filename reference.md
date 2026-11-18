@@ -61,3 +61,10 @@ Internal usage:
 
 Special hardwired ternary operators: array#position=value, list[index]=value, data[pattern]=value, condition?then:else
 The first cases can be handled via [[reference]]s
+
+b = a for lists and instances: shared, a copy is written copy(a)
+
+# copy
+every object has copy(), deep by default, or copy(shallow: true) 
+
+also see [[conversion]] how the compiler needs to take extra care to preserve identity through automatic repackaging 

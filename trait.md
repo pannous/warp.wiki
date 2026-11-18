@@ -101,8 +101,7 @@ Each type defines its own `area`; a call picks the one of its argument's type.
 ## Dispatch
 
 Where the type of a value is known at compile time the call goes straight to the type's operation. Where it is not
-(the items of a list sorted at run time), Comparable dispatches through a witness table in the module. Implementation
-notes: notes/traits.md in the warp repository.
+(the items of a list sorted at run time), Comparable dispatches through runtime match cases, or as a later optimization through a witness table in the module. Implementation notes: notes/traits.md in the warp repository.
 
 ## Constraints
 

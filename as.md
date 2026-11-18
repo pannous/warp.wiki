@@ -1,6 +1,6 @@
 The `as` keyword connects a [[value]] to a [type](type).
 
-In ordinary expressions it acts as cast operator:
+In ordinary expressions it acts as cast operator ([[conversion]]):
 `pi as int == 3`
 
 After a call written without parentheses it casts the argument, as `f 2 + 1` adds inside it:

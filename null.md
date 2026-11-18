@@ -95,3 +95,7 @@ comparing with ø, `[]` or `""`; "has items" is a plain `if x`. `{}` written in 
 never ø, and the keys of an empty map are the empty list: `{}.keys` is `[]`. `∅` is ø written another way (a got-it
 note says "I meant: ø").
  -->
+
+
+ø ≈ empty as singleton class, type(ø) == empty or "class empty"
+[[null]] non-existent, typed or untyped ≈ nil, ø  
