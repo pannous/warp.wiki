@@ -13,6 +13,18 @@ Dime is Coin   // yes
 
 `Coin::Dime` and Swift's `.dime` name the case too.
 
+A bare case name means the case where nothing else of that name is around, or where its enum is expected. Beside a
+class of the same name, the bare name is the class:
+
+```warp
+class Box { n: int }
+enum Kind { Box, Other }
+Box(3)          // the class
+k: Kind = Box   // the case: a Kind is expected
+Kind.Box        // the case
+Other           // the case: nothing else is named Other
+```
+
 ## Cases and numbers
 
 A case is not an int. It becomes one only when you ask, and you say how to count:
