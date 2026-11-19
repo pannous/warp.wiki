@@ -295,6 +295,12 @@ so `i++` and `++i` are the same. (`test_increment_changes_variable`, `test_prefi
 ### Braceless call as operand
 Warp: `f := it*10; 1 + f 3 → 31`: a braceless call is a valid operand of `+ - * /` (`2 * f 3 → 60`). (`test_braceless_call_as_operand`)
 
+### An operator glued to brackets is a call
+**JavaScript**: `-(3).toString()` → *-(3).toString()*, the member access first  
+Warp: an operator glued to the brackets after it, with nothing glued before it, is called like any `f(x)`: `#(xs).y`
+is `(#(xs)).y`, `-(3).squared` is 9, `not(x).y` likewise. Write the other reading so: `#xs.y` or `#((xs).y)`. The same
+rule reads a definition of an operator, `+(a, b) := …` (user 2026-11-19).
+
 ### Braceless argument extent
 **Ruby**: `square 3 + square 3` → *square(3 + square(3))*; **Haskell**: `f 3-1` → *(f 3)-1*  
 Warp: a braceless argument takes arithmetic and ranges and stops at comparisons and logic, as operand the same as at statement level:
