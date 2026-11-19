@@ -25,13 +25,29 @@ From loosest to strictest; each one that holds makes every looser one hold too.
 
 | written | asks | who answers |
 |---|---|---|
-| `a ~ b` | similar? | the class: `similar(other)` |
-| `a ≈ b` | approximately the same? | the class: `approximately(other)`; numbers within rounding |
-| `a == b` | equal? | the class: its own `==`; without one, equal field by field, lists item by item |
-| `a === b` | identical? | the compiler; no class can change it |
+| `a ~ b` | (roughly)similar | the class: `similar(other)` |
+| `a ≈ b` | circa/approximately | the class: `approximately(other)`; numbers within rounding |
+| `a == b` | equal/same | the class: its own `==`; without one, equal field by field, lists item by item |
+| `a === b` | identical | the compiler; no class can change it |
 
 `==` is the soft comparison: it compares values, not types, so `3 == 3.0` and `0 == no` are yes, and a class decides
 what equal means for it. A class that defines only one of `similar` and `approximately` uses it for both `~` and `≈`.
+
+# is
+is combines Different aspects of equality into one question:
+• a is of a derived type 'isa'
+🌀3 is number
+yes
+🌀3 is int
+yes
+• a is of a derivable type 'can be'
+🌀3 is i32
+yes
+🌀3 is i64
+yes
+• a is 'equal':
+🌀3 is 3
+yes
 
 ```warp
 class Point { x: int; y: int }
