@@ -2,7 +2,7 @@
 
 Warp is wasm native: 
 
-Everything is in the language is designed around the capabilities and constraints of WASM, and maps natively and directly wherever it makes sense, without being limited by the current state, see [[wasm-representation]] for how warp lowers to wasm.
+Everything is in the language is designed around the capabilities and constraints of WASM, and maps natively and directly wherever it makes sense, without being limited by the current state.
 
 Whatever wasm already expresses, we take by convention from wasm’s standard sections. Only what wasm erases goes into our wap section, and we write that as plain warp [[data]].
 
@@ -10,7 +10,7 @@ By convention, from wasm itself:
 
 - Names: wasm’s standard name section already holds names for functions, locals, types and fields. Tools such as browser devtools and wasm-objdump read it. We use it instead of inventing our own.
 - Public versus private: exported means public; anything not exported stays inside the module.
-Dependencies: each module a file uses becomes the module name of its imports, so the import section already lists them.
+- Dependencies: each module a file uses becomes the module name of its imports, so the import section already lists them.
 - Top-level statements: they become the wasm start function.
 - Classes: a class’s shape comes from its GC struct type plus the type and field names in the name section.
 - Source positions: the existing sourceMappingURL convention, rather than our own scheme.
