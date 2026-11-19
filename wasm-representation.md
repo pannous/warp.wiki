@@ -32,3 +32,5 @@ Format: The wap section is a header file in warp format: the module’s declarat
 TODO: All modules must declare the header in exactly the correct format so that we can just copy it into the module.
 
 A declaration is `export` and a signature without a body: the body is in the module's code. Without the word, `add(a: int, b: int = 1) as int` would read as a call converted to int, so the word keeps the header plain warp that reads one way. `export` is the existing word for what a module shows (decision library-word-visibility); what a module does not export is private, so a header needs no `private`. `import` is kept for the other direction: a function a program declares that some module without a header supplies (a foreign call).
+
+A built-in needs no keyword of its own: it is already declared like any function, its body a primitive, `char(code: int): char := prim i32_wrap_i64(code)` (wap/preload). Its header line keeps that body, as any inlinable body does, so the importer emits the wasm instruction in place instead of a call.
