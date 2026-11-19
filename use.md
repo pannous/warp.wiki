@@ -38,6 +38,12 @@ The module's own code keeps calling its own `play`. A definition with another nu
 module's word instead (`clamp(x)` beside math's `clamp(x, low, high)`), and modules the program needs without a `use`
 (`beep` brings sound) never warn.
 
+## which word a name means
+
+A name means the nearest definition: a local, then a parameter, then the program's own, then a used module's, then the
+standard language's. Two used modules defining one word with the same parameter types are refused, naming both places,
+unless both definitions are identical; `a.twice(3)` picks module a's word. A variable named like a module hides it.
+
 ## folder, package and project scope
 
 Other files are visible only on request (user, 2026-10-03; an automatic folder scope was tried and revised the same day):
