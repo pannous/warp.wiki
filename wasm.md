@@ -1,5 +1,9 @@
 # wasm
 
+Warp is wasm native: 
+
+Everything is in the language is designed around the capabilities and constraints of WASM, and maps natively and directly wherever it makes sense, without being limited by the current state, see [[wasm-representation]] for how warp lowers to wasm.
+
 Since wasm is [supported](https://caniuse.com/?search=wasm) pretty much universally for some time now we can now ask for
 the next steps after the MVP:
 
