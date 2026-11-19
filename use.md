@@ -24,6 +24,8 @@ keeps whole-program types and the size budget.
 
 Bound at run time are only what is not known when the program is built: imported `.wasm` modules and components,
 foreign calls, a site's per-route modules, and code compiled while the program runs (`run_block`).
+A `.wasm` module warp compiled carries its declarations (types, defaults, overloads, rules) in its wap section, so
+`use` reads it like source: [[wasm-representation]].
 
 ## your own function of the same name
 
