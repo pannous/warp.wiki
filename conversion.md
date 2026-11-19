@@ -56,6 +56,13 @@ size(1 to 3)           // a range is a list of its numbers
 bytes: list<byte> = [1, 2, 3]   // the same items, held as bytes
 ```
 
+**Atoms as code.** A plain atom given where a [[node]] is wanted is its case: the same value, held as code.
+
+```warp
+n: Node = 'a'          // Char('a')
+x: Node = if c then "a" else Symbol("b")   // Text("a") or Symbol("b")
+```
+
 Repacking never reads, rounds or reinterprets: `[1, 2, 3]` held as bytes has the items 1, 2, 3; a text held as its
 characters has those characters. What does not hold the same value is not repacked but made (3).
 
