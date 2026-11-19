@@ -28,5 +28,7 @@ Explicit, in the wap section, because wasm erases it:
 - A version warp.build stamp section: the compiler hash, the layout version of values in memory, and the source hash, so a stale module is refused loudly. 
 - Doc comments of exported functions, a separate section that a release build can strip.
 
-Format: The wap section is a header file in warp format: the module’s declarations as plain warp text, for example add(a: int, b: int = 1) as int, plus its rules and enums. The reader then runs the normal reader and declare stages on it. That needs no new binary format and no second schema, and reading a .wasm reuses about 90% of reading a .wap
+Format: The wap section is a header file in warp format: the module’s declarations as plain warp text, for example `export add(a: int, b: int = 1) as int`, plus its rules and enums. The reader then runs the normal reader and declare stages on it. That needs no new binary format and no second schema, and reading a .wasm reuses about 90% of reading a .wap
 TODO: All modules must declare the header in exactly the correct format so that we can just copy it into the module.
+
+A declaration is `export` and a signature without a body: the body is in the module's code. Without the word, `add(a: int, b: int = 1) as int` would read as a call converted to int, so the word keeps the header plain warp that reads one way. `export` is the existing word for what a module shows (decision library-word-visibility); what a module does not export is private, so a header needs no `private`. `import` is kept for the other direction: a function a program declares that some module without a header supplies (a foreign call).
