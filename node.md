@@ -75,6 +75,7 @@ c.bracket                        // "("
 (`commas = data [a, b]` gives `commas.separator` ","), and `separated(list, ";")` sets another. A built list equals
 the written one: `bracketed([1, 2], "(") == (1, 2)` and `separated([1, 2], ";") == [1; 2]` are true.
 A node that is no group has no bracket: `data x` gives `.bracket` and `.separator` ø, so `n.bracket != ø` tests for a
-group at any depth. No items is the empty list whatever the bracket: `bracketed([], "(")` is ø, as `()` parses.
+group at any depth. No items in round brackets is ø: `bracketed([], "(")` is ø, as `()` parses; `[]` and `{}` keep
+their bracket, an empty list and an empty map.
 `parse(text)` gives the same nodes; a parsed `{a; b}` is a list of its statements, and a parsed `class P {x: int}`
 is a type declaration node.
