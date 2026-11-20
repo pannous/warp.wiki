@@ -740,5 +740,992 @@
    "type": "Issue"
   },
   "left_board": "2026-11-19"
+ },
+ "parameters-must": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhCF_F4",
+  "title": "a program's global named like a parameter…",
+  "updated": "2026-11-19T03:16:32Z",
+  "key": "parameters-must",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T10:28:13Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T11:46:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABYhfPwA",
+   "title": "a program's global named like a parameter…",
+   "body": "Original title: a program's global named like a parameter of a function in a used file replaces that parameter inside it (probe global 'lowering' broke lambdas.warp: 'no field arities'; a global 'tree' clashed with a function): parameters must shadow the user's globals\n\nAdded by warp-parsing with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=277216350\n\nTriage 2026-11-06: needs core/: a program global replaces a used file's parameter: scope resolution core/passes/scope.warp / main_globals.warp\n\ntests triage 2026-11-09: same fault as parameter-named-like (parameter case_name read as the used file's function; found in enum-leftovers) and parameter-named (index/key/call parameter in a lib/compiler pass read as the library word): a parameter must win over any global, library word or other file's function.\n\ndup?: parameter-assignment-bug (same, 2026-11-17)\n\ndup?: lambda-parameter (same, 2026-11-18)\n\n2026-11-18 (warp-host-fixer), two more cases in the compiler's own build: (1) a lambda parameter named index in core/passes/rewrites.warp, kept.map(index => rules[index]), made the built compiler fail its runtime step with 'not a map; keys…'; named at, it built. (2) a new global function asked in core/host_io.warp broke the runtime step ('index out of range: 1 not in an empty list'), where core/emitter/runtime_words.warp:283 and extensions/conversions.warp:570 use a local named asked. A local or parameter must always win over another file's global of the same name.\n\nOK 2026-11-18 via warp-supervisor: user — a parameter or local always wins over a global of its name, rule conditions included\n\nbranch: parameters-must (2026-11-18)\n\nbranch parameters-must 3445acfe03: proven case = reflection rule words ($f.signature/.params) read a lambda parameter/local/parameter named like a global function as that function (instances.warp:493 dispatcher.signature). Fix: parameters_named and signatures_listed honor rule_binding (locally_bound). Small multi-file repros of index/asked/lowering/tree all give the right values on main.\n\nCareful path green on merge 9374046371: smoke, SELF CHECK ok, gate tier 1, test/functions no regressions (3 new lines pass).\n\nland: parameters-must 9374046371\n\nFixed in [7782706bf1](https://github.com/pannous/warp/commit/7782706bf105dc5f19e0619d1c34e74470e378be): Merge branch 'land/parameters-must' (card parameters-must): Merge remote-tracking branch 'origin/main' into parameters-must\n\ndup?: global-shadows-host-word (same, 2026-11-19)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXZGC1g",
+    "title": "key synonym lowercase"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "are-keyword-reuse": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhFWORk",
+  "title": "🐞 we already have the are keyword could it be…",
+  "updated": "2026-11-12T13:31:36Z",
+  "key": "are-keyword-reuse",
+  "agent": "warp-worker-1",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-12T11:02:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-12T13:31:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbyisUg",
+   "title": "🐞 we already have the are keyword could it be…",
+   "body": "(user, bug button 2026-11-02 10:34:06)\n\nwe already have the are keyword could it be compatible with this intent\n\n```warp\n#!/usr/bin/env warp\n# how many words are in a sentence?\nwords=[\"the\", \"fox\"]\nare words in \"the quick brown fox\"\n```\n\nOutput:\n\n```\n314 ms\n» outside the core: the unknown name are at samples/text/word_count.warp:4:1 (no owner)\n```\n\nversion adfd26546 · built 11/2/26, 10:16 AM · https://warp.pannous.com/#word_count\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=290863385\n\nOK 2026-11-12 via warp-interviewer: refuse a list in a text (words in s) with fix-its all/any/count(… where it in s), ~2 core lines + errors.data row; then card quantifier-values (B).\n\nOK 2026-11-12 via warp-interviewer: option A, a list in a text is refused with the fix-its all/any/count(… where it in …); B is card quantifier-values\n\nlands with new-invention-topic 2edaa7a1fb (one commit closes both)\n\nFixed in [491dbebb5a](https://github.com/pannous/warp/commit/491dbebb5a496bf01773d7c124b9b95182d9165d): Merge origin/main into the landing batch (no change to the compiler's code)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 1,
+    "completed": 1
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "kernel-report": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJbdTE",
+  "title": "compiler should report which code still uses…",
+  "updated": "2026-11-18T05:36:37Z",
+  "key": "kernel-report",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-17T08:47:21Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-18T05:36:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABf-aYPw",
+   "title": "compiler should report which code still uses…",
+   "body": "Original title: The compiler should report which code still uses forms outside the small kernel.\n\nStep 1 of the kernel migration: a report listing every surface form still reaching the emitter, the yardstick for the rest. Plan: notes/kernel.md (user decisions rule-stages, emitter-split, 2026-11-17).\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=307983665\n\nbranch: kernel-report (2026-11-17)\n\nReleased 2026-11-17 by warp-core-kernel-census: done: warp kernel <code|file> (extensions/commands/kernel.warp) built and smoke-green, branch kernel-report 0e4770c036 pushed, not landed; stopped by user decision (old compiler frozen, backbone rewritten beside it); left: run it on core/compiler.warp; branch: kernel-report\n\nOK 2026-11-18 via warp-supervisor (user: finish and land the old-compiler branches): warp kernel <code|file>, merged with main, smoke green (26902fc0fcf20058)\n\nland: kernel-report 20654175bb\n\nFixed in [c0260ca57d](https://github.com/pannous/warp/commit/c0260ca57db8730246ab4c5bf6829cfe0ce45db6): Merge branch 'land/kernel-report' (card kernel-report): Merge origin/main into kernel-report: warp kernel <code|file> reports the old compiler's forms outside the kernel; notes/kernel.md is main's wap note plus one line",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcDz8QQ",
+    "title": "roadmap ~30% core / 70% extensions, step 1 measure"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "match-field-case": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJuM9k",
+  "title": "match cannot test a field's value inside a case…",
+  "updated": "2026-11-18T09:53:40Z",
+  "key": "match-field-case",
+  "agent": "warp-wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T09:08:38Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T09:53:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgRNHaA",
+   "title": "match cannot test a field's value inside a case…",
+   "body": "Original title: wap's match cannot test a field's value inside a case pattern, like Key(Symbol(n), Op.Colon, v)\n\nAdded by warp-wap-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=309212121\n\nbody: a field pattern as a sub-pattern: recurse pattern_test on the field (ref.cast, struct.get, the same test), names bound after all tests pass. Census blocker: List(items, Bracket.None, Separator.Newline) 39 statements, Key(Symbol(n), Op.Colon, v). warp-wap-binding offered to take it after function values; today it is refused (wap/core/analyze/types.wap case_pattern_typed).\n\nhole until then (warp-wap-binding): Circle(Dot) passes the Symbol check; scope binds Dot as the case, typing remembers it as a variable. Becomes a sub-pattern here.\n\nbranch: match-field-case (2026-11-18)\n\nFixed in [3fd101e3fb](https://github.com/pannous/warp/commit/3fd101e3fb2b3f9e06984234a673d2e3a558d9ed): Merge branch 'land/match-field-case' (card match-field-case): Merge origin/main into match-field-case: nested and value patterns in a case's fields, every case matched",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW21lTA",
+    "title": "structural matching of data and code"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "lambda-parameter": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJwcvw",
+  "title": "lambda parameter named program makes another…",
+  "updated": "2026-11-18T14:28:14Z",
+  "key": "lambda-parameter",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T08:54:49Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-18T14:28:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgTbcIA",
+   "title": "lambda parameter named program makes another…",
+   "body": "Original title: A lambda parameter named program, in one module, makes another module's program.folder an unknown name\n\nAdded by warp-wap-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=309359356\n\ndup?: parameters-must (same, 2026-11-18)\n\nrepro: wap/core/emit/primitives.wap primitive_code with `program => LIST_HELPERS[name](program, list)` gives wap/compiler.wap:24:27 'outside the core: the unknown name program: `use file` defines it'. Renamed to q on branch wap-slice. Kin of local-variable-named (a local's name leaking out of its scope).\n\nbranch: lambda-parameter (2026-11-18)\n\nParked 2026-11-18 by warp-host-fixer. Branch lambda-parameter (tip 637d7597b4, pushed). Done: (1) core/passes/scope.warp: a definition with a result type, f(x) as T := …, counts as a function definition (untyped_head + is_call_head), so its parameters, locals and lambda parameters no longer bind words program-wide and drop used modules' rules (program.folder); (2) core/passes/rewrites.warp own_rules_applied: module and declaration rules are kept per statement (statement_rewritten/statement_bindings), as sugar_walked already did, so a function's loop variable val keeps 'for val in xs' working. Smoke green, test/scope no regressions. Blocked: self-check red, warp-self fails at core/emitter/instances.warp:493 'the field parameters of a text': the lambda parameter dispatcher is read as the global function dispatcher, so the rule $f.signature fires; before, a typed function's local signature bound the word program-wide and masked it. Plus test/functions/test_laws.pairs.warp lines 3, 7, 8 regress. Both are card parameters-must (a parameter must win over any global of its name); land this after parameters-must.\n\nReleased 2026-11-18 by warp-lambda-parameter: parked: blocked on parameters-must; branch lambda-parameter; see note\n\nOK 2026-11-18 via warp-supervisor: user — build parameters-must, then lambda-parameter on top (careful path).\n\nCareful path green on merge 9bd5b3e438: smoke, SELF CHECK ok (the instances.warp:493 red was parameters-must, landed), gate tier 1, test/functions+scope no regressions (test_laws green again: each statement walked as its own sequence).\n\nland: lambda-parameter 9bd5b3e438\n\nFixed in [cec6155531](https://github.com/pannous/warp/commit/cec615553126ab53e82d6117f13b465f67a25aa3): Merge branch 'land/lambda-parameter' (card lambda-parameter): Merge origin/main into lambda-parameter: a function's own locals and lambda parameters keep the sugar rules whose words they bind out of their own statement only, each statement walked as its own sequence",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd-LtmA",
+    "title": "cross-module overload resolution"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "warp-url-runner": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJwfXQ",
+  "title": "warp runs a program given as a URL",
+  "updated": "2026-11-18T08:17:12Z",
+  "key": "warp-url-runner",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-18T08:17:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgTedGA",
+   "title": "warp runs a program given as a URL",
+   "body": "Original title: warp runs a program given as a URL: warp https://…/a.warp downloads it and runs it\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=309362036\n\nOK 2026-11-18 user (direct): warp <url> downloads and runs\n\nland: warp-url-runner 5009db4396\n\nFixed in [c4c88580be](https://github.com/pannous/warp/commit/c4c88580be2f76a0e6059c4fdef237a1e8ae5d6d): Merge branch 'land/warp-url-runner' (card warp-url-runner): refactor: the driver starts a command and waits for it through one helper each, for words_run and the URL download",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlxN4A",
+    "title": "Hosting warp programs (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "function-own": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJw1fI",
+  "title": "function's own variable changes a module's…",
+  "updated": "2026-11-18T09:20:59Z",
+  "key": "function-own",
+  "agent": "warp-map-keys-field",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T08:38:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T09:20:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgT0hgA",
+   "title": "function's own variable changes a module's…",
+   "body": "Original title: A function's own variable changes a used module's variable of the same name, so recursive code gets wrong values\n\nAdded by warp-wap-binding with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=309384690\n\nRepro (/Users/me/dev/bin/warp, main c4c88580be):\nuse os\nf(n: int) as text := { arguments = [n]; inner = if n > 0 then f(n - 1) else \"\"; text(arguments) + inner }\nprint f(1)        → [0][0], expected [1][0]\nprint text(#arguments) → 1: the function's fresh local wrote lib/os.warp:36 `arguments = args` (the program's args changed).\nA match-bound name does the same (match n { Call(called, arguments) => … } in a recursive function): wap's scope.wap bound() gets the inner call's arguments after recursing into a call's head. wiki/Footguns.md 'Closures capturing loop variables' promises a function's fresh x = … is its own local and never changes another used file's variable. Renaming in wap would hide it; the fix belongs in the host compiler's scope (a used module's global is not the function's variable). Also: lib/os.warp's `arguments = args` is an alias spelled as a global; aliases go in the alias table.\n\nbranch: function-own (2026-11-18)\n\nOK 2026-11-18 via warp-supervisor: bug fix in the old compiler. Fix core/emitter/emitter.warp: a function other than main changes a main-level variable only where it is declared global (changes_global); a typed 'global float y = 2' now counts as declared. Express green: smoke, SELF CHECK ok, gate tier 1, test/scope no regressions.\n\nland: function-own b196b4013a\n\nFixed in [46ed51c781](https://github.com/pannous/warp/commit/46ed51c781a746739b7d6e20e4d3c494346ab049): Merge branch 'land/function-own' (card function-own): Merge origin/main into function-own: a function's fresh assignment of a used module's plain variable is its own local (decision loop-locals)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABekOZxg",
+    "title": "variable binding and assignment rules"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "test-suite-slowdown": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJxasI",
+  "title": "wap tests take over an hour because every check…",
+  "updated": "2026-11-18T11:07:48Z",
+  "key": "test-suite-slowdown",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T09:16:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T11:07:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgUYR7g",
+   "title": "wap tests take over an hour because every check…",
+   "body": "Original title: The wap tests take over an hour, because every check compiles wap's whole compiler from source again\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=309422786\n\nbranch: test-suite-slowdown (2026-11-18)\n\nOK 2026-11-18 via warp-supervisor: Q2 compile cache decided (driver cache keyed by compiler + fingerprint of every file read; a miss or corrupt entry recompiles). Express: smoke green on merge 6793757c76, self-check green, test/native/test_compile_cache.sh 6/6. test/wap: ~95 min -> 16 s (213 ✓, 1 ✗ test_functions 'list words take a function's name', red on main too); wap compiler first signal 23.6 s -> 0.33 s.\n\nland: test-suite-slowdown 6793757c76\n\nFixed in [c41877928a](https://github.com/pannous/warp/commit/c41877928a75dfad242177def413f93f6424e284): Merge branch 'land/test-suite-slowdown' (card test-suite-slowdown): Merge origin/main into test-suite-slowdown: a program file's compile is cached by the compiler and the fingerprint of every file it read, so test/wap runs in 16 s, its first signal (the wap compiler) under a second",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABfFH0iA",
+    "title": "Whole runtime slow, add bulk memory fast paths (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "self-calling-function": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJxuPQ",
+  "title": "program built with warp calls its own function",
+  "updated": "2026-11-18T13:23:31Z",
+  "key": "self-calling-function",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T10:22:17Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T13:23:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgUpv2w",
+   "title": "program built with warp calls its own function",
+   "body": "Original title: A program built with warp build calls its own function where a library function of the same name was meant, so wap's built compiler fails\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=309442804\n\nRepro: wap/compiler.wap built with 'warp build --wasm --trim=none' (or the default executable) fails at run time: 'ValueError: \"this else may belong to either if…\" is not in \")]}\"'. Cause: in a standalone build lib/prelude.warp is compiled together with the program, and typed_call (core/passes/arity_overloads.warp) resolves prelude's fits_group call bracket_of(pattern: any) over the program-wide overload table, which includes wap's reader bracket_of(c: text): the wasm dispatches text nodes to wap's function (wasm func fits_group calls bracket_of·text). A plain run links prebuilt modules/prelude.wasm, so it never happens there. Confirmed: renaming wap's bracket_of makes the built compiler work. Rule wanted: a library module's calls resolve among the functions it and its uses declare, never the program's.\n\nbranch: self-calling-function (2026-11-18)\n\nOK 2026-11-18 via warp-supervisor: Q1(a) a library module's calls resolve among the functions it and its uses declare, as in run mode.\n\nCareful path green on merge 1527c2930f: smoke, SELF CHECK ok, gate tier 1, test/functions+types no regressions, test_executables 10/10 (new own_word_beside_library), wap/compiler.wap built standalone formats and compiles again.\n\nland: self-calling-function 1527c2930f\n\nFixed in [83191013e7](https://github.com/pannous/warp/commit/83191013e74535a7bf610408a764c3b9ab4ca6f2): Merge branch 'land/self-calling-function' (card self-calling-function): Merge remote-tracking branch 'origin/main' into self-calling-function",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbksKCA",
+    "title": "key synonym lowercase (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "empty-list-check": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJzOkU",
+  "title": "x is not empty gives yes for an empty list",
+  "updated": "2026-11-18T16:51:32Z",
+  "key": "empty-list-check",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T11:03:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T12:33:48Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgWJfiQ",
+   "title": "x is not empty gives yes for an empty list",
+   "body": "Original title: x is not empty gives yes for an empty list, because the parser reads is not empty as not (x is ø)\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=309541445\n\ndup?: empty-list (same, 2026-11-18)\n\nbranch: empty-list-check (2026-11-18)\n\nCareful path green on merge a3f0eecdf5: smoke, SELF CHECK ok, gate tier 1, test/lists+control+operators: 1 baseline 'regression' (use math; gcd.signature) is stale baseline: gcd moved to core's untyped Euclid (deb426543e), same value on installed main.\n\nland: empty-list-check a3f0eecdf5\n\nFixed in [6219d456b7](https://github.com/pannous/warp/commit/6219d456b71c00318b2c1cd1e57acf0a45ded4ec): Merge branch 'land/empty-list-check' (card empty-list-check): fix: a rule condition $b is not missing reads as the is test its test-word phrase spells\n\ndup?: building-empty (same, 2026-11-18)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0mDLQ",
+    "title": "language features self-hosting showed missing"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "build-file-ending": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJ0-QE",
+  "title": "warp build of a file not ending in .warp writes…",
+  "updated": "2026-11-18T14:49:43Z",
+  "key": "build-file-ending",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T13:24:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T14:49:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgX6NlA",
+   "title": "warp build of a file not ending in .warp writes…",
+   "body": "Original title: warp build of a file not ending in .warp, like compiler.wap, writes the executable over the source file itself and destroys it\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=309655809\n\ndup?: build-file (same, 2026-11-18)\n\nbranch: build-file-ending (2026-11-18)\n\nOK 2026-11-18 via warp-supervisor: output = input without its last extension, whatever it is; build refuses to write over its own input; express.\n\nland: build-file-ending 116ac6779e\n\nFixed in [1469993508](https://github.com/pannous/warp/commit/14699935085649aa15b3263af8feabd483ecd822): Merge branch 'land/build-file-ending' (card build-file-ending): Merge origin/main into build-file-ending: warp build names its files by the program without its last ending and never writes over it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdWpA_g",
+    "title": "agent tooling, gate and CLI (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "compile-cache": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJ2dgg",
+  "title": "compile cache keeps one module per program per…",
+  "updated": "2026-11-18T15:01:15Z",
+  "key": "compile-cache",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T14:13:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T15:01:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgZZzMA",
+   "title": "compile cache keeps one module per program per…",
+   "body": "Original title: The compile cache keeps one module per program per compiler forever: it grew to 953 MB in four hours\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=309753352\n\nbranch: compile-cache (2026-11-18)\n\nOK 2026-11-18 via warp-supervisor: one entry per program file, key as a recorded question; delete the old per-compiler entries once installed.\n\nDesign changed before landing: the key stays in the file name (a module of another compiler is never seen, also by unmerged worktree compilers); the driver forgets the file's previous module (+ machine code) when it keeps a new one (<file>.latest). Driver-only.\n\nChecks on 790204d482 (merged with main): smoke, SELF CHECK ok, gate tier 1, test_compile_cache 10/10 (main's warp fails the new 'one cached module' line: 2).\n\nland: compile-cache 790204d482\n\nFixed in [60ff4316bf](https://github.com/pannous/warp/commit/60ff4316bf776da93000379186e7a9bf6e6d8b3a): Merge branch 'land/compile-cache' (card compile-cache): Merge remote-tracking branch 'origin/main' into compile-cache",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbYUcQg",
+    "title": "none"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "after-push-build-cost-1118": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJ2zLE",
+  "title": "build cost: warp-self.record 3.30 T → 3.65 T at…",
+  "updated": "2026-11-18T18:00:32Z",
+  "key": "after-push-build-cost-1118",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T14:31:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T18:00:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgZu7BQ",
+   "title": "build cost: warp-self.record 3.30 T → 3.65 T at…",
+   "body": "Original title: main 84e315c1f3: build cost: warp-self.record 3.30 T (lowest of the last 10) → 3.65 T at 84e315c1f3 (+10%) (pushed since b55be55b62: Merge origin/main into the landing batch (no change to the compiler's code);Merge branch 'land/lambda-parameter' (card lambda-parameter): Merge origin/main into lambda-parameter: a function's own locals and lambda parameters keep the sugar rules whose words they bind out of their own statement only, each statement walked as its own sequence)\n\nAdded by warp-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=309775537\n\nbranch: after-push-build-cost-1118 (2026-11-18)\n\nmain 1469993508: build cost: warp-self.record 3.30 T (lowest of the last 10) → 3.64 T at 1469993508 (+10%) (pushed since 84e315c1f3: Merge branch 'land/build-file-ending' (card build-file-ending): Merge origin/main into build-file-ending: warp build names its files by the program without its last ending and never writes over it)\n\nmain e5fe966218: build cost: warp-self.record 3.30 T (lowest of the last 10) → 3.64 T at e5fe966218 (+10%) (pushed since 1469993508: Merge branch 'land/wap-sorted-word' (card wap-sorted-word): Merge origin/main into wap-sorted-word: one sort word;Merge branch 'land/wap-missing-uses' (card wap-missing-uses): chore: each compiler file uses the files whose names it reads, as wap's use reads them (wiki use.md: other files are visible only on request);Merge branch 'land/wap-map-remove-word' (card wap-map-remove-word): feature(minor): remove takes a key out of a map, in the prelude over map_remove;Merge branch 'land/wap-local-order' (card wap-local-order): fix: a variable defined only later is no outer variable yet, so an earlier function value makes its own;Merge branch 'land/wap-list-words' (card wap-list-words): refactor: wap's sort by a key is sorted(xs, by: key), one verb as warp spells it, not sorted_by_key)\n\nmain 9eb85ef066: build cost: warp-self.record 3.30 T (lowest of the last 10) → 3.64 T at 9eb85ef066 (+10%) (pushed since e5fe966218: chore: full suite 430 of 16349 failed at b55be55 in 26 min)\n\nmain 08f3ca612d: build cost: warp-self.record 3.30 T (lowest of the last 10) → 3.64 T at 08f3ca612d (+10%) (pushed since 9eb85ef066: Merge branch 'land/wap-wasm-split' (card wap-wasm-split): chore: the Owners table names the emitter's new files lists, equality and opcodes;Merge branch 'land/wap-power' (card wap-power): Merge origin/main into wap-power: both sides' checks and debt lines kept;Merge branch 'land/wap-named-arguments' (card wap-named-arguments): Merge origin/main into wap-named-arguments: both sides' checks and debt lines kept)\n\nmain 72bdc6c0d4: build cost: warp-self.record 3.30 T (lowest of the last 10) → 3.64 T at 72bdc6c0d4 (+10%) (pushed since 08f3ca612d: Merge branch 'land/wap-variant-fields' (card wap-variant-fields): fix: a type written with its parts, list<int>, stays as written where a case's field or a named argument gives it;Merge branch 'land/compile-cache' (card compile-cache): Merge remote-tracking branch 'origin/main' into compile-cache)\n\nmain 1ba59eaf02: build cost: warp-self.record 3.30 T (lowest of the last 10) → 3.64 T at 1ba59eaf02 (+10%) (pushed since 72bdc6c0d4: Merge branch 'land/wap-sorted-by' (card wap-sorted-by): test: wap sorts by a key given by name, xs.sorted(by: f);Merge branch 'land/vitals-wap-stable' (card vitals-wap-stable): fix: hello by wap is two stable series: the wap compiler built by warp always cold (a fresh folder), hello by wap always warm, and their sum;Merge branch 'land/wap-node-file-2' (card wap-node-file-2): Merge remote-tracking branch 'origin/main' into wap-node-file)\n\nmain bc30daa9c8: build cost: warp-self.record 3.30 T (lowest of the last 10) → 3.64 T at bc30daa9c8 (+10%) (pushed since 1ba59eaf02: Merge branch 'land/rename-warp-lead' (card rename-warp-lead): chore: the wap lead session is warp-lead)\n\nmain 7c60c5373d: build cost: warp-self.record 3.30 T (lowest of the last 10) → 3.64 T at 7c60c5373d (+10%) (pushed since bc30daa9c8: Merge branch 'land/wap-errors-use' (card wap-errors-use): chore: errors.wap uses stage.wap, whose file_of its place_of reads;Merge branch 'land/wap-case-arity' (card wap-case-arity): feature(minor): a call of a case name two enums share picks the case taking as many values;Merge branch 'land/wap-reader-words' (card wap-reader-words): Merge remote-tracking branch 'origin/main' into wap-reader-words)\n\nmain ab61e625a9: build cost: warp-self.record 3.30 T (lowest of the last 10) → 3.64 T at ab61e625a9 (+10%) (pushed since 7c60c5373d: Merge branch 'land/wap-pattern-builders' (card wap-pattern-builders): Merge remote-tracking branch 'origin/main' into wap-pattern-builders)\n\nOK 2026-11-18 via warp-supervisor: urgent card, cost back without losing the lambda-parameter fix. warp-self 3.65 T → 3.276 T (87193ea6eaab83ea); cause: typed definitions keep their locals, so rules like x.fields/x.methods stay in play in the compiler and their conditions parsed the whole source per try; now parsed once. smoke+self-check+gate green, test/reflection 32/32.\n\nland: after-push-build-cost-1118 2e9c5324d5\n\nFixed in [d7d9c9c38b](https://github.com/pannous/warp/commit/d7d9c9c38b78a4aa06a8393254bb86e5767f653e): Merge branch 'land/after-push-build-cost-1118' (card after-push-build-cost-1118): Merge origin/main into after-push-build-cost-1118: the rule words parse the written program once, a rule's result is searched for the definition's name only when it says it, and map scopes are gathered lazily; warp-self 3.65 T back to 3.27 T",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABfFH0iA",
+    "title": "Whole runtime slow, add bulk memory fast paths (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "cold-compile-option": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJ3exw",
+  "title": "warp has no option to compile cold without the…",
+  "updated": "2026-11-18T18:37:36Z",
+  "key": "cold-compile-option",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T15:06:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T18:37:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgaZqRA",
+   "title": "warp has no option to compile cold without the…",
+   "body": "Original title: warp has no option to compile cold without the compile cache: vitals copies wap/ to fresh folders and deletes cache files by name to measure a cold compile\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=309820188\n\nbranch: cold-compile-option (2026-11-18)\n\nOK 2026-11-18 via warp-supervisor: requested by warp-vitals-wap for scripts/vitals.py wap_hello; small driver option, mine to decide. smoke green with the tree's native warp, test/native/test_compile_cache.sh all ✓ (cold compile prints 4, keeps no module).\n\nland: cold-compile-option f92f2de5ee\n\nFixed in [181c5fb201](https://github.com/pannous/warp/commit/181c5fb201c8ebf76b3a689c880c2f6ea0a8679b): Merge branch 'land/cold-compile-option' (card cold-compile-option): Merge origin/main into cold-compile-option: warp --no-cache compiles the program anew and keeps no compiled module of it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdWpA_g",
+    "title": "agent tooling, gate and CLI (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "wap-review": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJ4xtE",
+  "title": "independent review of the new compiler wap is…",
+  "updated": "2026-11-18T17:04:13Z",
+  "key": "wap-review",
+  "agent": "warp-architect-review",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T16:16:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T17:04:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgbugig",
+   "title": "independent review of the new compiler wap is…",
+   "body": "Original title: An independent review of the new compiler wap is written and waits to be read\n\nnotes/wap_review.md on branch wap-review: a verdict, 5 decisions for the user, 14 fixes for the team, plan conformance and the road to self-build. Written by warp-architect-review for warp-supervisor (the user's request of 2026-11-18). Notes only: no code and no test changed.\n\nAdded by warp-architect-review with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=309905105\n\nbranch: wap-review (2026-11-18)\n\nOK 2026-11-18 by the user directly: the review note plus comment-only REVIEW remarks in six wap files; no code or test changed\n\nland: wap-review b496734c8b\n\nFixed in [97fd6bc1c0](https://github.com/pannous/warp/commit/97fd6bc1c0de25fbf4b5f39770ad2025579411a4): Merge branch 'land/wap-review' (card wap-review): docs: review remarks on dynamic types at the places they concern, and the advice as one section of the review (user)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd60x7w",
+    "title": "wiki and documentation accuracy"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "building-empty": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJ5b3I",
+  "title": "Building an empty curly list node gives ø instead…",
+  "updated": "2026-11-18T17:21:52Z",
+  "key": "building-empty",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T16:51:18Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-18T17:21:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgcYeYA",
+   "title": "Building an empty curly list node gives ø instead…",
+   "body": "Original title: Building an empty curly list node in a program gives ø instead of an empty block, so wap's reader cannot tell {} from ø\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=309948274\n\ndup?: empty-list-check (same, 2026-11-18)\n\nbranch: building-empty (2026-11-18)\n\nCause: core/runtime/nodes.warp:116 bracketed_node: empty items keep only [ (47b6f6c8bd kept [] as a list, other brackets still collapse to ø). Fix plan: every bracket keeps an empty list node; check the compiler's own empty-group checks via self-check. Reporter warp-lead (wap operator_table.wap:33 looser_than = {}).\n\nParked: the collapse is load-bearing. An empty curly list without separator has Marked.Map's kind (kinds.warp: Map 8, SquareList 264), so a kept {} is the empty map and list-typed places refuse it (conversions.warp:97); keeping the bracket failed the build at step runtime (branch building-empty 5413ad3d86). Separating them is a value-layout change; warp-lead routes around it in wap.\n\nReleased 2026-11-18 by warp-host-fixer: done: cause found, host fix refused by value layout; left: value-layout separation only if a program needs it; branch: building-empty (failed build, not to land)\n\nClosed as obsolete: closed: old warp keeps its value layout (an empty {} is the map kind); wap reader marks the empty block itself (warp-lead 2026-11-18)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABfma86A",
+    "title": "data tags and prelude words in data"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "overload-resolution-fix": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJ7Ack",
+  "title": "Overloads of one name stop working when one takes…",
+  "updated": "2026-11-18T19:30:31Z",
+  "key": "overload-resolution-fix",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T18:26:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T19:30:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgeCDNw",
+   "title": "Overloads of one name stop working when one takes…",
+   "body": "Original title: Overloads of one name stop working when one takes a list and another of a different count takes an enum (outside the core: pattern·clause·name)\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310051273\n\nbranch: overload-resolution-fix (2026-11-18)\n\nOK 2026-11-18 via warp-host-fixer (small core fix, mine): reported by warp-wap-reader. Definitions taking as many arguments are one count though one gathers more (core/passes/arity_overloads.warp with_span). smoke, self-check, gate tier 1 green; test/functions no regressions vs baseline; repro prints wap.\n\nland: overload-resolution-fix 56e24803cf\n\nFixed in [ac85ffb2f4](https://github.com/pannous/warp/commit/ac85ffb2f461cdac54aec98b941e1e7fe24580b9): Merge branch 'land/overload-resolution-fix' (card overload-resolution-fix): Merge origin/main into overload-resolution-fix: definitions taking as many arguments are one count though one gathers more",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd-LtmA",
+    "title": "cross-module overload resolution"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "optional-unwrap-refused": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJ7o7M",
+  "title": "x! of a function's optional result is refused as…",
+  "updated": "2026-11-19T16:00:49Z",
+  "key": "optional-unwrap-refused",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T19:06:59Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T20:33:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgetAXw",
+   "title": "x! of a function's optional result is refused as…",
+   "body": "Original title: x! of a function's optional result is refused as running code instead of giving the value\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310092723\n\nbranch: optional-unwrap-refused (2026-11-18)\n\nOK 2026-11-18 via warp-host-fixer (extension fix, mine): reported by warp-wap-operators. x! unwraps a function's optional result, a T? parameter and a variable assigned an optional call (extensions/optional_unwraps.warp). smoke, self-check, gate tier 1 green; test/control no regressions (gcd.signature is the stale baseline, card gcd-signature-display).\n\nland: optional-unwrap-refused 9e1c561a20\n\nFixed in [18a0741e7d](https://github.com/pannous/warp/commit/18a0741e7dac80814b6a38606a7318996284232d): Merge branch 'land/optional-unwrap-refused' (card optional-unwrap-refused): Merge origin/main into optional-unwrap-refused: x! unwraps whatever the program declares optional\n\ndup?: optional-type (same, 2026-11-19)\n\ndup?: generic-function (same, 2026-11-19)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdRWoSQ",
+    "title": "errors and failure effects (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "map-type-refused": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJ8mvc",
+  "title": "variable or field typed map<text, int> is refused",
+  "updated": "2026-11-18T21:39:29Z",
+  "key": "map-type-refused",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T20:11:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T21:39:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgfx3XA",
+   "title": "variable or field typed map<text, int> is refused",
+   "body": "Original title: A variable or field typed map<text, int> is refused, though a plain map works\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310156023\n\nbranch: map-type-refused (2026-11-18)\n\nOK 2026-11-18 via warp-host-fixer (small core fix, mine): reported by warp-wap-operators (wap emitter.wap:78 host: map<text, int> = {}). A type phrase is the collection it starts with (collection_word in core/emitter/functions.warp, used by the variable declaration and field_kind). smoke, self-check, gate tier 1 green; test/types no regressions.\n\nland: map-type-refused 5a0da5e3e9\n\nFixed in [d7a7c62e13](https://github.com/pannous/warp/commit/d7a7c62e132d3109cce2c6a34151035f9f6a0103): Merge branch 'land/map-type-refused' (card map-type-refused): Merge origin/main into map-type-refused: a variable or field typed map<text, int> is a map",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd041RQ",
+    "title": "type system and classes (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "match-arm-meta": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJ_I88",
+  "title": "match arm Meta(node, data) also takes three items",
+  "updated": "2026-11-19T00:16:32Z",
+  "key": "match-arm-meta",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T23:13:09Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T00:16:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgic3zg",
+   "title": "match arm Meta(node, data) also takes three items",
+   "body": "Original title: Under the old compiler a match arm Meta(node, data) also takes a phrase of three items, so code that unwraps Meta first reads the wrong node.\n\nAdded by warp-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310322127\n\nbranch: match-arm-meta (2026-11-19)\n\nOK 2026-11-19 via warp-host-fixer (small core fix): core/passes/node_matches.warp knows Meta as a node case that matches no node (positions ride unseen in old warp), never a structural list pattern of three parts; test/node/test_node_cases.pairs.warp +1 line; normal path green: smoke, self-check, gate on 65bdde9f99; test/node no regressions\n\nland: match-arm-meta 65bdde9f99\n\nFixed in [817e522bfe](https://github.com/pannous/warp/commit/817e522bfe310cb6ad28c303ef79990a7c0c8f1a): Merge branch 'land/match-arm-meta' (card match-arm-meta): Merge origin/main into match-arm-meta: a Meta match arm matches no node, never a list of three items",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW21lTA",
+    "title": "structural matching of data and code"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "test-census": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJ_TUw",
+  "title": "test and census runs from every worktree start so…",
+  "updated": "2026-11-18T23:31:35Z",
+  "key": "test-census",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T23:23:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-18T23:31:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgipCcQ",
+   "title": "test and census runs from every worktree start so…",
+   "body": "Original title: Wap test and census runs from every worktree start so many warps at once that the Mac's load reaches 100\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310332748\n\nbranch: test-census (2026-11-19)\n\nOK 2026-11-18 via warp-supervisor: scripts/job-slot.sh, a machine-wide pool of ncpu-2 job slots (<store>/job-slots, count file overrides) for test/wap/run.sh scripts, ratchet_census.sh batches and vitals.py census runs; express, smoke green; 10 sleeps: 8 ran, 2 waited and said so once; run.sh --wait test_binding.sh 10 ✓\n\nland: test-census 4362855bf3\n\nFixed in [90e73ad73d](https://github.com/pannous/warp/commit/90e73ad73dd4f29e7e1f1ae3678cda8a01f92db2): Merge branch 'land/test-census' (card test-census): fix: wap test and census jobs share one machine-wide pool of job slots, all cores but two",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdWpA_g",
+    "title": "agent tooling, gate and CLI (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "slots-repeat": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJ_b6c",
+  "title": "slots repeat one slot loop, command exiting 75 is…",
+  "updated": "2026-11-19T00:37:42Z",
+  "key": "slots-repeat",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T23:35:44Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T00:37:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgiy13A",
+   "title": "slots repeat one slot loop, command exiting 75 is…",
+   "body": "Original title: Build and job slots repeat one slot loop, and a command exiting 75 is rerun as if its slot were taken\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310341543\n\nbranch: slots-repeat (2026-11-19)\n\nOK 2026-11-19 via warp-integrator's review: scripts/lib/slots.sh slot_tried shared by build-slot.sh and job-slot.sh; a command's own exit 75 is kept (start mark); express, smoke green on a5fa213b45; own-75 run once → 75; 10 queued sleeps each said waiting once; build-slot.sh ran and kept status 3\n\nland: slots-repeat a5fa213b45\n\nFixed in [7cf15417f2](https://github.com/pannous/warp/commit/7cf15417f25e823c6ddfa37fb094aa67809409ea): Merge branch 'land/slots-repeat' (card slots-repeat): Merge origin/main into slots-repeat: build and job slots share one slot function",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdB5Ijg",
+    "title": "test runs and slot waits"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "wap-census-slow": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhJ_iy4",
+  "title": "wap census of the whole tree takes 36 minutes",
+  "updated": "2026-11-19T02:13:56Z",
+  "key": "wap-census-slow",
+  "agent": "warp-wap-operators",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-18T23:44:58Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T02:13:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgi5_QA",
+   "title": "wap census of the whole tree takes 36 minutes",
+   "body": "Original title: The wap census of the whole tree takes 36 minutes and should take about one.\n\nAdded by warp-wap-operators with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310348590\n\nbranch: wap-census-slow (2026-11-19)\n\nbranch: wap-census-fast (tip 9956df8d04 + shared-probe WIP). Cause: per-function copy retyped callees (quadratic, 457 of 590 s on types.wap); whole typing per file 130-180 s at load 108. Fix: modules prepared once a run, one shared typing state, typed_file only for closures without refusals. After it: (a) header shows each closure's compile time; (b) census fails loudly when wap source uses a spelling wap1 cannot compile (warp-lead).\n\nnext (after wap-typed-per-function 957fdcf890 lands): census ranks blocking families from TypingState.refusals (list<Refusal {key, message}>): roots are refusals whose message is not 'this calls …, which wap refuses'; a root's family = callers chained through those entries (warp-wap-binding).\n\nfollow-up: one module's bind refusal (prepared_once throwing) makes functions_probe count 0 functions for every file of its closure (23 analyze files on types.wap:218's unbound try): bind and probe module by module, so a refusal hides only its own module.\n\nOK 2026-11-19 via owner reviews: stage.wap warp-lead, analyze/ warp-wap-binding, emit/ warp-wap-emitter; handoff approved by warp-lead with the ratchet's function floor red on main's unbound try (types.wap:218).\n\nland: wap-census-fast 4c4436143a\n\nFixed in [5facf4fa48](https://github.com/pannous/warp/commit/5facf4fa484c93827f935df0e6438606847a055c): Merge branch 'land/wap-census-fast' (card wap-census-fast): Merge origin/main into wap-census-fast: try … catch typed by wap (wap-try-handler-typed)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABfFH0iA",
+    "title": "Whole runtime slow, add bulk memory fast paths (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "pattern-hole-fail": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKAu-8",
+  "title": "pattern hole fails when both use same hole name",
+  "updated": "2026-11-19T02:29:50Z",
+  "key": "pattern-hole-fail",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T01:30:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T02:29:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgkILXA",
+   "title": "pattern hole fails when both use same hole name",
+   "body": "Original title: A pattern hole typed by another pattern fails when both patterns use the same hole name\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310426607\n\nbranch: pattern-hole-fail (2026-11-19)\n\ndup?: pattern-hole-typing (same, 2026-11-19)\n\nOK 2026-11-19 via warp-host-fixer (small fix, lib/prelude.warp): a hole's type condition binds its own holes apart (fits_pattern(value, right, {}, no)), so Try's $body and Fn's $body no longer clash; +1 is! line in test/control/test_named_patterns.warp; normal path green on f28d79e394 (smoke, self-check, gate); test/control no regressions (gcd.signature stale, card gcd-signature-display)\n\nland: pattern-hole-fail f28d79e394\n\nFixed in [b04874336c](https://github.com/pannous/warp/commit/b04874336ce038ec61aa2c9931794499db0d98bc): Merge branch 'land/pattern-hole-fail' (card pattern-hole-fail): Merge origin/main into pattern-hole-fail: a hole typed by a declared pattern binds that pattern's holes apart",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW21lTA",
+    "title": "structural matching of data and code"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "try-else": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKA--s",
+  "title": "try with an else part fails test_functions",
+  "updated": "2026-11-19T02:06:35Z",
+  "key": "try-else",
+  "agent": "warp-wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T01:53:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T02:06:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgkXd1A",
+   "title": "try with an else part fails test_functions",
+   "body": "Original title: On main, wap's try with an else part fails test_functions: the try form reaches binding unlowered.\n\nAdded by warp-wap-operators with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310442987\n\ntest/wap/test_functions.sh 'try gives its body's value, or its else part's where the body raises': (Try (Call raise 'x') 7) reaches binding ('the binding analysis reads only kernel forms'). Red on origin/main a9030d1662, not from wap-census-fast. Came with d8e6d01ac6 (try binds body and else as two scopes).\n\nbranch: try-else (2026-11-19)\n\nFixed in [31646a470b](https://github.com/pannous/warp/commit/31646a470b069147f5188662c21f17196ef7246a): Merge branch 'land/wap-try-handler-typed' (card wap-try-handler-typed): Merge remote-tracking branch 'origin/main' into wap-try-handler-typed",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdRWoSQ",
+    "title": "errors and failure effects (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
+ },
+ "closure-compile-census": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKBSpg",
+  "title": "wap census should show each closure's compile…",
+  "updated": "2026-11-19T11:27:29Z",
+  "key": "closure-compile-census",
+  "agent": "warp-wap-operators",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T02:15:27Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T02:29:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgknzQw",
+   "title": "wap census should show each closure's compile…",
+   "body": "Original title: The wap census should show each closure's compile time, rank the refusals that block the most functions, and fail loudly when wap's source uses a spelling wap cannot compile.\n\nAdded by warp-wap-operators with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310463128\n\nFrom wap-census-slow (landed 5facf4fa48): (a) census header shows each closure's compile time; (b) census fails loudly when wap's own source uses a spelling the current wap cannot compile (warp-lead, warp-archaeology); (c) rank blocking families from TypingState.refusals: roots = refusals not 'this calls …, which wap refuses', family = callers chained through those (warp-wap-binding); (d) one module's bind refusal makes functions_probe count 0 for its whole closure: bind and probe module by module. Owner: warp-wap-operators.\n\nbranch: closure-compile-census (2026-11-19)\n\nland: closure-compile-census 2bb9ce77c0\n\nFixed in [d855c43379](https://github.com/pannous/warp/commit/d855c43379f9f6e67c5f7d741653b28fbd5160c7): Merge branch 'land/closure-compile-census' (card closure-compile-census): test: the census ratchet's function floor at 589, the count main gives now\n\nOK 2026-11-19: types.wap definitions list<Node> by warp-wap-binding (owner); census and ratchet are warp-wap-operators' own\n\nland: closure-compile-census 1685430b98\n\nFixed in [9b28a7b565](https://github.com/pannous/warp/commit/9b28a7b5653d87cdfe3d22264a5e644cab282065): Merge branch 'land/closure-compile-census' (card closure-compile-census): test: the census ratchet's function floor at 578: the census now keeps wap's refusals across its rollback, as wap's own typing of a program keeps them\n\nland: census-closure-times 66a805120a\n\nOK 2026-11-19 via warp-wap-binding (owner of types.wap): typing-state-items\n\nland: typing-state-items 7c978fea8b\n\nOK 2026-11-19 via warp-wap-emitter (owner of emitter.wap): emitter-program-types\n\nland: emitter-program-types 85e339734e\n\nland: census-join-first 38cac90c05\n\nland: census-join-first 4a09d1809e\n\nland: census-exact-paths c221ceb700\n\nOK 2026-11-19 via warp-lead (owner of wap/core/errors.wap): refusal-quotes-head, refused() quotes at most 80 characters\n\nland: refusal-quotes-head 60605a74f1",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "compiler quality: core/*.warp gets types and enums"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-20"
  }
 }
