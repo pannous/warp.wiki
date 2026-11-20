@@ -18,13 +18,13 @@ By convention, from wasm itself:
 
 ## Export names
 
-Each overload is exported under its signature written as warp: `add(a: int, b: int = 1) as int`. wasm export names are any UTF-8 text, and the normal reader reads this one, so the name needs no decoding scheme of its own. Generics, unions, function types and optional types are spelled as in any program: `sum(xs: list<int>) as int`, `f(g: (int) -> int) as int`.
+Each overload is exported under its signature written as warp: `add(a: int, b: int = 1) → int`. wasm export names are any UTF-8 text, and the normal reader reads this one, so the name needs no decoding scheme of its own. Generics, unions, function types and optional types are spelled as in any program: `sum(xs: list<int>) → int`, `f(g: (int) -> int) → int`.
 
-- The result type is part of the name, since warp overloads by result too: `sample() as int` beside `sample() as text`.
-- An overload set is every export whose name starts with the same word: `+(a: int, b: int) as int` and `+(a: text, b: text) as text` are the set `+`.
+- The result type is part of the name, since warp overloads by result too: `sample() → int` beside `sample() → text`.
+- An overload set is every export whose name starts with the same word: `+(a: int, b: int) → int` and `+(a: text, b: text) → text` are the set `+`.
 - A call whose argument types are known at compile time calls its overload by that full name.
 
-The plain name is reserved for the dispatcher: `+` alone is a function of boxed values that checks each argument's Kind tag and calls the overload that fits. It knows the module's own overloads, and the overloads of modules loaded later join it through a shared dispatch table at instantiation. JavaScript callers and dynamic code call the plain name. When several overloads fit a call at runtime, the dispatcher refuses loudly, naming them, and never guesses. Overloads that differ only in their result give it no argument to check: it picks one only when the caller names the expected type, `sample() as text`, and otherwise refuses with both readings.
+The plain name is reserved for the dispatcher: `+` alone is a function of boxed values that checks each argument's Kind tag and calls the overload that fits. It knows the module's own overloads, and the overloads of modules loaded later join it through a shared dispatch table at instantiation. JavaScript callers and dynamic code call the plain name. When several overloads fit a call at runtime, the dispatcher refuses loudly, naming them, and never guesses. Overloads that differ only in their result give it no argument to check: it picks one only when the caller names the expected type, `sample() → text`, and otherwise refuses with both readings.
 
 Explicit, in the wap section, because neither wasm nor the export names carry it:
 
@@ -36,9 +36,9 @@ Explicit, in the wap section, because neither wasm nor the export names carry it
 - A version warp.build stamp section: the compiler hash, the layout version of values in memory, and the source hash, so a stale module is refused loudly. 
 - Doc comments of exported functions, a separate section that a release build can strip.
 
-Format: The wap section is a header file in warp format, plain warp text: the module's rules, enums and the bodies that travel as source. Its exports' declarations need no lines there, since each export's name is its header line, `add(a: int, b: int = 1) as int`. The reader then runs the normal reader and declare stages on it. That needs no new binary format and no second schema, and reading a .wasm reuses about 90% of reading a .wap
+Format: The wap section is a header file in warp format, plain warp text: the module's rules, enums and the bodies that travel as source. Its exports' declarations need no lines there, since each export's name is its header line, `add(a: int, b: int = 1) → int`. The reader then runs the normal reader and declare stages on it. That needs no new binary format and no second schema, and reading a .wasm reuses about 90% of reading a .wap
 TODO: All modules must declare the header in exactly the correct format so that we can just copy it into the module.
 
-A declaration is `export` and a signature without a body: the body is in the module's code. Without the word, `add(a: int, b: int = 1) as int` would read as a call converted to int, so the word keeps the header plain warp that reads one way. `export` is the existing word for what a module shows (decision library-word-visibility); what a module does not export is private, so a header needs no `private`. `import` is kept for the other direction: a function a program declares that some module without a header supplies (a foreign call).
+A declaration is `export` and a signature without a body: the body is in the module's code. Without the word, `add(a: int, b: int = 1) → int` would read as an expression, so the word keeps the header plain warp that reads one way. `export` is the existing word for what a module shows (decision library-word-visibility); what a module does not export is private, so a header needs no `private`. `import` is kept for the other direction: a function a program declares that some module without a header supplies (a foreign call).
 
 A built-in needs no keyword of its own: it is already declared like any function, its body a primitive, `char(code: int): char := prim i32_wrap_i64(code)` (wap/preload). Its header line keeps that body, as any inlinable body does, so the importer emits the wasm instruction in place instead of a call.
