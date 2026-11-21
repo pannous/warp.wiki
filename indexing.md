@@ -17,7 +17,7 @@ the type: for `t = "a👍🏽b"`, `byte index b = t.find("b")` is 9 and `byte po
 character count, or back, is an error. `offset` is another word for index.
 
 A range takes a slice: `xs#(2 to 3)` and `xs#(2…3)` are positions 2 through 3, `xs[1:3]` indexes 1 up to 3 as in
-Python; both give `[20 30]` for `[10 20 30 40]`. It works on a list of objects too: `people#(11…20)` is a page of
+Python; both give `[20 30]` for `[10 20 30 40]`. Either bound may be any expression, and the end may be left out: `xs[i - 1:i + 1]` is `xs[(i - 1):(i + 1)]`, because the colon binds looser than any operator, and `xs[1:]` runs to the end. It works on a list of objects too: `people#(11…20)` is a page of
 ten.
 * map field object accessors:
 
