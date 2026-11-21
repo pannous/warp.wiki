@@ -52,7 +52,7 @@ Not yet: one untyped function called with different types in the same program ge
 
 For clashes between libraries both count as untyped: neither says what the function is about, so overloading can't
 keep two modules' versions apart. A library word without a parameter type or a return type is private to its module
-unless marked `export` (decision library-word-visibility).
+unless marked `public` (decision library-word-visibility).
 
 ## Partial application
 
