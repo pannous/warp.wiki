@@ -8,7 +8,8 @@
 
 ## Library folders
 
-`use <name>` finds a standard module in `lib/<name>.warp`; a standard module's words also work without the `use`
+`use <name>` finds a module beside the program, else in `lib/` or a folder right in it (`lib/native/` holds the C
+bindings, `use raylib`), a name found in two of those refused; a standard module's words also work without the `use`
 (naming `sha256` brings hash). `lib/extra/` holds non-standard modules, used only by path or an explicit `use`, never
 by their words. After its `use`, a module's qualified words may be called bare: `use json; parse "[1, 2]"` is
 `json.parse`; a program's own definition of the word wins. `lib/host/` holds the modules the native driver links itself (native_host: window, sound, platform):
