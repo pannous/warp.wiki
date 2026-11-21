@@ -172,6 +172,10 @@ the class's method instead. The pipe and composition of lib/sugar/calls.warp are
 
 All Operators automatically receive a self modifying variant:
 `x ⊛= b` is always a shorthand for `x = x ⊛ b` for all custom operators (⊛ here being a wildcard placeholder).
+`xs#2 *= 3` likewise sets the item: `xs#2 = xs#2 * 3`. A run of glued symbols reads as the longest operator the table
+knows, so `=>` is one operator, not `=` and `>`.
+An operator's English name is a second name of the same function, not an alias: `add(a, b)` calls add, `a + b`
+calls `+`, and both are one function.
 
 Introducing a new operator changes the lexical specification of the language, which changes the lexical analysis. The
 arity and precedence of the operator is then part of the phrase syntax of the language, which changes the phrase-level
