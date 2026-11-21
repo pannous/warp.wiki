@@ -20,6 +20,8 @@ warp and read like any code, so a pattern is written in exactly the language it 
 - `rule P => refuse "fix-it"` refuses what P matches with that message, e.g. the dangling else
   `if a then if b then x else y`.
 - A name the output binds by itself (`t = $a`) is fresh at each use: rules are hygienic.
+- A word the output spells itself means the function of that name, even past a program's variable of that name:
+  `x == ø` stays `missing(x)` beside a variable `missing`.
 
 ## Choosing and stopping
 
