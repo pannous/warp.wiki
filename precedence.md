@@ -7,6 +7,8 @@ Per-function precedence does NOT really increase readability or bug safety
 A function written with its arguments after a blank takes the whole expression after it, up to `=`, `:=` or `->`
 ([[operator]]: functions group externally): `square 3 * 3` is `square(9)`, `x = square 3 * 3` is `x = square(9)`.
 Write `(square 3) * 3` or `square(3) * 3` for the other reading.
+A word after a number literal measures it, as glued `3ms` does, binding looser than a power and tighter than arithmetic:
+`x > 1500 m` is `x > (1500 m)`, `2 m^2` is `2 (m^2)`, and `f 3 x` is `f(3 x)`.
 
 # superscript signs bind higher! `x²⁺³ == x⁵`
 
