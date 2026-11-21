@@ -1727,5 +1727,713 @@
    "type": "Issue"
   },
   "left_board": "2026-11-20"
+ },
+ "reflection-words": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI6y0",
+  "title": "Reflection words (roadmap)",
+  "updated": "2026-11-14T08:39:54Z",
+  "key": "reflection-words",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-09T12:29:24Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-13T12:01:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWltQrg",
+   "title": "Reflection words (roadmap)",
+   "body": "Plan note: notes/reflection.md (steps 1-5). Sub-cards are its steps and leftovers (notes/roadmaps.md).\n\ntests (rerun 2026-11-09, 15 cases; see notes/tests_triage.md): control/test_reflection_words.pairs.warp:13,35,38,39,40 control/test_reflection_words.warp:65,67,69,73 modules/test_std_collections.pairs.warp:24 types/test_code_type.pairs.warp:23 types/test_dispatch.pairs.warp:4 types/test_operation_type.pairs.warp:6,9,10\n\nOK 2026-11-13 decided by warp-parsing-finish under the user's 11-12 15:05 rule (own decisions, small core included, reviewed later): branch reflection-push, 18 cluster lines recovered; checks green (smoke, self-check, gate tier 1), no new reds\n\nland: reflection-push e1e523ad78\n\nReleased 2026-11-13 by warp-parsing-finish: done: reflection-push e1e523ad78 handed off (18 lines); left: runtime function-value words, bool result kinds (cards added), test conflicts twice.description (expects error vs alias), dir(m) keys-only vs decision dir-map-keys-first; branch: reflection-push\n\nFixed in [2112f054e4](https://github.com/pannous/warp/commit/2112f054e4539f0b52b55265d975770cb057aecf): Merge branch 'land/reflection-words' (card reflection-words): Merge origin/main into reflection-push: dir(time) of an overloaded name, type(area) as its signature, fields(x) of a map or instance only the run knows, inherited instance fields, p.class, dir(P), alarm.listeners\n\nworker-5 11-14 rerun on main: 72 of 245 lines red in the cluster's 27 files. Roots: (1) a function value only the run knows (fs#1.signature/.doc/.returns/.full, f.signature of a parameter): rules in extensions/sugar/reflection.warp fire only on a static symbol; generalize to looked_up_word over a per-word table, as help(x) does (value_helps); prelude looked_up_word must name a function by x.name. (2) inferred result types: analyzer.warp:211 gives a comparison ValueKind.Int, so f(b) := b == 0 shows -> int; kinds(definition) analyzes one definition alone, so h(x) := g(x) shows -> empty (use the program). (3) .methods of values (list, text, instance through a parameter). (4) EDGE for the interviewer: representation/dump (rule refuses them, the wiki shows area.dump), list display with spaces, use reflection .line/.column/.origin/.wasm_name, compiled fixtures. Not started: no branch",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 24,
+    "completed": 23
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "function-whose": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKA2rE",
+  "title": "function whose result type is an optional generic…",
+  "updated": "2026-11-20T03:17:45Z",
+  "key": "function-whose",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T01:41:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T03:33:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgkPjSw",
+   "title": "function whose result type is an optional generic…",
+   "body": "Original title: A function whose result type is an optional generic like list<int>? fails to compile\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310434481\n\nbranch: function-whose (2026-11-19)\n\nOK 2026-11-19 via warp-host-fixer (small core fix): parser reads an optional mark after type arguments (list<int>? → list of int?), the emitter's optional declaration takes a list type's kind as the plain one does (declared_kind_word); +1 line test/types/test_generic_types.pairs.warp; careful path green on 72a6d24153: smoke, self-check, gate, test/types no regressions\n\nland: function-whose 72a6d24153\n\nFixed in [68fcf65acb](https://github.com/pannous/warp/commit/68fcf65acb82634b989b8e1875385343c418678f): Merge branch 'land/function-whose' (card function-whose): fix: a variable or result declared an optional of a list type, list<int>?, holds that list or ø\n\ndup?: generic-function (same, 2026-11-20)\n\ndup?: optional-type (same, 2026-11-20)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd041RQ",
+    "title": "type system and classes (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "type-names-by-module": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKBxU8",
+  "title": "A used module's class replaces the preload's…",
+  "updated": "2026-11-19T04:20:10Z",
+  "key": "type-names-by-module",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-19T04:20:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABglGevw",
+   "title": "A used module's class replaces the preload's…",
+   "body": "Original title: A used module's class of the same name as the preload's replaces it everywhere: typing finds records by name only, so a module's record should shadow the preload's only inside that module\n\nAdded by warp-wap-binding with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310494543\n\nFixed in [08addd1442](https://github.com/pannous/warp/commit/08addd1442657b2acd78cb1345d207f333149cd0): Merge branch 'land/type-names-by-module' (card type-names-by-module): Merge remote-tracking branch 'origin/main' into type-names-by-module",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd041RQ",
+    "title": "type system and classes (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "endless-build-main": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKDSoU",
+  "title": "endless build: main: a compile ran past 900 s of…",
+  "updated": "2026-11-19T05:16:56Z",
+  "key": "endless-build-main",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T05:14:34Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T05:16:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgmlNew",
+   "title": "endless build: main: a compile ran past 900 s of…",
+   "body": "Original title: endless build: main: a compile ran past 900 s of CPU and was stopped (log /tmp/refresh-seed.rUtYqA/rebuild.log)\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310594181\n\nbranch: endless-build-main (2026-11-19)\n\ncause: no endless loop. A seed rebuild takes ~1200 s CPU in one process; build-slot.sh limits a compile to max(4 × main's last build CPU, 900 s), and main then pointed to 7ac1a08bf0649329 (the match-list revert's compiler, taken from the store unbuilt), which has no warp.record/time, so the limit fell to the 900 s floor. Fix: main_build_cpu falls back to the newest measured record in the store; floor 2400 s (above a slow seed's whole rebuild); refresh-seed keeps a failed stage's rebuild.log in ~/Library/Logs/warp/refresh-seed/. Express, smoke green; fallback tested on a copy store (main → unmeasured: 640 from the other record). The next nightly refresh is the real check.\n\nland: endless-build-main 90a583e0b1\n\nFixed in [02eb737eda](https://github.com/pannous/warp/commit/02eb737edab629707caeb380d839f57b6282e803): Merge branch 'land/endless-build-main' (card endless-build-main): fix: the CPU limit of a build reads the newest measured build when main's compiler came unmeasured from the store, and a failed seed stage keeps its log\n\nfix landed: main 02eb737eda. The seed refresh cron runs 05:47 on days 1, 4, 7 … of the month (*/3), next 2026-11-22 05:47; close with 90a583e0b1 once it is green (~/Library/Logs/warp/cron/refresh-seed.log)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABbYUcQg",
+    "title": "none"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "boxed-value": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKEIoQ",
+  "title": "Every == on a boxed value rebuilds the class list",
+  "updated": "2026-11-19T07:17:33Z",
+  "key": "boxed-value",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T06:27:02Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T07:17:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgnb5jQ",
+   "title": "Every == on a boxed value rebuilds the class list",
+   "body": "Original title: Every == on a boxed value in a program whose classes define == rebuilds the class list and reads every class name, which makes old warp slow\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310649476\n\nbranch: boxed-value (2026-11-19)\n\nOK 2026-11-19 warp-host-fixer (small core fix, decided myself): smoke, self-check, gate tier 1 green on the merge; wap suite 520 ✓ 0 ✗; test/types no regressions; 5 M boxed == of enum cases with two classes defining == went from 0.76 s to 0.44 s\n\nland: boxed-value 5964f1a33d\n\nFixed in [f4b8a1f31a](https://github.com/pannous/warp/commit/f4b8a1f31addafdf245cc6d688d459964e4d41b2): Merge branch 'land/boxed-value' (card boxed-value): Merge origin/main into boxed-value: an instance test keeps its class list in a global and passes non-instances at once",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABfFH0iA",
+    "title": "Whole runtime slow, add bulk memory fast paths (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "rule-matcher": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKEgbk",
+  "title": "rule matcher looks up a literal word's canonical…",
+  "updated": "2026-11-19T08:44:17Z",
+  "key": "rule-matcher",
+  "agent": "warp-wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T08:25:32Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T08:44:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgnz-7A",
+   "title": "rule matcher looks up a literal word's canonical…",
+   "body": "Original title: The rule matcher looks up a literal word's canonical spelling on every match instead of once when the rule is compiled\n\nAdded by warp-wap-reader with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310673849\n\nbranch: rule-matcher (2026-11-19)\n\nOK 2026-11-19 via warp-lead: literal matcher spells once at compile; census 119 → 106 s\n\nland: rule-matcher 70df39c79d\n\nFixed in [a400845141](https://github.com/pannous/warp/commit/a400845141299be6d1708a98d2ce9e8cd51c7312): Merge branch 'land/rule-matcher' (card rule-matcher): Merge remote-tracking branch 'origin/main' into rule-matcher",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd69pMA",
+    "title": "major code cleanup and simplification. (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "shared-module-loading": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKFno0",
+  "title": "module used by two files of one program is loaded…",
+  "updated": "2026-11-19T08:35:09Z",
+  "key": "shared-module-loading",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-19T08:35:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgo7uqA",
+   "title": "module used by two files of one program is loaded…",
+   "body": "Original title: In wap, a module used by two files of one program is loaded twice and its names collide\n\nAdded by warp-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310746765\n\nFixed in [0ead717083](https://github.com/pannous/warp/commit/0ead717083d1510614a8800eb0374c9fb72c8c55): Merge branch 'land/shared-module-loading' (card shared-module-loading): fix: a module is one module however often a program names it, so preload files may each use one module",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABeP_Iew",
+    "title": "module linking for built programs"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "wap-function-compile": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKFon0",
+  "title": "wap should compile a function whose body is a…",
+  "updated": "2026-11-19T12:03:40Z",
+  "key": "wap-function-compile",
+  "agent": "warp-simplifier",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T10:34:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T12:03:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgo8rCA",
+   "title": "wap should compile a function whose body is a…",
+   "body": "Original title: wap should compile a function whose body is a single prim at its call, so programs stop carrying one-line wrappers\n\nAdded by warp-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310747773\n\nbranch: wap-function-compile (2026-11-19)\n\nOK 2026-11-19 via warp-wap-emitter (emit), warp-supervisor accepted +266 nodes; preload write_text order: warp-wap-reader reviews after (~10-line rule)\n\nland: wap-function-compile 9b78486eb5\n\nFixed in [eb5380343e](https://github.com/pannous/warp/commit/eb5380343e84f37436dc8803286c6abbadb07d07): Merge branch 'land/wap-function-compile' (card wap-function-compile): Merge origin/main into wap-function-compile: prim-only functions compile at their call",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "compiler quality: core/*.warp gets types and enums"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "enum-case-shadowing": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKH4pY",
+  "title": "An enum case named like a type or a shape hides…",
+  "updated": "2026-11-19T11:21:32Z",
+  "key": "enum-case-shadowing",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-19T11:21:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgrIAbQ",
+   "title": "An enum case named like a type or a shape hides…",
+   "body": "Original title: An enum case named like a type or a shape hides that type everywhere, so an enum cannot have a case called Record, Case or Module\n\nAdded by warp-wap-binding with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310895254\n\ndup?: shape-rect (same, 2026-11-19)\n\nFound by definition-kind (warp-wap-binding, 2026-11-19): enum DefinitionKind { …, Case, Record, Module } in wap/core/stage.wap made Record(name, fields, variants) patterns, Case(…) and class Module resolve to the bare cases: test_self 3/6, census 251 untyped. Stopgap: cases renamed EnumCase, TypeRecord, UsedModule, ProgramFunction, LibraryFunction. Likely rule (warp-lead): a bare case name is found only where nothing else of that name is in scope, or through the expected type. Then the cases get their plain names back. Needs the interviewer (language rule).\n\nFixed in [651c6eea12](https://github.com/pannous/warp/commit/651c6eea1255cf2dc1bdad07db053e18dc67f0a6): Merge branch 'land/enum-case-shadowing' (card enum-case-shadowing): fix: only a value of a case's name hides the case, a type's name means none",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd041RQ",
+    "title": "type system and classes (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "break-continue-value": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKH_38",
+  "title": "A value with a break or continue branch is ø…",
+  "updated": "2026-11-19T11:28:20Z",
+  "key": "break-continue-value",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T10:45:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T11:28:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgrO5SA",
+   "title": "A value with a break or continue branch is ø…",
+   "body": "Original title: A value with a break or continue branch, like w = f(x) ?? continue, is ø instead of the other branch's value\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=310902655\n\nbranch: break-continue-value (2026-11-19)\n\nOK 2026-11-19 warp-host-fixer (small core fix, decided myself): smoke, self-check, gate tier 1 green on the merge; wap suite 531 ✓ 0 ✗; test/control no regressions of mine (gcd.signature is red on main too)\n\nland: break-continue-value 9b51076473\n\nFixed in [663bbf4cf7](https://github.com/pannous/warp/commit/663bbf4cf7ab534aa7e8e389847e2c4684417b32): Merge branch 'land/break-continue-value' (card break-continue-value): Merge origin/main into break-continue-value: an if with a break or continue branch gives the other branch's value",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdRWoSQ",
+    "title": "errors and failure effects (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "wap-misreads": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKJiuQ",
+  "title": "wap misreads a result type that is a list of…",
+  "updated": "2026-11-19T12:36:44Z",
+  "key": "wap-misreads",
+  "agent": "warp-wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T12:20:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T12:36:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgsyeWw",
+   "title": "wap misreads a result type that is a list of…",
+   "body": "Original title: wap misreads a result type that is a list of optionals, f(x: int) as list<int?> := [x]\n\nAdded by warp-wap-binding with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=311003876\n\nbranch: wap-misreads (2026-11-19)\n\nOK 2026-11-19 via warp-lead: reader takes list<int?>, format keeps x = ø\n\nland: wap-misreads 549cbb746a\n\nFixed in [8e5e06e226](https://github.com/pannous/warp/commit/8e5e06e226fa12d8aa7a6fa3c973210c11a2eccd): Merge branch 'land/wap-misreads' (card wap-misreads): fix: wap format keeps a written ø beside an operator, x = ø; only an operator read on either side of one operand leaves its open side unwritten",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd041RQ",
+    "title": "type system and classes (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "wap-refuses": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKJqUA",
+  "title": "wap refuses adding an int to a list of optional…",
+  "updated": "2026-11-19T13:02:38Z",
+  "key": "wap-refuses",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-19T13:02:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgs6eJQ",
+   "title": "wap refuses adding an int to a list of optional…",
+   "body": "Original title: wap refuses adding an int to a list of optional ints: T binds to int? and the int item then fits no T\n\nAdded by warp-wap-binding with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=311011648\n\nFixed in [f9c27bdcbc](https://github.com/pannous/warp/commit/f9c27bdcbc02179fe5ce89266141e42053178b89): Merge branch 'land/wap-refuses' (card wap-refuses): docs: the letter rule says why only a wrapping value skips the unification",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd041RQ",
+    "title": "type system and classes (4)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "key-known": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKK5OE",
+  "title": "Every Key(...) with a known operator scans the…",
+  "updated": "2026-11-19T14:15:19Z",
+  "key": "key-known",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T13:45:13Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T14:15:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABguQWuw",
+   "title": "Every Key(...) with a known operator scans the…",
+   "body": "Original title: Every Key(...) with a known operator scans the operator spellings at run time, a sixteenth of the wap census\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=311092449\n\nbranch: key-known (2026-11-19)\n\nOK 2026-11-19 warp-host-fixer (small core fix, decided myself): smoke, self-check, gate tier 1 green on the merge; wap suite 536 ✓ 0 ✗; test/node no regressions; 2 M Key(…) builds 1.23 s → 0.31 s\n\nland: key-known 70396fda4f\n\nFixed in [b077b568ff](https://github.com/pannous/warp/commit/b077b568ffc9ac488ac9dea7723612381b0e7f3a): Merge branch 'land/key-known' (card key-known): Merge origin/main into key-known: a key with an operator written out finds its code once",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABaIyA6Q",
+    "title": "compiler quality: core/*.warp gets types and enums"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "quoted-data-scan": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKLoS0",
+  "title": "Quoted data and declared patterns still scan the…",
+  "updated": "2026-11-19T15:01:40Z",
+  "key": "quoted-data-scan",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T14:23:50Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T15:01:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgu-S-w",
+   "title": "Quoted data and declared patterns still scan the…",
+   "body": "Original title: Quoted data and declared patterns still scan the operator spellings for every key they build\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=311140653\n\nbranch: quoted-data-scan (2026-11-19)\n\nOK 2026-11-19 warp-host-fixer (small core fix, decided myself): smoke, self-check, gate tier 1 green on the merge; wap suite 536 ✓ 0 ✗; test/control no regressions of mine (gcd.signature red on main too); 200 k Call pattern matches 1.31 s → 1.11 s\n\nland: quoted-data-scan fc71ae64c0\n\nFixed in [2da6799ff0](https://github.com/pannous/warp/commit/2da6799ff056739c249c0e2b2e333abede57c5c4): Merge branch 'land/quoted-data-scan' (card quoted-data-scan): Merge origin/main into quoted-data-scan: quoted data and declared patterns build keys by a code found once",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABgu_BLA",
+    "title": "language features self-hosting showed missing (2)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "wap-rules": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKMNfQ",
+  "title": "wap's rules cannot rewrite a word standing alone",
+  "updated": "2026-11-19T17:05:02Z",
+  "key": "wap-rules",
+  "agent": "warp-wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T14:55:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T16:25:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgvkkrw",
+   "title": "wap's rules cannot rewrite a word standing alone",
+   "body": "Original title: wap's rules cannot rewrite a word standing alone, so yes, no, break and the like are keywords in wap's core\n\nAdded by warp-wap-reader with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=311178740\n\nbranch: wap-rules (2026-11-19)\n\nOK 2026-11-19 via warp-lead: glued-operator test (wap-glued-operator-call)\n\ncorrection: the note above belongs to the glued-operator test, not this card. OK 2026-11-19 via warp-lead: S1, a rule may be one word; template literals by case\n\nland: wap-rules 0e65978fb0\n\nland: wap-rules e7cab15c2b\n\nFixed in [20dc74c6c4](https://github.com/pannous/warp/commit/20dc74c6c41801777bbd2b44b0361968ad1e09a1): Merge branch 'land/wap-rules' (card wap-rules): Merge origin/main into wap-rules: the census at 144\n\nOK 2026-11-19 via warp-lead: S2 literals (blockers: cap 144, preload/rules.wap, Debts line, all met)\n\nland: wap-rules-literals 2c3a8bfe2a\n\nland: wap-rules-statements d313356f76\n\nland: wap-rules-prim 6d8d482c74\n\nland: wap-rules-variables fb529fd2a8\n\nland: wap-rules-kernel 7b39aff64a",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABfma86A",
+    "title": "data tags and prelude words in data"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "generic-function": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKNeV0",
+  "title": "generic function whose result is T? is refused by…",
+  "updated": "2026-11-20T03:16:25Z",
+  "key": "generic-function",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T16:01:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T16:55:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgw0NUQ",
+   "title": "generic function whose result is T? is refused by…",
+   "body": "Original title: A generic function whose result is T? is refused by the old compiler, though T alone works\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=311261533\n\ndup?: optional-unwrap-refused (same, 2026-11-19)\n\nbranch: generic-function (2026-11-19)\n\nOK 2026-11-19 warp-host-fixer (small core fix, decided myself): smoke, self-check, gate tier 1 green on the merge; wap suite 537 ✓ 0 ✗; test/types no regressions\n\nland: generic-function 595d3f137c\n\nFixed in [cf04bf4f46](https://github.com/pannous/warp/commit/cf04bf4f4605701485afc5f6a235e07bd879fc71): Merge branch 'land/generic-function' (card generic-function): Merge origin/main into generic-function: a type variable marked optional holds any value\n\ndup?: function-whose (same, 2026-11-20)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABgw1onw",
+    "title": "type system and classes (5)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "two-definitions": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKP-t4",
+  "title": "Two definitions of one function are refused as…",
+  "updated": "2026-11-20T03:18:07Z",
+  "key": "two-definitions",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T18:27:22Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T19:18:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABgzYAeA",
+   "title": "Two definitions of one function are refused as…",
+   "body": "Original title: Two definitions of one function, one taking a Node and one taking a function, are refused as indistinguishable.\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=311425758\n\nbranch: two-definitions (2026-11-19)\n\nOK 2026-11-19 via warp-host-fixer (small core fix, decided myself): a Node parameter dispatches as any, so f(n: Node, b: Node) beside f(n: Node, r: (Node) -> Node) is told apart by the function; beside a builtin line Node stays a type (the runtime defines its own words). smoke, self-check, gate 1, wap 549/0 green; test/functions no regressions; line 7 of test_function_typed_overloads (use sound C4) red before too\n\nland: two-definitions f2b75832b2\n\nFixed in [5f66809a05](https://github.com/pannous/warp/commit/5f66809a050886fd761d755aca4725afdb314964): Merge branch 'land/two-definitions' (card two-definitions): Merge origin/main into two-definitions: a Node parameter dispatches as any, so a function-typed one tells two definitions apart\n\ndup?: tuple-unpacking-refused (same, 2026-11-20)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABd-LtmA",
+    "title": "cross-module overload resolution"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "old-breaks": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKRc_0",
+  "title": "Old warp breaks wap's list_missing when its…",
+  "updated": "2026-11-19T20:45:30Z",
+  "key": "old-breaks",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T20:13:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T20:45:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABg01VqQ",
+   "title": "Old warp breaks wap's list_missing when its…",
+   "body": "Original title: Old warp breaks wap's list_missing when its result is written list<Node>?: a list pattern match then fails with index out of range\n\nAdded by warp-wap-binding with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=311522301\n\nroot, small: a function written as list<int>? that gives ø gives [] instead, so == ø is no (int? is right). Repro ~/Library/Logs/warp/wap-binding/list-optional-none.warp prints 'no no yes []', want 'yes yes yes ø'. Blocks wap's 78-function chain: matching.wap missing needs list<Node>? results.\n\nbranch: old-breaks (2026-11-19)\n\nwaiting branch: census-missing-typed da3b3b5da4 (warp-wap-binding) types matching.wap missing as list<Node>?; lands once this is on main. Lead's deadline 23:15, then a recorded-debt workaround.\n\nno workaround (supervisor): census-missing-typed waits for the host fix; the 23:15 deadline is withdrawn\n\nOK 2026-11-19 via warp-host-fixer (small core fix, super express per warp-supervisor): list<T>? is spelled 'list of T?', and result_held added the list fallback ?? [] after the optional one; an optional result now skips it. smoke, self-check, gate 1 green; wap 573/0; census identical to main (25 of 73 whole, 1154 of 1210); test/types no regressions\n\nland: old-breaks 320e0f4399\n\nFixed in [16d354ac2f](https://github.com/pannous/warp/commit/16d354ac2f5d2e2ff644007ac098a6a2e772fa73): Merge branch 'land/old-breaks' (card old-breaks): Merge origin/main into old-breaks: a list<T>? result keeps its ø",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABcqnEvA",
+    "title": "typed Node wasm representation for compiler speed"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
+ },
+ "wap-census-ratchet": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhKSMr8",
+  "title": "wap census ratchet script finds no total line…",
+  "updated": "2026-11-19T21:02:20Z",
+  "key": "wap-census-ratchet",
+  "agent": "warp-lead",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-19T20:52:09Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-19T21:02:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABg1oW3g",
+   "title": "wap census ratchet script finds no total line…",
+   "body": "Original title: The wap census ratchet script finds no total line when WARP carries --lib, so it cannot check a branch's compiler.\n\nAdded by warp-host-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=311571135\n\nRoot cause: test/wap/ratchet_census.sh:20 runs scripts/job-slot.sh \"$warp\" quoted, so WARP=\"warp --lib <tree>/lib\" is one command name; compile.sh uses $warp unquoted. Fix: split it the same way. Found by warp-host-fixer on old-breaks; the census itself ran fine directly.\n\nbranch: wap-census-ratchet (2026-11-19)\n\nland: wap-census-ratchet 2b8533b0339dd8055b571eaf9211a84d623071ad\n\nFixed in [940f99c908](https://github.com/pannous/warp/commit/940f99c90843a1401228814003b65acd8059a813): Merge branch 'land/wap-census-ratchet' (card wap-census-ratchet): fix: the census ratchet runs WARP as a command with its options, so a branch's compiler (--lib <tree>/lib) can be checked",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABdWpA_g",
+    "title": "agent tooling, gate and CLI (3)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-21"
  }
 }
