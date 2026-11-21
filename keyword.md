@@ -224,6 +224,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | each | for each | loop over items, `each` is the item | `s = 0; for each in [1, 2] { s = s + each }; s` → `3` |
 | even, odd | | loop filter of a type word, when no function of that name is defined | `s=0; for (even number) in [1,2,3,4] { s += it }; s` → `6` |
 | for … if | | comprehension | `[x * 2 for x in 1..4 if x > 1]` → `[4 6]` |
+| for … for | | comprehension over two lists, the last one varying fastest | `[x * y for x in [1, 2] for y in [10, 20]]` → `[10 20 20 40]` |
 
 ### Events and signals
 
