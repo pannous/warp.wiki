@@ -6,7 +6,6 @@ Warp is build on core principles: The wasp [[data]] format has multible layers o
 * space ' '
 * comma ','
 * semicolon ';'
-* pipe '|',
 * tab '\t'
 * newline '\n'
 
@@ -30,7 +29,7 @@ The [[pipe]] operator has special semantics
 This universal grouping principle might seem like superfluous [[ambivalence]] at first, but becomes very handy to form nested higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
 `m=(1 2; 3 4)`
 
-Since all 6 grouping separators above (" ,;|\t\n") have increasing [[precedence]], in theory one could easily write six dimensional data in wasp. Practically this hierarchy leaves room to include list into other lists.
+Since all 5 grouping separators above (" ,;\t\n") have increasing [[precedence]], in theory one could easily write six dimensional data in wasp. Practically this hierarchy leaves room to include list into other lists.
 
 Say you have a heterogenous list of objects 
 `items={1;'a';bob}` you can just add a list with minimal syntax `items={1;'a';bob; 1,2,3}`.

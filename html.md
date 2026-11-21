@@ -94,7 +94,7 @@ html{
 ```
 
 `$who` is the text typed into an input, textarea or select, the number of a number input, yes/no of a checkbox and
-the text of any other element; `$who = "Ann"` writes it. A kebab id is a name too: `user-name.focus()`, `$user-name`.
+the text of any other element; `$who = "Ann"` writes it. A kebab id is a name too, only inside html: `user-name.focus()`, `$user-name`; elsewhere `a-b` is a subtraction.
 `document` and `window` are the page's own. `element("user-name")` finds an element by a computed id or one the
 program doesn't create. An id that is also a variable, function or word the program uses is a compile-time error
 naming both; for a variable that follows a field, write `input{ bind: name }` instead. `$` means this only in warp

@@ -12,6 +12,13 @@ warp and read like any code, so a pattern is written in exactly the language it 
 - `$xs...` takes as few items as let the rest match (all that remain when it is last): `if $c... then $a...` stops
   the condition at the first `then`. In the output `$xs...` splices the items, `$xs` writes them as one node.
 - `($p => $r)...` takes items that each fit `$p => $r`; in the output `Arm($p, $r)...` writes one Arm per match.
+- `$f: function` takes a name the declarations in force declare as a function; `$p: predicate` one declared as a test of
+  one value with a bool result: `rule $x is $p: predicate => $p($x)` turns `xs is empty` into `empty(xs)`, while
+  `4 is double` does not fit when `double` gives a number.
+- `$x: value` takes code that typing gave a value of any type: `x + 1` fits, a call of no result or a `return` does not.
+- `rule … where script => …` fires only where the code carries that fact, `script` being the block of a program run as
+  a script, and only once: what it writes carries no fact of it. `rule (Block $statements... $last: value) where script
+  => { $statements...; print(show($last)) }` shows a script's last value.
 
 ## Output
 

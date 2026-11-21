@@ -1,5 +1,9 @@
 Warp shamelessly has many situations with significant white-space:
 
+Items written with no blank between them form one glued run, which reads as one item: `f(x)`, `a{x:1}`, `xs[1]`,
+`a.b`, `3ms`, `a-b`, `-x`. A blank makes separate items: `a b c` is a list of three, never a call, and
+`a b(c)` is two items where `a b (c)` is three. Every spacing rule below is this one rule.
+
 * `2x ≠ [2 x]` implicit multiplication vs [[list]]s
 * `1 + 1 ≠ 1 +1 == [1 1]` (addition vs sign)
 * `1 - 1 ≠ 1 -1 == [1 -1]` (addition vs sign)
@@ -8,7 +12,6 @@ Warp shamelessly has many situations with significant white-space:
 * friends=[bob tom]; 1.friends is bob, given the program's one-line overload `infix operator .(i: int, a: any) := a#i`; number+dot+digit is the number 1.0
 * "abc"#3 = 'c' # yet with whitespace, '#' indicates comments
 * `a b c:d` versus `to skin a cat : do something` vs `a :symbol`
-* `a.b ≠ a. b` property versus statement separator
 * `xs./2 == xs ./ 2 ≠ xs ./2 == [xs ./2]` element-wise division (spaced evenly, both sides or neither) versus a
   [[path]] literal: a word starting with `./` after a space is a path, as in `write ./data/a.txt "hi"`.
   Path literals are written without quotes and preferred over path strings (`warp fix` turns `"data/a.txt"` given

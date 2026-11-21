@@ -20,6 +20,20 @@ Internally these slightly different representations may be normed and [[flat]]te
 
 Semantically `person:{name:James, age:45}` is passive [[data]] whereas `person{name:James, age:45}` denotes an active constructor of person if available, otherwise passive data too.
 
+How `:` reads depends on the blanks around it:
+
+- glued on both sides it binds tightly: `a b:c d` is `a (b:c) d`, and in a glued run `:` splits the run, `a-b:2` is
+  `(a-b): 2`;
+- glued left and a blank after it, it takes the rest of the phrase up to the next separator: `a: b c d` is
+  `a: (b c d)`, and in `{a: 1, b: 2}` the comma ends each value;
+- a blank on both sides takes everything before it as the key: `a b : c` is `(a b): c`;
+- a blank before and none after is no key, `a :b` stays a word-and-symbol phrase;
+- at the end of a line, an indented block after it is the value.
+
+`=` and `:=` split a phrase before the `:` of a declaration: `x: int = 3` is `(x: int) = 3`, `f(x): int := x` is
+`(f(x): int) := x`. A head glued to a bracket group is a different key from a colon one: `a{x:1}` is a constructor
+call, `a:{x:1}` is data.
+
 # complex keys
 
 In Wasp, keys need not be primitive values, but can be complex objects:

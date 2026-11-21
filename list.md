@@ -8,7 +8,7 @@ A node can express different forms of [[data]], it contains a list of other node
 -[[value]]-[[pair]]s, naturally forming [[map]]s which can be evaluated as [[block]]s.
 
 lists can have different grouping symbols:  
-separators ',' ';' '\n' '\t' ' ' '|' and  
+separators ',' ';' '\n' '\t' ' ' and  
 enclosures '()' '[]' '{}'.
 
 These different enclosures have slightly different semantics:  
@@ -112,6 +112,11 @@ Unbracketed `v=1,2,3` asks whether it is a list or separate statements; use `v=[
 
 Because space, comma, semicolon and Newline have decreasing [[binding]], they can be used to form arrays, matrices,
 tensors of three, four or higher dimension.
+
+From tightest to loosest the separators are: no blank (a glued run), blank, `,`, `;`, tab, newline. A tab between two
+items of one line separates columns; anywhere else it is a blank. A `;` at the end of a line is a newline. Inside
+brackets the list takes the loosest separator used in them, and a list of one item is the item itself: `(c)` stays one
+group, `(1 2; 3 4)` is a 2×2 matrix.
 
 The fundamental data type of lisp is a list,  
 The fundamental data type of wasp is a [[node]]  

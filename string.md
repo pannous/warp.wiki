@@ -70,6 +70,18 @@ Unicode data is ~1 MB. It's needed to implement all the unicode-aware string fun
 
 We may get away with some smart workarounds that cover 99.99 % of the use cases
 
+## Quotes and escapes
+
+A text is written in `"…"`, `'…'`, `“…”`, `‘…’` or backticks; `«…»` holds its content as written, quotes and escapes
+included. Only `"…"` and backticks have holes, `\(x)` and `${x}`; `\$` is a dollar. A text of one character is a
+character: `'a' == "a"`.
+
+An escape is `\n \t \r \e \0`, a code point `\x41` or `\u{1F600}`, or the character itself: `\\ \" \' \` \/ \$`. Any
+other escape is an error: `"a\qb"` does not read.
+
+A bare URL is a text: a word glued to `://` reads up to the next blank, bracket, separator or quote, whatever its
+scheme: `http://x.com/a?b=1`, `file:///tmp/x`.
+
 ## templates interpolation
 template string are those which contain dynamic content which can be evaluated ad hoc or later.
 Double-quoted text interpolates holes with braces or parentheses :
