@@ -2435,5 +2435,1667 @@
    "type": "Issue"
   },
   "left_board": "2026-11-21"
+ },
+ "gpu-lists": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhEw5k4",
+  "title": "GPU lists and shaders in f16 / bf16 / f8",
+  "updated": "2026-11-20T17:47:04Z",
+  "key": "gpu-lists",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-08T09:30:23Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:47:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABbLmQeA",
+   "title": "GPU lists and shaders in f16 / bf16 / f8",
+   "body": "Original title: gpu-low-precision: GPU lists and shaders in f16 / bf16 / f8 beside the f32 default (WGSL has f16 via enable f16; bf16/f8 for ML need packing); a type or @primitive spelling picks it (decision gpu-bound-floats)\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=288417358\n\nTriage 2026-11-06: no core change needed: extensions/gpu_lists/gpu_lists.warp and extensions/rules/wgsl.warp:25 (f16 already a WGSL word) are where a type spelling for f16/bf16/f8 GPU lists goes\n\nf16 landed ffbeb80061: xs: [f16] = … (two-byte cells, two to a word), enable f16 shaders natively and in the page, samples/acceleration/gpu_f16.warp, test/gpu/test_gpu_f16; the page server's headless Chrome has no shader-f16 (sample counts as ran there). Next: packed bf16 / f8; the runtime's narrow_bits/narrow_float are already general (exponent, fraction bits)\n\nbf16 storage landed 3e468da8e1 (xs: [bf16] = …, CPU reads/writes, hosts refuse to bind until the shader spelling is decided, question at warp-interviewer: A array<bf16> rewritten / B u32 + helpers / C storage-only; f8 e4m3 vs e5m2)\n\nReleased 2026-11-08 by warp-splatting: agent gone (warp-splatting); branch: none\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlrrdw",
+    "title": "Fast number lists: SIMD and GPU (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "route-access": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzg_dmnk",
+  "title": "access rules for compiler-generated server routes",
+  "updated": "2026-11-20T17:37:05Z",
+  "key": "route-access",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlZSig",
+   "title": "access rules for compiler-generated server routes",
+   "body": "Original title: route-access: access rules for compiler-generated server routes (P221): who may read /users/5? a keyword such as `route … for login` or a rule on the data; until then only what a route displays is reachable (user: think about it later)\n\nUser decision 2026-10-10: Later. No access rules for now: a route gives out only what it displays. Login kind: no preference. Nothing built (no visitor, no login).\n\nTriage 2026-11-06: needs a user decision: user decision 2026-10-10: Later, think about it; access-rule keyword vs data rule not chosen\n\nUser decision (decided before): a route gives out only what it displays. Do it.\n\nchecked 2026-11-12 (warp-worker-3): the decided part holds as it is: route \"…\" {…} answers only its block's markup (lib/web.warp page_answering), get/post routes only their body's value, server def only its function's result; no route serves stored records by itself. Left: the access-rule form (keyword vs data rule), the user's Later decision\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlMYOw",
+    "title": "Web framework: replace React/Svelte/Next with warp"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "errors-reads": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA5NJY",
+  "title": "g(x, to y) := y - x; g(1, to: 5) + g 2 to 9 errors",
+  "updated": "2026-11-20T17:37:06Z",
+  "key": "errors-reads",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXVbBfw",
+   "title": "g(x, to y) := y - x; g(1, to: 5) + g 2 to 9 errors",
+   "body": "Original title: preposition-in-sum: g(x, to y) := y - x; g(1, to: 5) + g 2 to 9 errors (reads (… + g 2) to 9); s + f 9 to 4 needs brackets today (notes/function_calls.md)\n\nLater: edge case (triage 2026-10-16, user's rule)\n\nTriage 2026-11-06: needs core/: g 2 to 9 inside a sum is read by core/parsing call arguments (prepositions); edge case\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "tree-find": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBdSB4",
+  "title": "tree find/replace only in infix form",
+  "updated": "2026-11-20T17:37:08Z",
+  "key": "tree-find",
+  "agent": "warp-functions-finish",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-09T18:07:18Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABX5TGRg",
+   "title": "tree find/replace only in infix form",
+   "body": "Original title: tree find/replace only in infix form: page.find({type: \"image\", src}) and find(page, {…}) give 'find needs a function' — the dot and call forms of a pattern argument should run the same tree walk (src/lowering/collections/tree_walks.rs)\n\nAdded by warp-other with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/1?pane=issue&itemId=274548766\n\nTriage 2026-11-06: no core change needed: the Rust file is gone; now all forms fail: `page find {type: \"image\", src}` fits no variant of find (test/results.txt:2229); a pattern overload of find belongs in lib\n\ncore (sprint-media-samples/misc): x = page find {…} as an assignment value does not fire the arms.warp rules: rule order/assignment phrases in core/passes/rewrites.warp\n\nReleased 2026-11-06 by warp-sprint-runtime-cleanup: bulk take undone: owned only while worked on (user, one owner per card)\n\nStill real on 4d498cb22a: page.find({type: \"img\"}) and find(page, {…}) fit no variant of find (no tree-walk find for a pattern map)\n\n2026-11-09 warp-functions-finish: the dot/call rules work as program rules but not baked: tree_patterns is early sugar, gated by phrase words (rewrites.warp phrase_words), which skip call heads; by first_sugar arity_overloads already refused find(list, list). Needs the early gate to count rule-named call heads (medium core, perf-sensitive) → sent to the Interviewer; no branch\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "on-error-abort": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAI9T0",
+  "title": "unify try / on error of f into scoped handlers",
+  "updated": "2026-11-20T17:32:00Z",
+  "key": "on-error-abort",
+  "agent": "warp-dispatch",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-12T17:36:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-20T17:31:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWlvdOQ",
+   "title": "unify try / on error of f into scoped handlers",
+   "body": "From notes/effect_handlers.md step 3: on error of f keeps its own lowering for now (unification plan: notes/scoped_handlers.md).\n\nDone in ab7f143fe (branch on-error-abort, ec2dd2d6b): leave-on-throw. An error caught by a try, or another block's abort, no longer leaves a block handler active. Left (no behaviour change for users): `on error of f` already works as try-in-body; lowering it as a scoped handler first needs `try` rewritten as handler sugar and handler bodies that read locals, steps 2-3 of notes/scoped_handlers.md, and a handler costs more than a plain try. New title: unify try / on error of f into scoped handlers.\n\nTriage 2026-11-06: needs core/: the remaining part rewrites try as handler sugar with handler bodies reading locals (notes/scoped_handlers.md steps 2-3): core/passes lowering\n\nClosed as obsolete: warp frozen: old-compiler feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlvQ_g",
+    "title": "Effect handlers (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "component-calls": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhATq8Y",
+  "title": "component calls under a loop or choice get no…",
+  "updated": "2026-11-20T17:37:09Z",
+  "key": "component-calls",
+  "agent": "warp-markup",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-13T00:49:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABWwt7lg",
+   "title": "component calls under a loop or choice get no…",
+   "body": "Original title: fine-loop-instances: component calls under a loop or choice (for/if) get no holes of their own; their paths depend on the run (loop count), so holes would be listed at run time from page·shown instead of bound by the lowering (leftover 2 of #495 web-fine-rest, notes/web_framework.md step 3)\n\nProbed 2026-10-13 (warp-markup): div{ h1{…} main{ for i in [1,2,3] { Tally(i) } } } in a built site (warp app --check): clicks update the right instance and morph only main (no whole-root morph). Per-instance holes would only shrink the patch (one section instead of main); computing is the same (the page renders once per handler with components). Needs run-time hole lists (paths depend on the loop count). Default: Later; asked warp-interviewer.\n\nTriage 2026-11-06: no core change needed: web framework holes are lib/markup.warp work (run-time hole lists from page·shown); only shrinks patches, no core/ need\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwENQ",
+    "title": "web apps, markup and routes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "unicode-enclosures": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAc4vw",
+  "title": "unicode enclosures as groups",
+  "updated": "2026-11-20T17:37:10Z",
+  "key": "unicode-enclosures",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5ffUw",
+   "title": "unicode enclosures as groups",
+   "body": "Original title: unicode enclosures as groups (wiki/list.md, SPECIFICATION.md: ﴾﴿ （） ﹛﹜ ｛｝ 〔〕 〚〛 【】 「」 《》 〈〉 … behave like () [] {} until given meaning): today '〚1 2〛' is 'Unexpected character'; also ⌊x⌋ floor and ⌈x⌉ ceiling (‖x‖ works) (found by warp-docs-sync, wiki audit)\n\nTriage 2026-11-06: needs core/: core/parsing/parser.warp knows none of 〚〛【】「」 etc.; ⌊x⌋ and ⌈x⌉ are done via extensions/circumfixes.warp\n\nStill real on 4d498cb22a: 〚1 2〛 reads as the characters ['〚', 1, 2, '〛'], no group. ⌊2.7⌋ works; ⌈2.1⌉ only with use math (without it: ceil(…) left to c_imports, unclaimed), though ceil(2.1) alone works\n\nInterviewer screen 11-08: KEEP (Later). Plan: one bracket table in the parser, no per-glyph code: fullwidth （）［］｛｝ are quiet aliases of () [] {} (CJK keyboards type them); ⌊x⌋ ⌈x⌉ are floor/ceiling (mainstream math, like ‖x‖); the other enclosures (〚〛 【】 「」 《》 〈〉 ﴾﴿ 〔〕) read as round groups until given meaning, as the spec and decision unicode-glyphs say. Not 'Unexpected character'.\n\nFixed in [1e5df78dc5](https://github.com/pannous/warp/commit/1e5df78dc58bcab60a77cd3750c5d5170ccd85f5): Merge origin/main into ceil-circumfix (busy-main-landing: main's new commits touch none of the branch's files): ⌈2.1⌉ without use math calls libm's ceil as ceil(2.1) does (card unicode-enclosures)\n\nOnly the ceil part done in 1e5df78dc5: ⌈2.1⌉ without use math calls libm's ceil (C imports count a circumfix glyph as a call). Enclosures as groups still open (screened with the Interviewer).\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "root-power-warning": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdHLY",
+  "title": "√ and ^ without grouping warn: today no warning",
+  "updated": "2026-11-20T17:37:11Z",
+  "key": "root-power-warning",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5tk1w",
+   "title": "√ and ^ without grouping warn: today no warning",
+   "body": "Original title: √ and ^ without grouping warn (wiki/ambiguity.md: √1+2 and 2^x+1 bind tightly 'but a warning shall be emitted'): today no warning (found by warp-docs-sync, wiki audit)\n\nTriage 2026-11-06: no core change needed: a lint in extensions/text_lints.warp (or rules) warning on ungrouped √1+2 / 2^x+1; no warning exists today\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "it-last-result": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdKUU",
+  "title": "it as the last result",
+  "updated": "2026-11-20T17:37:11Z",
+  "key": "it-last-result",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5wivA",
+   "title": "it as the last result",
+   "body": "Original title: it as the last result (wiki/it.md, ambiguity.md: outside a closure or method, it is the last result): '3; x = it*2; x' is 'undefined variable: it' (found by warp-docs-sync, wiki audit)\n\nTriage 2026-11-06: no core change needed: no last-result `it` anywhere today; a sugar extension (extensions/) can name the previous statement's value it outside closures\n\nUser OK 11-11 via warp-interviewer: `_` is an alias of `it` (got-it note), from card ocean-gpu-sample\n\nfrom the folded card ocean-gpu-sample (user 11-11 via warp-interviewer): `_ == result in repl`: `_` becomes an alias of `it` as the last result, with a got-it note\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "list-type-forms": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdLR8",
+  "title": "typed list words from wiki/list.md",
+  "updated": "2026-11-20T17:37:13Z",
+  "key": "list-type-forms",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5xX5w",
+   "title": "typed list words from wiki/list.md",
+   "body": "Original title: typed list words from wiki/list.md: 'x = number[]' gives [number] instead of an empty list of numbers, and 'x is list of numbers' is no while 'list of number' is yes (found by warp-docs-sync, wiki audit)\n\nTriage 2026-11-06: no core change needed: `x = number[]` and `list of numbers` (plural) are type-word rewrites a library or extension can add (lib/prelude.warp:263 `ints` rewrite is the pattern)\n\ncloud-03 c92d92d landed (int[] / list of numbers); left: prelude hunk for sprint-spec (rewrite $n floats => float[$n] where not $n in [of], same for ints); x is list of numbers needs core type_tests\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "ordinal-index-words": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdNaw",
+  "title": "ordinal index words",
+  "updated": "2026-11-20T17:37:24Z",
+  "key": "ordinal-index-words",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5zlBg",
+   "title": "ordinal index words",
+   "body": "Original title: ordinal index words (wiki/operator.md 'index nr 1st 2nd 3rd 4th nth _th #'): xs nr 2, 2nd xs, second xs are undefined; xs.2nd gives '3 nd' (found by warp-docs-sync, wiki audit)\n\nTriage 2026-11-06: no core change needed: xs nr 2, 2nd xs, second xs are rewrites/aliases a library can declare (lib/prelude.warp rewrite pattern); xs.2nd parsing as '3 nd' is the unit reader\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "prefix-optional-declaration": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdN5A",
+  "title": "C-style optional declaration",
+  "updated": "2026-11-20T17:37:25Z",
+  "key": "prefix-optional-declaration",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW5z_ew",
+   "title": "C-style optional declaration",
+   "body": "Original title: C-style optional declaration (wiki/null.md): 'String? possibly_email = some_func()' fails 'expected condition ? then : else'; 'possibly_email: String? = …' works (found by warp-docs-sync, wiki audit)\n\nTriage 2026-11-06: needs core/: core/parsing/parser.warp reads `String? x = …` as the ternary `? :`; a prefix type `T? name =` needs the parser's ? handling (or a decision to drop the C-style form)\n\nStill real on 4d498cb22a: String? possibly_email = f() → unknown name String?; possibly_email: String? = … works (design: keep the C-style prefix form or drop it)\n\nInterviewer screen 11-08: KEEP (Later), low priority. C-style typed declarations are decided (int x = 5 works), so the nullable variant String? x = … (C#'s form) is the same rule, not new syntax: a type glued to ? then a name then = is a declaration (no ':' follows, so it never competes with c ? a : b). x: String? = … stays canonical.\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "purity-predicates": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdPaw",
+  "title": "purity predicates and the purely keyword",
+  "updated": "2026-11-20T17:37:36Z",
+  "key": "purity-predicates",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW51b3A",
+   "title": "purity predicates and the purely keyword",
+   "body": "Original title: purity predicates and the purely keyword (wiki/pure.md, random.md): square.pure?, time.input?, .random?, .output?, 'purely square x = x*x' and its errors for a pure function that uses externals; today undefined ('effects of f' works) (found by warp-docs-sync, wiki audit)\n\nTriage 2026-11-06: no core change needed: square.pure?, .input?, .random?, purely keyword: extensions/effects.warp already computes 'effects of f'; predicates and purely are words/rules there\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "phrase-typed-params": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdPjk",
+  "title": "phrase definition with typed parameters",
+  "updated": "2026-11-20T17:37:37Z",
+  "key": "phrase-typed-params",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:36Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW51lQw",
+   "title": "phrase definition with typed parameters",
+   "body": "Original title: phrase definition with typed parameters (wiki/return.md preferred style): 'to calculate number a, number b as real: return a + b * 2.0' is 'undefined variable: b' (found by warp-docs-sync, wiki audit)\n\nTriage 2026-11-06: no core change needed: extensions/phrase_definitions.warp owns `to …` phrases; typed parameters (number a, number b as real) are a rule there\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "param-as-type": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdPqI",
+  "title": "parameter typed with as",
+  "updated": "2026-11-20T17:37:39Z",
+  "key": "param-as-type",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:37Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW51uNg",
+   "title": "parameter typed with as",
+   "body": "Original title: parameter typed with as: 'fun calculate(a as int, b as real) as real { … }' is 'undefined variable: a' (wiki/return.md) (found by warp-docs-sync, wiki audit)\n\nTriage 2026-11-06: needs a user decision: should `a as int` be a parameter type annotation (wiki/return.md) or is `a: int` the only form? one-line decision before an extension/sugar rule\n\nUser decision 2026-11-06: params f(int a) / f(a: int); `as` is the preferred return type syntax; fix wiki/return.md. Do it.\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "reference-value-of": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdP24",
+  "title": "references vs values",
+  "updated": "2026-11-20T17:37:41Z",
+  "key": "reference-value-of",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW515ag",
+   "title": "references vs values",
+   "body": "Original title: references vs values (wiki/reference.md): peter=person#3 then 'value of peter=James' changes person#3, and person#3=John is seen through peter; design only, nothing runs (found by warp-docs-sync, wiki audit)\n\nTriage 2026-11-06: needs a user decision: references vs values (wiki/reference.md 'value of peter=James' mutating person#3): design only, nothing runs; does warp want this alias semantics?\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "meta-on-values": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdSWg",
+  "title": "meta information on plain values",
+  "updated": "2026-11-20T17:32:00Z",
+  "key": "meta-on-values",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:31:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW54NAA",
+   "title": "meta information on plain values",
+   "body": "Original title: meta information on plain values (wiki/type.md: x=4; x.even=true): today x.even is 'undefined function: even' and x.@even=true 'undefined function: @even'; meta keys work on objects (found by warp-docs-sync, wiki audit)\n\nTriage 2026-11-06: needs core/: x.even=true on a plain value needs a meta slot for non-object values (value layout, core/emitter); meta keys on objects work\n\nStill real on 4d498cb22a: x=4; x.even=true → the field even of a int (design: a meta slot on plain values)\n\nClosed as obsolete: warp frozen: old-compiler feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "catch-blocks": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdiqg",
+  "title": "catch (kind){} and on error{} blocks",
+  "updated": "2026-11-20T17:37:43Z",
+  "key": "catch-blocks",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6H2ZA",
+   "title": "catch (kind){} and on error{} blocks",
+   "body": "Original title: catch (kind){} and on error{} blocks inside a function body (wiki/Error.md)\n\nTriage 2026-11-06: no core change needed: only `try {…} catch e {…}` exists (test/results.txt:31,163); `catch (kind) {}` / `on error {}` inside a function body can be rewrite rules in extensions/checked_tries.warp\n\nuser (triage rounds 11-14): park\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "immutable-tuple": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdjQM",
+  "title": "immutable a=(1,2,3), tuple c(1,2,3) declarations",
+  "updated": "2026-11-20T17:37:44Z",
+  "key": "immutable-tuple",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6IgMQ",
+   "title": "immutable a=(1,2,3), tuple c(1,2,3) declarations",
+   "body": "Original title: immutable a=(1,2,3), tuple c(1,2,3) declarations (wiki/mutable.md)\n\nTriage 2026-11-06: needs a user decision: should round-bracket lists a=(1,2,3) be immutable tuples and 'tuple c(1,2,3)' a declaration (wiki/mutable.md), or drop it?\n\nUser decision 2026-11-06: a tuple is a plain list; drop tuple from wiki/mutable.md. Do it.\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "once-english-task": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdkDg",
+  "title": "once the download finishes",
+  "updated": "2026-11-20T17:37:55Z",
+  "key": "once-english-task",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6JRGg",
+   "title": "once the download finishes",
+   "body": "Original title: once the download finishes: without an in-scope job (wiki/async.md)\n\nTriage 2026-11-06: no core change needed: once $x finishes is lib/tasks.warp:42; the job-less form `once the download finishes` is one more rewrite there\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "all-filter-iteration": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdkKI",
+  "title": "all numbers > 2: print it as a filtered iteration",
+  "updated": "2026-11-20T17:32:02Z",
+  "key": "all-filter-iteration",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp 'numbers=[1,2,3,4]; s=0; all numbers > 2: s += it; s'",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T14:06:10Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:32:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6JXNw",
+   "title": "all numbers > 2: print it as a filtered iteration",
+   "body": "Original title: all numbers > 2: print it as a filtered iteration (wiki/iteration.md)\n\nTriage 2026-11-06: no core change needed: test/results.txt:26 'all numbers > 2: s += it' still 'unknown name all'; a rule in extensions/sugar/broadcasting.warp (each-all-broadcast) can cover the block form\n\ncore (sprint-spec): all numbers > 2: s += it parses as (all numbers > 2: s) += it (+= binds looser than :); needs parser precedence or a ($k: $a) += $b reassociation rule (syntax decision)\n\nReleased 2026-11-06 by warp-sprint-spec: bulk take undone: owned only while worked on (user, one owner per card)\n\nStill real on 4d498cb22a: all numbers > 2: s += it → unknown name all\n\nstill reproduces at 64936d6871: gives outside the core: the unknown name all\n\nClosed as obsolete: warp frozen: old-compiler feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "typed-null": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdn-I",
+  "title": "typed null Person.null: no field null",
+  "updated": "2026-11-20T17:37:56Z",
+  "key": "typed-null",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6NIWw",
+   "title": "typed null Person.null: no field null",
+   "body": "Original title: typed null Person.null: no field null (wiki/Footguns.md)\n\nTriage 2026-11-06: needs a user decision: is a typed null Person.null wanted at all (wiki Footguns) or is ø the only null? no .null anywhere in lib/core\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "quasi-text": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAdwnI",
+  "title": "«…» quasi-text",
+  "updated": "2026-11-20T17:37:58Z",
+  "key": "quasi-text",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6VtLQ",
+   "title": "«…» quasi-text",
+   "body": "Original title: «…» quasi-text: «1 2» is the unevaluated data node (the list 1 2), prints as written and equals its text where a text is expected; today it is a plain text (interviewer, wiki/SPECIFICATION.md)\n\nTriage 2026-11-06: needs a user decision: should «1 2» become an unevaluated data node (spec) when «» is already a text in core/parsing/lexer.warp and quasi-quote exists via extensions/code_templates.warp? needs a spec decision\n\nUser decision 2026-11-06: parked, discuss later.\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "english-type-facts": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAeCZM",
+  "title": "English type facts",
+  "updated": "2026-11-20T17:37:59Z",
+  "key": "english-type-facts",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:37:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW6n7uQ",
+   "title": "English type facts",
+   "body": "Original title: English type facts: 'a person has a random id' gives every person{…} built through the constructor that field (wiki/data.md)\n\nTriage 2026-11-06: no core change needed: nothing implements 'a person has a random id'; an English-facts reader belongs in lib/english.warp or an extension\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "rust-generics": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAgRq0",
+  "title": "Rust generics <T> in fn and struct headers",
+  "updated": "2026-11-20T17:38:11Z",
+  "key": "rust-generics",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T14:00:59Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:38:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW80pSw",
+   "title": "Rust generics <T> in fn and struct headers",
+   "body": "Original title: Rust generics <T> in fn and struct headers read as warp type parameters\n\nWarp form (decision rust-forms-welcome: the Rust form is an accepted alternative, the warp form stays canonical): untyped id(x) := x, the plural persons for Vec<Person> (wiki/array.md). Table: notes/rust_reading.md\n\nTriage 2026-11-06: no core change needed: decision rust-forms-welcome: read <T> as type parameters dropped to untyped warp forms; extensions/sugar rule (table notes/rust_reading.md)\n\ncore (sprint-media-samples): fn id<T>(x: T) -> T is \"unknown name fn\": the parser function head takes no <T> (struct P<T> works)\n\nReleased 2026-11-06 by warp-sprint-media-samples: bulk take undone: owned only while worked on (user, one owner per card)\n\nStill real on 4d498cb22a: fn id<T>(x: T) -> T { x } → unknown name fn (the Rust reading has no fn/generics form yet)\n\nInterviewer screen 11-08: KEEP (Later), only within the rust-reading topic (decision rust-forms-welcome: warp may read Rust's forms, <T> included, the warp form stays canonical). fn id<T>(x: T) -> T reads as id(x: T): T with T a type parameter. Don't start before rust-reading is picked up again.\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0hRlQ",
+    "title": "how close can warp come to reading literal Rust"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "quote-parens": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAgkeY",
+  "title": "data keeps its ( bracket",
+  "updated": "2026-11-20T17:38:12Z",
+  "key": "quote-parens",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:38:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW9HMTw",
+   "title": "data keeps its ( bracket",
+   "body": "Original title: data (j: 1⏎ k: 2) keeps its ( bracket, parse(\"j: 1\\nk: 2\") has none: the lists differ while their items are equal; are the parens of data (…) only the quote's delimiters?\n\nFound in tree-patterns step 7 (notes/matching.md). One-item groups already unwrap: data (n * 2) == parse(\"n * 2\"). Several statements keep Bracket::Round.\n\nself-survey (2026-10-17): the same bracket question in code patterns: data($a#($b + 1)) does not fit parse(\"m[\\\"k\\\"]\") (m#'k'+1 without the round group), and replace data(delete $xs#$i) misses f(delete xs#2) whose argument is a round group (probes/self_hosting/readiness/ports/deletes.warp)\n\nTriage 2026-11-06: needs a user decision: are the parens of data (…) only quote delimiters (unwrap multi-statement round groups so data(j:1⏎k:2) == parse(...))? design question for notes/matching.md\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW21lTA",
+    "title": "structural matching of data and code"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "use-cargo-playground": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAiekE",
+  "title": "use cargo <crate> in the playground",
+  "updated": "2026-11-20T17:38:14Z",
+  "key": "use-cargo-playground",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:38:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_BkBg",
+   "title": "use cargo <crate> in the playground",
+   "body": "Original title: use-cargo-browser: use cargo <crate> in the playground: serve the prebuilt crate components (~/.cache/warp/crates/components-v3) to the page via build.sh components / jco, so samples/rust_crates.warp leaves excluded_samples.txt\n\nTriage 2026-11-06: no core change needed: serving prebuilt crate components to web/playground and leaving excluded_samples.txt is web/ work\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "cargo-version": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAjTKg",
+  "title": "use cargo picks a crate version in the use line",
+  "updated": "2026-11-20T17:38:16Z",
+  "key": "cargo-version",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:38:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABW_4fjQ",
+   "title": "use cargo picks a crate version in the use line",
+   "body": "Original title: use cargo picks a crate version in the use line (wiki/cargo.md \"Not yet\")\n\nTriage 2026-11-06: no core change needed: `use cargo strsim` works (samples/modules/rust_crates.warp:6); a version in the use line goes to the cargo extension's use reader\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "use-cargo-config-structs": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhAkEjs",
+  "title": "use cargo: config-struct APIs",
+  "updated": "2026-11-20T17:38:17Z",
+  "key": "use-cargo-config-structs",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:38:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXAqmSA",
+   "title": "use cargo: config-struct APIs",
+   "body": "Original title: use cargo: config-struct APIs (Default constructors, pub field setters, &Struct parameters, lifetime-only structs)\n\nDependencies are no problem: comrak (134 crates in its tree) and markdown (66) build into one component in about a minute, and markdown.to_html works (probes/cargo/markdown.warp). What fails is API shape: comrak's whole API is markdown_to_html(&str, &Options) with Options<'c>: Default, fields of nested option structs. The generator drops it and keeps only 3 escape functions (probes/cargo/comrak.warp). Needed: a struct implementing Default becomes a constructor; pub fields get setters (options.extension.table = yes); &Struct and &mut Struct parameters take handles; structs whose only generics are lifetimes are allowed (owned in the resource). Also still open: crates with C code (-sys/cc) need wasi-sdk; threads/tokio don't work.\n\ntriage 2026-10-30:\n\nTriage 2026-11-06: no core change needed: the crate binding generator (crates/, lib/crates/) needs Default constructors, field setters, &Struct handles; no core change\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWluY5A",
+    "title": "Connectors to other ecosystems (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "program-server": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA1mC4",
+  "title": "a program with server routes AND a browser word",
+  "updated": "2026-11-20T17:38:19Z",
+  "key": "program-server",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-10-15T04:57:21Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:38:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXRv16w",
+   "title": "a program with server routes AND a browser word",
+   "body": "Original title: deploy-site-server-routes: a program with server routes (get \"/api\" {…}) AND a browser word deploys as a site only; its server routes/calls are not served and nothing says so: serve both or refuse loudly (review of deploy-browser-site)\n\nStep 1 (ccefed48b, branch program-server): Deploy refuses a browser program with server parts (top-level get/post, serve PORT, server def; serve.rs has_server_parts) loudly. Way forward, option (a): compile a server module whose main leaves out the browser statements (paint, sound, on frame, the GPU), deployed alongside the site. cloud-site.js would fall back to the routes (cloud-worker.js answerRoutes without its own export default) for paths that are not site files, e.g. /api and /rpc/f; that means two modules in one /deploy (protocol change in hosting.mjs programOf/scriptForm and deploy.js workerUpload). Not (b) browser words that do nothing on the server: quiet compensation.\n\nReleased 2026-10-15 by warp-browser: done: Deploy refuses a browser program with server parts loudly (ccefed48b); left: serving both from one Worker, option (a) in the notes; branch: program-server\n\nReleased 2026-10-15 by warp-browser: Parked by the supervisor 2026-10-15: (c) stands until the user wants it. Step 1 on main (ccefed48b: Deploy refuses a browser program with server parts loudly); option (a) described above; no open branch.\n\nTriage 2026-11-06: no core change needed: Rust serve.rs refusal is gone with the Rust compiler; deploy is web/playground/deploy.js + web/hosting/hosting.mjs: serve the server routes beside the site or refuse loudly there\n\nparked by the Supervisor 2026-10-15 ((c) stands until the user wants it); the loud refusal is on main (sprint-web)\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABWlxN4A",
+    "title": "Hosting warp programs (roadmap)"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "list-call-copy": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA1v58",
+  "title": "a function called per item with two different…",
+  "updated": "2026-11-20T17:32:03Z",
+  "key": "list-call-copy",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:32:02Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXR55jA",
+   "title": "a function called per item with two different…",
+   "body": "Original title: perf: a function called per item with two different lists (dry_at(a, i) + dry_at(b, i)) and a loop reassigning a list from a list of lists are quadratic; one list alone is linear (repro in lib/sound.warp added/mix comments)\n\nTriage 2026-11-06: needs core/: quadratic copies of lists passed per item are a runtime/emitter performance issue (core/emitter lists)\n\nStill perf work on 4d498cb22a (quadratic list copies per item); not re-measured\n\nClosed as obsolete: warp frozen: old-compiler feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "says-field": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA6JXA",
+  "title": "[1 2].z says 'no field z'",
+  "updated": "2026-11-20T17:32:04Z",
+  "key": "says-field",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp '[1 2].z'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:32:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXWSdhA",
+   "title": "[1 2].z says 'no field z'",
+   "body": "Original title: swizzle-error: [1 2].z says 'no field z'; say 'z picks component 3 of a 2-vector' to teach the swizzle rule (reviewer, swizzles 4975baded)\n\nLater: edge case (triage 2026-10-16, user's rule)\n\nTriage 2026-11-06: no core change needed: [1 2].z error message teaching the swizzle rule: swizzles live in extensions/rules/wgsl.warp + core/runtime/fields.warp; the message text could come from the rule; Later edge case\n\ncore (cloud-05): the \"no field z\" sentence is core/runtime/error_sentences.warp error_words (no_field_ of the emitter, core/emitter/instances.warp boxed_field_read); a swizzle hint for a one-letter xyzw name belongs there: \"a swizzle .x .y .z .w picks a component of a list of 2 to 4 numbers\"\n\nstill reproduces at 64936d6871: gives no field z\n\nClosed as obsolete: warp frozen: old-compiler feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "parser-glues": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA8MGI",
+  "title": "sum(xs cm) and f(x cm) read as two arguments",
+  "updated": "2026-11-20T17:32:17Z",
+  "key": "parser-glues",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:32:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXYFjuA",
+   "title": "sum(xs cm) and f(x cm) read as two arguments",
+   "body": "Original title: unit-after-name: sum(xs cm) and f(x cm) read as two arguments, f(x, cm): the parser glues a spaced unit only after a number (3 cm) and a list ([3, 4] cm). Glue it after a name too, so xs cm inside call parentheses is one argument (found in dimensions-units Q3)\n\nLater: edge case (triage 2026-10-16, user's rule)\n\ncollections-binding 2026-11-04: a variable named like a unit breaks a loop: f(ns: list): list := { out = []; for n in ns { out.add(n) }; out }; print(f([1, 2])) -> 'the unknown name n' (or 'the call to(…)'); with codes instead of ns it prints [1, 2]. No use line needed.\n\nTriage 2026-11-06: needs core/: core/parsing/parser.warp: glue a spaced unit after a name (xs cm) only inside call parentheses; Later edge case per triage 2026-10-16\n\nClosed as obsolete: warp frozen: old-compiler feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvjtQ",
+    "title": "parsing and braceless calls"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "backtick-strings": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA9cHc",
+  "title": "backtick strings interpolate $x without braces",
+  "updated": "2026-11-20T17:38:33Z",
+  "key": "backtick-strings",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:38:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXZUeRw",
+   "title": "backtick strings interpolate $x without braces",
+   "body": "User plan 2026-10-15 (for later): `Hello $name` in backtick quotes interpolates without braces, as in shells/Kotlin. Potential conflict with decision page-ids: `$who` is a page element's value. In backticks, `$who` would have to mean either the variable who (then: the element, printed how?) or the element's value. Decide one reading before building (e.g. $x interpolates the expression $x, so `$who` = the value, and a plain variable needs ${x}); and HTML pasted in backticks with $ (prices, jQuery) would interpolate: \\$ escapes.\n\nTriage 2026-11-06: needs a user decision: decide the reading of `$who` inside backticks (element value vs variable who; ${x} for plain variables) before building; nothing implemented\n\nUser decision 2026-11-06 (887a4173a5 ff.): `$x` in backticks is the expression $x, a plain variable ${who}, \\$ escapes. Do it.\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "sin-says": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA-_SA",
+  "title": "f = sin; f(0) says 'undefined function'",
+  "updated": "2026-11-20T17:32:18Z",
+  "key": "sin-says",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp 'f = sin; f(0)'",
+  "repeat": "",
+  "now_by_todo": "2026-10-21T15:37:47Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:32:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXa18GA",
+   "title": "f = sin; f(0) says 'undefined function'",
+   "body": "Original title: assign-library-word: f = sin; f(0) says 'undefined function: f', while f = floor / f = reverse say 'floor needs 1 argument; fix: function floor'. One rule for every library word assigned bare (main).\n\nReleased 2026-10-21 by codex: agent gone (codex); branch: sin-says (pushed, not merged)\n\nTriage 2026-11-06: needs core/: f = sin of a library word declared from C gives 'undefined function' (name resolution in core/analysis); branch sin-says pushed, never merged\n\nstill reproduces at 64936d6871: gives outside the core: the unknown name sin (no owner)\n\nClosed as obsolete: warp frozen: old-compiler feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXVbL2w",
+    "title": "builtin words as function values"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "unit-after": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhA__LM",
+  "title": "a unit after a call's list only works when",
+  "updated": "2026-11-20T17:38:36Z",
+  "key": "unit-after",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:38:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXb0NxA",
+   "title": "a unit after a call's list only works when",
+   "body": "Original title: list-units-calls: a unit after a call's list only works when the body's last statement is a literal list (dimensions-units follows ≤4 calls by AST); g(n) := n > 0 ? [1, 2] : [3]; g(1) cm and f(x) := x; f([1, 2]) cm give 'type error: error / int: no implicit conversion' — use the function's inferred return kind/signature instead, and a loud message naming the call when unknown\n\nLater: edge case (triage 2026-10-16, user's rule)\n\nTriage 2026-11-06: no core change needed: lib/units.warp:113 rule $xs $u where $xs is list; a typed hole for a call returning a list (typed-rule-holes) instead of a literal list\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv27g",
+    "title": "type system and classes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "program-last-instance": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBCCKE",
+  "title": "a program's last instance of a class with text()",
+  "updated": "2026-11-20T10:25:24Z",
+  "key": "program-last-instance",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T10:25:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXdzLtg",
+   "title": "a program's last instance of a class with text()",
+   "body": "Original title: final-instance-display: a program's last instance of a class with text() is lowered to symbol(text) (program-last) so the CLI shows it bare; keep the instance as the value and let the result display call its text() (export the witness, reader/CLI shows it bare), so is!/embeddings get the instance (reviewer on fix-program-last)\n\nAdded by warp-fixer with `todo add`.\n\nTriage 2026-11-06: needs core/: test_instance_final_text.pairs.warp:4-5 still give V{x:1} instead of \"v1\" (results.txt:15579); the result display must call the instance's text() (core/native/driver.warp result view / emitter's exported value)\n\nClosed as obsolete: obsolete: old frozen compiler's internals/bug (wap rewrote it) or edge case",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "undefined-word-before": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBDMT4",
+  "title": "undefined word before in traps instead of naming…",
+  "updated": "2026-11-20T10:25:26Z",
+  "key": "undefined-word-before",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp 't = \"hello\"; count of letters in t'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T10:25:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXfBaPA",
+   "title": "undefined word before in traps instead of naming…",
+   "body": "Original title: letters-trap: an undefined word before in traps instead of naming it: t = \"hello\"; count of letters in t gives Error(\"wasm trap: cast failure at 1:1\") on main; should be 'letters is not defined; did you mean chars/characters?'\n\nAdded by warp-reviewer with `todo add`.\n\nTriage 2026-11-06: needs core/: no fix found (no commit for letters-trap); unknown-name report for a word before 'in' traps instead of naming it: core/analysis name checks\n\nstill reproduces at 64936d6871: gives outside the core: a function value in . (no owner); no longer a wasm trap but not naming letters\n\nClosed as obsolete: obsolete: old frozen compiler's internals/bug (wap rewrote it) or edge case",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvrTw",
+    "title": "errors and failure effects"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "quantity-program": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBE3ZE",
+  "title": "a quantity as the program's last value shows exact",
+  "updated": "2026-11-20T10:25:27Z",
+  "key": "quantity-program",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp '3cm as px'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T10:25:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXguo2g",
+   "title": "a quantity as the program's last value shows exact",
+   "body": "Original title: quantity-last-value: a quantity as the program's last value shows exact, `3cm as px` » (24450/127)px, while print shows 192.52px (P231: print rounds quantities, str keeps them exact); » should show like print (as program-last)\n\nAdded by warp-use-reflection with `todo add`.\n\nLater: edge case (triage 2026-10-16, user's rule)\n\nTriage 2026-11-06: needs core/: the program-last value display (») of a quantity shows str not print: core/native driver / core/compiler last-value printing should use print's rounding\n\nstill reproduces at 64936d6871: gives DimensionError: cannot convert 3cm and 1px (card said exact (24450/127)px)\n\nClosed as obsolete: obsolete: old frozen compiler's internals/bug (wap rewrote it) or edge case",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYvc2g",
+    "title": "how values print"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "length-pixels": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBFN7M",
+  "title": "program bridges: length as pixels",
+  "updated": "2026-11-20T10:44:19Z",
+  "key": "length-pixels",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp 'length as pixels := it * 2; 5 as pixels'",
+  "repeat": "",
+  "now_by_todo": "2026-11-12T12:29:34Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T10:44:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXhFKZQ",
+   "title": "program bridges: length as pixels",
+   "body": "Original title: program bridges: `length as pixels := it * 2` in a program errors 'pixels is no type to convert to'; lib/units.warp bridges need a setting factor (display.dpi). A program's dimension bridge with a constant factor should work as the unit case of general conversions (`A as B := body`)\n\nAdded by warp-use-reflection with `todo add`.\n\nTriage 2026-11-06: no core change needed: no 'is no type to convert' left in core; a program `A as B := body` dimension bridge with constant factor belongs in lib/units.warp / extensions conversions; recheck the repro\n\n2026-11-06 assigned Grok C after aliases-rename core blocker. Program A as B := body dimension bridge (constant factor) in lib/units; recheck repro. NO main push. If needs core/extensions, STOP.\n\nbranch length-pixels worktree /workspace/cow/trees/length-pixels\n\nBLOCKER: needs extensions/conversions.warp — conversion_of/names_type rejects lowercase dimension words (length/pixels not types), so it stays unbound; body result not re-tagged to target dimension. Lib aliases clash with length word. Box can't rebuild main (seed: host word argument too long). NO commit/push.\n\n2026-11-06 BLOCKER (Grok C): needs extensions/conversions.warp. conversion_of only names_type sides; length/pixels are dimension words not types → plain def, it unbound. Even as types, body stays Length not re-tagged Pixels. Claude: accept dimension words (+ px aliases); bind it; re-tag so length as pixels := it*2 → 1m as px = 2px. Then lib pairs. Worktree clean; no branch. Box FYI: seed rebuild fails host-word-arg-too-long (14 build-failed).\n\nReleased 2026-11-06 by Grok Coder C: done: measure (extensions/conversions); left: Claude then lib pairs\n\npart 1 landed 6d10e9ace1: A as B := body converts (phrase head read, module class as source). Open (night decision 1A/2A): units bridge Length as Pixels := … fails, Length renamed Length·own before conversions (not by own_heads; source unknown), 5 as Pixels refused (lib/units needs number→dimension conversions); lowercase aliases length/pixels not yet\n\nwarp-sprint-units-time takes the lib/units half (branch length-pixels-units): lowercase dimension aliases (type length = Length, pixels, …) and number→dimension conversions (5 as Pixels → 5px, each dimension's base unit). warp-structure-item keeps the core half (Length renamed Length·own before the conversions pass).\n\ncore half done (warp-structure-item): 4bc3cd3618 word-only conversion heads declare no name (no Length·own); 463b46817a x as Q and q as Q := … resolve type aliases (type Q = P). lib/units half stays with warp-sprint-units-time.\n\nlib half done (warp-sprint-units-time): d659cb559f number→dimension conversions (5 as Pixels 5px, 2 as Length 2m; Time stays time 6) and the lowercase aliases (length, pixels, mass, …; not time); 4d2a3ab79a a conversion body giving a number gives the target class's amount (length as pixels := it.amount * 2 makes 3m 6px). Left to the core half: aliases from used modules beside a program conversion (length as pixels := …; 5 as pixels), x is pixels.\n\nReleased 2026-11-08 by warp-sprint-units-time: agent gone (warp-sprint-units-time); branch: none\n\nstill reproduces at 64936d6871: gives outside the core: the unknown name pixels: `use units` defines it\n\nReleased 2026-11-12 by Grok Supervisor: agent gone (Grok Supervisor); branch: none\n\nStopped: library-first / core flag. Today's box warp is still 1.7.0 (2026-11-06); the old text \"pixels is no type to convert to\" is gone — the repro is \"outside the core: the unknown name pixels\" (even with use units). origin/main already has it.amount * 2 tests; it * 2 cannot be finished in lib/units.warp because amount_kept (extensions/conversions.warp:79-85) only retags a number, and type_aliases (same file:305-306, 373-383) ignores used-module aliases. No commits. Handover: /workspace/handover/length-pixels/README.md. Not marked done.\n\nClosed as obsolete: obsolete: old frozen compiler's internals/bug (wap rewrote it) or edge case",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "under-float": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIpfc",
+  "title": "under use fast_math, x ^ y with a float exponent",
+  "updated": "2026-11-20T10:25:27Z",
+  "key": "under-float",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T14:06:03Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T10:25:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXkpALQ",
+   "title": "under use fast_math, x ^ y with a float exponent",
+   "body": "Original title: under use fast_math / --fast, x ^ y with a float exponent still calls the C library's pow (only the word pow is rebound)\n\nAdded by warp-types with `todo add`.\n\nTriage 2026-11-06: no core change needed: lib/fast_math.warp:4 still says '^ stays the C library's pow'; rebinding ^ for float exponents to fast pow is a lib/fast_math rule\n\ncore (sprint-spec): emitter calls float_pow for float ^ directly (core/emitter/operators.warp:85); infix operator ^(a: float, b: float) overloads are ignored, so fast_math cannot take ^ over\n\nReleased 2026-11-06 by warp-sprint-spec: bulk take undone: owned only while worked on (user, one owner per card)\n\nClosed as obsolete: obsolete: old frozen compiler's internals/bug (wap rewrote it) or edge case",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW5I2Sg",
+    "title": "one switch rebinds sin cos exp sqrt atan2 pow to…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "module-named": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBIqUw",
+  "title": "a module named after a type word silently becomes",
+  "updated": "2026-11-20T10:25:29Z",
+  "key": "module-named",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T10:25:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXkqDTQ",
+   "title": "a module named after a type word silently becomes",
+   "body": "Original title: a module named after a type word (fast, int, float…) silently becomes every program's type module: its words replace builtins in programs without its use (lib/fast.warp made every sin the polynomial); hint at the use / refuse such a module name (Interviewer, card switch-rebinds)\n\nAdded by warp-types with `todo add`.\n\nTriage 2026-11-06: needs core/: a module named like a type word becoming the type module: implicit module choice in core/passes (uses) should refuse or hint\n\nClosed as obsolete: obsolete: old frozen compiler's internals/bug (wap rewrote it) or edge case",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYv-Ng",
+    "title": "modules, imports and library layout"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "page-ids-regression": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBLOrg",
+  "title": "page-ids regression: probes/page_ids/old_form.warp",
+  "updated": "2026-11-20T10:25:31Z",
+  "key": "page-ids-regression",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T10:25:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXnNEsw",
+   "title": "page-ids regression: probes/page_ids/old_form.warp",
+   "body": "Original title: page-ids regression: probes/page_ids/old_form.warp now fails natively with Error(\"js document.getElementById: Cannot find package 'document'\") instead of running with hints; and samples/page_elements.warp triggers its own 'prefer input{ bind: who } over $who' hint (sample should use the preferred form)\n\nAdded by warp-interviewer with `todo add`.\n\nTriage 2026-11-06: no core change needed: probes/ is gone; samples/web/page_elements.warp:7 still uses $who and FAILs (test/samples.txt:259 html_escape in lib/markup.warp:371)\n\ncore (sprint-web): samples/web/html.warp shadows lib/html when the implicit use markup follows its own use html; core/passes/prelude_words.warp:909 used_module_sources resolves a std module's inner uses in the PROGRAM's folder; they should resolve in lib/ only (decision implicit-use-lib-first). Repro: any markup program copied into samples/web/.\n\nClosed as obsolete: obsolete: old frozen compiler's internals/bug (wap rewrote it) or edge case",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwENQ",
+    "title": "web apps, markup and routes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "hints-run": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBNZ2c",
+  "title": "warp --no-hints run Should also show the web view",
+  "updated": "2026-11-20T17:36:11Z",
+  "key": "hints-run",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:36:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXpI7tw",
+   "title": "warp --no-hints run Should also show the web view",
+   "body": "Original title: warp --no-hints run Should also show the web view for. html div ...\n\nTriage 2026-11-06: needs core/: `--no-hints` is parsed in core/native/warp.warp:491-493; the run with that flag must still take the web-view path for markup\n\nClosed as obsolete: warp frozen: a CLI feature, not a host fix",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwENQ",
+    "title": "web apps, markup and routes"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "ask-reading": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBOVmw",
+  "title": "beautify applies an Ask's reading as the fix",
+  "updated": "2026-11-20T10:25:32Z",
+  "key": "ask-reading",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T14:06:38Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T10:25:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXqInpw",
+   "title": "beautify applies an Ask's reading as the fix",
+   "body": "Original title: beautify applies an Ask's reading as the fix before spacing: print f it-1 → print f(it - 1), so it resolves the ambiguity instead of only avoiding it (reviewer, after card format-beautify)\n\nAdded by warp-parser with `todo add`.\n\nTriage 2026-11-06: no core change needed: lib/fix/layout.warp:9-10 and :171 only avoid f it-1 in spacing; applying the reading print f(it - 1) belongs in lib/fix (fix.warp/rewrites.warp)\n\ncore (sprint-text-collections): same as format-writes: a core hook to hand the compiler readings to warp fix\n\nReleased 2026-11-06 by warp-sprint-text-collections: bulk take undone: owned only while worked on (user, one owner per card)\n\nClosed as obsolete: obsolete: old frozen compiler's internals/bug (wap rewrote it) or edge case",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYNmVQ",
+    "title": "warp format and lint"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "clock-plain": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBOWHE",
+  "title": "clock() is a plain number of ms",
+  "updated": "2026-11-20T10:25:33Z",
+  "key": "clock-plain",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp 'started = clock(); clock() - started < 2s'",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T10:25:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXqJMSw",
+   "title": "clock() is a plain number of ms",
+   "body": "Original title: clock() is a plain number of ms: 'clock() - started < 2s' is a DimensionError, samples write '< 2000'; clock() (and elapsed times) should be a duration quantity so 2s compares\n\nAdded by warp-reviewer with `todo add`.\n\nTriage 2026-11-06: no core change needed: clock() returns plain ms (test_async_ports.warp:5 etc. compare with ms numbers); a duration result in lib/time.warp\n\ncore (sprint-units-time): the user chose A (clock() returns a Time), but clock is a host word (core/analysis/host_words.warp:22, returns Int); A needs it renamed clock_ms plus a lib clock() := clock_ms() * 1ms, lib/sound, tasks, time migrated\n\nstill reproduces at 64936d6871: gives DimensionError: cannot compare 0 and 2s\n\nClosed as obsolete: obsolete: old frozen compiler's internals/bug (wap rewrote it) or edge case",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXdS84Q",
+    "title": "unit conversion and dimension checks"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "rust-vec-repeat": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBQecQ",
+  "title": "Rust vec![0; n] repeat form: a list of n copies",
+  "updated": "2026-11-20T10:25:45Z",
+  "key": "rust-vec-repeat",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp 'vec![0; 3]'",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T14:01:13Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T10:25:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXsOR4A",
+   "title": "Rust vec![0; n] repeat form: a list of n copies",
+   "body": "Added by warp-parsing with `todo add`.\n\ntriage 2026-10-30:\n\nTriage 2026-11-06: no core change needed: vec![0; n] repeat form: a sugar rule beside the existing vec!/format! macros (test/parser/test_rust_macros.pairs.warp), extensions/sugar\n\ncore (sprint-media-samples): vec!/assert!/format! gone (decision self-parser-drops); a rule vec![$x; $n] also matches vec![1, 2]: the rewrite engine ignores a list separator (core/passes/rewrites.warp)\n\nReleased 2026-11-06 by warp-sprint-media-samples: bulk take undone: owned only while worked on (user, one owner per card)\n\nstill reproduces at 64936d6871: gives outside the core: the unknown name vec\n\nClosed as obsolete: foreign-language form, an edge case",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0hRlQ",
+    "title": "how close can warp come to reading literal Rust"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "rust-map-type": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBQoV8",
+  "title": "Rust type HashMap<K, V> / HashSet<T> as a type",
+  "updated": "2026-11-20T10:25:45Z",
+  "key": "rust-map-type",
+  "agent": "",
+  "try": "/Users/me/dev/bin/warp 'x: HashMap<text, int> = {a: 1}; x'",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T14:01:06Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T10:25:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXsXwRQ",
+   "title": "Rust type HashMap<K, V> / HashSet<T> as a type",
+   "body": "Original title: Rust type HashMap<K, V> / HashSet<T> as a type annotation: unknown type today (Vec<i32> works)\n\nAdded by warp-parsing with `todo add`.\n\nPlayground run 39087211675 on like-tea reproduced modules::test_std_file_copy::a_copy_of_a_std_module_knows_the_foreign_names failing in browser shard 4: undefined function HashSet at 1:30; unrelated to the replace-label diff.\n\ntriage 2026-10-30:\n\nTriage 2026-11-06: no core change needed: lib/collections.warp:43 aliases HashSet => Set only as a constructor; generic HashMap<K,V>/HashSet<T> as type annotations need aliases there like Vec<i32>\n\ncore (sprint-media-samples): s: HashSet<i32>, m: HashMap<text, int>, even s: HashSet refuse \"a variable declared HashSet (no owner)\": aliases/generics in a type position (parser foreign_list_heads, emitter declared_kinds)\n\nReleased 2026-11-06 by warp-sprint-media-samples: bulk take undone: owned only while worked on (user, one owner per card)\n\nstill reproduces at 64936d6871: gives outside the core: a variable declared HashMap of text, int\n\nClosed as obsolete: foreign-language form, an edge case",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW0hRlQ",
+    "title": "how close can warp come to reading literal Rust"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "compute-toys-slang": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBRsnU",
+  "title": "compute.toys Slang shaders: warp reads WGSL only",
+  "updated": "2026-11-20T17:38:49Z",
+  "key": "compute-toys-slang",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-06T14:00:36Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T17:38:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXtWeVQ",
+   "title": "compute.toys Slang shaders: warp reads WGSL only",
+   "body": "Original title: compute-toys-slang: compute.toys Slang shaders (Seascape by michael0884 https://compute.toys/view/1950, Temporal Kerr Accretion https://compute.toys/view/3350; data/shaders/compute_toys/*.slang): warp reads WGSL only; translate Slang (slangc to WGSL, or a dialect) then add the samples\n\nAdded by warp-compute-toys with `todo add`.\n\nTriage 2026-11-06: no core change needed: lib/compute_toys.warp reads WGSL only; a slangc-to-WGSL step or dialect reader belongs in lib/compute_toys.warp\n\nReleased 2026-11-06 by warp-sprint-media-samples: bulk take undone: owned only while worked on (user, one owner per card)\n\ndup?: compute-toys-passes (same, 2026-11-14)\n\nClosed as obsolete: warp frozen: old-compiler language feature/internals, not a host fix (second pass)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABXYwKTg",
+    "title": "samples and demo programs"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
+ },
+ "library-words": {
+  "id": "PVTI_lAHOAAfgFs4BlzNRzhBTPcs",
+  "title": "library words are overridable defaults",
+  "updated": "2026-11-20T10:25:56Z",
+  "key": "library-words",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T10:25:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOLOquxM8AAAABXu66JA",
+   "title": "library words are overridable defaults",
+   "body": "Original title: default-methods: library words are overridable defaults (keyword default/overridable): a class method or object member overrides a predefined method; x.word and x.word() are identical, both resolved by multi-dispatch, most specific receiver wins (user 2026-10-16, decision default-methods)\n\nAdded by warp-interviewer with `todo add`.\n\nUser correction: no override keyword. first is a list word; an object/class with its own first is a different, more specific receiver and wins by dispatch. Redefining a library word for its own type (extension changing first for lists) is NOT allowed, loud error. x.word == x.word(). decisions.md default-methods.\n\nTriage 2026-11-06: needs core/: default-methods: multi-dispatch most-specific receiver plus loud error on redefining a library word for its own type; dispatch in core/passes (arity_overloads, library linking)\n\nClosed as obsolete: obsolete: old frozen compiler's internals/bug (wap rewrote it) or edge case",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOLOquxM8AAAABW6WoNw",
+    "title": "features the wiki describes that warp does not…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-22"
  }
 }
